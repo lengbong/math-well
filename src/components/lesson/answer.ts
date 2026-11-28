@@ -3,9 +3,10 @@
  * 읽을 수 없으면 null.
  */
 export function parseNumeric(raw: string, unit?: string): number | null {
-  let s = raw.trim().replace(/[−–]/g, "-").replace(/,/g, "").replace(/\s+/g, " ");
+  // 전각 숫자·기호(３/４, －２, ７５％)는 NFKC로 반각으로 바꿔 읽는다
+  let s = raw.normalize("NFKC").trim().replace(/[−–]/g, "-").replace(/,/g, "").replace(/\s+/g, " ");
   if (unit) {
-    const u = unit.trim();
+    const u = unit.normalize("NFKC").trim();
     if (u && s.endsWith(u)) s = s.slice(0, -u.length).trim();
   }
   // 바깥 괄호 "(-3)"와 양의 부호 "+5"도 받는다

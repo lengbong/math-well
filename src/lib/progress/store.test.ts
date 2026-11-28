@@ -159,6 +159,46 @@ describe("저장", () => {
   });
 });
 
+describe("손상된 저장 기록 읽기", () => {
+  it("JSON으로는 읽히지만 모양이 망가진 칸은 아는 칸만 형을 맞춰 읽는다", async () => {
+    const first = await pageWithChild();
+    browser.local.setItem(
+      `mathwell:progress:${first.id}`,
+      JSON.stringify({
+        version: 1,
+        state: {
+          concepts: { ok: { stepsDone: ["s1", 3], mastered: "yes" }, bad: null },
+          xp: "많이",
+          days: { "2026-03-14": 10, x: "y" },
+          widgetsTried: null,
+          completeStep: "덮어쓰기",
+        },
+      }),
+    );
+    const again = await openPage(browser);
+    await again.useProfiles.getState().boot();
+    const s = again.useProgress.getState();
+    expect(typeof s.completeStep).toBe("function");
+    expect(s.xp).toBe(0);
+    expect(s.days).toEqual({ "2026-03-14": 10 });
+    expect(s.widgetsTried).toEqual([]);
+    expect(Object.keys(s.concepts)).toEqual(["ok"]);
+    expect(s.concepts.ok.stepsDone).toEqual(["s1"]);
+    expect(s.concepts.ok.checksDone).toEqual([]);
+    expect(s.concepts.ok.mastered).toBe(false);
+    expect(() => s.completeStep("ok", "s2")).not.toThrow();
+  });
+
+  it("concepts가 null인 저장 칸도 빈 기록처럼 열린다", async () => {
+    const first = await pageWithChild();
+    browser.local.setItem(`mathwell:progress:${first.id}`, JSON.stringify({ version: 1, state: { concepts: null, xp: 7 } }));
+    const again = await openPage(browser);
+    await again.useProfiles.getState().boot();
+    expect(again.useProgress.getState().concepts).toEqual({});
+    expect(again.useProgress.getState().xp).toBe(7);
+  });
+});
+
 describe("exportData / importData", () => {
   it("내보낸 것은 기록 데이터뿐이고(함수 없음) JSON으로 오갈 수 있다", async () => {
     const { progress } = await pageWithChild();

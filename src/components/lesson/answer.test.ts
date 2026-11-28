@@ -111,6 +111,21 @@ describe("parseNumeric: 공백·부호·괄호", () => {
   });
 });
 
+describe("parseNumeric: 전각 숫자·기호", () => {
+  it.each([
+    ["３/４", 0.75],
+    ["－２", -2],
+    ["１，２００", 1200],
+    ["（－３）", -3],
+    ["１　１/２", 1.5],
+  ])("%s → %d", (raw, v) => {
+    expect(parseNumeric(raw)).toBeCloseTo(v);
+  });
+  it("전각으로 쓴 단위도 떼어 낸다", () => {
+    expect(parseNumeric("７５％", "%")).toBe(75);
+  });
+});
+
 describe("parseNumeric: 수로 읽을 수 없는 것은 null", () => {
   it.each([
     "",
