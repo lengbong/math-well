@@ -12,11 +12,11 @@ export const GRADES: { id: GradeId; label: string; short: string; school: "초�
 
 /** color는 globals.css의 --color-strand-* 토큰 이름과 짝을 이룬다. */
 export const STRANDS: { id: StrandId; label: string; blurb: string }[] = [
-  { id: "number", label: "수와 연산", blurb: "수의 세계를 넓혀 간다" },
-  { id: "algebra", label: "문자와 식", blurb: "모르는 것에 이름을 붙여 다룬다" },
-  { id: "function", label: "함수와 변화", blurb: "변하는 것들 사이의 규칙을 본다" },
-  { id: "geometry", label: "도형과 측정", blurb: "모양과 공간을 잰다" },
-  { id: "data", label: "자료와 가능성", blurb: "불확실한 세상을 숫자로 읽는다" },
+  { id: "number", label: "수와 연산", blurb: "수의 세계를 넓혀 가요" },
+  { id: "algebra", label: "문자와 식", blurb: "모르는 것에 이름을 붙여 다뤄요" },
+  { id: "function", label: "함수와 변화", blurb: "변하는 것들 사이의 규칙을 봐요" },
+  { id: "geometry", label: "도형과 측정", blurb: "모양과 공간을 재요" },
+  { id: "data", label: "자료와 가능성", blurb: "불확실한 세상을 숫자로 읽어요" },
 ];
 
 export const gradeIndex = (g: GradeId) => GRADES.findIndex((x) => x.id === g);
