@@ -12,7 +12,7 @@ const lesson: Lesson = {
 
   hook: {
     title: "거북이 로봇의 오각형",
-    md: `코딩 시간에 거북이 로봇에게 "앞으로 가기, 왼쪽으로 몇 도 돌기"를 다섯 번 시켜서 오각형을 그리려고 해요. 매번 몇 도씩 돌게 하면 될까요? 오각형의 한 내각이 108°이니 108°씩 돌면 될까요?
+    md: `코딩 시간에 거북이 로봇에게 "앞으로 가기, 왼쪽으로 몇 도 돌기"를 다섯 번 시켜서 오각형을 그리려고 해요. 매번 몇 도씩 돌게 하면 될까요? 정오각형의 한 내각이 108°이니 108°씩 돌면 될까요?
 
 아래에서 ▶를 눌러 거북이가 오각형 둘레를 걷는 모습을 보세요. 꼭짓점마다 돈 각을 모두 모으면 얼마일까요? 꼭짓점을 끌어 모양을 바꿔 다시 걸어 보세요.`,
     widget: { widget: "PolygonAngleWalk", params: { mode: "exterior", n: 5, lock: ["n"] } },
@@ -191,7 +191,7 @@ const lesson: Lesson = {
           type: "text",
           md: "변의 길이가 모두 같고 내각의 크기도 모두 같은 다각형을 **정다각형**이라고 해요. 정n각형은 내각과 외각이 모두 같으니, 합을 n으로 나누면 한 각의 크기가 나와요.",
         },
-        { type: "math", tex: "(\\text{정}n\\text{각형의 한 내각}) = \\frac{180° \\times (n - 2)}{n}, \\qquad (\\text{정}n\\text{각형의 한 외각}) = \\frac{360°}{n}" },
+        { type: "math", tex: "\\begin{gathered} (\\text{정}n\\text{각형의 한 내각}) = \\frac{180° \\times (n - 2)}{n} \\\\ (\\text{정}n\\text{각형의 한 외각}) = \\frac{360°}{n} \\end{gathered}" },
         {
           type: "widget",
           widget: "PolygonAngleWalk",

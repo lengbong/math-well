@@ -31,7 +31,7 @@ const lesson: Lesson = {
         },
         {
           type: "math",
-          tex: "\\triangle ABC \\equiv \\triangle DEF \\;\\Longrightarrow\\; \\overline{AB} = \\overline{DE},\\ \\overline{BC} = \\overline{EF},\\ \\overline{CA} = \\overline{FD},\\ \\angle A = \\angle D,\\ \\angle B = \\angle E,\\ \\angle C = \\angle F",
+          tex: "\\begin{gathered} \\triangle ABC \\equiv \\triangle DEF \\;\\Longrightarrow \\\\ \\overline{AB} = \\overline{DE},\\ \\overline{BC} = \\overline{EF},\\ \\overline{CA} = \\overline{FD} \\\\ \\angle A = \\angle D,\\ \\angle B = \\angle E,\\ \\angle C = \\angle F \\end{gathered}",
         },
         {
           type: "check",

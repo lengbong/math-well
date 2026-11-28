@@ -115,7 +115,7 @@ const lesson: Lesson = {
           type: "text",
           md: "저울에서 알아낸 것을 등식으로 쓰면 이렇게 돼요. 이것을 **등식의 성질**이라고 해요.",
         },
-        { type: "math", tex: "a = b \\text{ 이면 } \\quad a + c = b + c, \\quad a - c = b - c, \\quad ac = bc, \\quad \\frac{a}{c} = \\frac{b}{c}\\ (c \\ne 0)" },
+        { type: "math", tex: "\\begin{gathered} a = b \\text{ 이면 } \\\\ a + c = b + c, \\quad a - c = b - c, \\\\ ac = bc, \\quad \\frac{a}{c} = \\frac{b}{c}\\ (c \\ne 0) \\end{gathered}" },
         {
           type: "check",
           question: {
@@ -201,7 +201,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "균형 잡힌 저울을 똑같이 세 대 더 만든다고 생각해 보세요. 왼쪽 접시들을 모두 모으고 오른쪽 접시들을 모두 모으면 여전히 균형이에요. 그게 '양변에 3을 곱한다'예요.",
+              md: "균형 잡힌 저울과 똑같은 저울을 두 대 더 만들어 모두 세 대가 되었다고 생각해 보세요. 왼쪽 접시들을 모두 모으고 오른쪽 접시들을 모두 모으면 여전히 균형이에요. 그게 '양변에 3을 곱한다'예요.",
             },
           ],
           children: [
