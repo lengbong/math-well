@@ -31,7 +31,11 @@ function BlockView({ block, path }: { block: Block; path: string }) {
       return (
         <figure className="my-4">
           <WidgetHost widget={block.widget} params={block.params} />
-          {block.caption && <figcaption className="mt-2 text-center text-sm text-ink-soft">{block.caption}</figcaption>}
+          {block.caption && (
+            <figcaption className="mt-2 text-center text-sm text-ink-soft">
+              <Md>{block.caption}</Md>
+            </figcaption>
+          )}
         </figure>
       );
     case "callout":
