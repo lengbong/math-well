@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { gradeOf } from "@/content/curriculum";
-import { MAX_PROFILES, peekXp, useProfiles } from "@/lib/progress/profiles";
+import { MAX_PROFILES, currentGrade, gradeInfo, peekXp, useProfiles } from "@/lib/progress/profiles";
 import { levelOf } from "@/lib/progress/store";
 import { WellMark } from "@/components/shell/WellMark";
 import { ProfileAvatar } from "./ProfileAvatar";
@@ -45,7 +44,7 @@ export function ProfilePicker() {
                   <ProfileAvatar profile={p} size="lg" />
                   <span className="text-lg font-bold text-ink">{p.name}</span>
                   <span className="text-xs text-ink-soft">
-                    {gradeOf(p.grade).short} · Lv.{level}
+                    {gradeInfo(currentGrade(p)).short} · Lv.{level}
                   </span>
                 </button>
               </li>

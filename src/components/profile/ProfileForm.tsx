@@ -1,8 +1,14 @@
 "use client";
 import { useId, useState } from "react";
-import { GRADES } from "@/content/curriculum";
-import type { GradeId } from "@/content/types";
-import { NAME_MAX, PROFILE_COLORS, type Profile, type ProfileColor } from "@/lib/progress/profiles";
+import {
+  NAME_MAX,
+  PROFILE_COLORS,
+  PROFILE_GRADES,
+  currentGrade,
+  type Profile,
+  type ProfileColor,
+  type ProfileGrade,
+} from "@/lib/progress/profiles";
 import { ProfileAvatar, profileBg } from "./ProfileAvatar";
 
 const COLOR_LABEL: Record<ProfileColor, string> = {
@@ -16,7 +22,7 @@ const COLOR_LABEL: Record<ProfileColor, string> = {
 
 export interface ProfileInput {
   name: string;
-  grade: GradeId;
+  grade: ProfileGrade;
   color: ProfileColor;
 }
 
@@ -36,7 +42,9 @@ export function ProfileForm({
 }) {
   const uid = useId();
   const [name, setName] = useState(initial?.name ?? "");
-  const [grade, setGrade] = useState<GradeId>(initial?.grade ?? "e6");
+  const [grade, setGrade] = useState<ProfileGrade>(
+    initial?.grade && initial.gradeYear !== undefined ? currentGrade(initial as Profile) : "e6",
+  );
   const [color, setColor] = useState<ProfileColor>(
     initial?.color ?? PROFILE_COLORS.find((c) => !usedColors.includes(c)) ?? "brand",
   );
@@ -68,7 +76,7 @@ export function ProfileForm({
       <fieldset>
         <legend className="mb-1.5 text-sm font-semibold text-ink">지금 학년</legend>
         <div className="flex flex-wrap gap-1.5">
-          {GRADES.map((g) => (
+          {PROFILE_GRADES.map((g) => (
             <label key={g.id} className="cursor-pointer">
               <input
                 type="radio"
@@ -84,7 +92,7 @@ export function ProfileForm({
             </label>
           ))}
         </div>
-        <p className="mt-1.5 text-xs text-ink-faint">홈의 추천이 이 학년에 맞춰져요. 지도에서는 어느 학년이든 볼 수 있어요.</p>
+        <p className="mt-1.5 text-xs text-ink-faint">매년 3월이 되면 저절로 한 학년 올라가요. 홈의 추천이 이 학년에 맞춰지고, 지도에서는 어느 학년이든 볼 수 있어요.</p>
       </fieldset>
 
       <fieldset>

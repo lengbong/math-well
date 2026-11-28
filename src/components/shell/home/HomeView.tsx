@@ -7,7 +7,7 @@ import { READY_IDS } from "@/content/lessons/registry.gen";
 import type { StrandId } from "@/content/types";
 import { Md } from "@/components/common/Md";
 import { STRAND_CLASS, nodeClass } from "@/components/map/strandStyle";
-import { useActiveProfile } from "@/lib/progress/profiles";
+import { contentGrade, currentGrade, useActiveProfile } from "@/lib/progress/profiles";
 import { levelOf, streakOf, useProgress, useProgressReady } from "@/lib/progress/store";
 import { NODE_STATE_LABEL, continueTarget, nodeStateOf, recommend, startingConcept } from "@/lib/recommend";
 import { ArrowRightIcon, FlameIcon } from "../icons";
@@ -40,7 +40,7 @@ export function HomeView() {
 
 function Welcome() {
   const profile = useActiveProfile();
-  const start = startingConcept(CONCEPTS, READY, profile?.grade);
+  const start = startingConcept(CONCEPTS, READY, profile ? contentGrade(currentGrade(profile)) : undefined);
   const firstE6 = CONCEPTS.find((c) => c.grade === "e6");
   const startHref = start ? `/concept/${start.id}` : firstE6 ? `/map?c=${firstE6.id}` : "/map";
   return (
@@ -64,7 +64,7 @@ function Welcome() {
               href={startHref}
               className="flex h-12 items-center gap-2 rounded-xl bg-brand px-6 font-semibold text-white shadow-card hover:bg-brand-deep"
             >
-              {start ? `${gradeOf(start.grade).short}부터 시작하기` : "시작하기"}
+              {start ? `${start.unit === "기초 다지기" ? "기초 다지기" : gradeOf(start.grade).short}부터 시작하기` : "시작하기"}
               <ArrowRightIcon />
             </Link>
             <Link
@@ -114,7 +114,7 @@ function Returning({
 }) {
   const profile = useActiveProfile();
   const name = profile?.name;
-  const grade = profile?.grade;
+  const grade = profile ? contentGrade(currentGrade(profile)) : undefined;
   const cont = continueTarget(CONCEPTS, concepts);
   const recs = useMemo(
     () => recommend(CONCEPTS, concepts, READY, { limit: 3, exclude: cont ? [cont.concept.id] : [], grade }),

@@ -1,8 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { gradeOf } from "@/content/curriculum";
-import { MAX_PROFILES, useActiveProfile, useProfiles } from "@/lib/progress/profiles";
+import { MAX_PROFILES, currentGrade, gradeInfo, useActiveProfile, useProfiles } from "@/lib/progress/profiles";
 import { ProfileAvatar } from "./ProfileAvatar";
 
 /** 위쪽 내비의 "지금 공부하는 아이" 단추와 바꾸기 메뉴 */
@@ -56,7 +55,7 @@ export function ProfileSwitcher() {
             <ProfileAvatar profile={active} />
             <div className="min-w-0">
               <p className="truncate font-bold text-ink">{active.name}</p>
-              <p className="text-xs text-ink-soft">{gradeOf(active.grade).label}</p>
+              <p className="text-xs text-ink-soft">{gradeInfo(currentGrade(active)).label}</p>
             </div>
           </div>
           {others.length > 0 && (
