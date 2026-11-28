@@ -115,4 +115,5 @@ GitHub Pages(https://lengbong.github.io/math-well/). `next.config.ts`의 `output
 - 색·그림자·모서리는 토큰으로만. 외부 글꼴·이미지·CDN을 불러오지 않는다.
 - 의존성을 새로 추가하지 않는다(react, next, tailwind, zustand, katex, @anthropic-ai/sdk로 충분).
 - 화면 글은 모두 한국어 해요체. 수학 용어는 한국 교과서(2022 개정 교육과정) 표기를 따른다.
-- 끝내기 전에 `npm run typecheck`, `npm run lint`, `npm run validate`를 통과시킨다.
+- 끝내기 전에 `npm run typecheck`, `npm run lint`, `npm run validate`, `npm test`를 통과시킨다.
+- 단위 테스트는 Vitest로, 대상 파일 옆에 `*.test.ts`로 둔다(순수 로직 위주. 기대값은 구현이 아니라 이 문서와 의도에서 정한다).

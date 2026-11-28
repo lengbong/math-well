@@ -37,6 +37,7 @@ korean_history처럼 브랜치에 올린 정적 파일을 그대로 보여 주�
 npm run typecheck
 npm run lint
 npm run validate
+npm test          # 단위 테스트(Vitest). 테스트 파일은 대상 옆의 *.test.ts
 npm run build
 ```
 
