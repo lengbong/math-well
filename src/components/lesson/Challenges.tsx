@@ -1,0 +1,70 @@
+"use client";
+import { useState } from "react";
+import type { Challenge } from "@/content/types";
+import { XP } from "@/lib/progress/store";
+import { QuestionCard } from "./QuestionCard";
+import { LEVEL_LABEL } from "./strand";
+
+const LEVEL_STYLE = {
+  1: "bg-good-soft text-good",
+  2: "bg-brand-soft text-brand-deep",
+  3: "bg-gold-soft text-gold",
+} as const;
+
+export function Challenges({
+  challenges,
+  done,
+  onSolve,
+}: {
+  challenges: Challenge[];
+  done: string[];
+  onSolve: (ch: Challenge) => void;
+}) {
+  const [open, setOpen] = useState<string | null>(null);
+  const need = Math.ceil(challenges.length / 2);
+  const solved = challenges.filter((c) => done.includes(c.id)).length;
+
+  return (
+    <div>
+      <p className="mb-3 text-sm text-ink-soft">
+        <b className="tabular-nums text-ink">{solved}</b>/{challenges.length}개 해결
+        {solved < need ? ` · 익히려면 ${need - solved}개 더 풀어요` : " · 익힘 기준을 넘었어요"}
+      </p>
+      <ul className="grid gap-2">
+        {challenges.map((ch, i) => {
+          const isDone = done.includes(ch.id);
+          const isOpen = open === ch.id;
+          return (
+            <li key={ch.id} className={`rounded-card border bg-surface ${isDone ? "border-good" : "border-line"}`}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setOpen(isOpen ? null : ch.id)}
+                className="flex min-h-14 w-full items-center gap-3 rounded-card px-3 py-2.5 text-left transition hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
+              >
+                <span className="w-5 shrink-0 text-center text-sm tabular-nums text-ink-faint">{i + 1}</span>
+                <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${LEVEL_STYLE[ch.level]}`}>
+                  {LEVEL_LABEL[ch.level]}
+                  <span className="ml-1 tracking-tighter" aria-hidden>
+                    {"●".repeat(ch.level)}
+                  </span>
+                </span>
+                <span className="flex-1 font-medium text-ink">{ch.title}</span>
+                {isDone ? (
+                  <span className="shrink-0 rounded-full bg-good-soft px-2 py-0.5 text-xs font-semibold text-good">✓ +{XP.challenge[ch.level]} XP</span>
+                ) : (
+                  <span className="shrink-0 text-xs tabular-nums text-ink-faint">+{XP.challenge[ch.level]} XP</span>
+                )}
+              </button>
+              {isOpen && (
+                <div className="px-3 pb-3">
+                  <QuestionCard question={ch.question} solvedBefore={isDone} onSolved={() => onSolve(ch)} compact />
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
