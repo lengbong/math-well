@@ -4,6 +4,7 @@ import type { Challenge } from "@/content/types";
 import { XP } from "@/lib/progress/store";
 import { QuestionCard } from "./QuestionCard";
 import { LEVEL_LABEL } from "./strand";
+import { MdInline } from "@/components/common/Md";
 
 const LEVEL_STYLE = {
   1: "bg-good-soft text-good",
@@ -49,7 +50,7 @@ export function Challenges({
                     {"●".repeat(ch.level)}
                   </span>
                 </span>
-                <span className="flex-1 font-medium text-ink">{ch.title}</span>
+                <span className="flex-1 font-medium text-ink"><MdInline>{ch.title}</MdInline></span>
                 {isDone ? (
                   <span className="shrink-0 rounded-full bg-good-soft px-2 py-0.5 text-xs font-semibold text-good">✓ +{XP.challenge[ch.level]} XP</span>
                 ) : (

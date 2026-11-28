@@ -36,6 +36,11 @@ function inline(text: string): ReactNode[] {
   });
 }
 
+/** 제목·질문처럼 한 줄짜리 글. 수식과 굵게만 처리한다. */
+export function MdInline({ children }: { children: string }) {
+  return <>{inline(children)}</>;
+}
+
 /**
  * 레슨·튜터 글에 쓰는 가벼운 마크다운.
  * 빈 줄 = 문단, 줄바꿈 = <br>, `$$수식$$`만 있는 문단 = 블록 수식, `- ` 로 시작하는 줄 = 목록.
