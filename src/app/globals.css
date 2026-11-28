@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/*
+ * 디자인 토큰. 색은 반드시 여기 토큰(bg-paper, text-ink, bg-strand-number …)으로만 쓴다.
+ * 테마: "우물" — 맑은 물빛(brand)과 따뜻한 종이색. 초6부터 고3까지 쓰도록 유치하지 않게.
+ */
+@theme {
+  --color-paper: #faf8f3;
+  --color-surface: #ffffff;
+  --color-sunken: #f1eee6;
+  --color-line: #e2ddd0;
+  --color-ink: #1f2a37;
+  --color-ink-soft: #55606e;
+  --color-ink-faint: #8b94a0;
+
+  --color-brand: #0e7490;
+  --color-brand-deep: #0b4f63;
+  --color-brand-soft: #d8f0f5;
+
+  --color-good: #15803d;
+  --color-good-soft: #dcf5e3;
+  --color-bad: #c2410c;
+  --color-bad-soft: #fde8dc;
+  --color-gold: #d97706;
+  --color-gold-soft: #fdf0d0;
+
+  /* 다섯 갈래 */
+  --color-strand-number: #d97706;
+  --color-strand-number-soft: #fdf0d0;
+  --color-strand-algebra: #7c3aed;
+  --color-strand-algebra-soft: #ece4fd;
+  --color-strand-function: #2563eb;
+  --color-strand-function-soft: #dde8fd;
+  --color-strand-geometry: #059669;
+  --color-strand-geometry-soft: #d6f3e8;
+  --color-strand-data: #db2777;
+  --color-strand-data-soft: #fce1ee;
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(31 42 55 / 0.06), 0 4px 16px rgb(31 42 55 / 0.05);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+/* 위젯에서 끌 수 있는 것 */
+.mw-draggable {
+  cursor: grab;
+  touch-action: none;
+}
+.mw-draggable:active {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

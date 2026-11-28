@@ -1,0 +1,145 @@
+/**
+ * 수학우물의 콘텐츠 계약(contract).
+ * 모든 개념·레슨·위젯·문제는 이 파일의 타입을 따른다. 바꿀 때는 docs/DESIGN.md도 같이 고친다.
+ */
+import type { ComponentType } from "react";
+
+/* ───────── 교육과정 좌표 ───────── */
+
+/** 초6 ~ 고3. 고등은 2022 개정 교육과정 과목을 학년에 대응시킨다. */
+export type GradeId = "e6" | "m1" | "m2" | "m3" | "h1" | "h2" | "h3";
+
+/** 6년을 관통하는 다섯 갈래. 개념 지도의 세로 줄(레인)이 된다. */
+export type StrandId = "number" | "algebra" | "function" | "geometry" | "data";
+
+/* ───────── 개념 그래프 ───────── */
+
+export interface Concept {
+  /** `${grade}-${kebab}` 형식. 예: "m1-linear-equation". 레슨 파일 이름과 같다. */
+  id: string;
+  title: string;
+  grade: GradeId;
+  strand: StrandId;
+  /** 교과서 단원 이름. 예: "일차방정식" */
+  unit: string;
+  /** 한 문장 요약(지도 카드와 튜터 맥락에 쓰임). */
+  summary: string;
+  /** 이 개념을 이해하려면 먼저 알아야 하는 개념 id들(바로 아래 단계만). */
+  prereqs: string[];
+  /** "이걸 왜 배워?"에 대한 한 줄 답. */
+  why?: string;
+  /** 고등 과목 이름. 예: "공통수학1", "미적분Ⅰ" */
+  course?: string;
+}
+
+/* ───────── 레슨 ───────── */
+
+/** 본문 블록. text/callout의 md는 **굵게**, *기울임*, `$인라인 수식$`, 줄바꿈을 지원한다. */
+export type Block =
+  | { type: "text"; md: string }
+  | { type: "math"; tex: string }
+  | {
+      type: "widget";
+      /** src/widgets/<이름>.tsx 의 파일 이름 */
+      widget: string;
+      params?: Record<string, unknown>;
+      caption?: string;
+    }
+  | {
+      type: "callout";
+      /** idea=핵심, warn=자주 하는 실수, story=실생활 이야기, history=수학사 */
+      tone: "idea" | "warn" | "story" | "history";
+      title?: string;
+      md: string;
+    }
+  | { type: "check"; question: Question }
+  | { type: "reveal"; label: string; blocks: Block[] };
+
+export interface LessonStep {
+  id: string;
+  title: string;
+  blocks: Block[];
+}
+
+/**
+ * "왜?" 파고들기 나무. 답을 읽고도 궁금하면 children으로 더 내려가고,
+ * 바닥에 닿으면 leadsTo(더 기초 개념) 또는 AI 튜터로 이어진다.
+ */
+export interface WhyNode {
+  id: string;
+  question: string;
+  answer: Block[];
+  children?: WhyNode[];
+  /** 이 질문의 뿌리가 되는 더 기초 개념 id */
+  leadsTo?: string;
+}
+
+/* ───────── 문제 ───────── */
+
+interface QuestionBase {
+  /** md 형식 */
+  prompt: string;
+  /** 정답 확인 뒤 보여 줄 풀이(md) */
+  explain: string;
+  /** 틀리거나 요청할 때 하나씩 열리는 힌트(md). 답을 바로 주지 않는다. */
+  hints?: string[];
+}
+
+export type Question =
+  | (QuestionBase & { kind: "choice"; choices: string[]; answer: number })
+  | (QuestionBase & {
+      kind: "numeric";
+      answer: number;
+      /** 허용 오차(기본 0) */
+      tolerance?: number;
+      unit?: string;
+    })
+  | (QuestionBase & {
+      /** 위젯을 직접 조작해 목표 상태를 만드는 퍼즐 */
+      kind: "puzzle";
+      widget: string;
+      params?: Record<string, unknown>;
+      /** 위젯이 onState로 알려 준 상태가 목표를 달성했는지 */
+      goal: (state: unknown) => boolean;
+    });
+
+export interface Challenge {
+  id: string;
+  title: string;
+  /** 1=몸풀기, 2=도전, 3=보스 */
+  level: 1 | 2 | 3;
+  question: Question;
+}
+
+export interface Lesson {
+  conceptId: string;
+  /** 실생활·이야기로 여는 도입 */
+  hook: { title: string; md: string; widget?: { widget: string; params?: Record<string, unknown> } };
+  /** 3~6단계. 각 단계는 "만져 보기 → 알아채기 → 말로 정리" 흐름을 권장 */
+  steps: LessonStep[];
+  whys: WhyNode[];
+  challenges: Challenge[];
+}
+
+/* ───────── 위젯 ───────── */
+
+export interface WidgetProps<P = Record<string, unknown>, S = unknown> {
+  params?: P;
+  /** 상태가 바뀔 때마다 호출(퍼즐 판정과 튜터 맥락에 쓰임). 직렬화 가능한 값만. */
+  onState?: (state: S) => void;
+}
+
+export interface WidgetMeta {
+  title: string;
+  description: string;
+  strand: StrandId;
+  /** 실험실(/lab) 목록에 보일지 */
+  lab?: boolean;
+}
+
+/** src/widgets/<이름>.tsx 는 default로 컴포넌트를, named로 meta를 내보낸다. */
+export interface WidgetModule {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  default: ComponentType<WidgetProps<any, any>>;
+  meta: WidgetMeta;
+}
