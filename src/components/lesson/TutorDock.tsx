@@ -3,7 +3,7 @@
  * 튜터 자리: 데스크톱(lg 이상)은 오른쪽 접이식 패널, 모바일은 아래에서 올라오는 시트.
  * 패널 내용은 TutorPanel(다른 모듈)이 그린다.
  */
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { TutorPanel, type TutorContext } from "@/components/tutor/TutorPanel";
 
 const QUERY = "(min-width: 1024px)";
@@ -46,33 +46,10 @@ function PanelFrame({
   panelKey: number;
   onClose: () => void;
 }) {
-  const closeRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    closeRef.current?.focus();
-  }, [panelKey]);
+  // 머리글·닫기 버튼·입력창 초점은 TutorPanel이 스스로 그린다.
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-line px-4 py-2">
-        <div>
-          <p className="font-semibold text-ink">AI 튜터</p>
-          {context.stepTitle && <p className="text-xs text-ink-faint">지금 보는 곳: {context.stepTitle}</p>}
-        </div>
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={onClose}
-          aria-label="튜터 닫기"
-          className="grid size-11 place-items-center rounded-full text-ink-soft transition hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
-        >
-          <svg viewBox="0 0 20 20" className="size-5" aria-hidden>
-            <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-        </button>
-      </div>
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        {/* 새 질문을 들고 열면 다시 그려 seedQuestion이 입력창에 들어가게 한다 */}
-        <TutorPanel key={panelKey} conceptId={conceptId} context={context} onClose={onClose} />
-      </div>
+    <div className="h-full min-h-0">
+      <TutorPanel key={panelKey} conceptId={conceptId} context={context} onClose={onClose} />
     </div>
   );
 }

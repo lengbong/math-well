@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "npm run gen && tsc --noEmit",
+    "typecheck": "npm run gen && next typegen && tsc --noEmit",
     "validate": "npm run gen && tsx scripts/validate-content.ts"
   },
   "dependencies": {
