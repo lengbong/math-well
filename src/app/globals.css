@@ -66,3 +66,23 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ───────── 셸·지도·기록 화면이 더한 공용 유틸 ───────── */
+
+/* 키보드 포커스 표시(마우스 클릭에는 나오지 않음) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* 개념 지도 노드: 겹친 선 위에서도 포커스가 보이도록 두껍게 */
+.mw-node:focus-visible {
+  outline: 3px solid var(--color-brand-deep);
+  outline-offset: 2px;
+}
+
+/* 가로 스크롤 영역의 얇은 막대 */
+.mw-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}

@@ -1,0 +1,258 @@
+"use client";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { gradeIndex, gradeOf, strandOf } from "@/content/curriculum";
+import type { Concept } from "@/content/types";
+import { NODE_STATE_LABEL, type NodeState } from "@/lib/recommend";
+import { edgePath, type MapLayout } from "./layout";
+import { DEPTH_BG, STRAND_CLASS, nodeClass } from "./strandStyle";
+
+interface Props {
+  layout: MapLayout;
+  concepts: Concept[];
+  states: Map<string, NodeState>;
+  selected: string | null;
+  rootIds: Set<string>;
+  nextIds: Set<string>;
+  /** 검색 중이면 맞는 개념 id, 아니면 null */
+  matchIds: Set<string> | null;
+  edgeMode: "all" | "focus";
+  compact: boolean;
+  onSelect: (id: string) => void;
+  onClear: () => void;
+  /** 바뀔 때마다 해당 노드가 보이도록 지도 상자 안에서 스크롤한다(n은 같은 id를 다시 요청할 때 쓰는 번호) */
+  scrollReq: { id: string; n: number; center: boolean } | null;
+  /** 지도 상자 오른쪽을 덮고 있는 패널의 폭(px). 그만큼 오른쪽에 여유 공간을 둔다 */
+  occludeRight: number;
+}
+
+type EdgeKind = "root" | "next" | "hover" | "normal";
+
+export function MapCanvas({
+  layout,
+  concepts,
+  states,
+  selected,
+  rootIds,
+  nextIds,
+  matchIds,
+  edgeMode,
+  compact,
+  onSelect,
+  onClear,
+  scrollReq,
+  occludeRight,
+}: Props) {
+  const refs = useRef(new Map<string, HTMLButtonElement>());
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [focusId, setFocusId] = useState<string | null>(null);
+
+  const edges = useMemo(() => {
+    const out: { key: string; d: string; p: string; c: string }[] = [];
+    for (const c of concepts) {
+      const cb = layout.nodes.get(c.id);
+      if (!cb) continue;
+      for (const p of c.prereqs) {
+        const pb = layout.nodes.get(p);
+        if (pb) out.push({ key: `${p}>${c.id}`, d: edgePath(pb, cb), p, c: c.id });
+      }
+    }
+    return out;
+  }, [concepts, layout]);
+
+  // 아무것도 고르지 않았을 때 마우스를 올린 개념의 바로 위아래 선을 미리 보여 준다
+  const [hoverId, setHoverId] = useState<string | null>(null);
+  const kindOf = (e: { p: string; c: string }): EdgeKind => {
+    if (!selected) return hoverId && (e.p === hoverId || e.c === hoverId) ? "hover" : "normal";
+    if (e.p === selected && nextIds.has(e.c)) return "next";
+    if ((e.c === selected || rootIds.has(e.c)) && rootIds.has(e.p)) return "root";
+    return "normal";
+  };
+  const classified = edges.map((e) => ({ ...e, kind: kindOf(e) }));
+  const normal = classified.filter((e) => e.kind === "normal");
+  const strong = classified.filter((e) => e.kind !== "normal");
+
+  // 키보드 이동 순서: 위 띠부터, 같은 띠에서는 왼쪽부터
+  const ordered = useMemo(
+    () =>
+      [...layout.nodes.values()].sort((a, b) => a.y - b.y || a.x - b.x),
+    [layout],
+  );
+  const tabId = (focusId && layout.nodes.has(focusId) ? focusId : null) ?? (selected && layout.nodes.has(selected) ? selected : null) ?? ordered[0]?.id;
+
+  useEffect(() => {
+    const box = scrollReq && layout.nodes.get(scrollReq.id);
+    const sc = rootRef.current?.parentElement;
+    if (!box || !sc || !scrollReq) return;
+    const visW = sc.clientWidth - occludeRight;
+    const visH = sc.clientHeight;
+    let left = sc.scrollLeft;
+    let top = sc.scrollTop;
+    if (scrollReq.center) {
+      left = box.x + box.w / 2 - (visW + layout.gutter) / 2;
+      top = box.y + box.h / 2 - (visH + layout.header) / 2;
+    } else {
+      if (box.x - layout.gutter < left) left = box.x - layout.gutter - 12;
+      else if (box.x + box.w > left + visW) left = box.x + box.w - visW + 12;
+      if (box.y - layout.header < top) top = box.y - layout.header - 12;
+      else if (box.y + box.h > top + visH) top = box.y + box.h - visH + 12;
+    }
+    sc.scrollTo({ left: Math.max(0, left), top: Math.max(0, top), behavior: "smooth" });
+    // occludeRight가 바뀌어도(패널이 열려도) 같은 요청이면 다시 맞춘다
+  }, [scrollReq, layout, occludeRight]);
+
+  const move = (id: string, e: KeyboardEvent) => {
+    const cur = layout.nodes.get(id);
+    if (!cur) return;
+    let target: string | undefined;
+    const i = ordered.findIndex((n) => n.id === id);
+    if (e.key === "ArrowRight") target = ordered[i + 1]?.id;
+    else if (e.key === "ArrowLeft") target = ordered[i - 1]?.id;
+    else if (e.key === "Home") target = ordered[0]?.id;
+    else if (e.key === "End") target = ordered[ordered.length - 1]?.id;
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      const down = e.key === "ArrowDown";
+      const cx = cur.x + cur.w / 2;
+      let best = Infinity;
+      for (const n of ordered) {
+        const dy = down ? n.y - cur.y : cur.y - n.y;
+        if (dy <= 1) continue;
+        const score = dy * 3 + Math.abs(n.x + n.w / 2 - cx);
+        if (score < best) {
+          best = score;
+          target = n.id;
+        }
+      }
+    } else if (e.key === "Escape") {
+      onClear();
+      return;
+    } else return;
+    e.preventDefault();
+    if (target) {
+      setFocusId(target);
+      refs.current.get(target)?.focus();
+    }
+  };
+
+  const dimmed = (id: string) => {
+    if (matchIds && !matchIds.has(id)) return true;
+    if (selected && id !== selected && !rootIds.has(id) && !nextIds.has(id)) return true;
+    return false;
+  };
+
+  const { width: W, height: H, gutter, header } = layout;
+
+  return (
+    <div ref={rootRef} className="relative" style={{ width: W + occludeRight, height: H }}>
+      {/* 학년 띠: 아래로 갈수록 물빛이 짙어진다 */}
+      {layout.bands.map((b) => (
+        <div
+          key={b.grade}
+          className={`absolute left-0 border-t border-line/70 ${DEPTH_BG[gradeIndex(b.grade)]}`}
+          style={{ top: b.y, height: b.h, width: W }}
+          aria-hidden
+        />
+      ))}
+      {/* 갈래 사이 세로선 */}
+      {layout.lanes.slice(1).map((l) => (
+        <div key={l.strand} className="absolute border-l border-dashed border-line/80" style={{ left: l.x, top: header, height: H - header }} aria-hidden />
+      ))}
+
+      <svg className="pointer-events-none absolute top-0 left-0" width={W} height={H} aria-hidden>
+        {edgeMode === "all" && (
+          <g fill="none" className={selected || matchIds ? "stroke-line" : "stroke-ink-faint"} strokeWidth={1} opacity={selected || matchIds ? 0.6 : 0.4}>
+            {normal.map((e) => (
+              <path key={e.key} d={e.d} />
+            ))}
+          </g>
+        )}
+      </svg>
+      {/* 강조한 선은 노드 위에 그려서 사이에 낀 노드에 가려지지 않게 한다 */}
+      <svg className="pointer-events-none absolute top-0 left-0 z-[12]" width={W} height={H} aria-hidden>
+        <g fill="none" strokeLinecap="round">
+          {strong.map((e) =>
+            e.kind === "root" ? (
+              <path key={e.key} d={e.d} className="stroke-brand-deep" strokeWidth={2} />
+            ) : e.kind === "next" ? (
+              <path key={e.key} d={e.d} className="stroke-gold" strokeWidth={2} strokeDasharray="5 4" />
+            ) : (
+              <path key={e.key} d={e.d} className="stroke-brand" strokeWidth={1.5} opacity={0.8} />
+            ),
+          )}
+        </g>
+      </svg>
+
+      {/* 갈래 머리(위에 붙어 있음) */}
+      <div className="sticky top-0 z-20 flex border-b border-line bg-paper/95 backdrop-blur" style={{ height: header, width: W }}>
+        <div className="sticky left-0 z-10 shrink-0 bg-paper/95" style={{ width: gutter }} />
+        {layout.lanes.map((l) => {
+          const s = strandOf(l.strand);
+          return (
+            <div key={l.strand} className="flex shrink-0 items-center justify-center gap-1.5 px-1 text-xs font-semibold text-ink-soft" style={{ width: l.w }}>
+              <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${STRAND_CLASS[l.strand].dot}`} aria-hidden />
+              <span className="truncate">{s.label}</span>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* 학년 이름(왼쪽에 붙어 있음) */}
+      <div className="sticky left-0 z-[15]" style={{ width: gutter, height: H - header }} aria-hidden>
+        {layout.bands.map((b) => {
+          const g = gradeOf(b.grade);
+          return (
+            <div
+              key={b.grade}
+              className="absolute left-0 flex flex-col items-center justify-center border-r border-line/70 bg-paper/80 backdrop-blur-sm"
+              style={{ top: b.y - header, height: b.h, width: gutter }}
+            >
+              <span className={`font-bold text-ink ${compact ? "text-xs" : "text-sm"}`}>{g.short}</span>
+              {!compact && <span className="text-[0.65rem] text-ink-faint">{g.school}</span>}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* 개념 노드 */}
+      {concepts.map((c) => {
+        const box = layout.nodes.get(c.id);
+        if (!box) return null;
+        const state = states.get(c.id) ?? "soon";
+        const isSel = c.id === selected;
+        const dim = dimmed(c.id);
+        return (
+          <button
+            key={c.id}
+            ref={(el) => {
+              if (el) refs.current.set(c.id, el);
+              else refs.current.delete(c.id);
+            }}
+            type="button"
+            tabIndex={c.id === tabId ? 0 : -1}
+            aria-pressed={isSel}
+            aria-label={`${gradeOf(c.grade).short} ${strandOf(c.strand).label}: ${c.title}, ${NODE_STATE_LABEL[state]}`}
+            title={c.title}
+            onClick={() => {
+              setFocusId(c.id);
+              onSelect(c.id);
+            }}
+            onFocus={() => setFocusId(c.id)}
+            onMouseEnter={() => setHoverId(c.id)}
+            onMouseLeave={() => setHoverId((h) => (h === c.id ? null : h))}
+            onKeyDown={(e) => move(c.id, e)}
+            className={`mw-node absolute z-10 flex items-center justify-center rounded-lg px-1.5 text-center text-[0.72rem] leading-[1.2] transition-shadow duration-150 ${nodeClass(
+              c.strand,
+              state,
+            )} ${isSel ? `z-[11] shadow-card ring-2 ring-offset-2 ring-offset-paper ${STRAND_CLASS[c.strand].ring}` : ""} ${
+              matchIds?.has(c.id) ? "shadow-card" : ""
+            }`}
+            style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
+          >
+            <span className="line-clamp-2 break-keep">{c.title}</span>
+            {/* 흐리게: 투명도 대신 덮개를 씌워 뒤의 선이 비치지 않게 한다 */}
+            {dim && <span className="pointer-events-none absolute -inset-px rounded-lg bg-paper/75" aria-hidden />}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
