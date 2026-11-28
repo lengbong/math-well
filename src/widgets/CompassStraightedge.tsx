@@ -2,6 +2,7 @@
 import { useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
 import {
+  DragPoint,
   KitButton,
   Label,
   Readout,
@@ -483,6 +484,14 @@ function BoardInner({
     }
   };
   const named = new Map(scene.points.map((g) => [`${g.p[0]},${g.p[1]}`, g.name]));
+  // 키보드로 아무 곳(직선 위의 임의의 점 등)이나 찍을 수 있게: 화살표로 옮기는 연필 끝 + Enter
+  const [pen, setPen] = useState<Vec2>([0, 0]);
+  const penAt = resolve(pen, s.unitX);
+  const penKey = (e: KeyboardEvent) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    pick(penAt.p, penAt.isNew);
+  };
 
   return (
     <g>
@@ -569,6 +578,20 @@ function BoardInner({
           </Label>
         ) : null,
       )}
+      {/* 마우스로는 잡히지 않고(pointer-events 없음), Tab으로 들어왔을 때만 보인다 */}
+      <g onKeyDown={penKey} className="pointer-events-none [&:not(:focus-within)]:opacity-0">
+        <DragPoint
+          x={pen[0]}
+          y={pen[1]}
+          onChange={setPen}
+          label="연필 끝: 화살표로 옮기고 Enter로 그 자리를 찍어요(Shift는 크게)"
+          keyStep={0.1}
+          bubble={() => (penAt.isNew ? "Enter: 새 점" : "Enter: 이 점")}
+          valueText={(q) => `x ${Math.round(q[0] * 10) / 10}, y ${Math.round(q[1] * 10) / 10}${penAt.isNew ? "" : ", 점 위"}`}
+          tone="brand"
+          radius={5}
+        />
+      </g>
     </g>
   );
 }
