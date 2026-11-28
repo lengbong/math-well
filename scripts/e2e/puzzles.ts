@@ -7,8 +7,9 @@
 // 를 확인한다. 위젯 상태는 kit useReportState가 window.__mwProbe로 건네는 값을 엿본다.
 //
 // 옵션: --only=e6-ratio,m1-*  --key=c:big-jug  --width=390  --port=3144  --headed  --shots --out=<폴더>
-import { mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { BASE, collectErrors, newBrowser, newContext, parseArgs, settle, startServer } from "./lib.mjs";
 import { allPuzzles, type PuzzleRef } from "./puzzle-list";
 import { RECIPES, type Ctx, type Locator, type Page } from "./recipes";
@@ -250,7 +251,26 @@ async function runOne(page: Page, origin: string, ref: PuzzleRef): Promise<Resul
   return { ref, ok: ok && notes.length === 0, notes };
 }
 
+/** scripts/e2e/recipes/*.ts 의 default export(조작 목록)도 합친다. 여러 작가가 파일을 나눠 쓰게 한다. */
+async function loadExtraRecipes() {
+  const dir = join(dirname(fileURLToPath(import.meta.url)), "recipes");
+  let files: string[] = [];
+  try {
+    files = readdirSync(dir).filter((f) => f.endsWith(".ts")).sort();
+  } catch {
+    return;
+  }
+  for (const f of files) {
+    const mod = (await import(pathToFileURL(join(dir, f)).href)) as { default?: Record<string, unknown> };
+    for (const [k, v] of Object.entries(mod.default ?? {})) {
+      if (k in RECIPES) throw new Error(`조작 목록 키가 겹쳐요: ${k} (${f})`);
+      (RECIPES as Record<string, unknown>)[k] = v;
+    }
+  }
+}
+
 async function main() {
+  await loadExtraRecipes();
   const list = (await allPuzzles(matchId)).filter((p) => !args.key || p.key === args.key);
   const { server, origin } = await startServer(args.port);
   const { browser, context, width } = await newBrowser(args);
