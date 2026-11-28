@@ -21,6 +21,7 @@ import {
   useReportState,
   useStage,
   withDefaults,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -134,7 +135,7 @@ export default function SignedProductFlip({ params, onState }: WidgetProps<Signe
       footer={
         p.table ? (
           <div>
-            <p className="mb-2 text-xs text-ink-faint">곱해지는 수를 {fmtSigned(x)}로 두고 곱하는 수를 1씩 줄여 가면?</p>
+            <p className="mb-2 text-xs text-ink-faint">곱해지는 수를 {josa(fmtSigned(x), "으로/로")} 두고 곱하는 수를 1씩 줄여 가면?</p>
             <ol className="flex flex-col gap-1" aria-label="규칙 표">
               {rows.map((m, i) => {
                 const hidden = p.hideUnvisited && m < 0 && !visited.includes(`${x},${m}`);

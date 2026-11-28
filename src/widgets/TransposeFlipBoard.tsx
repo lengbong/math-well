@@ -8,7 +8,7 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { KitButton, Readout, Tex, WidgetFrame, fracParts, texFrac, useReportState, withDefaults } from "@/widgets/kit";
+import { KitButton, Readout, Tex, WidgetFrame, fracParts, texFrac, useReportState, withDefaults, josa } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "이항 판",
@@ -239,7 +239,7 @@ export default function TransposeFlipBoard({ params, onState }: WidgetProps<Para
             동류항 정리
           </KitButton>
           {p.allowDivide && (
-            <KitButton onClick={doDivide} disabled={k == null} aria-label={k != null ? `양변을 ${chipText({ c: k, x: false }, true)}로 나누기` : "양변을 x의 계수로 나누기"}>
+            <KitButton onClick={doDivide} disabled={k == null} aria-label={k != null ? `양변을 ${josa(chipText({ c: k, x: false }, true), "으로/로")} 나누기` : "양변을 x의 계수로 나누기"}>
               {k != null ? (
                 <>
                   양변 <Tex>{`\\div ${k < 0 ? `(${texFrac(k)})` : texFrac(k)}`}</Tex>

@@ -56,12 +56,27 @@ export const STRAND_CLASS: Record<
   },
 };
 
+/**
+ * 익힌 노드(갈래 색으로 채움)의 바탕·글자. 글자 대비 4.5:1 이상(WCAG AA)이 되게 갈래마다 정했다.
+ * - 수와 연산(#d97706): 흰 글자는 3.2:1이라 진한 글자(ink, 4.6:1)
+ * - 도형과 측정(#059669): 흰 글자 3.8:1, 진한 글자 3.9:1이라 바탕을 ink 쪽으로 20% 섞어 흰 글자 5.0:1
+ * - 나머지(문자와 식 5.7, 함수 5.2, 자료와 가능성 4.6)는 흰 글자 그대로
+ * 클래스 이름은 Tailwind가 찾을 수 있게 통째로 적는다.
+ */
+const MASTERED: Record<StrandId, string> = {
+  number: "bg-strand-number text-ink",
+  algebra: "bg-strand-algebra text-white",
+  function: "bg-strand-function text-white",
+  geometry: "bg-[color-mix(in_oklab,var(--color-strand-geometry)_80%,var(--color-ink))] text-white",
+  data: "bg-strand-data text-white",
+};
+
 /** 개념 노드/칩의 상태별 겉모습 */
 export function nodeClass(strand: StrandId, state: NodeState): string {
   const s = STRAND_CLASS[strand];
   switch (state) {
     case "mastered":
-      return `${s.fill} ${s.border} border text-white font-semibold`;
+      return `${MASTERED[strand]} ${s.border} border font-semibold`;
     case "learning":
       return `${s.soft} ${s.border} border-2 text-ink font-medium`;
     case "ready":

@@ -16,6 +16,7 @@ import {
   useReportState,
   useStage,
   withDefaults,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -178,7 +179,7 @@ export default function BalanceScale({ params, onState }: WidgetProps<Params, St
                     key={d}
                     onClick={() => both((q) => ({ x: q.x / d, n: q.n / d }))}
                     disabled={!divisors.includes(d)}
-                    aria-label={`양쪽을 ${d}로 나누기`}
+                    aria-label={`양쪽을 ${josa(d, "으로/로")} 나누기`}
                   >
                     <Tex>{`\\div ${d}`}</Tex> 나누기
                   </KitButton>

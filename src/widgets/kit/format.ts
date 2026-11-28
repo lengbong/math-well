@@ -110,3 +110,53 @@ export function texPoly(coeffs: number[], { variable = "x", frac = false, digits
 /** "y = 2x - 3" (lhs를 바꿀 수 있다) */
 export const texLinear = (a: number, b: number, opts: { variable?: string; lhs?: string; frac?: boolean } = {}) =>
   `${opts.lhs ?? "y"} = ${texPoly([b, a], { variable: opts.variable, frac: opts.frac })}`;
+
+/* ───────── 조사 ───────── */
+
+/** 낱말 끝소리: 받침 없음 / ㄹ 받침 / 다른 받침 */
+export type FinalSound = "none" | "rieul" | "other";
+
+/** 단위는 읽는 소리로(cm = 센티미터, kg = 킬로그램, L = 리터 …). 긴 것부터 맞춘다 */
+const UNIT_SOUND: [string, FinalSound][] = [
+  ["mm", "none"], ["cm", "none"], ["km", "none"], ["mg", "other"], ["kg", "other"], ["mL", "none"], ["ml", "none"],
+  ["m", "none"], ["g", "other"], ["L", "none"], ["%", "none"], ["°", "none"], ["℃", "none"],
+];
+/** 영어 글자 하나를 이름으로 읽을 때(엘·알 = ㄹ, 엠·엔 = 받침) */
+const letterSound = (ch: string): FinalSound => ("lLrR".includes(ch) ? "rieul" : "mMnN".includes(ch) ? "other" : "none");
+
+/**
+ * 낱말(수·분수·단위·한글·영어 글자)의 끝소리.
+ * 수는 한자어로 읽는다: 1·7·8 → ㄹ(일·칠·팔), 3·6 → 받침(삼·육), 0으로 끝나면 영·십·백·천 → 받침, 2·4·5·9 → 없음.
+ * 분수 "3/4"는 "4분의 3"으로 읽으므로 분자의 끝자리를 본다. 수 뒤의 단위(5 kg)는 단위 소리로. 닫는 괄호·따옴표는 건너뛴다.
+ */
+export function finalSound(word: string | number): FinalSound {
+  let w = String(word).replace(/[\s)\]}"'’”」』]+$/u, "");
+  for (const [u, snd] of UNIT_SOUND) {
+    const head = w.slice(0, -u.length);
+    if (w.endsWith(u) && (head === "" || /[\d\s]$/.test(head))) return snd;
+  }
+  const frac = w.match(/(\d+)\s*\/\s*\d+$/);
+  if (frac) w = frac[1];
+  const ch = w.slice(-1);
+  if (/\d/.test(ch)) return "178".includes(ch) ? "rieul" : "036".includes(ch) ? "other" : "none";
+  const code = ch.charCodeAt(0) - 0xac00;
+  if (code >= 0 && code <= 11171) {
+    const j = code % 28;
+    return j === 0 ? "none" : j === 8 ? "rieul" : "other";
+  }
+  if (/[a-zA-Z]/.test(ch)) return letterSound(ch);
+  return "none";
+}
+
+export type JosaPair = "은/는" | "이/가" | "을/를" | "과/와" | "으로/로" | "이에요/예요" | "이나/나" | "이라/라";
+
+/**
+ * 받침에 맞는 조사를 붙인다. josa(3, "으로/로") → "3으로", josa("2", "을/를") → "2를", josa("1학년 전체", "과/와") → "1학년 전체와".
+ * 화면 글에서 수·이름 뒤에 조사를 붙일 때는 늘 이것을 쓴다("3로 나누기" 같은 실수를 막는다).
+ */
+export function josa(word: string | number, pair: JosaPair): string {
+  const s = finalSound(word);
+  const [withB, without] = pair.split("/");
+  const use = pair === "으로/로" ? (s === "other" ? withB : without) : s === "none" ? without : withB;
+  return `${word}${use}`;
+}

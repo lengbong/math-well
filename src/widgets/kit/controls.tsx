@@ -323,7 +323,9 @@ export function Segmented<V extends string | number>({
     }
   };
   return (
-    <div role="radiogroup" aria-label={label} className={`inline-flex max-w-full gap-0.5 overflow-x-auto rounded-full bg-sunken p-0.5 [scrollbar-width:none] ${disabled ? "opacity-50" : ""}`}>
+    // 좁은 칸(그리드·flex)에서 칸을 밀어 넓히지 않도록: min-w-0 + 줄바꿈(숨은 가로 스크롤 대신 다음 줄로 내려간다).
+    // 한 줄이면 알약 모양, 두 줄이 되면 둥근 사각형이 된다(rounded-3xl = 버튼 높이의 절반).
+    <div role="radiogroup" aria-label={label} className={`inline-flex min-w-0 max-w-full flex-wrap gap-0.5 rounded-3xl bg-sunken p-0.5 ${disabled ? "opacity-50" : ""}`}>
       {options.map((o, i) => {
         const on = o.value === value;
         return (

@@ -284,8 +284,12 @@ export function AngleMark({
   let d = t2 - t1;
   while (d > Math.PI) d -= 2 * Math.PI;
   while (d < -Math.PI) d += 2 * Math.PI;
+  // 평각(180°): ±π 어느 쪽인지가 부동소수 오차로 갈리므로, 수학 좌표의 반시계 방향(a → b)으로 정한다.
+  // SVG는 y가 아래로 커서 수학의 반시계 = SVG의 음의 방향이다.
+  const straight = Math.abs(Math.abs(d) - Math.PI) < 0.009;
+  if (straight) d = -Math.PI;
   t2 = t1 + d;
-  const isRight = right === true || (right === "auto" && Math.abs(Math.abs(d) - Math.PI / 2) < 0.009);
+  const isRight = !straight && (right === true || (right === "auto" && Math.abs(Math.abs(d) - Math.PI / 2) < 0.009));
   const P = (ang: number, r: number): Vec2 => [v[0] + r * Math.cos(ang), v[1] + r * Math.sin(ang)];
   const mid = t1 + d / 2;
   const lp = P(mid, radius + 14);
@@ -298,10 +302,15 @@ export function AngleMark({
   } else {
     const p1 = P(t1, radius), p2 = P(t2, radius);
     const sw = d > 0 ? 1 : 0;
+    // 반원은 끝점이 정반대라 호의 방향이 모호하다: 가운데 점을 거쳐 사분원 두 개로 그린다
+    const pm = P(t1 + d / 2, radius);
+    const arc = straight
+      ? `A${radius} ${radius} 0 0 ${sw} ${pm[0]} ${pm[1]}A${radius} ${radius} 0 0 ${sw} ${p2[0]} ${p2[1]}`
+      : `A${radius} ${radius} 0 0 ${sw} ${p2[0]} ${p2[1]}`;
     shape = (
       <>
-        <path d={`M${v[0]} ${v[1]}L${p1[0]} ${p1[1]}A${radius} ${radius} 0 0 ${sw} ${p2[0]} ${p2[1]}Z`} className={t.fill} opacity={0.15} />
-        <path d={`M${p1[0]} ${p1[1]}A${radius} ${radius} 0 0 ${sw} ${p2[0]} ${p2[1]}`} className={t.stroke} strokeWidth={1.75} fill="none" />
+        <path d={`M${v[0]} ${v[1]}L${p1[0]} ${p1[1]}${arc}Z`} className={t.fill} opacity={0.15} />
+        <path d={`M${p1[0]} ${p1[1]}${arc}`} className={t.stroke} strokeWidth={1.75} fill="none" />
       </>
     );
   }

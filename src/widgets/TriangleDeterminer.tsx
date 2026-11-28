@@ -23,6 +23,7 @@ import {
   useStage,
   withDefaults,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -166,10 +167,10 @@ export default function TriangleDeterminer({ params, onState }: WidgetProps<Para
     mode === "SSS"
       ? `세 변: a = ${fmtNum(v.a)}, b = ${fmtNum(v.b)}, c = ${fmtNum(v.c)}`
       : mode === "SAS"
-        ? `두 변 a = ${fmtNum(v.a)}, c = ${fmtNum(v.c)}와 끼인각 ∠B = ${v.B}°`
+        ? `두 변 a = ${fmtNum(v.a)}, ${josa(`c = ${fmtNum(v.c)}`, "과/와")} 끼인각 ∠B = ${v.B}°`
         : mode === "ASA"
-          ? `한 변 a = ${fmtNum(v.a)}와 양 끝각 ∠B = ${v.B}°, ∠C = ${v.C}°`
-          : `두 변 a = ${fmtNum(v.a)}, b = ${fmtNum(v.b)}와 끼이지 않은 ∠B = ${v.B}°`;
+          ? `한 변 ${josa(`a = ${fmtNum(v.a)}`, "과/와")} 양 끝각 ∠B = ${v.B}°, ∠C = ${v.C}°`
+          : `두 변 a = ${fmtNum(v.a)}, ${josa(`b = ${fmtNum(v.b)}`, "과/와")} 끼이지 않은 ∠B = ${v.B}°`;
 
   const u: Vec2 = [Math.cos(rad(v.B)), Math.sin(rad(v.B))];
   const uC: Vec2 = [-Math.cos(rad(v.C)), Math.sin(rad(v.C))];

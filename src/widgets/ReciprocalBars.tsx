@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { KitButton, Readout, Stepper, Tex, WidgetFrame, clamp, gcd, isLocked, useReportState, withDefaults } from "@/widgets/kit";
+import { KitButton, Readout, Stepper, Tex, WidgetFrame, clamp, gcd, isLocked, useReportState, withDefaults, josa } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "한 통 가득 구하기",
@@ -214,7 +214,7 @@ function Container({
   };
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full select-none" role="img" aria-label={`${container}을 ${d}칸으로 나누어 ${c}칸에 ${name} ${a}/${b}${unit}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full select-none" role="img" aria-label={`${josa(container, "을/를")} ${d}칸으로 나누어 ${c}칸에 ${name} ${a}/${b}${unit}`}>
       {/* 통 */}
       <rect x={x0} y={top} width={bw} height={bh} rx={6} className="fill-sunken" />
       {Array.from({ length: d }, (_, i) => {

@@ -17,7 +17,7 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { Readout, Segmented, Stage, WidgetFrame, clamp, fmtNum, useReportState, useStage, withDefaults } from "@/widgets/kit";
+import { Readout, Segmented, Stage, WidgetFrame, clamp, fmtNum, useReportState, useStage, withDefaults, josa } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "상대도수로 견주기",
@@ -212,7 +212,7 @@ export default function RelativeFrequencyCompare({ params, onState }: WidgetProp
         yMax={yTop}
         height={250}
         padding={{ top: 26, right: 14, bottom: 30, left: 40 }}
-        label={`${view === "count" ? "도수" : "상대도수"}의 분포를 나타낸 그래프: ${ga.name}과 ${gb.name}`}
+        label={`${view === "count" ? "도수" : "상대도수"}의 분포를 나타낸 그래프: ${josa(ga.name, "과/와")} ${gb.name}`}
       >
         <Axes2 yTop={yTop} yStep={yStep} view={view} classes={classes} width={p.width} unit={p.unit} cu={cu} />
         <Poly ys={yb} classes={classes} width={p.width} tone="data" />
