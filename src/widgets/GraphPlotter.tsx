@@ -143,7 +143,12 @@ export default function GraphPlotter({ params, onState }: WidgetProps<Params, St
   }
 
   const info =
-    mode === "linear" ? (
+    mode === "linear" && b === 0 && lk("b") ? (
+      // 정비례(중1): '기울기'·'y절편'은 중2 용어라 쓰지 않는다
+      <Readout label="a의 값">
+        <Tex>{texFrac(a)}</Tex>
+      </Readout>
+    ) : mode === "linear" ? (
       <>
         <Readout label="기울기">
           <Tex>{texFrac(a)}</Tex>

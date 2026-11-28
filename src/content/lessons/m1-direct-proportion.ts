@@ -146,7 +146,7 @@ $y = ax$ $(a \\neq 0)$
           type: "widget",
           widget: "GraphPlotter",
           params: { ...LINE, a: 2 },
-          caption: "아래 칸의 '기울기'라는 이름은 2학년에서 배워요. 지금은 a의 값이라고 읽으면 돼요.",
+          caption: "아래 칸의 'a의 값'이 바뀌면 직선이 어떻게 달라지는지 보세요.",
         },
         {
           type: "callout",
