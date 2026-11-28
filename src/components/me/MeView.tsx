@@ -11,6 +11,7 @@ import { levelOf, streakOf, useProgress, useProgressReady } from "@/lib/progress
 import { BadgeGlyph } from "./BadgeGlyph";
 import { DataTools } from "./DataTools";
 import { ProfileManager } from "@/components/profile/ProfileManager";
+import { TutorSettingsPanel } from "@/components/tutor/TutorSettings";
 import { useActiveProfile } from "@/lib/progress/profiles";
 import { Heatmap } from "./Heatmap";
 
@@ -175,6 +176,8 @@ export function MeView() {
       </section>
 
       <ProfileManager />
+
+      <TutorSettingsPanel />
 
       <section className={card} aria-labelledby="data-h">
         <h2 id="data-h" className="mb-2 font-bold text-ink">기록 관리{name ? ` · ${name}` : ""}</h2>

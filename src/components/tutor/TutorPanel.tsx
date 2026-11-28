@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Md } from "@/components/common/Md";
 import { getConcept } from "@/content/graph";
 import { useProgress } from "@/lib/progress/store";
 import { askTutor, loadConversation, saveConversation, STORED_MESSAGES, TutorError } from "@/lib/tutor/client";
 import { TUTOR_LIMITS, type TutorMessage } from "@/lib/tutor/protocol";
+import { useTutorSettings } from "@/lib/tutor/settings";
 
 export interface TutorContext {
   /** 지금 보고 있는 단계 제목 */
@@ -23,8 +25,9 @@ const NO_KEY_TEXT = "튜터가 아직 연결되지 않았어요. 준비된 '왜?
 function problemText(p: NonNullable<Problem>): string {
   switch (p.code) {
     case "no_key":
-    case "auth_failed":
       return NO_KEY_TEXT;
+    case "auth_failed":
+      return "튜터 열쇠(API 키)가 맞지 않아요. 부모님께 설정을 확인해 달라고 해 주세요.";
     case "rate_limited":
       return "지금 질문이 많이 몰렸어요. 잠시 뒤에 다시 물어봐 주세요.";
     case "refused":
@@ -215,7 +218,11 @@ function TutorConversation({
     } else send(s.text);
   };
 
-  const noKey = problem?.code === "no_key" || problem?.code === "auth_failed";
+  const settings = useTutorSettings();
+  const connected = !!settings || !!process.env.NEXT_PUBLIC_TUTOR_URL;
+  // 설정이 없으면 묻기 전부터 안내한다
+  const shown: Problem = problem ?? (connected ? null : { code: "no_key" });
+  const noKey = shown?.code === "no_key" || shown?.code === "auth_failed";
   const empty = loaded && messages.length === 0;
   const lastIsUser = messages[messages.length - 1]?.role === "user";
   const nearLimit = input.length > TUTOR_LIMITS.userChars - 200;
@@ -303,12 +310,21 @@ function TutorConversation({
           ),
         )}
 
-        {problem && (
+        {shown && (
           <div
             role="alert"
             className={`rounded-card px-3.5 py-3 text-sm leading-relaxed ${noKey ? "bg-sunken text-ink-soft" : "bg-bad-soft text-ink"}`}
           >
-            <p>{problemText(problem)}</p>
+            <p>{problemText(shown)}</p>
+            {noKey && (
+              <p className="mt-1.5 text-xs">
+                부모님:{" "}
+                <Link href="/me#tutor" className="font-medium text-brand-deep underline">
+                  내 기록 → AI 튜터 설정
+                </Link>
+                에서 연결할 수 있어요.
+              </p>
+            )}
             {!noKey && lastIsUser && !busy && (
               <button
                 type="button"

@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-AI 튜터는 아직 연결 전입니다. 연결하지 않아도 나머지는 모두 동작합니다(`docs/TUTOR.md`).
+AI 튜터: 사이트의 **내 기록 → AI 튜터 설정**에 Anthropic API 키를 넣으면 그 컴퓨터에서 바로 쓸 수 있습니다(키는 그 브라우저에만 저장). 연결하지 않아도 나머지는 모두 동작합니다(`docs/TUTOR.md`).
 
 ## 배포 (GitHub Pages)
 

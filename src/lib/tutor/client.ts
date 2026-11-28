@@ -1,9 +1,13 @@
 /**
  * 브라우저 쪽 튜터 도구: 대화 저장(localStorage)과 튜터 스트림 읽기.
- * 사이트는 GitHub Pages(정적 파일)라 서버 경로가 없다. 튜터 주소는 빌드 때 NEXT_PUBLIC_TUTOR_URL로 받고,
- * 없으면 "아직 연결되지 않음"으로 처리해 나머지 기능은 그대로 쓴다.
+ * 사이트는 GitHub Pages(정적 파일)라 서버가 없다. 묻는 길은 두 가지:
+ *  1) 부모님이 설정에서 넣은 API 키가 있으면 브라우저가 Anthropic API를 바로 부른다(direct.ts).
+ *  2) 빌드 때 NEXT_PUBLIC_TUTOR_URL(키를 숨긴 중계 서버)이 주어졌으면 그 주소로 묻는다.
+ * 둘 다 없으면 "아직 연결되지 않음"으로 처리하고 나머지 기능은 그대로 쓴다.
  */
 import { tutorKey, useProfiles } from "@/lib/progress/profiles";
+import { DirectTutorError, streamDirect } from "./direct";
+import { readTutorSettings } from "./settings";
 import {
   STREAM_SIGNAL,
   TUTOR_LIMITS,
@@ -91,6 +95,27 @@ export async function askTutor(opts: {
   signal: AbortSignal;
   onText: (full: string) => void;
 }): Promise<string> {
+  const settings = readTutorSettings();
+  if (settings) {
+    try {
+      return await streamDirect({
+        apiKey: settings.apiKey,
+        model: settings.model,
+        conceptId: opts.conceptId,
+        messages: outgoing(opts.messages),
+        context: opts.context,
+        signal: opts.signal,
+        onText: opts.onText,
+      });
+    } catch (err) {
+      if (err instanceof DirectTutorError) {
+        if (err.partial) opts.onText(err.partial);
+        throw Object.assign(new TutorError(err.code), err.partial ? { partial: err.partial } : {});
+      }
+      throw err; // 중지(AbortError 등)
+    }
+  }
+
   const url = process.env.NEXT_PUBLIC_TUTOR_URL;
   if (!url) throw new TutorError("no_key", 503);
   let res: Response;
