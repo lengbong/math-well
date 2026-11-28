@@ -22,6 +22,7 @@ import {
   useReportState,
   withDefaults,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -153,7 +154,7 @@ export default function CoordDotArt({ params, onState }: WidgetProps<Params, Coo
       ? `완성! 숨은 그림은 '${p.name}'`
       : "점을 다 찍었어요."
     : miss
-      ? `그 자리는 ${pair(miss)}이에요. 찾는 순서쌍과 비교해 보세요.`
+      ? `그 자리는 ${josa(pair(miss), "이에요/예요")}. 찾는 순서쌍과 비교해 보세요.`
       : null;
 
   return (

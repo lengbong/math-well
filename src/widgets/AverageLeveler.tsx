@@ -38,6 +38,7 @@ import {
   useStageDrag,
   withDefaults,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -156,7 +157,7 @@ export default function AverageLeveler({ params, onState }: WidgetProps<AverageL
 
   let status: string;
   if (mode === "move") {
-    if (leveled) status = `모든 막대가 ${show(hi)}로 같아졌어요. 이 높이가 평균이에요.`;
+    if (leveled) status = `모든 막대가 ${josa(show(hi), "으로/로")} 같아졌어요. 이 높이가 평균이에요.`;
     else if (hi - lo === 1) status = "칸을 통째로 옮겨서는 더 고르게 할 수 없어요. 남는 칸을 똑같이 쪼개 나누면 평균이 돼요.";
     else if (selected != null) status = `${names[selected]}에서 한 칸을 골랐어요. 받을 막대를 누르세요.`;
     else status = "높은 막대의 칸을 끌어 낮은 막대에 놓아 보세요.";

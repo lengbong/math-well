@@ -243,9 +243,15 @@ export interface AxesProps {
   origin?: boolean;
   /** x축만/y축만 */
   show?: "both" | "x" | "y";
+  /**
+   * 0 눈금에도 숫자를 쓸지. 기본 false(원점은 O로 나타낸다).
+   * true = 두 축 모두, "x"/"y" = 그 축만. 두 축이 원점에서 만나면 겹치지 않게 원점 자리에 "0" 하나만 쓴다
+   * (origin이 true면 그 자리는 O가 먼저). 통계 그래프·한 축만 보이는 무대에서 쓴다.
+   */
+  zero?: boolean | "x" | "y";
 }
 
-export function Axes({ xLabel = "x", yLabel = "y", step, labels = true, format, origin = true, show = "both" }: AxesProps) {
+export function Axes({ xLabel = "x", yLabel = "y", step, labels = true, format, origin = true, show = "both", zero = false }: AxesProps) {
   const s = useStage();
   const { plot } = s;
   const fmt = format ?? ((v: number) => fmtNum(v));
@@ -269,6 +275,11 @@ export function Axes({ xLabel = "x", yLabel = "y", step, labels = true, format, 
   const showX = show !== "y";
   const showY = show !== "x";
   const halo = "fill-ink-soft stroke-surface";
+  const zx = labels && (zero === true || zero === "x");
+  const zy = labels && (zero === true || zero === "y");
+  // 두 축이 그림 안에서 원점(0, 0)에서 만나는지
+  const atOrigin = showX && showY && s.xMin <= 0 && s.xMax >= 0 && s.yMin <= 0 && s.yMax >= 0;
+  const originText = atOrigin ? (origin ? "O" : zx || zy ? fmt(0, zx ? "x" : "y") : null) : null;
   const txt = { fontSize: 12, strokeWidth: 3, paintOrder: "stroke" as const, style: { fontVariantNumeric: "tabular-nums" } };
 
   return (
@@ -279,12 +290,15 @@ export function Axes({ xLabel = "x", yLabel = "y", step, labels = true, format, 
           <path d={`M${plot.right + 2} ${ay}l-8 -4v8z`} className="fill-ink-soft" />
           {ticks(s.xMin, s.xMax, stx).map((v) => {
             const x = s.sx(v);
-            if (v === 0 || x > plot.right - 12 || x < plot.left + 4) return null;
+            if (v === 0 && (!zx || atOrigin)) return null;
+            if (x > plot.right - 12 || x < plot.left + (v === 0 ? -1 : 4)) return null;
+            // 0이 y축 위에 놓이면 축 선과 겹치지 않게 왼쪽으로 비켜 쓴다
+            const onY = v === 0 && showY && Math.abs(x - ax) < 1;
             return (
               <g key={`x${v}`}>
-                <path d={`M${x} ${ay - 3}v6`} className="stroke-ink-soft" strokeWidth={1} />
+                {!onY && <path d={`M${x} ${ay - 3}v6`} className="stroke-ink-soft" strokeWidth={1} />}
                 {labels && (
-                  <text x={x} y={labelBelow ? ay + 17 : ay - 8} textAnchor="middle" className={halo} {...txt}>
+                  <text x={onY ? x - 6 : x} y={labelBelow ? ay + 17 : ay - 8} textAnchor={onY ? "end" : "middle"} className={halo} {...txt}>
                     {fmt(v, "x")}
                   </text>
                 )}
@@ -304,12 +318,15 @@ export function Axes({ xLabel = "x", yLabel = "y", step, labels = true, format, 
           <path d={`M${ax} ${plot.top - 2}l-4 8h8z`} className="fill-ink-soft" />
           {ticks(s.yMin, s.yMax, sty).map((v) => {
             const y = s.sy(v);
-            if (v === 0 || y < plot.top + 12 || y > plot.bottom - 4) return null;
+            if (v === 0 && (!zy || atOrigin)) return null;
+            if (y < plot.top + 12 || y > plot.bottom - (v === 0 ? -1 : 4)) return null;
+            // 0이 x축 위에 놓이면(아래 끝) 축 선 위쪽으로 비켜 쓴다
+            const onX = v === 0 && showX && Math.abs(y - ay) < 1;
             return (
               <g key={`y${v}`}>
-                <path d={`M${ax - 3} ${y}h6`} className="stroke-ink-soft" strokeWidth={1} />
+                {!onX && <path d={`M${ax - 3} ${y}h6`} className="stroke-ink-soft" strokeWidth={1} />}
                 {labels && (
-                  <text x={labelLeft ? ax - 7 : ax + 7} y={y + 4} textAnchor={labelLeft ? "end" : "start"} className={halo} {...txt}>
+                  <text x={labelLeft ? ax - 7 : ax + 7} y={onX ? y - 5 : y + 4} textAnchor={labelLeft ? "end" : "start"} className={halo} {...txt}>
                     {fmt(v, "y")}
                   </text>
                 )}
@@ -323,9 +340,9 @@ export function Axes({ xLabel = "x", yLabel = "y", step, labels = true, format, 
           )}
         </>
       )}
-      {origin && showX && showY && s.xMin <= 0 && s.xMax >= 0 && s.yMin <= 0 && s.yMax >= 0 && (
-        <text x={ax - 6} y={ay + 15} textAnchor="end" className={halo} {...txt} fontStyle="italic">
-          O
+      {originText && (
+        <text x={ax - 6} y={ay + 15} textAnchor="end" className={halo} {...txt} fontStyle={origin ? "italic" : undefined}>
+          {originText}
         </text>
       )}
     </g>
