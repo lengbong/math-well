@@ -1,0 +1,95 @@
+"use client";
+import Link from "next/link";
+import type { Concept } from "@/content/types";
+import { getConcept, prereqsOf } from "@/content/graph";
+import { gradeOf, strandOf } from "@/content/curriculum";
+import { READY_IDS } from "@/content/lessons/registry.gen";
+import { digHref, STRAND_STYLE } from "./strand";
+
+/** 지나온 길(빵부스러기)과 돌아가기 */
+export function Trail({ trail, current }: { trail: string[]; current: Concept }) {
+  if (trail.length === 0) return null;
+  const back = getConcept(trail[trail.length - 1]);
+  return (
+    <nav aria-label="지나온 길" className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+      {back && (
+        <Link
+          href={`/concept/${back.id}`}
+          className="inline-flex min-h-9 items-center gap-1 rounded-full bg-brand-soft px-3 font-medium text-brand-deep transition hover:bg-brand hover:text-surface focus-visible:outline-2 focus-visible:outline-brand"
+        >
+          ↑ ‘{back.title}’로 돌아가기
+        </Link>
+      )}
+      <ol className="flex flex-wrap items-center gap-1 text-ink-faint">
+        {trail.map((id) => {
+          const c = getConcept(id);
+          if (!c) return null;
+          return (
+            <li key={id} className="flex items-center gap-1">
+              <Link href={`/concept/${id}`} className="rounded px-1 underline-offset-2 hover:text-ink hover:underline">
+                {c.title}
+              </Link>
+              <span aria-hidden>›</span>
+            </li>
+          );
+        })}
+        <li aria-current="page" className="px-1 text-ink-soft">
+          {current.title}
+        </li>
+      </ol>
+    </nav>
+  );
+}
+
+export function LessonHeader({ concept }: { concept: Concept }) {
+  const st = STRAND_STYLE[concept.strand];
+  const roots = prereqsOf(concept.id);
+  return (
+    <header className="mb-6">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-medium ${st.soft} ${st.text}`}>
+          <span className={`size-2 rounded-full ${st.bg}`} aria-hidden />
+          {strandOf(concept.strand).label}
+        </span>
+        <span className="text-ink-soft">
+          {gradeOf(concept.grade).short}
+          {concept.course ? ` · ${concept.course}` : ""} · {concept.unit}
+        </span>
+      </div>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{concept.title}</h1>
+      <p className="mt-2 text-lg leading-relaxed text-ink-soft">{concept.summary}</p>
+      {concept.why && (
+        <p className="mt-2 text-sm text-ink-soft">
+          <span className="font-semibold text-ink">이걸 왜 배워요?</span> {concept.why}
+        </p>
+      )}
+      <RootChips id={concept.id} roots={roots} />
+    </header>
+  );
+}
+
+export function RootChips({ id, roots }: { id: string; roots: Concept[] }) {
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-2">
+      <span className="text-sm text-ink-faint">이 개념의 뿌리</span>
+      {roots.length === 0 && <span className="text-sm text-ink-soft">더 내려갈 곳 없는 바닥 개념이에요</span>}
+      {roots.map((r) => {
+        const ready = READY_IDS.includes(r.id);
+        return (
+          <Link
+            key={r.id}
+            href={digHref(r.id, id)}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm text-ink transition hover:border-brand hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            <span className={`size-2 rounded-full ${STRAND_STYLE[r.strand].bg}`} aria-hidden />
+            {r.title}
+            {!ready && <span className="text-xs text-ink-faint">준비 중</span>}
+            <span aria-hidden className="text-ink-faint">
+              ↓
+            </span>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
