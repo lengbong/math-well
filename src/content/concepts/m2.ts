@@ -1,3 +1,131 @@
-import type { Concept } from "../types";
+import type { Concept, StrandId } from "../types";
 
-export const concepts: Concept[] = [];
+// 중학교 2학년(2022 개정)
+const c = (
+  id: string,
+  title: string,
+  strand: StrandId,
+  unit: string,
+  prereqs: string[],
+  summary: string,
+  why: string,
+): Concept => ({ id, title, grade: "m2", strand, unit, summary, prereqs, why });
+
+export const concepts: Concept[] = [
+  /* 유리수와 순환소수 */
+  c("m2-repeating-decimal", "유리수와 순환소수", "number", "유리수와 순환소수",
+    ["m1-integers", "e6-quotient-rounding"],
+    "분수를 소수로 바꾸면 끝나거나 같은 숫자 배열이 끝없이 되풀이되는데, 분모의 소인수가 이를 결정해요.",
+    "1÷3이 왜 0.333…으로 끝나지 않는지 설명할 수 있고, 무리수를 만날 준비가 돼요."),
+  c("m2-repeating-decimal-to-fraction", "순환소수를 분수로 나타내기", "number", "유리수와 순환소수",
+    ["m2-repeating-decimal", "m1-linear-equation"],
+    "순환소수를 x로 놓고 10배, 100배 한 식을 빼면 끝없는 꼬리가 사라져 분수가 돼요.",
+    "0.999…가 왜 1과 같은지 스스로 확인할 수 있어요."),
+
+  /* 식의 계산 */
+  c("m2-exponent-laws", "지수법칙", "algebra", "식의 계산",
+    ["m1-prime-factorization", "m1-variables"],
+    "같은 수를 거듭 곱한 횟수를 세는 생각으로 거듭제곱의 곱셈·나눗셈 규칙을 찾아요.",
+    "세균 번식이나 데이터 용량처럼 폭발적으로 커지는 수를 간단히 다룰 수 있어요."),
+  c("m2-monomial-operations", "단항식의 곱셈과 나눗셈", "algebra", "식의 계산", ["m2-exponent-laws"],
+    "계수는 계수끼리, 문자는 지수법칙으로 계산해요.",
+    "넓이·부피 공식처럼 문자가 곱해진 식을 자유롭게 다룰 수 있어요."),
+  c("m2-polynomial-operations", "다항식의 계산", "algebra", "식의 계산",
+    ["m2-monomial-operations", "m1-linear-expression"],
+    "다항식을 더하고 빼고, 단항식과 다항식을 분배법칙으로 곱해요.",
+    "여러 항이 섞인 식을 정리하는 힘이 중3 곱셈 공식과 인수분해로 이어져요."),
+
+  /* 일차부등식 */
+  c("m2-inequality", "부등식과 그 성질", "algebra", "일차부등식", ["m1-equation-and-solution"],
+    "등식의 성질과 비교하며, 음수를 곱하거나 나누면 부등호 방향이 바뀌는 이유를 알아봐요.",
+    "'이상', '미만'처럼 범위로 답해야 하는 문제를 식으로 나타낼 수 있어요."),
+  c("m2-linear-inequality", "일차부등식의 풀이와 활용", "algebra", "일차부등식",
+    ["m2-inequality", "m1-linear-equation"],
+    "일차방정식처럼 이항해 풀되, 해를 수직선 위의 범위로 나타내요.",
+    "예산 안에서 몇 개까지 살 수 있는지처럼 '최대 얼마까지'를 구할 수 있어요."),
+
+  /* 연립일차방정식 */
+  c("m2-two-variable-equation", "미지수가 2개인 일차방정식", "algebra", "연립일차방정식", ["m1-linear-equation"],
+    "x, y 두 미지수가 있는 방정식은 해가 여러 쌍이라는 것을 표로 확인해요.",
+    "조건 하나만으로는 답이 하나로 정해지지 않는다는 것을 알게 돼요."),
+  c("m2-simultaneous-equations", "연립일차방정식의 풀이", "algebra", "연립일차방정식", ["m2-two-variable-equation"],
+    "두 방정식을 동시에 만족하는 해를 가감법과 대입법으로 미지수를 하나씩 없애며 찾아요.",
+    "조건이 두 개일 때 답을 하나로 좁히는 방법이에요."),
+  c("m2-simultaneous-application", "연립일차방정식의 활용", "algebra", "연립일차방정식",
+    ["m2-simultaneous-equations", "m1-linear-equation-application"],
+    "두 가지 모르는 양을 두 식으로 세워 해결해요.",
+    "닭과 토끼의 다리 수 문제처럼 옛날부터 내려온 퍼즐을 체계적으로 풀 수 있어요."),
+
+  /* 일차함수 */
+  c("m2-function-concept", "함수와 함숫값", "function", "일차함수와 그래프", ["m1-inverse-proportion"],
+    "x 값 하나에 y 값이 하나씩 정해지는 관계를 함수라 하고 f(x)로 나타내요.",
+    "자판기처럼 '넣으면 하나가 정해져 나오는' 관계를 수학의 언어로 말할 수 있어요."),
+  c("m2-linear-function-graph", "일차함수와 그 그래프", "function", "일차함수와 그래프",
+    ["m2-function-concept", "m1-linear-equation"],
+    "y=ax+b의 그래프는 y=ax를 y축 방향으로 b만큼 평행이동한 직선이고, x절편과 y절편을 가져요.",
+    "기본요금이 있는 택시 요금처럼 '시작값 + 일정한 증가'를 직선으로 볼 수 있어요."),
+  c("m2-slope", "일차함수의 기울기", "function", "일차함수와 그래프", ["m2-linear-function-graph"],
+    "x가 1만큼 늘 때 y가 얼마나 변하는지가 기울기이고, 그래프의 기울어진 정도를 결정해요.",
+    "도로 경사, 요금 증가율처럼 '변화의 빠르기'를 하나의 수로 나타내요. 미분의 씨앗이에요."),
+  c("m2-linear-function-expression", "일차함수의 식 구하기와 활용", "function", "일차함수와 그래프", ["m2-slope"],
+    "기울기와 한 점, 또는 두 점이 주어지면 직선의 식을 구하고 실생활 문제에 써요.",
+    "두 번 측정한 값만으로 앞으로의 변화를 예측할 수 있어요."),
+  c("m2-linear-function-equation", "일차함수와 일차방정식의 관계", "function", "일차함수와 그래프",
+    ["m2-slope", "m2-two-variable-equation"],
+    "ax+by+c=0의 해를 모두 좌표평면에 찍으면 직선이 되고, x=p, y=q 꼴도 직선이에요.",
+    "방정식과 그래프가 같은 것을 두 가지로 보여 준다는 것을 알게 돼요."),
+  c("m2-graph-simultaneous", "연립방정식의 해와 그래프", "function", "일차함수와 그래프",
+    ["m2-linear-function-equation", "m2-simultaneous-equations"],
+    "연립방정식의 해는 두 직선의 교점이고, 평행하거나 겹치면 해가 없거나 무수히 많아요.",
+    "두 요금제가 언제 같아지는지 그래프로 바로 볼 수 있어요."),
+
+  /* 삼각형과 사각형의 성질 */
+  c("m2-isosceles-triangle", "이등변삼각형의 성질", "geometry", "삼각형과 사각형의 성질", ["m1-triangle-congruence"],
+    "두 밑각의 크기가 같고, 꼭지각의 이등분선이 밑변을 수직이등분함을 합동으로 증명해요.",
+    "'보이는 것'을 '왜 그런지'로 바꾸는 증명의 첫 연습이에요."),
+  c("m2-right-triangle-congruence", "직각삼각형의 합동 조건", "geometry", "삼각형과 사각형의 성질", ["m2-isosceles-triangle"],
+    "빗변과 한 예각, 또는 빗변과 다른 한 변이 같으면 두 직각삼각형은 합동이에요.",
+    "각의 이등분선 위의 점이 두 변에서 같은 거리에 있는 이유를 설명할 수 있어요."),
+  c("m2-circumcenter-incenter", "삼각형의 외심과 내심", "geometry", "삼각형과 사각형의 성질", ["m2-right-triangle-congruence"],
+    "세 꼭짓점에서 같은 거리인 점(외심)과 세 변에서 같은 거리인 점(내심)을 찾아요.",
+    "세 마을에서 같은 거리에 학교를 짓는 문제를 풀 수 있어요."),
+  c("m2-parallelogram", "평행사변형의 성질", "geometry", "삼각형과 사각형의 성질",
+    ["m1-triangle-congruence", "m1-parallel-lines"],
+    "대변과 대각의 크기가 같고 대각선이 서로를 이등분하는 성질과, 평행사변형이 되는 조건을 알아봐요.",
+    "접이식 사다리나 주차장 차단기가 기울어도 평행을 유지하는 원리예요."),
+  c("m2-special-quadrilaterals", "여러 가지 사각형", "geometry", "삼각형과 사각형의 성질", ["m2-parallelogram"],
+    "직사각형, 마름모, 정사각형, 등변사다리꼴을 평행사변형에 조건을 더한 것으로 보고 대각선의 성질을 비교해요.",
+    "사각형들 사이의 '가족 관계'를 알면 성질을 외우지 않고 이끌어 낼 수 있어요."),
+
+  /* 도형의 닮음 */
+  c("m2-similarity", "도형의 닮음", "geometry", "도형의 닮음",
+    ["e6-proportion", "m1-triangle-congruence"],
+    "모양은 같고 크기만 다른 도형에서 대응하는 길이의 비(닮음비)는 일정해요.",
+    "지도, 축소 모형, 사진 확대가 모두 닮음이에요."),
+  c("m2-triangle-similarity", "삼각형의 닮음 조건", "geometry", "도형의 닮음", ["m2-similarity"],
+    "세 변의 비, 두 변의 비와 끼인각, 두 각만 같으면 두 삼각형은 닮음이에요.",
+    "그림자 길이로 나무나 건물의 높이를 잴 수 있어요."),
+  c("m2-parallel-line-ratio", "평행선과 선분의 길이의 비", "geometry", "도형의 닮음",
+    ["m2-triangle-similarity", "m1-parallel-lines"],
+    "삼각형에서 한 변에 평행한 직선은 다른 두 변을 같은 비로 나눠요.",
+    "선분을 원하는 비로 정확히 나누는 방법이 여기서 나와요."),
+  c("m2-midpoint-centroid", "삼각형의 중점연결정리와 무게중심", "geometry", "도형의 닮음", ["m2-parallel-line-ratio"],
+    "두 변의 중점을 이으면 나머지 변과 평행하고 길이는 절반이며, 세 중선은 2:1로 나뉘는 무게중심에서 만나요.",
+    "삼각형 판을 손가락 하나로 균형 있게 받칠 수 있는 점을 찾을 수 있어요."),
+  c("m2-pythagorean", "피타고라스 정리", "geometry", "피타고라스 정리",
+    ["m2-special-quadrilaterals", "e6-polygon-area"],
+    "직각삼각형에서 빗변 위 정사각형의 넓이는 다른 두 변 위 정사각형 넓이의 합이에요.",
+    "직접 잴 수 없는 거리를 계산할 수 있어 측량, 건축, 내비게이션에 쓰여요."),
+
+  /* 확률 */
+  c("m2-counting", "경우의 수", "data", "확률", [],
+    "빠짐없이, 겹치지 않게 세기 위해 합의 법칙과 곱의 법칙, 나뭇가지 그림을 써요.",
+    "옷 조합이나 비밀번호 개수처럼 '몇 가지나 될까?'에 정확히 답할 수 있어요."),
+  c("m2-probability", "확률의 뜻", "data", "확률", ["m2-counting", "e6-possibility"],
+    "모든 경우가 똑같이 일어날 때, 원하는 경우의 수를 전체 경우의 수로 나눈 값이 확률이에요.",
+    "막연한 '가능성'을 0과 1 사이의 정확한 수로 말할 수 있어요."),
+  c("m2-probability-rules", "확률의 성질과 계산", "data", "확률",
+    ["m2-probability", "e6-fraction-multiplication"],
+    "'또는'이면 더하고 '동시에/잇달아'이면 곱하며, 일어나지 않을 확률은 1에서 빼요.",
+    "두 번 연속 이길 확률처럼 여러 사건이 겹칠 때의 가능성을 계산할 수 있어요."),
+];

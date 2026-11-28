@@ -1,3 +1,113 @@
-import type { Concept } from "../types";
+import type { Concept, StrandId } from "../types";
 
-export const concepts: Concept[] = [];
+// 중학교 3학년(2022 개정)
+const c = (
+  id: string,
+  title: string,
+  strand: StrandId,
+  unit: string,
+  prereqs: string[],
+  summary: string,
+  why: string,
+): Concept => ({ id, title, grade: "m3", strand, unit, summary, prereqs, why });
+
+export const concepts: Concept[] = [
+  /* 제곱근과 실수 */
+  c("m3-square-root", "제곱근의 뜻과 성질", "number", "제곱근과 실수",
+    ["m2-pythagorean", "m1-prime-factorization"],
+    "제곱해서 a가 되는 수를 a의 제곱근이라 하고, 양수와 음수 두 개가 있어요.",
+    "넓이가 2인 정사각형의 한 변처럼, 피타고라스 정리가 만든 길이를 수로 나타낼 수 있어요."),
+  c("m3-irrational-real", "무리수와 실수", "number", "제곱근과 실수",
+    ["m3-square-root", "m2-repeating-decimal-to-fraction"],
+    "순환하지 않는 무한소수인 무리수까지 합쳐 실수라 하고, 수직선은 실수로 빈틈없이 채워져요.",
+    "√2처럼 분수로는 절대 나타낼 수 없는 수가 있다는 놀라운 발견을 따라가 봐요."),
+  c("m3-radical-mul-div", "근호를 포함한 식의 곱셈과 나눗셈", "number", "근호를 포함한 식의 계산", ["m3-irrational-real"],
+    "√a×√b=√ab를 이용해 식을 간단히 하고, 분모에 있는 근호를 없애는 유리화를 해요.",
+    "복잡한 근호를 보기 좋게 정리하면 크기를 어림하고 비교하기 쉬워져요."),
+  c("m3-radical-add-sub", "근호를 포함한 식의 덧셈과 뺄셈", "number", "근호를 포함한 식의 계산",
+    ["m3-radical-mul-div"],
+    "√2를 문자처럼 보고 동류항끼리 더하고 빼요.",
+    "√2+√3이 √5가 아닌 이유를 이해하면 식 계산의 원리가 하나로 이어져요."),
+
+  /* 다항식의 곱셈과 인수분해 */
+  c("m3-polynomial-multiplication", "곱셈 공식", "algebra", "다항식의 곱셈과 인수분해", ["m2-polynomial-operations"],
+    "(a+b)², (a+b)(a−b) 같은 자주 나오는 곱셈을 넓이 그림으로 확인하고 공식으로 정리해요.",
+    "98×102 같은 계산을 암산으로 해치울 수 있고, 인수분해의 거울이 돼요."),
+  c("m3-factorization", "인수분해의 뜻", "algebra", "다항식의 곱셈과 인수분해", ["m3-polynomial-multiplication"],
+    "다항식을 여러 식의 곱으로 나타내는 것으로, 먼저 공통인수를 묶어 내요.",
+    "소인수분해처럼 식을 '부품'으로 쪼개면 방정식이 쉽게 풀려요."),
+  c("m3-factorization-formulas", "인수분해 공식", "algebra", "다항식의 곱셈과 인수분해", ["m3-factorization"],
+    "곱셈 공식을 거꾸로 써서 x²+(a+b)x+ab 같은 꼴을 두 일차식의 곱으로 나타내요.",
+    "이차방정식을 푸는 가장 빠른 길이에요."),
+  c("m3-perfect-square", "완전제곱식", "algebra", "다항식의 곱셈과 인수분해", ["m3-factorization-formulas"],
+    "(일차식)² 꼴이 되는 식을 알아보고, 상수항을 조절해 완전제곱식을 만들어요.",
+    "근의 공식과 이차함수의 꼭짓점을 찾는 핵심 기술이에요."),
+
+  /* 이차방정식 */
+  c("m3-quadratic-equation", "이차방정식과 인수분해를 이용한 풀이", "algebra", "이차방정식",
+    ["m3-factorization-formulas", "m1-equation-and-solution"],
+    "AB=0이면 A=0 또는 B=0이라는 성질로 인수분해된 이차방정식을 풀어요.",
+    "넓이나 낙하 시간처럼 제곱이 들어간 문제를 풀 수 있어요."),
+  c("m3-quadratic-formula", "제곱근과 근의 공식", "algebra", "이차방정식",
+    ["m3-quadratic-equation", "m3-perfect-square", "m3-square-root"],
+    "완전제곱식으로 바꾼 뒤 제곱근을 구하는 과정을 일반화하면 어떤 이차방정식도 푸는 근의 공식이 나와요.",
+    "인수분해가 안 되는 방정식도 반드시 풀 수 있는 '만능 열쇠'예요."),
+  c("m3-quadratic-application", "이차방정식의 활용", "algebra", "이차방정식", ["m3-quadratic-formula"],
+    "상황을 이차방정식으로 세우고, 두 근 중 조건에 맞는 것을 골라요.",
+    "공이 땅에 닿는 시간, 액자 테두리 폭처럼 실제 문제를 해결해요."),
+
+  /* 이차함수 */
+  c("m3-quadratic-function", "이차함수 y=ax²의 그래프", "function", "이차함수와 그래프", ["m2-linear-function-graph"],
+    "y=ax²의 그래프는 y축에 대칭인 포물선이고, a의 부호와 크기가 모양을 정해요.",
+    "던진 공, 분수대 물줄기, 위성 안테나가 그리는 곡선이 바로 포물선이에요."),
+  c("m3-quadratic-translation", "이차함수 y=a(x−p)²+q의 그래프", "function", "이차함수와 그래프", ["m3-quadratic-function"],
+    "y=ax²의 그래프를 x축, y축 방향으로 평행이동하면 꼭짓점이 (p, q)로 옮겨 가요.",
+    "그래프를 '옮기는' 생각은 고등학교 모든 함수 그래프에 그대로 쓰여요."),
+  c("m3-quadratic-general-form", "이차함수 y=ax²+bx+c의 그래프", "function", "이차함수와 그래프",
+    ["m3-quadratic-translation", "m3-perfect-square"],
+    "완전제곱식으로 고쳐 꼭짓점을 찾으면 일반형 이차함수의 그래프도 그릴 수 있어요.",
+    "가장 높이 올라가는 순간이나 최대 이익을 꼭짓점으로 찾을 수 있어요."),
+
+  /* 삼각비 */
+  c("m3-trig-ratio", "삼각비의 뜻", "geometry", "삼각비",
+    ["m2-triangle-similarity", "m2-pythagorean"],
+    "직각삼각형은 한 예각이 같으면 모두 닮음이라 변의 비가 일정하고, 이것이 sin, cos, tan예요.",
+    "각도만 알면 직접 오르지 않고도 산의 높이를 잴 수 있어요."),
+  c("m3-trig-special-angles", "특수한 각의 삼각비", "geometry", "삼각비",
+    ["m3-trig-ratio", "m3-radical-mul-div"],
+    "정삼각형과 직각이등변삼각형을 이용해 30°, 45°, 60°의 삼각비를 직접 구해요.",
+    "자주 쓰는 각의 값을 외우지 않고 그림에서 다시 만들어 낼 수 있어요."),
+  c("m3-trig-table", "예각의 삼각비와 삼각비의 표", "geometry", "삼각비", ["m3-trig-ratio"],
+    "반지름이 1인 사분원에서 삼각비를 선분의 길이로 보고, 0°~90°의 값을 표로 읽어요.",
+    "단위원 위의 삼각비는 고등학교 삼각함수로 바로 이어져요."),
+  c("m3-trig-application", "삼각비의 활용", "geometry", "삼각비",
+    ["m3-trig-special-angles", "m3-trig-table"],
+    "삼각비로 직각삼각형이 아닌 삼각형의 변의 길이와 넓이까지 구해요.",
+    "측량, 건축, 경사로 설계처럼 각과 길이를 오가는 모든 일에 쓰여요."),
+
+  /* 원의 성질 */
+  c("m3-chord-properties", "원과 현", "geometry", "원의 성질",
+    ["m2-right-triangle-congruence", "m1-sector"],
+    "원의 중심에서 현에 내린 수선은 현을 이등분하고, 중심에서 같은 거리의 현은 길이가 같아요.",
+    "깨진 원판 조각만으로 원래 원의 중심을 찾을 수 있어요."),
+  c("m3-tangent-line", "원의 접선", "geometry", "원의 성질",
+    ["m3-chord-properties", "m2-circumcenter-incenter"],
+    "접선은 접점을 지나는 반지름에 수직이고, 원 밖의 한 점에서 그은 두 접선의 길이는 같아요.",
+    "바퀴가 도로에 닿는 방식, 삼각형의 내접원을 이해할 수 있어요."),
+  c("m3-inscribed-angle", "원주각의 성질과 활용", "geometry", "원의 성질",
+    ["m2-isosceles-triangle", "m1-sector", "m1-polygon-angles"],
+    "한 호에 대한 원주각은 모두 같고 중심각의 절반이며, 이를 이용해 원에 내접하는 사각형의 성질을 찾아요.",
+    "공연장 무대가 어느 자리에서나 같은 각으로 보이게 좌석을 배치하는 원리예요."),
+
+  /* 통계 */
+  c("m3-dispersion", "산포도와 표준편차", "data", "통계", ["m1-representative-values"],
+    "자료가 평균에서 얼마나 흩어져 있는지 편차, 분산, 표준편차로 나타내요.",
+    "평균이 같아도 기복이 큰 선수와 꾸준한 선수를 구별할 수 있어요."),
+  c("m3-box-plot", "상자그림", "data", "통계", ["m1-representative-values"],
+    "자료를 크기순으로 놓고 사분위수와 최솟값·최댓값으로 상자그림을 그려 분포를 비교해요.",
+    "여러 집단의 자료를 한 화면에서 나란히 비교하고 이상한 값을 찾아낼 수 있어요."),
+  c("m3-scatter-correlation", "산점도와 상관관계", "data", "통계",
+    ["m1-coordinate-plane", "m1-histogram"],
+    "두 변량을 좌표평면 위의 점으로 찍어 함께 커지는지, 반대로 움직이는지 살펴봐요.",
+    "키와 몸무게, 공부 시간과 성적처럼 두 양 사이의 관계를 자료로 확인해요."),
+];
