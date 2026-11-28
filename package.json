@@ -11,7 +11,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "npm run gen && next typegen && tsc --noEmit",
-    "validate": "npm run gen && tsx scripts/validate-content.ts"
+    "validate": "npm run gen && tsx scripts/validate-content.ts",
+    "e2e": "node scripts/e2e/lessons.mjs",
+    "e2e:puzzles": "npm run gen && tsx scripts/e2e/puzzles.ts",
+    "e2e:numeric": "npm run gen && tsx scripts/e2e/numeric.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
