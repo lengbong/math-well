@@ -77,7 +77,7 @@ const lesson: Lesson = {
           params: { values: [4, 2, 6, 3, 5], names: DAYS, unit: "분", unitSize: 10, axisLabel: "게임 시간(분)", showLine: true },
           caption: "칸을 옮기면서 합계와 평균이 바뀌는지 지켜보세요.",
         },
-        { type: "math", tex: "(\\text{평균}) = (\\text{자료 값을 모두 더한 수}) \\div (\\text{자료의 수})" },
+        { type: "math", tex: "\\begin{gathered} (\\text{평균}) = (\\text{자료 값을 모두 더한 수}) \\\\ \\div (\\text{자료의 수}) \\end{gathered}" },
         {
           type: "text",
           md: "게임 시간은 $40 + 20 + 60 + 30 + 50 = 200$(분)이고, 날수는 5일이에요. $200 \\div 5 = 40$이니 하루 평균 40분이에요.",

@@ -109,7 +109,7 @@ $3 : 4 = 6 : 8$에서 $6 = 3 \\times 2$, $8 = 4 \\times 2$예요. 그래서 외�
           type: "text",
           md: "비례식의 한 항을 모를 때 이 성질로 찾을 수 있어요. $4 : 5 = □ : 30$이라면 외항의 곱 $4 \\times 30$과 내항의 곱 $5 \\times □$가 같아야 해요.",
         },
-        { type: "math", tex: "5 \\times □ = 4 \\times 30 = 120 \\quad\\Longrightarrow\\quad □ = 120 \\div 5 = 24" },
+        { type: "math", tex: "\\begin{gathered} 5 \\times □ = 4 \\times 30 = 120 \\\\ \\Longrightarrow\\quad □ = 120 \\div 5 = 24 \\end{gathered}" },
         {
           type: "widget",
           widget: "ProportionCrossCheck",
