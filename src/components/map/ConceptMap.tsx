@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { SearchIcon } from "@/components/shell/icons";
 import { CONCEPTS } from "@/content/concepts";
 import { GRADES, STRANDS } from "@/content/curriculum";
@@ -18,6 +19,11 @@ import { STRAND_CLASS } from "./strandStyle";
 const READY = new Set(READY_IDS);
 const ALL_GRADES = GRADES.map((g) => g.id);
 const ALL_STRANDS = STRANDS.map((s) => s.id);
+
+/** 주소의 ?c=<개념 id>를 읽어 그 개념을 골라 둔 채로 지도를 연다. */
+export function ConceptMapFromQuery() {
+  return <ConceptMap initialId={useSearchParams().get("c") ?? undefined} />;
+}
 
 /** 개념 지도. 기록을 읽은 뒤에 그린다(SSR에는 같은 크기의 빈 틀만). */
 export function ConceptMap({ initialId }: { initialId?: string }) {

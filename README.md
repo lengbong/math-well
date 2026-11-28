@@ -15,7 +15,19 @@ npm install
 npm run dev
 ```
 
-AI 튜터를 쓰려면 `.env.example`을 `.env.local`로 복사하고 `ANTHROPIC_API_KEY`를 넣습니다. 키가 없어도 나머지는 동작합니다. 자세한 내용은 `docs/TUTOR.md`.
+AI 튜터는 아직 연결 전입니다. 연결하지 않아도 나머지는 모두 동작합니다(`docs/TUTOR.md`).
+
+## 배포 (GitHub Pages)
+
+`main`에 올리면 `.github/workflows/deploy.yml`(내용은 `docs/deploy-workflow.yml`)이 정적 사이트(`out/`)를 만들어 배포합니다. 주소는 `https://<사용자>.github.io/math-well/`입니다.
+
+처음 한 번만: 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 바꿉니다.
+
+로컬에서 배포본과 똑같이 만들어 보려면:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/math-well npm run build
+```
 
 ## 검사
 

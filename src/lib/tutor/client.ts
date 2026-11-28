@@ -1,5 +1,7 @@
 /**
- * 브라우저 쪽 튜터 도구: 대화 저장(localStorage)과 /api/tutor 스트림 읽기.
+ * 브라우저 쪽 튜터 도구: 대화 저장(localStorage)과 튜터 스트림 읽기.
+ * 사이트는 GitHub Pages(정적 파일)라 서버 경로가 없다. 튜터 주소는 빌드 때 NEXT_PUBLIC_TUTOR_URL로 받고,
+ * 없으면 "아직 연결되지 않음"으로 처리해 나머지 기능은 그대로 쓴다.
  */
 import {
   STREAM_SIGNAL,
@@ -88,9 +90,11 @@ export async function askTutor(opts: {
   signal: AbortSignal;
   onText: (full: string) => void;
 }): Promise<string> {
+  const url = process.env.NEXT_PUBLIC_TUTOR_URL;
+  if (!url) throw new TutorError("no_key", 503);
   let res: Response;
   try {
-    res = await fetch("/api/tutor", {
+    res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

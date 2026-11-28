@@ -1,0 +1,52 @@
+# 이 파일을 저장소의 .github/workflows/deploy.yml 로 넣는다(GitHub 웹: Add file → Create new file).
+# 이 세션의 GitHub 앱에 workflows 권한이 없어 직접 올리지 못해 여기 둔다.
+# main에 올리면 정적 사이트를 만들어 GitHub Pages에 배포한다.
+# 처음 한 번: 저장소 Settings → Pages → Build and deployment → Source를 "GitHub Actions"로.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - name: Build static site
+        run: npm run build
+        env:
+          # 저장소 이름 하위 경로: https://<사용자>.github.io/<저장소>/
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          # 튜터 주소(선택). 저장소 Settings → Secrets and variables → Actions → Variables에 TUTOR_URL로 넣는다.
+          NEXT_PUBLIC_TUTOR_URL: ${{ vars.TUTOR_URL }}
+      - run: touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

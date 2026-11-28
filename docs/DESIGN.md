@@ -20,7 +20,6 @@
 | `/concept/[id]` | 레슨 | 도입 이야기 → 단계별 탐구 → 왜? 파고들기 → 도전 과제. 옆에 AI 튜터 |
 | `/lab` | 실험실 | 모든 위젯을 목적 없이 자유롭게 만져 보는 곳 |
 | `/me` | 내 기록 | 레벨, 배지, 학습 달력, 갈래별 성장, 기록 내보내기/가져오기 |
-| `/api/tutor` | (서버) | AI 튜터 스트리밍 응답 |
 
 공통 셸: 위쪽 얇은 내비게이션(로고, 지도, 실험실, 내 기록, 레벨·연속일 칩). 모바일은 아래 탭바.
 
@@ -65,7 +64,7 @@
 
 ## 6. AI 튜터
 
-- `POST /api/tutor` `{ conceptId, messages, context? }` → 텍스트 스트림. 키는 서버 환경 변수 `ANTHROPIC_API_KEY`, 모델은 `TUTOR_MODEL`(기본값은 코드에).
+- 사이트는 GitHub Pages(정적 파일)라 서버가 없다. 튜터는 빌드 때 받은 `NEXT_PUBLIC_TUTOR_URL`에 `POST { conceptId, messages, context? }` → 텍스트 스트림으로 묻는다. 키를 어디에 둘지는 docs/TUTOR.md.
 - 키가 없으면 503 `{ code: "no_key" }` → 화면은 "튜터가 아직 연결되지 않았어요"를 보여 주고 나머지 기능은 그대로 동작한다.
 - 시스템 프롬프트: 개념 요약·선수 개념·현재 단계를 넣는다. 학년에 맞는 말, 해요체, 답을 먼저 주지 않기, 한 번에 한 걸음, 수식은 `$...$`, 수학 밖 주제는 정중히 되돌리기.
 - 대화는 개념별로 브라우저에만 저장한다.
@@ -82,7 +81,7 @@
 ## 8. 폴더
 
 ```
-src/app/                  라우트(셸, 홈, 지도, 레슨, 실험실, 내 기록, api/tutor)
+src/app/                  라우트(셸, 홈, 지도, 레슨, 실험실, 내 기록). 모두 정적으로 내보낸다
 src/components/shell/     내비게이션 등 공통 틀
 src/components/map/       개념 지도
 src/components/lesson/    블록 렌더러, 문제 엔진, 왜? 나무, 도전 과제, 위젯 로더
@@ -93,7 +92,16 @@ src/lib/                  progress/, badges 등
 scripts/                  gen-registry, validate-content
 ```
 
-## 9. 코드 규칙
+## 9. 배포
+
+GitHub Pages. `next.config.ts`의 `output: "export"`로 `out/`에 정적 파일을 만들고, `.github/workflows/deploy.yml`(원본 `docs/deploy-workflow.yml`)이 main에 올라올 때 배포한다.
+
+- 서버 기능을 쓰지 않는다: Route Handler, 서버에서 `searchParams` 읽기, cookies/headers, 이미지 최적화.
+- 주소의 쿼리(`?from=`, `?c=`)는 클라이언트에서 `useSearchParams`로 읽고 `<Suspense>`로 감싼다.
+- 동적 경로는 `generateStaticParams` + `dynamicParams = false`.
+- 사이트는 `/<저장소>/` 아래에 놓인다(`NEXT_PUBLIC_BASE_PATH`). `next/link`는 알아서 붙지만, `public/` 파일이나 직접 쓰는 주소는 이 값을 앞에 붙인다.
+
+## 10. 코드 규칙
 
 - 이 Next.js는 최신판이라 기억과 다를 수 있다. 코드를 쓰기 전에 `node_modules/next/dist/docs/`의 해당 안내를 읽는다(AGENTS.md).
 - 상호작용이 있는 컴포넌트는 `"use client"`. 기록에 의존하는 UI는 `useProgressReady()`가 true가 된 뒤 그린다.
