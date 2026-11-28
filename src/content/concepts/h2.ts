@@ -108,7 +108,7 @@ export const concepts: Concept[] = [
     "미분하면 f(x)가 되는 함수를 찾는 것, 즉 미분을 거꾸로 하는 것이 부정적분이에요.",
     "속도를 알 때 위치를, 변화율을 알 때 원래 양을 되찾을 수 있어요."),
   c(CA, "h2-definite-integral", "정적분", "function", "적분", ["h2-antiderivative"],
-    "부정적분의 차 F(b)−F(a)로 정적분을 구하고, 그것이 그래프 아래 넓이와 같다는 것을 확인해요.",
+    "그래프와 x축 사이의 넓이로 정적분을 정의하고, 그 값을 부정적분의 차 F(b)−F(a)로 구할 수 있다는 관계를 알아봐요.",
     "곡선으로 둘러싸인 넓이처럼 자를 대서 잴 수 없는 양을 계산할 수 있어요."),
   c(CA, "h2-integral-application", "정적분의 활용", "function", "적분",
     ["h2-definite-integral", "h2-derivative-application"],

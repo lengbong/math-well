@@ -39,10 +39,10 @@ export const concepts: Concept[] = [
     "'빚이 줄어드는 것은 이득'처럼 부호의 규칙을 이해하면 모든 식 계산의 바탕이 돼요."),
 
   /* 문자의 사용과 식 */
-  c("m1-variables", "문자의 사용과 식의 값", "algebra", "문자의 사용과 식의 계산", ["m1-integer-mul-div"],
+  c("m1-variables", "문자의 사용과 식의 값", "algebra", "문자의 사용과 식", ["m1-integer-mul-div"],
     "바뀌는 수나 모르는 수를 문자로 놓고, 곱셈 기호를 생략하는 약속과 식의 값 구하기를 익혀요.",
     "어떤 수가 와도 통하는 규칙을 한 줄로 쓸 수 있어서 수학이 훨씬 넓어져요."),
-  c("m1-linear-expression", "일차식의 계산", "algebra", "문자의 사용과 식의 계산", ["m1-variables"],
+  c("m1-linear-expression", "일차식의 계산", "algebra", "문자의 사용과 식", ["m1-variables"],
     "동류항끼리 모으고 분배법칙으로 괄호를 풀어 일차식을 간단히 해요.",
     "복잡한 식을 정리해 두면 방정식을 풀거나 규칙을 비교하기가 쉬워져요."),
 
@@ -84,10 +84,10 @@ export const concepts: Concept[] = [
   c("m1-parallel-lines", "평행선의 성질", "geometry", "기본 도형", ["m1-points-lines-angles"],
     "평행한 두 직선이 다른 직선과 만날 때 생기는 동위각과 엇각의 크기가 같아요.",
     "삼각형의 내각의 합이 180°인 이유를 설명하는 열쇠예요."),
-  c("m1-construction", "작도", "geometry", "기본 도형", ["m1-points-lines-angles"],
+  c("m1-construction", "작도", "geometry", "작도와 합동", ["m1-points-lines-angles"],
     "눈금 없는 자와 컴퍼스만으로 같은 길이의 선분, 같은 크기의 각, 삼각형을 그려요.",
     "자로 재지 않고도 똑같은 모양을 만드는 방법에서 '합동'의 생각이 나와요."),
-  c("m1-triangle-congruence", "삼각형의 합동 조건", "geometry", "기본 도형", ["m1-construction"],
+  c("m1-triangle-congruence", "삼각형의 합동 조건", "geometry", "작도와 합동", ["m1-construction"],
     "세 변, 두 변과 끼인각, 한 변과 양 끝각만 같으면 두 삼각형이 포개어진다는 것을 알아봐요.",
     "모든 것을 재지 않아도 같은 모양임을 보장하는 방법으로, 중2 도형 증명의 도구가 돼요."),
 
@@ -118,16 +118,16 @@ export const concepts: Concept[] = [
     "아이스크림 콘에 든 양, 공에 필요한 가죽의 넓이를 구할 수 있어요."),
 
   /* 자료의 정리와 해석 */
-  c("m1-representative-values", "대푯값(평균·중앙값·최빈값)", "data", "자료의 정리와 해석", ["e6-average"],
+  c("m1-representative-values", "대푯값(평균·중앙값·최빈값)", "data", "대푯값", ["e6-average"],
     "자료 전체를 하나의 값으로 대표할 때 평균, 중앙값, 최빈값 중 알맞은 것을 골라요.",
     "연봉의 평균과 중앙값이 왜 다른지처럼 숫자 하나에 속지 않는 눈을 길러요."),
-  c("m1-stem-leaf-frequency", "줄기와 잎 그림, 도수분포표", "data", "자료의 정리와 해석", ["e6-pie-graph"],
+  c("m1-stem-leaf-frequency", "줄기와 잎 그림, 도수분포표", "data", "도수분포표와 상대도수", ["e6-pie-graph"],
     "흩어진 자료를 줄기와 잎, 계급과 도수로 정리해 분포를 한눈에 봐요.",
     "반 친구들의 키나 기록이 어느 구간에 몰려 있는지 정리할 수 있어요."),
-  c("m1-histogram", "히스토그램과 도수분포다각형", "data", "자료의 정리와 해석", ["m1-stem-leaf-frequency"],
+  c("m1-histogram", "히스토그램과 도수분포다각형", "data", "도수분포표와 상대도수", ["m1-stem-leaf-frequency"],
     "도수분포표를 막대와 꺾은선으로 그려 자료의 분포 모양을 비교해요.",
     "두 반의 성적 분포처럼 모양이 다른 자료를 그림으로 비교할 수 있어요."),
-  c("m1-relative-frequency", "상대도수와 그 그래프", "data", "자료의 정리와 해석", ["m1-histogram"],
+  c("m1-relative-frequency", "상대도수와 그 그래프", "data", "도수분포표와 상대도수", ["m1-histogram"],
     "각 계급의 도수를 전체 도수로 나눈 비율로, 크기가 다른 두 집단을 공평하게 비교해요.",
     "전교생과 우리 반처럼 인원이 다른 집단을 비교할 수 있고, 확률과 통계의 씨앗이 돼요."),
 ];
