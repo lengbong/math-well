@@ -200,7 +200,7 @@ export default function AverageLeveler({ params, onState }: WidgetProps<AverageL
         yMin={0}
         yMax={maxBlocks}
         height={Math.min(300, 60 + maxBlocks * 22)}
-        padding={{ left: 40, right: 12, top: 26, bottom: 30 }}
+        padding={{ left: 40, right: 12, top: 26, bottom: mode === "set" && vals.some((_, i) => locked(i)) ? 44 : 30 }}
         label={`막대 ${n}개: ${names.map((nm, i) => `${nm} ${show(vals[i])}`).join(", ")}. 평균 ${mText}${u}`}
       >
         <YAxis max={maxBlocks} unitSize={us} label={p.axisLabel} />
@@ -403,7 +403,11 @@ function Bar({
       </text>
       <text x={x0 + w / 2} y={s.plot.bottom + 18} textAnchor="middle" className="pointer-events-none fill-ink-soft text-[12px]">
         {name}
-        {locked && mode === "set" ? " (고정)" : ""}
+        {locked && mode === "set" && (
+          <tspan x={x0 + w / 2} dy={14} className="text-[11px]">
+            (고정)
+          </tspan>
+        )}
       </text>
       {focused && (
         <rect x={s.sx(i + 0.08)} y={s.plot.top - 4} width={s.unitX * 0.84} height={s.plot.height + 8} rx={8} className="fill-none stroke-brand pointer-events-none" strokeWidth={2} />

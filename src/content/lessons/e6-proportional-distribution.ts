@@ -78,7 +78,7 @@ const lesson: Lesson = {
           type: "text",
           md: "35개를 $3 + 4 = 7$묶음으로 나누면 한 묶음에 5개예요. 가는 3묶음인 15개, 나는 4묶음인 20개예요. 분수로 쓰면 가는 전체의 $\\frac{3}{7}$, 나는 전체의 $\\frac{4}{7}$을 가져요.",
         },
-        { type: "math", tex: "\\text{가} = 35 \\times \\frac{3}{3 + 4} = 15, \\qquad \\text{나} = 35 \\times \\frac{4}{3 + 4} = 20" },
+        { type: "math", tex: "\\begin{gathered} \\text{가} = 35 \\times \\frac{3}{3 + 4} = 15 \\\\ \\text{나} = 35 \\times \\frac{4}{3 + 4} = 20 \\end{gathered}" },
         {
           type: "check",
           question: {

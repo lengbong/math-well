@@ -244,7 +244,7 @@ function Line({ W, L, a, b, c, d, copies, common, name, unit }: { W: number; L: 
       <rect x={X(0)} y={barY} width={X(L) - X(0)} height={barH} rx={4} className="fill-sunken" />
       <rect x={X(0)} y={barY} width={X(D) - X(0)} height={barH} rx={4} className="fill-strand-number" opacity={0.8} />
       <text x={X(D / 2)} y={barY + barH / 2 + 4} textAnchor="middle" className="fill-surface text-[12px] font-semibold">
-        {name} {a}/{b}
+        {name} {b === 1 ? a : `${a}/${b}`}
         {unit}
       </text>
       {/* 같은 크기 조각 선 */}

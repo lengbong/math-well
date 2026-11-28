@@ -70,7 +70,7 @@ const lesson: Lesson = {
         },
         {
           type: "math",
-          tex: "(\\text{겉넓이}) = (\\text{가로} \\times \\text{세로} + \\text{세로} \\times \\text{높이} + \\text{가로} \\times \\text{높이}) \\times 2",
+          tex: "\\begin{gathered} (\\text{겉넓이}) \\\\ = (\\text{가로} \\times \\text{세로} + \\text{세로} \\times \\text{높이} \\\\ + \\text{가로} \\times \\text{높이}) \\times 2 \\end{gathered}",
         },
         {
           type: "check",
@@ -108,7 +108,7 @@ const lesson: Lesson = {
           type: "text",
           md: "위와 아래 면을 밑면으로 보면, 옆면 네 개가 이어진 큰 직사각형의 가로는 **밑면의 둘레** $4 + 3 + 4 + 3 = 14$(cm), 세로는 **높이** 2 cm예요.",
         },
-        { type: "math", tex: "(\\text{겉넓이}) = (\\text{한 밑면의 넓이}) \\times 2 + (\\text{밑면의 둘레}) \\times (\\text{높이})" },
+        { type: "math", tex: "\\begin{gathered} (\\text{겉넓이}) = (\\text{한 밑면의 넓이}) \\times 2 \\\\ + (\\text{밑면의 둘레}) \\times (\\text{높이}) \\end{gathered}" },
         {
           type: "check",
           question: {
@@ -142,7 +142,7 @@ const lesson: Lesson = {
           params: { a: 3, b: 3, c: 3, areas: true, pairs: true, unfold: true },
           caption: "정육면체를 만들면 여섯 면의 넓이가 어떻게 되나요?",
         },
-        { type: "math", tex: "(\\text{정육면체의 겉넓이}) = (\\text{한 면의 넓이}) \\times 6" },
+        { type: "math", tex: "\\begin{gathered} (\\text{정육면체의 겉넓이}) \\\\ = (\\text{한 면의 넓이}) \\times 6 \\end{gathered}" },
         {
           type: "check",
           question: {

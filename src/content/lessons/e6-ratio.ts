@@ -113,7 +113,7 @@ const lesson: Lesson = {
           type: "text",
           md: "비 $2 : 3$을 하나의 수로 나타낼 수도 있어요. **비교하는 양을 기준량으로 나눈 값**을 **비율**이라고 해요.",
         },
-        { type: "math", tex: "(\\text{비율}) = (\\text{비교하는 양}) \\div (\\text{기준량}) = \\frac{(\\text{비교하는 양})}{(\\text{기준량})}" },
+        { type: "math", tex: "\\begin{gathered} (\\text{비율}) = (\\text{비교하는 양}) \\div (\\text{기준량}) \\\\ = \\frac{(\\text{비교하는 양})}{(\\text{기준량})} \\end{gathered}" },
         {
           type: "widget",
           widget: "RatioMixer",
@@ -190,7 +190,7 @@ const lesson: Lesson = {
           type: "text",
           md: "기준량을 100으로 볼 때의 비율을 **백분율**이라고 해요. 비율에 100을 곱해서 구하고, 기호 **%**(퍼센트)를 붙여 나타내요.",
         },
-        { type: "math", tex: "\\frac{3}{4} = \\frac{75}{100} = 0.75 \\quad\\Longrightarrow\\quad 0.75 \\times 100 = 75\\,(\\%)" },
+        { type: "math", tex: "\\begin{gathered} \\frac{3}{4} = \\frac{75}{100} = 0.75 \\\\ \\Longrightarrow\\quad 0.75 \\times 100 = 75\\,(\\%) \\end{gathered}" },
         {
           type: "widget",
           widget: "RatioMixer",
@@ -307,7 +307,7 @@ const lesson: Lesson = {
                 },
                 {
                   type: "math",
-                  tex: "\\text{물에 대한 원액의 비} = 2 : 3 \\qquad \\text{전체에 대한 원액의 비} = 2 : 5",
+                  tex: "\\begin{gathered} \\text{물에 대한 원액의 비} \\\\ = 2 : 3 \\\\[6pt] \\text{전체에 대한 원액의 비} \\\\ = 2 : 5 \\end{gathered}",
                 },
                 {
                   type: "text",
