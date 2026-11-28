@@ -10,7 +10,8 @@ import { lessonLoaders } from "@/content/lessons/registry.gen";
 import { Md } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
 import type { TutorContext } from "@/components/tutor/TutorPanel";
-import { useProgress, useProgressReady } from "@/lib/progress/store";
+import { useProgress, useProgressReady, type AttemptEvent } from "@/lib/progress/store";
+import { challengeKey } from "@/lib/review/questions";
 import { Challenges } from "./Challenges";
 import { LessonContext, type LessonCtx } from "./LessonContext";
 import { LessonHeader, Trail } from "./LessonHeader";
@@ -124,6 +125,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
     useProgress.getState().completeChallenge(id, ch.id, ch.level);
     checkMastery();
   };
+  const onAttempt = (ch: Challenge, ev: AttemptEvent) => useProgress.getState().recordAttempt(id, challengeKey(ch.id), ev);
 
   const [hookOpen, setHookOpen] = useState<boolean | null>(null);
   const showHook = hookOpen ?? stepsDone.length === 0;
@@ -202,7 +204,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                   <h2 id="ch-title" className="mb-1 text-lg font-bold text-ink">
                     도전 과제
                   </h2>
-                  <Challenges challenges={lesson.challenges} done={challengesDone} onSolve={onSolve} />
+                  <Challenges challenges={lesson.challenges} done={challengesDone} onSolve={onSolve} onAttempt={onAttempt} />
                 </section>
               )}
 

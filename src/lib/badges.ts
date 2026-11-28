@@ -5,6 +5,7 @@
 import { GRADES, STRANDS } from "@/content/curriculum";
 import type { Concept } from "@/content/types";
 import type { ProgressData } from "@/lib/progress/store";
+import { clearedCount, reviewDays } from "@/lib/review/schedule";
 
 export type BadgeIcon = "step" | "well" | "flame" | "why" | "flag" | "flask" | "chat" | "compass" | "stairs";
 
@@ -52,6 +53,9 @@ export function computeBadges(data: ProgressData, all: Concept[]): Badge[] {
   const whys = entries.reduce((n, [, p]) => n + p.whysOpened.length, 0);
   const challenges = entries.reduce((n, [, p]) => n + p.challengesDone.length, 0);
   const longest = longestStreak(data.days);
+  // 복습·오답 노트 기록은 개념 기록(concepts[id].review / .qs) 안에 있다
+  const reviewedDays = reviewDays(data.concepts).size;
+  const notesCleared = clearedCount(data.concepts);
 
   const strandsMastered = new Set(masteredIds.map((id) => byId.get(id)?.strand).filter(Boolean)).size;
 
@@ -87,6 +91,8 @@ export function computeBadges(data: ProgressData, all: Concept[]): Badge[] {
     b("streak-30", "한 달 연속", "30일 연달아 공부해요.", "flame", longest, 30),
     b("why-30", "깊이 파는 사람", "\"왜?\"를 30개 열어 봐요.", "why", whys, 30),
     b("challenge-20", "끈기 있는 탐험가", "도전 과제를 20개 풀어요.", "flag", challenges, 20),
+    b("review-7", "다시 꺼내 보는 사람", "7일 동안 복습해요(날짜가 이어지지 않아도 돼요).", "step", reviewedDays, 7),
+    b("notes-10", "오답 노트 정복", "오답 노트에서 문제 10개를 빼내요.", "flag", notesCleared, 10),
     b("lab-5", "실험가", "실험실에서 도구 5개를 만져 봐요.", "flask", data.widgetsTried.length, 5),
     b("tutor-10", "묻는 용기", "AI 튜터에게 10번 물어봐요.", "chat", data.tutorAsks, 10),
     b("all-strands", "다섯 갈래 탐험가", `${STRANDS.length}갈래에서 개념을 하나씩 익혀요.`, "compass", strandsMastered, STRANDS.length),
