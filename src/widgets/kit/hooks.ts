@@ -62,10 +62,13 @@ export function useAnimation({ onFrame, autoPlay = false, speed: speed0 = 1, dur
   const [userStarted, setUserStarted] = useState(false);
   const [speed, setSpeed] = useState(speed0);
   const tRef = useRef(0);
+  // 끝에 닿아 멈춘 뒤, effect가 정리되기 전에 남은 프레임이 한 번 더 도는 것을 막는다
+  const endedRef = useRef(false);
   const playing = wantPlay && (userStarted || !reducedMotion);
   const done = duration != null && !loop && t >= duration;
 
   const frame = useEffectEvent((dt: number) => {
+    if (endedRef.current) return;
     let nt = tRef.current + dt * speed;
     let stop = false;
     if (duration != null && nt >= duration) {
@@ -78,7 +81,10 @@ export function useAnimation({ onFrame, autoPlay = false, speed: speed0 = 1, dur
     tRef.current = nt;
     setT(nt);
     onFrame?.(dt * speed, nt);
-    if (stop) setWantPlay(false);
+    if (stop) {
+      endedRef.current = true;
+      setWantPlay(false);
+    }
   });
 
   useEffect(() => {
@@ -96,10 +102,12 @@ export function useAnimation({ onFrame, autoPlay = false, speed: speed0 = 1, dur
   }, [playing]);
 
   const seek = useCallback((nt: number) => {
+    endedRef.current = false;
     tRef.current = nt;
     setT(nt);
   }, []);
   const play = useCallback(() => {
+    endedRef.current = false;
     setUserStarted(true);
     setWantPlay(true);
     if (duration != null && !loop && tRef.current >= duration) {
@@ -109,6 +117,7 @@ export function useAnimation({ onFrame, autoPlay = false, speed: speed0 = 1, dur
   }, [duration, loop]);
   const pause = useCallback(() => setWantPlay(false), []);
   const reset = useCallback(() => {
+    endedRef.current = false;
     setWantPlay(false);
     tRef.current = 0;
     setT(0);
