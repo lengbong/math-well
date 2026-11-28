@@ -1,0 +1,74 @@
+/** 셸에서 쓰는 선 아이콘(24×24, currentColor). 외부 아이콘 세트를 쓰지 않고 직접 그렸다. */
+type P = { className?: string };
+const base = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+export const HomeIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" />
+  </svg>
+);
+
+/** 지도: 층층이 내려가는 노드와 선 */
+export const MapIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <circle cx="6" cy="5.5" r="2" />
+    <circle cx="16" cy="5.5" r="2" />
+    <circle cx="11" cy="12" r="2" />
+    <circle cx="18" cy="18.5" r="2" />
+    <circle cx="7" cy="18.5" r="2" />
+    <path d="M7 7.3 10 10.3M15 7.3 12 10.3M10 13.8 7.8 16.7M12.2 13.7 16.8 16.9" />
+  </svg>
+);
+
+export const FlaskIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M9.5 3.5h5M10.5 3.5v5.2L5.3 17.6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.7-2.9l-5.2-8.9V3.5" />
+    <path d="M7.6 14.5h8.8" />
+  </svg>
+);
+
+export const RecordIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <rect x="4" y="4" width="16" height="16" rx="3" />
+    <path d="M8.5 15.5v-3M12 15.5v-7M15.5 15.5v-5" />
+  </svg>
+);
+
+export const FlameIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M12 3.5c.6 3-2.8 4.6-2.8 8a2.8 2.8 0 0 0 1.2 2.3C9.5 12 11 10.6 12 9.5c2.6 2.4 4.5 4.3 4.5 6.6a4.5 4.5 0 0 1-9 0c0-1.2.4-2.3 1-3.2" />
+  </svg>
+);
+
+export const LevelIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M12 3.8 14.4 8.7l5.4.8-3.9 3.8.9 5.4L12 16.2l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z" />
+  </svg>
+);
+
+export const ArrowRightIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
+export const CloseIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
+
+export const SearchIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base} className={className}>
+    <circle cx="11" cy="11" r="6" />
+    <path d="m20 20-4.5-4.5" />
+  </svg>
+);

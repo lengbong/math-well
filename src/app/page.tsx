@@ -1,3 +1,9 @@
+import { HomeView } from "@/components/shell/home/HomeView";
+
 export default function Home() {
-  return <main className="p-8">수학우물</main>;
+  return (
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-4 pb-12 sm:px-6">
+      <HomeView />
+    </main>
+  );
 }
