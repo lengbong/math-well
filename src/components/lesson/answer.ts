@@ -1,5 +1,5 @@
 /**
- * 숫자 답 해석. "3/4", "1 1/2"(대분수), "0.75", "-2", "1,200", "75%"(단위 붙여 써도 됨)를 숫자로 읽는다.
+ * 숫자 답 해석. "3/4", "1 1/2"(대분수), "0.75", "-2", "1,200", "75%"(단위 붙여 써도 됨), "+5", "(-3)"를 숫자로 읽는다.
  * 읽을 수 없으면 null.
  */
 export function parseNumeric(raw: string, unit?: string): number | null {
@@ -8,6 +8,10 @@ export function parseNumeric(raw: string, unit?: string): number | null {
     const u = unit.trim();
     if (u && s.endsWith(u)) s = s.slice(0, -u.length).trim();
   }
+  // 바깥 괄호 "(-3)"와 양의 부호 "+5"도 받는다
+  const paren = s.match(/^\((.+)\)$/);
+  if (paren) s = paren[1].trim();
+  if (s.startsWith("+")) s = s.slice(1).trim();
   if (!s) return null;
   // 대분수: "1 1/2", "-2 3/4"
   let m = s.match(/^(-?)(\d+) (\d+)\s*\/\s*(\d+)$/);
