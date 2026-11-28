@@ -1,0 +1,366 @@
+/**
+ * 층별로 나타낸 모양(초6). 위젯: StackBlockBuilder(층마다 색, 층 골라 보기, 층별 모양·수 쓰기).
+ */
+import type { Lesson } from "@/content/types";
+import type { StackBlockState } from "@/widgets/StackBlockBuilder";
+
+const st = (s: unknown): StackBlockState | null => (s && typeof s === "object" && "heights" in s && "count" in s ? (s as StackBlockState) : null);
+
+const SQUARE_2 = [
+  [0, 0, 0],
+  [2, 2, 0],
+  [2, 2, 0],
+];
+
+const lesson: Lesson = {
+  conceptId: "e6-layer-views",
+
+  hook: {
+    title: "백화점 층별 안내도",
+    md: `백화점 입구에는 **층별 안내도**가 있어요. 1층은 화장품, 2층은 옷, 3층은 식당… 건물을 층마다 잘라 위에서 본 그림이라서, 밖에서는 안 보이는 안쪽까지 한눈에 알 수 있어요.
+
+쌓기나무 모양도 이렇게 층마다 잘라서 나타낼 수 있어요. 아래에서 층을 하나씩 골라 보세요. 숨어 있던 쌓기나무가 보이나요?`,
+    widget: {
+      widget: "StackBlockBuilder",
+      params: {
+        lock: true,
+        colorByLayer: true,
+        layerFocus: true,
+        showCount: false,
+        views: ["layers"],
+        heights: [
+          [1, 2, 1],
+          [0, 3, 1],
+          [0, 1, 2],
+        ],
+      },
+    },
+  },
+
+  steps: [
+    {
+      id: "slice-layers",
+      title: "층마다 잘라 위에서 보기",
+      blocks: [
+        {
+          type: "text",
+          md: "'층 골라 보기'에서 1층, 2층, 3층을 차례로 눌러 보세요. 고른 층만 진하게 보이고, 아래에는 그 층을 **위에서 본 모양**이 그려져 있어요.",
+        },
+        {
+          type: "widget",
+          widget: "StackBlockBuilder",
+          params: {
+            lock: true,
+            colorByLayer: true,
+            layerFocus: true,
+            showCount: false,
+            views: ["layers"],
+            heights: [
+              [1, 2, 1],
+              [0, 3, 1],
+              [0, 1, 2],
+            ],
+          },
+          caption: "1층 모양, 2층 모양, 3층 모양의 칸을 각각 세어 보세요.",
+        },
+        {
+          type: "check",
+          question: {
+            kind: "numeric",
+            prompt: "위 모양을 만드는 데 쓴 쌓기나무는 모두 몇 개일까요?",
+            answer: 11,
+            unit: "개",
+            hints: ["층별 모양에서 칠해진 칸 하나가 쌓기나무 하나예요.", "1층, 2층, 3층의 칸 수를 더해요."],
+            explain: "1층 7개, 2층 3개, 3층 1개이니 $7 + 3 + 1 = 11$(개)예요. 층별 모양은 칸을 세기만 하면 되니 숨은 쌓기나무를 놓치지 않아요.",
+          },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          md: "**층별로 나타낸 모양**: 쌓기나무를 1층, 2층, 3층… 층마다 따로 위에서 본 모양으로 그린 것. 칸의 수를 모두 더하면 쌓기나무의 수예요.",
+        },
+      ],
+    },
+    {
+      id: "build-from-layers",
+      title: "층별 모양으로 쌓기",
+      blocks: [
+        {
+          type: "text",
+          md: "층별 모양만 보고 쌓기나무를 쌓아 보세요. 1층을 먼저 깔고, 2층·3층을 그 위에 얹어요.",
+        },
+        {
+          type: "check",
+          question: {
+            kind: "puzzle",
+            prompt: "목표의 층별 모양과 똑같이 쌓아 보세요.",
+            widget: "StackBlockBuilder",
+            params: {
+              colorByLayer: true,
+              views: ["layers"],
+              target: [
+                [2, 1, 0],
+                [1, 3, 0],
+                [1, 0, 0],
+              ],
+              targetViews: ["layers"],
+            },
+            goal: (s) => !!st(s)?.allMatch,
+            hints: ["1층 모양대로 바닥을 먼저 깔아요.", "2층 모양의 칸은 1층의 어느 칸 바로 위인지 자리를 맞춰 보세요."],
+            explain: "1층 5개, 2층 2개, 3층 1개로 모두 8개예요. 층별 모양을 따라 쌓으면 모양이 딱 하나로 정해져요.",
+          },
+        },
+        {
+          type: "callout",
+          tone: "warn",
+          md: "2층 모양을 그릴 때 칸의 **자리**를 1층과 맞춰야 해요. 2층 칸을 아무 데나 그리면, 1층에 쌓기나무가 없는 곳 위에 떠 있는 모양이 되어 쌓을 수 없어요.",
+        },
+      ],
+    },
+    {
+      id: "numbers",
+      title: "위에서 본 모양에 수 쓰기",
+      blocks: [
+        {
+          type: "text",
+          md: "또 다른 방법도 있어요. 위에서 본 모양의 칸마다 그 자리에 쌓인 **쌓기나무의 수**를 써 넣는 거예요. 쌓아 보며 수와 층별 모양이 함께 어떻게 바뀌는지 보세요.",
+        },
+        {
+          type: "widget",
+          widget: "StackBlockBuilder",
+          params: {
+            colorByLayer: true,
+            views: ["numbers", "layers"],
+            pad: false,
+            heights: [
+              [1, 0, 0],
+              [2, 1, 0],
+              [3, 2, 1],
+            ],
+          },
+          caption: "수가 2 이상인 칸은 층별 모양 중 어디에 나타나나요?",
+        },
+        {
+          type: "check",
+          question: {
+            kind: "numeric",
+            prompt: "위에서 본 모양의 칸에 3, 2, 1, 1, 2가 쓰여 있어요. 2층에 있는 쌓기나무는 몇 개일까요?",
+            answer: 3,
+            unit: "개",
+            hints: ["수가 2 이상인 자리에는 2층 쌓기나무가 있어요."],
+            explain: "2층에 쌓기나무가 있으려면 그 자리에 2개 이상 쌓여야 해요. 3, 2, 2가 쓰인 세 자리이니 **3개**예요. 3층에는 3이 쓰인 한 자리뿐이에요.",
+          },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          md: "수 쓰기와 층별 모양은 같은 정보를 다르게 나타낸 거예요. 수가 2 이상인 칸이 2층 모양, 3 이상인 칸이 3층 모양이 돼요. 수를 모두 더하면 쌓기나무의 수예요.",
+        },
+      ],
+    },
+    {
+      id: "why-layers",
+      title: "세 그림으로 모자랄 때",
+      blocks: [
+        {
+          type: "text",
+          md: "앞에서 위·앞·옆 세 그림이 같아도 쌓기나무의 수가 달라지는 경우를 보았어요. 아래 목표를 서로 다른 두 가지 방법으로 만들어 보고, **층별 모양**을 비교해 보세요.",
+        },
+        {
+          type: "widget",
+          widget: "StackBlockBuilder",
+          params: { colorByLayer: true, views: ["layers"], target: SQUARE_2 },
+          caption: "세 그림은 똑같은데 층별 모양도 같을까요?",
+        },
+        {
+          type: "check",
+          question: {
+            kind: "choice",
+            prompt: "쌓기나무 모양을 **하나로 정확하게** 나타내는 방법은 무엇일까요?",
+            choices: ["앞에서 본 모양 하나", "위에서 본 모양 하나", "층별로 나타낸 모양", "위·앞·옆에서 본 모양이면 언제나 충분해요"],
+            answer: 2,
+            hints: ["세 그림이 같아도 6개, 7개, 8개로 다르게 만들 수 있었어요. 층별 모양은 그때도 같았나요?"],
+            explain:
+              "층별로 나타낸 모양은 층마다 어느 자리에 쌓기나무가 있는지 모두 알려 주니 모양이 **하나로** 정해져요. 위·앞·옆 세 그림으로는 가려진 자리를 알 수 없을 때가 있어요.",
+          },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          md: "보이지 않는 안쪽까지 빠짐없이 나타내려면 **층별로 나타낸 모양**이나 **위에서 본 모양에 수 쓰기**를 써요.",
+        },
+      ],
+    },
+  ],
+
+  whys: [
+    {
+      id: "why-inside-layer1",
+      question: "왜 2층 모양은 언제나 1층 모양 안에 들어가요?",
+      answer: [
+        {
+          type: "text",
+          md: "쌓기나무는 공중에 뜰 수 없어요. 2층 쌓기나무는 반드시 1층 쌓기나무 **바로 위**에 있어야 해요. 그래서 2층 모양에 칠해진 칸은 1층 모양에서도 꼭 칠해져 있어요. 3층과 2층도 마찬가지예요.",
+        },
+      ],
+      children: [
+        {
+          id: "why-check-layers",
+          question: "그럼 층별 모양이 틀렸는지 알아볼 수 있어요?",
+          answer: [
+            {
+              type: "text",
+              md: "네. 위층 모양의 칸 가운데 아래층에서 비어 있는 칸이 하나라도 있으면, 쌓을 수 없는 잘못된 층별 모양이에요. 또 1층 모양은 늘 위에서 본 모양과 같아야 해요.",
+            },
+          ],
+          leadsTo: "e6-solid-views",
+        },
+      ],
+    },
+    {
+      id: "why-exact",
+      question: "왜 층별 모양은 개수가 하나로 정해져요?",
+      answer: [
+        {
+          type: "text",
+          md: "위·앞·옆 그림은 가려진 쌓기나무를 보여 주지 못했어요. 층별 모양은 층마다 잘라서 **모든 자리**를 위에서 내려다본 거라, 가려지는 쌓기나무가 하나도 없어요. 그래서 칸을 세면 정확한 개수가 나와요.",
+        },
+      ],
+      children: [
+        {
+          id: "why-views-from-layers",
+          question: "층별 모양으로 앞에서 본 모양도 알 수 있어요?",
+          answer: [
+            {
+              type: "text",
+              md: "알 수 있어요. 모양이 하나로 정해졌으니 어느 방향에서 본 모양이든 그릴 수 있어요. 앞에서 본 모양은 줄마다 칠해진 칸이 있는 가장 높은 층을 찾으면 돼요. 거꾸로, 앞에서 본 모양만으로는 층별 모양을 알 수 없어요.",
+            },
+          ],
+          leadsTo: "e6-solid-views",
+        },
+      ],
+    },
+    {
+      id: "why-many-ways",
+      question: "왜 나타내는 방법이 여러 가지예요?",
+      answer: [
+        {
+          type: "text",
+          md: "쓰임새가 달라서예요. 위·앞·옆 그림은 실제로 보이는 모습이라 상상하기 쉽고, 층별 모양은 층마다 확인하며 쌓기 좋고, 수 쓰기는 그림 하나로 간단해서 개수를 세기 편해요.",
+        },
+        {
+          type: "callout",
+          tone: "story",
+          md: "건물 설계도에도 층마다 그린 '층 평면도'가 있어요. 2층 벽은 1층 벽 위에 있어야 하니, 층 평면도를 겹쳐 보며 무게를 잘 받치는지 확인해요.",
+        },
+      ],
+      children: [
+        {
+          id: "why-numbers-same",
+          question: "수 쓰기와 층별 모양은 어떻게 바꿔요?",
+          answer: [
+            {
+              type: "text",
+              md: "수 쓰기에서 1 이상인 칸이 1층, 2 이상인 칸이 2층, 3 이상인 칸이 3층 모양이에요. 거꾸로 층별 모양에서 한 자리가 몇 개의 층에 칠해져 있는지 세면 그 칸에 쓸 수가 돼요.",
+            },
+          ],
+        },
+      ],
+    },
+  ],
+
+  challenges: [
+    {
+      id: "sum-layers",
+      title: "층별로 세기",
+      level: 1,
+      question: {
+        kind: "numeric",
+        prompt: "층별로 나타낸 모양에서 1층은 6칸, 2층은 3칸, 3층은 1칸이 칠해져 있어요. 쌓기나무는 모두 몇 개일까요?",
+        answer: 10,
+        unit: "개",
+        hints: ["칠해진 칸 하나가 쌓기나무 하나예요."],
+        explain: "$6 + 3 + 1 = 10$(개)예요.",
+      },
+    },
+    {
+      id: "layer2-rule",
+      title: "2층 칸 아래에는",
+      level: 1,
+      question: {
+        kind: "choice",
+        prompt: "2층 모양에서 칠해진 칸은 1층 모양에서 어떻게 되어 있어야 할까요?",
+        choices: ["반드시 칠해져 있어요", "반드시 비어 있어요", "칠해져 있어도, 비어 있어도 괜찮아요", "3층에서도 꼭 칠해져 있어요"],
+        answer: 0,
+        hints: ["2층 쌓기나무는 무엇 위에 놓여 있을까요?"],
+        explain: "2층 쌓기나무는 반드시 1층 쌓기나무 위에 있어야 하니, 1층 모양에서도 그 칸은 **반드시 칠해져** 있어요.",
+      },
+    },
+    {
+      id: "build-twelve",
+      title: "층별 모양대로 쌓기",
+      level: 2,
+      question: {
+        kind: "puzzle",
+        prompt: "목표의 층별 모양과 똑같이 쌓아 보세요.",
+        widget: "StackBlockBuilder",
+        params: {
+          colorByLayer: true,
+          views: ["layers"],
+          target: [
+            [1, 1, 1],
+            [2, 0, 1],
+            [3, 2, 1],
+          ],
+          targetViews: ["layers"],
+        },
+        goal: (s) => !!st(s)?.allMatch,
+        hints: ["1층은 가운데 한 칸만 비어 있어요.", "3층 칸은 2층 칸 위, 2층 칸은 1층 칸 위에 있어요."],
+        explain: "1층 8개, 2층 3개, 3층 1개로 모두 12개예요.",
+      },
+    },
+    {
+      id: "draw-layer2",
+      title: "2층 모양 그리기",
+      level: 2,
+      question: {
+        kind: "puzzle",
+        prompt: "아래 쌓기나무 모양의 **2층 모양**을 그려 보세요. 돌려 보면 숨은 쌓기나무도 보여요.",
+        widget: "StackBlockBuilder",
+        params: {
+          lock: true,
+          views: [],
+          sketch: "layer2",
+          heights: [
+            [1, 2, 1],
+            [2, 3, 1],
+            [1, 1, 2],
+          ],
+        },
+        goal: (s) => !!st(s)?.sketchOk,
+        hints: ["위에서 내려다볼 때, 2개 이상 쌓인 자리를 찾아요.", "그림판은 위에서 본 칸과 같아요. 아래쪽이 앞이에요."],
+        explain: "2개 이상 쌓인 자리는 뒷줄 가운데, 가운데 줄 왼쪽과 가운데, 앞줄 오른쪽 이렇게 4자리예요. 이 4칸이 2층 모양이에요.",
+      },
+    },
+    {
+      id: "views-and-layer2",
+      title: "세 그림과 2층의 개수",
+      level: 3,
+      question: {
+        kind: "puzzle",
+        prompt: "위·앞·옆에서 본 모양이 목표와 같고, **2층에 쌓기나무가 3개** 있도록 쌓아 보세요.",
+        widget: "StackBlockBuilder",
+        params: { colorByLayer: true, views: ["layers"], target: SQUARE_2 },
+        goal: (s) => {
+          const m = st(s);
+          return !!m && m.allMatch && m.layerCounts[1] === 3;
+        },
+        hints: ["1층은 위 모양대로 4자리를 모두 깔아요.", "2층에 3개를 얹어도 앞에서 본 두 줄과 옆에서 본 두 줄이 모두 2층인지 확인해요."],
+        explain:
+          "1층 4개 위에 2층을 네 자리 가운데 아무 세 자리에 얹으면 돼요. 어느 세 자리를 골라도 앞의 두 줄과 옆의 두 줄이 모두 2층이 되거든요. 쌓기나무는 모두 7개예요. 세 그림은 같아도 층별 모양은 여러 가지일 수 있어요.",
+      },
+    },
+  ],
+};
+
+export default lesson;
