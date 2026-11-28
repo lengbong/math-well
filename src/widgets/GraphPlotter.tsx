@@ -216,7 +216,7 @@ export default function GraphPlotter({ params, onState }: WidgetProps<Params, St
         <DragPoint
           x={hx}
           y={clamp(aHandleY, yMin, yMax)}
-          label={mode === "linear" ? "기울기 손잡이" : "모양 손잡이"}
+          label={mode === "linear" ? (b === 0 && lk("b") ? "a 손잡이" : "기울기 손잡이") : "모양 손잡이"}
           tone="function"
           constrain={onVertical(hx)}
           clampToStage={false}
