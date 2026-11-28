@@ -1,5 +1,5 @@
-:HL["/math-well/_next/static/chunks/0zl2f28x77w0x.css","style"]
+:HL["/math-well/_next/static/chunks/3wsa0defsvr-d.css","style"]
 :HC["/",""]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"lab","h":96,"c":"$Q2"}]]
-0:{"b":"4X60oRjL18LqnSl8bRBsu","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"bkYQfEOIaT2P_OO-PWXL8","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
