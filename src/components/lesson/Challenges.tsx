@@ -36,7 +36,7 @@ export function Challenges({
           const isDone = done.includes(ch.id);
           const isOpen = open === ch.id;
           return (
-            <li key={ch.id} className={`rounded-card border bg-surface ${isDone ? "border-good" : "border-line"}`}>
+            <li key={ch.id} className={`min-w-0 rounded-card border bg-surface ${isDone ? "border-good" : "border-line"}`}>
               <button
                 type="button"
                 aria-expanded={isOpen}
