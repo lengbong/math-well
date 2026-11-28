@@ -19,15 +19,17 @@ AI 튜터는 아직 연결 전입니다. 연결하지 않아도 나머지는 모
 
 ## 배포 (GitHub Pages)
 
-`main`에 올리면 `.github/workflows/deploy.yml`(내용은 `docs/deploy-workflow.yml`)이 정적 사이트(`out/`)를 만들어 배포합니다. 주소는 `https://<사용자>.github.io/math-well/`입니다.
+주소: **https://lengbong.github.io/math-well/** (예: `.../math-well/map/`, `.../math-well/concept/e6-ratio/`)
 
-처음 한 번만: 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 바꿉니다.
-
-로컬에서 배포본과 똑같이 만들어 보려면:
+korean_history처럼 브랜치에 올린 정적 파일을 그대로 보여 주는 방식입니다. 빌드 결과(`out/`)만 `gh-pages` 브랜치에 올립니다.
 
 ```bash
-NEXT_PUBLIC_BASE_PATH=/math-well npm run build
+./scripts/publish-pages.sh
 ```
+
+처음 한 번만: 저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `gh-pages` / `(root)` → Save**.
+
+자동 배포를 원하면 `docs/deploy-workflow.yml`을 `.github/workflows/deploy.yml`로 넣고 Source를 GitHub Actions로 바꾸면 됩니다(선택).
 
 ## 검사
 
