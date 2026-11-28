@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 수학우물
 
-## Getting Started
+만지고, 보고, 끝까지 파고드는 수학. 초등 6학년부터 고등학교 3학년까지 쓰는 수학 학습 웹 서비스입니다.
 
-First, run the development server:
+- **개념 지도**: 초6~고3 개념 210개가 선수 관계로 이어져 있습니다.
+- **레슨**: 도입 이야기 → 직접 만지는 위젯으로 단계별 탐구 → "왜?" 파고들기 → 도전 과제. 현재 초6·중1 62개.
+- **실험실**: 모든 위젯을 자유롭게 만져 봅니다.
+- **AI 튜터**: 준비된 설명으로 풀리지 않는 질문을 Claude에게 묻습니다(API 키 필요).
+- **내 기록**: 레벨, 연속 학습일, 배지. 기록은 브라우저에만 저장됩니다.
+
+## 실행
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+AI 튜터를 쓰려면 `.env.example`을 `.env.local`로 복사하고 `ANTHROPIC_API_KEY`를 넣습니다. 키가 없어도 나머지는 동작합니다. 자세한 내용은 `docs/TUTOR.md`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 검사
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run typecheck
+npm run lint
+npm run validate
+npm run build
+```
 
-## Learn More
+## 문서
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `docs/DESIGN.md` — 설계 원칙, 화면 구조, 콘텐츠 모델, 코드 규칙
+- `docs/AUTHORING.md` — 레슨과 위젯을 쓰는 방법
+- `docs/CURRICULUM.md` — 학년별 단원과 개념 대응, 불확실한 판단
+- `docs/TUTOR.md` — AI 튜터 설정과 한계

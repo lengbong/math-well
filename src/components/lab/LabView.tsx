@@ -40,6 +40,17 @@ export function LabView() {
     };
   }, []);
 
+  // 주소의 #위젯이름이 바뀌면 그 위젯을 연다
+  useEffect(() => {
+    if (!items) return;
+    const onHash = () => {
+      const hit = items.find((x) => x.name === decodeURIComponent(location.hash.slice(1)));
+      if (hit) setOpen(hit);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [items]);
+
   useEffect(() => {
     if (open && ready) useProgress.getState().tryWidget(open.name);
   }, [open, ready]);
