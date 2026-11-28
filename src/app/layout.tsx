@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ProfileGate } from "@/components/profile/ProfileGate";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { TabBar, TabBarSpacer } from "@/components/shell/TabBar";
 import "./globals.css";
@@ -23,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SiteHeader />
         <div id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
-          {children}
+          <ProfileGate>{children}</ProfileGate>
         </div>
         <TabBarSpacer />
         <TabBar />

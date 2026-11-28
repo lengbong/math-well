@@ -2,8 +2,8 @@
  * 홈의 "이어서 하기"·"오늘의 추천"과 지도의 노드 상태를 기록에서 계산한다.
  * 모두 순수 함수다(React·저장소에 의존하지 않음). 개념이 수백 개여도 O(N) 안팎으로 끝난다.
  */
-import { gradeIndex } from "@/content/curriculum";
-import type { Concept } from "@/content/types";
+import { GRADES, gradeIndex } from "@/content/curriculum";
+import type { Concept, GradeId } from "@/content/types";
 import type { ConceptProgress } from "@/lib/progress/store";
 
 /** 지도·카드에 보이는 개념 상태 */
@@ -66,14 +66,17 @@ export function recommend(
   all: Concept[],
   concepts: Record<string, ConceptProgress>,
   ready: ReadonlySet<string>,
-  opts: { limit?: number; exclude?: string[] } = {},
+  opts: { limit?: number; exclude?: string[]; /** 아이 학년: 그보다 아래 학년 개념은 아는 것으로 보고 추천하지 않는다(손댄 것은 예외) */ grade?: GradeId } = {},
 ): Recommendation[] {
   const limit = opts.limit ?? 3;
   const exclude = new Set(opts.exclude ?? []);
   const known = new Set(all.map((c) => c.id));
   const unlocks = new Map<string, number>();
   for (const c of all) for (const p of c.prereqs) unlocks.set(p, (unlocks.get(p) ?? 0) + 1);
-  const mastered = (id: string) => !!concepts[id]?.mastered;
+  const gradeOfId = new Map(all.map((c) => [c.id, c.grade]));
+  const floor = opts.grade ? gradeIndex(opts.grade) : 0;
+  const below = (id: string) => gradeIndex(gradeOfId.get(id) ?? "e6") < floor;
+  const mastered = (id: string) => !!concepts[id]?.mastered || (below(id) && !concepts[id]);
 
   const open: { c: Concept; missing: number }[] = [];
   for (const c of all) {
@@ -110,8 +113,12 @@ export function recommend(
 }
 
 /** 처음 온 아이가 시작할 개념: 초6에서 레슨이 준비된, 뿌리가 가장 얕은 개념 */
-export function startingConcept(all: Concept[], ready: ReadonlySet<string>): Concept | null {
-  const e6 = all.filter((c) => c.grade === "e6" && ready.has(c.id));
-  if (!e6.length) return null;
-  return e6.find((c) => c.prereqs.length === 0) ?? e6[0];
+export function startingConcept(all: Concept[], ready: ReadonlySet<string>, grade: GradeId = "e6"): Concept | null {
+  // 그 학년 레슨이 아직 없으면, 레슨이 있는 가장 가까운 아래 학년에서 시작한다
+  for (let i = gradeIndex(grade); i >= 0; i--) {
+    const g = GRADES[i].id;
+    const first = all.find((c) => c.grade === g && ready.has(c.id));
+    if (first) return first;
+  }
+  return all.find((c) => ready.has(c.id)) ?? null;
 }

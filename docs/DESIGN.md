@@ -71,7 +71,14 @@
 
 ## 7. 성장 기록
 
-`src/lib/progress/store.ts`(zustand + localStorage). 서버 없음. `exportData/importData`가 나중의 계정 동기화 경계.
+`src/lib/progress/store.ts`(zustand + localStorage). 서버 없음.
+
+**프로필(여러 아이)**: `src/lib/progress/profiles.ts`. 한 PC를 형제가 번갈아 쓴다.
+- 프로필 목록 `mathwell:profiles`, 아이마다 기록 `mathwell:progress:<id>`, 튜터 대화 `mathwell:tutor:<id>:<개념 id>`.
+- 앱을 열면 `ProfileGate`가 프로필을 읽는다. 프로필이 없거나, 둘 이상인데 이 탭에서 아직 안 골랐으면 "누가 공부하나요?"를 보여 준다(탭마다 sessionStorage).
+- 쓰던 중 바꾸기는 새로 고침으로 처리한다(화면에 남은 상태가 섞이지 않게).
+- 아이마다 학년을 정한다. 홈의 시작점과 추천은 그 학년부터(아래 학년 개념은 아는 것으로 본다. 파고들기로는 언제든 내려간다).
+- 기록 의존 UI는 `useProgressReady()`(= 프로필을 골라 기록을 읽음)가 true일 때만 그린다. `exportData/importData`가 나중의 계정 동기화 경계.
 
 - XP: 단계 5, 확인 문제 5, 왜? 열기 2, 도전 10/20/30, 익힘 50.
 - 레벨, 연속 학습일은 기록에서 계산한다(`levelOf`, `streakOf`).

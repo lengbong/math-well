@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV, isActive } from "./nav";
+import { ProfileSwitcher } from "@/components/profile/ProfileSwitcher";
 import { ProgressChips } from "./ProgressChips";
 import { WellMark } from "./WellMark";
 
@@ -36,8 +37,9 @@ export function SiteHeader() {
             })}
           </ul>
         </nav>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
           <ProgressChips />
+          <ProfileSwitcher />
         </div>
       </div>
     </header>

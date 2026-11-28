@@ -1,10 +1,10 @@
 "use client";
 /**
  * 학습 기록 저장소. v1은 브라우저(localStorage)에만 저장한다.
+ * 기록은 프로필(아이)마다 따로 `mathwell:progress:<프로필 id>`에 둔다. 어느 칸을 쓸지는 profiles.ts가 정한다.
  * 나중에 계정 동기화를 붙일 때는 ProgressData를 그대로 서버에 올리면 된다
  * (exportData / importData가 그 경계다).
  */
-import { useEffect, useState } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -56,7 +56,7 @@ const today = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
-const empty = (): ProgressData => ({ version: 1, concepts: {}, xp: 0, days: {}, widgetsTried: [], tutorAsks: 0 });
+export const emptyProgress = (): ProgressData => ({ version: 1, concepts: {}, xp: 0, days: {}, widgetsTried: [], tutorAsks: 0 });
 const blank = (): ConceptProgress => {
   const t = new Date().toISOString();
   return { stepsDone: [], checksDone: [], challengesDone: [], whysOpened: [], mastered: false, firstVisited: t, lastVisited: t };
@@ -86,7 +86,7 @@ export const useProgress = create<State>()(
         });
 
       return {
-        ...empty(),
+        ...emptyProgress(),
         visit: (id) =>
           set((s) => ({
             concepts: { ...s.concepts, [id]: { ...(s.concepts[id] ?? blank()), lastVisited: new Date().toISOString() } },
@@ -114,23 +114,18 @@ export const useProgress = create<State>()(
         },
         importData: (data) => {
           if (data?.version !== 1 || typeof data.concepts !== "object") throw new Error("알 수 없는 기록 형식이에요");
-          set({ ...empty(), ...data });
+          set({ ...emptyProgress(), ...data });
         },
-        reset: () => set(empty()),
+        reset: () => set(emptyProgress()),
       };
     },
-    { name: "mathwell:progress", version: 1, skipHydration: true },
+    // 이름은 프로필을 고를 때 profiles.ts가 바꾼다. 고르기 전에는 아무 칸도 건드리지 않는다.
+    { name: "mathwell:progress:_none", version: 1, skipHydration: true },
   ),
 );
 
-/** localStorage에서 기록을 읽어 왔는지. false인 동안은 기록에 의존하는 UI를 비워 둔다(SSR 불일치 방지). */
-export function useProgressReady() {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    Promise.resolve(useProgress.persist.rehydrate()).then(() => setReady(true));
-  }, []);
-  return ready;
-}
+/** 프로필을 고르고 그 아이의 기록을 읽어 왔는지. false인 동안은 기록에 의존하는 UI를 비워 둔다. */
+export { useProgressReady } from "./profiles";
 
 /* ───────── 파생 값 ───────── */
 

@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { useProgress, type ProgressData } from "@/lib/progress/store";
+import { useProfiles } from "@/lib/progress/profiles";
 
 type Msg = { tone: "good" | "bad"; text: string } | null;
 
@@ -37,7 +38,7 @@ export function DataTools() {
     const a = document.createElement("a");
     const d = new Date();
     a.href = url;
-    a.download = `mathwell-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.json`;
+    a.download = `mathwell-${useProfiles.getState().profiles.find((x) => x.id === useProfiles.getState().activeId)?.name ?? "기록"}-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setMsg({ tone: "good", text: "기록 파일을 내려받았어요. 다른 기기에서 \"가져오기\"로 불러올 수 있어요." });

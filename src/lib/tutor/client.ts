@@ -3,6 +3,7 @@
  * 사이트는 GitHub Pages(정적 파일)라 서버 경로가 없다. 튜터 주소는 빌드 때 NEXT_PUBLIC_TUTOR_URL로 받고,
  * 없으면 "아직 연결되지 않음"으로 처리해 나머지 기능은 그대로 쓴다.
  */
+import { tutorKey, useProfiles } from "@/lib/progress/profiles";
 import {
   STREAM_SIGNAL,
   TUTOR_LIMITS,
@@ -15,7 +16,7 @@ import {
 
 /** 개념별로 남겨 두는 최대 메시지 수(오래된 것부터 버린다) */
 export const STORED_MESSAGES = 40;
-const key = (conceptId: string) => `mathwell:tutor:${conceptId}`;
+const key = (conceptId: string) => tutorKey(useProfiles.getState().activeId ?? "_", conceptId);
 
 interface Stored {
   v: 1;

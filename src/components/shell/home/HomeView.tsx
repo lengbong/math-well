@@ -7,6 +7,7 @@ import { READY_IDS } from "@/content/lessons/registry.gen";
 import type { StrandId } from "@/content/types";
 import { Md } from "@/components/common/Md";
 import { STRAND_CLASS, nodeClass } from "@/components/map/strandStyle";
+import { useActiveProfile } from "@/lib/progress/profiles";
 import { levelOf, streakOf, useProgress, useProgressReady } from "@/lib/progress/store";
 import { NODE_STATE_LABEL, continueTarget, nodeStateOf, recommend, startingConcept } from "@/lib/recommend";
 import { ArrowRightIcon, FlameIcon } from "../icons";
@@ -38,7 +39,8 @@ export function HomeView() {
 /* ───────── 처음 온 아이 ───────── */
 
 function Welcome() {
-  const start = startingConcept(CONCEPTS, READY);
+  const profile = useActiveProfile();
+  const start = startingConcept(CONCEPTS, READY, profile?.grade);
   const firstE6 = CONCEPTS.find((c) => c.grade === "e6");
   const startHref = start ? `/concept/${start.id}` : firstE6 ? `/map?c=${firstE6.id}` : "/map";
   return (
@@ -62,7 +64,7 @@ function Welcome() {
               href={startHref}
               className="flex h-12 items-center gap-2 rounded-xl bg-brand px-6 font-semibold text-white shadow-card hover:bg-brand-deep"
             >
-              초6부터 시작하기
+              {start ? `${gradeOf(start.grade).short}부터 시작하기` : "시작하기"}
               <ArrowRightIcon />
             </Link>
             <Link
@@ -110,10 +112,13 @@ function Returning({
   xp: number;
   days: Record<string, number>;
 }) {
+  const profile = useActiveProfile();
+  const name = profile?.name;
+  const grade = profile?.grade;
   const cont = continueTarget(CONCEPTS, concepts);
   const recs = useMemo(
-    () => recommend(CONCEPTS, concepts, READY, { limit: 3, exclude: cont ? [cont.concept.id] : [] }),
-    [concepts, cont],
+    () => recommend(CONCEPTS, concepts, READY, { limit: 3, exclude: cont ? [cont.concept.id] : [], grade }),
+    [concepts, cont, grade],
   );
   const { level, into, span } = levelOf(xp);
   const streak = streakOf(days);
@@ -129,7 +134,7 @@ function Returning({
       <section className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
         <div className="flex flex-col gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-ink">다시 만나서 반가워요</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-ink">{name ? `${name}, 다시 만나서 반가워요` : "다시 만나서 반가워요"}</h1>
             <p className="mt-1 text-sm text-ink-soft">
               {didToday
                 ? "오늘도 한 걸음 내려갔어요. 조금 더 파 볼까요?"

@@ -10,11 +10,14 @@ import { computeBadges, longestStreak } from "@/lib/badges";
 import { levelOf, streakOf, useProgress, useProgressReady } from "@/lib/progress/store";
 import { BadgeGlyph } from "./BadgeGlyph";
 import { DataTools } from "./DataTools";
+import { ProfileManager } from "@/components/profile/ProfileManager";
+import { useActiveProfile } from "@/lib/progress/profiles";
 import { Heatmap } from "./Heatmap";
 
 const card = "rounded-card border border-line bg-surface p-5";
 
 export function MeView() {
+  const name = useActiveProfile()?.name;
   const ready = useProgressReady();
   const concepts = useProgress((s) => s.concepts);
   const xp = useProgress((s) => s.xp);
@@ -171,8 +174,10 @@ export function MeView() {
         </ul>
       </section>
 
+      <ProfileManager />
+
       <section className={card} aria-labelledby="data-h">
-        <h2 id="data-h" className="mb-2 font-bold text-ink">기록 관리</h2>
+        <h2 id="data-h" className="mb-2 font-bold text-ink">기록 관리{name ? ` · ${name}` : ""}</h2>
         <DataTools />
       </section>
 
