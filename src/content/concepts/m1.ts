@@ -1,8 +1,133 @@
-import type { Concept } from "../types";
+import type { Concept, StrandId } from "../types";
 
-// 씨앗 데이터(개념 그래프 작업에서 전체로 교체된다). 아래 id는 유지한다.
+// 중학교 1학년(2022 개정)
+const c = (
+  id: string,
+  title: string,
+  strand: StrandId,
+  unit: string,
+  prereqs: string[],
+  summary: string,
+  why: string,
+): Concept => ({ id, title, grade: "m1", strand, unit, summary, prereqs, why });
+
 export const concepts: Concept[] = [
-  { id: "m1-integers", title: "정수와 유리수", grade: "m1", strand: "number", unit: "정수와 유리수", summary: "0보다 작은 수까지 수직선을 넓혀요.", prereqs: ["e6-fraction-division"] },
-  { id: "m1-linear-equation", title: "일차방정식", grade: "m1", strand: "algebra", unit: "일차방정식", summary: "양쪽이 같다는 저울을 유지하면서 모르는 수를 찾아요.", prereqs: ["m1-integers", "e6-proportion"] },
-  { id: "m1-coordinate-plane", title: "좌표평면과 그래프", grade: "m1", strand: "function", unit: "좌표평면과 그래프", summary: "두 수의 짝으로 평면 위의 위치를 나타내요.", prereqs: ["m1-integers"] },
+  /* 소인수분해 */
+  c("m1-prime-composite", "소수와 합성수", "number", "소인수분해", ["e6-divisors-multiples"],
+    "약수가 1과 자기 자신뿐인 수(소수)와 그렇지 않은 수(합성수)를 나눠 봐요.",
+    "소수는 모든 자연수를 만드는 벽돌이고, 인터넷 암호도 큰 소수를 이용해요."),
+  c("m1-prime-factorization", "소인수분해", "number", "소인수분해", ["m1-prime-composite"],
+    "자연수를 소수들의 곱으로 쪼개고 거듭제곱으로 간단히 나타내요.",
+    "수를 벽돌 단위까지 분해하면 약수의 개수나 제곱수 여부가 한눈에 보여요."),
+  c("m1-gcd-lcm", "최대공약수와 최소공배수", "number", "소인수분해", ["m1-prime-factorization"],
+    "소인수분해한 결과에서 공통인 부분과 모두 모은 부분을 골라 최대공약수와 최소공배수를 구해요.",
+    "두 버스가 다시 동시에 출발하는 시각이나 타일을 빈틈없이 까는 크기를 구할 수 있어요."),
+
+  /* 정수와 유리수 */
+  c("m1-integers", "정수와 유리수", "number", "정수와 유리수", ["e6-reduce-common-denominator"],
+    "0보다 작은 수까지 수직선을 넓히고, 분수 꼴로 나타낼 수 있는 수를 유리수라 불러요.",
+    "영하의 기온, 지하층, 통장의 출금처럼 '반대 방향'의 양을 수로 나타낼 수 있어요."),
+  c("m1-absolute-value", "절댓값과 수의 대소", "number", "정수와 유리수", ["m1-integers"],
+    "수직선에서 0까지의 거리인 절댓값을 이용해 음수까지 크기를 비교해요.",
+    "-5 ℃와 -2 ℃ 중 어느 쪽이 더 추운지처럼 음수의 크기를 헷갈리지 않게 돼요."),
+  c("m1-integer-add-sub", "정수와 유리수의 덧셈과 뺄셈", "number", "정수와 유리수", ["m1-absolute-value"],
+    "수직선 위에서 오른쪽·왼쪽으로 움직이는 생각으로 부호가 있는 수를 더하고 빼요.",
+    "기온 변화나 잔액 계산처럼 오르고 내리는 양을 한 번에 계산할 수 있어요."),
+  c("m1-integer-mul-div", "정수와 유리수의 곱셈과 나눗셈", "number", "정수와 유리수",
+    ["m1-integer-add-sub", "e6-reciprocal-division"],
+    "음수를 곱하면 방향이 뒤집힌다는 생각으로 곱셈·나눗셈의 부호 규칙과 혼합 계산을 익혀요.",
+    "'빚이 줄어드는 것은 이득'처럼 부호의 규칙을 이해하면 모든 식 계산의 바탕이 돼요."),
+
+  /* 문자의 사용과 식 */
+  c("m1-variables", "문자의 사용과 식의 값", "algebra", "문자의 사용과 식의 계산", ["m1-integer-mul-div"],
+    "바뀌는 수나 모르는 수를 문자로 놓고, 곱셈 기호를 생략하는 약속과 식의 값 구하기를 익혀요.",
+    "어떤 수가 와도 통하는 규칙을 한 줄로 쓸 수 있어서 수학이 훨씬 넓어져요."),
+  c("m1-linear-expression", "일차식의 계산", "algebra", "문자의 사용과 식의 계산", ["m1-variables"],
+    "동류항끼리 모으고 분배법칙으로 괄호를 풀어 일차식을 간단히 해요.",
+    "복잡한 식을 정리해 두면 방정식을 풀거나 규칙을 비교하기가 쉬워져요."),
+
+  /* 일차방정식 */
+  c("m1-equation-and-solution", "방정식과 등식의 성질", "algebra", "일차방정식", ["m1-variables"],
+    "등식의 양쪽에 같은 일을 하면 등식이 그대로라는 저울의 원리로 해를 찾을 준비를 해요.",
+    "모르는 수를 찾는 모든 방정식 풀이가 이 '저울 균형' 하나에서 시작해요."),
+  c("m1-linear-equation", "일차방정식의 풀이", "algebra", "일차방정식",
+    ["m1-equation-and-solution", "m1-linear-expression"],
+    "이항으로 문자는 한쪽, 수는 다른 쪽으로 모아 모르는 수를 찾아요.",
+    "나이 문제, 거스름돈 문제처럼 거꾸로 생각해야 하는 문제를 차례대로 풀 수 있어요."),
+  c("m1-linear-equation-application", "일차방정식의 활용", "algebra", "일차방정식", ["m1-linear-equation"],
+    "문장 속 관계를 찾아 방정식으로 세우고, 구한 해가 상황에 맞는지 확인해요.",
+    "생활 속 문제를 수학 문제로 바꾸는 '번역'을 연습하는 단계예요."),
+
+  /* 좌표평면과 그래프 */
+  c("m1-coordinate-plane", "순서쌍과 좌표", "function", "좌표평면과 그래프", ["m1-integers"],
+    "두 수의 짝으로 평면 위의 위치를 나타내요.",
+    "지도, 게임 화면, 좌석 번호처럼 위치를 정확히 전달할 수 있어요."),
+  c("m1-graph-reading", "그래프의 해석", "function", "좌표평면과 그래프",
+    ["m1-coordinate-plane", "e6-correspondence"],
+    "시간에 따라 변하는 양을 그래프로 나타내고, 그래프 모양에서 상황을 읽어요.",
+    "주가, 기온, 이동 거리 그래프를 보고 무슨 일이 일어났는지 이야기할 수 있어요."),
+  c("m1-direct-proportion", "정비례", "function", "좌표평면과 그래프",
+    ["m1-graph-reading", "e6-proportion", "m1-variables"],
+    "x가 2배, 3배가 되면 y도 2배, 3배가 되는 관계를 y=ax로 나타내고 그래프로 그려요.",
+    "산 개수와 가격처럼 '똑같은 비율로 함께 늘어나는' 관계를 식과 직선으로 다룰 수 있어요."),
+  c("m1-inverse-proportion", "반비례", "function", "좌표평면과 그래프", ["m1-direct-proportion"],
+    "x가 2배가 되면 y는 1/2배가 되는 관계를 y=a/x로 나타내고 곡선 그래프를 그려요.",
+    "속력이 빠를수록 걸리는 시간이 줄어드는 것처럼 '곱이 일정한' 관계를 이해해요."),
+
+  /* 기본 도형 */
+  c("m1-points-lines-angles", "점·선·면과 각", "geometry", "기본 도형", ["e6-prism"],
+    "입체도형의 꼭짓점·모서리에서 점과 선을 보고, 직선·반직선·선분과 맞꼭지각, 수직을 정리해요.",
+    "도형을 정확히 말하기 위한 낱말과 기호를 맞추는 단계로, 모든 기하의 출발점이에요."),
+  c("m1-positional-relations", "위치 관계", "geometry", "기본 도형", ["m1-points-lines-angles"],
+    "평면과 공간에서 두 직선, 직선과 평면이 만나는지, 평행한지, 꼬인 위치인지 구분해요.",
+    "건물의 기둥과 바닥, 도로의 고가도로처럼 공간 속 선과 면의 관계를 설명할 수 있어요."),
+  c("m1-parallel-lines", "평행선의 성질", "geometry", "기본 도형", ["m1-points-lines-angles"],
+    "평행한 두 직선이 다른 직선과 만날 때 생기는 동위각과 엇각의 크기가 같아요.",
+    "삼각형의 내각의 합이 180°인 이유를 설명하는 열쇠예요."),
+  c("m1-construction", "작도", "geometry", "기본 도형", ["m1-points-lines-angles"],
+    "눈금 없는 자와 컴퍼스만으로 같은 길이의 선분, 같은 크기의 각, 삼각형을 그려요.",
+    "자로 재지 않고도 똑같은 모양을 만드는 방법에서 '합동'의 생각이 나와요."),
+  c("m1-triangle-congruence", "삼각형의 합동 조건", "geometry", "기본 도형", ["m1-construction"],
+    "세 변, 두 변과 끼인각, 한 변과 양 끝각만 같으면 두 삼각형이 포개어진다는 것을 알아봐요.",
+    "모든 것을 재지 않아도 같은 모양임을 보장하는 방법으로, 중2 도형 증명의 도구가 돼요."),
+
+  /* 평면도형의 성질 */
+  c("m1-polygon-angles", "다각형의 내각과 외각", "geometry", "평면도형의 성질", ["m1-parallel-lines"],
+    "다각형을 삼각형으로 나누어 내각의 합을 구하고, 외각의 합은 언제나 360°임을 알아봐요.",
+    "축구공의 오각형과 육각형, 벌집의 육각형이 왜 그 모양인지 설명할 수 있어요."),
+  c("m1-sector", "부채꼴의 호의 길이와 넓이", "geometry", "평면도형의 성질",
+    ["e6-circle-area", "m1-direct-proportion"],
+    "부채꼴의 호의 길이와 넓이는 중심각에 정비례한다는 것을 이용해 π로 나타내요.",
+    "피자 한 조각의 넓이, 시계 바늘이 지나간 길이를 구할 수 있고, 고등학교 호도법의 바탕이 돼요."),
+
+  /* 입체도형의 성질 */
+  c("m1-polyhedron", "다면체와 정다면체", "geometry", "입체도형의 성질",
+    ["e6-pyramid", "m1-polygon-angles"],
+    "다각형인 면으로 둘러싸인 입체를 분류하고, 정다면체가 다섯 가지뿐인 이유를 찾아요.",
+    "주사위와 보석, 바이러스 껍질 모양에 숨은 규칙을 이해할 수 있어요."),
+  c("m1-solid-of-revolution", "회전체", "geometry", "입체도형의 성질", ["e6-cone-sphere"],
+    "평면도형을 한 직선을 축으로 돌려 만든 입체와 그 단면을 알아봐요.",
+    "도자기 물레, 팽이처럼 돌려서 만드는 모양을 이해하고 부피를 구하는 준비를 해요."),
+  c("m1-prism-cylinder-measure", "기둥의 겉넓이와 부피", "geometry", "입체도형의 성질",
+    ["m1-polyhedron", "e6-cuboid-volume", "e6-cuboid-surface-area", "e6-cylinder"],
+    "각기둥과 원기둥은 전개도로 겉넓이를, (밑넓이)×(높이)로 부피를 구해요.",
+    "캔이나 수조에 들어가는 양과 필요한 재료의 양을 계산할 수 있어요."),
+  c("m1-pyramid-cone-sphere-measure", "뿔과 구의 겉넓이와 부피", "geometry", "입체도형의 성질",
+    ["m1-prism-cylinder-measure", "m1-sector", "m1-solid-of-revolution"],
+    "뿔의 부피는 같은 밑면·높이의 기둥의 1/3이고, 구의 겉넓이와 부피도 공식으로 구해요.",
+    "아이스크림 콘에 든 양, 공에 필요한 가죽의 넓이를 구할 수 있어요."),
+
+  /* 자료의 정리와 해석 */
+  c("m1-representative-values", "대푯값(평균·중앙값·최빈값)", "data", "자료의 정리와 해석", ["e6-average"],
+    "자료 전체를 하나의 값으로 대표할 때 평균, 중앙값, 최빈값 중 알맞은 것을 골라요.",
+    "연봉의 평균과 중앙값이 왜 다른지처럼 숫자 하나에 속지 않는 눈을 길러요."),
+  c("m1-stem-leaf-frequency", "줄기와 잎 그림, 도수분포표", "data", "자료의 정리와 해석", ["e6-pie-graph"],
+    "흩어진 자료를 줄기와 잎, 계급과 도수로 정리해 분포를 한눈에 봐요.",
+    "반 친구들의 키나 기록이 어느 구간에 몰려 있는지 정리할 수 있어요."),
+  c("m1-histogram", "히스토그램과 도수분포다각형", "data", "자료의 정리와 해석", ["m1-stem-leaf-frequency"],
+    "도수분포표를 막대와 꺾은선으로 그려 자료의 분포 모양을 비교해요.",
+    "두 반의 성적 분포처럼 모양이 다른 자료를 그림으로 비교할 수 있어요."),
+  c("m1-relative-frequency", "상대도수와 그 그래프", "data", "자료의 정리와 해석", ["m1-histogram"],
+    "각 계급의 도수를 전체 도수로 나눈 비율로, 크기가 다른 두 집단을 공평하게 비교해요.",
+    "전교생과 우리 반처럼 인원이 다른 집단을 비교할 수 있고, 확률과 통계의 씨앗이 돼요."),
 ];
