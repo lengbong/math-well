@@ -66,6 +66,23 @@ export const CloseIcon = ({ className = "h-5 w-5" }: P) => (
   </svg>
 );
 
+/** 복습: 한 바퀴 돌아오는 화살표 */
+export const ReviewIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" />
+    <path d="M19.8 4.5v3.6h-3.6" />
+    <path d="M9.2 12.2 11.2 14.2 15 10.4" />
+  </svg>
+);
+
+/** 오답 노트: 줄 쳐진 공책 */
+export const NoteIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M6 3.8h9.5L19 7.3V19a1.2 1.2 0 0 1-1.2 1.2H6A1.2 1.2 0 0 1 4.8 19V5A1.2 1.2 0 0 1 6 3.8z" />
+    <path d="M8.5 10h7M8.5 13.5h7M8.5 17h4" />
+  </svg>
+);
+
 export const SearchIcon = ({ className = "h-4 w-4" }: P) => (
   <svg {...base} className={className}>
     <circle cx="11" cy="11" r="6" />

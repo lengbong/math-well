@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { Challenge } from "@/content/types";
-import { XP } from "@/lib/progress/store";
+import { XP, type AttemptEvent } from "@/lib/progress/store";
 import { QuestionCard } from "./QuestionCard";
 import { LEVEL_LABEL } from "./strand";
 import { MdInline } from "@/components/common/Md";
@@ -16,10 +16,13 @@ export function Challenges({
   challenges,
   done,
   onSolve,
+  onAttempt,
 }: {
   challenges: Challenge[];
   done: string[];
   onSolve: (ch: Challenge) => void;
+  /** 풀이 기록(복습·오답 노트용) */
+  onAttempt?: (ch: Challenge, ev: AttemptEvent) => void;
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const need = Math.ceil(challenges.length / 2);
@@ -59,7 +62,7 @@ export function Challenges({
               </button>
               {isOpen && (
                 <div className="px-3 pb-3">
-                  <QuestionCard question={ch.question} solvedBefore={isDone} onSolved={() => onSolve(ch)} compact />
+                  <QuestionCard question={ch.question} solvedBefore={isDone} onSolved={() => onSolve(ch)} onAttempt={onAttempt && ((ev) => onAttempt(ch, ev))} compact />
                 </div>
               )}
             </li>

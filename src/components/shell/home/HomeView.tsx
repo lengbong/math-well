@@ -6,6 +6,7 @@ import { GRADES, STRANDS, gradeOf, strandOf } from "@/content/curriculum";
 import { READY_IDS } from "@/content/lessons/registry.gen";
 import type { StrandId } from "@/content/types";
 import { Md } from "@/components/common/Md";
+import { HomeReviewCard } from "@/components/review/HomeReviewCard";
 import { STRAND_CLASS, nodeClass } from "@/components/map/strandStyle";
 import { contentGrade, currentGrade, useActiveProfile } from "@/lib/progress/profiles";
 import { levelOf, streakOf, useProgress, useProgressReady } from "@/lib/progress/store";
@@ -144,6 +145,7 @@ function Returning({
             </p>
           </div>
           {cont ? <ContinueCard {...cont} /> : null}
+          <HomeReviewCard />
         </div>
 
         <div className="grid grid-cols-2 gap-3 self-end lg:grid-cols-1">
