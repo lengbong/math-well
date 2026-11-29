@@ -22,6 +22,8 @@ export const meta: WidgetMeta = {
  * - allowAdd: "두 항에 1 더하기" 단추(비율이 바뀌는 걸 보여 줌). 기본 false
  * - allowOneSide: "전항만" 곱하기 단추. 기본 false
  * - labels: 두 항의 이름. 기본 { a: "전항", b: "후항" }
+ * - mix: 두 띠 아래에 "섞으면" 띠(두 양을 한 컵에 부었을 때 차지하는 몫)를 보이기. 기본 true
+ *   두 항에 같은 수를 곱하거나 나누면 이 띠의 경계가 그대로라서 "맛이 그대로"인 것이 보인다.
  */
 type Params = {
   a?: number | string;
@@ -30,6 +32,7 @@ type Params = {
   allowAdd?: boolean;
   allowOneSide?: boolean;
   labels?: { a?: string; b?: string };
+  mix?: boolean;
 };
 
 /** 유리수 [분자, 분모], 분모 > 0, 기약 */
@@ -104,6 +107,7 @@ export default function RatioTermScaler({ params, onState }: WidgetProps<Params,
     allowAdd: false,
     allowOneSide: false,
     labels: undefined as { a?: string; b?: string } | undefined,
+    mix: true,
   });
   const [init] = useState(() => {
     const A = parse(p.a ?? 2, [2, 1]);
@@ -201,7 +205,7 @@ export default function RatioTermScaler({ params, onState }: WidgetProps<Params,
         )
       }
     >
-      <Tapes a={a} b={b} la={la} lb={lb} dec={dec} />
+      <Tapes a={a} b={b} la={la} lb={lb} dec={dec} mix={p.mix} share0={val(init.a) / (val(init.a) + val(init.b))} />
     </WidgetFrame>
   );
 }
@@ -212,9 +216,13 @@ const W = 360;
 const X0 = 54;
 const TW = W - X0 - 12;
 
-function Tapes({ a, b, la, lb, dec }: { a: Q; b: Q; la: string; lb: string; dec: boolean }) {
+function Tapes({ a, b, la, lb, dec, mix, share0 }: { a: Q; b: Q; la: string; lb: string; dec: boolean; mix: boolean; share0: number }) {
   const va = val(a);
   const vb = val(b);
+  const share = va / (va + vb);
+  const moved = Math.abs(share - share0) > 1e-9;
+  const H = mix ? 198 : 124;
+  const my = 136;
   const m = Math.max(va, vb);
   const pxPer = TW / m; // 1의 길이(px)
   const rows = [
@@ -223,7 +231,7 @@ function Tapes({ a, b, la, lb, dec }: { a: Q; b: Q; la: string; lb: string; dec:
   ];
   const showTicks = pxPer >= 3;
   return (
-    <svg viewBox={`0 0 ${W} 124`} className="mx-auto block h-auto w-full max-w-[34rem]" role="img" aria-label={`${la} ${plainQ(a, dec)}, ${lb} ${josa(plainQ(b, dec), "을/를")} 나타낸 두 띠`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[34rem]" role="img" aria-label={`${la} ${plainQ(a, dec)}, ${lb} ${josa(plainQ(b, dec), "을/를")} 나타낸 두 띠`}>
       {rows.map((r) => {
         const w = r.v * pxPer;
         const n = Math.floor(r.v + 1e-9);
@@ -244,8 +252,31 @@ function Tapes({ a, b, la, lb, dec }: { a: Q; b: Q; la: string; lb: string; dec:
           </g>
         );
       })}
+      {mix && (
+        <g>
+          <text x={6} y={my + 14} className="fill-ink-soft text-[12px]">
+            섞으면
+          </text>
+          <rect x={X0} y={my} width={share * TW} height={22} rx={4} className="fill-strand-number transition-[width] duration-300" opacity={0.85} />
+          <rect x={X0 + share * TW} y={my} width={(1 - share) * TW} height={22} rx={4} className="fill-strand-function transition-[x,width] duration-300" opacity={0.85} />
+          <rect x={X0} y={my} width={TW} height={22} rx={4} className="fill-none stroke-ink-soft" strokeWidth={1} />
+          {moved && (
+            <g>
+              <path d={`M${X0 + share0 * TW} ${my - 5}V${my + 27}`} className="stroke-ink" strokeWidth={1.6} strokeDasharray="3 3" />
+              <text x={X0 + share0 * TW} y={my + 40} textAnchor="middle" className="fill-ink text-[10px]">
+                처음 경계
+              </text>
+            </g>
+          )}
+          {!moved && (
+            <text x={X0 + TW} y={my + 40} textAnchor="end" className="fill-ink-faint text-[10px]">
+              한 컵에 부었을 때 {josa(la, "과/와")} {josa(lb, "이/가")} 차지하는 몫
+            </text>
+          )}
+        </g>
+      )}
       {!showTicks && (
-        <text x={W - 10} y={118} textAnchor="end" className="fill-ink-faint text-[10px]">
+        <text x={W - 10} y={mix ? 194 : 118} textAnchor="end" className="fill-ink-faint text-[10px]">
           1을 나타내는 눈금이 너무 촘촘해서 그리지 않았어요
         </text>
       )}
