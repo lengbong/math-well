@@ -91,7 +91,7 @@ export default function H3SpaceThreePerp({ params, onState }: WidgetProps<Record
   const lockT = isLocked(p.lock, "t");
   const lockH = isLocked(p.lock, "h");
   const along: P3 = t >= 0 ? [0, -1, 0] : [0, 1, 0]; // H에서 l을 따라 수선의 발 쪽(각을 그릴 쪽)
-  const showArcs = !perp;
+  const showArcs = !perp && p.angles;
 
   return (
     <WidgetFrame
