@@ -210,7 +210,7 @@ const lesson: Lesson = {
           type: "callout",
           tone: "idea",
           title: "극한의 성질",
-          md: "$\\lim_{x \\to a} f(x) = \\alpha$, $\\lim_{x \\to a} g(x) = \\beta$일 때\n- $\\lim (f(x) \\pm g(x)) = \\alpha \\pm \\beta$, $\\lim c f(x) = c\\alpha$($c$는 상수)\n- $\\lim f(x)g(x) = \\alpha\\beta$, $\\lim \\frac{f(x)}{g(x)} = \\frac{\\alpha}{\\beta}$($\\beta \\ne 0$)\n\n그래서 다항식의 극한은 $x = a$를 넣은 값과 같아요. $\\frac{0}{0}$ 꼴만은 먼저 인수분해해서 약분해요.",
+          md: "$\\lim_{x \\to a} f(x) = \\alpha$, $\\lim_{x \\to a} g(x) = \\beta$일 때\n\n- $\\lim (f(x) \\pm g(x)) = \\alpha \\pm \\beta$, $\\lim c f(x) = c\\alpha$($c$는 상수)\n- $\\lim f(x)g(x) = \\alpha\\beta$, $\\lim \\frac{f(x)}{g(x)} = \\frac{\\alpha}{\\beta}$($\\beta \\ne 0$)\n\n그래서 다항식의 극한은 $x = a$를 넣은 값과 같아요. $\\frac{0}{0}$ 꼴만은 먼저 인수분해해서 약분해요.",
         },
         {
           type: "check",

@@ -27,6 +27,7 @@ import {
   roundTo,
   texPoly,
   useReportState,
+  useStage,
   withDefaults,
 } from "@/widgets/kit";
 
@@ -122,7 +123,7 @@ export default function H2LimitSlopeTracer({ params, onState }: WidgetProps<Para
   // 접선: P를 지나는 짧은 선분(가로 폭 1.6)
   const tl = 0.8;
   const gtex = n === 0 ? texPoly([c + d], {}) : texPoly(n === 1 ? [d, c] : n === 2 ? [d, 0, c] : [d, 0, 0, c], {});
-  const ftx = (v: number) => fmtFrac(v).replace(/−/g, "-");
+  const ftx = (v: number) => fmtNum(v, { digits: 2 }).replace(/−/g, "-");
 
   return (
     <WidgetFrame
@@ -171,7 +172,7 @@ export default function H2LimitSlopeTracer({ params, onState }: WidgetProps<Para
     >
       <div className="grid gap-2">
         <Stage xMin={X0} xMax={X1} yMin={Y0} yMax={Y1} aspect={0.55} grid axes label={`위: ${P.tex}의 그래프와 점 P의 접선`}>
-          <Segment from={[x - tl, fx - slope * tl]} to={[x + tl, fx + slope * tl]} tone="gold" weight={3} />
+          <ShortTangent x0={x} y0={fx} m={slope} half={tl} />
           <FunctionPlot f={P.f} />
           <DragPoint
             x={x}
@@ -203,4 +204,18 @@ export default function H2LimitSlopeTracer({ params, onState }: WidgetProps<Para
       </div>
     </WidgetFrame>
   );
+}
+
+/** P를 지나는 짧은 접선(가로 폭 2·half). 무대 위아래 밖으로 나가는 부분은 자른다 */
+function ShortTangent({ x0, y0, m, half }: { x0: number; y0: number; m: number; half: number }) {
+  const s = useStage();
+  let xa = x0 - half, xb = x0 + half;
+  if (m !== 0) {
+    const x1 = x0 + (s.yMax - y0) / m;
+    const x2 = x0 + (s.yMin - y0) / m;
+    xa = Math.max(xa, Math.min(x1, x2), s.xMin);
+    xb = Math.min(xb, Math.max(x1, x2), s.xMax);
+  }
+  if (!(xb > xa)) return null;
+  return <Segment from={[xa, y0 + m * (xa - x0)]} to={[xb, y0 + m * (xb - x0)]} tone="gold" weight={3} />;
 }

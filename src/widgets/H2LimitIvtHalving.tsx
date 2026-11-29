@@ -195,6 +195,8 @@ export default function H2LimitIvtHalving({ params, onState }: WidgetProps<Param
           <>
             <End x={lo} y={flo} />
             <End x={hi} y={fhi} />
+            <Segment from={[mid, 0]} to={[mid, fmid]} tone="ink" weight={1.5} dashed />
+            <Point x={mid} y={fmid} tone="ink" radius={4} />
             <Point x={mid} y={0} tone="ink" radius={4} />
             <Label x={mid} y={0} place="s" size={13}>
               ◆
