@@ -127,7 +127,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
   const bad = tone("bad");
   const data = tone("data");
   const cellBtn =
-    "min-h-11 w-full min-w-11 rounded-lg border px-2 text-base font-semibold outline-none transition focus-visible:ring-4 ring-brand/30 active:scale-[0.97]";
+    "min-h-11 w-full min-w-10 rounded-lg border px-1 text-base font-semibold outline-none transition focus-visible:ring-4 ring-brand/30 active:scale-[0.97]";
 
   return (
     <WidgetFrame
@@ -197,7 +197,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
         <table className="w-full min-w-max border-collapse text-center text-sm">
           <thead>
             <tr>
-              <th scope="col" className="border border-line bg-sunken px-2 py-1.5">
+              <th scope="col" className="border border-line bg-sunken px-1.5 py-1.5">
                 <Tex>x</Tex>
               </th>
               {cuts.slice(0, -1).map((_, i) => (
@@ -207,7 +207,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
           </thead>
           <tbody>
             <tr>
-              <th scope="row" className="border border-line bg-sunken px-2 py-1.5">
+              <th scope="row" className="border border-line bg-sunken px-1.5 py-1.5">
                 <span className={tone("algebra").text}>
                   <Tex>{"f'(x)"}</Tex>
                 </span>
@@ -216,7 +216,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
                 const s = signs[i];
                 const look = s === "+" ? `${good.border} ${good.bgSoft} ${good.text}` : s === "-" ? `${bad.border} ${bad.bgSoft} ${bad.text}` : "border-line bg-surface text-ink-faint";
                 return [
-                  <td key={`s${i}`} className="border border-line p-1">
+                  <td key={`s${i}`} className="border border-line p-0.5">
                     <button
                       type="button"
                       className={`${cellBtn} ${look}`}
@@ -227,7 +227,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
                     </button>
                   </td>,
                   i < crit.length ? (
-                    <td key={`z${i}`} className="border border-line bg-sunken px-2 font-semibold">
+                    <td key={`z${i}`} className="border border-line bg-sunken px-1.5 font-semibold">
                       0
                     </td>
                   ) : null,
@@ -235,7 +235,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
               })}
             </tr>
             <tr>
-              <th scope="row" className="border border-line bg-sunken px-2 py-1.5">
+              <th scope="row" className="border border-line bg-sunken px-1.5 py-1.5">
                 <span className={tone("function").text}>
                   <Tex>{"f(x)"}</Tex>
                 </span>
@@ -246,7 +246,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
                 const k = i < crit.length ? kinds[i] : null;
                 const kLook = k === "max" || k === "min" ? `${data.border} ${data.bgSoft} ${data.text}` : k === "none" ? "border-ink-soft bg-sunken text-ink-soft" : "border-line bg-surface text-ink-faint";
                 return [
-                  <td key={`a${i}`} className="border border-line p-1">
+                  <td key={`a${i}`} className="border border-line p-0.5">
                     <button
                       type="button"
                       className={`${cellBtn} ${look}`}
@@ -257,7 +257,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
                     </button>
                   </td>,
                   i < crit.length ? (
-                    <td key={`k${i}`} className="border border-line p-1">
+                    <td key={`k${i}`} className="border border-line p-0.5">
                       <div className="text-xs text-ink-soft">
                         <Tex>{texFrac(f(crit[i]))}</Tex>
                       </div>
@@ -284,11 +284,11 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
 function IntervalHead({ i, crit }: { i: number; crit: number[] }) {
   return (
     <>
-      <th scope="col" className="border border-line bg-sunken px-2 py-1.5 font-normal text-ink-soft">
+      <th scope="col" className="border border-line bg-sunken px-1 py-1.5 font-normal text-ink-soft">
         ⋯
       </th>
       {i < crit.length && (
-        <th scope="col" className="border border-line bg-sunken px-2 py-1.5">
+        <th scope="col" className="border border-line bg-sunken px-1.5 py-1.5">
           <Tex>{texFrac(crit[i])}</Tex>
         </th>
       )}

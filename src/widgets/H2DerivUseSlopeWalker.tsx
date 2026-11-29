@@ -220,6 +220,7 @@ function Ruler({ x, y, m }: { x: number; y: number; m: number }) {
       strokeLinecap="round"
       opacity={0.75}
       pointerEvents="none"
+      clipPath={`url(#${s.clipId})`}
     />
   );
 }

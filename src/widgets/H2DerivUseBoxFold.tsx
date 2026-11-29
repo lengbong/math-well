@@ -139,6 +139,6 @@ function Ruler({ x, y, m }: { x: number; y: number; m: number }) {
   const px = s.sx(x);
   const py = s.sy(y);
   return (
-    <line x1={px - ux} y1={py - uy} x2={px + ux} y2={py + uy} className={tone("algebra").stroke} strokeWidth={5} strokeLinecap="round" opacity={0.75} pointerEvents="none" />
+    <line x1={px - ux} y1={py - uy} x2={px + ux} y2={py + uy} className={tone("algebra").stroke} strokeWidth={5} strokeLinecap="round" opacity={0.75} pointerEvents="none" clipPath={`url(#${s.clipId})`} />
   );
 }

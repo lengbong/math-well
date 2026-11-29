@@ -217,7 +217,6 @@ export default function H2DerivUseTangentRuler({ params, onState }: WidgetProps<
   const pointSlopeTex =
     m === 0 ? `y = ${texFrac(fx0)}` : `${texMinus("y", fx0)} = ${coefTex}${x0 === 0 ? "x" : `(${texMinus("x", x0)})`}`;
   const fullTex = texLinear(m, n, { frac: true });
-  const triRun = Math.min(1, (xMax - xMin) / 6);
 
   return (
     <WidgetFrame
@@ -308,9 +307,7 @@ export default function H2DerivUseTangentRuler({ params, onState }: WidgetProps<
         <FunctionPlot f={f} weight={z > 1 ? 4 : 2.75} />
         {mvt && <Line from={[lo, flo]} to={[hi, fhi]} tone="brand" weight={2.25} dashed />}
         <Line from={[x0, fx0]} to={[x0 + 1, fx0 + m]} tone="algebra" weight={z > 1 ? 2 : 2.75} opacity={0.9} />
-        {r.triangle && z === 1 && (
-          <SlopeSteps x={x0} y={fx0} m={m} run={triRun} />
-        )}
+        {r.triangle && z === 1 && !mvt && <SlopeSteps x={x0} y={fx0} m={m} left={x0 + 1.2 > vx1} />}
         {mvt && (
           <>
             <Point x={lo} y={flo} tone="brand" radius={5} />
@@ -357,19 +354,21 @@ export default function H2DerivUseTangentRuler({ params, onState }: WidgetProps<
 
 const fmtPoint = (p: [number, number]) => `(${fmtFrac(p[0])}, ${fmtFrac(p[1])})`;
 
-/** 보라 계단: 오른쪽으로 run, 위로 m·run. 기울기를 눈으로 */
-function SlopeSteps({ x, y, m, run }: { x: number; y: number; m: number; run: number }) {
-  const rise = m * run;
+/** 보라 계단: 오른쪽으로 1 갈 때 위로 m. 오른쪽이 무대 밖이면 접점의 왼쪽에 그린다 */
+function SlopeSteps({ x, y, m, left }: { x: number; y: number; m: number; left: boolean }) {
+  // 왼쪽: (x − 1, y − m)에서 오른쪽으로 1, 위로 m 올라 접점에 닿는다
+  const x0 = left ? x - 1 : x;
+  const y0 = left ? y - m : y;
   return (
     <>
-      <Segment from={[x, y]} to={[x + run, y]} tone="soft" weight={1.75} />
-      <Segment from={[x + run, y]} to={[x + run, y + rise]} tone="algebra" weight={3} />
-      <Label x={x + run / 2} y={y} place={m >= 0 ? "s" : "n"} tone="soft" size={12}>
-        {run === 1 ? "1" : fmtFrac(run)}
+      <Segment from={[x0, y0]} to={[x0 + 1, y0]} tone="soft" weight={1.75} />
+      <Segment from={[x0 + 1, y0]} to={[x0 + 1, y0 + m]} tone="algebra" weight={3} />
+      <Label x={x0 + 0.5} y={y0} place={m >= 0 ? "s" : "n"} tone="soft" size={12}>
+        1
       </Label>
-      {Math.abs(rise) > 1e-9 && (
-        <Label x={x + run} y={y + rise / 2} place="e" tone="algebra" size={12} weight="bold">
-          {fmtFrac(rise)}
+      {Math.abs(m) > 1e-9 && (
+        <Label x={x0 + 1} y={y0 + m / 2} place={left ? "w" : "e"} tone="algebra" size={12} weight="bold">
+          {fmtFrac(m)}
         </Label>
       )}
     </>
