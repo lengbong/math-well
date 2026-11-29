@@ -38,6 +38,8 @@ export const meta: WidgetMeta = {
  * - place: 처음 반올림 자리 0(일의 자리) | 1(소수 첫째) | 2(소수 둘째). 기본 1
  * - maxDigits: 소수 몇째 자리까지 구할 수 있는지. 기본 6
  * - editable: 나누어지는 수·나누는 수를 바꾸는 단추 보이기. 기본 false
+ * - start: 처음에 이미 구해 둔 소수 자릿수(0~maxDigits). 기본 0
+ * - round: 반올림(돋보기·반올림 자리 고르기·반올림 값) 보이기. false면 몫의 숫자와 남은 수만 보여 준다. 기본 true
  * - lock: true 또는 ["place"] — 반올림 자리 고정
  */
 type Params = {
@@ -46,6 +48,8 @@ type Params = {
   place?: number;
   maxDigits?: number;
   editable?: boolean;
+  start?: number;
+  round?: boolean;
   lock?: boolean | string[];
 };
 
@@ -96,12 +100,12 @@ const iGa = (t: string) => t + (hasBatchim(t) ? "이" : "가");
 const gwaWa = (t: string) => t + (hasBatchim(t) ? "과" : "와");
 
 export default function QuotientRounder({ params, onState }: WidgetProps<Params, QuotientRounderState>) {
-  const p = withDefaults(params, { dividend: 10, divisor: 3, place: 1, maxDigits: 6, editable: false, lock: false as boolean | string[] });
+  const p = withDefaults(params, { dividend: 10, divisor: 3, place: 1, maxDigits: 6, editable: false, start: 0, round: true, lock: false as boolean | string[] });
   const [dividend, setDividend] = useState(() => clamp(Math.round(p.dividend * 10) / 10, 0.1, 99.9));
   const [divisor, setDivisor] = useState(() => clamp(Math.round(p.divisor), 2, 99));
-  const [k, setK] = useState(0);
-  const [place, setPlace] = useState(() => clamp(Math.round(p.place), 0, 2));
   const maxDigits = clamp(Math.round(p.maxDigits), 3, 8);
+  const [k, setK] = useState(() => clamp(Math.round(p.start), 0, maxDigits));
+  const [place, setPlace] = useState(() => clamp(Math.round(p.place), 0, 2));
 
   const D10 = Math.round(dividend * 10);
   const M = divisor;
@@ -151,7 +155,7 @@ export default function QuotientRounder({ params, onState }: WidgetProps<Params,
           <Readout label="몫" tone="number">
             {qText}
           </Readout>
-          {rounded !== null ? (
+          {!p.round ? null : rounded !== null ? (
             <Readout label={`반올림하여 ${PLACE_NAME[place]}까지`} tone="good" emphasis>
               {fmtNum(rounded, { digits: place, fixed: true })}
             </Readout>
@@ -172,7 +176,7 @@ export default function QuotientRounder({ params, onState }: WidgetProps<Params,
               처음으로
             </KitButton>
           </div>
-          {!isLocked(p.lock, "place") && (
+          {p.round && !isLocked(p.lock, "place") && (
             <div className="flex flex-col gap-1">
               <span className="text-sm text-ink-soft">반올림하여 어디까지 나타낼까요?</span>
               <Segmented
@@ -210,7 +214,9 @@ export default function QuotientRounder({ params, onState }: WidgetProps<Params,
         </div>
       }
     >
-      {shown.length >= place || terminated ? (
+      {!p.round ? (
+        <DigitStrip intPart={full.intPart} rows={rows} firstRem={ld.rems[0]} from={from} terminated={terminated} />
+      ) : shown.length >= place || terminated ? (
         <Magnifier exact={exact} place={place} intPart={full.intPart} digits={full.digits} rounded={rounded} />
       ) : (
         <p className="px-2 py-10 text-center text-sm text-ink-faint">
@@ -218,6 +224,32 @@ export default function QuotientRounder({ params, onState }: WidgetProps<Params,
         </p>
       )}
     </WidgetFrame>
+  );
+}
+
+/** 몫의 숫자를 한 칸씩, 그 아래에 그때 남은 수를 적는다. 앞에서 나온 남은 수가 다시 나오면 같은 색으로 묶어 보인다. */
+function DigitStrip({ intPart, rows, firstRem, from, terminated }: { intPart: number; rows: { name: string; d: number; rem: number }[]; firstRem: number; from: number; terminated: boolean }) {
+  const allRems = [firstRem, ...rows.map((r) => r.rem)];
+  // 0만 내려 쓰는 구간(from 다음)에서 같은 남은 수가 다시 나오면 되풀이
+  const seen = (i: number) => !terminated && i > from && allRems.slice(from, i).includes(allRems[i]);
+  const cell = (key: string, digit: string, rem: number, again: boolean) => (
+    <div key={key} className="flex min-w-0 flex-col items-center gap-1">
+      <span className="flex h-10 w-9 items-center justify-center rounded-lg bg-sunken text-xl font-semibold text-strand-number" style={{ fontVariantNumeric: "tabular-nums" }}>
+        {digit}
+      </span>
+      <span className={`rounded-full px-1.5 text-xs ${again ? "bg-strand-number/15 font-semibold text-strand-number" : "text-ink-faint"}`}>남은 {rem}</span>
+    </div>
+  );
+  return (
+    <div className="px-2 py-4">
+      <p className="mb-3 text-center text-xs text-ink-faint">몫의 숫자(위)와 그때 남은 수(아래)</p>
+      <div className="flex flex-wrap items-start justify-center gap-1.5">
+        {cell("i", String(intPart), firstRem, false)}
+        <span className="flex h-10 items-end pb-1 text-xl font-semibold text-ink">.</span>
+        {rows.map((r, i) => cell(r.name, String(r.d), r.rem, seen(i + 1)))}
+        {!terminated && <span className="flex h-10 items-center text-xl text-ink-faint">…</span>}
+      </div>
+    </div>
   );
 }
 
@@ -250,8 +282,8 @@ function Midpoint({ x }: { x: number }) {
   const y0 = s.sy(0);
   return (
     <g aria-hidden>
-      <path d={`M${px} ${y0 - 30}V${y0 + 8}`} className="stroke-gold" strokeWidth={1.5} strokeDasharray="3 3" />
-      <text x={px} y={y0 - 34} textAnchor="middle" className="fill-gold text-[11px]">
+      <path d={`M${px} ${y0 - 30}V${y0 + 8}`} className="stroke-ink-soft" strokeWidth={1.5} strokeDasharray="3 3" />
+      <text x={px} y={y0 - 34} textAnchor="middle" className="fill-ink-soft text-[11px]">
         한가운데
       </text>
     </g>
@@ -262,7 +294,8 @@ function RoundArrow({ from, to }: { from: number; to: number }) {
   const s = useStage();
   const x1 = s.sx(from);
   const x2 = s.sx(to);
-  const y = s.sy(0) - 18;
+  // 몫 글자(점 위)와 겹치지 않게 수직선 가까이 긋는다.
+  const y = s.sy(0) - 10;
   const dir = x2 >= x1 ? 1 : -1;
   return (
     <g aria-hidden>
