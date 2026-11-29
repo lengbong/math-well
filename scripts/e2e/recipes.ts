@@ -794,3 +794,46 @@ async function sketch(c: Ctx, truth: (h: number[][]) => number[][]) {
     for (let col = 0; col < g[r].length; col++)
       if (g[r][col]) await c.press(pad.getByRole("button", { name: `${r + 1}번째 줄 ${col + 1}번째 칸` }), "Enter");
 }
+
+/* ───────── 고1 공통수학2: 원의 방정식 · 도형의 이동 ───────── */
+
+Object.assign(RECIPES, {
+  // 원의 방정식: 점 P를 키보드로 옮겨 거리가 5인 격자점을 찾고, 중심을 끌고 반지름을 맞춘다
+  "h1-circle-equation s:locus.1": async (c) => {
+    for (const [x, y] of [[5, 0], [4, 3], [3, 4], [0, 5], [-3, 4], [-4, 3], [-5, 0], [-4, -3]]) await moveXY(c, c.slider("점 P"), x, y);
+  },
+  "h1-circle-equation s:general.5": async (c) => {
+    await moveXY(c, c.slider("원의 중심"), 1, -2);
+    await c.setSlider(c.slider("반지름"), 3);
+  },
+  "h1-circle-equation c:diameter-ends": async (c) => {
+    // 마우스로 중심을 조금 끌어 본 뒤 키보드로 맞춘다
+    await c.dragBy(c.slider("원의 중심"), 30, 20);
+    await moveXY(c, c.slider("원의 중심"), 2, -2);
+    await c.setSlider(c.slider("반지름"), 5);
+  },
+
+  // 원과 직선: y절편 점을 위아래로, 기울기 슬라이더, 접점을 원을 따라
+  "h1-circle-line s:distance.3": (c) => c.setSlider(c.slider("직선의 y절편"), 5, { vertical: true }),
+  "h1-circle-line c:tangent-slope-half": async (c) => {
+    await c.setSlider(c.slider("기울기"), -0.5);
+    await c.setSlider(c.slider("직선의 y절편"), 4.5, { vertical: true });
+  },
+  "h1-circle-line c:tangent-from-outside": (c) => c.until((s) => s.passes, () => c.press(c.slider("접점 T"), "ArrowLeft"), 14),
+
+  // 도형의 이동: 옮긴 양 슬라이더, 점·중심 끌기, 대칭의 기준 고르기
+  "h1-figure-transform s:figure-shift.4": async (c) => {
+    await c.setSlider(c.slider("x축 방향으로"), -2);
+    await c.setSlider(c.slider("y축 방향으로"), 3);
+  },
+  "h1-figure-transform s:mirror-point.3": (c) => moveXY(c, c.slider("점 P"), 4, -2),
+  "h1-figure-transform c:slide-line": async (c) => {
+    // 마우스로 손잡이를 오른쪽으로 끌어 본 뒤 슬라이더로 맞춘다
+    await c.dragBy(c.slider("도형을 옮기는 손잡이"), 40, 0);
+    await c.setSlider(c.slider("x축 방향으로"), 3);
+  },
+  "h1-figure-transform c:mirror-circle": async (c) => {
+    await radio(c, "대칭의 기준", "직선 y = x");
+    await moveXY(c, c.slider("원의 중심"), 3, -2);
+  },
+} satisfies Record<string, Recipe>);
