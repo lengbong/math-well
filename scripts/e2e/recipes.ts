@@ -1091,3 +1091,61 @@ Object.assign(RECIPES, {
   "h1-quadratic-inequality c:mark-upside-down": (c) => h1MarkParabola(c, -1, 3, "두 점 사이", false),
   "h1-quadratic-inequality c:system-two-quadratics": (c) => h1MarkCommon(c, -2, 1, false, false),
 } satisfies Record<string, Recipe>);
+
+/* ───────── 고1: 평면좌표와 직선의 방정식 ───────── */
+
+/** 점과 직선(PointLineShortestPath): 키보드로 Q를 선분 PQ가 짧아지는 쪽으로 옮겨 수선의 발까지 */
+async function h1LineToFoot(c: Ctx) {
+  const q = c.slider("직선 위의 점 Q");
+  let key = "ArrowRight";
+  await c.until(
+    (s) => s.isFoot,
+    async () => {
+      const before = (await c.state()).pq;
+      await c.press(q, key);
+      const after = (await c.state()).pq;
+      if (after >= before) key = key === "ArrowRight" ? "ArrowLeft" : "ArrowRight";
+    },
+    80,
+  );
+}
+
+Object.assign(RECIPES, {
+  // 두 점 사이의 거리(CoordDistanceTriangle): 점을 키보드 화살표로
+  "h1-distance-points s:equidistant.1": (c) => moveXY(c, c.slider("점 P"), 2, 0),
+  "h1-distance-points c:make-five": (c) => moveXY(c, c.slider("점 B"), 0, 2),
+  "h1-distance-points c:equidistant-y-axis": (c) => moveXY(c, c.slider("점 P"), 0, -1),
+
+  // 선분의 내분점(SectionPointDivider): 끝점은 화살표로, 비는 +/− 단추로
+  "h1-section-point s:midpoint.2": (c) => moveXY(c, c.slider("점 B"), 5, -2),
+  "h1-section-point c:find-ratio": async (c) => {
+    await stepTo(c, "m", (s) => s.m, 3);
+    await stepTo(c, "n", (s) => s.n, 2);
+  },
+  "h1-section-point c:centroid-to-origin": (c) => moveXY(c, c.slider("점 C"), 5, -1),
+
+  // 직선의 방정식(LineConditionProbe): 점 A는 화살표로, 기울기·계수는 슬라이더로
+  "h1-line-equation s:two-points.4": async (c) => {
+    await moveXY(c, c.slider("점 A"), 2, -2);
+    await c.setSlider(c.slider("기울기 m"), -1.5);
+  },
+  "h1-line-equation c:through-two-marks": async (c) => {
+    await c.setSlider(c.slider("기울기 m"), 0.5);
+    await moveXY(c, c.slider("점 A"), 4, 3);
+  },
+  "h1-line-equation c:vertical-by-coefficients": async (c) => {
+    await c.setSlider(c.slider("b"), 0);
+    await c.setSlider(c.slider("c"), -3);
+  },
+
+  // 평행과 수직(PerpendicularSlopeTurner): 직선 m의 손잡이를 화살표로
+  "h1-parallel-perpendicular s:rotate-triangle.1": (c) => moveXY(c, c.slider("직선 m의 손잡이"), -1, 4),
+  "h1-parallel-perpendicular c:make-perpendicular": (c) => moveXY(c, c.slider("직선 m의 손잡이"), 3, 5),
+  "h1-parallel-perpendicular c:make-parallel": (c) => moveXY(c, c.slider("직선 m의 손잡이"), 0, 4),
+
+  // 점과 직선 사이의 거리(PointLineShortestPath): Q는 직선을 따라, P는 격자 위에서 화살표로
+  "h1-point-line-distance s:shortest-is-perpendicular.1": h1LineToFoot,
+  "h1-point-line-distance s:meaning.3": (c) => moveXY(c, c.slider("점 P"), 2, 1),
+  "h1-point-line-distance c:find-foot": h1LineToFoot,
+  "h1-point-line-distance c:distance-three": (c) => moveXY(c, c.slider("점 P"), 5, 0),
+} satisfies Record<string, Recipe>);
