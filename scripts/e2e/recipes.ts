@@ -1010,6 +1010,8 @@ Object.assign(RECIPES, {
     await setEntry(c, "B", 1, 1, (s) => s.b, 1);
   },
 
+} satisfies Record<string, Recipe>);
+
 /* ───────── 고1: 여러 가지 방정식과 부등식 ───────── */
 
 /** HigherDegreeRootSplitter: x축 위의 점을 근으로 옮기고(키보드) 나누기 버튼을 누른다 */
