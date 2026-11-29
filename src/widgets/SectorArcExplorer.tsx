@@ -8,6 +8,9 @@
  * - angle: 중심각(도, 기본 60), angleStep(기본 5)
  * - show: 보일 값 ["arc","area","ratio","copies","halfRL","memory","chord"] (기본 ["arc","area","ratio"])
  *   chord = 현 AB와 활꼴, 현의 길이(어림값)
+ *   fan = 부채꼴을 가느다란 삼각형 여러 개로 나눠 보기(조각 수 조절, 넓이 비교)
+ * - labels: 그림 안에 "부채꼴", "호 AB", "현 AB", "활꼴", "중심각" 이름을 쓴다(기본 false)
+ * - pieces: fan의 처음 조각 수(2~24, 기본 4)
  * - lock: true 또는 ["r","angle"]
  *
  * onState: { r, angle, arcPi, areaPi, fraction, chord }  (호의 길이 = arcPi·π, 넓이 = areaPi·π, fraction = angle/360, chord = 현의 길이)
@@ -26,6 +29,7 @@ import {
   Segment,
   Slider,
   Stage,
+  Stepper,
   Tex,
   WidgetFrame,
   clamp,
@@ -46,7 +50,7 @@ export const meta: WidgetMeta = {
   lab: true,
 };
 
-type Show = "arc" | "area" | "ratio" | "copies" | "halfRL" | "memory" | "chord";
+type Show = "arc" | "area" | "ratio" | "copies" | "halfRL" | "memory" | "chord" | "fan";
 type Params = {
   r?: number;
   rMin?: number;
@@ -54,6 +58,8 @@ type Params = {
   angle?: number;
   angleStep?: number;
   show?: Show[];
+  labels?: boolean;
+  pieces?: number;
   lock?: boolean | string[];
 };
 
@@ -88,6 +94,8 @@ export default function SectorArcExplorer({ params, onState }: WidgetProps<Param
     angle: 60,
     angleStep: 5,
     show: ["arc", "area", "ratio"] as string[],
+    labels: false,
+    pieces: 4,
     lock: false as boolean | string[],
   });
   const step = clamp(Math.round(p.angleStep), 1, 90);
@@ -97,6 +105,7 @@ export default function SectorArcExplorer({ params, onState }: WidgetProps<Param
   const [r, setR] = useState(clamp(Math.round(p.r), rMin, rMax));
   const [angle, setAngle] = useState(clamp(Math.round(p.angle / step) * step, step, 360));
   const [memo, setMemo] = useState<{ r: number; angle: number } | null>(null);
+  const [pieces, setPieces] = useState(clamp(Math.round(p.pieces), 2, 24));
 
   const fraction = angle / 360;
   const arcPi = cleanFloat((2 * r * angle) / 360);
@@ -173,6 +182,16 @@ export default function SectorArcExplorer({ params, onState }: WidgetProps<Param
               약 {fmtNum(chord, { digits: 2 })}
             </Readout>
           )}
+          {show.has("fan") && (
+            <Readout label={`삼각형 ${pieces}개의 넓이 합`} tone="gold">
+              약 {fmtNum(pieces * 0.5 * r * r * Math.sin((angle * DEG) / pieces), { digits: 2 })}
+            </Readout>
+          )}
+          {show.has("fan") && (
+            <Readout label="부채꼴의 넓이" tone="number">
+              약 {fmtNum(areaPi * Math.PI, { digits: 2 })}
+            </Readout>
+          )}
           {show.has("halfRL") && (
             <Readout label="½ × 반지름 × 호">
               <Tex>{`\\tfrac{1}{2}\\times ${r}\\times ${texPi(arcPi)} = ${texPi(areaPi)}`}</Tex>
@@ -184,6 +203,7 @@ export default function SectorArcExplorer({ params, onState }: WidgetProps<Param
         <>
           {!lockR && <Slider label="반지름" value={r} onChange={setR} min={rMin} max={rMax} step={1} unit="cm" tone="geometry" />}
           {!lockA && <Slider label="중심각" value={angle} onChange={setAngle} min={step} max={360} step={step} unit="°" tone="geometry" />}
+          {show.has("fan") && <Stepper label="삼각형 조각 수" value={pieces} onChange={setPieces} min={2} max={24} tone="gold" />}
           {show.has("memory") && (
             <KitButton onClick={() => setMemo({ r, angle })} tone="geometry">
               {memo ? "다시 기억하기" : "지금 부채꼴 기억하기"}
@@ -230,6 +250,20 @@ export default function SectorArcExplorer({ params, onState }: WidgetProps<Param
           <Arc center={[0, 0]} r={memo.r} from={0} to={memo.angle * DEG} sector tone="faint" dashed weight={1.5} fillOpacity={0.06} />
         )}
         <Arc center={[0, 0]} r={r} from={0} to={angle * DEG} sector tone="geometry" fillTone="number" fillOpacity={0.22} weight={1.5} />
+        {show.has("fan") &&
+          Array.from({ length: pieces }, (_, i) => {
+            const a0 = (angle * DEG * i) / pieces, a1 = (angle * DEG * (i + 1)) / pieces;
+            return (
+              <Polygon
+                key={`fan${i}`}
+                points={[[0, 0], [r * Math.cos(a0), r * Math.sin(a0)], [r * Math.cos(a1), r * Math.sin(a1)]]}
+                tone="gold"
+                fillTone="number"
+                fillOpacity={i % 2 ? 0.18 : 0.42}
+                weight={1.25}
+              />
+            );
+          })}
         <Arc center={[0, 0]} r={r} from={0} to={angle * DEG} tone="function" weight={4.5} />
         {show.has("chord") && angle < 360 && (
           <>
@@ -284,6 +318,7 @@ export default function SectorArcExplorer({ params, onState }: WidgetProps<Param
         <Label x={B[0]} y={B[1]} place={B[1] >= -0.01 ? "ne" : "se"} gap={14} weight="bold" tone="brand">
           B
         </Label>
+        {p.labels && <NameLabels r={r} angle={angle} chord={show.has("chord")} />}
       </Stage>
     </WidgetFrame>
   );
@@ -297,5 +332,40 @@ function RatioBar({ label, value, cls }: { label: string; value: number; cls: st
         <span className={`absolute inset-y-0 left-0 rounded-full ${cls}`} style={{ width: `${value * 100}%`, transition: "width .15s" }} />
       </span>
     </div>
+  );
+}
+
+/** 그림 안 이름표: 색은 그림과 같은 토큰 */
+function NameLabels({ r, angle, chord }: { r: number; angle: number; chord: boolean }) {
+  const mid = (angle / 2) * DEG;
+  const at = (k: number): [number, number] => [k * Math.cos(mid), k * Math.sin(mid)];
+  const [ax, ay] = at(r + 0.75);
+  // 현이 있으면 "부채꼴"은 B 쪽으로 비켜 쓴다(각 표시·현 이름과 겹치지 않게)
+  const sa = (chord ? angle * 0.75 : angle / 2) * DEG;
+  const sr = chord ? r * 0.48 : r * 0.55;
+  const [sx, sy] = [sr * Math.cos(sa), sr * Math.sin(sa)];
+  const [gx, gy] = at((r + r * Math.cos(mid)) / 2);
+  const showSeg = chord && angle >= 70 && angle < 360;
+  return (
+    <>
+      <Label x={ax} y={ay} place="c" tone="function" weight="bold" size={13}>
+        {angle < 360 ? "호 AB" : "원 전체"}
+      </Label>
+      {angle >= 30 && (
+        <Label x={sx} y={sy} place="c" tone="number" weight="bold" size={13}>
+          부채꼴
+        </Label>
+      )}
+      {showSeg && (
+        <Label x={gx} y={gy} place="c" tone="data" weight="bold" size={12}>
+          활꼴
+        </Label>
+      )}
+      {chord && angle < 360 && angle >= 40 && (
+        <Label x={r * 0.78 + r * 0.22 * Math.cos(angle * DEG)} y={r * 0.22 * Math.sin(angle * DEG)} place={angle > 180 ? "n" : "sw"} tone="data" size={12} weight="bold">
+          현 AB
+        </Label>
+      )}
+    </>
   );
 }
