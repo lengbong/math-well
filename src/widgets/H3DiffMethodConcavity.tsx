@@ -79,7 +79,7 @@ const FNS: Record<string, Fn> = {
   quartic: { f: (x) => x ** 4 / 4 - 1.5 * x * x, d1: (x) => x ** 3 - 3 * x, d2: (x) => 3 * x * x - 3, tex: "y = \\frac{1}{4}x^{4} - \\frac{3}{2}x^{2}", dom: [-2.5, 2.5, 0.25], x0: -2, y: [-3, 1.5], dy: [-9, 9], pi: false, infl: [-1, 1], ext: [{ x: -Math.sqrt(3), kind: "min" }, { x: 0, kind: "max" }, { x: Math.sqrt(3), kind: "min" }] },
   x4: { f: (x) => x ** 4, d1: (x) => 4 * x ** 3, d2: (x) => 12 * x * x, tex: "y = x^{4}", dom: [-1.5, 1.5, 0.25], x0: -1, y: [-0.6, 5.2], dy: [-14, 14], pi: false, infl: [], ext: [{ x: 0, kind: "min" }] },
   sin: { f: Math.sin, d1: Math.cos, d2: (x) => -Math.sin(x), tex: "y = \\sin x", dom: [0, 2 * PI, PI / 12], x0: PI / 6, y: [-1.5, 1.5], dy: [-1.5, 1.5], pi: true, infl: [PI], ext: [{ x: PI / 2, kind: "max" }, { x: 1.5 * PI, kind: "min" }] },
-  xexp: { f: (x) => x * Math.exp(-x), d1: (x) => (1 - x) * Math.exp(-x), d2: (x) => (x - 2) * Math.exp(-x), tex: "y = xe^{-x}", dom: [-0.5, 5, 0.25], x0: 0.5, y: [-0.9, 0.6], dy: [-0.4, 1.8], pi: false, infl: [2], ext: [{ x: 1, kind: "max" }] },
+  xexp: { f: (x) => x * Math.exp(-x), d1: (x) => (1 - x) * Math.exp(-x), d2: (x) => (x - 2) * Math.exp(-x), tex: "y = xe^{-x}", dom: [-0.5, 5, 0.25], x0: 0.5, y: [-0.9, 0.6], dy: [-0.4, 2.6], pi: false, infl: [2], ext: [{ x: 1, kind: "max" }] },
   "x-2sin": { f: (x) => x - 2 * Math.sin(x), d1: (x) => 1 - 2 * Math.cos(x), d2: (x) => 2 * Math.sin(x), tex: "y = x - 2\\sin x", dom: [0, 2 * PI, PI / 12], x0: PI / 6, y: [-1.2, 7.5], dy: [-1.5, 3.5], pi: true, infl: [PI], ext: [{ x: PI / 3, kind: "min" }, { x: (5 * PI) / 3, kind: "max" }] },
 };
 

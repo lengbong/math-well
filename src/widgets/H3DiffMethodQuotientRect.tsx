@@ -113,7 +113,7 @@ export default function H3DiffMethodQuotientRect({ params, onState }: WidgetProp
           <Readout label="세로 q(x) (분홍)" tone="data">
             <Tex>{`${qTex} = ${tx(q)}`}</Tex>
           </Readout>
-          <Readout label="늘어난 넓이 Δf = 파란 띠 + 분홍 띠 + 모서리" tone="ink">
+          <Readout label={shrink ? "늘어난 넓이 Δf = 파란 띠 − 잘린 빨간 띠 − 잘린 모서리" : "늘어난 넓이 Δf = 파란 띠 + 분홍 띠 + 모서리"} tone="ink">
             <Tex>{`${tx(df)} = ${tx(rightStrip)} ${topStrip < 0 ? "" : "+"} ${tx(topStrip)} ${corner < 0 ? "" : "+"} ${tx(corner)}`}</Tex>
           </Readout>
           {hIdx === H_LIST.length - 1 && (
@@ -153,7 +153,9 @@ export default function H3DiffMethodQuotientRect({ params, onState }: WidgetProp
         {dg > 0 && <Polygon points={[[g, 0], [g2, 0], [g2, q], [g, q]]} tone="function" fillTone="function" fillOpacity={0.45} weight={1.5} />}
         {/* 위쪽 띠: 가로 g × Δq */}
         {!shrink && dq > 0 && <Polygon points={[[0, q], [g, q], [g, q2], [0, q2]]} tone="data" fillTone="data" fillOpacity={0.45} weight={1.5} />}
-        {shrink && <Polygon points={[[0, q2], [g, q2], [g, q], [0, q]]} tone="bad" fillTone="bad" fillOpacity={0.18} weight={1.5} dashed />}
+        {shrink && <Polygon points={[[0, q2], [g, q2], [g, q], [0, q]]} tone="bad" fillTone="bad" fillOpacity={0.4} weight={2} dashed />}
+        {/* 세로가 줄면 파란 띠의 위쪽 모서리도 잘려 나간다 */}
+        {shrink && dg > 0 && <Polygon points={[[g, q2], [g2, q2], [g2, q], [g, q]]} tone="bad" fillTone="soft" fillOpacity={0.6} weight={1.5} dashed />}
         {/* 모서리 */}
         {dg > 0 && !shrink && dq > 0 && <Polygon points={[[g, q], [g2, q], [g2, q2], [g, q2]]} tone="soft" fillTone="soft" fillOpacity={0.5} weight={1} />}
         {/* 새 직사각형 테두리 */}

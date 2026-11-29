@@ -102,7 +102,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "H3DiffMethodStretchChain",
-          params: { mode: "chain", inner: "2x+1", outer: "x5", x: 0, xRange: [-1, 1, 0.5] },
+          params: { mode: "chain", inner: "2x+1", outer: "x5", x: 0, xRange: [-1, 0.25, 0.25], hIndex: 2 },
           caption: "x = 0에서 h를 가장 작게 해 보세요. 파랑 배율은 x를 옮겨도 늘 같은가요?",
         },
         {
@@ -182,7 +182,7 @@ const lesson: Lesson = {
         },
         {
           type: "text",
-          md: "넓이가 1로 정해져 있으니 늘어난 넓이 $\\Delta f$는 0이에요. 가로가 늘어 생긴 **파란 띠**만큼, 세로가 줄어 **빨간 점선 띠**가 잘려 나가요. 그래서 세로 $\\frac{1}{x}$의 배율은 음수예요.\n\n몫의 미분법에서 $f = 1$, $f' = 0$을 넣으면 돼요.",
+          md: "넓이가 1로 정해져 있으니 늘어난 넓이 $\\Delta f$는 0이에요. 가로가 늘어 생긴 **파란 띠**만큼, 세로가 줄어 **빨간 점선 띠**(와 그 옆의 작은 모서리)가 잘려 나가요. 그래서 세로 $\\frac{1}{x}$의 배율은 음수예요.\n\n몫의 미분법에서 $f = 1$, $f' = 0$을 넣으면 돼요.",
         },
         { type: "math", tex: "\\left(\\frac{1}{g}\\right)' = -\\frac{g'}{g^{2}}" },
         { type: "math", tex: "\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^{2}}" },
@@ -373,7 +373,7 @@ const lesson: Lesson = {
         prompt: "$\\tan x = \\frac{\\sin x}{\\cos x}$에 몫의 미분법을 써서 $(\\tan x)'$을 구한 뒤, $x = \\frac{\\pi}{4}$에서의 값을 구해 보세요.",
         answer: 2,
         hints: ["$(\\sin x)' = \\cos x$, $(\\cos x)' = -\\sin x$예요.", "분자는 $\\cos x \\cdot \\cos x - \\sin x \\cdot (-\\sin x) = \\cos^2 x + \\sin^2 x = 1$이에요."],
-        explain: "$(\\tan x)' = \\frac{\\cos^2 x + \\sin^2 x}{\\cos^2 x} = \\frac{1}{\\cos^2 x} = \\sec^2 x$예요. $\\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$이니 $\\cos^2\\frac{\\pi}{4} = \\frac{1}{2}$, 따라서 값은 2예요.",
+        explain: "$(\\tan x)' = \\frac{\\cos^2 x + \\sin^2 x}{\\cos^2 x} = \\frac{1}{\\cos^2 x}$예요. $\\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$이니 $\\cos^2\\frac{\\pi}{4} = \\frac{1}{2}$, 따라서 값은 2예요.",
       },
     },
     {

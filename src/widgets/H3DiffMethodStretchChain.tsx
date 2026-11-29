@@ -170,7 +170,7 @@ export default function H3DiffMethodStretchChain({ params, onState }: WidgetProp
 
   return (
     <WidgetFrame
-      hint={single ? "x를 옮기고, h를 점점 작게 해 보세요" : "h를 점점 작게 해 보세요. 보라 막대에 파란 막대가 몇 개 들어가나요?"}
+      hint={p.lockH ? "보라 막대에 파란 막대가 몇 개, 주황 막대가 몇 개 들어가나요?" : single ? "x를 옮기고, h를 점점 작게 해 보세요" : "h를 점점 작게 해 보세요. 보라 막대에 파란 막대가 몇 개 들어가나요?"}
       readout={
         <>
           {!single && (
