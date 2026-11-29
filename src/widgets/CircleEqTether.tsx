@@ -320,7 +320,9 @@ function Build({
   const [a, b] = c;
   const g = general(a, b, r);
   const match = !!target && target[0] === a && target[1] === b && Math.abs(target[2] - r) < 1e-9;
-  useReportState(onState, { mode: "build", a, b, r, px: a + r, py: b, dx: r, dy: 0, d2: r * r, where: "on", found: 0, ...g, match });
+  // 반지름은 y축에서 먼 쪽으로 긋는다(y축 위의 "b = …" 글자와 겹치지 않게)
+  const side = a < 0 ? -1 : 1;
+  useReportState(onState, { mode: "build", a, b, r, px: a + side * r, py: b, dx: side * r, dy: 0, d2: r * r, where: "on", found: 0, ...g, match });
   const [xMin, xMax, yMin, yMax] = view;
   const Eq = gen ? GeneralEq : StandardEq;
   return (
@@ -361,15 +363,16 @@ function Build({
             {`b = ${n(b)}`}
           </Label>
         )}
-        <Segment from={c} to={[a + r, b]} tone="geometry" weight={3.5} />
-        <Label x={a + r / 2} y={b} place="n" tone="geometry" weight="bold" size={15}>{`r = ${n(r)}`}</Label>
-        <Point x={a + r} y={b} tone="geometry" radius={4} />
+        <Segment from={c} to={[a + side * r, b]} tone="geometry" weight={3.5} />
+        <Label x={a + (side * r) / 2} y={b} place="n" tone="geometry" weight="bold" size={15}>{`r = ${n(r)}`}</Label>
+        <Point x={a + side * r} y={b} tone="geometry" radius={4} />
         {isLocked(lock, "center") ? (
           <Point x={a} y={b} radius={6} />
         ) : (
           <DragPoint x={a} y={b} onChange={setC} label="말뚝 C(중심)" snap={1} tone="ink" bubble={(q) => `C(${n(q[0])}, ${n(q[1])})`} />
         )}
-        <Label x={a} y={b} place="sw" gap={12} weight="bold">C</Label>
+        {/* 반지름의 반대쪽에, 중심이 x축 위(b = 0)이면 아래의 "a = …" 글자와 겹치지 않게 위로 */}
+        <Label x={a} y={b} place={side > 0 ? (b === 0 ? "nw" : "sw") : b === 0 ? "ne" : "se"} gap={12} weight="bold">C</Label>
       </Stage>
     </WidgetFrame>
   );

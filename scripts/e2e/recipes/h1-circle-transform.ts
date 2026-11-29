@@ -22,7 +22,7 @@ const point = (c: Ctx, name: string) => c.card.getByRole("slider", { name, exact
 
 const R: Record<string, Recipe> = {
   // 원의 방정식: 줄이 팽팽한 격자점(반지름 5)을 8군데 이상 차례로 밟는다
-  "h1-circle-equation s:taut-rope.1": async (c) => {
+  "h1-circle-equation s:taut-rope.0": async (c) => {
     const P = point(c, "점 P");
     const stops: [number, number][] = [[3, 4], [4, 3], [5, 0], [4, -3], [3, -4], [0, -5], [-3, -4], [-4, -3], [-5, 0]];
     for (const [x, y] of stops) {
@@ -32,7 +32,7 @@ const R: Record<string, Recipe> = {
     }
   },
   // 식을 보고 원 그리기: (x + 2)² + (y − 1)² = 9
-  "h1-circle-equation s:read-equation.1": async (c) => {
+  "h1-circle-equation s:read-equation.0": async (c) => {
     await moveXY(c, point(c, "말뚝 C(중심)"), -2, 1);
     await c.setSlider(c.slider("줄의 길이(반지름)"), 3);
   },
@@ -53,7 +53,7 @@ const R: Record<string, Recipe> = {
     ),
 
   // 도형의 이동: x축에 뒤집고 y축에 뒤집으면 원점 대칭
-  "h1-figure-transform s:flag-chain.1": async (c) => {
+  "h1-figure-transform s:flag-chain.0": async (c) => {
     await c.click("x축에 뒤집기");
     await c.click("y축에 뒤집기");
   },

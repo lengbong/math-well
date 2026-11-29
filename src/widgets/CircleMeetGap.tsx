@@ -388,6 +388,9 @@ function Tangent({ rr, T0, view, onState }: { rr: number; T0: Vec2 | null; view:
   const clean = (v: number) => Math.round(v * 1e6) / 1e6;
   const slopeR = Math.abs(x1) < EPS ? null : clean(y1 / x1);
   const slopeT = Math.abs(y1) < EPS ? null : clean(-x1 / y1);
+  // 글자로 보일 때는 반올림 전 값을 써야 4/3 같은 분수가 "1.333"으로 바뀌지 않는다
+  const rawR = Math.abs(x1) < EPS ? null : y1 / x1;
+  const rawT = Math.abs(y1) < EPS ? null : -x1 / y1;
   useReportState(onState, { mode: "tangent", a: 0, b: 0, rr, m: 0, k: 0, d2: rr, count: 1, tangent: true, A: 0, B: 0, C: 0, D: 0, tx: clean(x1), ty: clean(y1), slopeR, slopeT });
   const [xMin, xMax, yMin, yMax] = view;
   const lattice = pts.every((q) => Number.isInteger(q[0]) && Number.isInteger(q[1]));
@@ -401,10 +404,10 @@ function Tangent({ rr, T0, view, onState }: { rr: number; T0: Vec2 | null; view:
           <Readout label="T" tone="ink">
             (<span className={GOLD}>{n(x1)}</span>, <span className={PURPLE}>{n(y1)}</span>)
           </Readout>
-          <Readout label="초록 반지름 OT의 기울기" tone="geometry">{sl(slopeR)}</Readout>
-          <Readout label="접선의 기울기" tone="brand">{sl(slopeT)}</Readout>
-          {slopeR !== null && slopeT !== null && (
-            <Readout label="두 기울기의 곱" tone="good" emphasis>{`${slopeR < 0 ? `(${fmtFrac(slopeR)})` : fmtFrac(slopeR)} × ${slopeT < 0 ? `(${fmtFrac(slopeT)})` : fmtFrac(slopeT)} = ${n(slopeR * slopeT)}`}</Readout>
+          <Readout label="초록 반지름 OT의 기울기" tone="geometry">{sl(rawR)}</Readout>
+          <Readout label="접선의 기울기" tone="brand">{sl(rawT)}</Readout>
+          {rawR !== null && rawT !== null && (
+            <Readout label="두 기울기의 곱" tone="good" emphasis>{`${rawR < 0 ? `(${fmtFrac(rawR)})` : fmtFrac(rawR)} × ${rawT < 0 ? `(${fmtFrac(rawT)})` : fmtFrac(rawT)} = ${n(rawR * rawT)}`}</Readout>
           )}
           {lattice && (
             <Readout label="접선의 식" tone="ink" emphasis>
