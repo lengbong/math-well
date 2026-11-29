@@ -144,9 +144,9 @@ export default function H2ProbLetterShuffle({ params, onState }: WidgetProps<H2P
         </>
       )}
       <span className="text-ink-soft">=</span>
-      <span className="text-ink-soft">{labeledTotal}</span>
       {repeated.length > 0 && (
         <>
+          <span className="text-ink-soft">{labeledTotal}</span>
           <span className="text-ink-soft">÷</span>
           <span className="text-ink-soft">{labeledTotal / total}</span>
           <span className="text-ink-soft">=</span>

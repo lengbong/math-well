@@ -20,7 +20,7 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { Readout, Segmented, Stepper, Tex, WidgetFrame, gcd, useReportState, withDefaults } from "@/widgets/kit";
+import { Readout, Segmented, Stepper, Tex, WidgetFrame, gcd, josa, useReportState, withDefaults } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "한 줄만 남기는 표",
@@ -237,7 +237,7 @@ export default function H2ProbTableFilter({ params, onState }: WidgetProps<H2Pro
           </table>
         </div>
         <div className="mt-1 text-center text-xs text-ink-soft">
-          {filter === "all" ? `전체 ${N}${p.unit}이 모두 보여요.` : `남은 ${keptN}${p.unit}만 새 전체로 봐요. 지운 칸은 이제 셈에 넣지 않아요.`}
+          {filter === "all" ? `전체 ${josa(`${N}${p.unit}`, "이/가")} 모두 보여요.` : `남은 ${keptN}${p.unit}만 새 전체로 봐요. 지운 칸은 이제 셈에 넣지 않아요.`}
         </div>
       </div>
     </WidgetFrame>

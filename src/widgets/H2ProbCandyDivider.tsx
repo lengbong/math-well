@@ -1,7 +1,7 @@
 "use client";
 /**
  * 사탕과 칸막이 — 고2 확률과 통계, 중복조합.
- * 똑같은 사탕 r개를 n명에게 나누어 주는 방법을 −/+로 만든다. 나눈 결과는 늘 "사탕 r개와 칸막이 (n−1)개를 한 줄로
+ * 똑같은 사탕 r개를 n명에게 나누어 주는 방법을 −/+로 만든다(칸막이는 검은 막대). 나눈 결과는 늘 "사탕 r개와 칸막이 (n−1)개를 한 줄로
  * 늘어놓은 것"과 짝이 맞는다(칸막이 사이의 사탕 = 그 사람 몫). 그래서 나누는 방법의 수는
  * 자리 (n+r−1)개 중 칸막이 자리 (n−1)개(= 사탕 자리 r개)를 고르는 방법의 수 ₙHᵣ = ₙ₊ᵣ₋₁Cᵣ이다.
  *
@@ -230,7 +230,7 @@ export default function H2ProbCandyDivider({ params, onState }: WidgetProps<H2Pr
             </svg>
           </div>
           <div className="text-xs text-ink-soft">
-            칸막이 {n - 1}개가 {n}명의 몫을 가르는 경계예요. 자리 {free + n - 1}개 중 {p.item} 자리 {free}개만 고르면 나누는 방법이 하나 정해져요.
+            칸막이 {n - 1}개가 몫 {n}개를 가르는 경계예요. 자리 {free + n - 1}개 중 {p.item} 자리 {free}개만 고르면 나누는 방법이 하나 정해져요.
           </div>
         </div>
         {p.collect && found.length > 0 && (
