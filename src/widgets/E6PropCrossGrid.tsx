@@ -6,7 +6,7 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { Readout, Segmented, Tex, WidgetFrame, clamp, useReportState, withDefaults } from "@/widgets/kit";
+import { Readout, Segmented, Tex, WidgetFrame, clamp, useReportState, withDefaults, josa } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "외항의 곱·내항의 곱 칸 그림",
@@ -79,7 +79,7 @@ export default function E6PropCrossGrid({ params, onState }: WidgetProps<Params,
       }
       footer={
         <span>
-          두 그림 모두 {a} × {b} 묶음(굵은 테두리)이 {k}개예요. 그래서 칸 수가 {a} × {b} × {k} = {outer}로 같아요.
+          두 그림 모두 {a} × {b} 묶음(굵은 테두리)이 {k}개예요. 그래서 칸 수가 {a} × {b} × {k} = {josa(outer, "으로/로")} 같아요.
         </span>
       }
     >

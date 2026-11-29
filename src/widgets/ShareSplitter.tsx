@@ -110,7 +110,7 @@ export default function ShareSplitter({ params, onState }: WidgetProps<Params, S
       }
       controls={
         tgt && p.allowParts ? (
-          <Toggle label={`띠를 ${tgt[0]} + ${tgt[1]} = ${tgt[0] + tgt[1]}칸으로 똑같이 나눠 보기`} checked={showParts} onChange={setShowParts} />
+          <Toggle label={`띠를 ${tgt[0]} + ${tgt[1]} = ${tgt[0] + tgt[1]}묶음으로 똑같이 나눠 보기`} checked={showParts} onChange={setShowParts} />
         ) : undefined
       }
     >
