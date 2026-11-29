@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { RECIPES, seek, moveXY, radio, type Ctx, type Recipe } from "../recipes";
 
 /** 산점도·자료 점처럼 번호가 붙은 점들을 차례로 키보드로 옮긴다. to = [점 이름, x, y][] */
