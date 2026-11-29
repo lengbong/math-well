@@ -912,3 +912,101 @@ Object.assign(RECIPES, {
   },
   "h1-quadratic-max-min c:right-end-puzzle": (c) => c.setSlider(c.slider("범위의 오른쪽 끝"), 5),
 } satisfies Record<string, Recipe>);
+
+/* ───────── 고1: 경우의 수·행렬 ───────── */
+
+/** 주사위 표(SampleSpaceGrid)에서 조건에 맞는 칸을 마우스로 칠한다 */
+async function paintDice(c: Ctx, pred: (x: number, y: number) => boolean) {
+  for (let x = 1; x <= 6; x++)
+    for (let y = 1; y <= 6; y++)
+      if (pred(x, y)) await c.card.getByRole("button", { name: new RegExp(`^주사위 A ${x}, 주사위 B ${y}`) }).click();
+}
+/** 행렬 위젯(MatrixEntryBoard, PriceQuantityMatrix): 점선 칸에 초점을 두고 ↑/↓ 키로 성분을 want로 */
+async function setEntry(c: Ctx, name: string, i: number, j: number, read: (s: any) => number[][], want: number) {
+  const cell = c.card.getByRole("button", { name: new RegExp(`^${name}의 \\(${i + 1}, ${j + 1}\\) 성분`) }).first();
+  await c.until(
+    (s) => read(s)[i][j] === want,
+    async () => c.press(cell, read(await c.state())[i][j] < want ? "ArrowUp" : "ArrowDown"),
+    40,
+  );
+}
+async function setMatrix(c: Ctx, name: string, read: (s: any) => number[][], want: number[][]) {
+  for (let i = 0; i < want.length; i++) for (let j = 0; j < want[i].length; j++) await setEntry(c, name, i, j, read, want[i][j]);
+}
+/** OrderBundleGrouper: 남은 것의 첫 조각을 눌러 가며 모두 묶는다 */
+async function bundleEvery(c: Ctx) {
+  await c.until(
+    (s) => s.allBundled,
+    () => c.card.getByRole("button", { name: /순서만 다른 것끼리 묶기$/ }).first().click(),
+    30,
+  );
+}
+
+Object.assign(RECIPES, {
+  // 합의 법칙과 곱의 법칙
+  "h1-sum-product-rule s:sum-rule.1": async (c) => {
+    await paintDice(c, (x, y) => x + y === 5);
+    await c.card.getByRole("radio", { name: "합이 10" }).click();
+    await paintDice(c, (x, y) => x + y === 10);
+  },
+  "h1-sum-product-rule s:divisor-count.3": (c) => stepTo(c, "2의 지수", (s) => s.a, 4),
+  "h1-sum-product-rule c:smallest-twelve": async (c) => {
+    await stepTo(c, "2의 지수", (s) => s.a, 3);
+    await stepTo(c, "3의 지수", (s) => s.b, 2);
+  },
+  "h1-sum-product-rule c:lunch-eighteen": async (c) => {
+    await stepTo(c, "삼각김밥 가짓수", (s) => s.counts[0], 3);
+    await stepTo(c, "컵라면 가짓수", (s) => s.counts[1], 3);
+    await stepTo(c, "음료 가짓수", (s) => s.counts[2], 2);
+  },
+
+  // 순열: 전체 개수와 뽑는 개수
+  "h1-permutation s:meaning.3": async (c) => {
+    await stepTo(c, "전체 개수", (s) => s.poolSize, 5);
+    await stepTo(c, /^뽑는 개수/, (s) => s.picks, 3);
+  },
+  "h1-permutation c:three-digit-48": async (c) => {
+    await stepTo(c, "전체 개수", (s) => s.poolSize, 5);
+    await stepTo(c, /^뽑는 개수/, (s) => s.picks, 3);
+  },
+
+  // 조합: 순서만 다른 것끼리 묶기
+  "h1-combination s:bundle.1": (c) => bundleEvery(c),
+  "h1-combination c:ten-bundles-of-six": async (c) => {
+    await stepTo(c, "전체 개수", (s) => s.n, 5);
+    await stepTo(c, /^뽑는 개수/, (s) => s.r, 3);
+    // 하나는 직접 눌러 묶고, 나머지는 단추로
+    await c.card.getByRole("button", { name: /순서만 다른 것끼리 묶기$/ }).first().click();
+    await c.click("남은 것 모두 묶기");
+  },
+
+  // 행렬: 성분을 키보드(↑/↓)로
+  "h1-matrix s:meaning.3": (c) => setMatrix(c, "A", (s) => s.a, [[1, 0], [3, 2]]),
+  "h1-matrix c:find-x": (c) => setMatrix(c, "X", (s) => s.b, [[-2, 5], [4, -3]]),
+  "h1-matrix c:rule-matrix": async (c) => {
+    // 첫 성분은 마우스로: 칸을 누르고 '고른 성분' 단추로 줄인다
+    await c.card.getByRole("button", { name: /^A의 \(1, 1\) 성분/ }).click();
+    await stepTo(c, "고른 성분의 값", (s) => s.a[0][0], -1);
+    await setMatrix(c, "A", (s) => s.a, [[-1, -3], [2, 0]]);
+  },
+
+  // 행렬의 곱셈: 행과 열 고르기, 성분 고치기
+  "h1-matrix-multiplication s:whole-table.1": async (c) => {
+    for (const who of ["민지", "준호"])
+      for (const shop of ["가", "나"]) {
+        const row = c.btn(`수량표의 ${who} 고르기`);
+        if ((await row.getAttribute("aria-pressed")) !== "true") await row.click();
+        const col = c.btn(`가격표의 ${shop} 고르기`);
+        if ((await col.getAttribute("aria-pressed")) !== "true") await col.click();
+      }
+  },
+  "h1-matrix-multiplication c:junho-order": async (c) => {
+    await setEntry(c, "수량표", 1, 0, (s) => s.a, 2);
+    await setEntry(c, "수량표", 1, 1, (s) => s.a, 3);
+  },
+  "h1-matrix-multiplication c:make-commute": async (c) => {
+    await setEntry(c, "B", 1, 0, (s) => s.b, 0);
+    await setEntry(c, "B", 0, 0, (s) => s.b, 1);
+    await setEntry(c, "B", 1, 1, (s) => s.b, 1);
+  },
+} satisfies Record<string, Recipe>);
