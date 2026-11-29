@@ -2,6 +2,8 @@
  * 비례배분 — 초6 비례식과 비례배분.
  * 핵심: 전체를 a : b로 나누려면 전체를 (a + b)묶음으로 똑같이 나눈 뒤 a묶음, b묶음씩 가진다.
  * 칸막이를 끌어 몫의 비가 목표 비와 같아지는 곳을 찾으면 (a + b)칸 눈금에 닿는다.
+ * 레슨 내내 같은 그림: 전체 = 한 줄 띠, 칸막이 왼쪽(주황) = 앞사람 몫, 오른쪽(파랑) = 뒷사람 몫, 점선 = 묶음.
+ * 색: 앞의 몫 = 주황(#d97706, strand-number), 뒤의 몫 = 파랑(#2563eb, strand-function).
  */
 import type { Lesson } from "@/content/types";
 import type { ShareSplitterState } from "@/widgets/ShareSplitter";
@@ -10,6 +12,10 @@ import type { RatioMixerState } from "@/widgets/RatioMixer";
 const split = (s: unknown): ShareSplitterState | null =>
   s && typeof s === "object" && "first" in s && "matches" in s ? (s as ShareSplitterState) : null;
 const mix = (s: unknown): RatioMixerState | null => (s && typeof s === "object" && "a" in s && "b" in s ? (s as RatioMixerState) : null);
+
+/** 글 속 수식 색: 위젯 띠의 주황(앞의 몫)·파랑(뒤의 몫)과 같은 색 */
+const P = (t: string | number) => `\\textcolor{#d97706}{${t}}`;
+const Q = (t: string | number) => `\\textcolor{#2563eb}{${t}}`;
 
 const lesson: Lesson = {
   conceptId: "e6-proportional-distribution",
@@ -29,18 +35,18 @@ const lesson: Lesson = {
       title: "칸막이로 나눠 보기",
       blocks: [
         {
-          type: "text",
-          md: "귤 20개를 $2 : 3$으로 나눠 볼게요. 칸막이를 옮기면 두 사람의 몫과 그 비가 바로 바뀌어요.",
-        },
-        {
           type: "widget",
           widget: "ShareSplitter",
           params: { total: 20, target: [2, 3], names: ["지호", "서아"], unit: "개", split: 10, allowParts: false },
-          caption: "두 몫의 비가 2 : 3이 되는 곳은 어디인가요? 그때 지호의 몫은 전체 20개 가운데 몇 개인가요?",
+          caption: "띠 한 칸이 귤 1개예요. 칸막이를 옮겨 주황(지호)과 파랑(서아)의 비가 2 : 3이 되는 곳을 찾아보세요. 그때 지호는 몇 개인가요?",
         },
         {
           type: "text",
-          md: "지호 8개, 서아 12개일 때 $8 : 12 = 2 : 3$이 돼요. 이렇게 **전체를 주어진 비로 나누는 것**을 **비례배분**이라고 해요.",
+          md: `칸막이를 8칸째에 놓으면 지호 $${P(8)}$개, 서아 $${Q(12)}$개예요. $${P(8)} : ${Q(12)}$의 두 항을 4로 나누면 $${P(2)} : ${Q(3)}$이고, 두 몫을 더하면 20개 그대로예요.`,
+        },
+        {
+          type: "text",
+          md: "이렇게 **전체를 주어진 비로 나누는 것**을 **비례배분**이라고 해요.",
         },
         {
           type: "check",
@@ -65,18 +71,15 @@ const lesson: Lesson = {
       title: "비의 두 수를 더한 만큼 나누기",
       blocks: [
         {
-          type: "text",
-          md: "$2 : 3$으로 나눈다는 것은 '2묶음과 3묶음'으로 나눈다는 뜻이에요. 그러니 전체를 먼저 $2 + 3 = 5$묶음으로 똑같이 나누면 돼요. 눈금을 켜고 이번에는 35개를 $3 : 4$로 나눠 보세요.",
-        },
-        {
           type: "widget",
           widget: "ShareSplitter",
           params: { total: 35, target: [3, 4], unit: "개", split: 17, parts: true },
-          caption: "점선 눈금은 몇 칸인가요? 칸막이를 어느 눈금에 놓아야 할까요?",
+          caption: "이번엔 구슬 35개를 3 : 4로 나눠요. 점선이 띠를 똑같은 묶음으로 나눴어요. 묶음은 몇 개이고, 한 묶음은 몇 개인가요? 칸막이를 어느 점선에 놓아야 할까요?",
         },
         {
           type: "text",
-          md: "35개를 $3 + 4 = 7$묶음으로 나누면 한 묶음에 5개예요. 가는 3묶음인 15개, 나는 4묶음인 20개예요. 분수로 쓰면 가는 전체의 $\\frac{3}{7}$, 나는 전체의 $\\frac{4}{7}$을 가져요.",
+          md: `$3 : 4$로 나눈다는 것은 가가 **3묶음**, 나가 **4묶음**을 가진다는 뜻이에요. 그래서 점선이 띠를 $3 + 4 = 7$묶음으로 나눴어요.
+35개를 7묶음으로 나누면 한 묶음에 5개예요. 주황 가는 3묶음인 $${P(15)}$개, 파랑 나는 4묶음인 $${Q(20)}$개예요. 분수로 쓰면 가는 전체의 $${P("\\frac{3}{7}")}$, 나는 전체의 $${Q("\\frac{4}{7}")}$을 가져요.`,
         },
         { type: "math", tex: "\\begin{gathered} \\text{가} = 35 \\times \\frac{3}{3 + 4} = 15 \\\\ \\text{나} = 35 \\times \\frac{4}{3 + 4} = 20 \\end{gathered}" },
         {
@@ -137,7 +140,7 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "비가 $4000 : 6000$처럼 큰 수이거나 $0.6 : 0.4$처럼 소수이면, **가장 간단한 자연수의 비**로 바꾼 다음 비례배분해요. $4000 : 6000 = 2 : 3$, $0.6 : 0.4 = 3 : 2$예요.",
+          md: "도입에서 지호와 서아가 낸 돈은 $4000 : 6000$이었어요. 띠를 4000칸, 6000칸으로 나눌 수는 없죠. 그래서 비의 성질로 **가장 간단한 자연수의 비**로 바꾼 다음 나눠요. $4000 : 6000 = 2 : 3$, $0.6 : 0.4 = 3 : 2$처럼요.",
         },
         {
           type: "check",
@@ -176,6 +179,29 @@ const lesson: Lesson = {
   ],
 
   whys: [
+    {
+      id: "why-where-used",
+      question: "비례배분은 어디에 써요?",
+      answer: [
+        {
+          type: "text",
+          md: "여럿이 함께 낸 돈으로 산 것을 낸 만큼 나눌 때, 함께 일해 번 돈을 일한 시간만큼 나눌 때 써요. 줄이나 끈을 정해진 비로 잘라 나눌 때도 같은 방법이에요.",
+        },
+      ],
+      children: [
+        {
+          id: "why-cut-rope",
+          question: "끈을 자르는 것도 비례배분이에요?",
+          answer: [
+            {
+              type: "text",
+              md: "네. 1 m(100 cm) 끈을 $2 : 3$으로 자르려면 끈을 $2 + 3 = 5$묶음, 곧 20 cm씩으로 보고 40 cm와 60 cm로 잘라요. 귤 띠에서 칸막이를 놓던 것과 똑같아요. 중학교와 고등학교에서는 선분을 주어진 비로 나누는 점을 찾을 때 이 생각을 다시 써요.",
+            },
+          ],
+          leadsTo: "e6-ratio",
+        },
+      ],
+    },
     {
       id: "why-sum",
       question: "왜 비의 두 수를 더한 수로 나눠요?",
