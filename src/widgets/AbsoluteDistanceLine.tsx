@@ -77,16 +77,19 @@ export default function AbsoluteDistanceLine({ params, onState }: WidgetProps<Ab
 
   if (mode === "mirror") {
     const o = a === 0 ? 0 : -a;
+    // 색은 부호로: 양수 쪽 주황(number), 음수 쪽 파랑(function)
+    const tA: Tone = a < 0 ? "function" : "number";
+    const tO: Tone = a < 0 ? "number" : "function";
     return (
       <WidgetFrame
         hint="점 A를 끌어 보세요. 반대쪽 점은 저절로 따라와요"
         readout={
           <>
-            <Readout tone="number">
+            <Readout tone={tA}>
               <Tex>{`|${texFrac(a)}| = ${texFrac(Math.abs(a))}`}</Tex>
             </Readout>
             {a !== 0 && (
-              <Readout tone="function">
+              <Readout tone={tO}>
                 <Tex>{`|${texFrac(o)}| = ${texFrac(Math.abs(a))}`}</Tex>
               </Readout>
             )}
@@ -95,10 +98,10 @@ export default function AbsoluteDistanceLine({ params, onState }: WidgetProps<Ab
         }
       >
         <NumberLine min={min} max={max} step={majorStep} subdivisions={sub} above={84} label={`${min}부터 ${max}까지의 수직선`}>
-          {a !== 0 && <DistBar from={0} to={o} lift={40} tone="function" text={`${fmt(Math.abs(a))}`} />}
-          <DistBar from={0} to={a} lift={40} tone="number" text={`${fmt(Math.abs(a))}`} />
-          {a !== 0 && <NumberLinePoint value={o} label="반대쪽 점" tone="function" showValue={false} hollow />}
-          <NumberLinePoint value={a} onChange={isLocked(p.lock, "a") ? undefined : setA} label="점 A" step={step} tone="number" name="A" />
+          {a !== 0 && <DistBar from={0} to={o} lift={40} tone={tO} text={`${fmt(Math.abs(a))}`} />}
+          <DistBar from={0} to={a} lift={40} tone={tA} text={`${fmt(Math.abs(a))}`} />
+          {a !== 0 && <NumberLinePoint value={o} label="반대쪽 점" tone={tO} showValue={false} hollow />}
+          <NumberLinePoint value={a} onChange={isLocked(p.lock, "a") ? undefined : setA} label="점 A" step={step} tone={tA} name="A" />
         </NumberLine>
       </WidgetFrame>
     );

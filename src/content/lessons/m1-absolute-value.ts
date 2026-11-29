@@ -1,13 +1,17 @@
 /**
  * 절댓값과 수의 대소(중1). 0까지의 거리를 막대로 보며 절댓값을 정의하고,
  * 음수끼리는 막대가 긴 쪽이 더 작다는 것을 끌어 보며 알아챈다.
+ * 색은 앞 레슨과 같다: 양수 쪽 주황, 음수 쪽 파랑. 범위(이상·미만)는 꽉 찬 점·빈 점으로 본다(M1IntRangeLine).
  */
 import type { Lesson } from "@/content/types";
 import type { AbsoluteDistanceLineState } from "@/widgets/AbsoluteDistanceLine";
+import type { M1IntRangeLineState } from "@/widgets/M1IntRangeLine";
 
 type Compare = Extract<AbsoluteDistanceLineState, { mode: "compare" }>;
 const cmp = (s: unknown): Compare | null =>
   s && typeof s === "object" && "mode" in s && (s as { mode: unknown }).mode === "compare" ? (s as Compare) : null;
+const range = (s: unknown): M1IntRangeLineState | null =>
+  s && typeof s === "object" && "includeFrom" in s && "integers" in s ? (s as M1IntRangeLineState) : null;
 
 const lesson: Lesson = {
   conceptId: "m1-absolute-value",
@@ -28,18 +32,18 @@ const lesson: Lesson = {
       title: "0까지의 거리",
       blocks: [
         {
-          type: "text",
-          md: "점 A를 끌어 보세요. 막대는 A에서 **0까지의 거리**를 보여 줘요. A가 0의 오른쪽에 있든 왼쪽에 있든 거리는 늘 0 이상이에요.",
-        },
-        {
           type: "widget",
           widget: "AbsoluteDistanceLine",
           params: { mode: "mirror", a: 3 },
-          caption: "A를 −3으로 옮겨 보세요. 막대 길이가 달라지나요?",
+          caption: "점 A를 끌어 보세요. A를 +3에서 −3으로 옮기면 막대 길이가 달라지나요?",
         },
         {
           type: "text",
-          md: "수직선에서 어떤 수를 나타내는 점과 0을 나타내는 점 사이의 거리를 그 수의 **절댓값**이라고 해요. 기호 $|\\ \\ |$를 써서 나타내요.",
+          md: "막대는 A에서 **0까지의 거리**예요. 오른쪽으로 뻗은 주황 막대든 왼쪽으로 뻗은 파란 막대든, 길이는 방향과 상관없이 늘 0 이상이에요.",
+        },
+        {
+          type: "text",
+          md: "이 막대의 길이, 곧 수직선에서 어떤 수를 나타내는 점과 0 사이의 거리를 그 수의 **절댓값**이라고 해요. 기호 $|\\ \\ |$를 써서 나타내요.",
         },
         { type: "math", tex: "|+3| = 3, \\qquad |-3| = 3, \\qquad |0| = 0" },
         {
@@ -64,14 +68,14 @@ const lesson: Lesson = {
       title: "절댓값이 같은 두 수",
       blocks: [
         {
-          type: "text",
-          md: "반대쪽 점은 0을 사이에 두고 A와 **같은 거리**만큼 떨어져 있어요. A를 여러 곳으로 옮겨 보세요.",
-        },
-        {
           type: "widget",
           widget: "AbsoluteDistanceLine",
           params: { mode: "mirror", a: 4, min: -8, max: 8 },
-          caption: "절댓값이 같은 수는 늘 몇 개인가요? A를 0에 두면요?",
+          caption: "A를 여러 곳으로 옮겨 보세요. 막대 길이가 같은 점은 늘 몇 개인가요? A를 0에 두면요?",
+        },
+        {
+          type: "text",
+          md: "빈 점(반대쪽 점)은 0을 사이에 두고 A와 **같은 거리**만큼 떨어져 있어요. 0이 거울처럼 가운데에 서 있는 셈이에요.",
         },
         {
           type: "check",
@@ -96,14 +100,14 @@ const lesson: Lesson = {
       title: "어느 쪽이 더 클까",
       blocks: [
         {
-          type: "text",
-          md: "수직선에서는 **오른쪽에 있는 수가 더 커요.** 두 점을 끌어 보며 A와 B의 대소와 막대 길이(절댓값)를 함께 보세요.",
-        },
-        {
           type: "widget",
           widget: "AbsoluteDistanceLine",
           params: { mode: "compare", a: -5, b: -2 },
-          caption: "둘 다 음수일 때, 막대가 긴 쪽은 수직선의 어느 쪽에 있나요?",
+          caption: "A는 철원(−5 ℃), B는 서울(−2 ℃)이에요. 둘 다 음수일 때, 막대가 긴 쪽은 수직선의 어느 쪽에 있나요?",
+        },
+        {
+          type: "text",
+          md: "온도계를 눕히면 수직선이었죠. 위(더 따뜻한 쪽)가 오른쪽이 되었으니, 수직선에서는 **오른쪽에 있는 수가 더 커요.** 막대 길이(절댓값)가 아니라 **어느 쪽에 있는지**로 대소를 정해요.",
         },
         {
           type: "check",
@@ -136,19 +140,19 @@ const lesson: Lesson = {
       title: "부등호로 나타내기",
       blocks: [
         {
-          type: "text",
-          md: `대소 관계는 부등호 $<$, $>$, $\\le$, $\\ge$로 나타내요.
-
-- $x > 2$: x는 2보다 크다(2 **초과**)
-- $x < 2$: x는 2보다 작다(2 **미만**)
-- $x \\ge 2$: x는 2보다 크거나 같다(2 **이상**, 2보다 작지 않다)
-- $x \\le 2$: x는 2보다 작거나 같다(2 **이하**, 2보다 크지 않다)`,
+          type: "widget",
+          widget: "M1IntRangeLine",
+          params: { from: -1, to: 2, includeFrom: false, includeTo: true },
+          caption: "‘포함’ 스위치를 켜고 꺼 보세요. 끝 점이 꽉 찬 점(●)과 빈 점(○)으로 바뀔 때, 초록 점(범위 안의 정수)은 어떻게 달라지나요?",
         },
         {
-          type: "widget",
-          widget: "NumberLineExplorer",
-          params: { mode: "point", min: -5, max: 5, value: -2, lock: ["denominator"] },
-          caption: "점을 −2에서 3 쪽으로 옮기며 ‘−2 이상 3 미만’인 정수를 하나씩 세어 보세요.",
+          type: "text",
+          md: `그림에 이름을 붙여요. 어떤 수를 $x$라고 할 때,
+
+- 꽉 찬 점 ●(그 수를 **포함**): $x \\ge 2$는 2 **이상**(2보다 작지 않다), $x \\le 2$는 2 **이하**(2보다 크지 않다)
+- 빈 점 ○(그 수를 **포함하지 않음**): $x > 2$는 2 **초과**, $x < 2$는 2 **미만**
+
+부등호 $\\le$, $\\ge$의 아래 줄 하나가 '같아도 된다(포함)'는 표시예요.`,
         },
         {
           type: "check",
@@ -164,7 +168,22 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "'이상·이하'와 '작지 않다·크지 않다'는 **경계의 수를 포함**하고, '초과·미만'은 포함하지 않아요.",
+          md: "'이상·이하'와 '작지 않다·크지 않다'는 **경계의 수를 포함**(●)하고, '초과·미만'은 포함하지 않아요(○).",
+        },
+        {
+          type: "check",
+          question: {
+            kind: "puzzle",
+            prompt: "범위 안의 정수가 **절댓값이 3 이하인 정수**(−3부터 3까지)와 똑같아지게 만들어 보세요. 단, 양 끝은 **포함하지 않아야** 해요(○).",
+            widget: "M1IntRangeLine",
+            params: { from: -1, to: 2, includeFrom: false, includeTo: true },
+            goal: (s) => {
+              const r = range(s);
+              return !!r && !r.includeFrom && !r.includeTo && r.integers.join(",") === "-3,-2,-1,0,1,2,3";
+            },
+            hints: ["−3과 3은 범위 안에 들어가야 하는데, 끝 점은 포함하지 않아요. 그럼 끝 점은 −3, 3보다 한 칸 바깥이어야 해요.", "오른쪽 끝의 ‘포함’ 스위치도 꺼야 해요."],
+            explain: "양 끝을 포함하지 않으려면 끝 점을 −4와 4에 두어야 해요. 그러면 $-4 < x < 4$, 곧 '−4 초과 4 미만'이고 그 안의 정수는 −3부터 3까지 7개예요. '−3 이상 3 이하'와 같은 정수들이에요.",
+          },
         },
       ],
     },
