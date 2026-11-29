@@ -1,12 +1,18 @@
 /**
  * 초6 분수의 나눗셈 ③: 분수의 나눗셈을 분수의 곱셈(역수)으로.
- * 위젯: ReciprocalBars(한 칸 → 한 통 가득), FractionMeasurer(통분 방법과 견주기)
+ * 위젯: ReciprocalBars(한 칸 → 한 통 가득), E6FracDivReciprocal(1을 만드는 짝), FractionMeasurer(통분 방법과 견주기)
+ * 레슨 내내 한 그림: "통의 몇 칸을 채운 양 → ÷(칸 수)로 한 칸 → ×(통 칸 수)로 한 통 가득".
+ * 색: 채운 양(나누어지는 수) = 주황(strand-number), 칸 수(나누는 수와 그 역수) = 보라(strand-algebra). 수식에서도 같은 색.
  */
 import type { Lesson } from "@/content/types";
 import type { ReciprocalBarsState } from "@/widgets/ReciprocalBars";
 
 const recip = (s: unknown): ReciprocalBarsState | null =>
   s && typeof s === "object" && "perOne" in s && Array.isArray((s as ReciprocalBarsState).perOne) ? (s as ReciprocalBarsState) : null;
+
+// 위젯 색 토큰과 같은 색(globals.css의 --color-strand-number / --color-strand-algebra)
+const O = (t: string) => `\\textcolor{#d97706}{${t}}`;
+const P = (t: string) => `\\textcolor{#7c3aed}{${t}}`;
 
 const lesson: Lesson = {
   conceptId: "e6-reciprocal-division",
@@ -17,7 +23,7 @@ const lesson: Lesson = {
 
 통 하나를 1이라고 하면, 구하는 것은 '$\\frac{2}{5}$만큼에 $\\frac{3}{4}$ kg이면 1만큼에는 얼마?'예요. 이것이 바로 $\\frac{3}{4} \\div \\frac{2}{5}$예요.
 
-아래 통에서 단계를 하나씩 눌러 보세요. 통분하지 않고도 답을 구할 수 있어요.`,
+아래 통에서 **주황 칸**이 설탕을 채운 부분이에요. 단계를 하나씩 눌러 보세요. 통분하지 않고도 답을 구할 수 있어요.`,
     widget: { widget: "ReciprocalBars", params: { a: 3, b: 4, c: 2, d: 5, lock: ["a", "b", "c", "d"] } },
   },
 
@@ -27,16 +33,16 @@ const lesson: Lesson = {
       title: "한 칸을 구하고, 가득 채우기",
       blocks: [
         {
-          type: "text",
-          md: "통을 5칸으로 나누면 설탕은 그중 2칸을 채우고 있어요.\n① **2칸**에 $\\frac{3}{4}$ kg → ② **1칸**에는 $\\frac{3}{4} \\div 2$ → ③ **5칸**(통 가득)에는 그 5배.",
-        },
-        {
           type: "widget",
           widget: "ReciprocalBars",
           params: { a: 3, b: 4, c: 2, d: 5 },
-          caption: "①→②→③을 차례로 눌러 보세요. 그다음 채운 칸 수와 통 칸 수를 바꿔 보세요. 마지막 식에서 무엇이 보이나요?",
+          caption: "①→②→③을 차례로 눌러 보세요. 보라 테두리가 무엇을 구하는지 따라가 보세요.",
         },
-        { type: "math", tex: "\\begin{aligned} \\frac{3}{4} \\div \\frac{2}{5} &= \\frac{3}{4} \\div 2 \\times 5 \\\\ &= \\frac{3}{8} \\times 5 = \\frac{15}{8} = 1\\frac{7}{8} \\end{aligned}" },
+        {
+          type: "text",
+          md: "통을 5칸으로 나누면 설탕은 그중 **주황 2칸**을 채우고 있어요.\n① **2칸**에 $\\frac{3}{4}$ kg → ② **1칸**에는 $\\frac{3}{4} \\div 2$ → ③ **5칸**(통 가득)에는 그 5배.\n채운 칸 수와 통 칸 수를 바꿔도 늘 '÷(채운 칸 수), ×(통 칸 수)'예요.",
+        },
+        { type: "math", tex: `\\begin{aligned} ${O("\\tfrac{3}{4}")} \\div ${P("\\tfrac{2}{5}")} &= ${O("\\tfrac{3}{4}")} \\div ${P("2")} \\times ${P("5")} \\\\ &= \\frac{3}{8} \\times 5 = \\frac{15}{8} = 1\\frac{7}{8} \\end{aligned}` },
         {
           type: "check",
           question: {
@@ -60,21 +66,21 @@ const lesson: Lesson = {
       title: "뒤집은 수: 역수",
       blocks: [
         {
-          type: "text",
-          md: "'2로 나누고 5를 곱하기'는 한 번에 '$\\frac{5}{2}$를 곱하기'예요. $\\frac{2}{5}$를 위아래로 뒤집은 수죠.",
+          type: "widget",
+          widget: "E6FracDivReciprocal",
+          params: { c: 2, d: 5, p: 1, q: 1 },
+          caption: "보라 막대 2/5에 무엇을 곱하면 딱 1이 될까요? '곱하는 수'의 분모와 분자를 바꿔, 맨 아래 파란 막대를 점선 1에 맞춰 보세요.",
         },
-        { type: "math", tex: "\\div 2 \\times 5 = \\times \\frac{1}{2} \\times 5 = \\times \\frac{5}{2}" },
         {
           type: "text",
-          md: "$\\frac{2}{5}$와 $\\frac{5}{2}$처럼 **곱해서 1이 되는 두 수**를 서로의 **역수**라고 해요. 분수의 분자와 분모를 바꾸면 역수가 돼요.",
+          md: "② **÷2**로 보라 막대를 둘로 나누면 한 몫이 $\\frac{1}{5}$(한 칸)이에요. ③ **×5**로 그 한 칸을 5개 이어 붙이면 딱 1이에요. 1단계의 '2로 나누고 5를 곱하기'와 같은 일이고, 한 번에 쓰면 '$\\frac{5}{2}$를 곱하기'예요.",
+        },
+        { type: "math", tex: `\\div ${P("2")} \\times ${P("5")} = \\times ${P("\\frac{5}{2}")}` },
+        {
+          type: "text",
+          md: "$\\frac{2}{5}$와 $\\frac{5}{2}$처럼 **곱해서 1이 되는 두 수**를 서로의 **역수**라고 해요. '1을 만드는 짝'이에요. 분수의 분자와 분모를 **뒤집으면** 역수가 돼요. 위젯에서 처음 분수를 바꿔 다른 짝도 찾아보세요.",
         },
         { type: "math", tex: "\\frac{2}{5} \\times \\frac{5}{2} = \\frac{10}{10} = 1 \\qquad 3 \\times \\frac{1}{3} = 1" },
-        {
-          type: "widget",
-          widget: "ReciprocalBars",
-          params: { a: 1, b: 1, c: 3, d: 4, stage: 2, lock: ["a", "b"] },
-          caption: "통의 3/4을 채운 양이 1 kg이면, 통 가득은 몇 kg인가요? 칸 수를 바꿔 보세요. 결과는 늘 무엇이 되나요?",
-        },
         {
           type: "check",
           question: {
@@ -99,16 +105,16 @@ const lesson: Lesson = {
       title: "나눗셈을 곱셈으로 바꾸기",
       blocks: [
         {
-          type: "text",
-          md: "이제 어떤 분수로 나누든 **나누는 수의 역수를 곱하면** 돼요. 나눗셈 기호 ÷를 ×로 바꾸고, 나누는 수만 뒤집어요.",
-        },
-        { type: "math", tex: "\\frac{5}{6} \\div \\frac{3}{4} = \\frac{5}{6} \\times \\frac{4}{3} = \\frac{20}{18} = \\frac{10}{9}" },
-        {
           type: "widget",
           widget: "ReciprocalBars",
           params: { a: 5, b: 6, c: 3, d: 4, name: "물", unit: "L", container: "병" },
-          caption: "③단계의 식에서 ÷가 ×로 바뀌는 곳을 찾아보세요.",
+          caption: "물 5/6 L가 병의 3/4을 채웠어요. ①→②→③을 눌러 보고, ③단계의 식에서 ÷가 ×로 바뀌는 곳을 찾아보세요.",
         },
+        {
+          type: "text",
+          md: "③단계 식에 '$\\div 3 \\times 4$'가 '$\\times \\frac{4}{3}$'로 바뀌어 있어요. 그래서 어떤 분수로 나누든 **나누는 수의 역수를 곱하면** 돼요. ÷를 ×로 바꾸고, **나누는 수만** 뒤집어요.",
+        },
+        { type: "math", tex: `${O("\\frac{5}{6}")} \\div ${P("\\frac{3}{4}")} = ${O("\\frac{5}{6}")} \\times ${P("\\frac{4}{3}")} = \\frac{10}{9}` },
         {
           type: "check",
           question: {
@@ -131,14 +137,14 @@ const lesson: Lesson = {
       title: "통분하는 방법과 같은 답일까?",
       blocks: [
         {
-          type: "text",
-          md: "$\\frac{2}{3} \\div \\frac{3}{4}$을 두 방법으로 계산해 봐요. 아래는 '몇 번 들어가나'로 본 그림이에요. $\\frac{3}{4}$이 $\\frac{2}{3}$보다 커서 한 번도 다 못 들어가요.",
-        },
-        {
           type: "widget",
           widget: "FractionMeasurer",
           params: { a: 2, b: 3, c: 3, d: 4, copies: 1, common: true, lock: ["a", "b", "c", "d"] },
-          caption: "같은 크기 조각(1/12)으로 보면 몇 조각 안에 몇 조각이 들어가나요? 마지막 컵은 얼마나 찼나요?",
+          caption: "앞 개념의 '컵으로 덜어 내기' 그림이에요. 물 2/3 L를 3/4 L 컵으로 덜어요. 같은 크기 조각(1/12)으로 보면 몇 조각 안에 몇 조각이 들어가나요?",
+        },
+        {
+          type: "text",
+          md: "$\\frac{2}{3} \\div \\frac{3}{4}$을 두 방법으로 계산해 봐요. 컵 $\\frac{3}{4}$ L가 물 $\\frac{2}{3}$ L보다 커서 한 번도 다 못 채워요.",
         },
         { type: "math", tex: "\\text{통분: } \\frac{8}{12} \\div \\frac{9}{12} = 8 \\div 9 = \\frac{8}{9}" },
         { type: "math", tex: "\\text{역수: } \\frac{2}{3} \\times \\frac{4}{3} = \\frac{8}{9}" },
@@ -168,11 +174,16 @@ const lesson: Lesson = {
       title: "자연수·대분수도 한 가지 방법으로",
       blocks: [
         {
-          type: "text",
-          md: "자연수와 대분수가 섞여 있어도 방법은 하나예요. 자연수는 분모가 1인 분수로, 대분수는 가분수로 바꾼 뒤 **나누는 수의 역수를 곱해요**.",
+          type: "widget",
+          widget: "ReciprocalBars",
+          params: { a: 4, b: 1, c: 2, d: 3 },
+          caption: "설탕 4 kg이 통의 2/3을 채웠어요. ①→②→③을 눌러 한 통 가득을 구해 보세요.",
         },
-        { type: "math", tex: "4 \\div \\frac{2}{3} = 4 \\times \\frac{3}{2} = 6" },
-        { type: "math", tex: "2\\frac{1}{4} \\div 1\\frac{1}{2} = \\frac{9}{4} \\div \\frac{3}{2} = \\frac{9}{4} \\times \\frac{2}{3} = \\frac{3}{2}" },
+        {
+          type: "text",
+          md: "③단계 식은 $4 \\div \\frac{2}{3} = 4 \\times \\frac{3}{2} = 6$이에요. 나누어지는 수가 자연수여도 방법은 같아요. 자연수는 분모가 1인 분수로, 대분수는 **가분수로 바꾼 뒤** 나누는 수의 역수를 곱해요.",
+        },
+        { type: "math", tex: "2\\frac{1}{4} \\div 1\\frac{1}{2} = \\frac{9}{4} \\times \\frac{2}{3} = \\frac{3}{2}" },
         {
           type: "check",
           question: {
@@ -295,6 +306,34 @@ const lesson: Lesson = {
             {
               type: "text",
               md: "맞아요! $\\frac{1}{3}$의 역수는 3이에요. '2 L를 $\\frac{1}{3}$ L씩 담으면 몇 컵?'은 1 L마다 3컵이니 $2 \\times 3 = 6$컵이에요. 몇 번 들어가나로 봐도, 역수로 봐도 같아요.",
+            },
+          ],
+          leadsTo: "e6-fraction-division",
+        },
+      ],
+    },
+    {
+      id: "why-where-use",
+      question: "이걸 왜 배워요? 어디에 써요?",
+      answer: [
+        {
+          type: "text",
+          md: "'**이만큼에 얼마면, 1만큼에는 얼마?**'를 물을 때마다 써요. 페인트 $\\frac{4}{5}$ L로 벽 $2\\frac{2}{3}$ m²를 칠했다면 1 L로는? $\\frac{2}{3}$시간에 책 20쪽을 읽었다면 1시간에는? 모두 분수로 나누는 계산이고, 역수를 곱하면 한 번에 풀려요.",
+        },
+        {
+          type: "callout",
+          tone: "story",
+          md: "중학교에서 배우는 수(유리수)의 나눗셈도 '나누는 수의 역수를 곱한다'로 계산해요. 지금 배우는 규칙이 그대로 이어져요.",
+        },
+      ],
+      children: [
+        {
+          id: "why-not-always-common",
+          question: "통분해서 나누는 방법만 알면 안 돼요?",
+          answer: [
+            {
+              type: "text",
+              md: "그래도 답은 맞아요. 하지만 분모가 크면 통분이 힘들어요. 역수를 곱하면 통분할 필요가 없고, 곱하기 전에 약분도 할 수 있어서 계산이 짧아져요.",
             },
           ],
           leadsTo: "e6-fraction-division",
