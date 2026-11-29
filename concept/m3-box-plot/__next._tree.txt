@@ -1,6 +1,6 @@
-:HL["/math-well/_next/static/chunks/2r22lsnmrvcrg.css","style"]
+:HL["/math-well/_next/static/chunks/3-fmxueo_jr0p.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"id","t":"d","k":"m3-box-plot","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"concept","h":131168,"c":"$Q2"}]]
-0:{"b":"tdazGP7EjtPMLxxxY4GAF","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"MfiwJR2KNgn6WKiD_1Kfz","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
