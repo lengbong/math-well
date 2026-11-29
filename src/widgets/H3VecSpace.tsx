@@ -19,12 +19,13 @@
  * - C: sphere 모드의 중심. 기본 [0, 0, 0]
  * - r: sphere 모드의 반지름(0.5~5, 0.5 간격). 기본 2
  * - targets: 별(★) 목록 [[x, y, z], …]
+ * - ball: plane 모드에서 함께 그릴 구 [중심 x, y, z, 반지름] (접평면 보기)
  * - showEq: 방정식을 값 표시줄에 보일지. 기본 false
  * - range: 성분 조작 범위(절댓값). 기본 3
  * - yaw, pitch: 처음 보는 각(도). 기본 −30, 18
  * - lock: true | ["P", "u", "t", "n", "Q", "C", "r"]
  *
- * onState: { mode, P, len2, A, u, t, X, n, Q, dotQ, C, r, on: 도형 위에 있는 별의 수, total: 별의 수 }
+ * onState: { mode, P, len2, A, u, t, X, n, Q, dotQ, C, r, on: 도형 위에 있는 별의 수, total: 별의 수, tangent }
  *  - X: line 모드의 초록 점 A + t·u
  */
 import { useState, type ReactNode } from "react";
@@ -55,6 +56,8 @@ export interface H3VecSpaceState {
   r: number;
   on: number;
   total: number;
+  /** plane 모드에 ball이 있을 때 판이 그 구에 접하는지 */
+  tangent: boolean;
 }
 
 const X_TONE: Tone = "algebra";
@@ -146,6 +149,7 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
     C: [0, 0, 0] as number[],
     r: 2,
     targets: [] as number[][],
+    ball: undefined as number[] | undefined,
     showEq: false,
     range: 3,
     yaw: -30,
@@ -189,7 +193,7 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
     return Math.abs(q[0] - P[0]) < 1e-9 && Math.abs(q[1] - P[1]) < 1e-9 && Math.abs(q[2] - P[2]) < 1e-9;
   };
   const on = targets.filter(isOn).length;
-  useReportState(onState, { mode, P, len2, A, u, t, X, n, Q, dotQ, C, r, on, total: targets.length });
+  
 
   /* ── 그리기 ── */
   const g: ReactNode[] = [];
@@ -262,10 +266,23 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
       g.push(<polygon key="plane" points={pts.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" ")} className="fill-strand-geometry stroke-strand-geometry" fillOpacity={0.16} strokeWidth={1.5} strokeOpacity={0.6} />);
     }
   }
-  if (mode === "sphere") {
-    const c = S(C);
-    g.push(<circle key="sph" cx={c[0]} cy={c[1]} r={r * scale} className="fill-strand-geometry stroke-strand-geometry" fillOpacity={0.1} strokeWidth={2} />);
-  }
+  /** 구: 화면에 비친 원 + 적도(앞쪽 반은 실선, 뒤쪽 반은 점선) */
+  const ballAt = (key: string, c3: V3, rr: number, tn: Tone) => {
+    const c = S(c3);
+    g.push(<circle key={`${key}-o`} cx={c[0]} cy={c[1]} r={rr * scale} className={`${toneOf(tn).fill} ${toneOf(tn).stroke}`} fillOpacity={0.1} strokeWidth={2} />);
+    const M = 48;
+    const ring: V3[] = Array.from({ length: M + 1 }, (_, i) => addV(c3, [rr * Math.cos((2 * Math.PI * i) / M), rr * Math.sin((2 * Math.PI * i) / M), 0]));
+    for (let i = 0; i < M; i++) {
+      const front = (S(ring[i])[2] + S(ring[i + 1])[2]) / 2 >= c[2];
+      line(`${key}-e${i}`, ring[i], ring[i + 1], toneOf(tn).stroke, front ? 1.6 : 1.2, front ? undefined : "3 3", front ? 0.8 : 0.5);
+    }
+  };
+  const ball = mode === "plane" && Array.isArray(p.ball) && p.ball.length === 4 && p.ball.every((x) => typeof x === "number") ? { c: [p.ball[0], p.ball[1], p.ball[2]] as V3, r: p.ball[3] } : null;
+  if (ball) ballAt("ball", ball.c, ball.r, "data");
+  const ballDist = ball && nzV(n) ? Math.abs(dotV(n, sub(ball.c, A))) / Math.hypot(...n) : null;
+  const tangent = ball && ballDist !== null && Math.abs(ballDist - ball.r) < 1e-9;
+  if (mode === "sphere") ballAt("sph", C, r, "geometry");
+  useReportState(onState, { mode, P, len2, A, u, t, X, n, Q, dotQ, C, r, on, total: targets.length, tangent: !!tangent });
 
   // 축
   const axisEnd = L + 0.8;
@@ -434,6 +451,11 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
             0이에요! Q는 판 위에 있어요.
           </Readout>
         )}
+        {ball && (
+          <Readout label="구의 중심에서 판까지" tone={tangent ? "good" : "data"} emphasis={!!tangent}>
+            {ballDist === null ? "−" : tangent ? `반지름 ${fmtNum(ball.r)}과 같아요. 판이 구에 딱 접해요!` : `${fmtNum(Math.round(ballDist * 100) / 100)} (반지름 ${fmtNum(ball.r)})`}
+          </Readout>
+        )}
         {p.showEq && nzV(n) && (
           <Readout label="평면" tone="geometry">
             <Tex>{eq}</Tex>
@@ -466,14 +488,6 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
     );
   } else {
     hint = "반지름 r과 중심 C를 바꿔 보세요. 화면을 끌면 돌아가요";
-    // 적도(중심을 지나는 수평 원): 앞쪽 반은 실선, 뒤쪽 반은 점선
-    const N = 48;
-    const ring: V3[] = Array.from({ length: N + 1 }, (_, i) => addV(C, [r * Math.cos((2 * Math.PI * i) / N), r * Math.sin((2 * Math.PI * i) / N), 0]));
-    const cDepth = S(C)[2];
-    for (let i = 0; i < N; i++) {
-      const front = (S(ring[i])[2] + S(ring[i + 1])[2]) / 2 >= cDepth;
-      line(`eq${i}`, ring[i], ring[i + 1], "stroke-strand-geometry", front ? 1.6 : 1.2, front ? undefined : "3 3", front ? 0.8 : 0.5);
-    }
     const R0: V3 = addV(C, [0, 0, r]);
     arrow("rad2", C, R0, "gold", 3);
     text("rl", addV(C, [0, 0, r / 2]), `r = ${fmtNum(r)}`, "fill-gold", 10, 0, 13, "start");
