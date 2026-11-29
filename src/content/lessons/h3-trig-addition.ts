@@ -178,14 +178,14 @@ const lesson: Lesson = {
         },
         {
           type: "text",
-          md: "$\\tan(\\alpha + \\beta) = \\frac{\\sin(\\alpha + \\beta)}{\\cos(\\alpha + \\beta)}$에 앞의 두 정리를 넣고, 분모와 분자를 $\\cos\\alpha\\cos\\beta$로 나누면 tan만으로 쓸 수 있어요.\n\n원점을 지나는 직선의 기울기는 그 직선이 x축과 이루는 각의 tan예요. 그래서 이 공식을 쓰면 **두 직선의 기울기만으로 두 직선이 이루는 각**을 알 수 있어요.",
+          md: `원점을 지나는 직선은 $x = 1$에서의 높이가 곧 기울기이고, 그 값은 직선이 x축과 이루는 각의 tan예요. 그래서 $\\textcolor{${B}}{\\text{파란 직선}}$의 기울기는 $\\textcolor{${B}}{m_1 = \\tan\\alpha}$, $\\textcolor{${G}}{\\text{초록 직선}}$의 기울기는 $\\textcolor{${G}}{m_2 = \\tan(\\alpha + \\beta)}$예요.\n\n위젯의 보라 칸처럼, 두 직선 사이의 각 β의 tan는 **두 기울기만으로** 계산돼요. 그 계산 규칙이 tan의 덧셈정리예요. $\\tan(\\alpha + \\beta) = \\frac{\\sin(\\alpha + \\beta)}{\\cos(\\alpha + \\beta)}$에 앞의 두 정리를 넣고, 분모와 분자를 $\\cos\\alpha\\cos\\beta$로 나누면 얻어요.`,
         },
         { type: "math", tex: "\\tan(\\alpha + \\beta) = \\frac{\\tan\\alpha + \\tan\\beta}{1 - \\tan\\alpha\\tan\\beta}" },
         { type: "math", tex: "\\tan(\\alpha - \\beta) = \\frac{\\tan\\alpha - \\tan\\beta}{1 + \\tan\\alpha\\tan\\beta}" },
         {
           type: "callout",
           tone: "idea",
-          md: "기울기가 $m_1$, $m_2$인 두 직선이 이루는 각을 $\\theta$라 하면 $\\tan\\theta = \\left|\\frac{m_2 - m_1}{1 + m_1 m_2}\\right|$예요(예각인 쪽, $1 + m_1m_2 \\ne 0$).",
+          md: "빼기 공식에 $\\alpha + \\beta$와 $\\alpha$를 넣으면 $\\tan\\beta = \\frac{m_2 - m_1}{1 + m_1 m_2}$, 바로 보라 칸의 계산이에요. 그래서 기울기가 $m_1$, $m_2$인 두 직선이 이루는 각을 $\\theta$라 하면 $\\tan\\theta = \\left|\\frac{m_2 - m_1}{1 + m_1 m_2}\\right|$예요(예각인 쪽, $1 + m_1m_2 \\ne 0$).",
         },
         {
           type: "check",
@@ -208,7 +208,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "로봇 팔이 첫 관절에서 α, 둘째 관절에서 β만큼 돌면 끝의 위치는 $\\alpha + \\beta$ 방향으로 정해져요. 화면 속 그림을 돌리는 계산, 두 소리를 합친 파동도 덧셈정리로 계산해요. 그리고 바로 다음 레슨에서 $\\sin x$를 미분할 때 $\\sin(x + h)$를 풀어 쓰는 데 꼭 필요해요.",
+          md: "로봇 팔의 첫 마디가 α만큼, 둘째 마디가 거기서 다시 β만큼 꺾이면 둘째 마디는 $\\alpha + \\beta$ 방향을 향해요. 팔 끝의 위치를 구하려면 $\\cos(\\alpha + \\beta)$, $\\sin(\\alpha + \\beta)$가 필요해요. 화면 속 그림을 돌리는 계산, 두 소리를 합친 파동도 덧셈정리로 계산해요. 그리고 바로 다음 레슨에서 $\\sin x$를 미분할 때 $\\sin(x + h)$를 풀어 쓰는 데 꼭 필요해요.",
         },
       ],
       children: [
@@ -287,7 +287,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "네. 교과서에서는 단위원 위의 두 점 $(\\cos\\alpha, \\sin\\alpha)$, $(\\cos\\beta, \\sin\\beta)$ 사이의 거리를 두 가지로 계산해서 $\\cos(\\alpha - \\beta) = \\cos\\alpha\\cos\\beta + \\sin\\alpha\\sin\\beta$를 증명해요. 하나는 좌표로, 하나는 코사인법칙으로 구해요. 좌표 계산은 각의 크기에 상관없으니 모든 각에서 성립하고, 나머지 공식은 이 식에서 차례로 얻어요.",
+              md: "네. 교과서에서는 단위원 위의 두 점 $(\\cos\\alpha, \\sin\\alpha)$, $(\\cos\\beta, \\sin\\beta)$ 사이의 거리를 두 가지로 계산해서 $\\cos(\\alpha - \\beta) = \\cos\\alpha\\cos\\beta + \\sin\\alpha\\sin\\beta$를 증명해요. 하나는 두 점의 좌표 그대로, 다른 하나는 두 점을 함께 $-\\beta$만큼 돌려 한 점을 $(1, 0)$에 놓은 뒤의 좌표로 구해요. 돌려도 거리는 변하지 않고, 두 계산 모두 좌표만 쓰니 각의 크기에 상관없이 성립해요. 나머지 공식은 이 식에서 차례로 얻어요.",
             },
           ],
           leadsTo: "h1-distance-points",

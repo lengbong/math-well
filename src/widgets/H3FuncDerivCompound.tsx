@@ -99,7 +99,9 @@ export default function H3FuncDerivCompound({ params, onState }: WidgetProps<Par
           {fmt(value, 3)}
         </Label>
       </Stage>
-      <p className="mt-1 text-sm text-ink-soft">{`${name} 이자를 받으면, 받을 때마다 지금 금액에 1/${n}만큼이 더 붙어요.`}</p>
+      <p className="mt-1 text-sm text-ink-soft">
+        {n === 1 ? "1년에 한 번 이자를 받으면, 그때 지금 금액만큼(100%)이 한꺼번에 더 붙어요." : `${name} 이자를 받으면, 받을 때마다 지금 금액의 1/${n}만큼이 더 붙어요.`}
+      </p>
     </WidgetFrame>
   );
 }

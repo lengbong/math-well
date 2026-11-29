@@ -75,6 +75,15 @@ export default function H3FuncDerivSlopeTracer({ params, onState }: WidgetProps<
   // 접선: P에서 가로로 ±0.8만큼
   const h = 0.8;
   const dTex = fn === "sin" ? "\\cos x" : "-\\sin x";
+  // 도함수 곡선의 이름표: 꼭대기·바닥 중 P(와 '기울기' 글자)에서 먼 곳에 단다
+  const dLab: { x: number; place: "n" | "s" | "nw" } =
+    fn === "sin"
+      ? Math.abs(px - Math.PI) < 1
+        ? { x: 2 * Math.PI, place: "nw" }
+        : { x: Math.PI, place: "s" }
+      : Math.abs(px - 1.5 * Math.PI) < 1
+        ? { x: Math.PI / 2, place: "s" }
+        : { x: 1.5 * Math.PI, place: "n" };
   return (
     <WidgetFrame
       hint="점 P(●)를 곡선을 따라 여러 곳으로 옮겨 보세요. 분홍 기울기 점들이 어떤 모양을 이루나요?"
@@ -114,9 +123,7 @@ export default function H3FuncDerivSlopeTracer({ params, onState }: WidgetProps<
         <Label x={px} y={m} place={px < 0.7 ? (m > py ? "ne" : "se") : m > py ? "n" : "s"} tone="data" weight="bold">
           기울기
         </Label>
-        {showD && (
-          <Label x={2 * Math.PI} y={df(2 * Math.PI)} place="nw" tone="data" tex={`y = ${dTex}`} />
-        )}
+        {showD && <Label x={dLab.x} y={df(dLab.x)} place={dLab.place} tone="data" tex={`y = ${dTex}`} />}
         <DragPoint
           x={px}
           y={py}

@@ -100,7 +100,7 @@ function ExpMode({ p, onState }: { p: P; onState?: (s: H3FuncDerivExpSlopeState)
   const lnA = Math.log(a);
   const X0 = -4, X1 = 2.5, Y0 = -0.6, Y1 = 4.6;
   // P가 다닐 수 있는 x: 높이가 무대 안
-  const hiX = Math.min(1.5, Math.floor((Math.log(Y1 - 0.2) / lnA) * 10) / 10);
+  const hiX = Math.min(2, Math.floor((Math.log(Y1 - 0.2) / lnA) * 10) / 10);
   const loX = -1.5;
   const [pxRaw, setPx] = useState(p.px ?? 0.5);
   const px = cleanFloat(clamp(roundTo(pxRaw, 0.1), loX, hiX));
@@ -228,8 +228,12 @@ function LogMode({ p, onState }: { p: P; onState?: (s: H3FuncDerivExpSlopeState)
       <Stage xMin={X0} xMax={X1} yMin={Y0} yMax={Y1} grid axes label={`y = ln x 그래프와 점 P에서의 접선, 기울기 ${fmtNum(slope, { digits: 3 })}`}>
         {mirror && (
           <>
-            <Line from={[0, 0]} to={[1, 1]} tone="gold" weight={1.5} dashed opacity={0.7} />
+            <Line from={[0, 0]} to={[1, 1]} tone="soft" weight={1.5} dashed opacity={0.8} />
             <FunctionPlot f={Math.exp} tone="faint" weight={2} dashed />
+            {/* 거울에 비친 삼각형: y = eˣ 위의 P′에서 밑변(금색)은 늘 1, 높이(초록)는 x */}
+            <Line from={[py - 1, 0]} to={[py, px]} tone="gold" weight={1.5} opacity={0.6} />
+            <Segment from={[py - 1, 0]} to={[py, 0]} tone="gold" weight={4} dashed opacity={0.7} />
+            <Segment from={[py, 0]} to={[py, px]} tone="geometry" weight={3} dashed opacity={0.7} />
             <Point x={py} y={px} tone="faint" radius={4} />
             <Label x={py} y={px} place="nw" tone="soft">
               P′

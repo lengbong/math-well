@@ -156,7 +156,7 @@ export default function H3FuncDerivAngleStack({ params, onState }: WidgetProps<P
       }
       controls={controls}
     >
-      <Stage xMin={-0.62} xMax={xMax} yMin={mode === "cos" ? -0.34 : -0.12} yMax={1.12} grid={{ step: 0.25 }} axes={{ step: 0.5 }} maxHeight={480} label={`α ${alpha}도, β ${beta}도. 점 P의 좌표는 (${f3(px)}, ${f3(py)})`}>
+      <Stage xMin={-0.62} xMax={xMax} yMin={mode === "cos" ? -0.36 : -0.12} yMax={1.12} grid={{ step: 0.25 }} axes={{ step: 0.5 }} maxHeight={480} label={`α ${alpha}도, β ${beta}도. 점 P의 좌표는 (${f3(px)}, ${f3(py)})`}>
         <Arc center={O} r={1} from={-0.02} to={Math.PI * 0.72} tone="faint" weight={1.5} dashed />
         {/* α 방향(흐린 반직선) */}
         <Segment from={O} to={[1.08 * ca, 1.08 * sa]} tone="faint" weight={1.5} />
@@ -182,10 +182,16 @@ export default function H3FuncDerivAngleStack({ params, onState }: WidgetProps<P
             <Segment from={Q} to={C} tone="geometry" weight={2} dashed />
             <Segment from={C} to={P} tone="faint" weight={1.5} dashed />
             <AngleMark vertex={P} a={Q} b={C} radius={24} tex="\alpha" tone="gold" />
-            <HBar y={-0.1} from={0} to={Q[0]} tone="function" />
-            <HBar y={-0.1} from={px} to={Q[0]} tone="geometry" minus />
-            <HBar y={-0.22} from={0} to={px} tone="ink" />
-            <Label x={Math.min(0, px)} y={-0.22} place="w" tone="ink" weight="bold">
+            {/* 아래 막대 세 줄: 파랑(Q까지 간 가로) − 초록(왼쪽으로 되돌아간 가로) = 검정(P의 가로) */}
+            <Segment from={[px, -0.32]} to={[px, 0]} tone="faint" weight={1} dashed />
+            <HBar y={-0.08} from={0} to={Q[0]} tone="function" />
+            <HBar y={-0.17} from={px} to={Q[0]} tone="geometry" minus />
+            <HBar y={-0.26} from={0} to={px} tone="ink" />
+            {/* 이름표는 막대가 없는 빈 쪽에 단다(α+β > 90°이면 P가 y축 왼쪽으로 간다) */}
+            <Label x={px >= 0 ? px : Q[0]} y={-0.17} place={px >= 0 ? "w" : "e"} tone="geometry" weight="bold">
+              되돌아감
+            </Label>
+            <Label x={0} y={-0.26} place={px >= 0 ? "w" : "e"} tone="ink" weight="bold">
               cos(α+β)
             </Label>
           </>
