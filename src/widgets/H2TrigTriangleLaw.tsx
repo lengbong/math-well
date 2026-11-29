@@ -258,8 +258,9 @@ function Cosine({ b0, c0, A0, max, lock, onState }: { b0: number; c0: number; A0
   const PC: Vec2 = [b * cosA, b * sinA];
   const H: Vec2 = [b * cosA, 0];
   const hb = c - b * cosA; // HB(부호 있는 가로)
-  const xMin = -max - 0.6;
-  const xMax = max + 0.8;
+  // 무대는 b, c에만 맞춘다(A를 바꾸는 동안 크기가 출렁이지 않게)
+  const xMin = -b - 0.8;
+  const xMax = Math.max(b, c) + 0.9;
   const cosTxt = (v: number) => (v < 0 ? `(${n3(v)})` : n3(v));
   return (
     <WidgetFrame
@@ -289,7 +290,7 @@ function Cosine({ b0, c0, A0, max, lock, onState }: { b0: number; c0: number; A0
         </>
       }
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={-1.1} yMax={max + 0.5} maxHeight={360} grid label={`b = ${b}, c = ${c}, 끼인각 ${A}°인 삼각형. a = ${rootText(a2)}`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={-1.1} yMax={b + 0.7} maxHeight={360} grid label={`b = ${b}, c = ${c}, 끼인각 ${A}°인 삼각형. a = ${rootText(a2)}`}>
         <Segment from={[xMin, 0]} to={[xMax, 0]} tone="faint" weight={1} dashed />
         <Polygon points={[PA, PB, PC]} tone="ink" weight={0} fillTone="data" fillOpacity={0.06} />
         {/* 수선과 그 발 */}
@@ -299,23 +300,23 @@ function Cosine({ b0, c0, A0, max, lock, onState }: { b0: number; c0: number; A0
         <Segment from={PA} to={PB} tone="gold" weight={3} />
         <Segment from={PA} to={PC} tone="brand" weight={3} />
         <Segment from={PB} to={PC} tone="data" weight={5} />
-        <AngleMark vertex={PA} a={PB} b={PC} tone="data" radius={24} label={`${A}°`} right={A === 90} />
-        <Label x={c / 2} y={0} place="s" gap={14} tone="gold" size={14} weight="bold">
+        <AngleMark vertex={PA} a={PB} b={PC} tone="data" radius={24} right={A === 90} />
+        <Label x={c * 0.78} y={0} place="s" gap={14} tone="gold" size={14} weight="bold">
           {`c = ${c}`}
         </Label>
-        <Label x={PC[0] / 2} y={PC[1] / 2} place={cosA >= 0 ? "nw" : "ne"} tone="brand" size={14} weight="bold">
+        <Label x={PC[0] / 2} y={PC[1] / 2} place={cosA >= 0 ? "nw" : "w"} tone="brand" size={14} weight="bold">
           {`b = ${b}`}
         </Label>
-        <Label x={(PB[0] + PC[0]) / 2} y={(PB[1] + PC[1]) / 2} place={cosA >= 0 ? "ne" : "nw"} tone="data" size={15} weight="bold">
+        <Label x={(PB[0] + PC[0]) / 2} y={(PB[1] + PC[1]) / 2} place="ne" tone="data" size={15} weight="bold">
           a
         </Label>
         {Math.abs(b * cosA) > 0.3 && (
-          <Label x={H[0] / 2} y={0} place="n" tone="algebra" size={12} weight="bold">
+          <Label x={H[0] / 2} y={0} place={cosA >= 0 ? "n" : "s"} tone="algebra" size={12} weight="bold">
             b cos A
           </Label>
         )}
         {b * sinA > 0.6 && (
-          <Label x={H[0]} y={PC[1] / 2} place={hb >= 0 ? "w" : "e"} tone="function" size={12} weight="bold">
+          <Label x={H[0]} y={PC[1] / 2} place={cosA >= 0 ? "e" : "w"} tone="function" size={12} weight="bold">
             b sin A
           </Label>
         )}
@@ -329,7 +330,7 @@ function Cosine({ b0, c0, A0, max, lock, onState }: { b0: number; c0: number; A0
           </Label>
         ))}
         {A !== 90 && (
-          <Label x={H[0]} y={0} place="s" tone="function" size={13} weight="bold">
+          <Label x={H[0]} y={0} place={cosA >= 0 ? "s" : "sw"} gap={cosA >= 0 ? 8 : 14} tone="function" size={13} weight="bold">
             H
           </Label>
         )}

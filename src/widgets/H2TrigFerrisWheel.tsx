@@ -12,7 +12,7 @@
  * - deg: 처음 각(도). 기본 30 · min, max(기본 −360, 720) · step(기본 15)
  * - r: 반지름. 기본 1 · rSlider: 반지름도 바꾸게(1~3). 기본 false
  * - unit: "deg" | "rad". 기본 "deg"
- * - showTan: tan 선을 처음부터 보이기. 기본 false · tanToggle: tan 토글 버튼을 보이기. 기본 true
+ * - showTan: tan 선을 처음부터 보이기. 기본 false · tanToggle: tan 토글 버튼을 보이기(false면 showTan 그대로 고정). 기본 true
  * - showIdentity: sin² + cos² 칸 보이기. 기본 false
  * - exact: 특수각이면 √ 꼴로 보이기. 기본 true
  * - lock: true | ["deg", "drag"]
@@ -178,7 +178,7 @@ export default function H2TrigFerrisWheel({ params, onState }: WidgetProps<Param
           <Readout label="cos θ (가로)" tone="algebra">
             <Tex>{r === 1 ? cosTex : `\\tfrac{${n2(x).replace("−", "-")}}{${n2(r)}} = ${cosTex}`}</Tex>
           </Readout>
-          {(showTan || !p.tanToggle) && (
+          {showTan && (
             <Readout label="tan θ" tone="gold">
               {tanTex === null ? "정의되지 않아요(가로가 0)" : <Tex>{tanTex}</Tex>}
             </Readout>
@@ -219,7 +219,7 @@ export default function H2TrigFerrisWheel({ params, onState }: WidgetProps<Param
           <Segment key={i} from={[0, 0]} to={[r * Math.cos(a), r * Math.sin(a)]} tone="faint" weight={1} opacity={0.5} />
         ))}
         <Circle center={[0, 0]} r={r} tone="soft" weight={2} />
-        {(showTan || !p.tanToggle) && (
+        {showTan && (
           <>
             <Segment from={[r, -V]} to={[r, V]} tone="gold" weight={1} dashed opacity={0.6} />
             {t !== null && <Segment from={[0, 0]} to={[r, tanClip]} tone="gold" weight={1.5} dashed />}
@@ -248,12 +248,14 @@ export default function H2TrigFerrisWheel({ params, onState }: WidgetProps<Param
         <Segment from={[0, 0]} to={P} tone="ink" weight={2.5} />
         {deg !== 0 && <Sweep r={r * 0.28} to={th} />}
         <Point x={0} y={0} tone="ink" radius={3.5} />
-        <Label x={0} y={0} place="sw" tone="soft" size={12}>
+        <Label x={0} y={0} place={x < 0 ? "se" : "sw"} tone="soft" size={12}>
           O
         </Label>
-        <Label x={r} y={0} place="se" tone="soft" size={12}>
-          {n2(r)}
-        </Label>
+        {p.rSlider && (
+          <Label x={-r} y={0} place="sw" tone="soft" size={12}>
+            {`r = ${n2(r)}`}
+          </Label>
+        )}
         {[1, 2, 3, 4].map((k) => (
           <Label key={k} x={(k === 1 || k === 4 ? 1 : -1) * V * 0.82} y={(k <= 2 ? 1 : -1) * V * 0.86} place="c" tone={k === q ? "brand" : "faint"} size={12} weight={k === q ? "bold" : "normal"}>
             {`제${k}사분면`}
