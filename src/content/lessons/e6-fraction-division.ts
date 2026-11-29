@@ -24,7 +24,7 @@ const lesson: Lesson = {
 이번 나눗셈은 '몇 명이 나누나'가 아니라 **'몇 번 들어가나'**를 묻고 있어요. $\\frac{3}{4} \\div \\frac{1}{8}$의 몫은 $\\frac{3}{4}$보다 클까요, 작을까요?
 
 아래 **주황 막대**가 주스, 위의 **파란 칸** 하나가 컵 하나예요. 덜어 낸 횟수를 하나씩 늘려 보세요.`,
-    widget: { widget: "FractionMeasurer", params: { a: 3, b: 4, c: 1, d: 8, lock: ["a", "b", "c", "d"] } },
+    widget: { widget: "FractionMeasurer", params: { a: 3, b: 4, c: 1, d: 8, name: "주스", lock: ["a", "b", "c", "d"] } },
   },
 
   steps: [
@@ -103,8 +103,8 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "FractionMeasurer",
-          params: { a: 3, b: 4, c: 1, d: 8, common: true },
-          caption: "도입의 주스 3/4 L와 1/8 L 컵이에요. 점선은 같은 크기 조각(1/8)이에요. 주황 막대는 몇 조각, 파란 컵은 몇 조각인가요? 나누는 수를 1/4, 1/6로도 바꿔 보세요.",
+          params: { a: 3, b: 4, c: 1, d: 8, common: true, name: "주스" },
+          caption: "도입의 주스 3/4 L와 1/8 L 컵이에요. 점선은 같은 크기 조각(1/8)이에요. '덜어 낸 횟수'를 올려 파란 컵을 꺼내 보세요. 주황 막대는 몇 조각, 파란 컵은 몇 조각인가요? 나누는 수를 1/4, 1/6로도 바꿔 보세요.",
         },
         {
           type: "text",

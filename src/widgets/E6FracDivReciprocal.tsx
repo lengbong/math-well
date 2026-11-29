@@ -16,7 +16,7 @@ export const meta: WidgetMeta = {
  * params
  * - c, d: 처음 분수. 기본 2, 5
  * - p, q: 곱하는 수 p/q. 기본 1, 1
- * - maxDen: c, d의 최댓값. 기본 10
+ * - maxDen: c, d의 최댓값. 기본 10. 처음 분수는 그림 폭(3)을 넘지 않게 c ≤ 3d로 맞춘다
  * - maxMul: p, q의 최댓값. 기본 12
  * - lock: true | ["c", "d", "p", "q"]
  *
@@ -73,8 +73,13 @@ export default function E6FracDivReciprocal({ params, onState }: WidgetProps<Par
   const p0 = withDefaults(params, { c: 2, d: 5, p: 1, q: 1, maxDen: 10, maxMul: 12, lock: false as boolean | string[] });
   const maxDen = clamp(Math.round(p0.maxDen), 2, 12);
   const maxMul = clamp(Math.round(p0.maxMul), 2, 12);
-  const [d, setD] = useState(() => clamp(Math.round(p0.d), 1, maxDen));
-  const [c, setC] = useState(() => clamp(Math.round(p0.c), 1, maxDen));
+  const [d, setDRaw] = useState(() => clamp(Math.round(p0.d), 1, maxDen));
+  const [c, setC] = useState(() => clamp(Math.round(p0.c), 1, Math.min(maxDen, 3 * d)));
+  // 처음 막대가 눈금(최대 3)을 넘지 않게: 분모를 줄이면 분자도 함께 줄인다
+  const setD = (x: number) => {
+    setDRaw(x);
+    setC((y) => Math.min(y, 3 * x));
+  };
   const [p, setP] = useState(() => clamp(Math.round(p0.p), 1, maxMul));
   const [q, setQ] = useState(() => clamp(Math.round(p0.q), 1, maxMul));
   const locked = (k: string) => isLocked(p0.lock, k);
@@ -110,7 +115,7 @@ export default function E6FracDivReciprocal({ params, onState }: WidgetProps<Par
         <>
           {(!locked("c") || !locked("d")) && (
             <div className="flex flex-wrap gap-x-3 gap-y-2">
-              {!locked("c") && <Stepper label={<span className="text-strand-algebra">처음 분수의 분자</span>} ariaLabel="처음 분수의 분자" value={c} onChange={setC} min={1} max={maxDen} tone="algebra" />}
+              {!locked("c") && <Stepper label={<span className="text-strand-algebra">처음 분수의 분자</span>} ariaLabel="처음 분수의 분자" value={c} onChange={setC} min={1} max={Math.min(maxDen, 3 * d)} tone="algebra" />}
               {!locked("d") && <Stepper label={<span className="text-strand-algebra">처음 분수의 분모</span>} ariaLabel="처음 분수의 분모" value={d} onChange={setD} min={1} max={maxDen} tone="algebra" />}
             </div>
           )}
@@ -186,19 +191,25 @@ function Bars({ W, c, d, p, q, isOne }: { W: number; c: number; d: number; p: nu
             y={rowC}
             width={Math.max(0, X((i + 1) * part) - X(s))}
             height={bh}
-            className={`stroke-strand-function ${i % 2 ? "fill-strand-function" : "fill-strand-function-soft"}`}
+            className={`stroke-strand-function ${i % 2 ? "fill-strand-function-soft" : "fill-strand-function"}`}
             strokeWidth={1.2}
           />
         );
       })}
       {overflow && (
-        <text x={X(L) - 4} y={rowC + bh / 2 + 4} textAnchor="end" className="fill-bad text-[12px] font-semibold">
-          → 더 길어요
+        <text x={X(L)} y={rowC - 6} textAnchor="end" className="fill-bad text-[12px] font-semibold">
+          더 길어요 →
         </text>
       )}
 
-      {/* 1 표시: 점선 */}
-      <line x1={X(1)} x2={X(1)} y1={rowA - 4} y2={axisY} className={isOne ? "stroke-good" : "stroke-ink-soft"} strokeWidth={isOne ? 2.5 : 1.5} strokeDasharray="5 4" />
+      {/* 1 표시: 점선. 줄 이름 글자를 가리지 않게 막대 높이에서만 긋는다 */}
+      {[
+        [rowA - 2, rowA + bh + 2],
+        [rowB - 2, rowB + bh + 2],
+        [rowC - 2, axisY],
+      ].map(([y1, y2], i) => (
+        <line key={i} x1={X(1)} x2={X(1)} y1={y1} y2={y2} className={isOne ? "stroke-good" : "stroke-ink-soft"} strokeWidth={isOne ? 2.5 : 1.5} strokeDasharray="5 4" />
+      ))}
 
       {/* 축 */}
       <line x1={X(0)} x2={X(L)} y1={axisY} y2={axisY} className="stroke-ink-soft" strokeWidth={1.5} />

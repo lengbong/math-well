@@ -13,6 +13,8 @@ const recip = (s: unknown): ReciprocalBarsState | null =>
 // 위젯 색 토큰과 같은 색(globals.css의 --color-strand-number / --color-strand-algebra)
 const O = (t: string) => `\\textcolor{#d97706}{${t}}`;
 const P = (t: string) => `\\textcolor{#7c3aed}{${t}}`;
+// E6FracDivReciprocal의 '곱하는 수'(②·③ 줄) = 파랑(--color-strand-function)
+const B = (t: string) => `\\textcolor{#2563eb}{${t}}`;
 
 const lesson: Lesson = {
   conceptId: "e6-reciprocal-division",
@@ -69,13 +71,13 @@ const lesson: Lesson = {
           type: "widget",
           widget: "E6FracDivReciprocal",
           params: { c: 2, d: 5, p: 1, q: 1 },
-          caption: "보라 막대 2/5에 무엇을 곱하면 딱 1이 될까요? '곱하는 수'의 분모와 분자를 바꿔, 맨 아래 파란 막대를 점선 1에 맞춰 보세요.",
+          caption: "보라 막대 2/5에 무엇을 곱하면 딱 1이 될까요? 먼저 '곱하는 수의 분모'를 2로 해 보세요(② 줄에 한 칸이 생겨요). 그다음 '곱하는 수의 분자'를 올려 맨 아래 파란 막대를 점선 1에 맞춰 보세요.",
         },
         {
           type: "text",
-          md: "② **÷2**로 보라 막대를 둘로 나누면 한 몫이 $\\frac{1}{5}$(한 칸)이에요. ③ **×5**로 그 한 칸을 5개 이어 붙이면 딱 1이에요. 1단계의 '2로 나누고 5를 곱하기'와 같은 일이고, 한 번에 쓰면 '$\\frac{5}{2}$를 곱하기'예요.",
+          md: "② **÷2**로 보라 막대를 둘로 나누면 진한 파랑 한 몫이 $\\frac{1}{5}$(한 칸)이에요. ③ **×5**로 그 한 칸을 5개 이어 붙이면 딱 1이에요. 1단계의 '2로 나누고 5를 곱하기'와 같은 일이고, 한 번에 쓰면 '$\\frac{5}{2}$를 곱하기'예요.",
         },
-        { type: "math", tex: `\\div ${P("2")} \\times ${P("5")} = \\times ${P("\\frac{5}{2}")}` },
+        { type: "math", tex: `\\div ${B("2")} \\times ${B("5")} = \\times ${B("\\frac{5}{2}")}` },
         {
           type: "text",
           md: "$\\frac{2}{5}$와 $\\frac{5}{2}$처럼 **곱해서 1이 되는 두 수**를 서로의 **역수**라고 해요. '1을 만드는 짝'이에요. 분수의 분자와 분모를 **뒤집으면** 역수가 돼요. 위젯에서 처음 분수를 바꿔 다른 짝도 찾아보세요.",
