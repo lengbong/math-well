@@ -1,10 +1,15 @@
 /**
- * 쌓기나무와 위·앞·옆 모양(초6). 위젯: StackBlockBuilder(쌓기, 돌려 보기, 본 모양 맞추기, 그려 보기).
+ * 쌓기나무와 위·앞·옆 모양(초6).
+ * 한 가지 그림을 끝까지 쓴다: 앞(옆)에서 보기 = 한 줄로 늘어선 탑들이 겹쳐 보여서 **가장 높은 탑만** 보인다
+ * (E6SolidSightLine: 줄마다 색을 맞춰 위에서 본 칸 ↔ 앞에서 본 모양 ↔ 줄을 돌려 본 그림을 잇는다).
+ * 쌓기·돌려 보기·그려 보기·목표 맞추기는 StackBlockBuilder.
  */
 import type { Lesson } from "@/content/types";
 import type { StackBlockState } from "@/widgets/StackBlockBuilder";
+import type { E6SolidSightLineState } from "@/widgets/E6SolidSightLine";
 
 const st = (s: unknown): StackBlockState | null => (s && typeof s === "object" && "heights" in s && "count" in s ? (s as StackBlockState) : null);
+const sight = (s: unknown): E6SolidSightLineState | null => (s && typeof s === "object" && "front" in s && "side" in s ? (s as E6SolidSightLineState) : null);
 
 /** 위 2×2, 앞·옆 모두 2층 정사각형: 6개~8개로 만들 수 있다 */
 const SQUARE_2 = [
@@ -42,10 +47,6 @@ const lesson: Lesson = {
       title: "보이지 않는 쌓기나무",
       blocks: [
         {
-          type: "text",
-          md: "쌓기나무는 한 방향에서만 보면 **뒤에 숨은 것**이 있을 수 있어요. 이리저리 돌려 보고, 위에서 내려다보는 단추(↓)도 눌러 보세요.",
-        },
-        {
           type: "widget",
           widget: "StackBlockBuilder",
           params: {
@@ -58,7 +59,11 @@ const lesson: Lesson = {
               [3, 2, 0],
             ],
           },
-          caption: "숨어 있던 쌓기나무를 찾았나요?",
+          caption: "끌어서 이리저리 돌려 보고, 위에서 내려다보는 단추(↓)도 눌러 보세요. 숨어 있던 쌓기나무를 찾았나요?",
+        },
+        {
+          type: "text",
+          md: "앞에서만 보면 높은 3층 탑 **뒤에 숨은 쌓기나무**가 안 보여요. 돌려 보거나 위에서 내려다봐야 찾을 수 있어요.",
         },
         {
           type: "check",
@@ -84,10 +89,6 @@ const lesson: Lesson = {
       title: "위, 앞, 옆에서 본 모양",
       blocks: [
         {
-          type: "text",
-          md: "쌓기나무를 쌓아 보며 옆의 세 그림이 어떻게 바뀌는지 살펴보세요. **앞**은 화살표 쪽이고, **옆**은 오른쪽 옆에서 본 모양이에요.",
-        },
-        {
           type: "widget",
           widget: "StackBlockBuilder",
           params: {
@@ -97,13 +98,17 @@ const lesson: Lesson = {
               [2, 1, 1],
             ],
           },
-          caption: "쌓기나무를 하나 더 얹었는데 세 그림이 하나도 안 바뀌는 자리가 있을까요?",
+          caption: "바닥 칸이나 쌓기나무 면을 눌러 하나씩 쌓아 보세요. 아래 세 그림 가운데 어느 것이 바뀌나요? 하나도 안 바뀌는 자리도 있을까요?",
         },
         {
           type: "text",
-          md: `- **위에서 본 모양**: 바닥에 쌓기나무가 놓인 자리. 칸의 수 = 1층에 있는 쌓기나무의 수
-- **앞에서 본 모양**: 왼쪽부터 각 줄에서 **가장 높은** 층
-- **옆에서 본 모양**: 앞에서부터 각 줄에서 **가장 높은** 층`,
+          md: "세 그림은 쌓기나무를 세 방향에서 사진 찍은 것과 같아요. **앞**은 그림의 파란 화살표 쪽, **옆**은 오른쪽 옆이에요.",
+        },
+        {
+          type: "text",
+          md: `- **위에서 본 모양**: 내려다보면 쌓기나무가 놓인 **자리**만 보여요. 칸의 수 = 1층에 있는 쌓기나무의 수
+- **앞에서 본 모양**: 왼쪽부터 줄마다 **가장 높은** 층까지 보여요
+- **옆에서 본 모양**: 앞에서부터 줄마다 **가장 높은** 층까지 보여요(왜 가장 높은 것만 보이는지는 다음 단계에서 봐요)`,
         },
         {
           type: "check",
@@ -121,6 +126,55 @@ const lesson: Lesson = {
           type: "callout",
           tone: "idea",
           md: "위 모양은 **자리**를, 앞·옆 모양은 각 줄의 **가장 높은 층**을 알려 줘요.",
+        },
+      ],
+    },
+    {
+      id: "tallest-hides",
+      title: "앞에서 보면 키 큰 탑만 보여요",
+      blocks: [
+        {
+          type: "widget",
+          widget: "E6SolidSightLine",
+          params: { heights: [[1, 0, 2], [3, 1, 0], [2, 1, 1]] },
+          caption: "줄을 하나씩 골라 보세요. 같은 색끼리 이어져 있어요. 오른쪽 그림에서 흐린 쌓기나무는 왜 앞에서 안 보일까요?",
+        },
+        {
+          type: "text",
+          md: `줄을 서서 사진을 찍으면 뒤에 선 사람은 앞사람에게 가려지고, **키가 가장 큰 사람의 머리**까지만 보여요. 쌓기나무도 똑같아요.
+
+앞에서 보면 한 줄(같은 색 칸들)에 앞뒤로 늘어선 탑이 **한 칸에 겹쳐** 보여요. 그래서 그 줄의 **가장 높은 탑**만큼만 칠해지고, 낮은 탑은 아무리 많아도 가려져요. '옆에서 보기'를 눌러 보세요. 오른쪽 옆에서 보면 이번에는 가로로 늘어선 줄이 겹쳐요.`,
+        },
+        {
+          type: "check",
+          question: {
+            kind: "numeric",
+            prompt: "한 줄에 앞에서부터 1층, 3층, 2층인 탑이 늘어서 있어요. 앞에서 보면 이 줄은 몇 층까지 칠해질까요?",
+            answer: 3,
+            unit: "층",
+            hints: ["위젯의 오른쪽 그림처럼 세 탑을 한 칸에 겹쳐 그려 보세요.", "겹치면 가장 높은 탑만큼 보여요."],
+            explain: "세 탑이 앞에서 보면 한 칸에 겹쳐요. 1층과 2층 탑은 3층 탑에 가려지니 **3층**까지 칠해져요. 더하면(1 + 3 + 2) 안 돼요.",
+          },
+        },
+        {
+          type: "check",
+          question: {
+            kind: "puzzle",
+            prompt: "**앞에서 본 모양을 바꾸지 않고** 쌓기나무를 될 수 있는 대로 많이 쌓아 보세요. (모두 18개가 되면 성공이에요.)",
+            widget: "E6SolidSightLine",
+            params: { heights: [[1, 0, 2], [3, 1, 0], [2, 1, 1]], dirs: ["front"] },
+            goal: (s) => {
+              const m = sight(s);
+              return !!m && m.count === 18 && m.front.join(",") === "3,1,2";
+            },
+            hints: ["앞에서 본 모양이 그대로이려면 줄마다 가장 높은 탑보다 높이 쌓으면 안 돼요.", "같은 색 칸을 모두 그 줄의 가장 높은 층까지 채워 보세요."],
+            explain: "왼쪽 줄은 3층, 가운데 줄은 1층, 오른쪽 줄은 2층까지 가려 줘요. 모든 칸을 자기 줄의 가장 높은 층까지 채우면 $3 \\times 3 + 1 \\times 3 + 2 \\times 3 = 18$(개)예요. 앞에서 본 모양만으로는 숨은 쌓기나무가 몇 개인지 알 수 없다는 뜻이에요.",
+          },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          md: "앞(옆)에서 본 모양 = 줄마다 겹쳐 보이는 **가장 높은 탑**. 낮은 탑은 가려져서 그림에 나타나지 않아요.",
         },
       ],
     },
@@ -199,14 +253,14 @@ const lesson: Lesson = {
       title: "가장 적게, 가장 많이",
       blocks: [
         {
-          type: "text",
-          md: "세 그림이 같아도 쌓기나무의 수가 다를 수 있어요. 아래 목표를 쌓기나무를 **다르게** 써서 두 번 만들어 보세요. 몇 개부터 몇 개까지 가능할까요?",
-        },
-        {
           type: "widget",
           widget: "StackBlockBuilder",
           params: { target: SQUARE_2 },
-          caption: "8개로 만든 다음, 세 그림을 그대로 둔 채 쌓기나무를 빼 보세요. 몇 개까지 뺄 수 있나요?",
+          caption: "목표의 세 그림과 똑같이 8개로 만든 다음, ✓가 사라지지 않게 쌓기나무를 하나씩 빼 보세요. 몇 개까지 뺄 수 있나요?",
+        },
+        {
+          type: "text",
+          md: "세 그림이 같아도 쌓기나무의 수가 다를 수 있어요. 앞에서 본 두 줄, 옆에서 본 두 줄마다 **가장 높은 탑 하나**만 2층이면 그림은 그대로거든요. 나머지 2층 쌓기나무는 가려져서 있어도 없어도 그림이 같아요.",
         },
         {
           type: "check",
