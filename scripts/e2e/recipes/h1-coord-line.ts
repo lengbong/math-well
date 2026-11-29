@@ -21,7 +21,7 @@ async function walkTo(c: Ctx, loc: Locator, read: (s: any) => [number, number], 
 
 const R: Record<string, Recipe> = {
   // 두 점 사이의 거리: x축 위의 P를 (0, 0) → (2, 0)
-  "h1-distance-points s:equidistant.1": (c) => walkTo(c, c.slider("x축 위의 점 P"), (s) => s.P, 2, 0),
+  "h1-distance-points s:equidistant.0": (c) => walkTo(c, c.slider("x축 위의 점 P"), (s) => s.P, 2, 0),
   // A(1, 1) 고정, B(6, 3) → (5, 4): 가로 4·세로 3
   "h1-distance-points c:make-five": (c) => walkTo(c, c.slider("점 B"), (s) => s.B, 5, 4),
 
@@ -37,7 +37,7 @@ const R: Record<string, Recipe> = {
   },
 
   // 평행과 수직: l₂ 계단 (1, 2) → (−2, 3). 손잡이는 A2(3, −2) + d2 → (1, 1)
-  "h1-parallel-perpendicular s:rotate.1": (c) => walkTo(c, c.slider("l₂의 계단 손잡이"), (s) => [s.A2[0] + s.d2[0], s.A2[1] + s.d2[1]], 1, 1),
+  "h1-parallel-perpendicular s:rotate.0": (c) => walkTo(c, c.slider("l₂의 계단 손잡이"), (s) => [s.A2[0] + s.d2[0], s.A2[1] + s.d2[1]], 1, 1),
   // l₂의 점을 별 (2, 3)으로 옮기고, 계단을 (1, 2)로(손잡이 (3, 5))
   "h1-parallel-perpendicular c:parallel-star": async (c) => {
     await walkTo(c, c.slider("직선 l₂가 지나는 점"), (s) => s.A2, 2, 3);
@@ -45,7 +45,7 @@ const R: Record<string, Recipe> = {
   },
 
   // 점과 직선 사이의 거리: P(5, 4) → (2, 4) (값 10, 거리 2)
-  "h1-point-line-distance s:bands.1": (c) => walkTo(c, c.slider("점 P"), (s) => s.P, 2, 4),
+  "h1-point-line-distance s:bands.0": (c) => walkTo(c, c.slider("점 P"), (s) => s.P, 2, 4),
   // P(5, 4) → (−1, 0) (값 −15, 원점 쪽 거리 3)
   "h1-point-line-distance c:band-three": (c) => walkTo(c, c.slider("점 P"), (s) => s.P, -1, 0),
 };

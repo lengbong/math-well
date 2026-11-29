@@ -18,6 +18,7 @@ import {
   fmtFrac,
   isLocked,
   texFrac,
+  texNum,
   texParen,
   useReportState,
   withDefaults,
@@ -38,6 +39,8 @@ export const meta: WidgetMeta = {
  * - A, B, C: 꼭짓점. 기본 [-2, 1], [4, 4], [3, -2]
  * - m, n: 처음 비(1~6). 기본 1, 1
  * - shadows: x축·y축 그림자를 처음부터 보일지. 기본 false
+ * - formula: P 좌표 값 표시줄의 식. "steps"(A에서 출발해 전체의 m/(m+n)만큼: x₁ + m/(m+n)·(x₂ − x₁))
+ *            | "full"(내분점 공식 (m·x₂ + n·x₁)/(m + n)). 기본 "full"
  * - target: 별(★)로 보일 목표 점 [x, y]
  * - view: [xMin, xMax, yMin, yMax]. 기본 [-4, 6, -3, 6]
  * - lock: true | ["A", "B", "C", "m", "n"]
@@ -54,6 +57,7 @@ type Params = {
   m?: number;
   n?: number;
   shadows?: boolean;
+  formula?: "steps" | "full";
   target?: Vec2;
   view?: [number, number, number, number];
   lock?: boolean | string[];
@@ -85,6 +89,7 @@ export default function CoordLineSection({ params, onState }: WidgetProps<Params
     m: 1,
     n: 1,
     shadows: false,
+    formula: "full" as string,
     target: undefined as number[] | undefined,
     view: [-4, 6, -3, 6] as number[],
     lock: false as boolean | string[],
@@ -168,12 +173,15 @@ export default function CoordLineSection({ params, onState }: WidgetProps<Params
       <>
         <Readout label="A 쪽" tone="gold">{`${m}칸`}</Readout>
         <Readout label="B 쪽" tone="algebra">{`${n}칸`}</Readout>
-        <Readout label="P의 x좌표" tone="geometry" emphasis>
-          <Tex>{`\\frac{${m}\\cdot ${texParen(B[0])} + ${n}\\cdot ${texParen(A[0])}}{${m} + ${n}} = ${texFrac(P[0])}`}</Tex>
-        </Readout>
-        <Readout label="P의 y좌표" tone="geometry" emphasis>
-          <Tex>{`\\frac{${m}\\cdot ${texParen(B[1])} + ${n}\\cdot ${texParen(A[1])}}{${m} + ${n}} = ${texFrac(P[1])}`}</Tex>
-        </Readout>
+        {([0, 1] as const).map((i) => (
+          <Readout key={i} label={i === 0 ? "P의 x좌표" : "P의 y좌표"} tone="geometry" emphasis>
+            <Tex>
+              {pr.formula === "steps"
+                ? `${texNum(A[i])} + \\frac{${m}}{${m + n}} \\times ${texParen(B[i] - A[i])} = ${texFrac(P[i])}`
+                : `\\frac{${m}\\cdot ${texParen(B[i])} + ${n}\\cdot ${texParen(A[i])}}{${m} + ${n}} = ${texFrac(P[i])}`}
+            </Tex>
+          </Readout>
+        ))}
         {target && Math.abs(P[0] - target[0]) < 1e-9 && Math.abs(P[1] - target[1]) < 1e-9 && (
           <Readout tone="good" emphasis>★에 딱 맞았어요!</Readout>
         )}
@@ -235,8 +243,12 @@ export default function CoordLineSection({ params, onState }: WidgetProps<Params
     controls = undefined;
   }
 
+  const canStep = !lk("m") || !lk("n");
+  const canDrag = !lk("A") || !lk("B");
+  const innerHint = canStep && canDrag ? "칸 수 m, n을 바꾸거나 점 A, B를 끌어 보세요" : canStep ? "칸 수 m, n을 바꿔 보세요" : canDrag ? "점 A, B를 끌어 보세요" : "선분이 m : n으로 나뉜 모습을 보세요";
+
   return (
-    <WidgetFrame hint={mode === "inner" ? "칸 수 m, n을 바꾸거나 점 A, B를 끌어 보세요" : "꼭짓점을 끌어 보세요. 세 중선은 늘 한 점에서 만나요"} readout={readout} controls={controls}>
+    <WidgetFrame hint={mode === "inner" ? innerHint : "꼭짓점을 끌어 보세요. 세 중선은 늘 한 점에서 만나요"} readout={readout} controls={controls}>
       <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid={{ step: 1 }} axes maxHeight={420} label={mode === "inner" ? `선분 AB를 ${m} 대 ${n}으로 나누는 점 P` : "삼각형 ABC와 무게중심 G"}>
         {body}
       </Stage>

@@ -244,8 +244,9 @@ export default function CoordLineDistance({ params, onState }: WidgetProps<Param
         )}
         {lockA && <Point x={A[0]} y={A[1]} tone="ink" />}
         {lockB && <Point x={B[0]} y={B[1]} tone="ink" />}
-        <Label x={A[0]} y={A[1]} place={dx >= 0 ? "w" : "e"} gap={14} weight="bold">{aName}</Label>
-        <Label x={B[0]} y={B[1]} place={dx >= 0 ? "ne" : "nw"} gap={14} weight="bold">{bName}</Label>
+        <Label x={A[0]} y={A[1]} place={dx >= 0 ? "w" : "e"} gap={18} weight="bold">{aName}</Label>
+        {/* B의 이름표는 세로 선(B에서 A의 높이로 내려가거나 올라가는 보라 선)과 겹치지 않는 쪽에 */}
+        <Label x={B[0]} y={B[1]} place={mode === "pair" && dy < 0 ? (dx >= 0 ? "se" : "sw") : dx >= 0 ? "ne" : "nw"} gap={14} weight="bold">{bName}</Label>
         {mode === "axisPoint" && (
           <>
             <Label x={P[0]} y={0} place="s" gap={16} weight="bold" tone="geometry">{`P(${fmtNum(px)}, 0)`}</Label>

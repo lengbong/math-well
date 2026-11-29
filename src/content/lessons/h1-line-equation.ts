@@ -17,7 +17,7 @@ const lesson: Lesson = {
     md: `에스컬레이터는 처음부터 끝까지 **같은 기울기**로 올라가요. 그래서 타는 곳 한 군데와 '앞으로 한 칸 갈 때 몇 칸 올라가는지'만 알면 길 전체가 정해져요.
 
 아래 파란 직선은 점 A를 지나요. 청록 점 Q를 직선을 따라 끌어 보세요. A에서 Q까지의 계단(주황 가로, 보라 세로)은 크기가 바뀌는데, **바뀌지 않는 것**이 하나 있어요. 무엇일까요?`,
-    widget: { widget: "CoordLineBuilder", params: { A: [-1, 0], m: 0.5, lock: ["m"] } },
+    widget: { widget: "CoordLineBuilder", params: { A: [-1, 0], m: 0.5, lock: ["m"], equation: false } },
   },
 
   steps: [
@@ -28,7 +28,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "CoordLineBuilder",
-          params: { A: [0, 1], m: 2, follower: false },
+          params: { A: [0, 1], m: 2, follower: false, equation: false },
           caption: "기울기 m을 바꿔 보세요. 오른쪽으로 1칸(주황) 갈 때 보라 세로 걸음은 어떻게 변하나요? m이 음수이면요?",
         },
         {
@@ -175,7 +175,7 @@ const lesson: Lesson = {
         },
         {
           type: "text",
-          md: `$y = mx + n$ 꼴로는 세로선 $x = 2$를 쓸 수 없어요. 그래서 모든 직선을 한 모양으로 쓰는 **일반형**을 써요.`,
+          md: `$y = mx + n$ 꼴로는 세로선 $x = 2$를 쓸 수 없어요. 그래서 모든 직선을 한 모양으로 쓰는 $x$, $y$에 대한 **일차방정식** 꼴을 써요. 흔히 **일반형**이라고 불러요.`,
         },
         { type: "math", tex: "ax + by + c = 0" },
         {
@@ -306,7 +306,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "$a$는 기울기(오른쪽 1칸에 위로 몇 칸), $b$는 $y$절편(직선이 $y$축과 만나는 높이)이에요. 그래서 $y = ax + b$는 '$y$절편이라는 한 점 $(0, b)$와 기울기 $a$'로 만든 직선의 방정식이에요.",
+              md: "$a$는 기울기(오른쪽 1칸에 위로 몇 칸), $b$는 $y$절편(직선이 $y$축과 만나는 높이)이에요. 그래서 $y = ax + b$는 '$y$축 위의 한 점 $(0, b)$와 기울기 $a$'로 만든 직선의 방정식이에요. $y - b = a(x - 0)$을 정리한 것과 같아요.",
             },
           ],
           leadsTo: "m2-linear-function-expression",

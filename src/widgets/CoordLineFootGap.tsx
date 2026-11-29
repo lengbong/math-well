@@ -39,6 +39,8 @@ export const meta: WidgetMeta = {
  * - bands: 거리 띠(직선과 거리 1, 2, 3…인 평행선)를 처음부터 보일지. 기본 false
  * - bandsToggle: 거리 띠 토글을 보일지. 기본 true
  * - c2: 주면 평행한 둘째 직선 ax + by + c2 = 0을 그리고, P는 그 직선 위에서만 움직인다(x는 정수 칸)
+ * - trail: P의 처음 자리에서 지금 자리까지 가로·세로 계단(점선)과 그 칸 수를 보일지. 기본 false
+ *          (값이 x 한 칸에 a, y 한 칸에 b씩 늘어나는 것을 계단으로 보기)
  * - view: [xMin, xMax, yMin, yMax]. 기본 [-3, 8, -3, 7]
  * - lock: true면 P를 못 움직인다
  *
@@ -53,6 +55,7 @@ type Params = {
   bands?: boolean;
   bandsToggle?: boolean;
   c2?: number;
+  trail?: boolean;
   view?: [number, number, number, number];
   lock?: boolean;
 };
@@ -107,6 +110,7 @@ export default function CoordLineFootGap({ params, onState }: WidgetProps<Params
     bands: false,
     bandsToggle: true,
     c2: undefined as number | undefined,
+    trail: false,
     view: [-3, 8, -3, 7] as number[],
     lock: false,
   });
@@ -137,6 +141,7 @@ export default function CoordLineFootGap({ params, onState }: WidgetProps<Params
   const fit = (v: Vec2): Vec2 => (hasL2 ? nearL2(v) : [clamp(Math.round(v[0]), X0, X1), clamp(Math.round(v[1]), Y0, Y1)]);
 
   const [P, setP] = useState<Vec2>(() => fit(vec(pr.P, [5, 4])));
+  const [P0] = useState<Vec2>(() => fit(vec(pr.P, [5, 4])));
   const [bands, setBands] = useState(pr.bands);
 
   const value = cleanFloat(a * P[0] + b * P[1] + c);
@@ -247,6 +252,11 @@ export default function CoordLineFootGap({ params, onState }: WidgetProps<Params
           <Readout label="거리 PH" tone="geometry" emphasis>
             <Tex>{`\\frac{|${texNum(value)}|}{${texRoot(s2)}} ${dExact ? `= ${dExact}` : `\\approx ${texNum(d, { digits: 2 })}`}`}</Tex>
           </Readout>
+          {pr.trail && !hasL2 && (
+            <Readout label="처음 자리보다 늘어난 값" tone="gold">
+              <Tex>{`${mul(a, P[0] - P0[0])} + ${mul(b, P[1] - P0[1])} = ${texNum(cleanFloat(a * (P[0] - P0[0]) + b * (P[1] - P0[1])))}`}</Tex>
+            </Readout>
+          )}
           {value === 0 && <Readout tone="good">P가 직선 위에 있어요. 거리 0</Readout>}
         </>
       }
@@ -263,6 +273,23 @@ export default function CoordLineFootGap({ params, onState }: WidgetProps<Params
             {d > 0.4 && <AngleMark vertex={H} a={P} b={[H[0] + u[0], H[1] + u[1]]} radius={13} tone="geometry" />}
             <Point x={H[0]} y={H[1]} tone="geometry" radius={5} />
             <Label x={H[0]} y={H[1]} place={value > 0 ? "sw" : "ne"} gap={10} tone="geometry" weight="bold">H</Label>
+          </>
+        )}
+        {pr.trail && !hasL2 && (P[0] !== P0[0] || P[1] !== P0[1]) && (
+          <>
+            <Point x={P0[0]} y={P0[1]} tone="ink" radius={4} hollow />
+            {P[0] !== P0[0] && <Segment from={P0} to={[P[0], P0[1]]} tone="ink" weight={2} dashed />}
+            {P[1] !== P0[1] && <Segment from={[P[0], P0[1]]} to={P} tone="ink" weight={2} dashed />}
+            {P[0] !== P0[0] && (
+              <Label x={(P0[0] + P[0]) / 2} y={P0[1]} place={P[1] >= P0[1] ? "s" : "n"} gap={8} size={13} weight="bold">
+                {`가로 ${P[0] - P0[0]}`}
+              </Label>
+            )}
+            {P[1] !== P0[1] && (
+              <Label x={P[0]} y={(P0[1] + P[1]) / 2} place={P[0] >= P0[0] ? "e" : "w"} gap={8} size={13} weight="bold">
+                {`세로 ${P[1] - P0[1]}`}
+              </Label>
+            )}
           </>
         )}
         <Label x={P[0]} y={P[1]} place={value >= 0 ? "ne" : "sw"} gap={14} weight="bold">{`P${fmtCoord(P)}`}</Label>

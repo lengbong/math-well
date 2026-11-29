@@ -44,6 +44,8 @@ export const meta: WidgetMeta = {
  * - m: 처음 기울기(pointSlope). 기본 1.  mRange: [최소, 최대, 간격]. 기본 [-3, 3, 0.5]
  * - follower: 직선 위를 따라가는 점 Q와 그 계단을 보일지(pointSlope). 기본 true
  * - general: 일반형 ax + by + c = 0도 보일지. 기본 false
+ * - equation: pointSlope에서 직선의 방정식 줄을 보일지. 기본 true.
+ *             false면 식 대신 "오른쪽 1칸 → 위로 m칸"만 보인다(식을 배우기 전 단계용)
  * - targets: 별(★)로 그릴 점들. 직선이 지나가면 초록으로 바뀐다
  * - view: [xMin, xMax, yMin, yMax]. 기본 [-5, 6, -4, 6]
  * - lock: true | ["A", "B", "m"]
@@ -60,6 +62,7 @@ type Params = {
   mRange?: [number, number, number];
   follower?: boolean;
   general?: boolean;
+  equation?: boolean;
   targets?: Vec2[];
   view?: [number, number, number, number];
   lock?: boolean | string[];
@@ -110,6 +113,7 @@ export default function CoordLineBuilder({ params, onState }: WidgetProps<Params
     mRange: [-3, 3, 0.5] as number[],
     follower: true,
     general: false,
+    equation: true,
     targets: [] as number[][],
     view: [-5, 6, -4, 6] as number[],
     lock: false as boolean | string[],
@@ -209,12 +213,20 @@ export default function CoordLineBuilder({ params, onState }: WidgetProps<Params
             <Tex>{`\\frac{${texFrac(cleanFloat(Q[1] - A[1]))}}{${texFrac(Q[0] - A[0])}} = ${texFrac(mS)}`}</Tex>
           </Readout>
         )}
-        <Readout label="한 점과 기울기로" tone="function" emphasis>
-          <Tex>{`${texShift(A[1], "y")} = ${mS === 1 ? "" : mS === -1 ? "-" : texFrac(mS)}${A[0] === 0 ? "x" : `(${texShift(A[0], "x")})`}`}</Tex>
-        </Readout>
-        <Readout label="정리하면" tone="function">
-          <Tex>{texLinear(mS, n as number, { frac: true })}</Tex>
-        </Readout>
+        {pr.equation ? (
+          <>
+            <Readout label="한 점과 기울기로" tone="function" emphasis>
+              <Tex>{`${texShift(A[1], "y")} = ${mS === 1 ? "" : mS === -1 ? "-" : texFrac(mS)}${A[0] === 0 ? "x" : `(${texShift(A[0], "x")})`}`}</Tex>
+            </Readout>
+            <Readout label="정리하면" tone="function">
+              <Tex>{texLinear(mS, n as number, { frac: true })}</Tex>
+            </Readout>
+          </>
+        ) : (
+          <Readout label={`기울기 ${fmtFrac(mS)}`} tone="algebra" emphasis>
+            {mS === 0 ? "오른쪽 1칸 → 높이 그대로" : `오른쪽 1칸 → ${mS > 0 ? "위로" : "아래로"} ${fmtFrac(Math.abs(mS))}칸`}
+          </Readout>
+        )}
         {targets.length > 0 && <Readout label="지나는 별" tone={hits === targets.length ? "good" : "gold"} emphasis={hits === targets.length}>{`${hits} / ${targets.length}`}</Readout>}
       </>
     );

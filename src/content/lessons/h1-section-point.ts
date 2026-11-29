@@ -18,7 +18,7 @@ const lesson: Lesson = {
     md: `산 아래 정류장 A에서 산 위 정류장 B까지 케이블이 곧게 걸려 있어요. 케이블카가 **전체의 3분의 2만큼** 올라간 곳에 전망대를 만들려고 해요.
 
 아래 그림에서 케이블을 똑같은 칸으로 나눠 보세요. A 쪽 칸(주황)과 B 쪽 칸(보라)의 수를 바꾸면 초록 점 P가 움직여요. 3분의 2 지점을 만들려면 칸을 어떻게 나눠야 할까요?`,
-    widget: { widget: "CoordLineSection", params: { A: [-2, 1], B: [4, 4], m: 1, n: 1 } },
+    widget: { widget: "CoordLineSection", params: { A: [-2, 1], B: [4, 4], m: 1, n: 1, formula: "steps" } },
   },
 
   steps: [
@@ -29,7 +29,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "CoordLineSection",
-          params: { A: [-2, 1], B: [4, 5], m: 1, n: 1, shadows: true, lock: ["m", "n"] },
+          params: { A: [-2, 1], B: [4, 5], m: 1, n: 1, shadows: true, lock: ["m", "n"], formula: "steps" },
           caption: "A와 B를 끌어 보세요. 초록 점 P의 x좌표는 A, B의 x좌표와 어떤 관계인가요? 아래 x축의 그림자를 보세요.",
         },
         {
@@ -63,7 +63,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "CoordLineSection",
-          params: { A: [-2, 1], B: [4, 4], m: 2, n: 1 },
+          params: { A: [-2, 1], B: [4, 4], m: 2, n: 1, formula: "steps" },
           caption: "m과 n을 바꿔 보세요. m을 키우면 P는 어느 쪽으로 가나요?",
         },
         {
@@ -97,7 +97,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "CoordLineSection",
-          params: { A: [-2, 1], B: [4, 4], m: 2, n: 1, shadows: true },
+          params: { A: [-2, 1], B: [4, 4], m: 2, n: 1, shadows: true, formula: "steps" },
           caption: "x축의 그림자도 주황 2칸 : 보라 1칸으로 나뉘나요? y축은요?",
         },
         {
@@ -124,7 +124,7 @@ A$(-2, 1)$, B$(4, 4)$, $2 : 1$이면
         {
           type: "callout",
           tone: "idea",
-          md: "좌표평면의 내분점 = $x$축 그림자의 내분점 + $y$축 그림자의 내분점. 좌표마다 **수직선 문제 하나**씩이에요.",
+          md: "내분점의 $x$좌표 = $x$축 그림자를 같은 비로 나눈 점\n내분점의 $y$좌표 = $y$축 그림자를 같은 비로 나눈 점\n좌표마다 **수직선 문제 하나**씩이에요.",
         },
       ],
     },
@@ -140,7 +140,7 @@ A$(-2, 1)$, B$(4, 4)$, $2 : 1$이면
         },
         {
           type: "text",
-          md: `그림자에서 한 계산을 기호로 쓰면 $x_1 + \\frac{m}{m + n}(x_2 - x_1)$이에요. 이것을 정리하면 깔끔한 꼴이 돼요.`,
+          md: `그림자에서 한 계산("A에서 출발해 전체 칸의 $\\frac{m}{m + n}$만큼 가기")을 기호로 쓰면 $x_1 + \\frac{m}{m + n}(x_2 - x_1)$이에요. 위 그림의 값 표시줄은 이것을 통분해 정리한 꼴을 보여 줘요.`,
         },
         { type: "math", tex: "x = \\frac{m x_2 + n x_1}{m + n}" },
         { type: "math", tex: "y = \\frac{m y_2 + n y_1}{m + n}" },
@@ -363,7 +363,7 @@ G는 A와 BC의 중점 M을 $2 : 1$로 내분하는 점이에요. M의 $x$좌표
         prompt: "점 A$(-2, 3)$과 점 B$(p, q)$를 잇는 선분 AB를 $2 : 1$로 내분하는 점이 P$(2, 1)$이에요. $p + q$의 값은 얼마일까요?",
         answer: 4,
         hints: ["공식에 넣어요: $\\frac{2p + 1 \\cdot (-2)}{3} = 2$.", "$y$좌표도: $\\frac{2q + 1 \\cdot 3}{3} = 1$이에요."],
-        explain: "$\\frac{2p - 2}{3} = 2$에서 $p = 4$, $\\frac{2q + 3}{3} = 1$에서 $q = 0$이에요. 그래서 $p + q = 4$예요. 그림으로도: x축 그림자에서 A$(-2)$에서 P$(2)$까지 $4$칸이 2칸 몫이니, 1칸 몫은 $2$칸 더 가서 $4$예요.",
+        explain: "$\\frac{2p - 2}{3} = 2$에서 $p = 4$, $\\frac{2q + 3}{3} = 1$에서 $q = 0$이에요. 그래서 $p + q = 4$예요. 그림으로도 볼 수 있어요. x축 그림자에서 A$(-2)$부터 P$(2)$까지 $4$칸이 주황 2몫이니 1몫은 $2$칸이에요. P에서 보라 1몫, 곧 $2$칸 더 가면 $4$예요.",
       },
     },
   ],

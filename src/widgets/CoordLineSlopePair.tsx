@@ -38,6 +38,7 @@ export const meta: WidgetMeta = {
  * - A2, d2: 직선 l₂. 기본 [2, -2], [1, 2]
  * - ghost: "l₁ 계단 90° 돌리기" 그림을 처음부터 보일지. 기본 false
  * - ghostToggle: 그 토글을 보일지. 기본 true
+ * - product: "기울기의 곱" 줄을 보일지. 기본 true (곱 −1을 배우기 전 단계에서는 false)
  * - target: l₂가 지나야 할 별(★) [x, y]
  * - view: [xMin, xMax, yMin, yMax]. 기본 [-5, 6, -4, 6]
  * - lock: true | ["A1", "d1", "A2", "d2"]
@@ -53,6 +54,7 @@ type Params = {
   d2?: Vec2;
   ghost?: boolean;
   ghostToggle?: boolean;
+  product?: boolean;
   target?: Vec2;
   view?: [number, number, number, number];
   lock?: boolean | string[];
@@ -115,6 +117,7 @@ export default function CoordLineSlopePair({ params, onState }: WidgetProps<Para
     d2: [1, 2] as number[],
     ghost: false,
     ghostToggle: true,
+    product: true,
     target: undefined as number[] | undefined,
     view: [-5, 6, -4, 6] as number[],
     lock: false as boolean | string[],
@@ -166,13 +169,13 @@ export default function CoordLineSlopePair({ params, onState }: WidgetProps<Para
   };
 
   /* 계단: 가로(주황) → 세로(보라) */
-  const stairs = (A: Vec2, d: Vec2, dashed: boolean) => {
+  const stairs = (A: Vec2, d: Vec2, weight: number) => {
     const C: Vec2 = [A[0] + d[0], A[1]];
     const H = add(A, d);
     return (
       <>
-        {d[0] !== 0 && <Segment from={A} to={C} tone="gold" weight={dashed ? 2.5 : 3.5} dashed={dashed} />}
-        {d[1] !== 0 && <Segment from={C} to={H} tone="algebra" weight={dashed ? 2.5 : 3.5} dashed={dashed} />}
+        {d[0] !== 0 && <Segment from={A} to={C} tone="gold" weight={weight} />}
+        {d[1] !== 0 && <Segment from={C} to={H} tone="algebra" weight={weight} />}
         <StepLabels A={A} d={d} />
       </>
     );
@@ -205,7 +208,7 @@ export default function CoordLineSlopePair({ params, onState }: WidgetProps<Para
           <Readout label="l₂의 기울기" tone="data">
             <Tex>{texSlope(d2)}</Tex>
           </Readout>
-          {m1 != null && m2 != null && (
+          {pr.product && m1 != null && m2 != null && (
             <Readout label="기울기의 곱" tone={perpendicular ? "good" : "ink"} emphasis={perpendicular}>
               <Tex>{`${texFrac(m1)} \\times ${m2 < 0 ? `(${texFrac(m2)})` : texFrac(m2)} = ${texFrac(cleanFloat(m1 * m2))}`}</Tex>
             </Readout>
@@ -223,13 +226,14 @@ export default function CoordLineSlopePair({ params, onState }: WidgetProps<Para
             <Segment from={A2} to={[gH[0], A2[1]]} tone="gold" weight={2} dashed opacity={0.7} />
             <Segment from={[gH[0], A2[1]]} to={gH} tone="algebra" weight={2} dashed opacity={0.7} />
             {inside(gH) && <Point x={gH[0]} y={gH[1]} tone="function" radius={6} hollow />}
+            {!(gd[0] === d2[0] && gd[1] === d2[1]) && <StepLabels A={A2} d={gd} />}
           </>
         )}
         <Line from={A1} to={add(A1, d1)} tone="function" weight={3} />
         {!coincident && <Line from={A2} to={add(A2, d2)} tone="data" weight={3} />}
         {X && !par && angle > 3 && <AngleMark vertex={X} a={add(X, d1)} b={angRaw > 90 ? [X[0] - d2[0], X[1] - d2[1]] : add(X, d2)} radius={perpendicular ? 14 : 20} tone={perpendicular ? "good" : "ink"} />}
-        {stairs(A1, d1, false)}
-        {stairs(A2, d2, true)}
+        {stairs(A1, d1, 3.5)}
+        {stairs(A2, d2, 3)}
         {target && (
           <>
             <Point x={target[0]} y={target[1]} tone={onTarget ? "good" : "gold"} radius={9} hollow />
