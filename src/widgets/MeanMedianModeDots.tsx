@@ -1,7 +1,7 @@
 "use client";
 /**
  * 대푯값 점그림: 수직선 위 자료 점(같은 값은 위로 쌓임)을 좌우로 끌면
- * 평균(받침점 ▲)·중앙값(세로 점선)·최빈값(금색 점)이 각자 다르게 움직인다.
+ * 평균(금색 받침점 ▲)·중앙값(파란 세로 점선)·최빈값(초록 점)이 각자 다르게 움직인다.
  * 극단값 하나를 멀리 끌면 평균만 크게 끌려가고 중앙값·최빈값은 그대로인 것을 직접 겪게 한다.
  *
  * params
@@ -164,7 +164,7 @@ export default function MeanMedianModeDots({
       readout={
         <>
           {show.has("mean") && (
-            <Readout label="평균" tone="data" emphasis>
+            <Readout label="평균" tone="gold" emphasis>
               {approx(stats.mean)}
               {u}
             </Readout>
@@ -176,7 +176,7 @@ export default function MeanMedianModeDots({
             </Readout>
           )}
           {show.has("mode") && (
-            <Readout label="최빈값" tone="gold" emphasis>
+            <Readout label="최빈값" tone="good" emphasis>
               {stats.modes.length
                 ? stats.modes.map((m) => `${fmtNum(m)}${u}`).join(", ")
                 : "없음"}
@@ -397,13 +397,13 @@ function Dot({
       valueText={() => `${v}${unit}`}
       aria={{ now: v, min, max }}
       bubble={() => `${v}${unit}`}
-      tone={mode ? "gold" : "data"}
+      tone={mode ? "good" : "data"}
       radius={r}
       disabled={disabled}
     >
       <circle
         r={r}
-        className={`${disabled ? "fill-ink-faint" : mode ? "fill-gold" : "fill-strand-data"} stroke-surface`}
+        className={`${disabled ? "fill-ink-faint" : mode ? "fill-good" : "fill-strand-data"} stroke-surface`}
         strokeWidth={2}
       />
     </DragPoint>
@@ -504,14 +504,14 @@ function AxisAndMarkers({
       {/* 평균: 받침점(▲) — 자료가 이 점에서 균형을 이룬다 */}
       {show.has("mean") && (
         <g style={move(mx)}>
-          <path d={`M0 ${ay + 22}l-8 13h16z`} className="fill-strand-data" />
+          <path d={`M0 ${ay + 22}l-8 13h16z`} className="fill-gold" />
           <text
             x={inside(mx, 46)}
             y={ay + 50}
             textAnchor="middle"
             fontSize={12}
             fontWeight={600}
-            className="fill-strand-data"
+            className="fill-gold"
             style={halo}
           >
             평균 {approx(stats.mean)}
