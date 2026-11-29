@@ -1,7 +1,7 @@
 "use client";
 /**
  * 원 잘라 붙이기: 원을 똑같은 부채꼴 n조각으로 잘라 위아래로 엇갈려 이어 붙인다.
- * 조각이 많을수록 모양이 직사각형에 가까워지고, 가로는 원주의 반, 세로는 반지름이 된다.
+ * 조각이 많을수록 모양이 직사각형에 가까워지고, 가로는 원주의 반(파랑), 세로는 반지름(주황)이 된다.
  *
  * 조각 i의 가운데 각 φ = (i + ½)·α (α = 360°/n).
  *  - 위쪽 반원 조각(φ < 180°): 호가 위로 가게(가운데 방향 90°) 돌려 아랫줄 사이에 끼운다.
@@ -114,10 +114,10 @@ export default function CircleSectorRearranger({ params, onState }: WidgetProps<
           <Readout label="반지름">{fmtNum(r)} cm</Readout>
           {done && p.labels && (
             <>
-              <Readout label="가로" tone="geometry">
+              <Readout label="가로" tone="function">
                 원주의 반 ≈ <Tex>{`${fmtNum(r)} \\times ${p.pi} = ${half}`}</Tex>
               </Readout>
-              <Readout label="세로" tone="function">
+              <Readout label="세로" tone="number">
                 반지름 {fmtNum(r)}
               </Readout>
             </>
@@ -163,7 +163,7 @@ function Pieces({ n, r, R, t, labels, pi }: { n: number; r: number; R: number; t
   const X0 = C[0] - width / 2;
   const Ytop = r - 0.05 + 0.2; // 아랫줄 조각의 꼭짓점 높이(아랫줄 호의 바닥이 거의 0.15)
   const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-  const geo = tone("geometry"), fn = tone("function");
+  const geo = tone("geometry"), fn = tone("function"), num = tone("number");
   const steps = Math.max(4, Math.ceil(64 / n));
 
   const paths = Array.from({ length: n }, (_, i) => {
@@ -212,14 +212,14 @@ function Pieces({ n, r, R, t, labels, pi }: { n: number; r: number; R: number; t
           <text x={s.sx(X0 + width / 2)} y={yb + 16} textAnchor="middle" fontSize={12} className={fn.fill}>
             원주의 반(파란 호) ≈ {fmtNum(r)} × {pi}
           </text>
-          <line x1={s.sx(X0) - 8} y1={s.sy(Ytop - r)} x2={s.sx(X0) - 8} y2={s.sy(Ytop)} className="stroke-ink" strokeWidth={1.5} />
+          <line x1={s.sx(X0) - 8} y1={s.sy(Ytop - r)} x2={s.sx(X0) - 8} y2={s.sy(Ytop)} className={num.stroke} strokeWidth={2.5} strokeLinecap="round" />
           <text
             x={s.sx(X0) - 13}
             y={s.sy(Ytop - r / 2)}
             transform={`rotate(-90 ${s.sx(X0) - 13} ${s.sy(Ytop - r / 2)})`}
             textAnchor="middle"
             fontSize={12}
-            className="fill-ink stroke-surface"
+            className={`${num.fill} stroke-surface`}
             strokeWidth={3}
             paintOrder="stroke"
           >
