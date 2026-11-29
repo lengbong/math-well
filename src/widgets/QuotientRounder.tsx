@@ -38,6 +38,7 @@ export const meta: WidgetMeta = {
  * - place: 처음 반올림 자리 0(일의 자리) | 1(소수 첫째) | 2(소수 둘째). 기본 1
  * - maxDigits: 소수 몇째 자리까지 구할 수 있는지. 기본 6
  * - editable: 나누어지는 수·나누는 수를 바꾸는 단추 보이기. 기본 false
+ * - start: 처음에 이미 구해 둔 소수 자릿수(0~maxDigits). 기본 0
  * - lock: true 또는 ["place"] — 반올림 자리 고정
  */
 type Params = {
@@ -46,6 +47,7 @@ type Params = {
   place?: number;
   maxDigits?: number;
   editable?: boolean;
+  start?: number;
   lock?: boolean | string[];
 };
 
@@ -96,12 +98,12 @@ const iGa = (t: string) => t + (hasBatchim(t) ? "이" : "가");
 const gwaWa = (t: string) => t + (hasBatchim(t) ? "과" : "와");
 
 export default function QuotientRounder({ params, onState }: WidgetProps<Params, QuotientRounderState>) {
-  const p = withDefaults(params, { dividend: 10, divisor: 3, place: 1, maxDigits: 6, editable: false, lock: false as boolean | string[] });
+  const p = withDefaults(params, { dividend: 10, divisor: 3, place: 1, maxDigits: 6, editable: false, start: 0, lock: false as boolean | string[] });
   const [dividend, setDividend] = useState(() => clamp(Math.round(p.dividend * 10) / 10, 0.1, 99.9));
   const [divisor, setDivisor] = useState(() => clamp(Math.round(p.divisor), 2, 99));
-  const [k, setK] = useState(0);
-  const [place, setPlace] = useState(() => clamp(Math.round(p.place), 0, 2));
   const maxDigits = clamp(Math.round(p.maxDigits), 3, 8);
+  const [k, setK] = useState(() => clamp(Math.round(p.start), 0, maxDigits));
+  const [place, setPlace] = useState(() => clamp(Math.round(p.place), 0, 2));
 
   const D10 = Math.round(dividend * 10);
   const M = divisor;
@@ -250,8 +252,8 @@ function Midpoint({ x }: { x: number }) {
   const y0 = s.sy(0);
   return (
     <g aria-hidden>
-      <path d={`M${px} ${y0 - 30}V${y0 + 8}`} className="stroke-gold" strokeWidth={1.5} strokeDasharray="3 3" />
-      <text x={px} y={y0 - 34} textAnchor="middle" className="fill-gold text-[11px]">
+      <path d={`M${px} ${y0 - 30}V${y0 + 8}`} className="stroke-ink-soft" strokeWidth={1.5} strokeDasharray="3 3" />
+      <text x={px} y={y0 - 34} textAnchor="middle" className="fill-ink-soft text-[11px]">
         한가운데
       </text>
     </g>
