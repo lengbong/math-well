@@ -134,7 +134,7 @@ export default function SetLogicBagBuilder({ params, onState }: WidgetProps<SetL
       hint="구슬을 누르면 주머니에 들어가고, 다시 누르면 나와요"
       readout={
         <>
-          <Readout label={name} tone="algebra" emphasis>
+          <Readout label="집합" tone="algebra" emphasis>
             <Tex>{`${name} = ${texSetOf(members)}`}</Tex>
           </Readout>
           <Readout label="원소의 개수">

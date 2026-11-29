@@ -113,7 +113,7 @@ export function vennSlots(rel: VennRel, counts: [number, number, number, number]
   return pools.map((pool, k) => {
     const [ax, ay] = anchors[k];
     // 바깥은 아래 줄부터 채운다(세로 거리에 무게)
-    const w = k === 3 ? 3 : 1;
+    const w = k === 3 ? 6 : 1;
     const chosen = [...pool].sort((p, q) => Math.hypot(p[0] - ax, (p[1] - ay) * w) - Math.hypot(q[0] - ax, (q[1] - ay) * w)).slice(0, counts[k]);
     return chosen.sort((p, q) => p[1] - q[1] || p[0] - q[0]);
   });
@@ -372,6 +372,13 @@ export default function SetLogicIncludeMap({ params, onState }: WidgetProps<SetL
         <text x={U0.x} y={20} fontSize={13} className="fill-ink-soft">
           1부터 {N}까지의 자연수
         </text>
+        {notView && (
+          // 원 이름은 그대로 두고, 바깥이 무엇인지는 오른쪽 위에 따로 적는다(원 옆에 ~p를 쓰면 원 안이 ~p로 읽힌다)
+          <text x={U0.x + U0.w} y={20} textAnchor="end" fontSize={13} fontWeight={700}>
+            <tspan className="fill-strand-algebra">보라 바탕 = {prop ? "~p" : `${nA} 바깥`}</tspan>
+            {!P.single && <tspan className="fill-strand-function">{`  ·  빗금 = ${prop ? "~q" : `${nB} 바깥`}`}</tspan>}
+          </text>
+        )}
         <rect x={U0.x} y={U0.y} width={U0.w} height={U0.h} rx={10} className={notView ? "fill-strand-algebra-soft stroke-line" : "fill-surface stroke-line"} strokeWidth={1.5} />
         {notView ? (
           <>
@@ -400,13 +407,13 @@ export default function SetLogicIncludeMap({ params, onState }: WidgetProps<SetL
           <>
             <g style={moveStyle(lax, lay)}>
               <text textAnchor="middle" fontSize={18} fontWeight={700} className="fill-strand-algebra">
-                {notView ? (prop ? "~p" : `${nA} 바깥`) : nA}
+                {nA}
               </text>
             </g>
             {showB && (
               <g style={moveStyle(lbx, lby)}>
                 <text textAnchor="middle" fontSize={18} fontWeight={700} className="fill-strand-function">
-                  {notView ? (prop ? "~q" : `${nB} 바깥`) : nB}
+                  {nB}
                 </text>
               </g>
             )}

@@ -39,7 +39,7 @@ const R: Record<string, Recipe> = {
   "h1-set c:proper-subset": (c) => pick(c, "집합 B의 조건", "2의 배수"),
 
   // 집합의 연산: Aᶜ ∪ Bᶜ = 겹친 칸만 빼고 모두
-  "h1-set-operations s:difference.6": (c) => paint(c, ["A에만 있는 칸", "B에만 있는 칸", "두 원 바깥 칸"]),
+  "h1-set-operations s:de-morgan.4": (c) => paint(c, ["A에만 있는 칸", "B에만 있는 칸", "두 원 바깥 칸"]),
   // A ∩ B = 겹친 칸
   "h1-set-operations c:paint-intersection": (c) => paint(c, ["A와 B가 겹친 칸"]),
   // (A ∪ B) ∩ Bᶜ = A − B

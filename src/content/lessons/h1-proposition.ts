@@ -73,7 +73,7 @@ const lesson: Lesson = {
           type: "widget",
           widget: "SetLogicIncludeMap",
           params: { mode: "prop", single: true, quant: false, notToggle: true, a: "div12", options: ["div12", "mul3", "odd", "le6"] },
-          caption: "조건 p를 바꿔 보세요. 그다음 '‘아니다’로 보기'를 켜면 어느 구슬이 칠해지나요?",
+          caption: "조건 p를 바꿔 보세요. 그다음 ‘아니다’로 보기 스위치를 켜면 어느 구슬이 굵게 보이나요?",
         },
         {
           type: "text",
@@ -328,7 +328,7 @@ $x > 3$인 수는 모두 $x > 1$이에요. 보라 막대가 파란 그림자 안
           type: "callout",
           tone: "story",
           title: "프로그램의 if",
-          md: "컴퓨터 프로그램에 쓰는 '만약 x > 3이면 …'도 조건이에요. 이 조건이 참이 되는 입력의 모임이 진리집합이고, 프로그래머는 그 범위를 수직선 막대처럼 그려서 빠진 경우가 없는지 확인해요.",
+          md: "컴퓨터 프로그램에 쓰는 '만약 x > 3이면 …'도 조건이에요. 이 조건이 참이 되는 입력의 모임이 진리집합이고, 그 범위를 수직선 막대처럼 그려 보면 빠진 경우가 없는지 확인하기 쉬워요.",
         },
       ],
       children: [
