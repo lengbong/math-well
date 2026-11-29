@@ -15,6 +15,8 @@
  * - guessInit: 처음 규칙 { op1, k, op2?, c? }. 기본 □ + 1
  * - revealAll: 표의 ○를 처음부터 다 보일지. 기본 false(바꿔 본 칸만 보인다)
  *
+ * 색: joined의 양 끝 의자와 sticks의 맨 왼쪽 막대(식의 '+ 상수'에 해당)는 주황색(gold).
+ *
  * onState: { scene, n, out, visited, guess, guessText, matchesVisited, ruleCorrect }
  *   (ruleCorrect = 만든 규칙이 □ = 1..maxN 모두에서 맞음, matchesVisited = 바꿔 본 칸에서 모두 맞음)
  */
@@ -284,8 +286,9 @@ function SceneShapes({ scene, n, out }: { scene: Scene; n: number; maxN: number;
       }
     }
     if (scene === "joined") {
-      items.push(R(0.57, 1.2, 0.3, 0.6, chair, "cl"));
-      items.push(R(1 + n + 0.13, 1.2, 0.3, 0.6, chair, "cr"));
+      // 양 끝 의자(식의 '+ 2')는 주황색
+      items.push(R(0.57, 1.2, 0.3, 0.6, "fill-gold stroke-surface", "cl"));
+      items.push(R(1 + n + 0.13, 1.2, 0.3, 0.6, "fill-gold stroke-surface", "cr"));
     }
     for (let i = 0; i < n; i++) {
       const x = scene === "tables" ? 0.7 + i * 2.2 : 1 + i;
@@ -298,11 +301,12 @@ function SceneShapes({ scene, n, out }: { scene: Scene; n: number; maxN: number;
 
   if (scene === "sticks") {
     const segs: ReactNode[] = [];
-    const line = (x1: number, y1: number, x2: number, y2: number, key: string) => (
-      <line key={key} x1={s.sx(x1)} y1={s.sy(y1)} x2={s.sx(x2)} y2={s.sy(y2)} className="stroke-strand-number" strokeWidth={Math.max(4, s.unitX * 0.12)} strokeLinecap="round" />
+    // 맨 왼쪽 세로 막대(식의 '+ 1')는 주황색, 정사각형마다 더하는 막대 3개는 파란색
+    const line = (x1: number, y1: number, x2: number, y2: number, key: string, first = false) => (
+      <line key={key} x1={s.sx(x1)} y1={s.sy(y1)} x2={s.sx(x2)} y2={s.sy(y2)} className={first ? "stroke-gold" : "stroke-strand-function"} strokeWidth={Math.max(4, s.unitX * 0.12)} strokeLinecap="round" />
     );
     const pad = 0.08;
-    for (let i = 0; i <= n; i++) segs.push(line(0.5 + i, 0.5 + pad, 0.5 + i, 1.5 - pad, `v${i}`));
+    for (let i = 0; i <= n; i++) segs.push(line(0.5 + i, 0.5 + pad, 0.5 + i, 1.5 - pad, `v${i}`, i === 0));
     for (let i = 0; i < n; i++) {
       segs.push(line(0.5 + i + pad, 1.5, 1.5 + i - pad, 1.5, `t${i}`));
       segs.push(line(0.5 + i + pad, 0.5, 1.5 + i - pad, 0.5, `b${i}`));
