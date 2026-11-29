@@ -116,8 +116,9 @@ export default function DecimalMeasureBar({ params, onState }: WidgetProps<Param
   const showA = fmtNum((A * factor) / 100, { digits: 2 });
   const showB = fmtNum((B * factor) / 100, { digits: 2 });
   const unitAt = factor === 1 ? u : factor === 10 ? `0.1 ${u}` : p.smallUnit || `0.01 ${u}`;
+  // 배율(×10, ×100)은 바로 옆 "×10 한 나눗셈"에 이미 보이니 여기서는 무엇을 1로 재는지만 짧게 쓴다(390폭 줄바꿈 방지).
   const scaleNote =
-    factor === 1 ? `${josa(`1 ${u}`, "을/를")} 1로 재요` : factor === 10 ? `${josa(`0.1 ${u}`, "을/를")} 1로 재요 (두 수 모두 ×10)` : `${p.smallUnit ? josa(`1 ${p.smallUnit}(0.01 ${u})`, "을/를") : josa(`0.01 ${u}`, "을/를")} 1로 재요 (두 수 모두 ×100)`;
+    factor === 1 ? `${josa(`1 ${u}`, "을/를")} 1로` : factor === 10 ? `${josa(`0.1 ${u}`, "을/를")} 1로` : `${p.smallUnit ? josa(`1 ${p.smallUnit}(0.01 ${u})`, "을/를") : josa(`0.01 ${u}`, "을/를")} 1로`;
 
   const lockA = isLocked(p.lock, "a");
   const lockB = isLocked(p.lock, "b");
@@ -137,7 +138,7 @@ export default function DecimalMeasureBar({ params, onState }: WidgetProps<Param
             </Readout>
             <Readout label="남는 양" tone={R === 0 ? "good" : "bad"}>
               {fmtNum(R / 100)}
-              {u}
+              {u ? ` ${u}` : ""}
             </Readout>
             <Readout label="확인">
               <Tex>{`${fmtNum(b)} \\times ${whole} + ${fmtNum(R / 100)} = ${fmtNum(a)}`}</Tex>
@@ -229,6 +230,8 @@ function BarDrawing({ A, B, factor, unitAt, leftover }: { A: number; B: number; 
   for (let v = 0; v <= A + 1e-9; v += 100 * major) majors.push(v);
 
   const label = (v: number) => fmtNum((v * factor) / 100, { digits: 2 });
+  // 남는 부분 글자의 가운데. 띠 끝에 가까우면 글자가 잘리지 않게 끝을 맞춘다.
+  const remCx = L + whole * pieceW + (rem * px) / 2;
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[34rem]" role="img" aria-label={`길이 ${A / 100}인 띠를 길이 ${B / 100}인 조각으로 재면 ${whole}개${rem ? `와 조금 남아요` : ""}`}>
@@ -250,7 +253,8 @@ function BarDrawing({ A, B, factor, unitAt, leftover }: { A: number; B: number; 
       ))}
 
       <text x={L} y={pieceY - 8} className="fill-ink-soft text-[11px]">
-        나누는 수 {label(B)}짜리 조각으로 재기
+        나누는 수 {label(B)}
+        {factor === 1 || !unitAt.startsWith("0.") ? ` ${unitAt}` : ""}짜리 조각으로 재기
       </text>
       {Array.from({ length: full }, (_, i) => (
         <g key={i}>
@@ -282,7 +286,11 @@ function BarDrawing({ A, B, factor, unitAt, leftover }: { A: number; B: number; 
             strokeWidth={1.2}
           />
           <rect x={L + whole * pieceW + 0.5} y={pieceY} width={Math.max(rem * px - 1, 1)} height={pieceH} rx={3} className={leftover ? "fill-bad/40" : "fill-strand-function/35"} />
-          <text x={L + whole * pieceW + rem * px / 2} y={pieceY + pieceH + 16} textAnchor="middle" className={`${leftover ? "fill-bad" : "fill-strand-function"} text-[11px]`}>
+          <text
+            x={remCx > W - 40 ? W - 4 : remCx < 40 ? 4 : remCx}
+            y={pieceY + pieceH + 16}
+            textAnchor={remCx > W - 40 ? "end" : remCx < 40 ? "start" : "middle"}
+            className={`${leftover ? "fill-bad" : "fill-strand-function"} text-[11px]`}>
             {leftover ? `남는 양 ${fmtNum(rem / 100)}` : `조각의 ${fmtNum(rem / B, { digits: 2 })}${Math.abs(Math.round((rem / B) * 100) - (rem / B) * 100) > 1e-9 ? "…" : ""}`}
           </text>
         </g>

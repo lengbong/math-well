@@ -117,7 +117,7 @@ const lesson: Lesson = {
           params: { dividend: 3.6, divisor: 4, lock: ["dividend", "divisor"] },
           caption: "쪼갠 뒤 파란 0.1 막대는 모두 몇 개인가요? 그 개수가 아래 분수의 분자예요.",
         },
-        { type: "math", tex: "3.6 = \\frac{36}{10}, \\quad \\frac{36}{10} \\div 4 = \\frac{36 \\div 4}{10} = \\frac{9}{10}" },
+        { type: "math", tex: "\\frac{36}{10} \\div 4 = \\frac{36 \\div 4}{10} = \\frac{9}{10} = 0.9" },
         {
           type: "check",
           question: {

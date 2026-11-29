@@ -64,7 +64,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "QuotientRounder",
-          params: { dividend: 2, divisor: 3, place: 1, lock: ["place"] },
+          params: { dividend: 2, divisor: 3, round: false },
           caption: "세로셈 기록으로도 볼 수 있어요. '한 자리 더 구하기'를 눌러 보세요. 남은 수가 계속 2인가요?",
         },
       ],

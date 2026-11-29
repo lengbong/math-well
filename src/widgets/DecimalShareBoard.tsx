@@ -139,7 +139,7 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
     const nextPool = [...pool];
     nextPool[cur] = 0;
     nextPool[cur + 1] += c * 10;
-    const line = `남은 ${UNIT_NAME[cur]} ${c}개를 쪼개면 ${UNIT_NAME[cur + 1]}이 ${c * 10}개예요. 원래 있던 것과 합하면 ${UNIT_NAME[cur + 1]}이 모두 ${nextPool[cur + 1]}개예요.`;
+    const line = `남은 ${COLOR_NAME[cur]} ${UNIT_NAME[cur]} ${c}개를 쪼개면 ${COLOR_NAME[cur + 1]} ${UNIT_NAME[cur + 1]}이 ${c * 10}개예요. 원래 있던 것과 합하면 ${UNIT_NAME[cur + 1]}이 모두 ${nextPool[cur + 1]}개예요.`;
     setBoard({ pool: nextPool, share, cur: cur + 1, log: [...board.log, line], rems: board.rems });
     setMoves((m) => m + 1);
   };
@@ -151,14 +151,18 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
   useReportState(onState, { dividend, divisor: n, share: shareVal, leftover: poolLeft, done, stuck, place: cur, moves, repeating });
 
   const u = p.unit;
+  /** 수 뒤에 단위를 한 칸 띄어 붙인다(레슨 글의 "2.4 m"와 같게). */
+  const withUnit = (v: number) => `${fmtNum(v, { digits: 3 })}${u ? ` ${u}` : ""}`;
+  // 0.001까지 쪼갰으면 분홍 점도 범례에 넣는다.
+  const usedThousandths = cur === 3 || pool[3] > 0 || share[3] > 0;
   const hint = done
-    ? `다 나눴어요! 한 ${p.who === "명" ? "사람" : p.who}이 ${fmtNum(shareVal, { digits: 3 })}${u}씩이에요.`
+    ? `다 나눴어요! 한 ${p.who === "명" ? "사람" : p.who}이 ${withUnit(shareVal)}씩이에요.`
     : canGive
       ? `${UNIT_NAME[cur]}이 ${pool[cur]}개 있어요. ${n}${p.who}에게 똑같이 나눠 주세요.`
       : canBreak
         ? `${UNIT_NAME[cur]}이 ${pool[cur]}개뿐이라 ${n}${p.who}에게 하나씩 줄 수 없어요. 쪼개 보세요.`
         : repeating
-          ? `쪼갤 때마다 ${rems[rems.length - 1]}개씩 남아요. 더 쪼개도 똑같은 일이 끝없이 되풀이돼요.`
+          ? `나눠 줄 때마다 ${rems[rems.length - 1]}개씩 남아요. 더 쪼개도 똑같은 일이 끝없이 되풀이돼요.`
           : `0.001보다 작게는 쪼개지 않을게요. 이 나눗셈은 끝나지 않을지도 몰라요.`;
 
   const lockDividend = isLocked(p.lock, "dividend");
@@ -170,14 +174,12 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
       readout={
         <>
           <Readout label="나눗셈">
-            {fmtNum(dividend)}
-            {u} ÷ {n}
+            {withUnit(dividend)} ÷ {n}
           </Readout>
           <Readout label={`한 ${p.who === "명" ? "사람" : p.who} 몫`} tone={done ? "good" : "number"} emphasis={done}>
-            {fmtNum(shareVal, { digits: 3 })}
-            {u}
+            {withUnit(shareVal)}
           </Readout>
-          {!done && <Readout label="아직 남은 양">{fmtNum(poolLeft, { digits: 3 })}{u}</Readout>}
+          {!done && <Readout label="아직 남은 양">{withUnit(poolLeft)}</Readout>}
           {pool[cur] > 0 && (
             <Readout label="지금 나눌 것">
               <span className={TEXT[cur]}>
@@ -186,7 +188,7 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
             </Readout>
           )}
           {shareVal > 0 && (
-            <Readout label="한 사람이 받은 것">
+            <Readout label={`한 ${p.who === "명" ? "사람" : p.who}이 받은 것`}>
               {share.map((c, i) =>
                 c > 0 ? (
                   <span key={i} className={`${TEXT[i]} mr-1.5 last:mr-0`}>
@@ -224,7 +226,7 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
       footer={
         <div className="space-y-1.5">
           <p className="flex flex-wrap gap-x-3 gap-y-0.5">
-            {[0, 1, 2].map((i) => (
+            {(usedThousandths ? [0, 1, 2, 3] : [0, 1, 2]).map((i) => (
               <span key={i} className={TEXT[i]}>
                 {COLOR_NAME[i]} {SHAPE_NAME[i]} = {UNIT_NAME[i]}
               </span>
