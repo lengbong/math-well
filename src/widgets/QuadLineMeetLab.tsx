@@ -250,10 +250,10 @@ export default function QuadLineMeetLab({ params, onState }: WidgetProps<Params,
           {!lk("b") && <Slider label={<Tex>b</Tex>} ariaLabel="b" value={b} onChange={setB} min={bR[0]} max={bR[1]} step={bR[2]} format={(v) => fmtFrac(v)} valueText={(v) => fmtFrac(v)} tone="function" />}
           {!lk("c") && <Slider label={<Tex>c</Tex>} ariaLabel="c" value={c} onChange={setC} min={cR[0]} max={cR[1]} step={cR[2]} format={(v) => fmtFrac(v)} valueText={(v) => fmtFrac(v)} tone="function" />}
           {useLine && !lk("m") && (
-            <Slider label={<Tex>m</Tex>} ariaLabel="직선의 기울기 m" value={m} onChange={setM} min={mR[0]} max={mR[1]} step={mR[2]} format={(v) => fmtFrac(v)} valueText={(v) => fmtFrac(v)} tone="algebra" />
+            <Slider label={<>기울기 <Tex>m</Tex></>} ariaLabel="직선의 기울기 m" value={m} onChange={setM} min={mR[0]} max={mR[1]} step={mR[2]} format={(v) => fmtFrac(v)} valueText={(v) => fmtFrac(v)} tone="algebra" />
           )}
           {useLine && !lk("n") && (
-            <Slider label={<Tex>n</Tex>} ariaLabel="직선의 y절편 n" value={n} onChange={setN} min={nR[0]} max={nR[1]} step={nR[2]} format={(v) => fmtFrac(v)} valueText={(v) => fmtFrac(v)} tone="algebra" />
+            <Slider label={<>y절편 <Tex>n</Tex></>} ariaLabel="직선의 y절편 n" value={n} onChange={setN} min={nR[0]} max={nR[1]} step={nR[2]} format={(v) => fmtFrac(v)} valueText={(v) => fmtFrac(v)} tone="algebra" />
           )}
           <Toggle label="높이 차이 막대 보기" checked={gaps} onChange={setGaps} tone="gold" />
           {useLine && <Toggle label="차이 포물선 보기" checked={diff} onChange={setDiff} tone="gold" />}

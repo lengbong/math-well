@@ -363,7 +363,7 @@ export default function QuadIneqShadowStrip({ params, onState }: WidgetProps<Par
       </Stage>
       {/* 해의 띠: 위 무대와 x 범위·좌우 여백이 같아 눈금이 정확히 맞는다 */}
       <Stage xMin={xMin} xMax={xMax} yMin={0} yMax={1} height={stripHeight} padding={{ top: 0, bottom: 0, left: 10, right: 10 }} label="수직선 위에 나타낸 해">
-        <Strip row={0} label="해" list={sol} toneName={solTone} />
+        <Strip row={0} label={second ? "첫째 부등식의 해" : "해"} list={sol} toneName={solTone} />
         {second && <Strip row={1} label="둘째 부등식의 해" list={second} toneName="algebra" />}
         {second && <Strip row={2} label="둘 다 만족" list={overlap} toneName="gold" />}
       </Stage>

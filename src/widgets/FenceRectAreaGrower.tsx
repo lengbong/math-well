@@ -111,7 +111,7 @@ export default function FenceRectAreaGrower({ params, onState }: WidgetProps<Par
         </>
       }
     >
-      <Stage xMin={-0.8} xMax={fieldW + 0.8} yMin={-1.2} yMax={fieldH + (r.wall ? 1.6 : 0.8)} maxHeight={260} label={`울타리로 만든 직사각형 밭, 가로 ${fmtNum(w)} m, 세로 ${fmtNum(h)} m`}>
+      <Stage xMin={r.wall ? -1.6 : -0.8} xMax={fieldW + 0.8} yMin={-1.2} yMax={fieldH + (r.wall ? 1.6 : 0.8)} maxHeight={260} label={`울타리로 만든 직사각형 밭, 가로 ${fmtNum(w)} m, 세로 ${fmtNum(h)} m`}>
         <Field w={w} h={h} wall={r.wall} top={fieldH} />
       </Stage>
       <div className="mt-2">
