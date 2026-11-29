@@ -35,9 +35,9 @@ export const RECIPES: Record<string, Recipe> = {};
 /* ───────── 도우미 ───────── */
 
 /** 이름(접두)으로 찾은 Stepper 그룹 */
-const stepper = (c: Ctx, name: string | RegExp) => c.card.getByRole("group", { name, exact: typeof name === "string" }).first();
+export const stepper = (c: Ctx, name: string | RegExp) => c.card.getByRole("group", { name, exact: typeof name === "string" }).first();
 /** Stepper의 −/+를 마우스로 눌러 read(state)가 value가 되게 */
-async function stepTo(c: Ctx, name: string | RegExp, read: (s: any) => number, value: number) {
+export async function stepTo(c: Ctx, name: string | RegExp, read: (s: any) => number, value: number) {
   const g = stepper(c, name);
   await c.until(
     (s) => read(s) === value,
@@ -49,7 +49,7 @@ async function stepTo(c: Ctx, name: string | RegExp, read: (s: any) => number, v
   );
 }
 /** 마우스로: 대상의 폭 cols배만큼 옆으로 끌기 */
-async function dragColumns(c: Ctx, target: Locator, cols: number) {
+export async function dragColumns(c: Ctx, target: Locator, cols: number) {
   const box = await target.boundingBox();
   await c.dragBy(target, (box?.width ?? 40) * cols, 0);
 }
@@ -319,7 +319,7 @@ Object.assign(RECIPES, {
 } satisfies Record<string, Recipe>);
 
 /** 화살표 키로 read(state)를 target 쪽으로(→가 멀어지면 ←로 바꾼다) */
-async function seek(c: Ctx, target: Locator, read: (s: any) => number, goal: number, max = 80) {
+export async function seek(c: Ctx, target: Locator, read: (s: any) => number, goal: number, max = 80) {
   let key = "ArrowRight";
   let flipped = false;
   for (let i = 0; i < max; i++) {
@@ -336,13 +336,13 @@ async function seek(c: Ctx, target: Locator, read: (s: any) => number, goal: num
   throw new Error(`${goal}로 못 감`);
 }
 /** 끌 수 있는 점의 aria-valuetext 에서 수 두 개(x, y)를 읽는다. 예: "x 2, y −3", "P(2, −3)" */
-async function xyOf(loc: Locator): Promise<[number, number]> {
+export async function xyOf(loc: Locator): Promise<[number, number]> {
   const t = String(await loc.getAttribute("aria-valuetext")).replace(/−/g, "-");
   const m = t.match(/-?\d+(\.\d+)?/g) ?? [];
   return [Number(m[0]), Number(m[1])];
 }
 /** 키보드로 2차원 점을 (tx, ty)로 */
-async function moveXY(c: Ctx, loc: Locator, tx: number, ty: number, read: () => Promise<[number, number]> = () => xyOf(loc)) {
+export async function moveXY(c: Ctx, loc: Locator, tx: number, ty: number, read: () => Promise<[number, number]> = () => xyOf(loc)) {
   for (let i = 0; i < 60; i++) {
     const [x, y] = await read();
     if (Math.abs(x - tx) < 1e-9 && Math.abs(y - ty) < 1e-9) return;
@@ -351,7 +351,7 @@ async function moveXY(c: Ctx, loc: Locator, tx: number, ty: number, read: () => 
   }
   throw new Error(`점을 (${tx}, ${ty})로 못 옮김`);
 }
-const radio = (c: Ctx, group: string, name: string) => c.card.getByRole("radiogroup", { name: group }).getByRole("radio", { name, exact: true }).click();
+export const radio = (c: Ctx, group: string, name: string) => c.card.getByRole("radiogroup", { name: group }).getByRole("radio", { name, exact: true }).click();
 
 /* ───────── 중1 ───────── */
 
