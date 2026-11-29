@@ -49,6 +49,10 @@ const isPrime = (n: number) => {
   for (let d = 2; d * d <= n; d++) if (n % d === 0) return false;
   return true;
 };
+const smallestPrimeFactor = (n: number) => {
+  for (let d = 2; d * d <= n; d++) if (n % d === 0) return d;
+  return n;
+};
 const powersOf = (xs: number[]): [number, number][] => {
   const m = new Map<number, number>();
   for (const x of xs) m.set(x, (m.get(x) ?? 0) + 1);
@@ -78,6 +82,8 @@ export default function M1PrimeDivisionLadder({ params, onState }: WidgetProps<M
   const done = isPrime(q);
   const factors = done ? [...divs, q].sort((a, b) => a - b) : [];
   const powers = done ? powersOf(factors) : [];
+  // 버튼의 소수로 더 나눌 수 없는 합성수 몫(예: 289 = 17 × 17)이면 가장 작은 소인수 버튼을 더해 막히지 않게 한다
+  const buttons = !done && !primes.some((d) => q % d === 0) ? [...primes, smallestPrimeFactor(q)] : primes;
 
   useReportState(onState, { n, divisors: divs, quotient: q, done, misses, powers });
 
@@ -115,7 +121,11 @@ export default function M1PrimeDivisionLadder({ params, onState }: WidgetProps<M
     <WidgetFrame
       hint="지금 몫을 나누어떨어지게 하는 소수를 눌러요"
       readout={
-        done ? (
+        done && divs.length === 0 ? (
+          <Readout tone="good" emphasis>
+            {josa(n, "은/는")} 소수
+          </Readout>
+        ) : done ? (
           <Readout tone="good" emphasis>
             <Tex>{`${n} = ${factors.join(" \\times ")}${powers.some(([, e]) => e > 1) ? ` = ${texPowers(powers)}` : ""}`}</Tex>
           </Readout>
@@ -132,7 +142,15 @@ export default function M1PrimeDivisionLadder({ params, onState }: WidgetProps<M
         <div className="flex w-full flex-col gap-3">
           {done ? (
             <p className="text-sm text-ink-soft">
-              몫 <b className="text-ink">{josa(q, "이/가")}</b> 소수가 되어 끝났어요. 왼쪽 금색 소수와 맨 아래 금색 몫을 모두 곱하면 {josa(n, "이/가")} 돼요.
+              {divs.length === 0 ? (
+                <>
+                  <b className="text-ink">{josa(n, "은/는")}</b> 처음부터 소수라서 더 나눌 수 없어요. 다른 수로 바꿔 보세요.
+                </>
+              ) : (
+                <>
+                  몫 <b className="text-ink">{josa(q, "이/가")}</b> 소수가 되어 끝났어요. 왼쪽 금색 소수와 맨 아래 금색 몫을 모두 곱하면 {josa(n, "이/가")} 돼요.
+                </>
+              )}
             </p>
           ) : (
             <div className="flex flex-col gap-1.5">
@@ -140,7 +158,7 @@ export default function M1PrimeDivisionLadder({ params, onState }: WidgetProps<M
                 <b className="text-ink">{josa(q, "을/를")}</b> 어떤 소수로 나눌까요?
               </span>
               <div className="flex flex-wrap gap-2">
-                {primes.map((d) => (
+                {buttons.map((d) => (
                   <KitButton key={d} onClick={() => divide(d)} aria-label={`${josa(q, "을/를")} ${josa(d, "으로/로")} 나누기`}>
                     ÷ {d}
                   </KitButton>
