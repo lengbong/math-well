@@ -12,11 +12,6 @@ import { join } from "node:path";
 import { BASE, collectErrors, newBrowser, newContext, parseArgs, settle, startServer } from "./lib.mjs";
 import { allPuzzles, type PuzzleRef } from "./puzzle-list";
 import { RECIPES, type Ctx, type Locator, type Page } from "./recipes";
-import "./parts/a";
-import "./parts/b";
-import "./parts/c";
-import "./parts/d";
-import "./parts/e";
 
 const args = parseArgs() as Record<string, string | boolean | undefined>;
 const want = typeof args.only === "string" ? args.only.split(",") : null;
