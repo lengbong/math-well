@@ -2,6 +2,7 @@
 /**
  * 기둥 펼치고 쌓기(중1 기둥의 겉넓이와 부피).
  * - 펼치기: 각기둥·원기둥의 옆면을 펼치면 가로가 '밑면의 둘레', 세로가 '높이'인 직사각형이 된다.
+ *   옆면 띠의 아래 변(= 밑면의 둘레)을 파란 선으로 칠해, 둘레가 곧게 펴지는 것을 보여 준다.
  * - 쌓기: 밑면을 높이 1씩 쌓아 올리면 부피 = (밑넓이) × (높이).
  *
  * params
@@ -243,7 +244,7 @@ export default function PrismCylinderUnroller({ params, onState }: WidgetProps<P
             <Readout label="밑넓이" tone="number">
               <Tex>{num(baseArea) + unit2}</Tex>
             </Readout>
-            <Readout label="옆넓이 = 둘레 × 높이" tone="geometry">
+            <Readout label="옆넓이 = 파란 둘레 × 높이" tone="geometry">
               <Tex>{`${pi ? `${fmtNum(perimeter)}\\pi` : fmtNum(perimeter)} \\times ${h} = ${num(lateral)}${unit2}`}</Tex>
             </Readout>
             <Readout label="겉넓이 = 밑넓이 × 2 + 옆넓이" tone="brand" emphasis>
@@ -321,10 +322,24 @@ export default function PrismCylinderUnroller({ params, onState }: WidgetProps<P
           />
         )}
         <PainterMesh faces={faces} view={view} scale={scale} offset={offset} />
+        {mode === "net" && <PerimeterLine pts={[...faces.slice(0, B.length).map((f) => f.pts[0]), faces[B.length - 1].pts[1]]} view={view} scale={scale} offset={offset} />}
         {mode === "net" && unfold > 0.97 && <NetLabels B={B} h={h} base={base} a={a} b={b} r={r} view={view} scale={scale} offset={offset} />}
       </Stage>
     </WidgetFrame>
   );
+}
+
+/** 옆면 띠의 아래 변 = 밑면의 둘레(파란 선) */
+function PerimeterLine({ pts, view, scale, offset }: { pts: V3[]; view: View3; scale: number; offset: Vec2 }) {
+  const s = useStage();
+  const d = pts
+    .map((q, i) => {
+      const c = toCam(q, view);
+      const [x, y] = s.toSvg([offset[0] + c[0] * scale, offset[1] + c[1] * scale]);
+      return `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`;
+    })
+    .join("");
+  return <path d={d} className="fill-none stroke-strand-function" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" pointerEvents="none" />;
 }
 
 /** 다 펼쳤을 때 치수 레이블 */
@@ -346,7 +361,7 @@ function NetLabels({ B, h, base, a, b, r, view, scale, offset }: { B: Vec2[]; h:
   const perText = base === "circle" ? `밑면의 둘레 ${2 * r}π cm` : base === "rect" ? `밑면의 둘레 ${2 * (a + b)} cm` : "밑면의 둘레 12 cm";
   return (
     <>
-      <Label x={mid[0]} y={mid[1]} place="s" gap={10} size={13} weight="bold" tone="geometry">
+      <Label x={mid[0]} y={mid[1]} place="s" gap={10} size={13} weight="bold" tone="function">
         {perText}
       </Label>
       <Label x={left[0]} y={left[1]} place="w" gap={10} size={13} weight="bold" tone="geometry">
