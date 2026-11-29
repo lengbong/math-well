@@ -152,6 +152,11 @@ export default function H2StatsRingToss({ params, onState }: WidgetProps<Params,
           <Readout label={prop ? "이번 고리의 길이" : "고리의 길이 2·z·σ/√n"} tone="algebra">
             {length == null ? "—" : fmtNum(length, { digits: d + 1 })}
           </Readout>
+          {prop && (
+            <Readout label="이번 고리 반쪽 길이(오차 범위)" tone="algebra">
+              {halfWidth == null ? "—" : `±${fmtNum(halfWidth, { digits: d + 1 })}`}
+            </Readout>
+          )}
           {last && (
             <Readout label="이번 고리" tone="data">
               {fmtNum(last.c - last.h, { digits: d })} ~ {fmtNum(last.c + last.h, { digits: d })}

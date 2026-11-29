@@ -141,7 +141,7 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
   const xMin = p.transform ? Math.min(lo0, p.xMin ?? lo0 - 1) : (p.xMin ?? lo0 - 1);
   const xMax = p.transform ? Math.max(hi0, p.xMax ?? hi0 + 1) : (p.xMax ?? hi0 + 1);
   const span = xMax - xMin;
-  const tilt = balanced || mode === "mean" ? 0 : clamp((torque / span) * 90, -11, 11);
+  const tilt = balanced || mode === "mean" ? 0 : clamp((torque / span) * 60, -6, 6);
 
   useReportState(onState, {
     kind: "balance",
@@ -180,7 +180,12 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
         {fr(countSum, p.den)}
         {sumIsOne ? "" : " (1이 아니에요)"}
       </Readout>
-      {mode === "drag" && fulcrum != null && (
+      {p.transform && (
+        <Readout label="바꾸는 규칙" tone="function">
+          {X} = {a === 1 ? "" : a}X{b === 0 ? "" : b > 0 ? ` + ${b}` : ` − ${-b}`}
+        </Readout>
+      )}
+      {(mode === "drag" || mode === "fixed") && fulcrum != null && (
         <Readout label="받침점" tone="gold">
           {fmtNum(fulcrum)}
           {u}
@@ -288,7 +293,7 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
       hint={sorting ? "카드를 골라 칸에 놓아 보세요" : mode === "drag" ? "금색 받침점을 끌어 시소를 수평으로 만들어 보세요" : undefined}
       readout={readout}
       controls={controls}
-      footer={p.table ? <DistTable values={values} cnt={cnt} den={p.den} X={X} mean={mv.mean} spread={p.spread && showStats} /> : undefined}
+      footer={p.table ? <DistTable base={p.transform ? base : null} values={values} cnt={cnt} den={p.den} X={X} mean={mv.mean} spread={p.spread && showStats} /> : undefined}
     >
       <Stage
         xMin={xMin}
@@ -299,6 +304,7 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
         padding={{ top: 22, right: 18, bottom: 8, left: 18 }}
         label={`확률 막대 시소: ${values.map((x, i) => `${X}=${x}에 ${fr(cnt[i], p.den)}`).join(", ")}${fulcrum != null ? `, 받침점 ${fmtNum(fulcrum)}` : ""}`}
       >
+        {fulcrum != null && <Fulcrum x={fulcrum} yMax={p.yMax} glow={balanced} />}
         <Beam
           values={values}
           cnt={cnt}
@@ -310,7 +316,6 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
           xMax={xMax}
           yMax={p.yMax}
         />
-        {fulcrum != null && <Fulcrum x={fulcrum} yMax={p.yMax} glow={balanced} />}
         {p.spread && showStats && countSum > 0 && <Deviations values={values} cnt={cnt} mean={mv.mean} yMax={p.yMax} />}
         {mode === "drag" && (
           <DragPoint
@@ -373,7 +378,7 @@ function Beam(props: {
           <path d={`M${s.sx(v)} ${y0 + 3}v5`} className="stroke-ink-faint" strokeWidth={1} />
           {!values.includes(v) && (
             <text x={s.sx(v)} y={y0 + 19} textAnchor="middle" fontSize={11} className="fill-ink-faint" style={halo}>
-              {v}
+              {fmtNum(v)}
             </text>
           )}
         </g>
@@ -402,7 +407,7 @@ function Beam(props: {
             ))}
             {cnt[i] > 0 && (
               <text x={cx} y={top - 6} textAnchor="middle" fontSize={12} fontWeight={700} className="fill-strand-data" style={halo}>
-                {fr(cnt[i], den)}
+                {cnt[i]}/{den}
               </text>
             )}
             <text x={cx} y={y0 + 20} textAnchor="middle" fontSize={13} fontWeight={700} className="fill-strand-function" style={halo}>
@@ -456,7 +461,7 @@ function Deviations({ values, cnt, mean, yMax }: { values: number[]; cnt: number
   );
 }
 
-function DistTable({ values, cnt, den, X, mean, spread }: { values: number[]; cnt: number[]; den: number; X: string; mean: number; spread: boolean }) {
+function DistTable({ base, values, cnt, den, X, mean, spread }: { base: number[] | null; values: number[]; cnt: number[]; den: number; X: string; mean: number; spread: boolean }) {
   const cell = "border border-line px-2 py-1 text-center";
   const head = `${cell} bg-sunken font-medium text-ink-soft whitespace-nowrap`;
   const total = cnt.reduce((a, c) => a + c, 0);
@@ -464,6 +469,17 @@ function DistTable({ values, cnt, den, X, mean, spread }: { values: number[]; cn
     <div className="overflow-x-auto">
       <table className="mx-auto text-sm" style={{ fontVariantNumeric: "tabular-nums" }}>
         <tbody>
+          {base && (
+            <tr>
+              <th className={head}>X</th>
+              {base.map((x, i) => (
+                <td key={i} className={`${cell} text-ink-soft`}>
+                  {fmtNum(x)}
+                </td>
+              ))}
+              <td className={cell} />
+            </tr>
+          )}
           <tr>
             <th className={head}>{X}</th>
             {values.map((x, i) => (

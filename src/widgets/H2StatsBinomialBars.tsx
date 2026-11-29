@@ -56,10 +56,8 @@ type Params = {
   pLabel?: string;
 };
 
-const pText = (p: number) => {
-  const f = fmtFrac(p, { maxDen: 12 });
-  return f.includes("/") || Number.isInteger(p) ? f : fmtNum(p);
-};
+/** 0.2처럼 소수 둘째 자리 안에서 끝나면 소수로, 1/3처럼 끝나지 않으면 분수로 */
+const pText = (p: number) => (Math.abs(p * 100 - Math.round(p * 100)) < 1e-9 ? fmtNum(p) : fmtFrac(p, { maxDen: 12 }));
 
 export default function H2StatsBinomialBars({ params, onState }: WidgetProps<Params, H2StatsBinomialState>) {
   const o = withDefaults(params, {
@@ -163,8 +161,9 @@ export default function H2StatsBinomialBars({ params, onState }: WidgetProps<Par
         label={`이항분포 B(${n}, ${pText(p)})의 막대. 평균 ${fmtNum(mean)}`}
       >
         {o.sdBand && <SdBand mean={mean} sd={sd} yTop={yTop} />}
+        {o.fulcrum && <Tri x={mean} yTop={yTop} part="base" />}
         <Bars probs={probs} lo={o.range ? L : -1} hi={o.range ? H : -2} />
-        {o.fulcrum && <Tri x={mean} yTop={yTop} />}
+        {o.fulcrum && <Tri x={mean} yTop={yTop} part="line" />}
       </Stage>
     </WidgetFrame>
   );
@@ -213,15 +212,19 @@ function Bars({ probs, lo, hi }: { probs: number[]; lo: number; hi: number }) {
   );
 }
 
-function Tri({ x, yTop }: { x: number; yTop: number }) {
+/** 금색 받침점. base = 세모(눈금 글자 아래에 깔리게 막대보다 먼저), line = 점선(막대 위에) */
+function Tri({ x, yTop, part }: { x: number; yTop: number; part: "base" | "line" }) {
   const s = useStage();
   const cx = s.sx(x);
   const y0 = s.sy(0) + 18;
   const h = Math.min(18, s.sy(-yTop * 0.2) - y0 + 16);
   return (
     <g aria-hidden="true" className="pointer-events-none">
-      <path d={`M${cx} ${s.sy(0)}V${s.plot.top + 4}`} className="stroke-gold" strokeWidth={1.5} strokeDasharray="4 3" />
-      <path d={`M${cx} ${s.sy(0) + 2}L${cx - 9} ${s.sy(0) + 2 + h}H${cx + 9}Z`} className="fill-gold stroke-surface" strokeWidth={1.5} />
+      {part === "line" ? (
+        <path d={`M${cx} ${s.sy(0)}V${s.plot.top + 4}`} className="stroke-gold" strokeWidth={1.5} strokeDasharray="4 3" />
+      ) : (
+        <path d={`M${cx} ${s.sy(0) + 2}L${cx - 9} ${s.sy(0) + 2 + h}H${cx + 9}Z`} className="fill-gold stroke-surface" strokeWidth={1.5} />
+      )}
     </g>
   );
 }
