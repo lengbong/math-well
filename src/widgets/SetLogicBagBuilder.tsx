@@ -105,15 +105,14 @@ export default function SetLogicBagBuilder({ params, onState }: WidgetProps<SetL
   const halfH = ((rows - 1) * SP) / 2 + 22;
   const R = Math.max(68, Math.hypot(halfW, halfH) + 4);
   // 넓은 화면: 왼쪽 '주머니 밖', 오른쪽 주머니. 좁은 화면: 위에 '주머니 밖'(한 줄에 6개까지), 아래에 주머니
-  // 옆으로 놓아도 폭이 400을 넘지 않으면(구슬이 적으면) 좁은 화면에서도 옆으로 둔다
-  const vertical = narrow && Math.max(380, 2 * halfW + 2 * R + 30) > 400;
+  const vertical = narrow;
   const outCols = vertical ? Math.min(n, 6) : cols;
   const outRows = Math.ceil(n / outCols);
   const outHalfW = ((outCols - 1) * SP) / 2 + 22;
   const outHalfH = ((outRows - 1) * SP) / 2 + 22;
   let W: number, H: number, bagCx: number, bagCy: number, outCx: number, outCy: number;
   if (vertical) {
-    W = Math.max(300, Math.max(2 * outHalfW, 2 * R) + 24);
+    W = Math.max(260, Math.max(2 * outHalfW, 2 * R) + 24);
     outCx = W / 2;
     outCy = 30 + outHalfH;
     bagCx = W / 2;
