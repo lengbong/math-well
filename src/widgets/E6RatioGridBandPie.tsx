@@ -344,7 +344,8 @@ function Drawing({
           />
         );
       })}
-      {t >= 0.5 &&
+      {/* 경계선은 띠 자리에 그리므로, 모눈이 거의 다 펴진 뒤에만 */}
+      {t >= 0.95 &&
         ranges.slice(1).map(({ from }, i) => {
           if (from <= 0 || from >= 100) return null;
           const a = T(bandPoint(from * CW, 0, Math.max(1, t)));
@@ -388,7 +389,8 @@ function Drawing({
         ))}
       {items.map((it, i) => {
         const { from, to } = ranges[i];
-        if (to - from < 7 || (t > 1.15 && t < 2.7)) return null;
+        if (to - from < 7 || (t > 0.15 && t < 0.85) || (t > 1.15 && t < 2.7))
+          return null;
         const [x, y] = labelAt(from, to);
         return (
           <g key={it.name + i} className="pointer-events-none">
