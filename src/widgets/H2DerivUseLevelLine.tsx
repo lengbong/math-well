@@ -199,7 +199,7 @@ export default function H2DerivUseLevelLine({ params, onState }: WidgetProps<Par
         !win && from == null ? (
           <p className="text-sm text-ink-soft">
             <Tex>{`${fxTex} = ${texFrac(k)}`}</Tex>
-            <span className="ml-1">의 서로 다른 실근은 {count}개예요.</span>
+            <span>의 서로 다른 실근은 {count}개예요.</span>
           </p>
         ) : undefined
       }
