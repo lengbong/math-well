@@ -19,6 +19,7 @@ import { recommend } from "@/lib/recommend";
 import { dayLabel, relativeDay, todayKey } from "@/lib/review/dates";
 import { buildSet, conceptsInFirstSet, perConcept, type ReviewItem } from "@/lib/review/pick";
 import { scheduleOf } from "@/lib/review/schedule";
+import { sfx } from "@/lib/sound";
 import { ConceptTag } from "./ConceptTag";
 import { useLessons, useReviewStatus } from "./hooks";
 
@@ -128,6 +129,7 @@ function RunSet({ items, onAgain, onClose }: { items: ReviewItem[]; onAgain: () 
   };
 
   const go = () => {
+    if (idx + 1 >= items.length) sfx.reviewDone();
     setIdx((i) => i + 1);
     requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };

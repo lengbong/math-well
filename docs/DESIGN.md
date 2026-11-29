@@ -109,7 +109,7 @@ scripts/                  gen-registry, validate-content
 
 ## 9. 배포
 
-GitHub Pages(https://lengbong.github.io/math-well/). `next.config.ts`의 `output: "export"`로 `out/`에 정적 파일을 만들고, `scripts/publish-pages.sh`가 그 결과만 `gh-pages` 브랜치에 올린다(Pages 설정: Deploy from a branch → gh-pages). `docs/deploy-workflow.yml`을 `.github/workflows/deploy.yml`로 넣으면 `main`에 올릴 때마다 검사 뒤 이 스크립트로 자동 배포한다.
+GitHub Pages(https://lengbong.github.io/math-well/). 브랜치는 `main` 하나만 쓴다. `main`에 올리면 `.github/workflows/deploy.yml`(원본은 `docs/deploy-workflow.yml`. Claude 세션은 workflows 권한이 없어 직접 넣지 못한다)이 검사 뒤 `next.config.ts`의 `output: "export"`로 `out/`에 정적 파일을 만들어 Pages에 바로 배포한다(Pages 설정: Source → GitHub Actions). 결과물을 담는 `gh-pages` 브랜치는 쓰지 않는다.
 
 - 서버 기능을 쓰지 않는다: Route Handler, 서버에서 `searchParams` 읽기, cookies/headers, 이미지 최적화.
 - 주소의 쿼리(`?from=`, `?c=`)는 클라이언트에서 `useSearchParams`로 읽고 `<Suspense>`로 감싼다.
@@ -125,3 +125,15 @@ GitHub Pages(https://lengbong.github.io/math-well/). `next.config.ts`의 `output
 - 화면 글은 모두 한국어 해요체. 수학 용어는 한국 교과서(2022 개정 교육과정) 표기를 따른다.
 - 끝내기 전에 `npm run typecheck`, `npm run lint`, `npm run validate`, `npm test`를 통과시킨다.
 - 단위 테스트는 Vitest로, 대상 파일 옆에 `*.test.ts`로 둔다(순수 로직 위주. 기대값은 구현이 아니라 이 문서와 의도에서 정한다).
+
+## 소리
+
+`src/lib/sound/`. 음원 파일 없이 Web Audio로 그 자리에서 만든다. 원칙은 **수학이 곧 소리**다.
+
+- 모든 음은 110Hz의 정수배(배음렬)에서만 고른다. 규칙은 `harmonics.ts`(순수 계산, 테스트 있음), 실제 소리는 `engine.ts`의 `sfx.*`.
+- 정답: 4:5 → 4:5:6 → 4:5:6:7 … 연달아 맞힐수록 배음이 하나씩 쌓인다. 오답: 벌이 아니라 330Hz·337Hz 두 음의 맥놀이(1초에 7번 울렁임).
+- 힌트: 7·11·13배음. 단계: 2:3:4. 도전 과제: 밑음 + 난이도만큼 높은 배음. 익힘: 1~16배음을 훑고 2:4:5:6:8. 레벨 업: 8:9:10:12:15:16. 배지: 소수 배음.
+- “왜?”: 깊이 팔수록 6 → 4 → 3 → 2배음으로 낮아지고 메아리가 길어진다.
+- 위젯: kit의 `Slider`·`Stepper`·`Toggle`·`Segmented`·`DragPoint`가 값의 위치를 4~16배음으로 바꿔 낸다. 위젯마다 따로 넣지 않는다.
+- 레벨 업·배지는 `SoundBridge`가 기록(store)을 지켜보다가 낸다. 축하 소리는 앞 소리가 끝난 뒤 이어진다.
+- 설정(`mathwell:sound`, 켬/끔·음량)은 프로필이 아니라 기기에 둔다. 기본은 켜짐. 소리 때문에 화면이 멈추는 일은 없어야 한다(`sfx`는 던지지 않는다).

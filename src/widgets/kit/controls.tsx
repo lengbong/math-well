@@ -5,6 +5,7 @@ import { clamp, decimalsOf, roundTo } from "./math";
 import { fmtNum } from "./format";
 import { tone as toneOf, type Tone } from "./tones";
 import type { AnimationControls } from "./hooks";
+import { sfx } from "@/lib/sound";
 
 /* ───────── Slider ───────── */
 
@@ -63,7 +64,9 @@ export function Slider({
   const norm = (v: number) => clamp(roundTo(v, step, min), min, max);
   const set = (v: number) => {
     const n = norm(v);
-    if (n !== value) onChange(n);
+    if (n === value) return;
+    sfx.tone(max > min ? (n - min) / (max - min) : 0); // 값의 위치가 배음이 된다
+    onChange(n);
   };
   const fromClient = (cx: number) => {
     const r = railRef.current?.getBoundingClientRect();
@@ -185,17 +188,23 @@ export function Stepper({ label, ariaLabel, value, onChange, min = -Infinity, ma
   };
   useEffect(() => stop, []);
   const next = (v: number, dir: number) => clamp(roundTo(v + dir * step, step, Number.isFinite(min) ? min : 0), min, max);
+  // 범위가 있으면 그 안의 위치가, 없으면 칸 수가 배음이 된다
+  const change = (n: number) => {
+    if (Number.isFinite(min) && Number.isFinite(max) && max > min) sfx.tone((n - min) / (max - min));
+    else sfx.count(n / step);
+    onChange(n);
+  };
   const startHold = (dir: number) => {
     stop();
     const first = next(value, dir);
-    if (first !== value) onChange(first);
+    if (first !== value) change(first);
     const tm: { to?: ReturnType<typeof setTimeout>; iv?: ReturnType<typeof setInterval>; cur: number } = { cur: first };
     tm.to = setTimeout(() => {
       tm.iv = setInterval(() => {
         const n = next(tm.cur, dir);
         if (n === tm.cur) return stop();
         tm.cur = n;
-        onChange(n);
+        change(n);
       }, 90);
     }, 420);
     timer.current = tm;
@@ -219,7 +228,7 @@ export function Stepper({ label, ariaLabel, value, onChange, min = -Infinity, ma
         onClick={(e) => {
           if (e.detail === 0) {
             const n = next(value, dir); // 키보드(Enter/Space)
-            if (n !== value) onChange(n);
+            if (n !== value) change(n);
           }
         }}
         className={`grid size-11 shrink-0 touch-manipulation place-items-center rounded-full border border-line bg-surface text-xl leading-none text-ink outline-none transition-colors hover:bg-sunken focus-visible:ring-4 ${toneOf(tone).ring} disabled:opacity-35 disabled:hover:bg-surface`}
@@ -267,7 +276,10 @@ export function Toggle({
       role="switch"
       aria-checked={checked}
       disabled={disabled}
-      onClick={() => onChange(!checked)}
+      onClick={() => {
+        sfx.toggle(!checked);
+        onChange(!checked);
+      }}
       className={`group inline-flex min-h-11 items-center gap-2.5 rounded-full pr-2 text-sm text-ink outline-none disabled:opacity-50`}
     >
       <span
@@ -309,6 +321,10 @@ export function Segmented<V extends string | number>({
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const t = toneOf(tone);
+  const pick = (j: number) => {
+    if (options[j].value !== value) sfx.harmonic(4 + (j % 13), { force: true }); // j번째 칸 = (4+j)배음
+    onChange(options[j].value);
+  };
   const onKey = (e: KeyboardEvent, i: number) => {
     const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!d) return;
@@ -316,7 +332,7 @@ export function Segmented<V extends string | number>({
     for (let k = 1; k <= options.length; k++) {
       const j = (i + d * k + options.length) % options.length;
       if (!options[j].disabled) {
-        onChange(options[j].value);
+        pick(j);
         refs.current[j]?.focus();
         break;
       }
@@ -340,7 +356,7 @@ export function Segmented<V extends string | number>({
             aria-label={o.ariaLabel}
             tabIndex={on ? 0 : -1}
             disabled={disabled || o.disabled}
-            onClick={() => onChange(o.value)}
+            onClick={() => pick(i)}
             onKeyDown={(e) => onKey(e, i)}
             className={`min-h-11 min-w-11 shrink-0 whitespace-nowrap rounded-full px-3 text-sm outline-none transition-colors focus-visible:ring-4 ${t.ring} disabled:opacity-40 ${
               on ? `bg-surface font-semibold shadow-card ${t.text}` : "text-ink-soft hover:text-ink"

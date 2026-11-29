@@ -14,6 +14,7 @@ import { ProfileManager } from "@/components/profile/ProfileManager";
 import { TutorSettingsPanel } from "@/components/tutor/TutorSettings";
 import { useActiveProfile } from "@/lib/progress/profiles";
 import { Heatmap } from "./Heatmap";
+import { SoundSettingsPanel } from "./SoundSettings";
 
 const card = "rounded-card border border-line bg-surface p-5";
 
@@ -176,6 +177,8 @@ export function MeView() {
       </section>
 
       <ProfileManager />
+
+      <SoundSettingsPanel />
 
       <TutorSettingsPanel />
 

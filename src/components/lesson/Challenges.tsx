@@ -5,6 +5,7 @@ import { XP, type AttemptEvent } from "@/lib/progress/store";
 import { QuestionCard } from "./QuestionCard";
 import { LEVEL_LABEL } from "./strand";
 import { MdInline } from "@/components/common/Md";
+import { sfx } from "@/lib/sound";
 
 const LEVEL_STYLE = {
   1: "bg-good-soft text-good",
@@ -43,7 +44,7 @@ export function Challenges({
               <button
                 type="button"
                 aria-expanded={isOpen}
-                onClick={() => setOpen(isOpen ? null : ch.id)}
+                onClick={() => (sfx.fold(!isOpen), setOpen(isOpen ? null : ch.id))}
                 className="flex min-h-14 w-full items-center gap-3 rounded-card px-3 py-2.5 text-left transition hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
               >
                 <span className="w-5 shrink-0 text-center text-sm tabular-nums text-ink-faint">{i + 1}</span>

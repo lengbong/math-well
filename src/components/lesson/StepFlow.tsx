@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { LessonStep } from "@/content/types";
 import { Blocks } from "./Blocks";
+import { sfx } from "@/lib/sound";
 
 export function StepFlow({
   steps,
@@ -33,7 +34,7 @@ export function StepFlow({
   }, [current]);
 
   const allDone = current >= steps.length;
-  const togglePeek = (id: string) => setPeek((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const togglePeek = (id: string) => (sfx.fold(!peek.includes(id)), setPeek((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id])));
 
   return (
     <div>
