@@ -5,6 +5,7 @@ import { useDrag } from "./useDrag";
 import { applySnap, clamp, sameVec, type Constraint, type Snap, type Vec2 } from "./math";
 import { fmtCoord, fmtNum } from "./format";
 import { tone as toneOf, type Tone } from "./tones";
+import { sfx } from "@/lib/sound";
 
 export interface DragPointProps {
   x: number;
@@ -83,7 +84,13 @@ export function DragPoint({
   };
 
   const emit = (p: Vec2) => {
-    if (!sameVec(p, [x, y])) onChange(p);
+    if (sameVec(p, [x, y])) return;
+    // 더 많이 움직인 쪽의 위치가 배음이 된다(오른쪽·위로 갈수록 높다). 좌우 위치는 소리의 방향도 정한다.
+    const tx = (p[0] - s.xMin) / (s.xMax - s.xMin || 1);
+    const ty = (p[1] - s.yMin) / (s.yMax - s.yMin || 1);
+    const horizontal = Math.abs(p[0] - x) * s.unitX >= Math.abs(p[1] - y) * s.unitY;
+    sfx.tone(horizontal ? tx : ty, { pan: clamp(tx * 2 - 1, -1, 1) * 0.7 });
+    onChange(p);
   };
 
   const drag = useDrag<SVGGElement>({

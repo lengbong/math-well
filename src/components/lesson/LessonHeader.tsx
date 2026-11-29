@@ -5,6 +5,7 @@ import { getConcept, prereqsOf } from "@/content/graph";
 import { gradeOf, strandOf } from "@/content/curriculum";
 import { READY_IDS } from "@/content/lessons/registry.gen";
 import { digHref, STRAND_STYLE } from "./strand";
+import { sfx } from "@/lib/sound";
 
 /** 지나온 길(빵부스러기)과 돌아가기 */
 export function Trail({ trail, current }: { trail: string[]; current: Concept }) {
@@ -79,6 +80,7 @@ export function RootChips({ id, roots }: { id: string; roots: Concept[] }) {
           <Link
             key={r.id}
             href={digHref(r.id, id)}
+            onClick={() => sfx.dig()}
             className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm text-ink transition hover:border-brand hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-brand"
           >
             <span className={`size-2 rounded-full ${STRAND_STYLE[r.strand].bg}`} aria-hidden />

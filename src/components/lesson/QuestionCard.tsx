@@ -9,6 +9,7 @@ import type { AttemptEvent } from "@/lib/progress/store";
 import { Md } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
 import { closeEnough, parseNumeric } from "./answer";
+import { sfx } from "@/lib/sound";
 
 const NUDGES = [
   "아깝지만 아직이에요. 한 번 더 생각해 볼까요?",
@@ -50,6 +51,7 @@ export function QuestionCard({
   const succeed = useCallback(() => {
     setSolved(true);
     setFeedback(null);
+    sfx.correct();
     if (!tally.current.solved) {
       tally.current.solved = true;
       attemptRef.current?.({ t: "solved", wrong: tally.current.wrong, hints: tally.current.hints });
@@ -62,6 +64,7 @@ export function QuestionCard({
     setWrong((w) => w + 1);
     // msg가 있는 경우는 "수로 읽을 수 없어요"(형식 안내)라 틀린 것으로 세지 않는다
     if (msg) return;
+    sfx.wrong();
     if (tally.current.wrong++ === 0) attemptRef.current?.({ t: "miss" });
   };
 
@@ -69,6 +72,7 @@ export function QuestionCard({
     const n = hintsShown + 1;
     setHintsShown(n);
     tally.current.hints = n;
+    sfx.hint(n);
     attemptRef.current?.({ t: "hint", n });
   };
 

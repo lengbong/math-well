@@ -12,6 +12,7 @@ import { WidgetHost } from "@/components/common/WidgetHost";
 import type { TutorContext } from "@/components/tutor/TutorPanel";
 import { useProgress, useProgressReady, type AttemptEvent } from "@/lib/progress/store";
 import { challengeKey } from "@/lib/review/questions";
+import { sfx } from "@/lib/sound";
 import { Challenges } from "./Challenges";
 import { LessonContext, type LessonCtx } from "./LessonContext";
 import { LessonHeader, Trail } from "./LessonHeader";
@@ -74,6 +75,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
     if (c && !c.mastered && meetsMastery(lesson, c.stepsDone, c.challengesDone)) {
       useProgress.getState().markMastered(id);
       setCelebrate(true);
+      sfx.master();
     }
   }, [lesson, id]);
 
@@ -84,6 +86,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
   const onNext = () => {
     if (!lesson) return;
     const s = lesson.steps[current];
+    if (s) sfx.step(current === lesson.steps.length - 1);
     if (s) useProgress.getState().completeStep(id, s.id);
     setCurrent(current + 1);
     checkMastery();
@@ -122,6 +125,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
     setWhyPath(path);
   };
   const onSolve = (ch: Challenge) => {
+    sfx.challenge(ch.level);
     useProgress.getState().completeChallenge(id, ch.id, ch.level);
     checkMastery();
   };
@@ -155,7 +159,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                         </h2>
                       </div>
                       {stepsDone.length > 0 && (
-                        <button type="button" onClick={() => setHookOpen(false)} className="min-h-11 rounded-full px-3 text-sm text-ink-soft hover:bg-surface">
+                        <button type="button" onClick={() => (sfx.fold(false), setHookOpen(false))} className="min-h-11 rounded-full px-3 text-sm text-ink-soft hover:bg-surface">
                           접기
                         </button>
                       )}
@@ -170,7 +174,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setHookOpen(true)}
+                    onClick={() => (sfx.fold(true), setHookOpen(true))}
                     className="flex min-h-11 w-full items-center gap-2 rounded-card border border-line bg-surface px-4 py-2 text-left text-sm text-ink-soft hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
                   >
                     <span className="font-semibold text-gold">도입</span>
