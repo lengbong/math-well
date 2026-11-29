@@ -24,7 +24,7 @@ import {
   withDefaults,
   useReportState,
 } from "@/widgets/kit";
-import { BarPiece, INTEG_FNS, SigmaFormula, dxTex, fnOf, texNice, xkTex } from "./H3IntegUseStripSum";
+import { BarPiece, ColorTex, INTEG_FNS, SigmaFormula, dxTex, fnOf, texNice, xkTex } from "./H3IntegUseStripSum";
 
 export const meta: WidgetMeta = {
   title: "급수를 막대로 읽기",
@@ -116,7 +116,6 @@ export default function H3IntegUseSeriesReader({ params, onState }: WidgetProps<
   const ks = Array.from({ length: n }, (_, i) => i + 1);
   const tw = cleanFloat(tb - ta);
   const txk = xkTex(ta, tw);
-  const targetTex = `\\lim_{n\\to\\infty}\\sum_{k=1}^{n} ${dxTex(tw)}\\, ${F.at(txk.tex, txk.simple)}`;
   const yBar = yMin + (yMax - yMin) * 0.05;
 
   return (
@@ -125,10 +124,14 @@ export default function H3IntegUseSeriesReader({ params, onState }: WidgetProps<
       readout={
         <>
           <Readout label="목표 급수">
-            <Tex>{targetTex}</Tex>
+            <span className="inline-flex flex-wrap items-baseline gap-x-1">
+              <Tex>{"\\lim_{n\\to\\infty}\\sum_{k=1}^{n}"}</Tex>
+              <ColorTex t="brand">{dxTex(tw)}</ColorTex>
+              <ColorTex t="gold">{F.at(txk.tex, txk.simple)}</ColorTex>
+            </span>
           </Readout>
           <Readout label="내 막대 넓이의 합">
-            <SigmaFormula fn={F} a={a} b={b} lim />
+            <SigmaFormula fn={F} a={a} b={b} lim widthFirst />
           </Readout>
           <Readout label="폭" tone={widthOk ? "good" : "brand"} emphasis={widthOk}>
             <Tex>{`b - a = ${texFrac(cleanFloat(b - a))}`}</Tex>

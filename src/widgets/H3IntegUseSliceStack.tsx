@@ -2,6 +2,7 @@
 /**
  * 넓이·부피·거리(고3, 미적분II) — 단면을 쌓아 만든 입체의 부피. "부피 = 얇은 판의 부피의 합".
  * - 위: 뿔(사각뿔·원뿔)이나 구를 n장의 얇은 판(초록)으로 쌓아 어림한다. 판 한 장의 부피 = 단면의 넓이 × 두께 Δx.
+ *   판의 단면은 뿔은 판의 아래쪽 끝(오른쪽 끝, 바깥에서 감싸는 판), 구는 판의 가운데에서 잰다.
  *   칼(청록 평면)을 위아래로 움직이면 그 높이의 단면(금색)과 넓이 S(x)가 보인다.
  * - 아래: 단면의 넓이 그래프 y = S(x)와 그 아래 막대. 판 한 장 = 막대 하나(높이 S, 폭 Δx)라서
  *   입체의 부피 = S(x) 그래프 아래 넓이 = ∫ S(x) dx 가 된다(정적분과 급수 레슨의 막대와 같은 그림).
@@ -25,6 +26,7 @@ import {
   cleanFloat,
   fmtNum,
   isLocked,
+  josa,
   roundTo,
   texFrac,
   useReportState,
@@ -127,8 +129,10 @@ export default function H3IntegUseSliceStack({ params, onState }: WidgetProps<Pa
   const [knife, setKnife] = useState(() => cleanFloat(clamp(roundTo(p.knife ?? (shape === "sphere" ? R / 3 : h / 3), kStep, 0), lo, hi)));
 
   const dx = (hi - lo) / n;
-  const xs = Array.from({ length: n }, (_, i) => lo + (i + 1) * dx); // 판마다 재는 곳(오른쪽 끝)
-  const Vn = xs.reduce((acc, x) => acc + area(x) * dx, 0);
+  const xs = Array.from({ length: n }, (_, i) => lo + (i + 1) * dx); // 판의 오른쪽 끝
+  // 판마다 단면을 재는 곳: 뿔은 오른쪽 끝(바깥에서 감싸는 판), 구는 가운데(위아래가 대칭으로 보이게)
+  const sampleAt = (x: number) => (shape === "sphere" ? x - dx / 2 : x);
+  const Vn = xs.reduce((acc, x) => acc + area(sampleAt(x)) * dx, 0);
   const Sk = area(knife);
   const r6 = (v: number) => Math.round(v * 1e6) / 1e6;
   useReportState(onState, { shape, n, knife, S: r6(Sk), Vn: r6(Vn), V: r6(V), ratio: r6(Vn / cyl) });
@@ -155,7 +159,7 @@ export default function H3IntegUseSliceStack({ params, onState }: WidgetProps<Pa
     const xa = x - dx;
     const Ha = Math.min(Hof(xa), Hof(x));
     const Hb = Math.max(Hof(xa), Hof(x));
-    return { key: i, w: half(x), Ha, Hb };
+    return { key: i, w: half(sampleAt(x)), Ha, Hb };
   });
   const thin = n > 16;
   const Hk = Hof(knife);
@@ -223,18 +227,22 @@ export default function H3IntegUseSliceStack({ params, onState }: WidgetProps<Pa
   };
 
   const knifeLabel = shape === "sphere" ? "칼의 높이 x" : "칼의 위치 x";
+  // 정수가 아닌 수의 제곱은 괄호로 감싼다: (3/2)²
+  const sqTex = (v: number) => (Number.isInteger(cleanFloat(v)) ? `${texFrac(cleanFloat(v))}^{2}` : `\\left(${texFrac(cleanFloat(v))}\\right)^{2}`);
   const sTex = sq
-    ? `S(${texFrac(knife)}) = ${texFrac(cleanFloat(2 * wk))}^{2} = ${texFrac(cleanFloat(Sk))}`
+    ? `S(${texFrac(knife)}) = ${sqTex(2 * wk)} = ${texFrac(cleanFloat(Sk))}`
     : shape === "cone"
-      ? `S(${texFrac(knife)}) = \\pi \\times ${texFrac(cleanFloat(wk))}^{2} = ${texV(Sk)}`
+      ? `S(${texFrac(knife)}) = \\pi \\times ${sqTex(wk)} = ${texV(Sk)}`
       : `S(${texFrac(knife)}) = \\pi(${texFrac(R * R)} - ${texFrac(knife * knife)}) = ${texV(Sk)}`;
-  const Sfn = sq ? `S(x) = \\left(\\tfrac{${texFrac(S0)}x}{${texFrac(h)}}\\right)^{2}` : shape === "cone" ? `S(x) = \\pi\\left(\\tfrac{${texFrac(R)}x}{${texFrac(h)}}\\right)^{2}` : `S(x) = \\pi(${texFrac(R * R)} - x^{2})`;
+  // 단면 한 변(반지름) = (비율) × x. 비율이 1이면 x²로 줄여 쓴다.
+  const kx = (ratio: number) => (Math.abs(ratio - 1) < 1e-9 ? "x^{2}" : `\\left(${texFrac(cleanFloat(ratio))}x\\right)^{2}`);
+  const Sfn = sq ? `S(x) = ${kx(S0 / h)}` : shape === "cone" ? `S(x) = \\pi${kx(R / h)}` : `S(x) = \\pi(${texFrac(R * R)} - x^{2})`;
   let Smax = 0;
   for (let i = 0; i <= 60; i++) Smax = Math.max(Smax, area(lo + ((hi - lo) * i) / 60));
 
   return (
     <WidgetFrame
-      hint="칼을 위아래로 움직이고, 판의 개수를 늘려 보세요"
+      hint={lk("n") ? "칼을 위아래로 움직여 보세요" : lk("knife") ? "판의 개수를 늘려 보세요" : "칼을 위아래로 움직이고, 판의 개수를 늘려 보세요"}
       readout={
         <>
           <Readout label={knifeLabel} tone="brand">
@@ -269,7 +277,7 @@ export default function H3IntegUseSliceStack({ params, onState }: WidgetProps<Pa
         </>
       }
     >
-      <Stage xMin={vx0} xMax={vx1} yMin={vy0} yMax={vy1} maxHeight={340} label={`${shape === "pyramid" ? "정사각뿔" : shape === "cone" ? "원뿔" : "구"}을 ${n}장의 얇은 판으로 쌓은 그림, 칼의 위치 ${fmtNum(knife)}`}>
+      <Stage xMin={vx0} xMax={vx1} yMin={vy0} yMax={vy1} maxHeight={340} label={`${josa(shape === "pyramid" ? "정사각뿔" : shape === "cone" ? "원뿔" : "구", "을/를")} ${n}장의 얇은 판으로 쌓은 그림, 칼의 위치 ${fmtNum(knife)}`}>
         {outline()}
         {slabs.map((sl) => slab(sl.w, sl.Ha, sl.Hb, sl.key))}
         {/* 칼 평면과 단면 */}
@@ -304,7 +312,7 @@ export default function H3IntegUseSliceStack({ params, onState }: WidgetProps<Pa
           </p>
           <Stage
             xMin={lo - (hi - lo) * 0.06}
-            xMax={hi + (hi - lo) * 0.06}
+            xMax={hi + (hi - lo) * 0.1}
             yMin={-Smax * 0.1}
             yMax={Smax * 1.15}
             aspect={0.42}
@@ -313,7 +321,7 @@ export default function H3IntegUseSliceStack({ params, onState }: WidgetProps<Pa
             label={`단면의 넓이 S(x) 그래프와 ${n}개의 막대`}
           >
             {xs.map((x, i) => (
-              <BarPiece key={i} f={area} xl={x - dx} xr={x} h={area(x)} thin={thin} />
+              <BarPiece key={i} f={area} xl={x - dx} xr={x} h={area(sampleAt(x))} thin={thin} />
             ))}
             <FunctionPlot f={(x) => (x >= lo - 1e-9 && x <= hi + 1e-9 ? area(x) : NaN)} weight={2.5} />
             <Segment from={[knife, 0]} to={[knife, Sk]} tone="gold" weight={3.5} />

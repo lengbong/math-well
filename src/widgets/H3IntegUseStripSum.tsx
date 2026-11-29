@@ -113,16 +113,44 @@ export function ColorTex({ t, children }: { t: Tone; children: string }) {
 }
 
 /** Σ f(x_k)Δx 를 금색 f(x_k), 청록 Δx로 칠한 식 */
-export function SigmaFormula({ fn, a, b, rule = "right", lim = false, n }: { fn: IntegFn; a: number; b: number; rule?: string; lim?: boolean; n?: number }): ReactNode {
+export function SigmaFormula({
+  fn,
+  a,
+  b,
+  rule = "right",
+  lim = false,
+  n,
+  widthFirst = false,
+}: {
+  fn: IntegFn;
+  a: number;
+  b: number;
+  rule?: string;
+  lim?: boolean;
+  n?: number;
+  /** true면 교과서 급수처럼 청록 폭을 앞에 쓴다: Σ (2/n)·f(…) */
+  widthFirst?: boolean;
+}): ReactNode {
   const w = cleanFloat(b - a);
   const xk = xkTex(a, w, rule === "left" ? "(k-1)" : "k");
   const head = `${lim ? "\\lim_{n\\to\\infty}" : ""}\\sum_{k=1}^{${n ?? "n"}}`;
+  const width = <ColorTex t="brand">{dxTex(w)}</ColorTex>;
+  const height = <ColorTex t="gold">{fn.at(xk.tex, xk.simple)}</ColorTex>;
   return (
     <span className="inline-flex flex-wrap items-baseline gap-x-1">
       <Tex>{head}</Tex>
-      <ColorTex t="gold">{fn.at(xk.tex, xk.simple)}</ColorTex>
-      <Tex>{"\\times"}</Tex>
-      <ColorTex t="brand">{dxTex(w)}</ColorTex>
+      {widthFirst ? (
+        <>
+          {width}
+          {height}
+        </>
+      ) : (
+        <>
+          {height}
+          <Tex>{"\\times"}</Tex>
+          {width}
+        </>
+      )}
     </span>
   );
 }
@@ -304,7 +332,7 @@ export default function H3IntegUseStripSum({ params, onState }: WidgetProps<Para
             </Readout>
           )}
           {p.showSigma && (
-            <Readout label="막대 넓이의 합">
+            <Readout label="Σ로 쓴 막대 합">
               <SigmaFormula fn={F} a={a} b={b} rule={rule} />
             </Readout>
           )}
@@ -343,6 +371,8 @@ export default function H3IntegUseStripSum({ params, onState }: WidgetProps<Para
         axes
         label={`곡선 y = ${F.tex.replace(/[\\{}]/g, "")} 아래를 ${n}개의 막대로 자른 그림. 막대 넓이의 합 ${fmtNum(sum, { digits: 4 })}`}
       >
+        {/* 실제 넓이(곡선 아래 a ~ b): 옅은 파란 바탕 */}
+        <FillBetween f={(x) => Math.max(f(x), 0)} from={a} to={b} tone="function" opacity={0.1} pxStep={1} />
         {/* 막대: 곡선 아래 = 초록, 곡선 위로 삐져나온 조각 = 주황, 막대가 못 채운 곳 = 파랑 */}
         {!p.tower && ks.map((k) => <BarPiece key={k} f={f} xl={xl(k)} xr={xr(k)} h={f(samp(k))} thin={thin} gap={p.showGap} />)}
         {/* tower: 왼쪽 끝 막대(초록) + 오른쪽 끝 막대가 더 가진 조각(주황), 그 조각을 오른쪽에 쌓기 */}

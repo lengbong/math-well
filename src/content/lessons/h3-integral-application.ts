@@ -22,7 +22,7 @@ const lesson: Lesson = {
     title: "식빵의 부피는 한 장씩 더하면 돼요",
     md: `통식빵을 얇게 썰면 한 장 한 장은 거의 납작한 판이에요. 판 한 장의 부피는 (단면의 넓이) × (두께)이니, 모든 장을 더하면 식빵 전체의 부피가 돼요. 병원의 CT도 몸을 얇은 단면 사진 여러 장으로 찍어서, 단면 넓이와 간격으로 장기의 부피를 어림해요.
 
-아래 사각뿔도 얇은 초록 판으로 쌓았어요. 판의 개수를 늘리면 판들의 부피 합은 같은 밑면·높이의 각기둥 부피의 몇 배에 다가갈까요?`,
+아래 사각뿔도 얇은 초록 판으로 쌓았어요. 판의 개수를 늘리면 판들의 부피 합은 같은 밑면·높이의 사각기둥 부피의 몇 배에 다가갈까요?`,
     widget: { widget: "H3IntegUseSliceStack", params: { shape: "pyramid", s: 6, h: 6, n: 3, knife: 2, graph: false } },
   },
 
@@ -199,7 +199,7 @@ const lesson: Lesson = {
         { type: "math", tex: "s = \\int_{a}^{b} \\sqrt{\\left(\\frac{dx}{dt}\\right)^{2} + \\left(\\frac{dy}{dt}\\right)^{2}}\\,dt" },
         {
           type: "text",
-          md: "이 예에서는 $\\frac{dx}{dt} = -2\\sin t$, $\\frac{dy}{dt} = 2\\cos t$라 근호 안이 $4(\\sin^2 t + \\cos^2 t) = 4$예요. 그래서 거리는 $\\int_0^\\pi 2\\,dt = 2\\pi$, 반지름 2인 반원의 길이와 같아요.",
+          md: "이 예에서는 $\\frac{dx}{dt} = -2\\sin t$, $\\frac{dy}{dt} = 2\\cos t$라 근호 안은 $4\\sin^2 t + 4\\cos^2 t$이고, $\\sin^2 t + \\cos^2 t = 1$이라 4예요. 그래서 거리는 $\\int_0^\\pi 2\\,dt = 2\\pi$, 반지름 2인 반원의 길이와 같아요.",
         },
         {
           type: "callout",
