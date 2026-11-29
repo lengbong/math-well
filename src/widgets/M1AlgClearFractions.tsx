@@ -138,6 +138,7 @@ export default function M1AlgClearFractions({ params, onState }: WidgetProps<Par
 
   const worked = tried.filter((v) => all.every((t) => times(t, v).int));
   const leftCount = results.filter((r) => !r.int).length;
+  const leftWord = all.some((t, i) => !results[i].int && t.dec == null) ? "분수" : "소수";
   const denWords = dens.join(", ");
 
   return (
@@ -149,7 +150,7 @@ export default function M1AlgClearFractions({ params, onState }: WidgetProps<Par
             <Tex>{`${sideTex(eq.L, k)} = ${sideTex(eq.R, k)}`}</Tex>
           </Readout>
           <Readout tone={allInteger ? "good" : "bad"} emphasis>
-            {k === 1 ? "아직 아무것도 곱하지 않았어요" : allInteger ? "모든 항이 정수가 됐어요" : `아직 분수가 남은 항: ${leftCount}개`}
+            {k === 1 ? "아직 아무것도 곱하지 않았어요" : allInteger ? "모든 항이 정수가 됐어요" : `아직 ${leftWord}가 남은 항: ${leftCount}개`}
           </Readout>
         </>
       }
@@ -213,10 +214,10 @@ function Side({ terms, k, name }: { terms: Term[]; k: number; name: string }) {
           <div
             key={i}
             className={`flex min-w-0 flex-col items-center gap-0.5 rounded-xl border-2 px-1.5 py-1 sm:px-2.5 ${t.x ? "border-strand-algebra bg-strand-algebra-soft" : "border-gold bg-gold-soft"}`}
-            aria-label={`${name}의 항, ${josa(k, "을/를")} 곱하면 ${r.int ? "정수" : "아직 분수"}`}
+            aria-label={`${name}의 항, ${josa(k, "을/를")} 곱하면 ${r.int ? "정수" : t.dec != null ? "아직 소수" : "아직 분수"}`}
           >
             <span className={`text-base ${t.x ? "text-strand-algebra" : "text-ink"}`}>
-              <Tex>{`${sg}${t.tex}`}</Tex>
+              <Tex>{`\\displaystyle ${sg}${t.tex}`}</Tex>
             </span>
             <span className="text-xs text-ink-faint">
               × {k}

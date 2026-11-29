@@ -96,11 +96,19 @@ function Bar({ x, y, w, h = 26, label = "a", strong = true }: { x: number; y: nu
   );
 }
 
-function Brace({ x1, x2, y, children, tone = "algebra" }: { x1: number; x2: number; y: number; children: ReactNode; tone?: "algebra" | "ink" }) {
+function Brace({ x1, x2, y, children, tone = "algebra", math = false, start = false }: { x1: number; x2: number; y: number; children: ReactNode; tone?: "algebra" | "ink"; math?: boolean; start?: boolean }) {
   return (
     <g>
       <path d={`M${x1} ${y}V${y + 8}H${x2}V${y}`} fill="none" className={tone === "algebra" ? "stroke-strand-algebra" : "stroke-ink-faint"} strokeWidth={1.5} />
-      <text x={(x1 + x2) / 2} y={y + 28} textAnchor="middle" fontSize={18} fontWeight={700} className={tone === "algebra" ? "fill-strand-algebra" : "fill-ink-soft"}>
+      <text
+        x={start ? x1 : (x1 + x2) / 2}
+        y={y + 28}
+        textAnchor={start ? "start" : "middle"}
+        fontSize={math ? 22 : 18}
+        fontWeight={math ? 400 : 700}
+        className={tone === "algebra" ? "fill-strand-algebra" : "fill-ink-soft"}
+        {...(math ? italic : {})}
+      >
         {children}
       </text>
     </g>
@@ -120,7 +128,7 @@ function Cut({ n, x, y, w, h = 26, label }: { n: number; x: number; y: number; w
       <text x={x + w / 2} y={y - 18} textAnchor="middle" fontSize={20} className="fill-strand-algebra" {...italic}>
         a
       </text>
-      <Brace x1={x} x2={x + pw} y={y + h + 6}>
+      <Brace x1={x} x2={x + pw} y={y + h + 6} start>
         {label}
       </Brace>
     </g>
@@ -135,8 +143,8 @@ function Picture({ mode }: { mode: Mode }) {
           {[0, 1, 2].map((i) => (
             <Bar key={i} x={40 + i * 82} y={46} w={78} />
           ))}
-          <Brace x1={40} x2={280} y={80}>
-            3a
+          <Brace x1={40} x2={280} y={80} math>
+            <tspan fontStyle="normal" fontFamily="KaTeX_Main, 'Times New Roman', serif">3</tspan>a
           </Brace>
         </g>
       );
@@ -144,7 +152,7 @@ function Picture({ mode }: { mode: Mode }) {
       return (
         <g>
           <Bar x={121} y={46} w={78} />
-          <Brace x1={121} x2={199} y={80}>
+          <Brace x1={121} x2={199} y={80} math>
             a
           </Brace>
         </g>
