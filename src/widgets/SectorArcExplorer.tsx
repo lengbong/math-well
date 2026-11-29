@@ -345,7 +345,15 @@ function NameLabels({ r, angle, chord }: { r: number; angle: number; chord: bool
   const sr = chord ? r * 0.48 : r * 0.55;
   const [sx, sy] = [sr * Math.cos(sa), sr * Math.sin(sa)];
   const [gx, gy] = at((r + r * Math.cos(mid)) / 2);
-  const showSeg = chord && angle >= 70 && angle < 360;
+  // 중심각이 180°를 넘으면 활꼴이 중심 O를 품어 이름표 자리가 O와 겹치므로 쓰지 않는다
+  const showSeg = chord && angle >= 70 && angle <= 180;
+  // 현 이름표: 180° 이하는 A 가까이(지름일 때는 반지름 숫자와 겹치지 않게 위로),
+  // 180°를 넘으면 현의 가운데에서 O 반대쪽(현과 회색 호 사이 빈 곳)으로 비켜 쓴다
+  const cm: [number, number] = [(r + r * Math.cos(angle * DEG)) / 2, (r * Math.sin(angle * DEG)) / 2];
+  const cmL = Math.hypot(cm[0], cm[1]) || 1;
+  const chordAt: [number, number] =
+    angle > 180 ? [cm[0] + (cm[0] / cmL) * 0.6, cm[1] + (cm[1] / cmL) * 0.6] : [r * 0.78 + r * 0.22 * Math.cos(angle * DEG), r * 0.22 * Math.sin(angle * DEG)];
+  const chordPlace = angle > 180 ? "c" : angle === 180 ? "n" : "sw";
   return (
     <>
       <Label x={ax} y={ay} place="c" tone="function" weight="bold" size={13}>
@@ -362,7 +370,7 @@ function NameLabels({ r, angle, chord }: { r: number; angle: number; chord: bool
         </Label>
       )}
       {chord && angle < 360 && angle >= 40 && (
-        <Label x={r * 0.78 + r * 0.22 * Math.cos(angle * DEG)} y={r * 0.22 * Math.sin(angle * DEG)} place={angle > 180 ? "n" : "sw"} tone="data" size={12} weight="bold">
+        <Label x={chordAt[0]} y={chordAt[1]} place={chordPlace} tone="data" size={12} weight="bold">
           현 AB
         </Label>
       )}
