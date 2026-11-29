@@ -287,7 +287,7 @@ export default function H2ExpFnGrowthBars({ params, onState }: WidgetProps<Param
         {showCurve && <FunctionPlot f={f} />}
         {/* (m, 1 + n): y = aˣ의 (0, 1)이 옮겨 간 자리 */}
         {inView(m, sy + n, xMin, xMax, yMin, yMax) && <Point x={m} y={sy + n} tone="function" radius={5} />}
-        {inView(m, sy + n, xMin, xMax, yMin, yMax) && (
+        {inView(m, sy + n, xMin, xMax, yMin, yMax) && (!p.bars || moved) && (
           <Label x={m} y={sy + n} place={sy > 0 ? "nw" : "sw"} tone="function" size={13}>
             {`(${fmtFrac(m)}, ${fmtFrac(sy + n)})`}
           </Label>
@@ -358,18 +358,18 @@ function Jumps({ ks, f, ratio }: { ks: number[]; f: (x: number) => number; ratio
         if (Math.min(y1, y2) < s.plot.top + 4 || Math.max(y1, y2) > s.plot.bottom) return null;
         const x1 = s.sx(k) + 4;
         const x2 = s.sx(k + 1) - 4;
-        const lift = 22;
-        const top = Math.min(y1, y2) - lift;
-        const d = `M${x1} ${y1 - 8}Q${(x1 + x2) / 2} ${top} ${x2} ${y2 - 8}`;
+        const off = s.unitX >= 38 ? 20 : 8;
+        const top = Math.min(y1, y2) - off - 16;
+        const d = `M${x1} ${y1 - off}Q${(x1 + x2) / 2} ${top} ${x2} ${y2 - off}`;
         // 화살촉 방향: 끝점에서 조절점 반대쪽
-        const ux = x2 - (x1 + x2) / 2, uy = y2 - 8 - top;
+        const ux = x2 - (x1 + x2) / 2, uy = y2 - off - top;
         const L = Math.hypot(ux, uy) || 1;
         return (
           <g key={k}>
             <path d={d} fill="none" className="stroke-strand-algebra" strokeWidth={1.8} />
-            <path d={arrowHead([x2, y2 - 8], ux / L, uy / L, 7)} className="fill-strand-algebra" />
+            <path d={arrowHead([x2, y2 - off], ux / L, uy / L, 7)} className="fill-strand-algebra" />
             {s.unitX >= 44 && (
-              <SvgLabelAt px={(x1 + x2) / 2} py={(y1 + y2 - 16 + 2 * top) / 4 - 2} place="n" text={lab} tone="algebra" size={12} weight="bold" />
+              <SvgLabelAt px={(x1 + x2) / 2} py={(y1 + y2 - 2 * off + 2 * top) / 4 - 2} place="n" text={lab} tone="algebra" size={12} weight="bold" />
             )}
           </g>
         );
