@@ -8,6 +8,7 @@ import { QuestionCard } from "./QuestionCard";
 import { useLesson } from "./LessonContext";
 import { useProgress } from "@/lib/progress/store";
 import { checkKey } from "@/lib/review/questions";
+import { sfx } from "@/lib/sound";
 
 /**
  * 본문 블록 렌더러. path는 확인 문제의 기록 키를 만드는 데 쓴다
@@ -70,7 +71,7 @@ function Reveal({ label, blocks, path }: { label: string; blocks: Block[]; path:
       <button
         type="button"
         aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => (sfx.fold(!open), setOpen(!open))}
         className="flex min-h-11 w-full items-center gap-2 rounded-card px-4 py-2 text-left font-medium text-ink transition hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
       >
         <span className={`text-brand transition-transform ${open ? "rotate-90" : ""}`} aria-hidden>

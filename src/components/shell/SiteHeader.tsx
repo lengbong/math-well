@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { NAV, isActive } from "./nav";
 import { ProfileSwitcher } from "@/components/profile/ProfileSwitcher";
 import { ProgressChips } from "./ProgressChips";
+import { SoundToggle } from "./SoundToggle";
 import { WellMark } from "./WellMark";
 
 /** 위쪽 얇은 내비. 640px 미만에서는 메뉴 대신 아래 탭바(TabBar)가 나온다. */
@@ -42,6 +43,7 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <ProgressChips />
+          <SoundToggle />
           <ProfileSwitcher />
         </div>
       </div>

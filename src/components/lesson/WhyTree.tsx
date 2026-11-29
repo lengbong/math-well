@@ -11,6 +11,7 @@ import { Blocks } from "./Blocks";
 import { useLesson } from "./LessonContext";
 import { digHref } from "./strand";
 import { MdInline } from "@/components/common/Md";
+import { sfx } from "@/lib/sound";
 
 /** 깊이별 우물 벽 색(1=얕음 → 3+=깊음) */
 const WALL = ["border-brand-soft", "border-brand", "border-brand-deep"];
@@ -77,6 +78,8 @@ function WhyItem({
         onClick={() => {
           const next = !open;
           setOpen(next);
+          if (next) sfx.why(depth);
+          else sfx.fold(false);
           if (next) onOpen(node, here);
         }}
         className={`flex min-h-11 w-full items-center gap-3 px-3 py-2.5 text-left transition hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand ${
@@ -114,6 +117,7 @@ function WhyItem({
             {root && (
               <Link
                 href={digHref(root.id, conceptId)}
+                onClick={() => sfx.dig()}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand-soft px-3.5 py-2 text-sm font-medium text-brand-deep transition hover:bg-brand hover:text-surface focus-visible:outline-2 focus-visible:outline-brand"
               >
                 ↓ 뿌리 개념 ‘{root.title}’로 내려가기

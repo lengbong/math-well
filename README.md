@@ -21,15 +21,14 @@ AI 튜터: 사이트의 **내 기록 → AI 튜터 설정**에 Anthropic API 키
 
 주소: **https://lengbong.github.io/math-well/** (예: `.../math-well/map/`, `.../math-well/concept/e6-ratio/`)
 
-korean_history처럼 브랜치에 올린 정적 파일을 그대로 보여 주는 방식입니다. 빌드 결과(`out/`)만 `gh-pages` 브랜치에 올립니다.
+`main` 브랜치 하나만 씁니다. `main`에 올리면 `.github/workflows/deploy.yml`(원본: `docs/deploy-workflow.yml`)이 검사(타입·린트·콘텐츠·테스트)를 통과한 뒤 정적 사이트(`out/`)를 만들어 GitHub Pages에 바로 배포합니다. 빌드 결과를 담는 브랜치(`gh-pages`)는 쓰지 않습니다.
 
-```bash
-./scripts/publish-pages.sh
-```
+처음 한 번만:
 
-처음 한 번만: 저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `gh-pages` / `(root)` → Save**.
+1. 저장소 **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. `docs/deploy-workflow.yml`의 내용을 `.github/workflows/deploy.yml`로 넣습니다(GitHub 웹: Add file → Create new file).
 
-자동 배포: `docs/deploy-workflow.yml`을 `.github/workflows/deploy.yml`로 넣으면, `main`에 올릴 때마다 검사(타입·린트·콘텐츠·테스트)를 통과한 뒤 같은 스크립트로 배포합니다. Pages 설정은 그대로 둡니다.
+손으로 다시 배포하려면 저장소 **Actions → Deploy to GitHub Pages → Run workflow**.
 
 ## 검사
 
