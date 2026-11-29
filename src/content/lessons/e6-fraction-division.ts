@@ -1,12 +1,18 @@
 /**
  * 초6 분수의 나눗셈 ②: (분수)÷(분수) — 몇 번 들어가는지 세기, 통분해서 분자끼리 나누기.
  * 위젯: FractionMeasurer(나누는 분수만큼씩 덜어 내기)
+ * 레슨 내내 한 그림: "주황 막대(나누어지는 양)를 파란 컵(나누는 수)으로 몇 번 덜어 낼 수 있나".
+ * 색: 나누어지는 수 = 주황(strand-number), 나누는 수 = 파랑(strand-function). 수식에서도 같은 색으로 칠한다.
  */
 import type { Lesson } from "@/content/types";
 import type { FractionMeasurerState } from "@/widgets/FractionMeasurer";
 
 const meas = (s: unknown): FractionMeasurerState | null =>
   s && typeof s === "object" && "copies" in s && "exact" in s ? (s as FractionMeasurerState) : null;
+
+// 위젯 색 토큰과 같은 색(globals.css의 --color-strand-number / --color-strand-function)
+const O = (t: string) => `\\textcolor{#d97706}{${t}}`;
+const B = (t: string) => `\\textcolor{#2563eb}{${t}}`;
 
 const lesson: Lesson = {
   conceptId: "e6-fraction-division",
@@ -17,8 +23,8 @@ const lesson: Lesson = {
 
 이번 나눗셈은 '몇 명이 나누나'가 아니라 **'몇 번 들어가나'**를 묻고 있어요. $\\frac{3}{4} \\div \\frac{1}{8}$의 몫은 $\\frac{3}{4}$보다 클까요, 작을까요?
 
-아래에서 덜어 낸 횟수를 하나씩 늘려 보세요.`,
-    widget: { widget: "FractionMeasurer", params: { a: 3, b: 4, c: 1, d: 8, lock: ["a", "b", "c", "d"] } },
+아래 **주황 막대**가 주스, 위의 **파란 칸** 하나가 컵 하나예요. 덜어 낸 횟수를 하나씩 늘려 보세요.`,
+    widget: { widget: "FractionMeasurer", params: { a: 3, b: 4, c: 1, d: 8, name: "주스", lock: ["a", "b", "c", "d"] } },
   },
 
   steps: [
@@ -27,16 +33,16 @@ const lesson: Lesson = {
       title: "몇 번 들어갈까: 분모가 같을 때",
       blocks: [
         {
-          type: "text",
-          md: "$\\frac{6}{7}$ L를 $\\frac{2}{7}$ L 컵으로 덜어 내요. $\\frac{1}{7}$ L짜리 조각으로 보면 6조각 안에 2조각이 몇 번 들어가는지 세는 거예요.",
-        },
-        {
           type: "widget",
           widget: "FractionMeasurer",
           params: { a: 6, b: 7, c: 2, d: 7, lock: ["b", "d"] },
-          caption: "몇 번 덜어 내면 딱 맞나요? 분자를 바꿔 보며 몫과 분자 사이의 관계를 찾아보세요.",
+          caption: "물 6/7 L를 2/7 L 컵으로 덜어 내요. '덜어 낸 횟수'를 올려 보세요. 몇 번에 딱 맞나요?",
         },
-        { type: "math", tex: "\\frac{6}{7} \\div \\frac{2}{7} = 6 \\div 2 = 3" },
+        {
+          type: "text",
+          md: "아래 눈금 한 칸이 $\\frac{1}{7}$ L예요. **주황 막대**는 6칸, **파란 컵**은 2칸이에요. 그래서 '6칸 안에 2칸이 몇 번 들어가나', 곧 $6 \\div 2 = 3$번이에요. 분자를 바꿔 다른 수로도 확인해 보세요.",
+        },
+        { type: "math", tex: `${O("\\frac{6}{7}")} \\div ${B("\\frac{2}{7}")} = ${O("6")} \\div ${B("2")} = 3` },
         {
           type: "check",
           question: {
@@ -59,20 +65,20 @@ const lesson: Lesson = {
       title: "딱 맞지 않을 때: 몫이 분수",
       blocks: [
         {
-          type: "text",
-          md: "$\\frac{3}{5}$ L를 $\\frac{2}{5}$ L 컵으로 덜어 내면, 한 번 덜고 나서 $\\frac{1}{5}$ L가 남아요. 두 번째 컵은 가득 차지 않아요.",
-        },
-        {
           type: "widget",
           widget: "FractionMeasurer",
           params: { a: 3, b: 5, c: 2, d: 5, lock: ["b", "d"] },
-          caption: "2번까지 덜어 내 보세요. 마지막 컵은 얼마나 찼나요?",
+          caption: "물 3/5 L를 2/5 L 컵으로 덜어 내요. 2번까지 덜어 내 보세요. 마지막 컵은 얼마나 찼나요?",
+        },
+        {
+          type: "text",
+          md: "한 번 덜고 나면 $\\frac{1}{5}$ L(눈금 1칸)가 남아요. 두 번째 **파란 컵**은 가득 차지 않고, 빨간 점선만큼 비어요.",
         },
         {
           type: "text",
           md: "두 번째 컵은 **절반**만 찼어요. 그래서 $\\frac{2}{5}$는 $\\frac{3}{5}$ 안에 $1\\frac{1}{2}$번 들어가요.",
         },
-        { type: "math", tex: "\\frac{3}{5} \\div \\frac{2}{5} = 3 \\div 2 = \\frac{3}{2} = 1\\frac{1}{2}" },
+        { type: "math", tex: `${O("\\frac{3}{5}")} \\div ${B("\\frac{2}{5}")} = ${O("3")} \\div ${B("2")} = 1\\frac{1}{2}` },
         {
           type: "check",
           question: {
@@ -95,16 +101,16 @@ const lesson: Lesson = {
       title: "분모가 다를 때: 통분해서 나누기",
       blocks: [
         {
-          type: "text",
-          md: "도입의 $\\frac{3}{4} \\div \\frac{1}{8}$은 분모가 달라요. '같은 크기 조각으로 보기'를 켜 보세요. $\\frac{3}{4} = \\frac{6}{8}$이라 6조각 안에 1조각이 6번 들어가요.",
-        },
-        {
           type: "widget",
           widget: "FractionMeasurer",
-          params: { a: 3, b: 4, c: 1, d: 8, common: true },
-          caption: "나누는 수를 1/4, 1/6로 바꿔 보세요. 같은 크기 조각의 수로 몫을 짐작할 수 있나요?",
+          params: { a: 3, b: 4, c: 1, d: 8, common: true, name: "주스" },
+          caption: "도입의 주스 3/4 L와 1/8 L 컵이에요. 점선은 같은 크기 조각(1/8)이에요. '덜어 낸 횟수'를 올려 파란 컵을 꺼내 보세요. 주황 막대는 몇 조각, 파란 컵은 몇 조각인가요? 나누는 수를 1/4, 1/6로도 바꿔 보세요.",
         },
-        { type: "math", tex: "\\begin{aligned} \\frac{2}{3} \\div \\frac{1}{4} &= \\frac{8}{12} \\div \\frac{3}{12} \\\\ &= 8 \\div 3 = \\frac{8}{3} = 2\\frac{2}{3} \\end{aligned}" },
+        {
+          type: "text",
+          md: "분모가 다르면 조각 크기가 달라서 바로 셀 수 없어요. 그래서 **같은 크기 조각**(점선)으로 다시 잘라요. 이것이 **통분**이에요. $\\frac{3}{4} = \\frac{6}{8}$이라 **주황 막대**는 6조각, **파란 컵**은 1조각이니 6번 들어가요.",
+        },
+        { type: "math", tex: `${O("\\frac{3}{4}")} \\div ${B("\\frac{1}{8}")} = ${O("\\frac{6}{8}")} \\div ${B("\\frac{1}{8}")} = ${O("6")} \\div ${B("1")} = 6` },
         {
           type: "check",
           question: {
@@ -128,16 +134,16 @@ const lesson: Lesson = {
       title: "(자연수) ÷ (분수)",
       blocks: [
         {
-          type: "text",
-          md: "물 2 L를 $\\frac{2}{5}$ L짜리 컵으로 덜어 내면 몇 번일까요? 자연수 2도 $\\frac{10}{5}$로 바꾸면 똑같이 할 수 있어요.",
-        },
-        {
           type: "widget",
           widget: "FractionMeasurer",
           params: { a: 2, b: 1, c: 2, d: 5, lock: ["b"] },
-          caption: "몇 번 덜어 내면 2 L가 되나요? 몫이 나누어지는 수 2보다 큰가요, 작은가요?",
+          caption: "물 2 L를 2/5 L 컵으로 덜어 내요. 몇 번 덜어 내면 딱 맞나요? 몫이 2보다 큰가요, 작은가요?",
         },
-        { type: "math", tex: "2 \\div \\frac{2}{5} = \\frac{10}{5} \\div \\frac{2}{5} = 10 \\div 2 = 5" },
+        {
+          type: "text",
+          md: "눈금 한 칸이 $\\frac{1}{5}$ L라서 **주황 막대** 2 L는 10칸, 곧 $\\frac{10}{5}$ L예요. 자연수도 이렇게 분수로 바꾸면 앞에서와 똑같이 셀 수 있어요.",
+        },
+        { type: "math", tex: `${O("2")} \\div ${B("\\frac{2}{5}")} = ${O("\\frac{10}{5}")} \\div ${B("\\frac{2}{5}")} = 5` },
         {
           type: "check",
           question: {
@@ -160,16 +166,16 @@ const lesson: Lesson = {
       title: "대분수가 있는 나눗셈",
       blocks: [
         {
-          type: "text",
-          md: "$1\\frac{1}{2} \\div \\frac{3}{4}$은 먼저 대분수를 가분수로 바꿔요. $1\\frac{1}{2} = \\frac{3}{2}$이고, 통분하면 $\\frac{6}{4} \\div \\frac{3}{4}$이에요.",
-        },
-        {
           type: "widget",
           widget: "FractionMeasurer",
           params: { a: 3, b: 2, c: 3, d: 4, common: true },
-          caption: "같은 크기 조각으로 보면 몇 조각 안에 몇 조각이 들어가나요?",
+          caption: "물 1과 2분의 1 L를 3/4 L 컵으로 덜어 내요. 같은 크기 조각(점선)으로 보면 몇 조각 안에 몇 조각이 들어가나요?",
         },
-        { type: "math", tex: "1\\frac{1}{2} \\div \\frac{3}{4} = \\frac{6}{4} \\div \\frac{3}{4} = 6 \\div 3 = 2" },
+        {
+          type: "text",
+          md: "대분수 $1\\frac{1}{2}$은 먼저 가분수 $\\frac{3}{2}$로 바꿔요. 점선(1/4 조각)으로 세면 **주황 막대**는 6조각, **파란 컵**은 3조각이에요.",
+        },
+        { type: "math", tex: `${O("1\\frac{1}{2}")} \\div ${B("\\frac{3}{4}")} = ${O("\\frac{6}{4}")} \\div ${B("\\frac{3}{4}")} = 2` },
         {
           type: "check",
           question: {

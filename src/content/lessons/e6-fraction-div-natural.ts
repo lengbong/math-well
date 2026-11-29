@@ -1,12 +1,17 @@
 /**
  * 초6 분수의 나눗셈 ①: (자연수)÷(자연수)의 몫을 분수로, (분수)÷(자연수).
  * 위젯: FractionSharer(똑같이 나누기, 모자라면 더 잘게 자르기), FractionAreaGrid(÷n = ×1/n)
+ * 레슨 내내 한 그림: "피자 막대를 사람 수만큼 똑같이 나누기 — 모자라면 한 조각을 더 잘게 자른다".
+ * 색: 1번 사람 몫 = 주황(strand-number), 2번 사람 = 파랑(strand-function). 수식에서도 같은 색으로 칠한다.
  */
 import type { Lesson } from "@/content/types";
 import type { FractionSharerState } from "@/widgets/FractionSharer";
 
 const share = (s: unknown): FractionSharerState | null =>
   s && typeof s === "object" && "shareable" in s && "pieces" in s ? (s as FractionSharerState) : null;
+
+// 위젯 색 토큰과 같은 색(globals.css의 --color-strand-number)
+const O = (t: string) => `\\textcolor{#d97706}{${t}}`;
 
 const lesson: Lesson = {
   conceptId: "e6-fraction-div-natural",
@@ -27,16 +32,16 @@ const lesson: Lesson = {
       title: "(자연수) ÷ (자연수)의 몫을 분수로",
       blocks: [
         {
-          type: "text",
-          md: "피자 한 판을 4조각으로 자르면 한 조각은 $\\frac{1}{4}$판이에요. 3판이면 $\\frac{1}{4}$판짜리 조각이 12개가 되고, 4명이 3조각씩 가져가요.",
-        },
-        {
           type: "widget",
           widget: "FractionSharer",
           params: { a: 3, b: 1, n: 4, k: 1, lock: ["b"] },
-          caption: "자르는 수를 바꿔 4명이 똑같이 나누어 보세요. 사람 수와 피자 수도 바꿔 보세요. 한 사람 몫은 어떤 분수가 되나요?",
+          caption: "'한 조각을 몇 개로 자를까'를 하나씩 올려 보세요. 몇에서 4명이 똑같이 나눌 수 있게 되나요? 1번 사람(주황)은 몇 조각을 받나요?",
         },
-        { type: "math", tex: "1 \\div 4 = \\frac{1}{4} \\qquad 3 \\div 4 = \\frac{1}{4} \\times 3 = \\frac{3}{4}" },
+        {
+          type: "text",
+          md: "한 판을 **4조각**으로 자르면 한 조각은 $\\frac{1}{4}$판이에요(분모 4 = 한 판을 4조각으로 나눔). 3판이면 조각이 12개라서 4명이 **3조각씩** 가져가요. 1번 사람의 **주황 조각 3개**가 바로 $\\frac{3}{4}$판이에요.",
+        },
+        { type: "math", tex: `1 \\div 4 = \\frac{1}{4} \\qquad 3 \\div 4 = ${O("\\frac{3}{4}")}` },
         {
           type: "check",
           question: {
@@ -50,7 +55,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "(자연수) ÷ (자연수)의 몫은 **나누어지는 수를 분자, 나누는 수를 분모**로 하는 분수로 나타낼 수 있어요. $\\blacktriangle \\div \\bullet = \\frac{\\blacktriangle}{\\bullet}$",
+          md: "(자연수) ÷ (자연수)의 몫은 **나누어지는 수를 분자, 나누는 수를 분모**로 하는 분수로 나타낼 수 있어요. $\\blacktriangle \\div \\bullet = \\frac{\\blacktriangle}{\\bullet}$\n위젯에서 '사람 수'와 '분자'(피자 판 수)를 바꿔 다른 수로도 확인해 보세요.",
         },
       ],
     },
@@ -59,16 +64,16 @@ const lesson: Lesson = {
       title: "분자가 나누어떨어질 때",
       blocks: [
         {
-          type: "text",
-          md: "$\\frac{4}{5}$판을 2명이 나누어요. $\\frac{1}{5}$판짜리 조각이 4개 있으니 한 사람이 2개씩, 곧 $\\frac{2}{5}$판이에요.",
-        },
-        {
           type: "widget",
           widget: "FractionSharer",
           params: { a: 4, b: 5, n: 2, k: 1 },
-          caption: "조각을 더 자르지 않아도 나뉘나요? 분자와 사람 수를 바꿔 보세요. 언제 자르지 않아도 될까요?",
+          caption: "피자 4/5판을 2명이 나누어요. 조각을 더 자르지 않아도 나뉘나요? 분자와 사람 수를 바꿔 보며, 언제 자르지 않아도 되는지 찾아보세요.",
         },
-        { type: "math", tex: "\\frac{4}{5} \\div 2 = \\frac{4 \\div 2}{5} = \\frac{2}{5}" },
+        {
+          type: "text",
+          md: "$\\frac{1}{5}$판짜리 조각이 4개 있으니 **주황**(1번)과 **파랑**(2번)이 2개씩 가져가요. 조각 크기는 그대로 $\\frac{1}{5}$판, 조각 수만 $4 \\div 2 = 2$개로 나눴어요.",
+        },
+        { type: "math", tex: `\\frac{4}{5} \\div 2 = \\frac{4 \\div 2}{5} = ${O("\\frac{2}{5}")}` },
         {
           type: "check",
           question: {
@@ -91,14 +96,14 @@ const lesson: Lesson = {
       title: "분자가 나누어떨어지지 않을 때",
       blocks: [
         {
-          type: "text",
-          md: "$\\frac{3}{4}$판을 2명이 나누면요? 조각 3개는 둘이 똑같이 나눌 수 없어요. 이럴 때는 **한 조각을 더 잘게** 자르면 돼요.",
-        },
-        {
           type: "widget",
           widget: "FractionSharer",
           params: { a: 3, b: 4, n: 2, k: 1, lock: ["a", "b", "n"] },
-          caption: "한 조각을 몇 개로 자르면 둘이 똑같이 나눌 수 있나요? 되는 수가 하나뿐일까요?",
+          caption: "피자 3/4판을 2명이 나누어요. 빨간 점선은 남는 조각이에요. 한 조각을 몇 개로 자르면 남는 조각이 없어지나요?",
+        },
+        {
+          type: "text",
+          md: "조각 3개는 둘이 똑같이 나눌 수 없어요. 이럴 때는 **한 조각을 더 잘게** 자르면 돼요. 피자의 양은 그대로이고 조각만 작아져요.",
         },
         {
           type: "text",
@@ -128,14 +133,14 @@ const lesson: Lesson = {
       title: "÷(자연수)를 ×(단위분수)로",
       blocks: [
         {
-          type: "text",
-          md: "$\\frac{3}{4}$판을 2명이 나누는 것은 $\\frac{3}{4}$판의 **절반**, 곧 $\\frac{3}{4}$의 $\\frac{1}{2}$을 구하는 것과 같아요. 넓이판으로 보면 이렇게 돼요.",
-        },
-        {
           type: "widget",
           widget: "FractionAreaGrid",
           params: { a: 3, b: 4, c: 1, d: 2, lock: ["a", "b", "c"] },
-          caption: "세로 분모를 3, 4, 5로 바꿔 보세요. '÷3', '÷4', '÷5'와 같은 결과가 나오나요?",
+          caption: "피자 한 판을 네모로 그렸어요. '세로 분모'는 몇 명이 나누는지예요. 2, 3, 4, 5로 바꾸며 진한 보라 칸 수와 전체 칸 수를 세어 보세요.",
+        },
+        {
+          type: "text",
+          md: "왼쪽 **세로 기둥 3개**(아래 주황 글씨 '가로 3/4')가 피자 $\\frac{3}{4}$판이에요. 2명이 나누려고 가로로 **2줄**로 자르면, 그 기둥들의 아래 줄 **진한 보라** 3칸이 한 사람 몫이에요. 한 판이 $4 \\times 2 = 8$칸이 되었고 보라는 3칸이니 $\\frac{3}{8}$판이에요.\n'2명이 똑같이 나눈 한 몫'은 '$\\frac{3}{4}$판의 **절반**($\\frac{1}{2}$)'과 같은 말이에요.",
         },
         { type: "math", tex: "\\frac{3}{4} \\div 2 = \\frac{3}{4} \\times \\frac{1}{2} = \\frac{3}{4 \\times 2} = \\frac{3}{8}" },
         {
@@ -152,7 +157,7 @@ const lesson: Lesson = {
           type: "callout",
           tone: "idea",
           title: "(분수) ÷ (자연수)",
-          md: "$\\div \\bullet$는 $\\times \\frac{1}{\\bullet}$과 같아요. 그래서 (분수) ÷ (자연수)는 **분모에 자연수를 곱한** 분수가 돼요.",
+          md: "$\\div \\bullet$는 $\\times \\frac{1}{\\bullet}$과 같아요($\\frac{1}{\\bullet}$처럼 분자가 1인 분수를 **단위분수**라고 해요). 그래서 (분수) ÷ (자연수)는 **분모에 자연수를 곱한** 분수가 돼요: 조각이 그만큼 잘게 잘리니까요.",
         },
         {
           type: "callout",
@@ -166,14 +171,14 @@ const lesson: Lesson = {
       title: "(대분수) ÷ (자연수)",
       blocks: [
         {
-          type: "text",
-          md: "$2\\frac{1}{4}$판을 3명이 나누어요. 대분수는 먼저 **가분수로 바꿔요**. $2\\frac{1}{4} = \\frac{9}{4}$이니 $\\frac{1}{4}$판짜리 조각이 9개예요.",
-        },
-        {
           type: "widget",
           widget: "FractionSharer",
           params: { a: 9, b: 4, n: 3, k: 1, lock: ["a", "b"] },
-          caption: "9조각을 3명이 나누면 한 사람에게 몇 조각씩 가나요?",
+          caption: "피자 2와 4분의 1판을 3명이 나누어요. 모두 몇 조각이고, 한 사람에게 몇 조각씩 가나요?",
+        },
+        {
+          type: "text",
+          md: "막대를 보면 $\\frac{1}{4}$판짜리 조각이 $4 + 4 + 1 = 9$개예요. 그래서 $2\\frac{1}{4} = \\frac{9}{4}$, 이렇게 대분수를 **가분수로 바꾸면** 조각 수가 분자에 바로 보여요. 9조각을 3명이 나누면 3조각씩이에요.",
         },
         { type: "math", tex: "2\\frac{1}{4} \\div 3 = \\frac{9}{4} \\div 3 = \\frac{9 \\div 3}{4} = \\frac{3}{4}" },
         {
@@ -291,6 +296,33 @@ const lesson: Lesson = {
             {
               type: "text",
               md: "그건 다음 개념의 이야기예요. 미리 살짝 보면, 1보다 작은 분수로 나누면 몫이 **더 커져요**. '2 L를 $\\frac{1}{2}$ L씩 나누면 몇 컵?'의 답은 4컵이거든요. 나눗셈이 '몇 번 들어가나'를 세는 뜻도 있기 때문이에요.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "why-where-use",
+      question: "이걸 왜 배워요? 어디에 써요?",
+      answer: [
+        {
+          type: "text",
+          md: "무언가를 **똑같이 나눌 때**마다 써요. 4인분 요리법에 설탕이 $\\frac{3}{4}$컵이면, 1인분에는 $\\frac{3}{4} \\div 4 = \\frac{3}{16}$컵이 들어요. 끈 $2\\frac{2}{3}$ m를 4명이 나누거나, 피자 3판을 4명이 나눌 때도 마찬가지예요.",
+        },
+        {
+          type: "callout",
+          tone: "story",
+          md: "곧 배울 **비와 비율**에서도 '3 ÷ 4 = $\\frac{3}{4}$'처럼 몫을 분수로 나타내는 일을 아주 많이 해요.",
+        },
+      ],
+      children: [
+        {
+          id: "why-not-decimal",
+          question: "소수로 나타내면 안 돼요?",
+          answer: [
+            {
+              type: "text",
+              md: "$3 \\div 4 = 0.75$처럼 소수로 딱 떨어질 때도 있어요. 하지만 $1 \\div 3$은 소수로 쓰면 $0.333\\cdots$처럼 끝나지 않아요. 분수로 쓰면 $\\frac{1}{3}$로 **정확하게** 쓸 수 있어요.",
             },
           ],
         },
