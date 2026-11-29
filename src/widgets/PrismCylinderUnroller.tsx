@@ -34,7 +34,7 @@ import {
   withDefaults,
   type Vec2,
 } from "@/widgets/kit";
-import { ConvexMesh, OrbitPad, PainterMesh, prismMesh, toCam, type PFace, type V3, type View3 } from "@/widgets/PolyhedronTurntable";
+import { ConvexMesh, OrbitPad, PainterMesh, newell, prismMesh, toCam, type PFace, type V3, type View3 } from "@/widgets/PolyhedronTurntable";
 
 export const meta: WidgetMeta = {
   title: "기둥 펼치고 쌓기",
@@ -322,24 +322,34 @@ export default function PrismCylinderUnroller({ params, onState }: WidgetProps<P
           />
         )}
         <PainterMesh faces={faces} view={view} scale={scale} offset={offset} />
-        {mode === "net" && <PerimeterLine pts={[...faces.slice(0, B.length).map((f) => f.pts[0]), faces[B.length - 1].pts[1]]} view={view} scale={scale} offset={offset} />}
+        {mode === "net" && <PerimeterLine sides={faces.slice(0, B.length)} view={view} scale={scale} offset={offset} />}
         {mode === "net" && unfold > 0.97 && <NetLabels B={B} h={h} base={base} a={a} b={b} r={r} view={view} scale={scale} offset={offset} />}
       </Stage>
     </WidgetFrame>
   );
 }
 
-/** 옆면 띠의 아래 변 = 밑면의 둘레(파란 선) */
-function PerimeterLine({ pts, view, scale, offset }: { pts: V3[]; view: View3; scale: number; offset: Vec2 }) {
+/** 옆면 띠의 아래 변 = 밑면의 둘레(파란 선). 안쪽 면이 보이는(뒤쪽) 옆면의 아래 변은 가려지므로 점선으로 그린다. */
+function PerimeterLine({ sides, view, scale, offset }: { sides: PFace[]; view: View3; scale: number; offset: Vec2 }) {
   const s = useStage();
-  const d = pts
-    .map((q, i) => {
-      const c = toCam(q, view);
-      const [x, y] = s.toSvg([offset[0] + c[0] * scale, offset[1] + c[1] * scale]);
-      return `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`;
-    })
-    .join("");
-  return <path d={d} className="fill-none stroke-strand-function" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" pointerEvents="none" />;
+  const sv = (q: V3) => {
+    const c = toCam(q, view);
+    const [x, y] = s.toSvg([offset[0] + c[0] * scale, offset[1] + c[1] * scale]);
+    return `${x.toFixed(2)} ${y.toFixed(2)}`;
+  };
+  let solid = "", dashed = "";
+  for (const f of sides) {
+    const n = newell(f.pts.map((q) => toCam(q, view)));
+    const seg = `M${sv(f.pts[0])}L${sv(f.pts[1])}`;
+    if (n[2] >= -1e-9) solid += seg;
+    else dashed += seg;
+  }
+  return (
+    <g pointerEvents="none" className="fill-none stroke-strand-function" strokeLinecap="round">
+      {dashed && <path d={dashed} strokeWidth={2} strokeDasharray="5 4" opacity={0.8} />}
+      {solid && <path d={solid} strokeWidth={3.5} />}
+    </g>
+  );
 }
 
 /** 다 펼쳤을 때 치수 레이블 */

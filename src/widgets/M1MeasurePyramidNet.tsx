@@ -97,10 +97,7 @@ export default function M1MeasurePyramidNet({ params, onState }: WidgetProps<Par
     setA0(v);
     if (s <= v / 2) setS0(Math.floor(v / 2) + 1);
   };
-  const setS = (v: number) => {
-    if (v <= a / 2) return;
-    setS0(v);
-  };
+  const setS = (v: number) => setS0(Math.max(v, Math.floor(a / 2) + 1));
 
   const baseArea = a * a;
   const faceArea = (a * s) / 2;
@@ -124,10 +121,10 @@ export default function M1MeasurePyramidNet({ params, onState }: WidgetProps<Par
       hint="펼치기를 끌어 보세요. 그림을 좌우로 끌면 돌아가요"
       readout={
         <>
-          <Readout label="주황 밑면 (1개)" tone="number">
+          <Readout label="주황 밑면 (1장)" tone="number">
             <Tex>{`${a} \\times ${a} = ${baseArea}${u2}`}</Tex>
           </Readout>
-          <Readout label="초록 옆면 (4개)" tone="geometry">
+          <Readout label="초록 옆면 (4장)" tone="geometry">
             <Tex>{`\\tfrac{1}{2} \\times ${a} \\times ${s} \\times 4 = ${fmtNum(lateral)}${u2}`}</Tex>
           </Readout>
           <Readout label="겉넓이 = 밑넓이 + 옆넓이" tone="brand" emphasis>
