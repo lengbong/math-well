@@ -1,11 +1,15 @@
 /**
  * 삼각형의 합동 조건(중1 기본 도형).
- * 위젯: TriangleDeterminer(조건을 주고 꼭짓점 A를 끌어 몇 개의 삼각형이 생기는지 찾기)
+ * 한 가지 그림을 끝까지 쓴다: 합동 = 완전히 포개기(M1FigOverlay), 합동 조건 = "꼭짓점 A가 놓일 자리가 몇 군데인가"(TriangleDeterminer).
+ * 자리가 딱 하나면 삼각형이 하나로 정해지고, 그 조건이 같은 두 삼각형은 포개어진다.
+ * 색: 대응변 AB·DE 청록, BC·EF 주황, CA·FD 초록(M1FigOverlay).
  */
 import type { Lesson } from "@/content/types";
 import type { TriangleDeterminerState } from "@/widgets/TriangleDeterminer";
+import type { M1FigOverlayState } from "@/widgets/M1FigOverlay";
 
 const tri = (s: unknown): TriangleDeterminerState | null => (s && typeof s === "object" && "solutions" in s ? (s as TriangleDeterminerState) : null);
+const overlay = (s: unknown): M1FigOverlayState | null => (s && typeof s === "object" && "fitted" in s ? (s as M1FigOverlayState) : null);
 
 const lesson: Lesson = {
   conceptId: "m1-triangle-congruence",
@@ -24,14 +28,16 @@ const lesson: Lesson = {
       title: "합동: 완전히 포개어지는 도형",
       blocks: [
         {
-          type: "text",
-          md: `한 도형을 옮기거나 뒤집어서 다른 도형에 완전히 포갤 수 있을 때, 두 도형을 서로 **합동**이라고 해요. $\\triangle ABC$와 $\\triangle DEF$가 합동이면 $\\triangle ABC \\equiv \\triangle DEF$로 나타내요.
-
-포개어지는 꼭짓점끼리를 **대응점**, 변끼리를 **대응변**, 각끼리를 **대응각**이라고 해요. 기호로 쓸 때는 대응점을 같은 순서로 써요.`,
+          type: "widget",
+          widget: "M1FigOverlay",
+          params: { at: [4.5, 1], rot: 120 },
+          caption: "오른쪽 삼각형을 끌어 옮기고, 버튼으로 돌려서 왼쪽 삼각형에 딱 겹쳐 보세요. 같은 색 변끼리 만나야 해요.",
         },
         {
-          type: "math",
-          tex: "\\begin{gathered} \\triangle ABC \\equiv \\triangle DEF \\;\\Longrightarrow \\\\ \\overline{AB} = \\overline{DE},\\ \\overline{BC} = \\overline{EF},\\ \\overline{CA} = \\overline{FD} \\\\ \\angle A = \\angle D,\\ \\angle B = \\angle E,\\ \\angle C = \\angle F \\end{gathered}",
+          type: "text",
+          md: `방금처럼 한 도형을 **옮기고, 돌리고, 뒤집어서** 다른 도형에 빈틈없이 딱 포갤 수 있으면, 두 도형을 서로 **합동**이라고 해요. 기호로는 $\\triangle ABC \\equiv \\triangle DEF$처럼 써요.
+
+포개었을 때 겹친 짝에도 이름이 있어요. 겹친 꼭짓점끼리(A와 D)는 **대응점**, 같은 색으로 겹친 변끼리(청록 AB와 청록 DE)는 **대응변**, 겹친 각끼리는 **대응각**이에요. 기호로 쓸 때는 대응점을 **같은 순서**로 써요. A↔D, B↔E, C↔F니까 $\\triangle ABC \\equiv \\triangle DEF$예요.`,
         },
         {
           type: "check",
@@ -45,9 +51,27 @@ const lesson: Lesson = {
           },
         },
         {
+          type: "text",
+          md: "포개어진 짝은 크기가 같아요. $\\triangle ABC \\equiv \\triangle DEF$이면 이렇게 여섯 쌍이 같아요.",
+        },
+        { type: "math", tex: "\\overline{AB} = \\overline{DE},\\ \\overline{BC} = \\overline{EF},\\ \\overline{CA} = \\overline{FD}" },
+        { type: "math", tex: "\\angle A = \\angle D,\\ \\angle B = \\angle E,\\ \\angle C = \\angle F" },
+        {
+          type: "check",
+          question: {
+            kind: "puzzle",
+            prompt: "이번 삼각형은 돌리기만 해서는 안 포개져요. 옮기고, 돌리고, **뒤집어서** 왼쪽 삼각형 ABC에 완전히 포개 보세요.",
+            widget: "M1FigOverlay",
+            params: { at: [4.5, 1], rot: 60, flip: true },
+            goal: (s) => !!overlay(s)?.fitted,
+            hints: ["같은 색 변끼리 겹쳐야 해요. 지금은 색의 차례(청록 → 주황 → 초록)가 왼쪽과 반대 방향으로 돌아요.", "'뒤집기'를 한 번 누른 뒤, 청록 변 DE가 청록 변 AB와 같은 방향이 될 때까지 돌리고 옮겨요."],
+            explain: "뒤집으면 색의 차례가 왼쪽과 같은 방향이 되고, 돌려서 방향을 맞춘 뒤 옮기면 완전히 포개져요. 뒤집어서 포개지는 두 도형도 합동이에요.",
+          },
+        },
+        {
           type: "callout",
           tone: "idea",
-          md: "합동인 두 도형은 **대응변의 길이가 같고, 대응각의 크기가 같아요.** 그런데 이 여섯 가지를 다 확인해야 할까요? 다음 단계부터 찾아봐요.",
+          md: "합동인 두 도형은 **대응변의 길이가 같고, 대응각의 크기가 같아요.** 그런데 두 삼각형을 늘 오려서 포개 볼 수는 없어요. 여섯 가지를 다 재지 않고, **몇 가지만** 확인해도 포개어진다고 말할 수 있을까요? 다음 단계부터 찾아봐요.",
         },
       ],
     },
@@ -56,14 +80,16 @@ const lesson: Lesson = {
       title: "세 변이 같으면 (SSS)",
       blocks: [
         {
-          type: "text",
-          md: "세 변의 길이만 정해 주었어요. 꼭짓점 A를 끌어 삼각형을 완성하고, 'A가 놓일 수 있는 자리 보기'를 켜 보세요. A가 갈 수 있는 곳은 몇 군데인가요?",
-        },
-        {
           type: "widget",
           widget: "TriangleDeterminer",
           params: { mode: "SSS", a: 5.5, b: 4, c: 3 },
-          caption: "B에서 c만큼 떨어진 점들(원)과 C에서 b만큼 떨어진 점들(원)이 만나는 곳을 보세요.",
+          caption: "막대 세 개로 삼각형 틀을 만들어요. 꼭짓점 A를 끌어 맞춰 보고, 'A가 놓일 수 있는 자리 보기'를 켜 보세요. A가 갈 수 있는 곳은 BC 위쪽에 몇 군데인가요?",
+        },
+        {
+          type: "text",
+          md: `이제부터 쓸 생각은 하나예요. **꼭짓점 A가 놓일 수 있는 자리가 딱 한 군데뿐이면, 삼각형은 하나로 정해져요.** 같은 조건으로 만든 삼각형은 모두 그 하나와 같으니 서로 포개어지겠죠.
+
+위에서는 세 변의 길이만 정해 주었어요. 바닥 BC는 고정이에요. A가 B에서 c만큼 떨어지려면 B를 중심으로 한 원 위에, C에서 b만큼 떨어지려면 C를 중심으로 한 원 위에 있어야 해요. 두 원이 BC 위쪽에서 만나는 곳은 한 군데뿐이에요.`,
         },
         {
           type: "check",
@@ -89,14 +115,16 @@ const lesson: Lesson = {
       title: "두 변과 끼인각이 같으면 (SAS)",
       blocks: [
         {
-          type: "text",
-          md: "이번에는 두 변 a, c와 그 사이에 **끼인각** $\\angle B$를 정해 주었어요. 끼인각은 두 변 사이에 있는 각이에요. A를 끌어 조건을 맞춰 보세요.",
-        },
-        {
           type: "widget",
           widget: "TriangleDeterminer",
           params: { mode: "SAS", a: 5.5, c: 3.5, B: 50 },
-          caption: "∠B가 정해지면 A는 어느 선 위에 있어야 할까요? 그 선 위에서 B와 c만큼 떨어진 점은 몇 개인가요?",
+          caption: "이번엔 두 변 a, c와 ∠B를 정했어요. A를 끌어 맞춰 보세요. ∠B가 정해지면 A는 어느 선 위에 있어야 할까요? 그 선 위에서 B와 c만큼 떨어진 점은 몇 개인가요?",
+        },
+        {
+          type: "text",
+          md: `∠B가 정해지면 A는 B에서 그 각만큼 벌어진 **반직선 위**에 있어야 해요. 그 반직선 위에서 B와 c만큼 떨어진 점은 **한 군데**뿐이에요. 자리가 하나니 삼각형도 하나예요.
+
+여기서 ∠B는 변 a(BC)와 변 c(AB)가 만나는 꼭짓점의 각, 곧 두 변 사이에 끼어 있는 각이에요. 이런 각을 두 변의 **끼인각**이라고 해요.`,
         },
         {
           type: "check",
@@ -122,14 +150,16 @@ const lesson: Lesson = {
       title: "한 변과 양 끝각이 같으면 (ASA)",
       blocks: [
         {
-          type: "text",
-          md: "변 a와 그 **양 끝각** $\\angle B$, $\\angle C$를 정해 주었어요. B와 C에서 정해진 각으로 반직선을 그으면 A는 어디에 있어야 할까요?",
-        },
-        {
           type: "widget",
           widget: "TriangleDeterminer",
           params: { mode: "ASA", a: 5, B: 55, C: 45, adjust: true },
-          caption: "A를 맞춰 본 뒤 슬라이더로 ∠B와 ∠C를 바꿔 보세요. ∠B + ∠C가 180° 이상이 되면 어떻게 되나요?",
+          caption: "이번엔 변 a와 ∠B, ∠C를 정했어요. A를 맞춰 본 뒤 슬라이더로 ∠B와 ∠C를 바꿔 보세요. ∠B + ∠C가 180° 이상이 되면 어떻게 되나요?",
+        },
+        {
+          type: "text",
+          md: `B에서 ∠B만큼, C에서 ∠C만큼 반직선을 그으면 A는 **두 반직선이 만나는 곳**이어야 해요. 두 반직선은 한 번만 만나니 자리가 **한 군데**뿐이에요.
+
+∠B와 ∠C는 변 BC의 양쪽 끝에 붙은 각이라서 변 BC의 **양 끝각**이라고 해요.`,
         },
         {
           type: "check",
@@ -230,7 +260,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "있어요. 주어진 각과 **마주 보는 변**(위에서 b)이 다른 변(a)보다 길면, 원이 반직선과 B 쪽으로는 만나지 못하고 한 번만 만나서 삼각형이 하나뿐이에요. 위젯에서 b를 6.5나 7로 바꿔 확인해 보세요.",
+              md: "있어요. 주어진 각과 **마주 보는 변**(위에서 b)이 다른 변(a)보다 길면, B가 원 안에 들어가서, 원이 반직선과 한 번만 만나요. 그래서 삼각형이 하나뿐이에요. 위젯에서 b를 6.5나 7로 바꿔 확인해 보세요.",
             },
           ],
           children: [

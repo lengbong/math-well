@@ -1,6 +1,9 @@
 /**
  * 평행선의 성질(중1 기본 도형).
- * 위젯: ParallelTransversal(동위각·엇각), PolygonAngleWalk(삼각형 내각의 합)
+ * 위젯: ParallelTransversal(동위각·엇각), M1FigSlideAngle(각 미끄러뜨리기), PolygonAngleWalk(삼각형 내각의 합)
+ * 한 가지 그림을 끝까지 쓴다: 평행 = "방향이 같아서 미끄러뜨리면 포개지는 두 직선".
+ * 직선 l을 n을 따라 아래로 미끄러뜨리면 각도 그대로 따라 내려와 m의 각(동위각)에 포개진다.
+ * 동위각은 'F 모양', 엇각은 'Z 모양'으로 찾는다.
  *
  * ParallelTransversal의 각 이름: 위 교점에서 a(왼쪽 위) b(오른쪽 위) c(왼쪽 아래) d(오른쪽 아래),
  * 아래 교점에서 e f g h(같은 순서). 동위각 a–e, b–f, c–g, d–h, 엇각 c–f, d–e.
@@ -27,16 +30,19 @@ const lesson: Lesson = {
       title: "동위각과 엇각",
       blocks: [
         {
-          type: "text",
-          md: `서로 다른 두 직선 l, m이 다른 한 직선 n과 만나면 각이 8개 생겨요. 이 중 **같은 위치**에 있는 두 각을 **동위각**이라고 해요. $\\angle a$와 $\\angle e$, $\\angle b$와 $\\angle f$가 동위각이에요.
-
-두 직선 l, m **사이**에서 n을 사이에 두고 **엇갈린 위치**에 있는 두 각은 **엇각**이에요. $\\angle c$와 $\\angle f$, $\\angle d$와 $\\angle e$가 엇각이에요.`,
-        },
-        {
           type: "widget",
           widget: "ParallelTransversal",
           params: { l: 0, m: 15, n: 65 },
-          caption: "각을 하나씩 눌러 보세요. 노란 각의 동위각(초록)과 엇각(파랑)은 어디에 있나요? 엇각이 없는 각도 있나요?",
+          caption: "각을 하나씩 눌러 보세요. 고른 각(주황)의 동위각(초록)과 엇각(청록)은 어디에 있나요? 엇각이 없는 각도 있나요?",
+        },
+        {
+          type: "text",
+          md: `세 직선이 만나 각이 **8개** 생겼어요. 이 각들에 짝 이름을 붙여 볼게요.
+
+- **동위각**: 두 교점에서 **같은 위치**에 있는 두 각이에요. 둘 다 '오른쪽 위'인 $\\angle b$와 $\\angle f$처럼요. 직선 n과 함께 보면 알파벳 **F 모양** 안에 들어 있어요.
+- **엇각**: 두 직선 l, m **사이**에서 n을 사이에 두고 **엇갈린 위치**에 있는 두 각이에요. $\\angle d$와 $\\angle e$처럼 **Z 모양**(또는 거꾸로 된 Z)의 두 구석에 있어요.
+
+위젯에서 각을 고르면 고른 각은 주황, 그 동위각은 초록, 엇각은 청록으로 보여요.`,
         },
         {
           type: "check",
@@ -61,14 +67,16 @@ const lesson: Lesson = {
       title: "평행하면 같아요",
       blocks: [
         {
-          type: "text",
-          md: "이번에는 두 직선 l, m이 평행해요($l \\parallel m$). 가로지르는 직선 n을 마음대로 돌려 보세요. 동위각끼리, 엇각끼리 어떻게 되나요?",
+          type: "widget",
+          widget: "M1FigSlideAngle",
+          params: { l: 0, m: 0, n: 65, lock: ["m"] },
+          caption: "l과 m은 평행해요. 주황 점선 직선(l의 복사본)을 직선 n을 따라 아래로 끝까지 끌어 보세요. 주황 각은 내려가면서 바뀌나요? 아래에 닿으면 어떻게 되나요?",
         },
         {
-          type: "widget",
-          widget: "ParallelTransversal",
-          params: { l: 0, m: 0, n: 60, select: "b", showValues: true, lock: ["l", "m"] },
-          caption: "n을 돌리면 각의 크기는 바뀌어요. 그래도 언제나 같은 것은 무엇인가요?",
+          type: "text",
+          md: `점선 직선은 **방향을 바꾸지 않고** 미끄러지기만 해요. 그래서 n과 이루는 주황 각 $\\angle b$도 크기가 그대로 따라 내려와요.
+
+평행한 두 직선은 방향이 같아요. 그래서 끝까지 내려오면 점선이 m에 딱 포개지고, 주황 각 $\\angle b$가 청록 각 $\\angle f$에 그대로 겹쳐요. 같은 위치의 두 각, 곧 **동위각**이 같아요.`,
         },
         {
           type: "check",
@@ -85,7 +93,13 @@ const lesson: Lesson = {
           type: "callout",
           tone: "idea",
           title: "평행선의 성질",
-          md: "평행한 두 직선이 다른 한 직선과 만날 때 **동위각의 크기는 같고**, **엇각의 크기도 같아요.**",
+          md: "평행한 두 직선이 다른 한 직선과 만날 때 **동위각의 크기는 같고**, **엇각의 크기도 같아요.** (엇각이 같은 까닭은 4단계에서 볼게요.)",
+        },
+        {
+          type: "widget",
+          widget: "ParallelTransversal",
+          params: { l: 0, m: 0, n: 60, select: "b", showValues: true, lock: ["l", "m"] },
+          caption: "이번엔 n을 마음대로 돌려 보세요. 각의 크기는 바뀌어도, 동위각끼리·엇각끼리는 언제나 같나요?",
         },
       ],
     },
@@ -94,14 +108,16 @@ const lesson: Lesson = {
       title: "같으면 평행해요",
       blocks: [
         {
-          type: "text",
-          md: "거꾸로도 될까요? 직선 l과 n은 고정되어 있어요. 직선 m을 돌려서 동위각 $\\angle b$와 $\\angle f$를 같게 만들어 보세요.",
-        },
-        {
           type: "widget",
           widget: "ParallelTransversal",
           params: { l: 0, m: 25, n: 70, select: "b", show: "corresponding", lock: ["l", "n"] },
-          caption: "∠f가 ∠b와 같아지는 순간, l과 m은 어떻게 되나요? 같아지는 순간이 여러 번 있나요?",
+          caption: "직선 l과 n은 고정이에요. m을 돌려서 ∠f를 ∠b와 같게 만들어 보세요. 같아지는 순간, l과 m은 어떻게 되나요?",
+        },
+        {
+          type: "text",
+          md: `방금 m을 돌리다 보면 $\\angle f$가 $\\angle b$와 **같아지는 순간이 딱 한 번** 있었어요. 바로 그때 m이 l과 같은 방향, 곧 평행해졌어요.
+
+미끄러뜨리기로 보면 당연해요. $\\angle b$를 n을 따라 내려 보냈을 때 $\\angle f$와 딱 겹친다면, 내려온 l과 m은 같은 방향이니 한 직선으로 포개지거든요. 그래서 거꾸로도 성립해요.`,
         },
         {
           type: "check",
@@ -127,14 +143,17 @@ const lesson: Lesson = {
       title: "엇각이 같은 까닭",
       blocks: [
         {
-          type: "text",
-          md: "평행선에서 엇각이 같은 까닭은 맞꼭지각으로 설명할 수 있어요. $\\angle c$를 골라 보고, $\\angle b$와 함께 비교해 보세요.",
-        },
-        {
           type: "widget",
           widget: "ParallelTransversal",
           params: { l: 10, m: 10, n: 75, select: "c", lock: ["l", "m"] },
-          caption: "∠c, 동위각 ∠g, 엇각 ∠f가 모두 같아요. ∠b는 ∠c와 어떤 관계인가요?",
+          caption: "∠c를 골라 보세요. 동위각 ∠g, 엇각 ∠f가 함께 보여요. 마주 보는 ∠b는 ∠c와 크기가 어떤가요?",
+        },
+        {
+          type: "text",
+          md: `$\\angle c$의 엇각은 $\\angle f$예요. $\\angle c$에서 $\\angle f$로 바로 가는 대신 **징검다리**를 하나 거쳐 볼게요.
+
+- $\\angle c$와 $\\angle b$는 마주 보는 **맞꼭지각**이라 같아요.
+- $\\angle b$와 $\\angle f$는 평행선의 **동위각**이라 같아요.`,
         },
         { type: "math", tex: "\\begin{gathered} \\angle c = \\angle b\\ (\\text{맞꼭지각}),\\quad \\angle b = \\angle f\\ (\\text{동위각}) \\\\ \\Longrightarrow\\quad \\angle c = \\angle f\\ (\\text{엇각}) \\end{gathered}" },
         {
@@ -160,16 +179,19 @@ const lesson: Lesson = {
       title: "삼각형의 세 내각의 합",
       blocks: [
         {
-          type: "text",
-          md: `평행선의 성질로 삼각형의 세 내각의 합이 180°인 이유를 설명할 수 있어요. 꼭짓점 A를 지나고 변 BC에 평행한 직선을 그어 보세요.
-
-그러면 A에 생긴 각 두 개가 각각 $\\angle B$, $\\angle C$와 엇각이 돼요.`,
-        },
-        {
           type: "widget",
           widget: "PolygonAngleWalk",
           params: { mode: "interior", n: 3, lock: ["n"] },
           caption: "'A를 지나고 BC에 평행한 직선'을 켜고, 꼭짓점을 끌어 모양을 바꿔 보세요. A에 모인 세 각은 늘 무엇을 이루나요?",
+        },
+        {
+          type: "text",
+          md: `꼭짓점 A를 지나고 변 BC에 **평행한 직선**을 그었더니, B의 각과 C의 각이 A로 옮겨 왔어요. 평행선의 엇각은 같으니까요.
+
+- B의 각은 Z 모양을 따라 A의 왼쪽으로 옮겨 와요(엇각).
+- C의 각은 거꾸로 된 Z 모양을 따라 A의 오른쪽으로 옮겨 와요(엇각).
+
+그러면 A에 세 각이 나란히 모여 한 직선, 곧 **평각**을 채워요.`,
         },
         {
           type: "check",
@@ -200,6 +222,7 @@ const lesson: Lesson = {
           type: "text",
           md: "직선 l을 직선 n을 따라 아래로 쭉 미끄러뜨린다고 생각해 보세요. l은 방향을 바꾸지 않고 내려오다가 m에 딱 포개져요. 평행하니까요. 그때 l과 n이 만든 각도 그대로 내려와 m과 n이 만든 각에 포개지니, 동위각은 같아요.",
         },
+        { type: "widget", widget: "M1FigSlideAngle", params: { l: 10, m: 10, n: 70, t: 0.4, lock: ["m"] }, caption: "점선 직선을 끝까지 내려 보세요." },
       ],
       children: [
         {
@@ -219,9 +242,9 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "두 직선이 기울어진 정도의 차이만큼 달라요. 위젯에서 l을 그대로 두고 m을 5°씩 돌리면 $\\angle f$도 5°씩 바뀌고, $\\angle b$는 그대로예요. 차이가 0이 되는 순간이 바로 평행할 때예요.",
+              md: "두 직선의 방향이 어긋난 만큼 달라요. 위젯에서 m을 5°씩 돌리면 $\\angle f$도 5°씩 바뀌고, $\\angle b$는 그대로예요. 점선 직선을 내려 보내면 m과 어긋난 각이 그대로 보여요. 어긋남이 0이 되는 순간이 바로 평행할 때예요.",
             },
-            { type: "widget", widget: "ParallelTransversal", params: { l: 0, m: 20, n: 70, select: "b", show: "corresponding", showValues: true, lock: ["l", "n"] }, caption: "m을 한 칸씩 돌리며 ∠f를 보세요." },
+            { type: "widget", widget: "M1FigSlideAngle", params: { l: 0, m: 20, n: 70, t: 1 }, caption: "m을 한 칸씩 돌리며 ∠f와 어긋난 각을 보세요." },
           ],
         },
       ],
@@ -279,6 +302,32 @@ const lesson: Lesson = {
             },
           ],
           leadsTo: "m1-points-lines-angles",
+        },
+      ],
+    },
+    {
+      id: "why-use-parallel",
+      question: "평행선의 성질은 어디에 써요?",
+      answer: [
+        {
+          type: "text",
+          md: `생각보다 많은 곳에 써요.
+
+- **목수와 건축**: 선반이나 창틀이 평행한지, 끝까지 재지 않고 가로지르는 막대와 각 하나로 확인해요.
+- **주차선·철길 긋기**: 같은 각으로 비스듬히 선을 여러 개 그으면 모두 평행해요.
+- **도형의 성질 밝히기**: 삼각형의 세 각의 합이 180°인 까닭도, 다음에 배울 다각형의 각의 합도 모두 평행선의 엇각에서 출발해요.`,
+        },
+      ],
+      children: [
+        {
+          id: "why-polygon-next",
+          question: "다각형의 각의 합이랑은 어떻게 이어져요?",
+          answer: [
+            {
+              type: "text",
+              md: "사각형은 대각선 하나로 삼각형 2개, 오각형은 삼각형 3개로 나눌 수 있어요. 삼각형 하나의 각의 합이 180°라는 것만 알면 사각형은 $180° \\times 2 = 360°$처럼 구할 수 있어요. 그 출발점이 이 레슨의 평행선이에요.",
+            },
+          ],
         },
       ],
     },
