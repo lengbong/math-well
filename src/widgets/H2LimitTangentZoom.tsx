@@ -270,7 +270,7 @@ function ScaleNote({ hw, xs }: { hw: number; xs: string }) {
   const s = useStage();
   return (
     <Label x={s.xMin} y={s.yMin} place="ne" tone="soft" size={12}>
-      {`화면 가로 폭: ${xs}로 ${fmtNum(hw * 2, { digits: 3 })}`}
+      {`보이는 가로 폭: ${xs}의 값으로 ${fmtNum(hw * 2, { digits: 3 })}만큼`}
     </Label>
   );
 }

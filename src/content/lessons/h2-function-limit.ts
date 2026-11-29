@@ -146,7 +146,7 @@ const lesson: Lesson = {
           question: {
             kind: "choice",
             prompt: "$\\lim_{x \\to 0} \\left(-\\frac{1}{x^2}\\right)$에 대한 설명으로 옳은 것은 무엇일까요?",
-            choices: ["0에 수렴해요", "-1에 수렴해요", "양의 무한대로 발산해요", "음의 무한대로 발산해요"],
+            choices: ["0에 수렴해요", "−1에 수렴해요", "양의 무한대로 발산해요", "음의 무한대로 발산해요"],
             answer: 3,
             hints: ["$\\frac{1}{x^2}$은 한없이 커져요. 그 앞에 −가 붙으면요?"],
             explain: "$\\frac{1}{x^2}$이 양의 무한대로 커지니 $-\\frac{1}{x^2}$은 음수 쪽으로 한없이 작아져요. 음의 무한대로 발산하고 $\\lim_{x \\to 0}\\left(-\\frac{1}{x^2}\\right) = -\\infty$로 써요.",
@@ -161,7 +161,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "FuncRationalAsymptote",
-          params: { k: 1, p: 0, q: 2, lock: true, walker: true, walkerX: 1, view: [-1, 11, -1, 5] },
+          params: { k: 1, p: 0, q: 2, lock: true, ghost: false, walker: true, walkerX: 1, view: [-1, 11, -1, 5] },
           caption: "곡선 위의 파란 점을 오른쪽 끝까지 끌어 보세요. 점의 높이는 어느 수에 다가가나요?",
         },
         {
@@ -355,7 +355,7 @@ const lesson: Lesson = {
         kind: "puzzle",
         prompt: "그래프의 구멍에 주황 점을 꼭 맞게 끼워 넣어요. '메우기 점의 높이'를 $\\lim_{x \\to 2} \\frac{x^2 + x - 6}{x - 2}$의 값으로 맞춰 보세요.",
         widget: "H2LimitApproach",
-        params: { fn: "hole5", plug: true, showLimit: false, plugY: 2, plugRange: [2, 8, 0.5] },
+        params: { fn: "hole5", plug: true, showLimit: false, plugY: 3, plugRange: [2.5, 7.5, 0.5] },
         goal: (s) => {
           const m = ap(s);
           return !!m && m.fn === "hole5" && m.plugY === 5;

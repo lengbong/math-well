@@ -183,6 +183,13 @@ export default function H2LimitIvtHalving({ params, onState }: WidgetProps<Param
         {r.halving && <Band lo={lo} hi={hi} />}
         <FunctionPlot f={P.f} tone="faint" weight={2} />
         <FunctionPlot f={P.f} domain={[P.a, P.b]} />
+        {r.level && !r.halving && (
+          <>
+            {/* 양 끝 f(a)(빨강·음수), f(b)(파랑·양수): 가로선이 이 두 높이 사이에 있으면 반드시 만난다 */}
+            <End x={P.a} y={fa} />
+            <End x={P.b} y={fb} />
+          </>
+        )}
         {r.level && (
           <>
             <Segment from={[xMin, k]} to={[xMax, k]} tone="gold" weight={2} dashed />

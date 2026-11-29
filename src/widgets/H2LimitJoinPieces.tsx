@@ -63,7 +63,7 @@ const PRESETS: Record<string, Preset> = {
     left: (x) => x * x,
     right: (x, k) => k * x - 2,
     at: (k) => 2 * k - 2,
-    tex: (k) => `f(x) = \\begin{cases} x^2 & (x < 2) \\\\ ${k}x - 2 & (x \\ge 2) \\end{cases}`,
+    tex: (k) => `f(x) = \\begin{cases} x^2 & (x < 2) \\\\ ${k ? `${k} - 2` : "-2"} & (x \\ge 2) \\end{cases}`,
     view: [-1, 4, -1, 9],
     kRange: [0, 5, 0.5],
   },
@@ -135,7 +135,13 @@ export default function H2LimitJoinPieces({ params, onState }: WidgetProps<Param
   const passed = xPen > a;
   const lifted = passed && !continuous;
 
-  const kTex = key === "shift" ? (k === 0 ? "" : k > 0 ? `+ ${fmtNum(k)}` : `- ${fmtNum(-k)}`) : fmtNum(k).replace("−", "-");
+  // shift: "x^2 + k"의 "+ k" 자리, slope: "kx - 2"의 "kx" 자리(0x, 1x처럼 쓰지 않는다)
+  const kTex =
+    key === "shift"
+      ? k === 0 ? "" : k > 0 ? `+ ${fmtNum(k)}` : `- ${fmtNum(-k)}`
+      : key === "slope"
+        ? k === 0 ? "" : k === 1 ? "x" : `${fmtNum(k)}x`
+        : fmtNum(k).replace("−", "-");
   const yes = (b: boolean) => (b ? "✔" : "✘");
 
   return (

@@ -51,10 +51,12 @@ const PRESETS: Record<string, Preset> = {
  * - range: [최소, 최대] 점이 움직일 수 있는 x. 기본 무대 안
  * - lock: ["a"] | ["b"] | true — 잠긴 점은 움직이지 않는다
  * - showRate: 평균변화율 값을 보일지. 기본 true
+ * - plain: Δ 기호와 '증가량'·'평균변화율'이라는 이름 없이 쉬운 말(걸린 시간·떨어진 거리)로만 보인다. 기본 false
+ *   (이름을 배우기 전 단계용)
  *
  * onState: { fn, a, b, dx, dy, rate }  (a = b면 rate = null)
  */
-type Params = { fn?: string; a?: number; b?: number; step?: number; range?: number[]; lock?: boolean | string[]; showRate?: boolean };
+type Params = { fn?: string; a?: number; b?: number; step?: number; range?: number[]; lock?: boolean | string[]; showRate?: boolean; plain?: boolean };
 
 export interface H2LimitSecantSlopeState {
   fn: string;
@@ -74,6 +76,7 @@ export default function H2LimitSecantSlope({ params, onState }: WidgetProps<Para
     range: undefined as number[] | undefined,
     lock: false as boolean | string[],
     showRate: true,
+    plain: false,
   });
   const key = PRESETS[r.fn] ? r.fn : "sq";
   const P = PRESETS[key];
@@ -100,6 +103,13 @@ export default function H2LimitSecantSlope({ params, onState }: WidgetProps<Para
   const xs = key === "fall" ? "t" : "x";
   const ys = key === "fall" ? "s" : "y";
   const fn = key === "fall" ? "s" : "f";
+  // 쉬운 말 모드: 이름(Δ, 증가량, 평균변화율)을 붙이기 전
+  const fall = key === "fall";
+  const xName = fall ? "걸린 시간" : "x가 늘어난 양";
+  const yName = fall ? "떨어진 거리" : "y가 늘어난 양";
+  const xu = fall ? "초" : "";
+  const yu = fall ? " m" : "";
+  const neg = (v: number) => (v < 0 ? `(${tx(v)})` : tx(v));
 
   return (
     <WidgetFrame
@@ -109,13 +119,33 @@ export default function H2LimitSecantSlope({ params, onState }: WidgetProps<Para
           <Readout tone="function">
             <Tex>{P.tex}</Tex>
           </Readout>
-          <Readout label={<>{xs}의 증가량(초록)</>} tone="geometry">
-            <Tex>{`\\Delta ${xs} = ${tx(b)} - ${a < 0 ? `(${tx(a)})` : tx(a)} = ${tx(dx)}`}</Tex>
-          </Readout>
-          <Readout label={<>{ys}의 증가량(보라)</>} tone="algebra">
-            <Tex>{`\\Delta ${ys} = ${fn}(${tx(b)}) - ${fn}(${tx(a)}) = ${tx(dy)}`}</Tex>
-          </Readout>
-          {r.showRate && (
+          {r.plain ? (
+            <>
+              <Readout label={<>{xName}(초록 막대)</>} tone="geometry">
+                <Tex>{`${tx(b)} - ${neg(a)} = ${tx(dx)}`}</Tex>
+                {xu}
+              </Readout>
+              <Readout label={<>{yName}(보라 막대)</>} tone="algebra">
+                <Tex>{`${tx(fb)} - ${neg(fa)} = ${tx(dy)}`}</Tex>
+                {yu}
+              </Readout>
+            </>
+          ) : (
+            <>
+              <Readout label={<>{xs}의 증가량(초록)</>} tone="geometry">
+                <Tex>{`\\Delta ${xs} = ${tx(b)} - ${neg(a)} = ${tx(dx)}`}</Tex>
+              </Readout>
+              <Readout label={<>{ys}의 증가량(보라)</>} tone="algebra">
+                <Tex>{`\\Delta ${ys} = ${fn}(${tx(b)}) - ${fn}(${tx(a)}) = ${tx(dy)}`}</Tex>
+              </Readout>
+            </>
+          )}
+          {r.showRate && r.plain && (
+            <Readout label={fall ? "1초에 평균 몇 m(보라 ÷ 초록)" : "보라 ÷ 초록"} tone="gold" emphasis>
+              {rate == null ? "두 점이 겹치면 구할 수 없어요" : <Tex>{`\\frac{${tx(dy)}}{${tx(dx)}} = ${tx(rate)}`}</Tex>}
+            </Readout>
+          )}
+          {r.showRate && !r.plain && (
             <Readout label="평균변화율 = 주황 직선의 기울기" tone="gold" emphasis>
               {rate == null ? (
                 "두 점이 겹치면 구할 수 없어요"
@@ -144,10 +174,10 @@ export default function H2LimitSecantSlope({ params, onState }: WidgetProps<Para
             <Segment from={[a, fa]} to={[b, fa]} tone="geometry" weight={4} />
             <Segment from={[b, fa]} to={[b, fb]} tone="algebra" weight={4} />
             <Label x={(a + b) / 2} y={fa} place={dy >= 0 ? "s" : "n"} tone="geometry" size={13} weight="bold">
-              {`Δ${xs} = ${fr(dx)}`}
+              {r.plain ? `${fr(dx)}${xu}` : `Δ${xs} = ${fr(dx)}`}
             </Label>
             <Label x={b} y={(fa + fb) / 2} place={dx > 0 ? "e" : "w"} tone="algebra" size={13} weight="bold">
-              {`Δ${ys} = ${fr(dy)}`}
+              {r.plain ? `${fr(dy)}${yu}` : `Δ${ys} = ${fr(dy)}`}
             </Label>
           </>
         )}

@@ -168,7 +168,7 @@ export default function H2LimitApproach({ params, onState }: WidgetProps<Params,
 
   return (
     <WidgetFrame
-      hint="'다가가기'를 오른쪽으로 옮겨 두 점을 x = a에 가까이 보내 보세요. 확대 버튼으로 크게 볼 수 있어요"
+      hint={`'다가가기'를 오른쪽으로 옮겨 두 점을 세로 점선 x = ${fmtNum(a)}에 가까이 보내 보세요. 확대 버튼으로 크게 볼 수 있어요`}
       readout={
         <>
           {r.showFormula && (
@@ -207,8 +207,8 @@ export default function H2LimitApproach({ params, onState }: WidgetProps<Params,
             min={0}
             max={HS.length - 1}
             step={1}
-            format={(v) => `a까지 ${fmtNum(HS[Math.round(v)] ?? 1, { digits: 3 })}`}
-            valueText={(v) => `x = a까지 거리 ${fmtNum(HS[Math.round(v)] ?? 1, { digits: 3 })}`}
+            format={(v) => `x = ${fmtNum(a)}까지 거리 ${fmtNum(HS[Math.round(v)] ?? 1, { digits: 3 })}`}
+            valueText={(v) => `x = ${fmtNum(a)}까지 거리 ${fmtNum(HS[Math.round(v)] ?? 1, { digits: 3 })}`}
             tone="function"
           />
           {r.zoom && (
@@ -249,10 +249,10 @@ export default function H2LimitApproach({ params, onState }: WidgetProps<Params,
         {/* x = a 자리: 구멍과 함숫값 */}
         {Number.isFinite(P.Lm) && <Point x={a} y={P.Lm} hollow tone="function" />}
         {Number.isFinite(P.Lp) && P.Lp !== P.Lm && <Point x={a} y={P.Lp} hollow tone="function" />}
-        {P.fa != null && P.fa !== P.L && <Point x={a} y={P.fa} tone="function" />}
+        {P.fa != null && P.fa !== P.L && <Point x={a} y={P.fa} tone="ink" />}
         {left && <Walker x={xl} y={yl} tone="geometry" name="왼쪽" />}
         {right && <Walker x={xr} y={yr} tone="algebra" name="오른쪽" />}
-        {r.plug && <Point x={a} y={plugY} tone="gold" />}
+        {r.plug && <PlugPoint x={a} y={plugY} />}
       </Stage>
     </WidgetFrame>
   );
@@ -264,7 +264,7 @@ function Guides({ a, L }: { a: number; L: number | null }) {
   return (
     <>
       <Segment from={[a, s.yMin]} to={[a, s.yMax]} tone="faint" weight={1.5} dashed />
-      <Label x={a} y={s.yMin} place="ne" tone="soft" size={12}>{`x = ${fmtNum(a)}`}</Label>
+      <Label x={a} y={s.yMax} place="se" tone="soft" size={12}>{`x = ${fmtNum(a)}`}</Label>
       {L != null && L >= s.yMin && L <= s.yMax && (
         <>
           <Segment from={[s.xMin, L]} to={[s.xMax, L]} tone="gold" weight={1.5} dashed />
@@ -273,6 +273,20 @@ function Guides({ a, L }: { a: number; L: number | null }) {
       )}
     </>
   );
+}
+
+/** 구멍 메우기 점(주황). 창 밖이면 위·아래 가장자리에 ▲·▼로 방향만 알린다 */
+function PlugPoint({ x, y }: { x: number; y: number }) {
+  const s = useStage();
+  if (y > s.yMax || y < s.yMin) {
+    const up = y > s.yMax;
+    return (
+      <Label x={x} y={up ? s.yMax : s.yMin} place={up ? "s" : "n"} tone="gold" size={16} weight="bold">
+        {up ? "▲" : "▼"}
+      </Label>
+    );
+  }
+  return <Point x={x} y={y} tone="gold" />;
 }
 
 /** 그래프 위의 점. 창 밖(위)으로 나가면 위쪽 가장자리에 ▲ 표시 */

@@ -63,6 +63,7 @@ export default function H2LimitProductArea({ params, onState }: WidgetProps<Para
   useReportState(onState, { pair: key, x, h, strips, corner: cornerRate, rate });
 
   const exact = P.df(x) * G + F * P.dg(x);
+  const pf = (t: string) => (t.includes(" ") ? `(${t})` : t);
   const tx = (v: number) => fmtNum(v, { digits: 4 }).replace(/−/g, "-");
 
   return (
@@ -71,7 +72,7 @@ export default function H2LimitProductArea({ params, onState }: WidgetProps<Para
       readout={
         <>
           <Readout label="넓이" tone="function">
-            <Tex>{`f(x)\\,g(x) = (${P.ftex})(${P.gtex})`}</Tex>
+            <Tex>{`f(x)\\,g(x) = ${pf(P.ftex)} \\times ${pf(P.gtex)}`}</Tex>
           </Readout>
           <Readout label="초록 띠 ÷ h" tone="geometry">
             <Tex>{`\\frac{\\Delta f \\times g}{h} = ${tx(right / h)}`}</Tex>
@@ -83,7 +84,10 @@ export default function H2LimitProductArea({ params, onState }: WidgetProps<Para
             <Tex>{`\\frac{\\Delta f \\times \\Delta g}{h} = ${tx(cornerRate)}`}</Tex>
           </Readout>
           <Readout label="늘어난 넓이 ÷ h">
-            <Tex>{`${tx(rate)}\\ \\to\\ ${tx(exact)}`}</Tex>
+            <Tex>{tx(rate)}</Tex>
+          </Readout>
+          <Readout label="h를 0에 다가가게 하면" tone="function">
+            <Tex>{`f'g + fg' = ${tx(exact)}`}</Tex>
           </Readout>
         </>
       }
@@ -110,7 +114,7 @@ export default function H2LimitProductArea({ params, onState }: WidgetProps<Para
         <Rect x={0} y={G} width={F} height={dG} tone="algebra" fillOpacity={0.45} weight={1.5} />
         <Rect x={F} y={G} width={dF} height={dG} tone="gold" fillOpacity={0.7} weight={1.5} />
         <Label x={F / 2} y={0} place="s" tone="function" size={13}>{`f(x) = ${fmtNum(F)}`}</Label>
-        <Label x={0} y={G / 2} place="w" tone="function" size={13}>{`g = ${fmtNum(G)}`}</Label>
+        <Label x={0} y={G / 2} place="w" tone="function" size={13}>{`g(x) = ${fmtNum(G)}`}</Label>
         <Label x={F + dF / 2} y={0} place="s" tone="geometry" size={12}>{`Δf`}</Label>
         <Label x={0} y={G + dG / 2} place="w" tone="algebra" size={12}>{`Δg`}</Label>
       </Stage>

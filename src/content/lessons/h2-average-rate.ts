@@ -19,7 +19,7 @@ const lesson: Lesson = {
     md: `높은 곳에서 공을 떨어뜨리면 $t$초 동안 약 $s = 5t^2$ m를 떨어져요. 1초 동안 5 m, 3초 동안 45 m예요.
 
 1초에서 3초까지, 공은 1초에 평균 몇 m씩 떨어졌을까요? 두 점 A, B를 끌어 보며 초록 막대(걸린 시간)와 보라 막대(떨어진 거리)를 비교해 보세요.`,
-    widget: { widget: "H2LimitSecantSlope", params: { fn: "fall", a: 1, b: 3, showRate: false } },
+    widget: { widget: "H2LimitSecantSlope", params: { fn: "fall", a: 1, b: 3, showRate: false, plain: true } },
   },
 
   steps: [
@@ -30,7 +30,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "H2LimitSecantSlope",
-          params: { fn: "fall", a: 1, b: 3 },
+          params: { fn: "fall", a: 1, b: 3, plain: true },
           caption: "A는 1초, B는 3초예요. 초록 막대는 몇 초, 보라 막대는 몇 m인가요? B를 옮기면 무엇이 바뀌나요?",
         },
         {
