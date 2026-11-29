@@ -8,7 +8,7 @@
  */
 import { useState, type ReactNode } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { KitButton, Readout, Stepper, Tex, WidgetFrame, isLocked, tone, useReportState, withDefaults, type Tone } from "@/widgets/kit";
+import { KitButton, Readout, Stepper, Tex, WidgetFrame, isLocked, josa, tone, useReportState, withDefaults, type Tone } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "다항식 넓이 타일",
@@ -128,6 +128,24 @@ function ColorPoly({ coeffs, empty = "0" }: { coeffs: number[]; empty?: string }
   }
   if (!parts.length) return <Tex>{empty}</Tex>;
   return <span className="inline-flex flex-wrap items-baseline gap-x-1">{parts}</span>;
+}
+
+/** 항을 쓴 순서 그대로, 차수마다 색을 입혀 보여 준다(타일 색과 같게) */
+function TermsInOrder({ terms }: { terms: Term[] }) {
+  return (
+    <span className="inline-flex flex-wrap items-baseline gap-x-1">
+      {terms.map(([c, d], i) => {
+        const mag = Math.abs(c);
+        const body = d === 0 ? `${mag}` : `${mag === 1 ? "" : mag}${d === 1 ? "x" : `x^{${d}}`}`;
+        const sign = i ? (c < 0 ? "-\\," : "+\\,") : c < 0 ? "-" : "";
+        return (
+          <span key={i} className={tone(DEG_TONE[d] ?? "ink").text}>
+            <Tex>{`${sign}${body}`}</Tex>
+          </span>
+        );
+      })}
+    </span>
+  );
 }
 
 const clampInt = (v: unknown, lo: number, hi: number, d: number) => (typeof v === "number" && Number.isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : d);
@@ -347,8 +365,7 @@ function DivideBoard({ raw, onState }: Sub) {
       </Readout>
     ) : (
       <Readout tone="bad" emphasis>
-        x 타일은 딱 맞아요. 1 타일이 {-unitLeft}장 모자라서 나머지는 {"−"}
-        {-unitLeft}이에요
+        x 타일은 딱 맞아요. 1 타일이 {-unitLeft}장 모자라서 나머지는 {josa(`−${-unitLeft}`, "이에요/예요")}
       </Readout>
     )
   ) : xLeft > 0 ? (
@@ -503,7 +520,7 @@ function AddBoard({ raw, onState }: Sub) {
       rowBoxes.push({ y: top - 18, h: bottom - top + 26, label });
       y = bottom + 14;
     };
-    strip(pa, "첫째 식");
+    strip(pa, single ? "식" : "첫째 식");
     if (B) strip(pb, minus ? (flipped ? "둘째 식(뒤집음)" : "빼는 식") : "둘째 식");
   } else {
     // 차수별 줄, 큰 것부터. 같은 줄 안에서 + 타일 다음 − 타일
@@ -528,7 +545,7 @@ function AddBoard({ raw, onState }: Sub) {
         pc.y = pc.rowTop;
       }
       const bottom = placed.length > start ? Math.max(...placed.slice(start).map((q) => q.y + tileSize(q.deg)[1])) : top + 20;
-      if (!single && pairs > 0) pairInfo.push(`${tileName(d)}와 −${tileName(d)} ${pairs}쌍`);
+      if (!single && pairs > 0) pairInfo.push(`${josa(tileName(d), "과/와")} −${tileName(d)} ${pairs}쌍`);
       if (placed.length === start)
         labels.push(
           <text key={`none${d}`} x={14} y={top + 14} fontSize={13} className="fill-good">
@@ -545,6 +562,21 @@ function AddBoard({ raw, onState }: Sub) {
       hint={single ? "버튼을 눌러 타일을 큰 것부터 줄 세워 보세요" : "버튼을 차례로 눌러 보세요"}
       readout={
         <>
+          {stage === 0 && (
+            <Readout label={single ? "식" : "첫째 식"}>
+              <TermsInOrder terms={A} />
+            </Readout>
+          )}
+          {stage === 0 && B && (
+            <Readout label={minus ? "빼는 식" : "둘째 식"}>
+              <TermsInOrder terms={B} />
+            </Readout>
+          )}
+          {minus && flipped && !gathered && (
+            <Readout label="뒤집은 식">
+              <TermsInOrder terms={B!.map(([k, d]) => [-k, d] as Term)} />
+            </Readout>
+          )}
           {stage === last ? (
             <Readout label={single ? "내림차순" : "결과"} tone="good" emphasis>
               <ColorPoly coeffs={result} />

@@ -88,7 +88,7 @@ function Cell({ c, d, dim = false, hi = false, head = false }: { c: number; d: n
         c === 0 ? (head ? `border-dashed ${t.border} ${t.text}` : "border-dashed border-line text-ink-faint") : `${t.border} ${head ? "bg-surface" : t.bgSoft} ${t.text}`
       } ${dim ? "opacity-30" : ""} ${hi ? "ring-4 ring-offset-1 " + t.ring : ""}`}
     >
-      <Tex>{c === 0 ? (head ? `\\square${d === 0 ? "" : d === 1 ? "x" : `x^{${d}}`}` : "0") : termTex(c, d)}</Tex>
+      <Tex>{c === 0 ? (head ? `\\square${d === 0 ? "" : d === 1 ? "\\,x" : `\\,x^{${d}}`}` : "0") : termTex(c, d)}</Tex>
     </div>
   );
 }

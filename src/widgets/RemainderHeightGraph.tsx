@@ -22,6 +22,7 @@ import {
   WidgetFrame,
   clamp,
   fmtFrac,
+  josa,
   onHorizontal,
   roundTo,
   texFrac,
@@ -157,8 +158,10 @@ export default function RemainderHeightGraph({ params, onState }: WidgetProps<Pa
   // 인수분해 꼴
   const groups = new Map<number, number>();
   for (const r of found) groups.set(r, (groups.get(r) ?? 0) + 1);
-  const restTex = restDeg === 0 ? (rest[0] === 1 ? "" : texFrac(rest[0])) : `(${texPoly(rest, { frac: true })})`;
-  const factored = [...groups.entries()].map(([r, n]) => factorTex(r, n)).join("") + restTex;
+  // 남은 몫이 상수(최고차항 계수)이면 앞에 쓴다: 2(x − 1)(x + 1), −(x − 1)
+  const lead = restDeg === 0 ? (rest[0] === 1 ? "" : rest[0] === -1 ? "-" : texFrac(rest[0])) : "";
+  const restTex = restDeg === 0 ? "" : `(${texPoly(rest, { frac: true })})`;
+  const factored = found.length ? lead + [...groups.entries()].map(([r, n]) => factorTex(r, n)).join("") + restTex : texPoly(f, { frac: true });
 
   // 후보
   const cands: number[] = [];
@@ -211,7 +214,7 @@ export default function RemainderHeightGraph({ params, onState }: WidgetProps<Pa
               </Readout>
               {canPeel ? (
                 <Readout tone="good" emphasis>
-                  높이가 0이에요! <Tex>{xMinusA(a)}</Tex>는 인수예요
+                  높이가 0이에요! <Tex>{xMinusA(a)}</Tex>{josa(xMinusA(a), "은/는").slice(xMinusA(a).length)} 인수예요
                 </Readout>
               ) : value === 0 && found.includes(a) ? (
                 <Readout tone="soft">이미 떼어 낸 인수예요</Readout>
@@ -227,6 +230,7 @@ export default function RemainderHeightGraph({ params, onState }: WidgetProps<Pa
         </>
       }
       controls={
+        roots || p.overlay ? (
         <>
           {roots && (
             <>
@@ -240,6 +244,7 @@ export default function RemainderHeightGraph({ params, onState }: WidgetProps<Pa
           )}
           {!roots && p.overlay && <Toggle label="(x − a)Q(x) 겹쳐 보기" checked={overlay} onChange={setOverlay} />}
         </>
+        ) : undefined
       }
     >
       <Stage

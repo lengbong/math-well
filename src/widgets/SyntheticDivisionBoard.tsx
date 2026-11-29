@@ -51,6 +51,8 @@ function divisorsOf(n: number) {
   return out;
 }
 const xMinusA = (a: number) => (a === 0 ? "x" : `x ${a > 0 ? "-" : "+"} ${Math.abs(a)}`);
+/** 식 뒤에 붙는 은/는만(식은 Tex로 따로 보여 준다). "x − 1" → "은", "x − 2" → "는" */
+const eunNeun = (expr: string) => josa(expr, "은/는").slice(expr.length);
 
 export default function SyntheticDivisionBoard({ params, onState }: WidgetProps<Params, SyntheticDivisionBoardState>) {
   const p = withDefaults(params, { f: [2, -1, -2, 1] as number[], a: 0, aRange: [-6, 6] as number[], chain: true, candidates: true });
@@ -111,7 +113,7 @@ export default function SyntheticDivisionBoard({ params, onState }: WidgetProps<
       if (step % 2 === 0) say = <>아래의 {n2(b[i - 1])}에 a = {josa(n2(a), "을/를")} 곱해 다음 칸 가운데에 {josa(n2(m[i]!), "을/를")} 써요</>;
       else say = <>위아래를 더해 {n2(desc[i])} + {fmtParen(m[i]!)} = {josa(n2(b[i]), "을/를")} 아래에 써요</>;
     }
-  } else if (finished) say = b[n] === 0 ? <>나머지가 0이에요! <Tex>{xMinusA(a)}</Tex>는 인수예요</> : <>나머지는 {josa(n2(b[n]), "이에요/예요")}. 0이 아니라서 <Tex>{xMinusA(a)}</Tex>는 인수가 아니에요</>;
+  } else if (finished) say = b[n] === 0 ? <>나머지가 0이에요! <Tex>{xMinusA(a)}</Tex>{eunNeun(xMinusA(a))} 인수예요</> : <>나머지는 {josa(n2(b[n]), "이에요/예요")}. 0이 아니라서 <Tex>{xMinusA(a)}</Tex>{eunNeun(xMinusA(a))} 인수가 아니에요</>;
 
   // 후보
   const cands: number[] = [];
@@ -138,7 +140,7 @@ export default function SyntheticDivisionBoard({ params, onState }: WidgetProps<
         <>
           {!(complete && factors.length > 0) && (
             <>
-              <Readout label="나누는 식">
+              <Readout label="나눗셈">
                 <Tex>{`(${curTex}) \\div (${xMinusA(a)})`}</Tex>
               </Readout>
               <Readout tone={finished ? (b[n] === 0 ? "good" : "gold") : "soft"} emphasis={finished}>
