@@ -197,7 +197,7 @@ export default function H3VecArrowChain({ params, onState }: WidgetProps<Record<
       </Readout>,
     );
   } else if (mode === "add") {
-    hint = "파란 끝점과 주황 끝점을 끌어 보세요. 초록 화살표는 어디로 가나요?";
+    hint = lk("a") ? "주황 끝점을 끌어 보세요. 초록 화살표는 어디로 가나요?" : lk("b") ? "파란 끝점을 끌어 보세요. 초록 화살표는 어디로 가나요?" : "파란 끝점과 주황 끝점을 끌어 보세요. 초록 화살표는 어디로 가나요?";
     const Ta = a;
     const Tb = add(a, b);
     if (para) {

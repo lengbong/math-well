@@ -99,8 +99,11 @@ export default function H3VecShadowDot({ params, onState }: WidgetProps<Record<s
 
   const O: Vec2 = [0, 0];
   const sign = shadow > 1e-9 ? "+" : shadow < -1e-9 ? "−" : "0";
-  const shT = Math.trunc(shadow * 100) / 100;
-  const shTex = `${shT < 0 ? "(" : ""}${shT}${Number.isInteger(shadow) ? "" : "\\cdots"}${shT < 0 ? ")" : ""}`;
+  // 그림자 길이: 소수 둘째 자리에서 끝나면 그대로, 아니면 둘째 자리까지 잘라 "⋯"(값 표시줄 글과 TeX가 같은 수를 보이게)
+  const exactSh = Math.abs(shadow * 100 - Math.round(shadow * 100)) < 1e-9;
+  const shT = exactSh ? Math.round(shadow * 100) / 100 : Math.trunc(shadow * 100) / 100;
+  const shAbsText = `${fmtNum(Math.abs(shT))}${exactSh ? "" : "…"}`;
+  const shTex = `${shT < 0 ? "(" : ""}${shT}${exactSh ? "" : "\\cdots"}${shT < 0 ? ")" : ""}`;
   const degText = Math.abs(angle - Math.round(angle)) < 1e-6 ? `${Math.round(angle)}°` : `약 ${Math.round(angle)}°`;
 
   const readout = (
@@ -112,7 +115,7 @@ export default function H3VecShadowDot({ params, onState }: WidgetProps<Record<s
       )}
       {p.showShadow && (
         <Readout label="초록 그림자" tone={S_TONE}>
-          {perpendicular ? "길이 0(그림자가 점이 돼요)" : sign === "−" ? `파란 화살표와 반대쪽으로 ${fmtNum(Math.abs(shadow))}` : `파란 화살표 쪽으로 ${fmtNum(shadow)}`}
+          {perpendicular ? "길이 0(그림자가 점이 돼요)" : sign === "−" ? `파란 화살표와 반대쪽으로 ${shAbsText}` : `파란 화살표 쪽으로 ${shAbsText}`}
         </Readout>
       )}
       <Readout label={<Tex>{"\\vec{a}\\cdot\\vec{b} = \\textcolor{#2563eb}{|\\vec{a}|} \\times \\textcolor{#059669}{(\\text{그림자})}"}</Tex>} tone={S_TONE} emphasis>
@@ -133,7 +136,7 @@ export default function H3VecShadowDot({ params, onState }: WidgetProps<Record<s
 
   return (
     <WidgetFrame
-      hint="주황 끝점(과 파란 끝점)을 끌어 보세요. 초록 그림자의 길이와 내적이 어떻게 바뀌나요?"
+      hint={`${lk("a") ? "주황 끝점을" : "주황 끝점(과 파란 끝점)을"} 끌어 보세요. 초록 그림자의 길이와 내적이 어떻게 바뀌나요?`}
       readout={readout}
       controls={<Toggle label="성분으로 계산해 보기" checked={comp} onChange={setComp} tone="algebra" />}
     >

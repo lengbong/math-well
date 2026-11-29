@@ -109,7 +109,7 @@ const lesson: Lesson = {
         },
         {
           type: "text",
-          md: `A$(-2, 1)$에서 B$(3, 3)$으로 가려면 가로로 $3 - (-2) = ${X("5")}$칸, 세로로 $3 - 1 = ${Y("2")}$칸 가요. **끝점의 좌표에서 시작점의 좌표를 빼면** 돼요.
+          md: `A$(-2, 1)$에서 B$(3, 3)$으로 가려면 가로로 $3 - (-2) = ${X("5")}$칸, 세로로 $3 - 1 = ${Y("2")}$칸 가요. **끝점의 좌표에서 시작점의 좌표를 빼면** 돼요. 그래서 A$(x_1, y_1)$에서 B$(x_2, y_2)$로 가는 벡터는 아래와 같아요.
 
 위치벡터로 보면 더 분명해요. O에서 A로 간 다음 $\\overrightarrow{AB}$만큼 가면 B에 닿으니 $\\overrightarrow{OA} + \\overrightarrow{AB} = \\overrightarrow{OB}$, 곧 $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$예요. 지난 레슨의 '빼는 쪽 끝 → 빼지는 쪽 끝'이에요.`,
         },

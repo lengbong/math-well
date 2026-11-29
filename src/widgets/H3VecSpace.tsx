@@ -316,9 +316,10 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
     const c2: V3 = [P[0], P[1], 0];
     if (box) {
       // 원점과 P를 마주 보는 꼭짓점으로 하는 상자
-      const xs = [0, P[0]];
-      const ys = [0, P[1]];
-      const zs = [0, P[2]];
+      // 성분이 0이면 같은 값이 겹치니 하나만(같은 key가 생기지 않게)
+      const xs = P[0] === 0 ? [0] : [0, P[0]];
+      const ys = P[1] === 0 ? [0] : [0, P[1]];
+      const zs = P[2] === 0 ? [0] : [0, P[2]];
       for (const y of ys) for (const z of zs) if (P[0] !== 0) line(`bx${y}${z}`, [0, y, z], [P[0], y, z], "stroke-ink-faint", 1, "3 3");
       for (const x of xs) for (const z of zs) if (P[1] !== 0) line(`by${x}${z}`, [x, 0, z], [x, P[1], z], "stroke-ink-faint", 1, "3 3");
       for (const x of xs) for (const y of ys) if (P[2] !== 0) line(`bz${x}${y}`, [x, y, 0], [x, y, P[2]], "stroke-ink-faint", 1, "3 3");
@@ -414,7 +415,7 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
       </div>
     );
   } else if (mode === "plane") {
-    hint = "법선벡터 n의 성분을 바꿔 판(평면)을 기울여 보세요. 화면을 끌면 돌아가요";
+    hint = lk("n") && Q ? "점 Q의 좌표를 바꿔 보세요. 화면을 끌면 돌아가요" : "법선벡터 n의 성분을 바꿔 판(평면)을 기울여 보세요. 화면을 끌면 돌아가요";
     drop("A", A);
     dot("A", A, "ink", 5);
     text("Al", A, `A${tc(A)}`, "fill-ink", -6, 18, 13, "end");
@@ -487,16 +488,18 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
       </div>
     );
   } else {
-    hint = "반지름 r과 중심 C를 바꿔 보세요. 화면을 끌면 돌아가요";
+    hint = lk("C") ? "반지름 r을 바꿔 보세요. 화면을 끌면 돌아가요" : lk("r") ? "중심 C를 바꿔 보세요. 화면을 끌면 돌아가요" : "반지름 r과 중심 C를 바꿔 보세요. 화면을 끌면 돌아가요";
     const R0: V3 = addV(C, [0, 0, r]);
     arrow("rad2", C, R0, "gold", 3);
-    text("rl", addV(C, [0, 0, r / 2]), `r = ${fmtNum(r)}`, "fill-gold", 10, 0, 13, "start");
+    // 별은 보통 반지름의 오른쪽에 있어 이름표는 왼쪽에
+    text("rl", addV(C, [0, 0, r / 2]), `r = ${fmtNum(r)}`, "fill-gold", -10, 0, 13, "end");
     drop("C", C);
     dot("C", C, "ink", 5);
     text("Cl", C, `C${tc(C)}`, "fill-ink", -6, 18, 13, "end");
     for (const [i, q] of targets.entries()) star(`s${i}`, q);
     const lhs = ["x", "y", "z"].map((v, i) => `${shiftTex(v, C[i])}^2`).join(" + ");
     const near = targets[0];
+    const near2 = near ? dotV(sub(near, C), sub(near, C)) : 0;
     readout = (
       <>
         <Readout label="구" tone="geometry" emphasis>
@@ -504,7 +507,7 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
         </Readout>
         {near && (
           <Readout label="중심에서 ★까지" tone={isOn(near) ? "good" : "gold"}>
-            <Tex>{`|\\overrightarrow{C\\bigstar}| = \\sqrt{${dotV(sub(near, C), sub(near, C))}} ${isOn(near) ? "=" : "\\ne"} r`}</Tex>
+            <Tex>{`|\\overrightarrow{C\\bigstar}| = ${near2 === 0 ? "0" : Number.isInteger(Math.sqrt(near2)) ? `\\sqrt{${near2}} = ${Math.sqrt(near2)}` : `\\sqrt{${near2}}`} ${isOn(near) ? "=" : "\\ne"} r`}</Tex>
           </Readout>
         )}
         {targets.length > 0 && on === targets.length && (

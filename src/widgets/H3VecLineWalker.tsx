@@ -138,7 +138,7 @@ export default function H3VecLineWalker({ params, onState }: WidgetProps<Record<
   let hint: string;
 
   if (mode === "direction") {
-    hint = "t를 바꿔 초록 점을 걷게 해 보세요. 파란 끝점을 끌면 걷는 방향이 바뀌어요";
+    hint = lk("u") ? "t를 바꿔 초록 점을 걷게 해 보세요" : lk("t") ? "파란 끝점을 끌면 걷는 방향이 바뀌어요" : "t를 바꿔 초록 점을 걷게 해 보세요. 파란 끝점을 끌면 걷는 방향이 바뀌어요";
     const U: Vec2 = [A[0] + u[0], A[1] + u[1]];
     if (trail && nz(u)) body.push(<Line key="line" from={A} to={U} tone={P_TONE} weight={2.5} opacity={0.55} />);
     // 정수 t마다 발자국
@@ -190,7 +190,7 @@ export default function H3VecLineWalker({ params, onState }: WidgetProps<Record<
       </div>
     );
   } else {
-    hint = "초록 점 P를 끌어 보세요. 보라 화살표와 수직이 되는 곳은 어디인가요?";
+    hint = lk("P") ? "보라 끝점을 끌어 법선벡터를 바꿔 보세요. 직선은 어떻게 기울어지나요?" : "초록 점 P를 끌어 보세요. 보라 화살표와 수직이 되는 곳은 어디인가요?";
     const N: Vec2 = [A[0] + n[0], A[1] + n[1]];
     const perp = nz(n) && Math.abs(dotN) < 1e-9 && nz(AP);
     if (showLine && nz(n)) body.push(<Line key="line" from={A} to={[A[0] - n[1], A[1] + n[0]]} tone={P_TONE} weight={2.5} opacity={0.55} />);
