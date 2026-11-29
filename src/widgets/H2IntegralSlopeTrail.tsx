@@ -251,7 +251,7 @@ export default function H2IntegralSlopeTrail({ params, onState }: WidgetProps<Pa
             </p>
           )}
           <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.72} grid axes label={`기울기 표지판과 곡선 y = ${FTex}`}>
-            {field && <SlopeField f={f} step={r.fieldStep > 0 ? r.fieldStep : 0.5} />}
+            {field && <SlopeField f={f} step={r.fieldStep > 0 ? r.fieldStep : 0.5} skip={tgt} />}
             {ghostCs.map((g) => (
               <FunctionPlot key={g} f={(x) => pEval(noC, x) + g} tone="algebra" weight={1.5} opacity={0.3} />
             ))}
@@ -276,8 +276,8 @@ export default function H2IntegralSlopeTrail({ params, onState }: WidgetProps<Pa
   );
 }
 
-/** 점마다 기울기 f(x)인 짧은 선. 같은 x의 선은 모두 평행하다. 화면 길이가 같도록 px로 정규화한다. */
-function SlopeField({ f, step }: { f: Poly; step: number }) {
+/** 점마다 기울기 f(x)인 짧은 선. 같은 x의 선은 모두 평행하다. 화면 길이가 같도록 px로 정규화한다. skip 자리(목표 점)는 비운다. */
+function SlopeField({ f, step, skip }: { f: Poly; step: number; skip?: [number, number] | null }) {
   const s = useStage();
   const xs: number[] = [];
   for (let x = Math.ceil(s.xMin / step) * step; x <= s.xMax + 1e-9; x += step) xs.push(cleanFloat(x));
@@ -295,6 +295,7 @@ function SlopeField({ f, step }: { f: Poly; step: number }) {
         const ux = (dx / len) * L;
         const uy = (dy / len) * L;
         return ys.map((y) => {
+          if (skip && Math.abs(skip[0] - x) < 1e-9 && Math.abs(skip[1] - y) < 1e-9) return null;
           const px = s.sx(x);
           const py = s.sy(y);
           return <line key={`${x},${y}`} x1={px - ux} y1={py + uy} x2={px + ux} y2={py - uy} className={cls} strokeWidth={1.75} strokeLinecap="round" />;

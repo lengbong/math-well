@@ -118,12 +118,17 @@ export default function H2IntegralBetween({ params, onState }: WidgetProps<Param
   const hi = Math.max(a, b);
   const fTex = texPoly(f, { frac: true });
   const gTex = texPoly(g, { frac: true });
-  const dTex = texPoly(d, { frac: true });
   const gap = cleanFloat(fx(sx) - gx(sx));
 
   return (
     <WidgetFrame
-      hint={r.scan ? "금색 막대를 곡선을 따라 끌어 보고, x축 위의 끝점도 옮겨 보세요" : "x축 위의 끝점을 옮겨 보세요"}
+      hint={
+        lk("a") && lk("b")
+          ? "금색 막대를 곡선을 따라 끌어 보세요"
+          : r.scan
+            ? "금색 막대를 곡선을 따라 끌어 보고, x축 위의 끝점도 옮겨 보세요"
+            : "x축 위의 끝점을 옮겨 보세요"
+      }
       readout={
         <>
           <Readout label={r.fName} tone="function">
@@ -139,7 +144,7 @@ export default function H2IntegralBetween({ params, onState }: WidgetProps<Param
           )}
           {r.signed && (
             <Readout label="정적분(빨강은 음수로 셈)" tone="soft">
-              <Tex>{`\\int_{${texFrac(a)}}^{${texFrac(b)}} (${dTex})\\,dx = ${texFrac(signed)}`}</Tex>
+              <Tex>{`\\int_{${texFrac(a)}}^{${texFrac(b)}} (f - g)\\,dx = ${texFrac(signed)}`}</Tex>
             </Readout>
           )}
           {r.area && (

@@ -35,7 +35,7 @@ import {
   useReportState,
   withDefaults,
 } from "@/widgets/kit";
-import { isPoly, pEval, pInt, pIntegral, type Poly } from "./H2IntegralPoly";
+import { isPoly, pAbsIntegral, pEval, pInt, pIntegral, type Poly } from "./H2IntegralPoly";
 
 export const meta: WidgetMeta = {
   title: "잘게 자른 막대로 넓이 재기",
@@ -52,7 +52,8 @@ export const meta: WidgetMeta = {
  * - n: 처음 막대 수(0이면 막대 없음). 기본 4 / nMax: 기본 60
  * - rule: "left" | "right" | "mid". 기본 "right"
  * - strips: 막대 보이기. 기본 true
- * - exact: 칠한 넓이와 정적분 값 보이기. 기본 true
+ * - exact: 칠한 넓이와 정적분 값 보이기. 기본 true / integral: 값 표시줄에 ∫ 기호를 쓴다. 기본 true(false면 '칠한 넓이' 수만)
+ * - strips가 false이고 n이 0이면 막대 조작(막대 수·높이 재는 곳·막대 보기)을 아예 숨긴다
  * - formula: F(b) − F(a) 계산 보이기. 기본 false
  * - mode: "area" | "accumulate". 기본 "area"
  * - view: [xMin, xMax, yMin, yMax]. 기본 [-0.5, 3.5, -1, 10]
@@ -71,6 +72,7 @@ type Params = {
   rule?: string;
   strips?: boolean;
   exact?: boolean;
+  integral?: boolean;
   formula?: boolean;
   mode?: string;
   view?: number[];
@@ -106,6 +108,7 @@ export default function H2IntegralStripArea({ params, onState }: WidgetProps<Par
     rule: "right",
     strips: true,
     exact: true,
+    integral: true,
     formula: false,
     mode: "area",
     view: [-0.5, 3.5, -1, 10] as number[],
@@ -119,6 +122,7 @@ export default function H2IntegralStripArea({ params, onState }: WidgetProps<Par
   const qe = (v: number) => cleanFloat(clamp(roundTo(v, ends[2], ends[0]), ends[0], ends[1]));
   const lk = (key: string) => isLocked(r.lock, key);
   const acc = r.mode === "accumulate";
+  const noStrips = r.strips === false && Math.round(r.n) === 0;
 
   const [a, setA] = useState(() => (lk("a") ? r.a : qe(r.a)));
   const [b, setB] = useState(() => (lk("b") ? r.b : qe(r.b)));
@@ -145,12 +149,21 @@ export default function H2IntegralStripArea({ params, onState }: WidgetProps<Par
   const Fb = cleanFloat(pEval(F, b));
   const fb = cleanFloat(fx(b));
   const slice = (xMax - xMin) / 40;
+  // 오른쪽 끝을 아주 조금(dh) 밀 때 늘어난 넓이 ÷ dh: S 그래프의 기울기를 실제로 잰 값
+  const dh = 0.001;
+  const growth = (pEval(F, b + dh) - pEval(F, b)) / dh;
+  // 구간 안에 x축 아래 부분이 있는가: |f|의 적분과 f의 적분이 다르면 음수 부분이 있다
+  const hasNeg = pAbsIntegral(f, Math.min(a, b), Math.max(a, b)) - pIntegral(f, Math.min(a, b), Math.max(a, b)) > 1e-9;
 
   const hint = acc
     ? "x축 위의 오른쪽 끝 점을 끌어 넓이가 쌓이는 모습을 보세요"
-    : !lk("b") || !lk("a")
-      ? "x축 위의 끝점을 끌거나 막대 수를 바꿔 보세요"
-      : "막대 수를 늘려 보세요";
+    : noStrips
+      ? !lk("b") || !lk("a")
+        ? "x축 위의 끝점을 끌어 보세요"
+        : "칠한 부분의 넓이를 값 표시줄에서 보세요"
+      : !lk("b") || !lk("a")
+        ? "x축 위의 끝점을 끌거나 막대 수를 바꿔 보세요"
+        : "막대 수를 늘려 보세요";
 
   return (
     <WidgetFrame
@@ -166,8 +179,8 @@ export default function H2IntegralStripArea({ params, onState }: WidgetProps<Par
             </Readout>
           )}
           {r.exact && !acc && (
-            <Readout label="칠한 넓이(정적분)" tone="function" emphasis>
-              <Tex>{`\\int_{${texFrac(a)}}^{${texFrac(b)}} f(x)\\,dx = ${texFrac(exact)}`}</Tex>
+            <Readout label={hasNeg ? "정적분(빨강은 음수로 셈)" : r.integral ? "칠한 넓이(정적분)" : "칠한 넓이"} tone="function" emphasis>
+              {r.integral ? <Tex>{`\\int_{${texFrac(a)}}^{${texFrac(b)}} f(x)\\,dx = ${texFrac(exact)}`}</Tex> : fmtFrac(exact)}
             </Readout>
           )}
           {acc && (
@@ -178,8 +191,8 @@ export default function H2IntegralStripArea({ params, onState }: WidgetProps<Par
               <Readout label="그 자리의 높이" tone="function">
                 <Tex>{`f(${texFrac(b)}) = ${texFrac(fb)}`}</Tex>
               </Readout>
-              <Readout label="S 그래프의 기울기(금색 접선)" tone="gold">
-                {fmtFrac(fb)}
+              <Readout label="0.001만큼 밀 때 늘어난 넓이 ÷ 0.001" tone="gold">
+                {`≈ ${fmtNum(growth, { digits: 3 })}`}
               </Readout>
             </>
           )}
@@ -191,13 +204,15 @@ export default function H2IntegralStripArea({ params, onState }: WidgetProps<Par
         </>
       }
       controls={
-        <>
-          {!acc && !lk("n") && (
-            <Slider label="막대 수 n" value={n} onChange={(v) => setN(clamp(Math.round(v), 0, nMax))} min={0} max={nMax} step={1} tone="gold" />
-          )}
-          {!acc && !lk("rule") && <Segmented label="막대 높이를 재는 곳" value={rule} onChange={setRule} options={RULES} tone="gold" />}
-          {!acc && <Toggle label="막대 보기" checked={showStrips} onChange={setShowStrips} tone="gold" />}
-        </>
+        !acc && !noStrips && (
+          <>
+            {!lk("n") && (
+              <Slider label="막대 수 n" value={n} onChange={(v) => setN(clamp(Math.round(v), 0, nMax))} min={0} max={nMax} step={1} tone="gold" />
+            )}
+            {!lk("rule") && <Segmented label="막대 높이를 재는 곳" value={rule} onChange={setRule} options={RULES} tone="gold" />}
+            <Toggle label="막대 보기" checked={showStrips} onChange={setShowStrips} tone="gold" />
+          </>
+        )
       }
     >
       <div className="flex flex-col gap-2">

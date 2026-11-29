@@ -164,7 +164,7 @@ export default function H2IntegralVelocityTrip({ params, onState }: WidgetProps<
           <Point x={r.x0} y={0} tone="ink" radius={5} hollow />
           <Label x={r.x0} y={0} place="sw" size={12} tone="soft">출발</Label>
           <Point x={pos} y={0} tone="brand" radius={8} />
-          <Label x={pos} y={0} place="se" size={13} tone="brand" weight="bold">P</Label>
+          <Label x={pos} y={0} place="ne" size={13} tone="brand" weight="bold">P</Label>
         </Stage>
       </div>
     </WidgetFrame>
