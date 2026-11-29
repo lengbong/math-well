@@ -69,7 +69,9 @@ export default function H2SeqGrowthBars({ params, onState }: WidgetProps<H2SeqGr
     sum: false,
   });
   const opts = p.rOptions.includes(p.r) ? p.rOptions : [p.r, ...p.rOptions];
-  const [a, setA] = useState(() => clampInt(p.a, p.aMin, p.aMax));
+  const aLo = Math.min(p.aMin, Math.round(p.a));
+  const aHi = Math.max(p.aMax, Math.round(p.a));
+  const [a, setA] = useState(() => clampInt(p.a, aLo, aHi));
   const [r, setR] = useState(p.r);
   const [n, setN] = useState(() => clampInt(p.n, 1, p.nMax));
   const [cancel, setCancel] = useState(false);
@@ -124,7 +126,7 @@ export default function H2SeqGrowthBars({ params, onState }: WidgetProps<H2SeqGr
         <div className="flex w-full flex-col gap-3">
           <div className="flex flex-wrap items-end gap-x-5 gap-y-2">
             {!isLocked(p.lock, "a") && (
-              <Stepper label={<span className={A}>첫째항 a</span>} ariaLabel="첫째항" value={a} onChange={setA} min={p.aMin} max={p.aMax} tone="gold" />
+              <Stepper label={<span className={A}>첫째항 a</span>} ariaLabel="첫째항" value={a} onChange={setA} min={aLo} max={aHi} tone="gold" />
             )}
             {!isLocked(p.lock, "n") && <Stepper label="항의 개수 n" ariaLabel="항의 개수" value={n} onChange={setN} min={1} max={p.nMax} unit="개" />}
           </div>

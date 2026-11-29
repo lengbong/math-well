@@ -16,7 +16,7 @@
  */
 import { useEffect, useState, type KeyboardEvent } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { KitButton, Readout, WidgetFrame, useReducedMotion, useReportState, withDefaults } from "@/widgets/kit";
+import { KitButton, Readout, WidgetFrame, josa, useReducedMotion, useReportState, withDefaults } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "도미노 줄",
@@ -164,7 +164,7 @@ export default function H2SeqDominoRow({ params, onState }: WidgetProps<H2SeqDom
                 key={`g${k}`}
                 role="button"
                 tabIndex={lock ? -1 : 0}
-                aria-label={`${label(k)}와 ${label(k + 1)} 사이: ${ok ? "가까워요" : "멀어요"}${lock ? "" : ". 누르면 " + (ok ? "벌려요" : "좁혀요")}`}
+                aria-label={`${label(k)}${josa(k, "과/와").slice(String(k).length)} ${label(k + 1)} 사이: ${ok ? "가까워요" : "멀어요"}${lock ? "" : ". 누르면 " + (ok ? "벌려요" : "좁혀요")}`}
                 aria-disabled={lock}
                 onClick={() => toggleGap(k)}
                 onKeyDown={press(() => toggleGap(k))}
