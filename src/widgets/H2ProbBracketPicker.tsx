@@ -220,9 +220,9 @@ export default function H2ProbBracketPicker({ params, onState }: WidgetProps<H2P
               className="flex h-14 touch-manipulation items-center rounded-xl border border-line bg-surface px-1.5 text-lg outline-none transition hover:bg-sunken focus-visible:ring-4 focus-visible:ring-brand/30 active:scale-95"
             >
               <span className="text-ink-faint">(</span>
-              <span className={`rounded-md px-1.5 py-0.5 font-bold ${isA ? `bg-strand-function-soft ${A_TEXT} ring-2 ring-strand-function` : "text-ink-faint"}`}>{la}</span>
+              <span className={`mx-0.5 rounded-md px-1 py-0.5 font-bold ${isA ? `bg-strand-function-soft ${A_TEXT} ring-2 ring-strand-function` : "text-ink-faint"}`}>{la}</span>
               <span className="text-ink-faint">+</span>
-              <span className={`rounded-md px-1.5 py-0.5 font-bold ${!isA ? `bg-strand-number-soft ${B_TEXT} ring-2 ring-strand-number` : "text-ink-faint"}`}>{lb}</span>
+              <span className={`mx-0.5 rounded-md px-1 py-0.5 font-bold ${!isA ? `bg-strand-number-soft ${B_TEXT} ring-2 ring-strand-number` : "text-ink-faint"}`}>{lb}</span>
               <span className="text-ink-faint">)</span>
             </button>
           ))}

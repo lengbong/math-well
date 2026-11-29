@@ -51,6 +51,8 @@ export interface H2ProbTableFilterState {
   independent: boolean;
 }
 
+/** "B: 1반" → "1반" (칸 이름을 쉬운 말로) */
+const tail = (name: string) => (name.includes(":") ? name.slice(name.indexOf(":") + 1).trim() : name);
 const FILTER_NAME: Record<Filter, string> = { all: "전체 보기", B: "B인 줄만 남기기", A: "A인 칸만 남기기" };
 const fr = (k: number, t: number) => {
   if (t === 0) return "?";
@@ -168,7 +170,7 @@ export default function H2ProbTableFilter({ params, onState }: WidgetProps<H2Pro
                 .map((i) => (
                   <Stepper
                     key={i}
-                    label={<span className={cellTone(i).text}>{`${p.rows[i < 2 ? 0 : 1].split(":")[0]}·${p.cols[i % 2].split(":")[0]} 칸`}</span>}
+                    label={<span className={cellTone(i).text}>{`${tail(p.rows[i < 2 ? 0 : 1])} · ${tail(p.cols[i % 2])}`}</span>}
                     ariaLabel={`${p.rows[i < 2 ? 0 : 1].split(":")[0]} ${p.cols[i % 2].split(":")[0]} 칸`}
                     value={counts[i]}
                     onChange={(v) => setCounts((c) => c.map((x, k) => (k === i ? v : x)))}
