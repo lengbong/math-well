@@ -45,7 +45,11 @@ const lesson: Lesson = {
           type: "text",
           md: `지민이가 낼 돈은 떡볶이 값과 김밥 값을 더한 거예요. 주문표의 **지민 행**(2, 1)과 가격표의 **가격 열**(3000, 2000)에서 ①번끼리, ②번끼리 곱해 더해요.
 
-$2 \\times 3000 + 1 \\times 2000 = 8000$(원)이에요. 서준이는 서준 행과 가격 열을 짝지어 $1 \\times 3000 + 3 \\times 2000 = 9000$(원)이에요.`,
+$2 \\times 3000 + 1 \\times 2000 = 8000$(원)이에요. 서준이는 서준 행과 가격 열을 짝지어 $1 \\times 3000 + 3 \\times 2000 = 9000$(원)이에요. 이름표를 떼고 행렬로 쓰면 이렇게 돼요.`,
+        },
+        {
+          type: "math",
+          tex: "\\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix}\\begin{pmatrix} 3000 \\\\ 2000 \\end{pmatrix} = \\begin{pmatrix} 8000 \\\\ 9000 \\end{pmatrix}",
         },
         {
           type: "check",
@@ -91,7 +95,7 @@ $2 \\times 3000 + 1 \\times 2000 = 8000$(원)이에요. 서준이는 서준 행�
         },
         {
           type: "math",
-          tex: "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\begin{pmatrix} p \\\\ r \\end{pmatrix} = \\begin{pmatrix} ap + br \\\\ cp + dr \\end{pmatrix}",
+          tex: "\\begin{aligned} &\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\begin{pmatrix} p & q \\\\ r & s \\end{pmatrix} \\\\ &= \\begin{pmatrix} ap+br & aq+bs \\\\ cp+dr & cq+ds \\end{pmatrix} \\end{aligned}",
         },
         {
           type: "check",
@@ -341,9 +345,10 @@ $AB$는 $A$의 행과 $B$의 열을, $BA$는 $B$의 행과 $A$의 열을 짝지�
           answer: [
             {
               type: "text",
-              md: "예를 들어 사진의 여러 특징(밝기, 색 등)을 한 행에 늘어놓고, 특징마다 얼마나 중요한지(가중치)를 한 열에 늘어놓아 '행 × 열'을 하면 점수 하나가 나와요. 이것을 수많은 행과 열에 대해 한꺼번에 하는 것이 행렬의 곱이에요. 그래서 인공지능용 칩은 행렬 곱을 빠르게 하도록 만들어져요.",
+              md: "예를 들어 사진의 여러 특징(밝기, 색 등)을 한 행에 늘어놓고, 특징마다 얼마나 중요한지(가중치)를 한 열에 늘어놓아 '행 × 열'을 하면 점수 하나가 나와요. 이것을 수많은 행과 열에 대해 한꺼번에 하는 것이 행렬의 곱이에요. 그래서 인공지능용 칩은 행렬 곱을 빠르게 하도록 만들어져요. 행 하나 × 열 하나는 중학교에서 본 일차식 $ax + by$에 수를 넣어 값을 구하는 것과 같은 모양이에요.",
             },
           ],
+          leadsTo: "m1-linear-expression",
         },
       ],
     },

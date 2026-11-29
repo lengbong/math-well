@@ -307,7 +307,7 @@ export default function MatrixTableAdder({ params, onState }: WidgetProps<Matrix
 
   return (
     <WidgetFrame
-      hint={editableList.length ? "고칠 칸을 누르고 아래 −/+로 바꿔 보세요" : "칸을 눌러 같은 자리를 찾아보세요"}
+      hint={editableList.length ? "고칠 칸을 누르고 아래 −/+로 바꿔 보세요" : op === "none" ? "칸을 눌러 몇째 행, 몇째 열인지 보세요" : "칸을 눌러 같은 자리를 찾아보세요"}
       readout={
         <>
           <Readout label="꼴">

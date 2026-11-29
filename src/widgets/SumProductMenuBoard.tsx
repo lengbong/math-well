@@ -266,7 +266,7 @@ export default function SumProductMenuBoard({ params, onState }: WidgetProps<Sum
           <Readout label={mode === "or" ? "하나만 고르기" : "하나씩 고르기"} tone="brand" emphasis>
             {formula}
           </Readout>
-          {picked && <Readout label="고른 경우">{picked.join(" + ")}</Readout>}
+          {picked && <Readout label="고른 경우">{picked.join(", ")}</Readout>}
         </>
       }
       controls={
