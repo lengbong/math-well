@@ -3,6 +3,8 @@
  * 소수 나눠 주기 판: (소수)÷(자연수)를 자릿값 막대로 직접 나눠 준다.
  * 1(큰 정사각형), 0.1(긴 막대), 0.01(작은 정사각형), 0.001(점)을 사람 수만큼 똑같이 나눠 주고,
  * 남아서 더 나눌 수 없으면 한 자리 아래 단위 10개로 쪼갠다. 세로셈의 "내려 쓰기"와 같은 과정이다.
+ * 자리마다 색이 정해져 있다: 1 = 주황, 0.1 = 파랑, 0.01 = 초록, 0.001 = 분홍. 레슨 글도 이 색 이름으로 가리킨다.
+ * 0.001까지 쪼개도 남고, 쪼갤 때마다 남는 개수가 같으면 "되풀이"를 알려 준다(나누어떨어지지 않는 나눗셈).
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
@@ -48,11 +50,19 @@ export interface DecimalShareBoardState {
   place: number;
   /** 누른 횟수 */
   moves: number;
+  /** 0.001까지 쪼개도 남고, 나눠 줄 때마다 남는 개수가 똑같이 되풀이되는지 */
+  repeating?: boolean;
 }
 
 const PLACES = 4; // 1, 0.1, 0.01, 0.001
 const UNIT_NAME = ["1", "0.1", "0.01", "0.001"];
 const PLACE_VALUE = [1, 0.1, 0.01, 0.001];
+const COLOR_NAME = ["주황", "파란", "초록", "분홍"];
+const SHAPE_NAME = ["큰 정사각형", "막대", "작은 칸", "점"];
+// Tailwind가 찾을 수 있게 클래스 이름을 글자 그대로 둔다.
+const FILL = ["fill-strand-number", "fill-strand-function", "fill-strand-geometry", "fill-strand-data"];
+const FILL_DIM = ["fill-strand-number/45", "fill-strand-function/45", "fill-strand-geometry/45", "fill-strand-data/45"];
+const TEXT = ["text-strand-number", "text-strand-function", "text-strand-geometry", "text-strand-data"];
 
 interface Board {
   pool: number[];
@@ -60,6 +70,8 @@ interface Board {
   /** 지금 다루는 자리 */
   cur: number;
   log: string[];
+  /** 나눠 줄 때마다 남은 개수 */
+  rems: number[];
 }
 
 function digitsOf(d: number): number[] {
@@ -75,7 +87,7 @@ function settle(b: Board): Board {
 }
 
 function initBoard(d: number): Board {
-  return settle({ pool: digitsOf(d), share: [0, 0, 0, 0], cur: 0, log: [] });
+  return settle({ pool: digitsOf(d), share: [0, 0, 0, 0], cur: 0, log: [], rems: [] });
 }
 
 const valueOf = (counts: number[]) => counts.reduce((s, c, i) => s + c * PLACE_VALUE[i], 0);
@@ -106,6 +118,8 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
   const canGive = pool[cur] >= n;
   const canBreak = !canGive && pool[cur] > 0 && cur < PLACES - 1;
   const stuck = !done && !canGive && !canBreak;
+  const rems = board.rems;
+  const repeating = stuck && rems.length >= 2 && rems[rems.length - 1] === rems[rems.length - 2];
 
   const give = () => {
     if (!canGive) return;
@@ -116,7 +130,7 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
     const nextShare = [...share];
     nextShare[cur] += each;
     const line = `${UNIT_NAME[cur]}이 ${pool[cur]}개 → ${n}${p.who}에게 ${each}개씩, ${left}개 남아요.`;
-    setBoard(settle({ pool: nextPool, share: nextShare, cur, log: [...board.log, line] }));
+    setBoard(settle({ pool: nextPool, share: nextShare, cur, log: [...board.log, line], rems: [...board.rems, left] }));
     setMoves((m) => m + 1);
   };
   const breakDown = () => {
@@ -126,7 +140,7 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
     nextPool[cur] = 0;
     nextPool[cur + 1] += c * 10;
     const line = `남은 ${UNIT_NAME[cur]} ${c}개를 쪼개면 ${UNIT_NAME[cur + 1]}이 ${c * 10}개예요. 원래 있던 것과 합하면 ${UNIT_NAME[cur + 1]}이 모두 ${nextPool[cur + 1]}개예요.`;
-    setBoard({ pool: nextPool, share, cur: cur + 1, log: [...board.log, line] });
+    setBoard({ pool: nextPool, share, cur: cur + 1, log: [...board.log, line], rems: board.rems });
     setMoves((m) => m + 1);
   };
   const reset = () => {
@@ -134,7 +148,7 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
     setMoves(0);
   };
 
-  useReportState(onState, { dividend, divisor: n, share: shareVal, leftover: poolLeft, done, stuck, place: cur, moves });
+  useReportState(onState, { dividend, divisor: n, share: shareVal, leftover: poolLeft, done, stuck, place: cur, moves, repeating });
 
   const u = p.unit;
   const hint = done
@@ -143,7 +157,9 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
       ? `${UNIT_NAME[cur]}이 ${pool[cur]}개 있어요. ${n}${p.who}에게 똑같이 나눠 주세요.`
       : canBreak
         ? `${UNIT_NAME[cur]}이 ${pool[cur]}개뿐이라 ${n}${p.who}에게 하나씩 줄 수 없어요. 쪼개 보세요.`
-        : `0.001보다 작게는 쪼개지 않을게요. 이 나눗셈은 끝나지 않을지도 몰라요.`;
+        : repeating
+          ? `쪼갤 때마다 ${rems[rems.length - 1]}개씩 남아요. 더 쪼개도 똑같은 일이 끝없이 되풀이돼요.`
+          : `0.001보다 작게는 쪼개지 않을게요. 이 나눗셈은 끝나지 않을지도 몰라요.`;
 
   const lockDividend = isLocked(p.lock, "dividend");
   const lockDivisor = isLocked(p.lock, "divisor");
@@ -164,7 +180,20 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
           {!done && <Readout label="아직 남은 양">{fmtNum(poolLeft, { digits: 3 })}{u}</Readout>}
           {pool[cur] > 0 && (
             <Readout label="지금 나눌 것">
-              {UNIT_NAME[cur]}이 {pool[cur]}개
+              <span className={TEXT[cur]}>
+                {UNIT_NAME[cur]}이 {pool[cur]}개
+              </span>
+            </Readout>
+          )}
+          {shareVal > 0 && (
+            <Readout label="한 사람이 받은 것">
+              {share.map((c, i) =>
+                c > 0 ? (
+                  <span key={i} className={`${TEXT[i]} mr-1.5 last:mr-0`}>
+                    {UNIT_NAME[i]}×{c}
+                  </span>
+                ) : null,
+              )}
             </Readout>
           )}
         </>
@@ -193,15 +222,23 @@ export default function DecimalShareBoard({ params, onState }: WidgetProps<Param
         </div>
       }
       footer={
-        board.log.length > 0 ? (
-          <ol className="list-decimal space-y-0.5 pl-5">
-            {board.log.map((l, i) => (
-              <li key={i}>{l}</li>
+        <div className="space-y-1.5">
+          <p className="flex flex-wrap gap-x-3 gap-y-0.5">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className={TEXT[i]}>
+                {COLOR_NAME[i]} {SHAPE_NAME[i]} = {UNIT_NAME[i]}
+              </span>
             ))}
-          </ol>
-        ) : (
-          <span>막대 1개는 1, 긴 막대는 0.1, 작은 칸은 0.01이에요.</span>
-        )
+            <span className="text-ink-faint">(10개가 모이면 한 자리 위 1개)</span>
+          </p>
+          {board.log.length > 0 && (
+            <ol className="list-decimal space-y-0.5 pl-5">
+              {board.log.map((l, i) => (
+                <li key={i}>{l}</li>
+              ))}
+            </ol>
+          )}
+        </div>
       }
     >
       <BoardDrawing pool={pool} share={share} n={n} cur={cur} who={p.who} />
@@ -253,7 +290,7 @@ function layoutRow(counts: number[], x0: number, maxX: number, yTop: number): { 
 }
 
 function PieceShape({ pc, hot }: { pc: Piece; hot?: boolean }) {
-  const cls = hot ? "fill-strand-number" : "fill-strand-number/70";
+  const cls = hot ? FILL[pc.place] : FILL_DIM[pc.place];
   if (pc.place === 0)
     return (
       <g>
