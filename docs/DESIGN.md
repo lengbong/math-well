@@ -109,7 +109,7 @@ scripts/                  gen-registry, validate-content
 
 ## 9. 배포
 
-GitHub Pages(https://lengbong.github.io/math-well/). `next.config.ts`의 `output: "export"`로 `out/`에 정적 파일을 만들고, `scripts/publish-pages.sh`가 그 결과만 `gh-pages` 브랜치에 올린다(Pages 설정: Deploy from a branch → gh-pages). `docs/deploy-workflow.yml`을 `.github/workflows/deploy.yml`로 넣으면 `main`에 올릴 때마다 검사 뒤 이 스크립트로 자동 배포한다.
+GitHub Pages(https://lengbong.github.io/math-well/). 브랜치는 `main` 하나만 쓴다. `main`에 올리면 `.github/workflows/deploy.yml`(원본은 `docs/deploy-workflow.yml`. Claude 세션은 workflows 권한이 없어 직접 넣지 못한다)이 검사 뒤 `next.config.ts`의 `output: "export"`로 `out/`에 정적 파일을 만들어 Pages에 바로 배포한다(Pages 설정: Source → GitHub Actions). 결과물을 담는 `gh-pages` 브랜치는 쓰지 않는다.
 
 - 서버 기능을 쓰지 않는다: Route Handler, 서버에서 `searchParams` 읽기, cookies/headers, 이미지 최적화.
 - 주소의 쿼리(`?from=`, `?c=`)는 클라이언트에서 `useSearchParams`로 읽고 `<Suspense>`로 감싼다.
