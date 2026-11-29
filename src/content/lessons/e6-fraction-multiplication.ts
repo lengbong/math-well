@@ -17,7 +17,7 @@ const lesson: Lesson = {
 
   hook: {
     title: "남은 케이크의 3분의 2",
-    md: `생일 파티가 끝나고 케이크가 $\\frac{3}{4}$ 남았어요. 다음 날 가족이 **남은 케이크의** $\\frac{2}{3}$을 먹었어요.
+    md: `생일 파티가 끝나고 케이크가 $\\frac{3}{4}$ 남았어요. 다음 날 가족이 **남은 케이크의** $\\frac{2}{3}$를 먹었어요.
 
 그럼 가족이 먹은 것은 **처음 케이크 한 판**의 얼마일까요? $\\frac{2}{3}$보다 많을까요, 적을까요?
 
@@ -64,7 +64,7 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "이번에는 판 3개를 옆으로 이었어요(**주황** 가로 3). 판마다 아래에서 $\\frac{2}{3}$만큼(**파랑** 세로)을 칠하면 **보라**가 돼요. '3의 $\\frac{2}{3}$', 곧 $3 \\times \\frac{2}{3}$이에요.",
+          md: "이번에는 판 3개를 옆으로 이었어요(**주황** 가로 3). 판마다 아래에서 $\\frac{2}{3}$만큼(**파랑** 세로)을 칠하면 **보라**가 돼요. '3의 $\\frac{2}{3}$', 곧 $3 \\times \\frac{2}{3}$예요.",
         },
         {
           type: "widget",
@@ -154,7 +154,7 @@ const lesson: Lesson = {
             prompt: "$2\\frac{1}{4} \\times 1\\frac{1}{3}$을 계산해 보세요.",
             answer: 3,
             hints: ["두 대분수를 먼저 가분수로 바꿔요.", "$\\frac{9}{4} \\times \\frac{4}{3}$에서 약분할 수 있는 것을 찾아보세요."],
-            explain: "$2\\frac{1}{4} = \\frac{9}{4}$, $1\\frac{1}{3} = \\frac{4}{3}$이에요. $\\frac{9}{4} \\times \\frac{4}{3} = \\frac{36}{12} = 3$이에요. 곱하기 전에 4끼리, 9와 3을 약분하면 $\\frac{3}{1} \\times \\frac{1}{1} = 3$으로 더 빨라요.",
+            explain: "$2\\frac{1}{4} = \\frac{9}{4}$, $1\\frac{1}{3} = \\frac{4}{3}$예요. $\\frac{9}{4} \\times \\frac{4}{3} = \\frac{36}{12} = 3$이에요. 곱하기 전에 4끼리, 9와 3을 약분하면 $\\frac{3}{1} \\times \\frac{1}{1} = 3$으로 더 빨라요.",
           },
         },
         {
@@ -312,7 +312,7 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "$\\frac{1}{4} \\times \\frac{2}{7}$을 기약분수로 나타내 보세요.",
+        prompt: "$\\frac{1}{4} \\times \\frac{2}{7}$를 기약분수로 나타내 보세요.",
         answer: 1 / 14,
         hints: ["분자끼리, 분모끼리 곱해요."],
         explain: "$\\frac{1}{4} \\times \\frac{2}{7} = \\frac{2}{28} = \\frac{1}{14}$이에요.",
@@ -324,7 +324,7 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "puzzle",
-        prompt: "가로는 $\\frac{2}{3}$으로 정해져 있어요. 세로를 알맞게 바꿔 진한 부분의 넓이가 **정사각형의 절반**($\\frac{1}{2}$)이 되게 해 보세요.",
+        prompt: "가로는 $\\frac{2}{3}$로 정해져 있어요. 세로를 알맞게 바꿔 진한 부분의 넓이가 **정사각형의 절반**($\\frac{1}{2}$)이 되게 해 보세요.",
         widget: "FractionAreaGrid",
         params: { a: 2, b: 3, c: 1, d: 2, lock: ["a", "b"] },
         goal: (s) => {
@@ -341,10 +341,10 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "numeric",
-        prompt: "길이가 $2\\frac{2}{5}$ m인 끈의 $\\frac{5}{6}$을 썼어요. 쓴 끈은 몇 m일까요?",
+        prompt: "길이가 $2\\frac{2}{5}$ m인 끈의 $\\frac{5}{6}$를 썼어요. 쓴 끈은 몇 m일까요?",
         answer: 2,
         unit: "m",
-        hints: ["$2\\frac{2}{5} \\times \\frac{5}{6}$을 계산해요.", "대분수를 가분수로 바꾸면 $\\frac{12}{5}$예요."],
+        hints: ["$2\\frac{2}{5} \\times \\frac{5}{6}$를 계산해요.", "대분수를 가분수로 바꾸면 $\\frac{12}{5}$예요."],
         explain: "$2\\frac{2}{5} \\times \\frac{5}{6} = \\frac{12}{5} \\times \\frac{5}{6} = \\frac{60}{30} = 2$이니 **2 m**예요.",
       },
     },

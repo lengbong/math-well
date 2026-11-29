@@ -245,9 +245,12 @@ function Board({ W, vals, names, stage, us, unit }: { W: number; vals: number[];
         return (
           <g key={lv}>
             <line x1={padL} x2={padL + plotW} y1={y} y2={y} className="stroke-line" strokeWidth={lv === 0 ? 1.5 : 0.75} />
-            <text x={padL - 6} y={y + 4} textAnchor="end" className="fill-ink-faint text-[11px]">
-              {fmtNum(cleanFloat(lv * us))}
-            </text>
+            {/* ②에서는 칸이 막대가 아니라 한 줄로 늘어서므로 높이 눈금 숫자를 숨긴다 */}
+            {stage !== 2 && (
+              <text x={padL - 6} y={y + 4} textAnchor="end" className="fill-ink-faint text-[11px]">
+                {fmtNum(cleanFloat(lv * us))}
+              </text>
+            )}
           </g>
         );
       })}
@@ -264,7 +267,7 @@ function Board({ W, vals, names, stage, us, unit }: { W: number; vals: number[];
             rx={3}
             className={`fill-strand-data ${b.extra ? "stroke-bad" : "stroke-surface"}`}
             strokeWidth={b.extra ? 2.5 : 1}
-            opacity={b.extra ? 0.55 : 1}
+            fillOpacity={b.extra ? 0.45 : 1}
             style={{
               transform: `translate(${b.x + 0.5}px, ${b.y + 1}px)`,
               transition: reduced ? undefined : `transform 0.6s ease ${stage === 3 ? Math.min(k * 25, 900) : Math.min(k * 12, 500)}ms`,

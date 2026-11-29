@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { Readout, Segmented, Stepper, Tex, WidgetFrame, clamp, gcd, isLocked, useReportState, withDefaults } from "@/widgets/kit";
+import { Readout, Segmented, Stepper, Tex, WidgetFrame, clamp, gcd, isLocked, josa, useReportState, withDefaults } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "케이크 두 번 자르기",
@@ -54,6 +54,8 @@ function useWidth<T extends HTMLElement>() {
 }
 
 const frac = (n: number, d: number) => (d === 1 ? `${n}` : `\\frac{${n}}{${d}}`);
+/** 그림 글자용 분수(분모가 1이면 자연수로) */
+const plain = (n: number, d: number) => (d === 1 ? `${n}` : `${n}/${d}`);
 const STAGES = [
   { value: 1 as const, label: "① 남은 케이크" },
   { value: 2 as const, label: "② 그중 또 자르기" },
@@ -165,7 +167,7 @@ function Cake({ W, a, b, c, d, stage }: { W: number; a: number; b: number; c: nu
     stage === 1
       ? `케이크 한 판을 ${b}조각으로 잘라 ${a}조각이 남음`
       : stage === 2
-        ? `남은 ${a}/${b}을 ${d}층으로 잘라 ${c}층을 먹음`
+        ? `남은 ${josa(plain(a, b), "을/를")} ${d}층으로 잘라 ${c}층을 먹음`
         : `한 판이 ${b * d}칸, 먹은 칸 ${a * c}칸`;
 
   return (
@@ -200,7 +202,7 @@ function Cake({ W, a, b, c, d, stage }: { W: number; a: number; b: number; c: nu
       {/* 이름표 */}
       {a > 0 && (
         <text x={x0 + keepW / 2} y={y0 - 8} textAnchor="middle" className="fill-strand-number text-[12px] font-semibold">
-          남은 {a}/{b}
+          남은 {plain(a, b)}
         </text>
       )}
       {a < b && stage === 1 && (
@@ -217,7 +219,7 @@ function Cake({ W, a, b, c, d, stage }: { W: number; a: number; b: number; c: nu
           style={{ paintOrder: "stroke" }}
           strokeWidth={3}
         >
-          먹은 {c}/{d}
+          먹은 {plain(c, d)}
         </text>
       )}
     </svg>
