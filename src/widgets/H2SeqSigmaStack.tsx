@@ -280,7 +280,7 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
       }
     >
       <div className="flex justify-center px-2 py-2">
-        <svg viewBox={`0 0 ${vbW} ${vbH}`} width="100%" style={{ maxWidth: vbW * 1.7 }} role="img" aria-label={`k=${m}부터 ${n}까지 ${fWord}개씩 쌓은 블록, 모두 ${sum}개`}>
+        <svg viewBox={`0 0 ${vbW} ${vbH}`} width="100%" style={{ maxWidth: vbW * 1.7, maxHeight: 330 }} role="img" aria-label={`k=${m}부터 ${n}까지 ${fWord}개씩 쌓은 블록, 모두 ${sum}개`}>
           <line x1={0} x2={vbW} y1={base} y2={base} className="stroke-line" strokeWidth={1} />
           {blocks}
         </svg>

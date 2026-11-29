@@ -54,7 +54,7 @@ const clampInt = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi
 const clean = (v: number) => Math.round(v * 1e9) / 1e9;
 const f = (v: number) => fmtFrac(clean(v), { maxDen: 1000 });
 const tf = (v: number) => texFrac(clean(v), { maxDen: 1000 });
-const fp = (v: number) => (v < 0 ? `(${f(v)})` : f(v));
+const fp = (v: number) => (v < 0 || !Number.isInteger(v) ? `(${f(v)})` : f(v));
 
 export default function H2SeqGrowthBars({ params, onState }: WidgetProps<H2SeqGrowthParams, H2SeqGrowthState>) {
   const p = withDefaults(params, {

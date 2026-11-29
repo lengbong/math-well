@@ -36,8 +36,8 @@ export interface H2SeqDominoState {
   pushed: number[];
 }
 
-const NEAR = 34;
-const FAR = 62;
+const NEAR = 30;
+const FAR = 54;
 const H = 54;
 const W = 11;
 const BASE = 86;
@@ -105,12 +105,12 @@ export default function H2SeqDominoRow({ params, onState }: WidgetProps<H2SeqDom
 
   // 위치
   const xs: number[] = [];
-  let x = 26;
+  let x = 16;
   for (let k = 1; k <= count; k++) {
     xs.push(x);
     if (k < count) x += linkOk(k) ? NEAR : FAR;
   }
-  const vbW = x + 40;
+  const vbW = x + 30;
   const vbH = BASE + 56;
   const label = (k: number) => (p.labelP ? `P(${k})` : `${k}`);
   const firstStanding = !isFallen(1);
@@ -170,7 +170,7 @@ export default function H2SeqDominoRow({ params, onState }: WidgetProps<H2SeqDom
                 onKeyDown={press(() => toggleGap(k))}
                 className={`outline-none ${lock ? "" : "cursor-pointer"} [&:focus-visible>rect]:stroke-brand`}
               >
-                <rect x={mid - 16} y={BASE + 18} width={32} height={34} rx={6} className={ok ? "fill-strand-geometry-soft" : "fill-bad-soft"} stroke="transparent" strokeWidth={2} />
+                <rect x={mid - 14} y={BASE + 18} width={28} height={34} rx={6} className={ok ? "fill-strand-geometry-soft" : "fill-bad-soft"} stroke="transparent" strokeWidth={2} />
                 <text x={mid} y={BASE + 40} textAnchor="middle" className={`text-[13px] font-bold ${ok ? "fill-strand-geometry" : "fill-bad"}`}>
                   {ok ? "⇔" : "✕"}
                 </text>
@@ -212,7 +212,7 @@ export default function H2SeqDominoRow({ params, onState }: WidgetProps<H2SeqDom
             );
           })}
           {xs.map((x0, i) => (
-            <text key={`t${i}`} x={x0 + W / 2} y={BASE + 13} textAnchor="middle" className={`text-[10px] ${isFallen(i + 1) ? "fill-strand-function font-bold" : "fill-ink-soft"}`}>
+            <text key={`t${i}`} x={x0 + W / 2} y={BASE + 14} textAnchor="middle" className={`${p.labelP ? "text-[11px]" : "text-[12px]"} ${isFallen(i + 1) ? "fill-strand-function font-bold" : "fill-ink-soft"}`}>
               {label(i + 1)}
             </text>
           ))}
