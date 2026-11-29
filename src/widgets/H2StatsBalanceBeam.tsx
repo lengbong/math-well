@@ -97,7 +97,7 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
     den: 4,
     counts: [1, 2, 1] as number[],
     outcomes: undefined as Outcome[] | undefined,
-    edit: false as boolean | number[],
+    edit: undefined as boolean | number[] | undefined,
     fulcrum: "mean" as string,
     fulcrumAt: undefined as number | undefined,
     fulcrumStep: 0.1,
@@ -165,7 +165,7 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
 
   const editable = (i: number) => (Array.isArray(p.edit) ? p.edit.includes(i) : !!p.edit);
   const X = p.name;
-  const showStats = mode === "mean" || balanced;
+  const showStats = sumIsOne && (mode === "mean" || balanced);
   const u = p.unit;
   const place = (x: number) => {
     if (pick == null) return;
@@ -221,7 +221,7 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
                   type="button"
                   aria-pressed={pick === i}
                   aria-label={`${o.label} 고르기${placed[i] != null ? ` (지금 ${X}=${placed[i]})` : ""}`}
-                  onClick={() => setPick(pick === i ? null : i)}
+                  onClick={() => setPick(i)}
                   className={`min-h-11 rounded-full border-2 px-3 text-sm font-medium outline-none transition focus-visible:ring-4 ring-strand-data/30 ${
                     pick === i
                       ? "border-strand-data bg-strand-data text-surface"
