@@ -1,0 +1,198 @@
+"use client";
+/**
+ * 두 점을 잇는 기울기(고2 미적분I, 평균변화율).
+ * 그래프 위의 두 점 A(a, f(a)), B(b, f(b))를 끌면 초록 가로 막대(x의 증가량), 보라 세로 막대(y의 증가량),
+ * 주황 직선(두 점을 잇는 직선)이 함께 바뀐다. 평균변화율 = 보라 ÷ 초록 = 주황 직선의 기울기.
+ */
+import { useState } from "react";
+import type { WidgetMeta, WidgetProps } from "@/content/types";
+import {
+  DragPoint,
+  FunctionPlot,
+  Label,
+  Readout,
+  Segment,
+  Stage,
+  Tex,
+  WidgetFrame,
+  clamp,
+  cleanFloat,
+  fmtFrac,
+  isLocked,
+  onGraph,
+  roundTo,
+  useReportState,
+  useStage,
+  withDefaults,
+} from "@/widgets/kit";
+
+export const meta: WidgetMeta = {
+  title: "두 점을 잇는 기울기",
+  description: "그래프 위의 두 점을 끌어 x의 증가량(초록), y의 증가량(보라), 두 점을 잇는 직선(주황)의 기울기를 봐요.",
+  strand: "function",
+  lab: true,
+};
+
+type Preset = { f: (x: number) => number; tex: string; view: [number, number, number, number]; xLabel?: string; yLabel?: string };
+const PRESETS: Record<string, Preset> = {
+  sq: { f: (x) => x * x, tex: "f(x) = x^2", view: [-1, 5, -1, 17] },
+  // 공을 떨어뜨린 거리 5t² (m)
+  fall: { f: (x) => 5 * x * x, tex: "s(t) = 5t^2", view: [-0.3, 4.3, -5, 85], xLabel: "t(초)", yLabel: "s(m)" },
+  lin: { f: (x) => 2 * x + 1, tex: "f(x) = 2x + 1", view: [-1, 5, -1, 11] },
+  cubic: { f: (x) => x * x * x - 3 * x, tex: "f(x) = x^3 - 3x", view: [-2.5, 2.5, -4, 4] },
+  down: { f: (x) => -x * x + 4 * x, tex: "f(x) = -x^2 + 4x", view: [-1, 5, -2, 6] },
+};
+
+/**
+ * params
+ * - fn: "sq" | "fall" | "lin" | "cubic" | "down". 기본 "sq"
+ * - a, b: 두 점의 처음 x. 기본 1, 3
+ * - step: 점이 움직이는 간격. 기본 0.5
+ * - range: [최소, 최대] 점이 움직일 수 있는 x. 기본 무대 안
+ * - lock: ["a"] | ["b"] | true — 잠긴 점은 움직이지 않는다
+ * - showRate: 평균변화율 값을 보일지. 기본 true
+ *
+ * onState: { fn, a, b, dx, dy, rate }  (a = b면 rate = null)
+ */
+type Params = { fn?: string; a?: number; b?: number; step?: number; range?: number[]; lock?: boolean | string[]; showRate?: boolean };
+
+export interface H2LimitSecantSlopeState {
+  fn: string;
+  a: number;
+  b: number;
+  dx: number;
+  dy: number;
+  rate: number | null;
+}
+
+export default function H2LimitSecantSlope({ params, onState }: WidgetProps<Params, H2LimitSecantSlopeState>) {
+  const r = withDefaults(params, {
+    fn: "sq" as string,
+    a: 1,
+    b: 3,
+    step: 0.5,
+    range: undefined as number[] | undefined,
+    lock: false as boolean | string[],
+    showRate: true,
+  });
+  const key = PRESETS[r.fn] ? r.fn : "sq";
+  const P = PRESETS[key];
+  const [xMin, xMax, yMin, yMax] = P.view;
+  const st = r.step > 0 ? r.step : 0.5;
+  const lo = r.range?.[0] ?? Math.ceil(xMin / st) * st;
+  const hi = r.range?.[1] ?? Math.floor(xMax / st) * st;
+  const q = (v: number) => clamp(cleanFloat(roundTo(v, st)), lo, hi);
+  const [a, setA] = useState(() => q(r.a));
+  const [b, setB] = useState(() => q(r.b));
+  const fa = cleanFloat(P.f(a));
+  const fb = cleanFloat(P.f(b));
+  const dx = cleanFloat(b - a);
+  const dy = cleanFloat(fb - fa);
+  const rate = dx === 0 ? null : cleanFloat(dy / dx);
+  useReportState(onState, { fn: key, a, b, dx, dy, rate });
+
+  const fr = (v: number) => fmtFrac(v, { maxDen: 20 });
+  const tx = (v: number) => fr(v).replace("−", "-");
+  const xs = key === "fall" ? "t" : "x";
+  const ys = key === "fall" ? "s" : "y";
+  const fn = key === "fall" ? "s" : "f";
+
+  return (
+    <WidgetFrame
+      hint="그래프 위의 두 점 A, B를 끌어 보세요"
+      readout={
+        <>
+          <Readout tone="function">
+            <Tex>{P.tex}</Tex>
+          </Readout>
+          <Readout label={<>{xs}의 증가량(초록)</>} tone="geometry">
+            <Tex>{`\\Delta ${xs} = ${tx(b)} - ${a < 0 ? `(${tx(a)})` : tx(a)} = ${tx(dx)}`}</Tex>
+          </Readout>
+          <Readout label={<>{ys}의 증가량(보라)</>} tone="algebra">
+            <Tex>{`\\Delta ${ys} = ${fn}(${tx(b)}) - ${fn}(${tx(a)}) = ${tx(dy)}`}</Tex>
+          </Readout>
+          {r.showRate && (
+            <Readout label="평균변화율 = 주황 직선의 기울기" tone="gold" emphasis>
+              {rate == null ? (
+                "두 점이 겹치면 구할 수 없어요"
+              ) : (
+                <Tex>{`\\frac{\\Delta ${ys}}{\\Delta ${xs}} = \\frac{${tx(dy)}}{${tx(dx)}} = ${tx(rate)}`}</Tex>
+              )}
+            </Readout>
+          )}
+        </>
+      }
+    >
+      <Stage
+        xMin={xMin}
+        xMax={xMax}
+        yMin={yMin}
+        yMax={yMax}
+        aspect={0.72}
+        grid
+        axes={{ xLabel: P.xLabel ?? "x", yLabel: P.yLabel ?? "y" }}
+        label={`${P.tex}의 그래프와 두 점 A, B를 잇는 직선`}
+      >
+        {rate != null && <SecantLine x0={a} y0={fa} m={rate} />}
+        <FunctionPlot f={P.f} />
+        {dx !== 0 && (
+          <>
+            <Segment from={[a, fa]} to={[b, fa]} tone="geometry" weight={4} />
+            <Segment from={[b, fa]} to={[b, fb]} tone="algebra" weight={4} />
+            <Label x={(a + b) / 2} y={fa} place={dy >= 0 ? "s" : "n"} tone="geometry" size={13} weight="bold">
+              {`Δ${xs} = ${fr(dx)}`}
+            </Label>
+            <Label x={b} y={(fa + fb) / 2} place={dx > 0 ? "e" : "w"} tone="algebra" size={13} weight="bold">
+              {`Δ${ys} = ${fr(dy)}`}
+            </Label>
+          </>
+        )}
+        <DragPoint
+          x={a}
+          y={fa}
+          label="점 A"
+          tone="ink"
+          disabled={isLocked(r.lock, "a")}
+          constrain={onGraph(P.f, lo, hi)}
+          snap={[st, 0]}
+          keyStep={st}
+          aria={{ now: a, min: lo, max: hi }}
+          valueText={() => `A의 ${xs} ${fr(a)}`}
+          bubble={() => `A(${fr(a)}, ${fr(fa)})`}
+          onChange={([x]) => setA(q(x))}
+        />
+        <DragPoint
+          x={b}
+          y={fb}
+          label="점 B"
+          tone="ink"
+          disabled={isLocked(r.lock, "b")}
+          constrain={onGraph(P.f, lo, hi)}
+          snap={[st, 0]}
+          keyStep={st}
+          aria={{ now: b, min: lo, max: hi }}
+          valueText={() => `B의 ${xs} ${fr(b)}`}
+          bubble={() => `B(${fr(b)}, ${fr(fb)})`}
+          onChange={([x]) => setB(q(x))}
+        />
+        <Label x={a} y={fa} place="nw" size={14} weight="bold">A</Label>
+        <Label x={b} y={fb} place="nw" size={14} weight="bold">B</Label>
+      </Stage>
+    </WidgetFrame>
+  );
+}
+
+/** 점 (x0, y0)을 지나고 기울기 m인 직선을 그림 영역 안에서만 */
+function SecantLine({ x0, y0, m }: { x0: number; y0: number; m: number }) {
+  const s = useStage();
+  const y = (x: number) => y0 + m * (x - x0);
+  let xa = s.xMin, xb = s.xMax;
+  if (m !== 0) {
+    const xt = x0 + (s.yMax - y0) / m;
+    const xbot = x0 + (s.yMin - y0) / m;
+    xa = Math.max(s.xMin, Math.min(xt, xbot));
+    xb = Math.min(s.xMax, Math.max(xt, xbot));
+  }
+  if (!(xb > xa)) return null;
+  return <Segment from={[xa, y(xa)]} to={[xb, y(xb)]} tone="gold" weight={2.5} />;
+}
