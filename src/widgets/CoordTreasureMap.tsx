@@ -203,7 +203,7 @@ export default function CoordTreasureMap({ params, onState }: WidgetProps<Params
           </g>
         ))}
         {p.guides && !p.walk && x !== 0 && <Segment from={[x, 0]} to={[x, y]} tone="brand" weight={1.25} dashed opacity={0.7} />}
-        {p.guides && y !== 0 && <Segment from={[0, y]} to={[x, y]} tone={p.walk ? "function" : "brand"} weight={1.25} dashed opacity={0.7} />}
+        {p.guides && y !== 0 && <Segment from={[0, y]} to={[x, y]} tone="brand" weight={1.25} dashed opacity={0.7} />}
         {p.walk && x !== 0 && (y === 0 ? <Vector from={[0, 0]} to={[x, 0]} tone="gold" weight={4} headSize={11} /> : <Segment from={[0, 0]} to={[x, 0]} tone="gold" weight={4} />)}
         {p.walk && y !== 0 && <Vector from={[x, 0]} to={[x, y]} tone="function" weight={4} headSize={11} />}
         <Label x={x} y={y} place={x >= 0 ? (y >= 0 ? "ne" : "se") : y >= 0 ? "nw" : "sw"} gap={12} tone="brand" weight="bold" size={14}>

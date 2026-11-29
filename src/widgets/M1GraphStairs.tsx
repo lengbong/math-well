@@ -110,6 +110,8 @@ export default function M1GraphStairs({ params, onState }: WidgetProps<Params, M
   useReportState(onState, { a, throughMarks });
 
   const A = fmtNum(a);
+  /** 계단 이름표를 붙일 계단: 원점 둘레의 글자(원점, 눈금)와 겹치지 않게 x = 2 → 3 계단(없으면 마지막 계단) */
+  const kx = Math.max(xFrom, Math.min(2, xTo - 1));
   const step = yLim > 12 ? 4 : yLim > 6 ? 2 : 1;
 
   return (
@@ -213,12 +215,12 @@ export default function M1GraphStairs({ params, onState }: WidgetProps<Params, M
               <Segment from={[x + 1, y(x)]} to={[x + 1, y(x + 1)]} tone="function" weight={3.5} />
             </g>
           ))}
-        {stairs && (
+        {stairs && xs.length > 1 && (
           <>
-            <Label x={0.5} y={0} place={a > 0 ? "s" : "n"} gap={6} tone="gold" weight="bold" size={13}>
+            <Label x={kx + 0.5} y={y(kx)} place={a > 0 ? "s" : "n"} gap={6} tone="gold" weight="bold" size={13}>
               가로 1
             </Label>
-            <Label x={1} y={a / 2} place="e" gap={8} tone="function" weight="bold" size={13}>
+            <Label x={kx + 1} y={(y(kx) + y(kx + 1)) / 2} place="e" gap={8} tone="function" weight="bold" size={13}>
               {`세로 ${A}`}
             </Label>
           </>
