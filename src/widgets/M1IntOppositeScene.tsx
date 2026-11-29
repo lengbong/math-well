@@ -170,7 +170,8 @@ export default function M1IntOppositeScene({ params, onState }: WidgetProps<M1In
 
   const ticks: number[] = [];
   for (let v = min; v <= max; v++) ticks.push(v);
-  const labelEvery = unitPx >= 22 ? 1 : 2;
+  // 가로에서 큰 수(−6000 등)는 글자가 넓어 겹치므로 더 넓은 칸을 요구한다
+  const labelEvery = unitPx >= (!vert && sc.scale > 1 ? 34 : 22) ? 1 : 2;
   const tone = value > 0 ? "number" : value < 0 ? "function" : "ink";
   const dirWord = vert ? (value > 0 ? "위로" : "아래로") : value > 0 ? "오른쪽으로" : "왼쪽으로";
 

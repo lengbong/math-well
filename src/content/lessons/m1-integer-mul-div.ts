@@ -237,7 +237,7 @@ $(-2) \\times (-3)$은 얼마일까요? 영상을 거꾸로 돌린다고 생각�
 
 유리수로 나눌 때는 초등학교에서처럼 **나누는 수의 역수를 곱해요.**`,
         },
-        { type: "math", tex: "\\left(-\\frac{3}{4}\\right) \\div \\left(+\\frac{3}{8}\\right) = \\left(-\\frac{3}{4}\\right) \\times \\left(+\\frac{8}{3}\\right) = -2" },
+        { type: "math", tex: "\\begin{aligned} &\\left(-\\frac{3}{4}\\right) \\div \\left(+\\frac{3}{8}\\right) \\\\ &= \\left(-\\frac{3}{4}\\right) \\times \\left(+\\frac{8}{3}\\right) = -2 \\end{aligned}" },
         {
           type: "text",
           md: `덧셈·뺄셈·곱셈·나눗셈과 거듭제곱이 섞인 식은 이 순서로 계산해요.
