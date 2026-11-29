@@ -282,8 +282,8 @@ export default function E6SolidStackPrism({ params, onState }: WidgetProps) {
       footer={
         groups && !flat ? (
           <span>
-            <b className="text-strand-geometry">초록</b>: 아래 밑면 둘레 · <b className="text-strand-algebra">보라</b>: {pyramid ? "위 밑면이 한 점이 되어 사라졌어요" : "위 밑면 둘레"} ·{" "}
-            <b className="text-strand-number">주황</b>: 아래와 위를 잇는 옆 모서리
+            <b className="text-strand-geometry">초록</b>: {pyramid ? "밑면 둘레" : "아래 밑면 둘레"} · <b className="text-strand-algebra">보라</b>: {pyramid ? "위 밑면이 한 점이 되어 사라졌어요" : "위 밑면 둘레"} ·{" "}
+            <b className="text-strand-number">주황</b>: {pyramid ? "밑면의 꼭짓점과 각뿔의 꼭짓점을 잇는 옆 모서리" : "아래와 위를 잇는 옆 모서리"}
           </span>
         ) : undefined
       }
