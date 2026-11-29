@@ -161,6 +161,8 @@ export default function H2TrigFerrisWheel({ params, onState }: WidgetProps<Param
 
   const tanY = t === null ? 0 : r * t;
   const tanClip = Math.max(-V + 0.1, Math.min(V - 0.1, tanY));
+  // 동경(또는 그 반대쪽 연장선)을 늘인 점선: 화면 밖이면 같은 직선 위에서 무대 끝까지만
+  const tanEnd: Vec2 = Math.abs(tanY) <= V - 0.1 ? [r, tanY] : [(r * (V - 0.1)) / Math.abs(tanY), tanClip];
   const qShade: Record<number, [number, number]> = { 1: [0, 0], 2: [-V, 0], 3: [-V, -V], 4: [0, -V] };
 
   return (
@@ -222,12 +224,12 @@ export default function H2TrigFerrisWheel({ params, onState }: WidgetProps<Param
         {showTan && (
           <>
             <Segment from={[r, -V]} to={[r, V]} tone="gold" weight={1} dashed opacity={0.6} />
-            {t !== null && <Segment from={[0, 0]} to={[r, tanClip]} tone="gold" weight={1.5} dashed />}
+            {t !== null && <Segment from={[0, 0]} to={tanEnd} tone="gold" weight={1.5} dashed />}
             {t !== null && <Segment from={[r, 0]} to={[r, tanClip]} tone="gold" weight={5} />}
             {t !== null && Math.abs(tanY) < V - 0.1 && <Point x={r} y={tanY} tone="gold" radius={4} />}
             {t !== null && (
-              <Label x={r} y={tanClip / 2} place="e" tone="gold" size={13} weight="bold">
-                {Math.abs(tanY) < V - 0.1 ? `tan ${n2(t)}` : "tan (화면 밖)"}
+              <Label x={r} y={0} place={tanY >= 0 ? "s" : "n"} gap={8} tone="gold" size={12} weight="bold">
+                {Math.abs(tanY) < V - 0.1 ? `tan θ = ${n2(t)}` : "tan θ (화면 밖)"}
               </Label>
             )}
           </>
@@ -241,7 +243,7 @@ export default function H2TrigFerrisWheel({ params, onState }: WidgetProps<Param
           </Label>
         )}
         {Math.abs(y) > 1e-9 && (
-          <Label x={x} y={y / 2} place={x >= 0 ? "e" : "w"} tone="function" size={13} weight="bold">
+          <Label x={x} y={y / 2} place={showTan ? (x >= 0 ? "w" : "e") : x >= 0 ? "e" : "w"} tone="function" size={13} weight="bold">
             {n2(y)}
           </Label>
         )}

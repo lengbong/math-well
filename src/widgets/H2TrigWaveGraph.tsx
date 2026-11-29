@@ -40,6 +40,7 @@ import {
   WidgetFrame,
   arrowHead,
   fmtNum,
+  gcd,
   isLocked,
   tone,
   useReportState,
@@ -273,17 +274,30 @@ function Transform({
   const bTex = b === 1 ? "" : n2(b);
   const inner = ph === 0 ? `${bTex}x` : `${bTex}\\left(x ${ph > 0 ? "-" : "+"} ${texPi(Math.abs(ph) * 30)}\\right)`;
   const eq = `y = ${aTex}\\${fn} ${inner}${d === 0 ? "" : ` ${sgn(d)} ${n2(Math.abs(d))}`}`;
-  const periodDeg = Math.round((period * 180) / PI);
+  // 주기를 정확한 π의 분수로(b는 0.5 단위): sin·cos는 2π/|b| = 4/(2|b|)·π, tan은 π/|b| = 2/(2|b|)·π
+  const b2 = Math.round(Math.abs(b) * 2);
+  const pNum = isTan ? 2 : 4;
+  const pg = gcd(pNum, b2) || 1;
+  const pn = pNum / pg;
+  const pd = b2 / pg;
+  const periodTex = pd === 1 ? `${pn === 1 ? "" : pn}\\pi` : pn === 1 ? `\\frac{\\pi}{${pd}}` : `\\frac{${pn}}{${pd}}\\pi`;
+  const free = (["a", "b", "d"] as const).filter((k) => !isLocked(lock, k));
+  // tan의 점근선: b(x − p) = π/2 + nπ
+  const asym: number[] = [];
+  if (isTan) for (let n = -20; n <= 20; n++) {
+    const x = pr + (PI / 2 + n * PI) / b;
+    if (x > xMin && x < xMax) asym.push(x);
+  }
   return (
     <WidgetFrame
-      hint="a, b, d를 바꿔 그래프가 어떻게 변하는지 보세요"
+      hint={`${free.join(", ")}를 바꿔 그래프가 어떻게 변하는지 보세요`}
       readout={
         <>
           <Readout label="식" tone="function" emphasis>
             <Tex>{eq}</Tex>
           </Readout>
           <Readout label="주기">
-            <Tex>{texPi(periodDeg)}</Tex>
+            <Tex>{periodTex}</Tex>
           </Readout>
           <Readout label="최댓값" tone="geometry">
             {max === null ? "없음" : n2(max)}
@@ -324,6 +338,9 @@ function Transform({
         {g && <FunctionPlot f={g} tone="gold" weight={3} dashed />}
         {max !== null && <Segment from={[xMin, max]} to={[xMax, max]} tone="geometry" weight={1.25} dashed />}
         {min !== null && <Segment from={[xMin, min]} to={[xMax, min]} tone="geometry" weight={1.25} dashed />}
+        {asym.map((x) => (
+          <Segment key={x} from={[x, -yM]} to={[x, yM]} tone="soft" weight={1.25} dashed />
+        ))}
         <FunctionPlot f={f} tone="function" weight={3} />
         <PeriodBracket from={pr >= 0 ? pr : pr + period * Math.ceil(-pr / period)} len={period} y={Math.min(yM - 0.35, (max ?? 2) + 0.45)} />
       </Stage>

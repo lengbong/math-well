@@ -129,7 +129,13 @@ function Wrap({ r0, rMin, rMax, t0, sector, lock, onState }: { r0: number; rMin:
   const P: Vec2 = [r * Math.cos(t), r * Math.sin(t)];
   return (
     <WidgetFrame
-      hint="끈을 감아 보세요. 반지름을 바꿔도 끈 1개의 각은 그대로일까요?"
+      hint={
+        isLocked(lock, "r")
+          ? "끈을 감아 보세요. 반 바퀴, 한 바퀴에는 끈이 몇 개 들까요?"
+          : isLocked(lock, "t")
+            ? "반지름을 바꿔 보세요. 끈 1개의 각은 그대로일까요?"
+            : "끈을 감아 보세요. 반지름을 바꿔도 끈 1개의 각은 그대로일까요?"
+      }
       readout={
         <>
           <Readout label="감은 끈" tone="geometry" emphasis>
@@ -283,6 +289,7 @@ function General({
           <Readout label="각 θ" tone="brand" emphasis>
             <Tex>{`\\theta = ${texOf(deg)}`}</Tex>
           </Readout>
+          {rad && <Readout label="도로는">{`${deg}°`}</Readout>}
           <Readout label="같은 동경">
             <Tex>{`${rad ? "2\\pi" : "360^\\circ"} \\times ${turns < 0 ? `(${turns})` : turns} + ${texOf(rest)}`}</Tex>
           </Readout>
