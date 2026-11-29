@@ -30,14 +30,14 @@ const lesson: Lesson = {
       title: "기준량을 100칸으로",
       blocks: [
         {
-          type: "text",
-          md: "기준량이 20명이면 100칸을 20명이 나누어 가지니 **한 명이 5칸**이에요. 기준량이 25명이면 한 명이 4칸이고요. 기준량을 바꿔 가며 한 명이 몇 칸인지 보세요.",
-        },
-        {
           type: "widget",
           widget: "PercentGrid",
           params: { base: 20, part: 7 },
-          caption: "기준량을 50명으로 바꾸면 한 명은 몇 칸이 될까요? 30명이면요?",
+          caption: "동그라미 하나가 학생 한 명이에요. 기준량을 50명으로 바꾸면 한 명은 몇 칸을 칠할까요? 30명이면요?",
+        },
+        {
+          type: "text",
+          md: "기준량이 20명이면 100칸을 20명이 똑같이 나누어 가지니 **한 명이 5칸**이에요. 동그라미 하나를 누를 때마다 분홍 칸이 5칸씩 늘어나죠. 기준량이 25명이면 한 명이 4칸이고요.",
         },
         {
           type: "text",
@@ -67,16 +67,16 @@ const lesson: Lesson = {
       title: "비율과 백분율 오가기",
       blocks: [
         {
+          type: "widget",
+          widget: "PercentGrid",
+          params: { mode: "amount", base: 1, unit: "", percent: 75, percentStep: 1, partLabel: "비율", restLabel: "나머지" },
+          caption: "이번에는 모눈 한 판 전체가 수 1이에요. 칸 수를 바꾸면 '비율' 칸의 소수는 어떻게 바뀌나요? 50칸, 8칸이면요?",
+        },
+        {
           type: "text",
-          md: "비율은 기준량을 **1**로, 백분율은 기준량을 **100**으로 볼 때의 값이에요. 그래서 비율에 100을 곱하면 백분율, 백분율을 100으로 나누면 비율이에요.",
+          md: "모눈 한 판 전체(기준량)를 **1**로 보면 1칸은 $0.01$이에요. 75칸을 칠하면 비율은 $0.75$, 칸 수로 세면 75칸, 곧 **75%**예요. 비율은 기준량을 **1**로, 백분율은 기준량을 **100**칸으로 볼 때의 값이라서 비율에 100을 곱하면 백분율, 백분율을 100으로 나누면 비율이에요.",
         },
         { type: "math", tex: "\\begin{gathered} \\frac{3}{4} = 0.75 \\;\\xrightarrow{\\times 100}\\; 75\\% \\\\ 120\\% \\;\\xrightarrow{\\div 100}\\; 1.2 \\end{gathered}" },
-        {
-          type: "widget",
-          widget: "RatioMixer",
-          params: { a: 1, b: 4, show: ["ratio", "rate", "percent"] },
-          caption: "백분율이 딱 50%, 100%, 200%가 되는 짝을 찾아보세요. 비율은 각각 얼마인가요?",
-        },
         {
           type: "check",
           question: {
