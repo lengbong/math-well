@@ -25,6 +25,7 @@ import type { WidgetMeta, WidgetProps } from "@/content/types";
 import {
   DragPoint,
   Label,
+  useStage,
   Point,
   Polygon,
   Readout,
@@ -78,24 +79,34 @@ const same = (p: Vec2, q: Vec2) => Math.abs(p[0] - q[0]) < 1e-9 && Math.abs(p[1]
 const mid = (p: Vec2, q: Vec2): Vec2 => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
 const tc = (p: Vec2) => `(${fmtNum(p[0])}, ${fmtNum(p[1])})`;
 
-/** 화살표 옆(왼쪽 법선 방향)에 붙이는 이름표 자리 */
-function side(from: Vec2, to: Vec2, flip = false): "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw" {
+/** 화살표 가운데에서 법선 방향(왼쪽, right면 오른쪽)으로 떨어진 곳에 이름표 */
+function ArrowName({ at, from, to, right, tone, tex }: { at: Vec2; from: Vec2; to: Vec2; right: boolean; tone: Tone; tex: string }) {
+  const st = useStage();
   const d = sub(to, from);
-  const nx = flip ? d[1] : -d[1];
-  const ny = flip ? -d[0] : d[0];
-  const ang = Math.atan2(ny, nx);
-  const k = Math.round(ang / (Math.PI / 4));
-  return (["e", "ne", "n", "nw", "w", "sw", "s", "se", "w"] as const)[(k + 8) % 8];
+  const L = Math.hypot(d[0], d[1]) || 1;
+  const nx = (right ? d[1] : -d[1]) / L;
+  const ny = (right ? -d[0] : d[0]) / L;
+  // 글자 폭을 어림해 화살표에서 겹치지 않게: 가로로 누운 법선일수록 더 멀리
+  const px = 14 + 18 * Math.abs(nx) * Math.min(tex.length / 8, 2);
+  const off = px / st.unitX;
+  return <Label x={at[0] + nx * off} y={at[1] + ny * off} place="c" tone={tone} size={16} tex={tex} />;
 }
 
-/** 이름표 붙은 화살표 */
-function Arrow({ from, to, tone, tex, weight = 4, dashed, opacity, flip }: { from: Vec2; to: Vec2; tone: Tone; tex?: string; weight?: number; dashed?: boolean; opacity?: number; flip?: boolean }) {
+/** 이름표 붙은 화살표. away를 주면 그 점에서 먼 쪽에 이름표를 붙인다 */
+function Arrow({ from, to, tone, tex, weight = 4, dashed, opacity, flip, away }: { from: Vec2; to: Vec2; tone: Tone; tex?: string; weight?: number; dashed?: boolean; opacity?: number; flip?: boolean; away?: Vec2 }) {
   if (same(from, to)) return <Point x={from[0]} y={from[1]} tone={tone} radius={4} />;
   const c = mid(from, to);
+  let f = flip;
+  if (away) {
+    const d = sub(to, from);
+    const w = sub(away, from);
+    const cr = d[0] * w[1] - d[1] * w[0];
+    if (Math.abs(cr) > 1e-9) f = cr > 0;
+  }
   return (
     <>
       <Vector from={from} to={to} tone={tone} weight={weight} headSize={14} dashed={dashed} opacity={opacity} />
-      {tex && <Label x={c[0]} y={c[1]} place={side(from, to, flip)} gap={10} tone={tone} tex={tex} />}
+      {tex && <ArrowName at={c} from={from} to={to} right={!!f} tone={tone} tex={tex} />}
     </>
   );
 }
@@ -194,9 +205,9 @@ export default function H3VecArrowChain({ params, onState }: WidgetProps<Record<
       body.push(<Arrow key="b2" from={O} to={b} tone={B_TONE} weight={3} dashed opacity={0.75} />);
       body.push(<Arrow key="a2" from={b} to={Tb} tone={A_TONE} weight={3} dashed opacity={0.75} />);
     }
-    body.push(<Arrow key="r" from={O} to={Tb} tone={R_TONE} tex="\vec{a} + \vec{b}" weight={5} flip />);
-    body.push(<Arrow key="a" from={O} to={Ta} tone={A_TONE} tex="\vec{a}" />);
-    body.push(<Arrow key="b" from={Ta} to={Tb} tone={B_TONE} tex="\vec{b}" />);
+    body.push(<Arrow key="r" from={O} to={Tb} tone={R_TONE} tex="\vec{a} + \vec{b}" weight={5} away={Ta} />);
+    body.push(<Arrow key="a" from={O} to={Ta} tone={A_TONE} tex="\vec{a}" away={Tb} />);
+    body.push(<Arrow key="b" from={Ta} to={Tb} tone={B_TONE} tex="\vec{b}" away={O} />);
     if (target) body.push(<Star key="star" at={target} />);
     if (!lk("a")) body.push(<DragPoint key="da" x={Ta[0]} y={Ta[1]} snap={1} label="파란 화살표 a의 끝점" tone={A_TONE} valueText={() => `a의 끝 ${tc(Ta)}`} onChange={(v) => setA(inView(v))} />);
     if (!lk("b"))
@@ -244,9 +255,9 @@ export default function H3VecArrowChain({ params, onState }: WidgetProps<Record<
       body.push(<Arrow key="nb" from={a} to={add(a, nb)} tone={B_TONE} tex="-\vec{b}" weight={3} dashed />);
       body.push(<Arrow key="r2" from={O} to={add(a, nb)} tone={R_TONE} weight={3} dashed opacity={0.7} />);
     }
-    body.push(<Arrow key="a" from={O} to={a} tone={A_TONE} tex="\vec{a}" />);
-    body.push(<Arrow key="b" from={O} to={b} tone={B_TONE} tex="\vec{b}" flip />);
-    body.push(<Arrow key="r" from={b} to={a} tone={R_TONE} tex="\vec{a} - \vec{b}" weight={5} />);
+    body.push(<Arrow key="a" from={O} to={a} tone={A_TONE} tex="\vec{a}" away={b} />);
+    body.push(<Arrow key="b" from={O} to={b} tone={B_TONE} tex="\vec{b}" away={a} />);
+    body.push(<Arrow key="r" from={b} to={a} tone={R_TONE} tex="\vec{a} - \vec{b}" weight={5} away={O} />);
     if (target) body.push(<Star key="star" at={target} />);
     if (!lk("a")) body.push(<DragPoint key="da" x={a[0]} y={a[1]} snap={1} label="파란 화살표 a의 끝점" tone={A_TONE} valueText={() => `a의 끝 ${tc(a)}`} onChange={(v) => setA(inView(v))} />);
     if (!lk("b")) body.push(<DragPoint key="db" x={b[0]} y={b[1]} snap={1} label="주황 화살표 b의 끝점" tone={B_TONE} valueText={() => `b의 끝 ${tc(b)}`} onChange={(v) => setB(inView(v))} />);

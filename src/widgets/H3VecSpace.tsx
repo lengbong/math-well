@@ -22,7 +22,7 @@
  * - ball: plane 모드에서 함께 그릴 구 [중심 x, y, z, 반지름] (접평면 보기)
  * - showEq: 방정식을 값 표시줄에 보일지. 기본 false
  * - range: 성분 조작 범위(절댓값). 기본 3
- * - yaw, pitch: 처음 보는 각(도). 기본 −30, 18
+ * - yaw, pitch: 처음 보는 각(도). 기본 −40, 20
  * - lock: true | ["P", "u", "t", "n", "Q", "C", "r"]
  *
  * onState: { mode, P, len2, A, u, t, X, n, Q, dotQ, C, r, on: 도형 위에 있는 별의 수, total: 별의 수, tangent }
@@ -152,8 +152,8 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
     ball: undefined as number[] | undefined,
     showEq: false,
     range: 3,
-    yaw: -30,
-    pitch: 18,
+    yaw: -40,
+    pitch: 20,
     lock: false as boolean | string[],
   });
   const mode: Mode = (["vector", "line", "plane", "sphere"] as const).includes(p.mode as Mode) ? (p.mode as Mode) : "vector";
@@ -176,7 +176,7 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
   const orbit = useOrbit({ yaw: p.yaw * DEG, pitch: p.pitch * DEG }, { pitchMin: -10 * DEG, pitchMax: 80 * DEG });
   const [wrapRef, W] = useMeasuredWidth<HTMLDivElement>();
   const H = Math.round(clamp(W * 0.78, 280, 440));
-  const scale = (Math.min(W, H) / (2 * (L + 1))) * 1.0;
+  const scale = Math.min(W, H * 1.3) / (2 * (L + 0.9));
   const view: View3 = orbit.view;
   const S = (q: V3): V3 => {
     const pr = project([q[1], q[2], q[0]], view);

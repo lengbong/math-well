@@ -201,7 +201,7 @@ export default function H3VecLineWalker({ params, onState }: WidgetProps<Record<
     for (const [i, q] of targets.entries()) body.push(<Star key={`s${i}`} at={q} on={onLine(q)} />);
     body.push(<Point key="A" x={A[0]} y={A[1]} tone="ink" radius={5} />);
     body.push(<Label key="Al" x={A[0]} y={A[1]} place="sw" gap={12} weight="bold">{`A${tc(A)}`}</Label>);
-    body.push(<Label key="Pl" x={P[0]} y={P[1]} place="nw" gap={14} tone={P_TONE} weight="bold">{`P${tc(P)}`}</Label>);
+    body.push(<Label key="Pl" x={P[0]} y={P[1]} place={P[0] >= A[0] ? "se" : "sw"} gap={14} tone={P_TONE} weight="bold">{`P${tc(P)}`}</Label>);
     if (!lk("n"))
       body.push(
         <DragPoint key="dN" x={N[0]} y={N[1]} snap={1} label="법선벡터 n의 끝점" tone={N_TONE} valueText={() => `n(${n[0]}, ${n[1]})`} onChange={(v) => setN(R([v[0] - A[0], v[1] - A[1]]))} />,

@@ -142,7 +142,6 @@ export default function H3VecShadowDot({ params, onState }: WidgetProps<Record<s
         {p.showShadow && la2 > 0 && lb2 > 0 && (
           <>
             <Segment from={b} to={foot} tone="soft" weight={1.5} dashed />
-            {!perpendicular && <Segment from={O} to={foot} tone={S_TONE} weight={9} opacity={0.6} />}
             <Point x={foot[0]} y={foot[1]} tone={S_TONE} radius={4.5} />
             {!perpendicular && Math.hypot(b[0] - foot[0], b[1] - foot[1]) > 0.6 && <AngleMark vertex={foot} a={b} b={O} radius={10} tone="soft" right />}
           </>
@@ -150,8 +149,9 @@ export default function H3VecShadowDot({ params, onState }: WidgetProps<Record<s
         {p.showAngle && !zero && !(Math.abs(cos) > 0.9999) && <AngleMark vertex={O} a={a} b={b} radius={26} tone="ink" tex="\theta" />}
         <Vector from={O} to={a} tone={A_TONE} weight={4.5} headSize={14} />
         <Vector from={O} to={b} tone={B_TONE} weight={4.5} headSize={14} />
-        <Label x={a[0]} y={a[1]} place="se" gap={14} tone={A_TONE} tex={`\\vec{a}${tc(a).replace(/−/g, "-")}`} />
-        <Label x={b[0]} y={b[1]} place="ne" gap={14} tone={B_TONE} tex={`\\vec{b}${tc(b).replace(/−/g, "-")}`} />
+        {p.showShadow && la2 > 0 && lb2 > 0 && !perpendicular && <Segment from={O} to={foot} tone={S_TONE} weight={8} opacity={0.8} />}
+        <Label x={a[0]} y={a[1]} place="se" gap={18} tone={A_TONE} tex={`\\vec{a}${tc(a).replace(/−/g, "-")}`} />
+        <Label x={b[0]} y={b[1]} place="ne" gap={18} tone={B_TONE} tex={`\\vec{b}${tc(b).replace(/−/g, "-")}`} />
         {lk("a") ? <Point x={a[0]} y={a[1]} tone={A_TONE} /> : <DragPoint x={a[0]} y={a[1]} snap={1} label="파란 화살표 a의 끝점" tone={A_TONE} valueText={() => `a${tc(a)}`} onChange={(v) => setA(fit(v))} />}
         {lk("b") ? <Point x={b[0]} y={b[1]} tone={B_TONE} /> : <DragPoint x={b[0]} y={b[1]} snap={1} label="주황 화살표 b의 끝점" tone={B_TONE} valueText={() => `b${tc(b)}`} onChange={(v) => setB(fit(v))} />}
       </Stage>
