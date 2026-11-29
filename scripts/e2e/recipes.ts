@@ -794,3 +794,83 @@ async function sketch(c: Ctx, truth: (h: number[][]) => number[][]) {
     for (let col = 0; col < g[r].length; col++)
       if (g[r][col]) await c.press(pad.getByRole("button", { name: `${r + 1}번째 줄 ${col + 1}번째 칸` }), "Enter");
 }
+
+/* ───────── 고1: 함수, 유리함수와 무리함수 ───────── */
+
+/** 화살표 대응: X의 원소를 고른 뒤 Y의 원소를 눌러 화살표를 잇거나 지운다(keyboard면 Enter로) */
+async function tapArrow(c: Ctx, x: string | number, ys: (string | number)[], keyboard = false) {
+  const from = c.btn(`X의 원소 ${x}`);
+  if (keyboard) await c.press(from, "Enter");
+  else await from.click();
+  for (const y of ys) {
+    const to = c.card.getByRole("button", { name: new RegExp(`^Y의 원소 ${y},`) }).first();
+    if (keyboard) await c.press(to, "Enter");
+    else await to.click();
+    await c.wait(40);
+  }
+}
+
+Object.assign(RECIPES, {
+  // 함수와 일대일대응: 화살표 잇기
+  "h1-function c:injective-not-bijective": async (c) => {
+    await tapArrow(c, 1, ["b"]);
+    await tapArrow(c, 2, ["c"]);
+    await tapArrow(c, 3, ["d"]);
+  },
+  "h1-function c:bijection-with-conditions": async (c) => {
+    // 처음 화살표 1→1, 2→2를 지우고 다시 잇는다(키보드)
+    await tapArrow(c, 1, [1, 3], true);
+    await tapArrow(c, 2, [2, 4], true);
+    await tapArrow(c, 3, [1], true);
+    await tapArrow(c, 4, [2], true);
+  },
+
+  // 합성함수: 순서를 바꾸고 x 맞추기, 뒤 기계의 계수 맞추기
+  "h1-composite-function c:make-eleven": async (c) => {
+    await c.card.getByRole("radiogroup", { name: "기계의 순서" }).getByRole("radio", { name: "g 먼저, 그다음 f" }).click();
+    await stepTo(c, "넣는 수 x", (s) => s.x, 4);
+  },
+  "h1-composite-function c:find-g": async (c) => {
+    await stepTo(c, "g의 x의 계수", (s) => s.g[1], 3);
+    await stepTo(c, "g의 상수항", (s) => s.g[0], -2);
+  },
+
+  // 역함수: 일대일대응으로 고치기, 역함수의 그래프가 두 점을 지나게
+  "h1-inverse-function c:make-invertible": async (c) => {
+    await tapArrow(c, 1, ["a", "d"]);
+    await tapArrow(c, 2, ["a", "b"]);
+    await tapArrow(c, 3, ["c", "a"]);
+    await tapArrow(c, 4, ["c"]);
+  },
+  "h1-inverse-function c:inverse-through-points": async (c) => {
+    await c.setSlider(c.slider("a"), 2);
+    await c.setSlider(c.slider("b"), 1);
+  },
+
+  // 유리함수: 점근선의 교점을 키보드로 옮기고 k 맞추기
+  "h1-rational-function c:place-asymptotes": async (c) => {
+    const cross = c.slider("두 점근선이 만나는 점");
+    await c.press(cross, "ArrowRight", 2);
+    await c.press(cross, "ArrowDown", 1);
+    await c.setSlider(c.slider("k"), 3);
+  },
+  "h1-rational-function c:three-points": async (c) => {
+    await c.setSlider(c.slider("k"), -2);
+    await c.setSlider(c.slider("p"), -1);
+    await c.setSlider(c.slider("q"), 1);
+  },
+
+  // 무리함수: 시작하는 점을 옮기고 a와 부호 맞추기
+  "h1-irrational-function c:start-and-points": async (c) => {
+    const start = c.slider("그래프가 시작하는 점");
+    await c.press(start, "ArrowLeft", 2);
+    await c.press(start, "ArrowUp", 1);
+    await c.setSlider(c.slider("a"), 2);
+  },
+  "h1-irrational-function c:three-points-hidden": async (c) => {
+    await c.card.getByRole("radiogroup", { name: "근호 앞의 부호" }).getByRole("radio", { name: "근호 앞 부호 음" }).click();
+    await c.setSlider(c.slider("a"), -1);
+    await c.setSlider(c.slider("p"), 3);
+    await c.setSlider(c.slider("q"), 2);
+  },
+} satisfies Record<string, Recipe>);
