@@ -146,7 +146,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "$x \\neq 0$에서 $(\\ln|x|)' = \\frac{1}{x}$예요. 그리고 지수가 $-1$이 아닌 실수 $\\alpha$이면 $x^{\\alpha}$의 부정적분은 다항함수 때와 같은 모양이에요.",
+          md: "$x \\neq 0$에서 $(\\ln|x|)' = \\frac{1}{x}$예요. 그리고 $x > 0$에서 지수가 $-1$이 아닌 실수 $\\alpha$이면 $x^{\\alpha}$의 부정적분은 다항함수 때와 같은 모양이에요.",
         },
         { type: "math", tex: "\\int \\frac{1}{x}\\,dx = \\ln|x| + C" },
         { type: "math", tex: "\\int x^{\\alpha}\\,dx = \\frac{x^{\\alpha+1}}{\\alpha+1} + C" },
@@ -192,7 +192,7 @@ const lesson: Lesson = {
           blocks: [
             {
               type: "text",
-              md: "모두 미분 공식을 거꾸로 읽은 것이에요. 미분해서 확인해 보세요.\n\n- $\\int e^{x}\\,dx = e^{x} + C$, $\\int a^{x}\\,dx = \\frac{a^{x}}{\\ln a} + C$\n- $\\int \\frac{1}{x}\\,dx = \\ln|x| + C$\n- $\\int \\sin x\\,dx = -\\cos x + C$, $\\int \\cos x\\,dx = \\sin x + C$\n- $\\int \\sec^{2} x\\,dx = \\tan x + C$, $\\int \\csc^{2} x\\,dx = -\\cot x + C$\n- $\\int \\sec x\\tan x\\,dx = \\sec x + C$, $\\int \\csc x\\cot x\\,dx = -\\csc x + C$",
+              md: "모두 미분 공식을 거꾸로 읽은 것이에요. 미분해서 확인해 보세요.\n\n- $\\int e^{x}\\,dx = e^{x} + C$\n- $\\int a^{x}\\,dx = \\frac{a^{x}}{\\ln a} + C$\n- $\\int \\frac{1}{x}\\,dx = \\ln|x| + C$\n- $\\int \\sin x\\,dx = -\\cos x + C$\n- $\\int \\cos x\\,dx = \\sin x + C$\n- $\\int \\sec^{2} x\\,dx = \\tan x + C$\n- $\\int \\csc^{2} x\\,dx = -\\cot x + C$\n- $\\int \\sec x\\tan x\\,dx = \\sec x + C$\n- $\\int \\csc x\\cot x\\,dx = -\\csc x + C$",
             },
           ],
         },
@@ -251,7 +251,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "없어요. 두 길 $F$, $G$가 모두 표지판을 따르면 $(F - G)' = f - f = 0$이에요. 어느 구간에서나 도함수가 0인 함수는 평균값 정리에 따라 상수예요. 그래서 두 길의 차이는 늘 상수, 곧 위아래로 옮긴 것뿐이에요.",
+              md: "없어요. 두 길 $F$, $G$가 모두 표지판을 따르면 $(F - G)' = f - f = 0$이에요. 끊긴 데 없는 한 구간에서 도함수가 늘 0인 함수는 평균값 정리에 따라 그 구간에서 상수예요. 그래서 두 길의 차이는 상수, 곧 위아래로 옮긴 것뿐이에요.\n\n단, $\\frac{1}{x}$처럼 길이 $x = 0$에서 끊기면 왼쪽 길과 오른쪽 길은 따로따로 옮길 수 있어요.",
             },
           ],
           leadsTo: "h2-tangent-line",
@@ -297,7 +297,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "관람차를 떠올려요. 반지름 1인 관람차의 칸이 각 $x$만큼 돌았을 때 높이가 $\\sin x$, 옆으로 간 거리가 $\\cos x$예요. 꼭대기를 향해 갈 때($0 < x < \\frac{\\pi}{2}$) 높이는 늘고 옆 거리는 줄어요. 그래서 $\\cos x$의 변화율은 음수, 정확히는 $-\\sin x$예요. 덧셈정리로 증명하는 방법은 삼각함수의 미분에서 다뤄요.",
+              md: "관람차를 떠올려요. 반지름 1인 관람차의 칸이 각 $x$만큼 돌았을 때 높이(중심 기준)가 $\\sin x$, 중심에서 옆으로 떨어진 거리가 $\\cos x$예요. 꼭대기를 향해 갈 때($0 < x < \\frac{\\pi}{2}$) 높이는 늘고 옆 거리는 줄어요. 그래서 $\\cos x$의 변화율은 음수예요. 정확히 계산하면 $-\\sin x$가 나와요. 덧셈정리로 증명하는 방법은 삼각함수의 미분에서 다뤄요.",
             },
           ],
           leadsTo: "h3-trig-derivative",
@@ -320,7 +320,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "$(\\ln x)' = \\frac{1}{x}$이기 때문이에요. 지수함수 $e^{x}$의 역함수인 로그함수는 기울기가 $\\frac{1}{x}$로, 거듭제곱 가족이 비워 둔 자리에 꼭 맞아요. 곱을 합으로 바꾸는 로그의 성질도 여기서 나와요.",
+              md: "$(\\ln x)' = \\frac{1}{x}$이기 때문이에요. 지수함수 $e^{x}$의 역함수인 로그함수는 기울기가 $\\frac{1}{x}$로, 거듭제곱 가족이 비워 둔 자리에 꼭 맞아요.",
             },
           ],
           leadsTo: "h2-log-function",
@@ -391,7 +391,7 @@ const lesson: Lesson = {
     },
     {
       id: "left-side",
-      title: "왼쪽 길의 넓이",
+      title: "왼쪽 구간의 정적분",
       level: 3,
       question: {
         kind: "numeric",

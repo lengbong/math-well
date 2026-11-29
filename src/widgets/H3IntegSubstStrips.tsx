@@ -193,7 +193,7 @@ export default function H3IntegSubstStrips({ params, onState }: WidgetProps<Para
           </Readout>
           {forget && (
             <Readout tone="bad" emphasis>
-              g′(x)를 빼먹으니 넓이가 안 맞아요
+              g′(x)를 빼먹으니 막대마다 넓이가 안 맞아요
             </Readout>
           )}
         </>

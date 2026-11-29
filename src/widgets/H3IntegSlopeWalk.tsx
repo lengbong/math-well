@@ -256,7 +256,7 @@ export default function H3IntegSlopeWalk({ params, onState }: WidgetProps<Params
         <OnPathSigns f={fn.f} y={y} step={0.5} />
         {tgt && <TargetRing x={tgt[0]} y={tgt[1]} />}
         {Number.isFinite(handleY) && handleY >= yMin && handleY <= yMax && (
-          <Label x={ax} y={handleY} place="ne" gap={14}>
+          <Label x={ax} y={handleY} place="nw" gap={16}>
             {`C = ${fmtNum(c)}`}
           </Label>
         )}
