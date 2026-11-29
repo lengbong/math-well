@@ -44,14 +44,14 @@ const lesson: Lesson = {
       title: "띠를 둥글게 이으면",
       blocks: [
         {
-          type: "text",
-          md: "띠그래프의 띠 양 끝을 둥글게 이어 붙이면 원이 돼요. 아래에서 **띠그래프**와 **원그래프**를 번갈아 눌러 보세요. 각 부분의 백분율은 똑같아요.",
+          type: "widget",
+          widget: "E6RatioGridBandPie",
+          params: { items: SCHOOL_WAY, min: 1, max: 3, title: "우리 반의 등교 방법" },
+          caption: "슬라이더를 끌어 띠를 둥글게 말아 보세요. 띠 위의 눈금 100칸은 어디로 가나요? 0%였던 띠의 왼쪽 끝은 원의 어디에 놓이나요?",
         },
         {
-          type: "widget",
-          widget: "BandPieGraph",
-          params: { items: SCHOOL_WAY, view: "band", views: ["band", "pie"], edit: "none", title: "우리 반의 등교 방법" },
-          caption: "띠에서 0%였던 곳은 원의 어디가 되었나요?",
+          type: "text",
+          md: "띠그래프의 띠를 둥글게 말아 양 끝을 이어 붙인 뒤 가운데까지 채우면 원이 돼요. 칸은 하나도 늘거나 줄지 않아서 걸어서(분홍)는 띠에서도 원에서도 48칸이에요. 띠 위의 눈금자는 **원 둘레의 눈금**이 되고, 띠의 0% 끝은 원의 **맨 위(12시)**에 와요.",
         },
         {
           type: "check",
@@ -77,14 +77,14 @@ const lesson: Lesson = {
       title: "원 둘레의 눈금으로 나누기",
       blocks: [
         {
-          type: "text",
-          md: "원그래프를 그릴 때는 **원 둘레를 100칸으로 나눈 눈금**을 써요. 한 칸이 1%예요. 보통 맨 위(12시 방향)에서 시작해 **시계 방향**으로 백분율이 큰 항목부터 나누어요.",
-        },
-        {
           type: "widget",
           widget: "BandPieGraph",
           params: { items: SPORTS, view: "pie", edit: "drag", title: "우리 반이 가장 좋아하는 운동" },
           caption: "경계를 끌어 축구가 원의 딱 반을 차지하게 만들어 보세요. 몇 %인가요?",
+        },
+        {
+          type: "text",
+          md: "원 둘레의 작은 눈금은 **원 둘레를 100칸으로 나눈 것**이에요. 원그래프를 그릴 때 이 눈금을 써요. 한 칸이 1%예요. 보통 맨 위(12시 방향)에서 시작해 **시계 방향**으로 백분율이 큰 항목부터 나누어요.",
         },
         {
           type: "check",
