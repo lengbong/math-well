@@ -68,6 +68,7 @@ const lesson: Lesson = {
             arrows: [[0, 0], [1, 2], [2, 2]],
             arrows2: [[0, 0], [1, 1], [2, 2]],
             composite: true,
+            checks: [],
           },
           caption: "파란 화살표(f)를 따라간 다음 보라 화살표(g)를 따라가 보세요. 그다음 '바로 가는 화살표 보기'를 켜 보세요.",
         },

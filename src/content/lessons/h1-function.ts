@@ -179,7 +179,7 @@ const lesson: Lesson = {
           type: "widget",
           widget: "FuncArrowMapper",
           params: { columns: [{ name: "X", items: [1, 2, 3] }, { name: "Y", items: ["a", "b", "c"] }], checks: ["function", "oneToOne", "onto", "bijection"] },
-          caption: "화살표를 이어 칩 네 개가 모두 초록이 되게 해 보세요. 몇 가지 방법이 있을까요?",
+          caption: "화살표를 이어 아래 판정 칩이 모두 초록이 되게 해 보세요. 몇 가지 방법이 있을까요?",
         },
         {
           type: "text",
@@ -385,7 +385,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "그러면 $2^2 = 4$, $|2| = 2$로 함숫값이 달라져서 같은 함수가 아니에요. 같은 식이라도, 다른 식이라도 **어떤 정의역에서 보느냐**가 중요해요. 절댓값은 수직선에서 0까지의 거리라서 늘 0 이상이에요.",
+              md: "그러면 $2^2 = 4$, $|2| = 2$로 함숫값이 달라져서 같은 함수가 아니에요. 두 함수가 같은지는 식의 모양이 아니라 **정해진 정의역에서 화살표가 같은지**로 따져요. 정의역 $\\{-1, 0, 1\\}$에서 같았던 것은 $|x|$가 수직선에서 0까지의 거리라서 $|-1| = 1 = (-1)^2$처럼 세 값에서 마침 같았기 때문이에요.",
             },
           ],
           leadsTo: "m1-absolute-value",

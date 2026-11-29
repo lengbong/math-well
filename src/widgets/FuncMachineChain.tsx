@@ -293,27 +293,33 @@ export default function FuncMachineChain({ params, onState }: WidgetProps<Params
           )}
           {buildIdx >= 0 &&
             built.map((o, k) => (
-              <div key={k} className="flex min-w-0 flex-wrap items-end gap-2">
-                <Segmented
-                  label={`${k + 1}번째 계산`}
-                  value={o.op}
-                  onChange={(v) => setBuilt((b) => b.map((q, j) => (j === k ? { ...q, op: v } : q)))}
-                  tone={machines[buildIdx].tone}
-                  options={[
-                    { value: "+", label: "+", ariaLabel: "더하기" },
-                    { value: "-", label: "−", ariaLabel: "빼기" },
-                    { value: "*", label: "×", ariaLabel: "곱하기" },
-                    { value: "/", label: "÷", ariaLabel: "나누기" },
-                  ]}
-                />
-                <Stepper
-                  label={`${k + 1}번째 수`}
-                  value={o.n ?? 1}
-                  onChange={(v) => setBuilt((b) => b.map((q, j) => (j === k ? { ...q, n: v } : q)))}
-                  min={1}
-                  max={9}
-                  tone={machines[buildIdx].tone}
-                />
+              <div key={k} className="flex min-w-0 flex-col gap-1">
+                <span className={`text-sm font-semibold ${toneOf(machines[buildIdx].tone).text}`}>
+                  기계 {machines[buildIdx].name}의 {k + 1}번째 칸
+                </span>
+                <div className="flex min-w-0 flex-wrap items-end gap-2">
+                  <Segmented
+                    label={`${k + 1}번째 계산`}
+                    value={o.op}
+                    onChange={(v) => setBuilt((b) => b.map((q, j) => (j === k ? { ...q, op: v } : q)))}
+                    tone={machines[buildIdx].tone}
+                    options={[
+                      { value: "+", label: "+", ariaLabel: "더하기" },
+                      { value: "-", label: "−", ariaLabel: "빼기" },
+                      { value: "*", label: "×", ariaLabel: "곱하기" },
+                      { value: "/", label: "÷", ariaLabel: "나누기" },
+                    ]}
+                  />
+                  <Stepper
+                    label="수"
+                    ariaLabel={`${k + 1}번째 수`}
+                    value={o.n ?? 1}
+                    onChange={(v) => setBuilt((b) => b.map((q, j) => (j === k ? { ...q, n: v } : q)))}
+                    min={1}
+                    max={9}
+                    tone={machines[buildIdx].tone}
+                  />
+                </div>
               </div>
             ))}
         </>

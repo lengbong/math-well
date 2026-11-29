@@ -335,6 +335,18 @@ export default function FuncArrowMapper({ params, onState }: WidgetProps<Params,
           );
         })}
 
+        {/* 세 집합이면 화살표 묶음 이름(f 파랑, g 보라)을 집합 사이에 */}
+        {three && (
+          <g pointerEvents="none">
+            <text x={(cx[0] + cx[1]) / 2} y={26} textAnchor="middle" className="fill-strand-function" fontSize={16} fontWeight={700} fontStyle="italic">
+              {fName}
+            </text>
+            <text x={(cx[1] + cx[2]) / 2} y={26} textAnchor="middle" className="fill-strand-algebra" fontSize={16} fontWeight={700} fontStyle="italic">
+              {gName}
+            </text>
+          </g>
+        )}
+
         {/* 화살표: 첫째 → 둘째 */}
         {pairs.map(([i, j]) => {
           const a: [number, number] = [cx[0], yOf(0, i)];
