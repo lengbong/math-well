@@ -251,7 +251,7 @@ export default function H3SeqLimitDots({ params, onState }: WidgetProps<Params, 
       }
     >
       <Stage
-        xMin={-0.4}
+        xMin={-0.09 * (nMax + 0.8)}
         xMax={nMax + 0.8}
         yMin={yMin}
         yMax={yMax}
@@ -280,8 +280,8 @@ export default function H3SeqLimitDots({ params, onState }: WidgetProps<Params, 
                 <Point x={n} y={s.squeeze![1](n)} tone="algebra" radius={3} hollow />
               </g>
             ))}
-            <Label x={1} y={s.squeeze[1](1)} place="e" tex={s.squeeze[3]} tone="algebra" />
-            <Label x={1} y={s.squeeze[0](1)} place="e" tex={s.squeeze[2]} tone="algebra" />
+            <Label x={2} y={s.squeeze[1](2)} place="ne" tex={s.squeeze[3]} tone="algebra" />
+            <Label x={2} y={s.squeeze[0](2)} place="se" tex={s.squeeze[2]} tone="algebra" />
           </>
         )}
         {p.gate && <GateLine n={gate} />}
@@ -316,8 +316,11 @@ export default function H3SeqLimitDots({ params, onState }: WidgetProps<Params, 
 /** 0.99999처럼 자릿수가 중요한 값은 길게 */
 function fmtLong(v: number) {
   if (Number.isInteger(v)) return String(v).replace("-", "−");
-  const t = Math.abs(v) < 10 ? v.toFixed(6).replace(/0+$/, "").replace(/\.$/, "") : fmtNum(v, { digits: 3 });
-  return t.replace("-", "−");
+  if (Math.abs(v) >= 10) return fmtNum(v, { digits: 3 }).replace("-", "−");
+  // 0.9999999처럼 반올림하면 정수가 되어 버리는 값은 자릿수를 늘려 '아직 1이 아님'이 보이게 한다
+  let d = 6;
+  while (d < 12 && Number(v.toFixed(d)) === Math.round(v)) d++;
+  return v.toFixed(d).replace(/0+$/, "").replace(/\.$/, "").replace("-", "−");
 }
 
 function niceY(range: number) {

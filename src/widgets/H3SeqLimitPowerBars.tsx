@@ -125,7 +125,10 @@ export default function H3SeqLimitPowerBars({ params, onState }: WidgetProps<Par
 
   const yMax = p.yMax;
   const yMin = p.signed ? -yMax : -yMax * 0.08;
-  const rTex = texFrac(r, { maxDen: 20 });
+  // 간격이 0.05처럼 소수로 딱 떨어지면 r을 소수(1.1, −0.5)로, 1/12처럼 아니면 분수로 보인다
+  const decimalR = !xm && Math.abs(rStep * 100 - Math.round(rStep * 100)) < 1e-9;
+  const rTex = decimalR ? String(r) : texFrac(r, { maxDen: 20 });
+  const fmtR = (v: number) => (decimalR ? fmtNum(v) : fmtFrac(v, { maxDen: 20 }));
   const termTex = hasA ? `${fmtNum(a)} \\times \\left(${rTex}\\right)^{n-1}` : `\\left(${rTex}\\right)^{n}`;
   const u = p.unit;
 
@@ -147,7 +150,7 @@ export default function H3SeqLimitPowerBars({ params, onState }: WidgetProps<Par
 
   return (
     <WidgetFrame
-      hint={p.hint ?? (xm ? "x를 움직여 보세요. r이 따라 바뀌어요" : "r을 움직여 막대가 어떻게 되는지 보세요")}
+      hint={p.hint ?? (xm ? "x를 움직여 보세요. r이 따라 바뀌어요" : "막대 = 1을 'r배 복사기'에 n번 돌린 결과예요. r을 움직여 보세요")}
       readout={
         <>
           <Readout tone="function">
@@ -180,7 +183,7 @@ export default function H3SeqLimitPowerBars({ params, onState }: WidgetProps<Par
             min={rMin}
             max={rMax}
             step={rStep}
-            format={(v) => (p.percent ? `${Math.round(cleanFloat(roundTo(v, rStep, rMin)) * 100)}%` : fmtFrac(cleanFloat(roundTo(v, rStep, rMin)), { maxDen: 20 }))}
+            format={(v) => (p.percent ? `${Math.round(cleanFloat(roundTo(v, rStep, rMin)) * 100)}%` : fmtR(cleanFloat(roundTo(v, rStep, rMin))))}
             marks={[-1, 0, 1].filter((m) => m >= rMin && m <= rMax)}
             tone="algebra"
           />
@@ -199,7 +202,7 @@ export default function H3SeqLimitPowerBars({ params, onState }: WidgetProps<Par
       }
     >
       <Stage
-        xMin={-0.2}
+        xMin={-0.09 * (nMax + 0.8)}
         xMax={nMax + 0.8}
         yMin={yMin}
         yMax={yMax}
@@ -208,10 +211,10 @@ export default function H3SeqLimitPowerBars({ params, onState }: WidgetProps<Par
         axes={{ xLabel: "n", yLabel: "", step: [2, yMax > 6 ? niceStep(yMax) : 0.5], format: (v, ax) => (ax === "x" ? (v > 0 ? String(v) : "") : fmtNum(v)) }}
         label={`r = ${fmtNum(r)}일 때 막대 ${nMax}개`}
       >
-        {!hasA && <OneWalls signed={p.signed} />}
         {vals.map((v, i) => (
           <Bar key={i} n={i + 1} v={v} />
         ))}
+        {!hasA && <OneWalls signed={p.signed} />}
         {limit !== null && hasA && <Segment from={[0, limit]} to={[nMax + 0.8, limit]} tone="good" weight={1.5} dashed />}
       </Stage>
     </WidgetFrame>

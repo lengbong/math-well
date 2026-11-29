@@ -19,7 +19,7 @@ const lesson: Lesson = {
     md: `옛 그리스의 제논은 이런 이야기를 했어요. 발 빠른 아킬레스가 앞서 출발한 거북을 쫓아요. 아킬레스가 거북이 있던 곳에 닿으면 거북은 조금 앞에 가 있고, 그곳에 닿으면 또 조금 앞에 가 있어요. 이 일이 **끝없이** 되풀이되니, 아킬레스는 영원히 못 따라잡는다는 거예요.
 
 정말 그럴까요? 먼저 비슷한 실험을 해 봐요. 컵에 반을 붓고, 남은 곳의 반을 붓고, 또 그 반을 붓고… 끝없이 부으면 컵이 넘칠까요?`,
-    widget: { widget: "H3SeqLimitCup", params: { series: "half", n: 1, nMax: 12 } },
+    widget: { widget: "H3SeqLimitCup", params: { series: "half", n: 1, nMax: 12, rim: 1, showSum: false } },
   },
 
   steps: [
@@ -30,7 +30,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "H3SeqLimitCup",
-          params: { series: "half", n: 1, nMax: 12 },
+          params: { series: "half", n: 1, nMax: 12, rim: 1 },
           caption: "n을 하나씩 늘려 보세요. 주황 조각(이번에 부은 양)과 파란 물 높이, 오른쪽 점은 어떻게 되나요?",
         },
         {
@@ -127,8 +127,8 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "H3SeqLimitCup",
-          params: { series: "sqrt", n: 1, nMax: 99, yMax: 10, digits: 3 },
-          caption: "√(n+1) − √n을 부어요. n을 끝까지 늘려 보세요. 주황 조각은 점점 작아지는데, 물 높이는 멈추나요?",
+          params: { series: "sqrt", n: 1, nMax: 99, yMax: 6, digits: 3, showSum: false },
+          caption: "√(n+1) − √n을 부어요. n을 끝까지 늘려 보세요. 주황 조각은 점점 작아지는데, 물 높이는 멈추나요? 컵(높이 6)은 버틸까요?",
         },
         {
           type: "text",
@@ -320,7 +320,7 @@ const lesson: Lesson = {
         kind: "puzzle",
         prompt: "반씩 채워지는 컵이에요. 물 높이가 **0.99 이상**이 되도록, 가장 **적게** 부어 보세요.",
         widget: "H3SeqLimitCup",
-        params: { series: "half", n: 1, nMax: 12 },
+        params: { series: "half", n: 1, nMax: 12, rim: 1 },
         goal: (s) => {
           const m = cup(s);
           return !!m && m.series === "half" && m.n === 7;
@@ -376,7 +376,7 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "numeric",
-        prompt: "아킬레스는 초속 10 m, 거북은 초속 1 m로 달려요. 거북이 100 m 앞에서 동시에 출발할 때, 아킬레스가 거북을 따라잡을 때까지 달린 거리 $100 + 10 + 1 + 0.1 + \\cdots$는 몇 m일까요?",
+        prompt: "아킬레스는 초속 10 m, 거북은 초속 1 m로 달려요. 거북이 100 m 앞에서 동시에 출발할 때, 아킬레스가 거북을 따라잡을 때까지 달린 거리 $100 + 10 + 1 + 0.1 + \\cdots$는 몇 m일까요? (분수로 답해요)",
         answer: 1000 / 9,
         unit: "m",
         hints: ["첫째항 100, 공비 $\\frac{1}{10}$인 등비급수예요."],

@@ -63,7 +63,8 @@ const SERIES: Record<string, Series> = {
  * - a, r: 등비급수의 첫째항과 공비(geo). 기본 1, 0.5
  * - aSlider: [최소, 최대, 간격]이면 a 슬라이더. rSlider: 같은 꼴로 r 슬라이더
  * - n: 처음 더한 항의 개수. 기본 1 / nMax: 최대. 기본 12
- * - yMax: 무대 높이. 기본 1.25 (컵 높이도 이것)
+ * - yMax: 무대 높이. 기본 1.25
+ * - rim: 컵 테두리 높이(이보다 높으면 넘친다). 기본 yMax
  * - showSum: 합(초록 점선)과 '남은 양'을 보일지. 기본 true
  * - digits: Sₙ을 소수 몇째 자리까지 보일지. 기본 4
  *
@@ -78,6 +79,7 @@ type Params = {
   n?: number;
   nMax?: number;
   yMax?: number;
+  rim?: number;
   showSum?: boolean;
   digits?: number;
 };
@@ -108,6 +110,7 @@ export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H
     n: 1,
     nMax: 12,
     yMax: 1.25,
+    rim: undefined as number | undefined,
     showSum: true,
     digits: 4,
   });
@@ -146,10 +149,14 @@ export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H
   const yStep = niceStep(yMax - yMin);
   const digits = clamp(Math.round(p.digits), 1, 8);
   const fmtS = (v: number) => {
-    const t = Math.abs(v - Math.round(v)) < 1e-12 ? String(Math.round(v)) : v.toFixed(digits).replace(/0+$/, "").replace(/\.$/, "");
-    return t.replace("-", "−");
+    if (Math.abs(v - Math.round(v)) < 1e-12) return String(Math.round(v)).replace("-", "−");
+    // 1.999998이나 0.000002처럼 반올림하면 정수가 되는 값은 자릿수를 늘려 '아직 닿지 않음'이 보이게 한다
+    let d = digits;
+    while (d < 12 && Number(v.toFixed(d)) === Math.round(v)) d++;
+    return v.toFixed(d).replace(/0+$/, "").replace(/\.$/, "").replace("-", "−");
   };
-  const over = sn > yMax;
+  const rim = typeof p.rim === "number" ? Math.min(p.rim, yMax) : yMax;
+  const over = sn > rim + 1e-12;
 
   return (
     <WidgetFrame
@@ -210,7 +217,7 @@ export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H
       >
         <HGuides step={yStep} />
         {p.showSum && sum !== null && <SumLine y={sum} />}
-        <Cup allPos={allPos} partial={partial} over={over} />
+        <Cup allPos={allPos} partial={partial} over={over} rim={rim} />
         <LevelLine y={sn} n={n} />
         {partial.map((v, i) => (
           <Point key={i} x={i + 1} y={clamp(v, yMin, yMax)} tone={i === n - 1 ? "function" : "faint"} radius={i === n - 1 ? 5.5 : 3.5} />
@@ -226,7 +233,7 @@ export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H
 }
 
 function xStep(nMax: number) {
-  return nMax <= 12 ? 1 : nMax <= 30 ? 5 : nMax <= 60 ? 10 : 20;
+  return nMax <= 12 ? 2 : nMax <= 30 ? 5 : nMax <= 60 ? 10 : 20;
 }
 
 function niceStep(range: number) {
@@ -256,7 +263,9 @@ function SumLine({ y }: { y: number }) {
   if (y > s.yMax || y < s.yMin) return null;
   return (
     <g pointerEvents="none">
-      <line x1={s.sx(cupL(s.xMin))} x2={s.plot.right} y1={s.sy(y)} y2={s.sy(y)} className={tone("good").stroke} strokeWidth={2} strokeDasharray="7 5" />
+      {/* y축 눈금 숫자를 가리지 않게 컵 쪽과 점 쪽을 나눠 긋는다 */}
+      <line x1={s.sx(cupL(s.xMin))} x2={s.sx(cupR(s.xMin))} y1={s.sy(y)} y2={s.sy(y)} className={tone("good").stroke} strokeWidth={2} strokeDasharray="7 5" />
+      <line x1={s.sx(0) + 2} x2={s.plot.right} y1={s.sy(y)} y2={s.sy(y)} className={tone("good").stroke} strokeWidth={2} strokeDasharray="7 5" />
       <Label x={s.xMax - 0.1} y={y} place="nw" tone="good" weight="bold">
         합
       </Label>
@@ -272,12 +281,12 @@ function LevelLine({ y, n }: { y: number; n: number }) {
 }
 
 /** 컵: 양수 항뿐이면 조각을 쌓고, 아니면 물 높이만 */
-function Cup({ allPos, partial, over }: { allPos: boolean; partial: number[]; over: boolean }) {
+function Cup({ allPos, partial, over, rim }: { allPos: boolean; partial: number[]; over: boolean; rim: number }) {
   const s = useStage();
   const x1 = s.sx(cupL(s.xMin));
   const x2 = s.sx(cupR(s.xMin));
   const y0 = s.sy(0);
-  const top = s.plot.top + 2;
+  const top = rim >= s.yMax ? s.plot.top + 2 : s.sy(rim);
   const pieces: { lo: number; hi: number; i: number }[] = [];
   if (allPos) {
     let prev = 0;
