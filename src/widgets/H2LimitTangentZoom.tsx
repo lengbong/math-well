@@ -46,6 +46,8 @@ const PRESETS: Record<string, Preset> = {
   cubic: { f: (x) => x * x * x - 3 * x, d: (x) => 3 * x * x - 3, tex: "f(x) = x^3 - 3x", view: [-2.5, 2.5, -4, 4] },
   fall: { f: (x) => 5 * x * x, d: (x) => 10 * x, tex: "s(t) = 5t^2", view: [-0.3, 4.3, -5, 85], v: ["t", "s"] },
   down: { f: (x) => -x * x + 4 * x, d: (x) => -2 * x + 4, tex: "f(x) = -x^2 + 4x", view: [-1, 5, -2, 6] },
+  // 뾰족점: x = 0에서 미분계수가 없다
+  abs: { f: (x) => Math.abs(x), d: (x) => (x > 0 ? 1 : x < 0 ? -1 : NaN), tex: "f(x) = |x|", view: [-2.5, 2.5, -1, 3] },
 };
 
 const HS = [2, 1, 0.5, 0.1, 0.01, 0.001];
@@ -53,7 +55,7 @@ const ZOOMS = [1, 4, 16, 64];
 
 /**
  * params
- * - fn: "sq" | "cube" | "cubic" | "fall" | "down". 기본 "sq"
+ * - fn: "sq" | "cube" | "cubic" | "fall" | "down" | "abs". 기본 "sq" (abs는 x = 0에서 미분계수가 없다)
  * - a: P의 x. 기본 1. aStep: P가 움직이는 간격(기본 0.5). lock: ["a"]면 P 고정
  * - secant: Q와 할선, h 줄이기 슬라이더. 기본 true
  * - side: "right" | "left" | "both"(Q의 방향을 고르게). 기본 "both"
@@ -88,7 +90,8 @@ export interface H2LimitTangentZoomState {
   zoom: number;
   secant: number | null;
   m: number | null;
-  fprime: number;
+  /** 미분계수(없으면 null) */
+  fprime: number | null;
 }
 
 const r4 = (v: number) => cleanFloat(Math.round(v * 1e4) / 1e4);
@@ -130,7 +133,8 @@ export default function H2LimitTangentZoom({ params, onState }: WidgetProps<Para
   const xq = h == null ? null : cleanFloat(a + h);
   const fq = xq == null ? null : P.f(xq);
   const sec = h == null || fq == null ? null : (fq - fa) / h;
-  const fprime = cleanFloat(P.d(a));
+  const dRaw = P.d(a);
+  const fprime = Number.isFinite(dRaw) ? cleanFloat(dRaw) : null;
   const Z = ZOOMS[zi];
   useReportState(onState, {
     fn: key,
@@ -175,7 +179,7 @@ export default function H2LimitTangentZoom({ params, onState }: WidgetProps<Para
           )}
           {showTangent && (
             <Readout label={<>P에서의 접선(검은 점선) 기울기 = 미분계수</>} tone="ink">
-              <Tex>{`${fn}'(${tx(a)}) = ${tx(fprime)}`}</Tex>
+              {fprime == null ? "없어요: 양쪽 기울기가 달라요" : <Tex>{`${fn}'(${tx(a)}) = ${tx(fprime)}`}</Tex>}
             </Readout>
           )}
         </>
@@ -228,7 +232,7 @@ export default function H2LimitTangentZoom({ params, onState }: WidgetProps<Para
       }
     >
       <Stage {...view} aspect={0.72} grid axes={Z === 1 ? { xLabel: xs, yLabel: ys } : false} label={`${P.tex}의 그래프와 점 P 근처`}>
-        {showTangent && <ClipLine x0={a} y0={fa} m={fprime} tone="ink" dashed />}
+        {showTangent && fprime != null && <ClipLine x0={a} y0={fa} m={fprime} tone="ink" dashed />}
         {r.guess && <ClipLine x0={a} y0={fa} m={m} tone="data" />}
         {sec != null && <ClipLine x0={a} y0={fa} m={sec} tone="gold" />}
         <FunctionPlot f={P.f} />
