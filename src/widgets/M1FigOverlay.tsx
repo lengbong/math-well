@@ -32,7 +32,7 @@ export const meta: WidgetMeta = {
  * 대응변은 처음부터 같은 색: AB·DE 청록, BC·EF 주황, CA·FD 초록.
  *
  * params
- * - at: 움직이는 삼각형 무게중심의 처음 위치 [x, y](0.5 격자). 기본 [4.5, 0.5]
+ * - at: 움직이는 삼각형 무게중심의 처음 위치 [x, y](0.5 격자). 기본 [4.5, 1] — 무게중심 높이가 1이면 어느 방향으로 돌려도 무대 안에 들어온다
  * - rot: 처음 돌아간 각(도, 30의 배수, 반시계). 기본 120
  * - flip: 처음에 뒤집혀 있는지. 기본 false
  * - colors: 대응변을 같은 색으로 칠할지. 기본 true (false면 모두 같은 색, 포개진 뒤에야 색이 드러난다)
@@ -56,6 +56,8 @@ const NAMES_MOVE = ["D", "E", "F"];
 const SIDE_TONES: Tone[] = ["brand", "gold", "geometry"];
 const SIDE_KO = ["청록", "주황", "초록"];
 
+const X_MIN = -9, X_MAX = 9, Y_MIN = -3.9, Y_MAX = 6.1;
+const clampTo = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const norm = (d: number) => ((d % 360) + 360) % 360;
 const near = (a: number, b: number) => Math.abs(a - b) < 1e-6;
 
@@ -75,12 +77,13 @@ function place(at: Vec2, rot: number, flipped: boolean): Vec2[] {
 const outward = (p: Vec2, g: Vec2, d = 0.45): Vec2 => {
   const vx = p[0] - g[0], vy = p[1] - g[1];
   const L = Math.hypot(vx, vy) || 1;
-  return [p[0] + (vx / L) * d, p[1] + (vy / L) * d];
+  // 무대 가장자리에서 잘리지 않도록 안쪽으로 붙잡아 둔다
+  return [clampTo(p[0] + (vx / L) * d, X_MIN + 0.35, X_MAX - 0.35), clampTo(p[1] + (vy / L) * d, Y_MIN + 0.35, Y_MAX - 0.35)];
 };
 
 export default function M1FigOverlay({ params, onState }: WidgetProps<Params, M1FigOverlayState>) {
-  const p = withDefaults(params, { at: [4.5, 0.5] as number[], rot: 120, flip: false, colors: true, lock: false as boolean | string[] });
-  const [at, setAt] = useState<Vec2>([p.at[0] ?? 4.5, p.at[1] ?? 0.5]);
+  const p = withDefaults(params, { at: [4.5, 1] as number[], rot: 120, flip: false, colors: true, lock: false as boolean | string[] });
+  const [at, setAt] = useState<Vec2>([p.at[0] ?? 4.5, p.at[1] ?? 1]);
   const [rot, setRot] = useState(norm(Math.round(p.rot / 30) * 30));
   const [flipped, setFlipped] = useState(p.flip);
   const fitted = near(at[0], G[0]) && near(at[1], G[1]) && rot === 0 && !flipped;
@@ -127,7 +130,7 @@ export default function M1FigOverlay({ params, onState }: WidgetProps<Params, M1
             )}
             {!lockFlip && (
               <KitButton onClick={() => setFlipped((f) => !f)} aria-label="좌우로 뒤집기">
-                ⇋ 뒤집기
+                ↔ 뒤집기
               </KitButton>
             )}
           </div>
@@ -149,10 +152,10 @@ export default function M1FigOverlay({ params, onState }: WidgetProps<Params, M1
       }
     >
       <Stage
-        xMin={-9}
-        xMax={9}
-        yMin={-3.4}
-        yMax={5.9}
+        xMin={X_MIN}
+        xMax={X_MAX}
+        yMin={Y_MIN}
+        yMax={Y_MAX}
         maxHeight={360}
         label={`고정된 삼각형 ABC와 움직이는 삼각형 DEF. 돌린 각 ${rot}도, ${flipped ? "뒤집힘" : "뒤집지 않음"}. ${fitted ? "완전히 포개어졌어요." : "아직 포개어지지 않았어요."}`}
       >
@@ -193,7 +196,6 @@ function MovingTri({
   const s = useStage();
   const startAt = useRef<Vec2>(at);
   const snap = (v: number) => Math.round(v * 2) / 2;
-  const clampTo = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
   const drag = useStageDrag<SVGPolygonElement>({
     disabled,
     onStart: () => {

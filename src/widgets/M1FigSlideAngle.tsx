@@ -128,7 +128,7 @@ export default function M1FigSlideAngle({ params, onState }: WidgetProps<Params,
         <Line from={add(M, u, -L)} to={add(T, u, L)} weight={2} tone="soft" />
         <Line from={add(T, rl, -L)} to={add(T, rl, L)} weight={2.5} />
         <Line from={add(M, rm, -L)} to={add(M, rm, L)} weight={2.5} tone={fits ? "good" : "ink"} />
-        {t > 0 && <Line from={add(C, rl, -L)} to={add(C, rl, L)} weight={2.5} tone="gold" dashed />}
+        <Line from={add(C, rl, -L)} to={add(C, rl, L)} weight={2.5} tone="gold" dashed />
         <AngleMark vertex={T} a={add(T, rl)} b={add(T, u)} radius={34} tone="gold" label={`b ${v(b)}`} />
         <AngleMark vertex={M} a={add(M, rm)} b={add(M, u)} radius={fits ? 46 : 34} tone={fits ? "good" : "brand"} label={`f ${v(f)}`} />
         {t > 0 && !arrived && <AngleMark vertex={C} a={add(C, rl)} b={add(C, u)} radius={28} tone="gold" />}
