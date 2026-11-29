@@ -68,10 +68,8 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "식이 복잡하면 **하나씩 풀어서** x의 범위로 바꾼 다음 겹쳐요. 일차부등식은 일차방정식처럼 이항해 풀되, **음수로 곱하거나 나누면 부등호 방향이 바뀌어요.**",
+          md: "부등식이 $2x - 1 > 3$처럼 복잡해도 그림은 똑같이 **띠**예요. 아래에서 P를 움직여 ①, ②의 불이 켜지기 시작하는 **경계**를 찾아보세요.",
         },
-        { type: "math", tex: "2x - 1 > 3 \\;\\Rightarrow\\; 2x > 4 \\;\\Rightarrow\\; x > 2" },
-        { type: "math", tex: "x + 2 \\le 7 \\;\\Rightarrow\\; x \\le 5" },
         {
           type: "widget",
           widget: "IneqSystemOverlapLine",
@@ -83,8 +81,14 @@ const lesson: Lesson = {
             p: 4,
             intToggle: true,
           },
-          caption: "초록 기둥은 어디부터 어디까지인가요? [정수해 보이기]를 켜서 그 안의 정수도 세어 보세요.",
+          caption: "①, ②의 경계는 각각 어디인가요? 초록 기둥은 어디부터 어디까지인가요? [정수해 보이기]를 켜서 그 안의 정수도 세어 보세요.",
         },
+        {
+          type: "text",
+          md: "그림에서 찾은 경계는 식을 **하나씩 풀어도** 나와요. 일차부등식은 일차방정식처럼 이항해 풀되, **음수로 곱하거나 나누면 부등호 방향이 바뀌어요.**",
+        },
+        { type: "math", tex: "2x - 1 > 3 \\;\\Rightarrow\\; 2x > 4 \\;\\Rightarrow\\; x > 2" },
+        { type: "math", tex: "x + 2 \\le 7 \\;\\Rightarrow\\; x \\le 5" },
         {
           type: "check",
           question: {
@@ -154,10 +158,8 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "$x - 1 < 2x + 1 \\leq x + 4$처럼 부등호가 두 개 이어진 식은 **가운데 식 B를 양쪽과 하나씩** 짝지은 연립부등식이에요. ① $A < B$, ② $B \\leq C$로 나눠 풀어요.",
+          md: "$x - 1 < 2x + 1 \\leq x + 4$처럼 부등호가 두 개 이어진 식은 **가운데 식 B를 양쪽과 하나씩** 짝지은 연립부등식이에요. ① $A < B$, ② $B \\leq C$, 띠 두 개로 나눠 그려요.",
         },
-        { type: "math", tex: "x - 1 < 2x + 1 \\;\\Rightarrow\\; x > -2" },
-        { type: "math", tex: "2x + 1 \\le x + 4 \\;\\Rightarrow\\; x \\le 3" },
         {
           type: "widget",
           widget: "IneqSystemOverlapLine",
@@ -172,6 +174,8 @@ const lesson: Lesson = {
           },
           caption: "P를 움직여 두 불이 모두 켜지는 범위를 읽어 보세요.",
         },
+        { type: "math", tex: "x - 1 < 2x + 1 \\;\\Rightarrow\\; x > -2" },
+        { type: "math", tex: "2x + 1 \\le x + 4 \\;\\Rightarrow\\; x \\le 3" },
         {
           type: "text",
           md: "그래서 해는 $-2 < x \\leq 3$이에요. 단, $-1 \\leq 2x + 3 < 9$처럼 **x가 가운데에만** 있으면, 세 부분에 똑같이 더하고 나눠서 한꺼번에 풀 수 있어요: $-4 \\leq 2x < 6$, 곧 $-2 \\leq x < 3$.",
@@ -215,10 +219,6 @@ const lesson: Lesson = {
           caption: "이번엔 '거리가 3보다 큰 곳'이에요. 해는 몇 조각인가요? 가운데와 거리를 바꿔 보세요.",
         },
         {
-          type: "text",
-          md: "식으로 풀 때는 절댓값 안이 **0 이상인 경우와 음수인 경우로 나눠요.** $x \\geq 2$이면 $|x - 2| = x - 2$라 $x - 2 < 3$에서 $2 \\leq x < 5$, $x < 2$이면 $|x - 2| = -(x - 2)$라 $-x + 2 < 3$에서 $-1 < x < 2$예요. 두 조각을 합치면 $-1 < x < 5$로 그림과 같아요.",
-        },
-        {
           type: "check",
           question: {
             kind: "numeric",
@@ -233,6 +233,42 @@ const lesson: Lesson = {
           type: "callout",
           tone: "idea",
           md: "$r > 0$일 때\n\n- $|x - a| < r$ ⇔ $a - r < x < a + r$ (가운데 a에서 r보다 가까운 곳, 한 조각)\n- $|x - a| > r$ ⇔ $x < a - r$ 또는 $x > a + r$ (r보다 먼 곳, 두 조각)",
+        },
+      ],
+    },
+    {
+      id: "abs-cases",
+      title: "식으로 풀 때는 왼쪽·오른쪽 나누기",
+      blocks: [
+        {
+          type: "text",
+          md: "거리를 식으로 쓰려면 P가 가운데 2의 **오른쪽**에 있는지 **왼쪽**에 있는지 봐야 해요. P를 양쪽으로 옮기며 아래 '거리' 칸의 계산을 보세요.",
+        },
+        {
+          type: "widget",
+          widget: "IneqSystemOverlapLine",
+          params: { abs: { center: 2, r: 3, op: "<" }, min: -4, max: 8, p: 4, pStep: 0.5 },
+          caption: "P가 4이면 거리는 4 − 2, P가 0이면 거리는 2 − 0이에요. 큰 수에서 작은 수를 빼요.",
+        },
+        {
+          type: "text",
+          md: "- 오른쪽($x \\geq 2$): 거리는 $x - 2$예요. $x - 2 < 3$에서 $2 \\leq x < 5$\n- 왼쪽($x < 2$): 거리는 $2 - x$, 곧 $-(x - 2)$예요. $-x + 2 < 3$에서 $-1 < x < 2$\n\n두 조각을 합치면 $-1 < x < 5$로 그림과 같아요. 이것이 '절댓값 안이 **0 이상인 경우와 음수인 경우로 나눠** 푼다'는 말의 뜻이에요.",
+        },
+        {
+          type: "check",
+          question: {
+            kind: "choice",
+            prompt: "$x < 2$일 때, $|x - 2|$를 절댓값 기호 없이 나타낸 것은?",
+            choices: ["$x - 2$", "$-x + 2$", "$x + 2$", "$-x - 2$"],
+            answer: 1,
+            hints: ["$x < 2$이면 x는 가운데 2의 왼쪽에 있어요.", "왼쪽에 있으면 거리는 (큰 수) − (작은 수) = $2 - x$예요."],
+            explain: "$x < 2$이면 $x - 2$는 음수라서 부호를 바꿔요: $|x - 2| = -(x - 2) = -x + 2$. 확인: $x = 0$을 넣으면 $|0 - 2| = 2$이고, $-x + 2$도 $2$예요.",
+          },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          md: "$|x - a|$는 $x \\geq a$이면 $x - a$, $x < a$이면 $-(x - a)$예요. 절댓값이 두 개 있으면 **각 가운데를 경계로** 수직선을 조각내 경우를 나눠요.",
         },
       ],
     },
