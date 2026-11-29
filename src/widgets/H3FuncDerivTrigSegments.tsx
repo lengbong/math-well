@@ -1,0 +1,188 @@
+"use client";
+/**
+ * 원에 접선 긋기(고3 미적분Ⅱ, 여러 가지 삼각함수).
+ * 단위원 위의 점 P(cos θ, sin θ)에서 접선을 그으면 x축과 T, y축과 S에서 만난다.
+ * OT = sec θ(금색), PT = tan θ(파랑), OS = csc θ(분홍), PS = cot θ(보라).
+ * 직각삼각형 OPT(P가 직각)에서 1² + tan²θ = sec²θ, OPS에서 1² + cot²θ = csc²θ가 피타고라스 정리로 보인다.
+ */
+import { useState } from "react";
+import type { WidgetMeta, WidgetProps } from "@/content/types";
+import {
+  AngleMark,
+  Arc,
+  Label,
+  Point,
+  Polygon,
+  Readout,
+  Segment,
+  Segmented,
+  Slider,
+  Stage,
+  Tex,
+  WidgetFrame,
+  clamp,
+  fmtNum,
+  useReportState,
+  withDefaults,
+} from "@/widgets/kit";
+
+export const meta: WidgetMeta = {
+  title: "원에 접선 긋기",
+  description: "단위원의 접선이 x축·y축과 만나는 곳까지의 길이로 sec, csc, tan, cot를 보고, 피타고라스 정리로 그 관계를 확인해요.",
+  strand: "function",
+  lab: true,
+};
+
+/**
+ * params
+ * - theta: 처음 각(도). 기본 40
+ * - range: [최소, 최대, 간격](도). 기본 [20, 70, 5]
+ * - view: "sec" | "csc" | "all" 처음 보기. 기본 "sec"
+ * - views: 보기 바꾸기 버튼을 둘지. 기본 true
+ *
+ * onState: { theta, cos, sin, tan, sec, csc, cot, view }
+ */
+type Params = { theta?: number; range?: number[]; view?: string; views?: boolean };
+export interface H3FuncDerivTrigSegmentsState {
+  theta: number;
+  cos: number;
+  sin: number;
+  tan: number;
+  sec: number;
+  csc: number;
+  cot: number;
+  view: string;
+}
+
+type View = "sec" | "csc" | "all";
+const r4 = (v: number) => Math.round(v * 1e4) / 1e4;
+const f3 = (v: number) => fmtNum(v, { digits: 3, fixed: true });
+
+export default function H3FuncDerivTrigSegments({ params, onState }: WidgetProps<Params, H3FuncDerivTrigSegmentsState>) {
+  const p = withDefaults(params, { theta: 40, range: [20, 70, 5] as number[], view: "sec" as string, views: true });
+  const R = p.range.length === 3 && p.range[0] > 0 && p.range[1] < 90 ? p.range : [20, 70, 5];
+  const [theta, setTheta] = useState(() => clamp(p.theta, R[0], R[1]));
+  const [view, setView] = useState<View>(() => (p.view === "csc" || p.view === "all" ? p.view : "sec"));
+  const t = (theta * Math.PI) / 180;
+  const c = Math.cos(t), s = Math.sin(t);
+  const tan = s / c, sec = 1 / c, csc = 1 / s, cot = c / s;
+  useReportState(onState, { theta, cos: r4(c), sin: r4(s), tan: r4(tan), sec: r4(sec), csc: r4(csc), cot: r4(cot), view });
+
+  const O: [number, number] = [0, 0];
+  const P: [number, number] = [c, s];
+  const T: [number, number] = [sec, 0];
+  const S: [number, number] = [0, csc];
+  const showSec = view !== "csc";
+  const showCsc = view !== "sec";
+  const max = Math.max(1.25, (1 / Math.sin((R[0] * Math.PI) / 180)) * 1.04, (1 / Math.cos((R[1] * Math.PI) / 180)) * 1.04);
+
+  return (
+    <WidgetFrame
+      hint="각 θ를 바꿔 보세요. 접선이 축과 만나는 곳이 어떻게 움직이나요?"
+      readout={
+        <>
+          {showSec && (
+            <>
+              <Readout label="OT" tone="gold">
+                <Tex>{`\\sec\\theta = \\frac{1}{\\cos\\theta} = ${f3(sec)}`}</Tex>
+              </Readout>
+              <Readout label="PT" tone="function">
+                <Tex>{`\\tan\\theta = ${f3(tan)}`}</Tex>
+              </Readout>
+            </>
+          )}
+          {showCsc && (
+            <>
+              <Readout label="OS" tone="data">
+                <Tex>{`\\csc\\theta = \\frac{1}{\\sin\\theta} = ${f3(csc)}`}</Tex>
+              </Readout>
+              <Readout label="PS" tone="algebra">
+                <Tex>{`\\cot\\theta = \\frac{1}{\\tan\\theta} = ${f3(cot)}`}</Tex>
+              </Readout>
+            </>
+          )}
+          {view === "sec" && (
+            <Readout label="피타고라스">
+              <Tex>{`1^2 + ${f3(tan)}^2 = ${f3(1 + tan * tan)} = ${f3(sec)}^2`}</Tex>
+            </Readout>
+          )}
+          {view === "csc" && (
+            <Readout label="피타고라스">
+              <Tex>{`1^2 + ${f3(cot)}^2 = ${f3(1 + cot * cot)} = ${f3(csc)}^2`}</Tex>
+            </Readout>
+          )}
+        </>
+      }
+      controls={
+        <>
+          <Slider label="각 θ" value={theta} onChange={setTheta} min={R[0]} max={R[1]} step={R[2]} unit="°" tone="brand" />
+          {p.views && (
+            <Segmented
+              label="보기"
+              value={view}
+              onChange={setView}
+              options={[
+                { value: "sec", label: "x축 쪽(sec, tan)" },
+                { value: "csc", label: "y축 쪽(csc, cot)" },
+                { value: "all", label: "모두" },
+              ]}
+            />
+          )}
+        </>
+      }
+    >
+      <Stage xMin={-0.35} xMax={max} yMin={-0.3} yMax={max} grid={{ step: 0.5 }} axes={{ step: 0.5 }} maxHeight={460} label={`단위원과 각 ${theta}도인 점 P에서의 접선`}>
+        <Arc center={O} r={1} from={0} to={Math.PI / 2} tone="soft" weight={2} />
+        {/* cos, sin 그림자(흐린 점선) */}
+        <Segment from={[c, 0]} to={P} tone="faint" weight={1.5} dashed />
+        <Segment from={[0, s]} to={P} tone="faint" weight={1.5} dashed />
+        {showSec && <Polygon points={[O, P, T]} tone="gold" fillTone="gold" fillOpacity={0.08} weight={0} />}
+        {showCsc && <Polygon points={[O, P, S]} tone="data" fillTone="data" fillOpacity={0.07} weight={0} />}
+        {/* 반지름 OP = 1 */}
+        <Segment from={O} to={P} tone="ink" weight={2.5} />
+        <Label x={c / 2} y={s / 2} place={theta < 45 ? "nw" : "se"} tone="ink" weight="bold">
+          1
+        </Label>
+        <AngleMark vertex={O} a={[1, 0]} b={P} radius={26} tex="\theta" tone="brand" />
+        {showSec && (
+          <>
+            <Segment from={O} to={T} tone="gold" weight={6} />
+            <Segment from={P} to={T} tone="function" weight={4} />
+            <AngleMark vertex={P} a={O} b={T} radius={12} tone="soft" />
+            <Point x={T[0]} y={0} tone="gold" radius={5} />
+            <Label x={T[0]} y={0} place="s" tone="gold" weight="bold">
+              T
+            </Label>
+            <Label x={(c + sec) / 2} y={s / 2} place="ne" tone="function" weight="bold">
+              tan θ
+            </Label>
+            <Label x={sec * 0.62} y={0} place="n" tone="gold" weight="bold">
+              sec θ
+            </Label>
+          </>
+        )}
+        {showCsc && (
+          <>
+            <Segment from={O} to={S} tone="data" weight={6} />
+            <Segment from={P} to={S} tone="algebra" weight={4} />
+            <AngleMark vertex={P} a={S} b={O} radius={12} tone="soft" />
+            <Point x={0} y={S[1]} tone="data" radius={5} />
+            <Label x={0} y={S[1]} place="w" tone="data" weight="bold">
+              S
+            </Label>
+            <Label x={c / 2} y={(s + csc) / 2} place="ne" tone="algebra" weight="bold">
+              cot θ
+            </Label>
+            <Label x={0} y={csc * 0.62} place="e" tone="data" weight="bold">
+              csc θ
+            </Label>
+          </>
+        )}
+        <Point x={c} y={s} tone="ink" radius={5} />
+        <Label x={c} y={s} place="ne" tone="ink" weight="bold">
+          P
+        </Label>
+      </Stage>
+    </WidgetFrame>
+  );
+}
