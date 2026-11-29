@@ -2,6 +2,7 @@
  * 원주와 원주율(초6 원의 넓이 단원).
  * 바퀴를 굴려 원주를 바닥에 펴 보고(CircleRoller), 원 안팎의 정다각형으로 원주를 가둬(CircumferenceBounds)
  * 원주 ÷ 지름이 늘 약 3.14임을 알아챈다. 초6이므로 원주율 기호(π)는 쓰지 않는다.
+ * 레슨 내내 한 그림: "원주 = 바퀴가 한 바퀴 구르며 바닥에 펴 놓은 파란 선", 지름은 그 아래 지름 자와 견준다.
  */
 import type { Lesson } from "@/content/types";
 import type { CircleRollerState } from "@/widgets/CircleRoller";
@@ -29,7 +30,7 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "원의 둘레를 **원주**라고 해요. 바퀴를 한 바퀴 굴리면 바닥에 칠해진 파란 선의 길이가 바로 원주예요. 원의 중심을 지나 원 위의 두 점을 이은 선분이 **지름**, 중심과 원 위의 한 점을 이은 선분이 **반지름**이었죠.",
+          md: "바퀴를 한 바퀴 굴려 보세요. 바퀴 둘레의 파란 선이 바닥에 쭉 펴져요. 그다음 바퀴의 크기(지름)를 바꿔 다시 굴려 보세요.",
         },
         {
           type: "widget",
@@ -51,7 +52,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "원의 둘레를 **원주**라고 해요. 원주는 지름이 길수록 길어요.",
+          md: "원의 둘레를 **원주**라고 해요. 바닥에 펴진 파란 선의 길이가 원주예요. 원주는 지름이 길수록 길어요.\n(기억나죠? 원의 중심을 지나 원 위의 두 점을 이은 선분이 **지름**, 중심과 원 위의 한 점을 이은 선분이 **반지름**이에요. 지름 = 반지름 × 2)",
         },
       ],
     },
@@ -165,16 +166,16 @@ const lesson: Lesson = {
       title: "원주와 지름 구하기",
       blocks: [
         {
-          type: "text",
-          md: "원주율을 알면 지름만 재고도 원주를 구할 수 있어요. 거꾸로 원주를 알면 지름을 구할 수 있어요.",
-        },
-        { type: "math", tex: "\\begin{aligned} (\\text{원주}) &= (\\text{지름}) \\times (\\text{원주율}) \\\\ (\\text{지름}) &= (\\text{원주}) \\div (\\text{원주율}) \\end{aligned}" },
-        {
           type: "widget",
           widget: "CircleRoller",
           params: { diameter: 2.5 },
-          caption: "지름 2.5 cm 바퀴를 한 바퀴 굴려 보세요. 2.5 × 3.14와 비교해 보세요.",
+          caption: "지름 2.5 cm 바퀴를 한 바퀴 굴려 보세요. 파란 선은 주황 지름 자 몇 개만큼인가요? 2.5 × 3.14와 비교해 보세요.",
         },
+        {
+          type: "text",
+          md: "파란 선(원주)은 늘 주황 지름 자 **약 3.14개**만큼이었어요. 그러니 지름만 재고도 원주를 구할 수 있어요. 거꾸로 원주를 알면 3.14로 나눠 지름을 구할 수 있어요.",
+        },
+        { type: "math", tex: "\\begin{aligned} (\\text{원주}) &= (\\text{지름}) \\times (\\text{원주율}) \\\\ (\\text{지름}) &= (\\text{원주}) \\div (\\text{원주율}) \\end{aligned}" },
         {
           type: "check",
           question: {
