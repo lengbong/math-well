@@ -42,6 +42,7 @@ import {
   fmtNum,
   gcd,
   isLocked,
+  josa,
   tone,
   useReportState,
   useStage,
@@ -175,7 +176,8 @@ function quadText(A: number, B: number, C: number) {
 }
 
 function lineText(m: number, k: number) {
-  const mx = m === 0 ? "" : m === 1 ? "x" : m === -1 ? "−x" : `${fr(m)}x`;
+  const mf = fr(m);
+  const mx = m === 0 ? "" : m === 1 ? "x" : m === -1 ? "−x" : mf.includes("/") ? (m < 0 ? `−(${fr(-m)})x` : `(${mf})x`) : `${mf}x`;
   if (!mx) return `y = ${fr(k)}`;
   if (Math.abs(k) < EPS) return `y = ${mx}`;
   return `y = ${mx} ${k > 0 ? "+" : "−"} ${fr(Math.abs(k))}`;
@@ -316,7 +318,7 @@ function Slide({
         </>
       }
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes maxHeight={460} label={`${curveText(spec)}와 직선 ${lineText(m, k)}. 만나는 점 ${count}개`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes maxHeight={460} label={`${josa(curveText(spec), "과/와")} 직선 ${lineText(m, k)}. 만나는 점 ${count}개`}>
         <CurveDraw spec={spec} xMax={Math.max(-xMin, xMax)} yMax={Math.max(-yMin, yMax)} />
         <Line from={[0, k]} to={[1, m + k]} tone={lineTone} weight={tangent ? 3.5 : 2.5} />
         {xs.map((x) => (
@@ -324,7 +326,7 @@ function Slide({
         ))}
       </Stage>
       <p className="px-2 pt-1 text-xs text-ink-soft">
-        대입한 식은 직선의 식 <V>y</V> = <V>mx</V> + <V>k</V>를 곡선의 식에 넣고 정리한 <V>x</V>의 방정식이에요. 실근이 분홍 점의 <V>x</V>좌표예요.
+        대입한 식은 직선의 식 <V>y</V> = <V>mx</V> + <V>k</V>를 곡선의 식에 넣고 정리한 <V>x</V>의 방정식이에요. 실근이 분홍 점의 <V>x</V>좌표예요. 식은 공통인 수로 나눈 꼴이라 <V>D</V>의 크기는 손으로 푼 것과 달라도 부호는 같아요.
       </p>
     </WidgetFrame>
   );
@@ -462,8 +464,15 @@ function PointMode({ spec, T0, view, onState }: { spec: Spec; T0: Vec2 | null; v
         <Label x={x1} y={y1} place={x1 >= 0 ? (y1 >= 0 ? "ne" : "se") : y1 >= 0 ? "nw" : "sw"} gap={14} weight="bold">T</Label>
       </Stage>
       <p className="px-2 pt-1 text-xs text-ink-soft">
-        곡선의 식에서 <V>x</V>² 자리에 <span className={GOLD}>x₁</span>·<V>x</V>, <V>y</V>² 자리에 <span className={PURPLE}>y₁</span>·<V>y</V>를 넣었어요
-        {curve === "parabola" ? <>(<V>x</V> 한 개는 (<V>x</V> + x₁)/2로)</> : null}.
+        {curve === "parabola" ? (
+          <>
+            곡선의 식에서 <V>y</V>² 자리에 <span className={PURPLE}>y₁</span>·<V>y</V>, <V>x</V> 자리에 (<V>x</V> + <span className={GOLD}>x₁</span>)/2를 넣었어요.
+          </>
+        ) : (
+          <>
+            곡선의 식에서 <V>x</V>² 자리에 <span className={GOLD}>x₁</span>·<V>x</V>, <V>y</V>² 자리에 <span className={PURPLE}>y₁</span>·<V>y</V>를 넣었어요.
+          </>
+        )}
       </p>
     </WidgetFrame>
   );

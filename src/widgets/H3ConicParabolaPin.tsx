@@ -241,7 +241,7 @@ function Trace({ axis, pp, m, n, P0, hide, view, onState }: { axis: Axis; pp: nu
         grid
         axes
         maxHeight={520}
-        label={`초점 F(${n2(F[0])}, ${n2(F[1])})와 준선. 점 P(${n2(P[0])}, ${n2(P[1])})에서 초점까지 ${n2(pf)}, 준선까지 ${n2(ph)}`}
+        label={`초점 F(${n2(F[0])}, ${n2(F[1])}), 준선(자)도 있어요. 점 P(${n2(P[0])}, ${n2(P[1])})에서 초점까지 ${n2(pf)}, 준선까지 ${n2(ph)}`}
       >
         <Drawing axis={axis} p={pp} m={m} n={n} show={show} />
         {found.map((k) => {

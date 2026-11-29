@@ -41,6 +41,7 @@ import {
   WidgetFrame,
   fmtNum,
   isLocked,
+  josa,
   tone,
   useReportState,
   withDefaults,
@@ -106,7 +107,7 @@ function StringBar({ pf, pf2, total }: { pf: number; pf2: number; total: number 
   const x1 = 10 + pf * k;
   const x2 = 10 + (pf + pf2) * k;
   return (
-    <svg viewBox={`0 0 ${W} 50`} width="100%" className="block max-w-md" role="img" aria-label={`파란 줄 ${n2(pf)}과 주황 줄 ${n2(pf2)}을 이으면 ${n2(total)}`}>
+    <svg viewBox={`0 0 ${W} 50`} width="100%" className="block max-w-md" role="img" aria-label={`파란 줄 ${josa(n2(pf), "과/와")} 주황 줄 ${josa(n2(pf2), "을/를")} 이으면 ${n2(total)}`}>
       <line x1={10} x2={x1} y1={16} y2={16} className={tone("function").stroke} strokeWidth={8} strokeLinecap="butt" />
       <line x1={x1} x2={x2} y1={16} y2={16} className={tone("gold").stroke} strokeWidth={8} strokeLinecap="butt" />
       <line x1={10} x2={10} y1={6} y2={26} className={tone("ink").stroke} strokeWidth={1.5} />
@@ -307,7 +308,7 @@ function Shape({
   const squashX = [-0.8, -0.45, 0.45, 0.8].map((f) => f * a);
   return (
     <WidgetFrame
-      hint="a와 b를 바꿔 보세요. 연필 P도 끌어 보세요"
+      hint={`${isLocked(lock, "a") ? "b를" : isLocked(lock, "b") ? "a를" : "a와 b를"} 바꿔 보세요${strings ? ". 연필 P도 끌어 보세요" : ""}`}
       readout={
         <>
           <Readout label="식" tone="geometry" emphasis>{eq}</Readout>
@@ -323,7 +324,7 @@ function Shape({
       }
       controls={
         <>
-          {!isLocked(lock, "a") && <Slider label="a (가로 반지름)" value={a} onChange={setA} min={1} max={abMax} step={0.5} tone="data" />}
+          {!isLocked(lock, "a") && <Slider label="a (가로 반지름)" value={a} onChange={setA} min={1} max={abMax} step={0.5} tone="function" />}
           {!isLocked(lock, "b") && <Slider label="b (세로 반지름)" value={b} onChange={setB} min={1} max={abMax} step={0.5} tone="algebra" />}
         </>
       }
@@ -368,8 +369,6 @@ function Shape({
             <Label x={F2[0]} y={F2[1]} place={axis === "y" ? "e" : "sw"} tone="gold" weight="bold">F′</Label>
           </>
         )}
-        <Label x={a} y={0} place="se" tone="ink">{n2(a)}</Label>
-        <Label x={0} y={b} place="ne" tone="ink">{n2(b)}</Label>
         {strings && (
           <>
             <DragPoint
@@ -389,11 +388,11 @@ function Shape({
       <p className="px-2 pt-1 text-xs text-ink-soft">
         {long === a && a !== b ? (
           <>
-            가로가 길어서 두 초점이 <V>x</V>축 위에 있어요. 두 줄의 합은 긴 지름 2<V>a</V> = {n2(2 * a)}예요.
+            가로가 길어서 두 초점이 <V>x</V>축 위에 있어요. 두 줄의 합은 긴 지름 2<V>a</V> = {josa(n2(2 * a), "이에요/예요")}.
           </>
         ) : b > a ? (
           <>
-            세로가 길어서 두 초점이 <V>y</V>축 위에 있어요. 두 줄의 합은 긴 지름 2<V>b</V> = {n2(2 * b)}예요.
+            세로가 길어서 두 초점이 <V>y</V>축 위에 있어요. 두 줄의 합은 긴 지름 2<V>b</V> = {josa(n2(2 * b), "이에요/예요")}.
           </>
         ) : (
           <>가로와 세로가 같으면 원이에요. 두 핀이 중심 한 곳에 겹쳐요.</>

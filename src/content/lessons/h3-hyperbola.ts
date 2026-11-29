@@ -123,7 +123,7 @@ const lesson: Lesson = {
           type: "callout",
           tone: "idea",
           title: "좌우로 열린 쌍곡선",
-          md: "$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$\n- 초점 $(\\pm c, 0)$, $c^2 = a^2 + b^2$\n- 꼭짓점 $(\\pm a, 0)$, 주축의 길이 $2a$",
+          md: "$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$\n\n- 초점 $(\\pm c, 0)$, $c^2 = a^2 + b^2$\n- 꼭짓점 $(\\pm a, 0)$, 주축의 길이 $2a$",
         },
       ],
     },

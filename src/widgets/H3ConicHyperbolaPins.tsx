@@ -365,7 +365,7 @@ function Shape({
   });
   const eq = `x²/${sq(a)} − y²/${sq(b)} = ${sign === 1 ? "1" : "−1"}`;
   const focusText = sign === 1 ? `(±${rootText(cc)}, 0)` : `(0, ±${rootText(cc)})`;
-  const slopeText = fmtFrac(k);
+  const slopeText = fmtFrac(k).includes("/") ? `(${fmtFrac(k)})` : fmtFrac(k) === "1" ? "" : fmtFrac(k);
   const constrain: Constraint = Object.assign((q: Vec2): Vec2 => {
     const nx = snapX(q[0]);
     return [nx, yOf(nx)];
@@ -406,7 +406,7 @@ function Shape({
               tone="geometry"
             />
           )}
-          {!isLocked(lock, "a") && <Slider label="a (가로 반폭)" value={a} onChange={setA} min={0.5} max={abMax} step={0.5} tone="data" />}
+          {!isLocked(lock, "a") && <Slider label="a (가로 반폭)" value={a} onChange={setA} min={0.5} max={abMax} step={0.5} tone="algebra" />}
           {!isLocked(lock, "b") && <Slider label="b (세로 반폭)" value={b} onChange={setB} min={0.5} max={abMax} step={0.5} tone="algebra" />}
           <Toggle label="상자와 점근선 보기" checked={asym} onChange={setAsym} tone="algebra" />
         </>
@@ -430,8 +430,8 @@ function Shape({
         {asym && <Segment from={P} to={[P[0], k * P[0]]} tone="ink" weight={2} dashed />}
         <Point x={F[0]} y={F[1]} tone="function" radius={5} />
         <Point x={F2[0]} y={F2[1]} tone="gold" radius={5} />
-        <Label x={F[0]} y={F[1]} place={sign === 1 ? "se" : "e"} tone="function" weight="bold">F</Label>
-        <Label x={F2[0]} y={F2[1]} place={sign === 1 ? "sw" : "e"} tone="gold" weight="bold">F′</Label>
+        <Label x={F[0]} y={F[1]} place={sign === 1 ? "ne" : "e"} tone="function" weight="bold">F</Label>
+        <Label x={F2[0]} y={F2[1]} place={sign === 1 ? "nw" : "e"} tone="gold" weight="bold">F′</Label>
         <DragPoint
           x={P[0]}
           y={P[1]}
