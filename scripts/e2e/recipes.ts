@@ -794,3 +794,41 @@ async function sketch(c: Ctx, truth: (h: number[][]) => number[][]) {
     for (let col = 0; col < g[r].length; col++)
       if (g[r][col]) await c.press(pad.getByRole("button", { name: `${r + 1}번째 줄 ${col + 1}번째 칸` }), "Enter");
 }
+
+/* ───────── 고1: 복소수와 이차방정식, 이차방정식과 이차함수 ───────── */
+
+Object.assign(RECIPES, {
+  // 복소수: 지수는 ± 버튼, 곱셈 표는 c·d를 맞추고 i² 칸을 누른다
+  "h1-complex-number c:minus-i-puzzle": (c) => stepTo(c, "지수 n", (s) => s.n, 23),
+  "h1-complex-number c:real-product-puzzle": async (c) => {
+    await stepTo(c, "c", (s) => s.c, 2);
+    await stepTo(c, "d", (s) => s.d, -3);
+    await c.click(/^i 제곱 칸: 눌러서/);
+  },
+
+  // 판별식: 계수를 ± 버튼으로
+  "h1-discriminant c:imaginary-puzzle": (c) => stepTo(c, "c", (s) => s.c, 3),
+  "h1-discriminant c:negative-b-puzzle": (c) => stepTo(c, "b", (s) => s.b, -6),
+
+  // 근과 계수의 관계: 수직선 위 두 근을 키보드로, 켤레근은 ± 버튼으로
+  "h1-roots-coefficients c:make-equation-puzzle": async (c) => {
+    await c.setSlider(c.slider("근 α"), -4);
+    await c.setSlider(c.slider("근 β"), 2);
+  },
+  "h1-roots-coefficients c:conjugate-puzzle": async (c) => {
+    await stepTo(c, "p", (s) => s.p, 2);
+    await stepTo(c, "q", (s) => s.q, 3);
+  },
+
+  // 이차방정식과 이차함수: 꼭짓점을 키보드로 올리고, 직선은 슬라이더로
+  "h1-quadratic-eq-function c:touch-x-axis-puzzle": (c) => c.setSlider(c.slider("포물선의 꼭짓점"), 4, { vertical: true }),
+  "h1-quadratic-eq-function c:tangent-line-puzzle": (c) => c.setSlider(c.slider("직선이 y축과 만나는 점"), -1, { vertical: true }),
+  "h1-quadratic-eq-function c:tangent-slope-puzzle": (c) => c.setSlider(c.slider("직선의 기울기"), -4),
+
+  // 최대·최소: 범위의 양 끝을 키보드로
+  "h1-quadratic-max-min c:range-puzzle": async (c) => {
+    await c.setSlider(c.slider("범위의 오른쪽 끝"), 4);
+    await c.setSlider(c.slider("범위의 왼쪽 끝"), 2);
+  },
+  "h1-quadratic-max-min c:right-end-puzzle": (c) => c.setSlider(c.slider("범위의 오른쪽 끝"), 5),
+} satisfies Record<string, Recipe>);
