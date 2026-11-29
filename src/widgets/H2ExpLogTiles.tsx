@@ -130,7 +130,8 @@ const BASE_TONES = [
   "border-strand-function bg-strand-function-soft text-strand-function",
 ];
 const DIV_LOOK = "border-dashed border-strand-data bg-surface text-strand-data";
-const STRUCK = "border-line bg-sunken text-ink-faint line-through decoration-bad decoration-2";
+/** 지워진 타일: 원래 색을 흐리게 두고 빨간 줄을 긋는다(무엇과 무엇이 짝지어 지워졌는지 보이게) */
+const struck = (look: string) => `${look} opacity-40 line-through decoration-bad decoration-2`;
 
 function Tile({ label, look, small = false }: { label: string; look: string; small?: boolean }) {
   return (
@@ -271,7 +272,7 @@ export default function H2ExpLogTiles({ params, onState }: WidgetProps<H2ExpLogT
                     >
                       {split
                         ? Array.from({ length: again }, (_, s) => (
-                            <div key={s} className={`flex flex-wrap gap-1 rounded-lg border-2 border-dashed p-1 ${s === 0 ? "border-gold bg-gold-soft" : "border-line"}`}>
+                            <div key={s} className={`flex flex-wrap gap-1 rounded-lg border-2 border-dashed p-1 ${s === 0 ? "border-brand bg-brand-soft" : "border-line"}`}>
                               {groupCounts.flatMap(([b, c]) => Array.from({ length: c / again }, (_, t) => <Tile key={`${b}-${t}`} label={String(b)} look={toneOfBase(b)} small />))}
                             </div>
                           ))
@@ -281,6 +282,12 @@ export default function H2ExpLogTiles({ params, onState }: WidgetProps<H2ExpLogT
                 })}
               </div>
             ) : (
+              <div className="flex flex-col gap-1.5">
+                {r === 0 && (
+                  <div className="flex flex-wrap gap-1">
+                    {factors.flatMap(([b, c]) => Array.from({ length: c }, (_, t) => <Tile key={`${b}-${t}`} label={String(b)} look={toneOfBase(b)} small />))}
+                  </div>
+                )}
               <div className="flex min-w-0 overflow-hidden rounded-xl border-2 border-line">
                 {Array.from({ length: n }, (_, j) => {
                   const idx = r * n + j;
@@ -295,12 +302,13 @@ export default function H2ExpLogTiles({ params, onState }: WidgetProps<H2ExpLogT
                   );
                 })}
               </div>
+              </div>
             )}
           </div>
         ))}
         {!divisible && (
           <p className="text-xs text-ink-soft">
-            타일 {factors.reduce((s, [, c]) => s + c, 0)}장을 똑같이 {n}묶음으로 나눌 수 없어요. 그래도 {josa(a, "을/를")} 한 덩어리로 보고 {n}조각으로 쪼개면, 한 조각은{" "}
+            {factors.length > 1 ? `${factors.map(([b, c]) => `${b} 타일 ${c}장`).join(", ")}을 각각` : `타일 ${factors[0][1]}장을`} 똑같이 {n}묶음으로 나눌 수 없어요. 그래도 {josa(a, "을/를")} 한 덩어리로 보고 {n}조각으로 쪼개면, 한 조각은{" "}
             <b>{`약 ${josa(fmtNum(groupValue, { digits: 3 }), "이에요/예요")}`}</b>. 정수는 아니지만 {n}번 곱하면 {josa(a, "이/가")} 되는 수예요.
           </p>
         )}
@@ -311,7 +319,7 @@ export default function H2ExpLogTiles({ params, onState }: WidgetProps<H2ExpLogT
     readout = (
       <>
         {again > 1 ? (
-          <Readout label="작은 묶음 하나" tone="gold" emphasis>
+          <Readout label="작은 묶음 하나" tone="brand" emphasis>
             <Tex>{`${rootTex(again, rootT)} = ${rootTex(n * again, aTex)} ${eqTex(value)}`}</Tex>
           </Readout>
         ) : showTake ? (
@@ -335,13 +343,13 @@ export default function H2ExpLogTiles({ params, onState }: WidgetProps<H2ExpLogT
       <>
         {!lk("n") && <Stepper label="묶음 수 n" value={n} onChange={(v) => (setN(v), setAgain(1))} min={showTake ? 1 : 2} max={nMax} />}
         {showTake && !lk("take") && <Stepper label="가져올 묶음 수 m" value={m} onChange={setM} min={0} max={takeMax} tone="good" />}
-        {P.again && !lk("again") && <Stepper label="한 묶음을 다시 나누기" value={again} onChange={setAgain} min={1} max={6} tone="gold" format={(v) => (v === 1 ? "안 함" : `${v}묶음`)} />}
+        {P.again && !lk("again") && <Stepper label="한 묶음을 다시 나누기" value={again} onChange={setAgain} min={1} max={6} tone="brand" format={(v) => (v === 1 ? "안 함" : `${v}묶음`)} />}
       </>
     );
   } else if (mode === "exp") {
     hint = P.law ? "두 지수를 바꿔 보세요. ×와 ÷ 한 쌍은 지워져요" : "지수를 하나씩 줄여 보세요. 타일이 하나 빠질 때마다 어떻게 되나요?";
     const tiles = (cnt: number, look: string, keyp: string, struckN = 0) =>
-      Array.from({ length: Math.abs(cnt) }, (_, i) => <Tile key={`${keyp}${i}`} label={`${cnt > 0 ? "×" : "÷"}${base}`} look={i < struckN ? STRUCK : cnt > 0 ? look : DIV_LOOK} />);
+      Array.from({ length: Math.abs(cnt) }, (_, i) => <Tile key={`${keyp}${i}`} label={`${cnt > 0 ? "×" : "÷"}${base}`} look={i < struckN ? struck(cnt > 0 ? look : DIV_LOOK) : cnt > 0 ? look : DIV_LOOK} />);
     if (P.law) {
       // 첫째 줄과 둘째 줄의 부호가 반대면 min(|k|, |k2|)쌍이 지워진다
       const cancel = Math.sign(k) * Math.sign(k2) < 0 ? Math.min(Math.abs(k), Math.abs(k2)) : 0;
@@ -351,7 +359,7 @@ export default function H2ExpLogTiles({ params, onState }: WidgetProps<H2ExpLogT
           {tiles(k, BASE_TONES[0], "a", cancel)}
           <span className="mx-1 h-8 w-px bg-line" aria-hidden />
           {Array.from({ length: Math.abs(k2) }, (_, i) => (
-            <Tile key={`b${i}`} label={`${k2 > 0 ? "×" : "÷"}${base}`} look={i < cancel ? STRUCK : k2 > 0 ? BASE_TONES[1] : DIV_LOOK} />
+            <Tile key={`b${i}`} label={`${k2 > 0 ? "×" : "÷"}${base}`} look={i < cancel ? struck(k2 > 0 ? BASE_TONES[1] : DIV_LOOK) : k2 > 0 ? BASE_TONES[1] : DIV_LOOK} />
           ))}
           {k === 0 && k2 === 0 && <span className="text-sm text-ink-faint">아무 타일도 없어요</span>}
         </div>
@@ -417,7 +425,10 @@ export default function H2ExpLogTiles({ params, onState }: WidgetProps<H2ExpLogT
       );
     }
   } else if (mode === "log") {
-    hint = `${josa(target === Math.round(target) ? target : fmtFrac(target), "이/가")} 될 때까지 ×${base} 타일을 놓아 보세요`;
+    hint =
+      P.bundle && lk("x")
+        ? "작은 타일 몇 장을 큰 타일 하나로 묶을지 바꿔 보세요"
+        : `${josa(target === Math.round(target) ? target : fmtFrac(target), "이/가")} 될 때까지 ×${base} 타일을 놓아 보세요`;
     const gg = P.bundle ? g : 1;
     const cnt = Math.abs(x);
     const groups: number[][] = [];
@@ -428,7 +439,7 @@ export default function H2ExpLogTiles({ params, onState }: WidgetProps<H2ExpLogT
           <One />
           {groups.map((grp, gi) =>
             gg > 1 ? (
-              <div key={gi} className={`flex gap-1 rounded-lg border-2 p-1 ${grp.length === gg ? "border-gold bg-gold-soft" : "border-dashed border-line"}`}>
+              <div key={gi} className={`flex gap-1 rounded-lg border-2 p-1 ${grp.length === gg ? "border-brand bg-brand-soft" : "border-dashed border-line"}`}>
                 {grp.map((i) => (
                   <Tile key={i} label={`${x > 0 ? "×" : "÷"}${base}`} look={x > 0 ? BASE_TONES[0] : DIV_LOOK} small />
                 ))}
@@ -459,7 +470,7 @@ export default function H2ExpLogTiles({ params, onState }: WidgetProps<H2ExpLogT
           </Readout>
         )}
         {hit && gg > 1 && (
-          <Readout label={`큰 타일(×${base ** gg})로 세면`} tone="gold" emphasis>
+          <Readout label={`큰 타일(×${base ** gg})로 세면`} tone="brand" emphasis>
             <Tex>{`\\log_{${base ** gg}} ${tgt} = ${fracTex(x / gcdInt(x, gg), gg / gcdInt(x, gg))}`}</Tex>
           </Readout>
         )}
@@ -471,7 +482,7 @@ export default function H2ExpLogTiles({ params, onState }: WidgetProps<H2ExpLogT
           <Segmented label="밑(타일 하나의 값)" value={base} onChange={(v) => (setBase(v), setX(clamp(0, xMin, xMax)), setG(1))} options={bases.map((b) => ({ value: b, label: `밑 ${b}` }))} />
         )}
         {!lk("x") && <Stepper label="타일 수" value={x} onChange={setX} min={xMin} max={xMax} tone="number" />}
-        {P.bundle && !lk("g") && <Stepper label="큰 타일 하나 = 작은 타일 몇 장" value={g} onChange={setG} min={1} max={3} tone="gold" />}
+        {P.bundle && !lk("g") && <Stepper label="큰 타일 하나 = 작은 타일 몇 장" value={g} onChange={setG} min={1} max={3} tone="brand" />}
       </>
     );
   } else {
@@ -493,10 +504,10 @@ export default function H2ExpLogTiles({ params, onState }: WidgetProps<H2ExpLogT
         </Row>
         <Row label={op === "×" ? `M × N = ${valTxt(value)}` : `M ÷ N = ${valTxt(value)}`} strong>
           {Array.from({ length: p }, (_, i) => (
-            <Tile key={`m${i}`} label={`×${base}`} look={i < cancel ? STRUCK : BASE_TONES[0]} small />
+            <Tile key={`m${i}`} label={`×${base}`} look={i < cancel ? struck(BASE_TONES[0]) : BASE_TONES[0]} small />
           ))}
           {Array.from({ length: q }, (_, i) => (
-            <Tile key={`n${i}`} label={`${op}${base}`} look={op === "×" ? BASE_TONES[1] : i < cancel ? STRUCK : DIV_LOOK} small />
+            <Tile key={`n${i}`} label={`${op}${base}`} look={op === "×" ? BASE_TONES[1] : i < cancel ? struck(DIV_LOOK) : DIV_LOOK} small />
           ))}
         </Row>
       </div>

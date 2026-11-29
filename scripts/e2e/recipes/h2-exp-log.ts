@@ -17,7 +17,7 @@ async function stepTo(c: Ctx, name: string | RegExp, read: (s: any) => number, v
 
 const R: Record<string, Recipe> = {
   // 729 = 3 타일 6장 → 세 묶음(마우스)
-  "h2-nth-root s:split-groups.4": (c) => stepTo(c, "묶음 수 n", (s) => s.n, 3),
+  "h2-nth-root s:split-groups.3": (c) => stepTo(c, "묶음 수 n", (s) => s.n, 3),
   // n = 3(마우스), 가로줄 a = −8(키보드)
   "h2-nth-root c:meet-at-minus-two": async (c) => {
     await stepTo(c, "몇 제곱? n", (s) => s.n, 3);

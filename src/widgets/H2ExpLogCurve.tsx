@@ -193,7 +193,7 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
     const tX = P.targetX;
     return (
       <WidgetFrame
-        hint="n을 바꾸고 가로줄의 높이 a를 옮겨 보세요"
+        hint={lk("n") ? "가로줄의 높이 a를 옮겨 보세요" : lk("a") ? "n을 바꿔 보세요" : "n을 바꾸고 가로줄의 높이 a를 옮겨 보세요"}
         readout={
           <>
             <Readout label={`실수인 ${ROOT_NAME[n] ?? `${n}제곱근`}`} tone="good" emphasis>
@@ -222,13 +222,14 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
           label={`y = x의 ${n}제곱 곡선과 높이 ${fmtNum(a)}인 가로줄. 만나는 점 ${roots.length}개`}
         >
           <FunctionPlot f={f} />
-          <Label x={odd ? 2.2 : 2.6} y={Math.min(17, f(odd ? 2.2 : 2.6))} place="e" tone="function" tex={`y = x^{${n}}`} />
+          {/* 이름표는 곡선이 높이 10을 지나는 곳 오른쪽 아래(빈 곳)에 붙인다 */}
+          <Label x={10 ** (1 / n)} y={10} place="se" tone="function" tex={`y = x^{${n}}`} />
           <Segment from={[xMin, a]} to={[xMax, a]} tone="gold" weight={2.5} />
           <Label x={xMin + 0.1} y={a} place="ne" tone="gold" tex={`y = ${aTex}`} />
           {tX != null && (
             <>
               <Point x={tX} y={0} tone="good" radius={11} hollow />
-              <Label x={tX} y={0} place="s" tone="good" size={12}>
+              <Label x={tX} y={0} place={a < 0 ? "sw" : "nw"} tone="good" size={12}>
                 목표
               </Label>
             </>
