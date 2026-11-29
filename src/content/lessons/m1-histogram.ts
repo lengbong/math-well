@@ -135,7 +135,7 @@ const lesson: Lesson = {
           type: "widget",
           widget: "HistogramBinWidth",
           params: { width: 10, polygon: true, showArea: true },
-          caption: "파란 꺾은선이 분홍 막대의 모서리를 잘라 내는 작은 삼각형과, 막대 밖에 새로 덮는 삼각형을 짝지어 보세요. 크기가 같나요? 계급의 크기를 바꾸면 '막대 넓이의 합'은 어떻게 되나요?",
+          caption: "파란 꺾은선이 분홍 막대의 위쪽 모서리를 비스듬히 잘라 내는 곳과, 막대 밖으로 나가 빈 곳을 덮는 곳을 찾아보세요. 이웃한 두 곳은 크기가 같은 삼각형 모양이에요. 계급의 크기를 바꾸면 '막대 넓이의 합'은 어떻게 되나요?",
         },
         {
           type: "text",
