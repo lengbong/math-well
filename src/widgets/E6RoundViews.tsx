@@ -43,7 +43,7 @@ const SHAPE: Record<Solid, { front: string; top: string }> = {
   cone: { front: "삼각형", top: "원" },
   sphere: { front: "원", top: "원" },
 };
-const R = 2, H = 3.6;
+const R = 2, H = 5; // 앞에서 본 원기둥이 정사각형처럼 보이지 않게 높이를 지름보다 넉넉히
 type P2 = [number, number];
 
 export default function E6RoundViews({ params, onState }: WidgetProps<E6RoundViewsParams, E6RoundViewsState>) {
