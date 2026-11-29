@@ -1,6 +1,8 @@
 /**
  * 뿔과 구의 겉넓이와 부피(중1, 입체도형의 성질).
- * 위젯: PolyhedronTurntable, ConeNetSector, ConeWaterPour, SphereCylinderArchimedes
+ * 한 가지 그림을 끝까지 쓴다: 겉넓이는 '펼치기'(주황 밑면, 초록 옆면, 파란 둘레 = 파란 호),
+ * 부피는 '밑면과 높이가 같은 기둥 컵에 견주기'(뿔 = 컵의 1/3, 구 = 꼭 맞는 컵의 2/3 → 원뿔 : 구 : 원기둥 = 1 : 2 : 3).
+ * 위젯: M1MeasurePyramidNet, ConeNetSector, ConeWaterPour, SphereCylinderArchimedes
  */
 import type { Lesson } from "@/content/types";
 import type { ConeWaterState } from "@/widgets/ConeWaterPour";
@@ -30,14 +32,16 @@ const lesson: Lesson = {
       title: "각뿔의 겉넓이",
       blocks: [
         {
-          type: "text",
-          md: `각뿔을 펼치면 **밑면 1개**와 **삼각형인 옆면 여러 개**가 나와요. 그래서 각뿔의 겉넓이는 밑넓이와 옆넓이를 더하면 돼요. 기둥과 달리 밑면이 **하나**예요.`,
+          type: "widget",
+          widget: "M1MeasurePyramidNet",
+          params: { a: 6, s: 5 },
+          caption: "기둥처럼 사각뿔도 펼쳐 보세요. 주황 밑면은 몇 장이고, 초록 옆면은 어떤 모양이 몇 장인가요?",
         },
         {
-          type: "widget",
-          widget: "PolyhedronTurntable",
-          params: { kind: "pyramid", n: 4, kinds: ["pyramid"], mark: "faces" },
-          caption: "사각뿔을 돌려 보세요. 노란 밑면은 몇 개이고, 옆면은 어떤 모양인가요?",
+          type: "text",
+          md: `각뿔을 펼치면 **주황 밑면 1장**과 **삼각형 모양의 초록 옆면 여러 장**이 나와요. 기둥은 밑면이 위아래로 2장이었지만, 뿔은 위가 뾰족한 꼭짓점이라 밑면이 **1장**뿐이에요.
+
+삼각형 한 장의 넓이는 $\\frac{1}{2} \\times (\\text{밑변}) \\times (\\text{높이})$예요. 여기서 '높이'는 펼친 삼각형에 그은 점선의 길이예요.`,
         },
         {
           type: "check",
@@ -46,7 +50,7 @@ const lesson: Lesson = {
             prompt: "밑면은 한 변이 6 cm인 정사각형이고, 옆면은 밑변 6 cm, 높이 5 cm인 합동인 이등변삼각형 4개인 사각뿔이 있어요. 겉넓이는 몇 $\\text{cm}^2$일까요?",
             answer: 96,
             unit: "cm²",
-            hints: ["밑넓이는 $6 \\times 6$이에요.", "옆면 하나의 넓이는 $\\frac{1}{2} \\times 6 \\times 5$이고, 4개예요."],
+            hints: ["주황 밑면은 $6 \\times 6$이고 1장이에요.", "초록 삼각형 한 장은 $\\frac{1}{2} \\times 6 \\times 5$이고, 4장이에요."],
             explain: "밑넓이 $6 \\times 6 = 36$, 옆넓이 $\\left(\\frac{1}{2} \\times 6 \\times 5\\right) \\times 4 = 60$이니 겉넓이는 $36 + 60 = 96\\,(\\text{cm}^2)$예요.",
           },
         },
@@ -62,18 +66,21 @@ const lesson: Lesson = {
       title: "원뿔의 겉넓이: 옆면은 부채꼴",
       blocks: [
         {
-          type: "text",
-          md: `원뿔의 옆면을 펼치면 **부채꼴**이 돼요. 부채꼴의 반지름은 원뿔의 **모선의 길이** $l$, 호의 길이는 밑면의 둘레 $2\\pi r$이에요.
-
-부채꼴의 넓이 $\\frac{1}{2} \\times (\\text{반지름}) \\times (\\text{호의 길이})$를 쓰면 옆넓이가 바로 나와요.`,
-        },
-        {
           type: "widget",
           widget: "ConeNetSector",
           params: { r: 2, l: 6 },
-          caption: "펼치기를 끝까지 끌어 보세요. 반지름이나 모선을 바꾸면 부채꼴의 중심각은 어떻게 바뀌나요?",
+          caption: "고깔모자를 펼치듯 '펼치기'를 끝까지 끌어 보세요. 초록 옆면은 어떤 도형이 되나요? 파란 호는 어디에 붙어 있었나요?",
         },
-        { type: "math", tex: "(\\text{옆넓이}) = \\frac{1}{2} \\times l \\times 2\\pi r = \\pi r l, \\qquad (\\text{겉넓이}) = \\pi r^2 + \\pi r l" },
+        {
+          type: "text",
+          md: `원뿔의 옆면을 펼치면 **부채꼴**(피자 조각 모양)이 돼요. 꼭짓점에서 밑면 둘레까지 옆면을 따라 그은 선분을 **모선**이라 하고, 그 길이를 $l$이라고 해요.
+
+- 부채꼴의 **반지름**은 모선의 길이 $l$이에요.
+- 부채꼴의 **파란 호**는 원뿔일 때 주황 밑면을 한 바퀴 둘렀어요. 그러니 호의 길이는 밑면의 둘레 $2\\pi r$이에요.
+
+부채꼴의 넓이는 $\\frac{1}{2} \\times (\\text{반지름}) \\times (\\text{호의 길이})$였죠. 여기에 넣으면 옆넓이가 나와요. 겉넓이는 여기에 주황 밑면 $\\pi r^2$ 한 장을 더해요.`,
+        },
+        { type: "math", tex: "(\\text{옆넓이}) = \\frac{1}{2} \\times l \\times 2\\pi r = \\pi r l" },
         {
           type: "check",
           question: {
@@ -81,7 +88,7 @@ const lesson: Lesson = {
             prompt: "밑면의 반지름이 3 cm, 모선의 길이가 8 cm인 원뿔의 겉넓이는 $\\square\\pi\\,\\text{cm}^2$예요. □에 알맞은 수를 쓰세요.",
             answer: 33,
             unit: "π",
-            hints: ["밑넓이는 $\\pi \\times 3^2$이에요.", "옆넓이는 $\\pi \\times 3 \\times 8$이에요."],
+            hints: ["주황 밑면은 $\\pi \\times 3^2$이에요.", "초록 부채꼴(옆넓이)은 $\\pi \\times 3 \\times 8$이에요."],
             explain: "밑넓이 $9\\pi$, 옆넓이 $\\pi \\times 3 \\times 8 = 24\\pi$이니 겉넓이는 $9\\pi + 24\\pi = 33\\pi\\,(\\text{cm}^2)$예요.",
           },
         },
@@ -97,14 +104,14 @@ const lesson: Lesson = {
       title: "뿔의 부피: 물 붓기 실험",
       blocks: [
         {
-          type: "text",
-          md: "밑면과 높이가 같은 뿔과 기둥을 준비해요. 뿔에 물을 가득 담아 기둥에 부으면 몇 번 만에 가득 찰까요? 원뿔과 사각뿔 모두 해 보세요.",
-        },
-        {
           type: "widget",
           widget: "ConeWaterPour",
           params: { shape: "cone", coneHeight: 6, lockHeight: true },
-          caption: "한 번 부을 때마다 물 높이가 기둥의 몇 분의 몇씩 올라가나요?",
+          caption: "'물 붓기'를 눌러 보세요. 한 번 부을 때마다 기둥 오른쪽 눈금이 얼마씩 올라가나요? 사각뿔로 바꿔서도 해 보세요.",
+        },
+        {
+          type: "text",
+          md: "왼쪽 뿔과 오른쪽 기둥은 **밑면도 같고 높이도 같아요**. 뿔은 위로 갈수록 좁아지니 기둥 컵보다 적게 담기겠죠. 정확히 얼마나 적은지 물로 재 보는 거예요. 원뿔이든 사각뿔이든 결과가 같아요.",
         },
         {
           type: "check",
@@ -121,7 +128,7 @@ const lesson: Lesson = {
             explain: "세 번 부으면 꼭 맞게 가득 차요. 원뿔 세 개의 부피가 원기둥 하나와 같으니 원뿔의 부피는 원기둥의 $\\frac{1}{3}$이에요.",
           },
         },
-        { type: "math", tex: "(\\text{뿔의 부피}) = \\frac{1}{3} \\times (\\text{밑넓이}) \\times (\\text{높이}), \\qquad V_{\\text{원뿔}} = \\frac{1}{3}\\pi r^2 h" },
+        { type: "math", tex: "\\begin{aligned} (\\text{뿔의 부피}) &= \\tfrac{1}{3} \\times (\\text{기둥의 부피}) \\\\ &= \\tfrac{1}{3} \\times (\\text{밑넓이}) \\times (\\text{높이}) \\end{aligned}" },
         {
           type: "check",
           question: {
@@ -145,18 +152,18 @@ const lesson: Lesson = {
       title: "구의 부피: 물이 넘치는 만큼",
       blocks: [
         {
-          type: "text",
-          md: `반지름이 $r$인 구가 꼭 맞게 들어가는 원기둥은 밑면의 반지름이 $r$, 높이가 $2r$이에요. 이 원기둥에 물을 가득 채우고 구를 끝까지 넣었다가 다시 꺼내 보세요.
-
-넘친 물의 양이 바로 구의 부피예요. 남은 물은 원기둥의 몇 분의 몇인가요?`,
-        },
-        {
           type: "widget",
           widget: "SphereCylinderArchimedes",
           params: { mode: "volume", modes: ["volume"], r: 3 },
-          caption: "구를 바닥까지 내렸다가 다시 올려 보세요. 반지름을 바꿔도 남는 비율이 같나요?",
+          caption: "물이 가득 찬 원기둥 컵에 공을 바닥까지 내렸다가 다시 꺼내 보세요. 남은 물은 컵의 몇 분의 몇인가요? 반지름을 바꿔도 같나요?",
         },
-        { type: "math", tex: "V_{\\text{구}} = \\frac{2}{3} \\times (\\text{원기둥의 부피}) = \\frac{2}{3} \\times \\pi r^2 \\times 2r = \\frac{4}{3}\\pi r^3" },
+        {
+          type: "text",
+          md: `이번 컵은 공(구)이 **꼭 맞게** 들어가는 원기둥이에요. 밑면의 반지름은 구의 반지름 $r$과 같고, 높이는 구의 지름 $2r$이에요.
+
+공을 넣으면 공이 차지한 만큼 물이 넘쳐요. 그러니 **넘친 물 = 구의 부피**예요. 컵의 $\\frac{1}{3}$이 남았으니 넘친 물은 $\\frac{2}{3}$예요.`,
+        },
+        { type: "math", tex: "\\begin{aligned} V_{\\text{구}} &= \\tfrac{2}{3} \\times \\pi r^2 \\times 2r \\\\ &= \\tfrac{4}{3}\\pi r^3 \\end{aligned}" },
         {
           type: "check",
           question: {
@@ -171,7 +178,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "구의 부피는 꼭 맞는 원기둥의 $\\frac{2}{3}$, 곧 $\\frac{4}{3}\\pi r^3$이에요. 같은 원기둥에 꼭 맞는 원뿔·구·원기둥의 부피의 비는 **1 : 2 : 3**이에요.",
+          md: "구의 부피는 꼭 맞는 원기둥의 $\\frac{2}{3}$, 곧 $\\frac{4}{3}\\pi r^3$이에요. 위젯 아래 막대처럼, 같은 원기둥에 꼭 맞는 **원뿔 : 구 : 원기둥 = 1 : 2 : 3**이에요. 원뿔은 컵의 $\\frac{1}{3}$, 구는 $\\frac{2}{3}$, 원기둥은 컵 하나 가득이죠.",
         },
       ],
     },
@@ -180,16 +187,18 @@ const lesson: Lesson = {
       title: "구의 겉넓이",
       blocks: [
         {
-          type: "text",
-          md: `구의 겉넓이도 같은 원기둥과 견줄 수 있어요. 높이가 같은 두 평면 사이에 끼인 **구의 띠**와 **원기둥 옆면의 띠**는 넓이가 같아요. 두 평면을 맨 위와 맨 아래까지 벌리면 구 전체와 원기둥의 옆면 전체가 돼요.`,
-        },
-        {
           type: "widget",
           widget: "SphereCylinderArchimedes",
           params: { mode: "surface", modes: ["surface"], r: 3 },
-          caption: "두 평면을 −r과 r까지 벌려 보세요. 구의 겉넓이는 원기둥의 무엇과 같아지나요?",
+          caption: "두 점선 평면 사이에 낀 '구의 띠'와 '원기둥 옆면의 띠'의 넓이를 견주어 보세요. 평면을 어디로 옮겨도 같은가요? 마지막엔 맨 아래와 맨 위까지 벌려 보세요.",
         },
-        { type: "math", tex: "S_{\\text{구}} = (\\text{원기둥의 옆넓이}) = 2\\pi r \\times 2r = 4\\pi r^2" },
+        {
+          type: "text",
+          md: `두 평면 사이에 끼인 **구의 띠**와 **원기둥 옆면의 띠**는 어디서 잘라도 넓이가 같아요. 구의 띠는 위아래로 갈수록 둘레가 짧아지지만, 그만큼 비스듬히 누워서 폭이 넓어져요. 이 두 효과가 꼭 맞게 상쇄되어 원기둥 띠와 넓이가 같아져요(왜 꼭 맞는지는 고등학교 이후에 밝혀요).
+
+두 평면을 맨 아래와 맨 위까지 벌리면 구의 띠는 **구 전체**가, 원기둥의 띠는 **옆면 전체**가 돼요. 옆면은 펼치면 가로 $2\\pi r$(밑면의 둘레), 세로 $2r$인 직사각형이죠.`,
+        },
+        { type: "math", tex: "S_{\\text{구}} = 2\\pi r \\times 2r = 4\\pi r^2" },
         {
           type: "check",
           question: {
@@ -212,6 +221,29 @@ const lesson: Lesson = {
   ],
 
   whys: [
+    {
+      id: "why-use",
+      question: "뿔과 구의 부피, 이걸 어디에 써요?",
+      answer: [
+        {
+          type: "text",
+          md: "고깔 모양 깔때기·콘·모래 더미(원뿔), 피라미드·지붕(각뿔), 공·구슬·물방울(구)처럼 주변에 뿔과 구 모양이 많아요. 콘에 아이스크림이 얼마나 담기는지, 축구공을 만들 가죽이 얼마나 드는지, 둥근 가스 탱크에 기체가 얼마나 들어가는지 계산할 때 써요.",
+        },
+      ],
+      children: [
+        {
+          id: "why-use-sphere-tank",
+          question: "가스 탱크는 왜 둥글게 만들어요?",
+          answer: [
+            {
+              type: "text",
+              md: "같은 양을 담을 때 구는 겉넓이가 가장 작은 모양이에요. 예를 들어 반지름이 3인 구(부피 $36\\pi$)와 부피가 같은 원기둥(반지름 3, 높이 4)을 견주면, 겉넓이는 구가 $36\\pi$, 원기둥이 $18\\pi + 24\\pi = 42\\pi$예요. 재료가 덜 들고, 안에서 미는 힘이 고르게 퍼져서 튼튼해요.",
+            },
+          ],
+          leadsTo: "m1-prism-cylinder-measure",
+        },
+      ],
+    },
     {
       id: "why-one-third",
       question: "왜 뿔의 부피는 기둥의 딱 1/3이에요?",
