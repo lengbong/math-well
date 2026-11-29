@@ -79,8 +79,12 @@ export default function H2LimitSecantSlope({ params, onState }: WidgetProps<Para
   const P = PRESETS[key];
   const [xMin, xMax, yMin, yMax] = P.view;
   const st = r.step > 0 ? r.step : 0.5;
-  const lo = r.range?.[0] ?? Math.ceil(xMin / st) * st;
-  const hi = r.range?.[1] ?? Math.floor(xMax / st) * st;
+  // 점이 무대 밖(위아래)으로 나가지 않는 범위로 줄인다
+  const inY = (x: number) => P.f(x) >= yMin && P.f(x) <= yMax;
+  let lo = r.range?.[0] ?? Math.ceil(xMin / st) * st;
+  let hi = r.range?.[1] ?? Math.floor(xMax / st) * st;
+  while (hi > lo && !inY(hi)) hi = cleanFloat(hi - st);
+  while (lo < hi && !inY(lo)) lo = cleanFloat(lo + st);
   const q = (v: number) => clamp(cleanFloat(roundTo(v, st)), lo, hi);
   const [a, setA] = useState(() => q(r.a));
   const [b, setB] = useState(() => q(r.b));
