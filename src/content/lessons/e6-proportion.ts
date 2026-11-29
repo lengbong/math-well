@@ -2,6 +2,8 @@
  * 비례식 — 초6 비례식과 비례배분.
  * 핵심: 비율이 같은 두 비를 등호로 이은 식이 비례식이고, 그때 외항의 곱과 내항의 곱이 같다.
  * 비례식 저울에서 한 항을 움직이면 두 비율이 같아지는 바로 그 순간 두 곱의 막대도 같아진다.
+ * 왜 같은지는 칸 그림(E6PropCrossGrid)으로 본다: 두 곱 모두 "앞의 비 두 수의 곱" 묶음이 몇 개 모인 것이다.
+ * 색: 외항 = 보라(#7c3aed, strand-algebra), 내항 = 파랑(#2563eb, strand-function). 위젯의 호·막대와 같다.
  */
 import type { Lesson } from "@/content/types";
 import type { ProportionCrossCheckState } from "@/widgets/ProportionCrossCheck";
@@ -10,6 +12,10 @@ import type { RatioMixerState } from "@/widgets/RatioMixer";
 const prop = (s: unknown): ProportionCrossCheckState | null =>
   s && typeof s === "object" && "terms" in s && "isProportion" in s ? (s as ProportionCrossCheckState) : null;
 const mix = (s: unknown): RatioMixerState | null => (s && typeof s === "object" && "a" in s && "b" in s ? (s as RatioMixerState) : null);
+
+/** 글 속 수식 색: 위젯의 보라(외항)·파랑(내항)과 같은 색 */
+const O = (t: string | number) => `\\textcolor{#7c3aed}{${t}}`;
+const I = (t: string | number) => `\\textcolor{#2563eb}{${t}}`;
 
 const lesson: Lesson = {
   conceptId: "e6-proportion",
@@ -32,19 +38,19 @@ const lesson: Lesson = {
       title: "비례식과 외항·내항",
       blocks: [
         {
-          type: "text",
-          md: "$2 : 3$과 $4 : 6$은 비율이 $\\frac{2}{3}$으로 같아요. 이렇게 **비율이 같은 두 비를 등호(=)로 나타낸 식**을 **비례식**이라고 해요.",
-        },
-        { type: "math", tex: "\\underset{\\text{외항}}{2} : \\underset{\\text{내항}}{3} = \\underset{\\text{내항}}{4} : \\underset{\\text{외항}}{6}" },
-        {
-          type: "text",
-          md: "비례식에서 바깥쪽에 있는 두 항 2와 6을 **외항**, 안쪽에 있는 두 항 3과 4를 **내항**이라고 해요.",
-        },
-        {
           type: "widget",
           widget: "ProportionCrossCheck",
           params: { terms: [3, 4, 6, 8], unknown: 3, start: 5, min: 1, max: 16, showProducts: false },
-          caption: "넷째 항이 얼마일 때 비례식이 되나요? 그때 두 비율은 얼마인가요?",
+          caption: "원액 : 물이 3 : 4인 주스와 6 : □인 주스가 있어요. 슬라이더로 넷째 항을 움직여 ≠가 =로 바뀌는 곳을 찾아보세요. 그때 두 비율은 얼마인가요?",
+        },
+        {
+          type: "text",
+          md: "넷째 항이 8일 때 $3 : 4$와 $6 : 8$의 비율이 $\\frac{3}{4}$으로 같아져요. 원액과 물을 두 배씩 넣은 것이라 두 주스의 맛이 같아요. 이렇게 **비율이 같은 두 비를 등호(=)로 나타낸 식**을 **비례식**이라고 해요.",
+        },
+        { type: "math", tex: "\\underset{\\text{외항}}{\\textcolor{#7c3aed}{3}} : \\underset{\\text{내항}}{\\textcolor{#2563eb}{4}} = \\underset{\\text{내항}}{\\textcolor{#2563eb}{6}} : \\underset{\\text{외항}}{\\textcolor{#7c3aed}{8}}" },
+        {
+          type: "text",
+          md: `위젯의 **보라 호**가 잇는 바깥쪽 두 항 $${O(3)}$과 $${O(8)}$을 **외항**, **파란 호**가 잇는 안쪽 두 항 $${I(4)}$와 $${I(6)}$을 **내항**이라고 해요.`,
         },
         {
           type: "check",
@@ -76,12 +82,13 @@ const lesson: Lesson = {
           type: "widget",
           widget: "ProportionCrossCheck",
           params: { terms: [3, 4, 6, 8], unknown: 2, start: 3, min: 1, max: 12 },
-          caption: "두 막대의 길이가 같아지는 순간, 위의 식은 어떻게 되나요?",
+          caption: "보라 막대(외항의 곱)와 파란 막대(내항의 곱)의 길이가 같아지는 순간, 위의 식은 어떻게 되나요?",
         },
         {
-          type: "text",
-          md: `셋째 항이 6일 때만 두 막대가 같고, 바로 그때 비례식이 돼요.
-$3 : 4 = 6 : 8$에서 $6 = 3 \\times 2$, $8 = 4 \\times 2$예요. 그래서 외항의 곱 $3 \\times 8$과 내항의 곱 $4 \\times 6$은 모두 $3 \\times 4 \\times 2$로 같아요.`,
+          type: "widget",
+          widget: "E6PropCrossGrid",
+          params: { a: 3, b: 4, k: 2, kMax: 4 },
+          caption: "셋째 항이 6일 때만 두 막대가 같았죠? 그때의 3 : 4 = 6 : 8에서 두 곱을 칸 그림으로 그렸어요. 굵은 테두리 묶음 하나는 몇 칸이고, 몇 개 있나요? '몇 배'를 바꿔도 두 그림의 칸 수가 같은가요?",
         },
         {
           type: "check",
@@ -92,6 +99,11 @@ $3 : 4 = 6 : 8$에서 $6 = 3 \\times 2$, $8 = 4 \\times 2$예요. 그래서 외�
             hints: ["외항은 바깥쪽에 있는 두 항이에요.", "2와 21을 곱해요."],
             explain: "외항은 2와 21이니 외항의 곱은 $2 \\times 21 = 42$예요. 내항의 곱도 $7 \\times 6 = 42$로 같아요.",
           },
+        },
+        {
+          type: "text",
+          md: `$3 : 4 = 6 : 8$에서 뒤의 비는 앞의 비의 두 배예요($6 = 3 \\times 2$, $8 = 4 \\times 2$).
+그래서 보라 그림 $${O(3)} \\times ${O(8)}$도, 파란 그림 $${I(4)} \\times ${I(6)}$도 **3 × 4 = 12칸 묶음이 2개**예요. 둘 다 24칸이라 같아요. 몇 배를 해도 묶음 수만 함께 늘어날 뿐이에요.`,
         },
         {
           type: "callout",
@@ -106,16 +118,16 @@ $3 : 4 = 6 : 8$에서 $6 = 3 \\times 2$, $8 = 4 \\times 2$예요. 그래서 외�
       title: "모르는 항 찾기",
       blocks: [
         {
-          type: "text",
-          md: "비례식의 한 항을 모를 때 이 성질로 찾을 수 있어요. $4 : 5 = □ : 30$이라면 외항의 곱 $4 \\times 30$과 내항의 곱 $5 \\times □$가 같아야 해요.",
-        },
-        { type: "math", tex: "\\begin{gathered} 5 \\times □ = 4 \\times 30 = 120 \\\\ \\Longrightarrow\\quad □ = 120 \\div 5 = 24 \\end{gathered}" },
-        {
           type: "widget",
           widget: "ProportionCrossCheck",
           params: { terms: [4, 5, 24, 30], unknown: 2, start: 10, min: 1, max: 40 },
-          caption: "셋째 항을 24에 맞춰 두 곱이 같아지는지 확인해 보세요.",
+          caption: "4 : 5 = □ : 30이에요. 슬라이더로 셋째 항을 움직여 두 막대가 같아지는 곳을 찾아보세요.",
         },
+        {
+          type: "text",
+          md: `셋째 항이 24일 때 두 막대가 같아져요. 슬라이더 없이도 찾을 수 있어요. 보라 막대(외항의 곱)는 $${O(4)} \\times ${O(30)} = 120$으로 정해져 있으니, 파란 막대(내항의 곱) $${I(5)} \\times ${I("□")}$도 120이 되어야 해요.`,
+        },
+        { type: "math", tex: "\\begin{gathered} 5 \\times □ = 4 \\times 30 = 120 \\\\ \\Longrightarrow\\quad □ = 120 \\div 5 = 24 \\end{gathered}" },
         {
           type: "text",
           md: "비의 성질로 풀 수도 있어요. 후항 5가 30이 되려면 6을 곱해야 하니, 전항도 $4 \\times 6 = 24$예요. 배수 관계가 바로 보이면 비의 성질이, 잘 안 보이면 곱의 성질이 편해요.",
@@ -176,12 +188,35 @@ $3 : 4 = 6 : 8$에서 $6 = 3 \\times 2$, $8 = 4 \\times 2$예요. 그래서 외�
 
   whys: [
     {
+      id: "why-where-used",
+      question: "비례식은 어디에 써요?",
+      answer: [
+        {
+          type: "text",
+          md: "'이만큼일 때 저만큼이면, 이만큼일 때는?'을 구할 때마다 써요. 4인분 재료로 6인분을 만들 때, 지도에서 잰 거리로 실제 거리를 알아낼 때, 사진을 같은 모양으로 크게 뽑을 때 모두 비례식이 숨어 있어요.",
+        },
+      ],
+      children: [
+        {
+          id: "why-just-times",
+          question: "그냥 '몇 배'로 생각하면 안 돼요?",
+          answer: [
+            {
+              type: "text",
+              md: "돼요. 비례식은 바로 그 '몇 배' 생각을 식으로 쓴 거예요. $3 : 4 = □ : 12$에서 4가 12로 3배이니 □도 $3 \\times 3 = 9$예요. 다만 $4 : 6 = 10 : □$처럼 몇 배인지(2.5배) 잘 안 보일 때는 외항의 곱과 내항의 곱을 쓰면 편해요.",
+            },
+          ],
+          leadsTo: "e6-ratio-properties",
+        },
+      ],
+    },
+    {
       id: "why-cross-equal",
       question: "왜 외항의 곱과 내항의 곱이 같아요?",
       answer: [
         {
           type: "text",
-          md: "비례식 $2 : 3 = 8 : 12$에서 뒤의 비는 앞의 비의 두 항에 4를 곱한 것이에요. 외항의 곱은 $2 \\times (3 \\times 4)$, 내항의 곱은 $3 \\times (2 \\times 4)$예요. 둘 다 2, 3, 4를 한 번씩 곱한 것이라 같아요.",
+          md: "비례식 $2 : 3 = 8 : 12$에서 뒤의 비는 앞의 비의 두 항에 4를 곱한 것이에요. 외항의 곱은 $2 \\times (3 \\times 4)$, 내항의 곱은 $3 \\times (2 \\times 4)$예요. 둘 다 2, 3, 4를 한 번씩 곱한 것이라 같아요. 2단계의 칸 그림으로 보면 두 곱 모두 '2 × 3 = 6칸 묶음이 4개'예요.",
         },
       ],
       children: [
@@ -191,7 +226,7 @@ $3 : 4 = 6 : 8$에서 $6 = 3 \\times 2$, $8 = 4 \\times 2$예요. 그래서 외�
           answer: [
             {
               type: "text",
-              md: "네, 0이 아닌 수들이라면 그래요. $2 \\times 9 = 3 \\times 6 = 18$이니 $2 : 3 = 6 : 9$는 비례식이에요. 실제로 두 비율이 $\\frac{2}{3}$과 $\\frac{6}{9}$로 같아요. 그래서 곱을 비교하면 비율을 구하지 않고도 비례식인지 알 수 있어요.",
+              md: "네, 0이 아닌 수들이라면 그래요. $2 \\times 9 = 3 \\times 6 = 18$이니 $2 : 3 = 6 : 9$는 비례식이에요. 실제로 두 비율이 $\\frac{2}{3}$와 $\\frac{6}{9}$으로 같아요. 그래서 곱을 비교하면 비율을 구하지 않고도 비례식인지 알 수 있어요.",
             },
           ],
           children: [
@@ -216,7 +251,7 @@ $3 : 4 = 6 : 8$에서 $6 = 3 \\times 2$, $8 = 4 \\times 2$예요. 그래서 외�
       answer: [
         {
           type: "text",
-          md: "등호는 '양쪽의 값이 같다'는 뜻이에요. 비례식에서 같은 것은 두 비의 **비율**이에요. $2 : 3$과 $4 : 6$은 수는 달라도 비율 $\\frac{2}{3}$이 같으니 등호로 이어요.",
+          md: "등호는 '양쪽의 값이 같다'는 뜻이에요. 비례식에서 같은 것은 두 비의 **비율**이에요. $2 : 3$과 $4 : 6$은 수는 달라도 비율 $\\frac{2}{3}$가 같으니 등호로 이어요.",
         },
       ],
       children: [
@@ -321,7 +356,7 @@ $3 : 4 = 6 : 8$에서 $6 = 3 \\times 2$, $8 = 4 \\times 2$예요. 그래서 외�
           return !!p && p.isProportion && p.terms[3] === 15;
         },
         hints: ["외항의 곱 $4 \\times □$와 내항의 곱 $6 \\times 10$이 같아야 해요.", "$4 \\times □ = 60$이 되는 수는?"],
-        explain: "$4 \\times □ = 6 \\times 10 = 60$이니 $□ = 15$예요. 두 비율도 $\\frac{4}{6} = \\frac{10}{15} = \\frac{2}{3}$으로 같아요.",
+        explain: "$4 \\times □ = 6 \\times 10 = 60$이니 $□ = 15$예요. 두 비율도 $\\frac{4}{6} = \\frac{10}{15} = \\frac{2}{3}$로 같아요.",
       },
     },
     {
@@ -347,7 +382,7 @@ $3 : 4 = 6 : 8$에서 $6 = 3 \\times 2$, $8 = 4 \\times 2$예요. 그래서 외�
         answer: 1.5,
         unit: "km",
         hints: ["$1 : 25000 = 6 : □$에서 □를 cm로 먼저 구해요.", "1 km = 1000 m = 100000 cm예요."],
-        explain: "$1 : 25000 = 6 : □$에서 $□ = 150000$(cm)이에요. 100 cm = 1 m이니 150000 cm = 1500 m = **1.5 km**예요.",
+        explain: "$1 : 25000 = 6 : □$에서 $□ = 150000$, 곧 150000 cm예요. 100 cm = 1 m이니 150000 cm = 1500 m = **1.5 km**예요.",
       },
     },
   ],

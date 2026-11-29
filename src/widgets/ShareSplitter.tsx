@@ -110,12 +110,18 @@ export default function ShareSplitter({ params, onState }: WidgetProps<Params, S
       }
       controls={
         tgt && p.allowParts ? (
-          <Toggle label={`띠를 ${tgt[0]} + ${tgt[1]} = ${tgt[0] + tgt[1]}칸으로 똑같이 나눠 보기`} checked={showParts} onChange={setShowParts} />
+          <Toggle label={`띠를 ${tgt[0]} + ${tgt[1]} = ${tgt[0] + tgt[1]}묶음으로 똑같이 나눠 보기`} checked={showParts} onChange={setShowParts} />
         ) : undefined
       }
     >
       <Stage xMin={0} xMax={N} yMin={-1} yMax={1.6} height={140} padding={{ left: 18, right: 18, top: 8, bottom: 8 }} label={`전체 ${fmtAmt(total)}${p.unit}인 띠. ${n1} 몫 ${fmtAmt(first)}${p.unit}, ${n2} 몫 ${fmtAmt(second)}${p.unit}`}>
-        <Tape N={N} x={x} parts={showParts && tgt ? tgt[0] + tgt[1] : 0} totalText={`전체 ${fmtAmt(total)}${p.unit}`} />
+        <Tape
+          N={N}
+          x={x}
+          parts={showParts && tgt ? tgt[0] + tgt[1] : 0}
+          totalText={`전체 ${fmtAmt(total)}${p.unit}`}
+          partText={tgt && (total / (tgt[0] + tgt[1])) % step === 0 ? `한 묶음 = ${fmtAmt(total / (tgt[0] + tgt[1]))}${p.unit}` : ""}
+        />
         <DragPoint
           x={x}
           y={0.4}
@@ -133,7 +139,7 @@ export default function ShareSplitter({ params, onState }: WidgetProps<Params, S
   );
 }
 
-function Tape({ N, x, parts, totalText }: { N: number; x: number; parts: number; totalText: string }) {
+function Tape({ N, x, parts, totalText, partText }: { N: number; x: number; parts: number; totalText: string; partText: string }) {
   const s = useStage();
   const top = s.sy(1);
   const bot = s.sy(-0.2);
@@ -166,6 +172,11 @@ function Tape({ N, x, parts, totalText }: { N: number; x: number; parts: number;
             {i + 1}
           </text>
         ))}
+      {parts > 0 && partText && (
+        <text x={x1} y={bot + 30} textAnchor="end" className="fill-ink text-[11px] font-semibold">
+          {partText}
+        </text>
+      )}
     </g>
   );
 }
