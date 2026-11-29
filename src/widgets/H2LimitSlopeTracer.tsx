@@ -94,8 +94,12 @@ export default function H2LimitSlopeTracer({ params, onState }: WidgetProps<Para
   const P = PRESETS[key];
   const [X0, X1, Y0, Y1] = P.top;
   const st = r.step > 0 ? r.step : 0.25;
-  const lo = Math.ceil((X0 + 0.25) / st) * st;
-  const hi = Math.floor((X1 - 0.25) / st) * st;
+  // P가 위 무대 밖(위아래)으로 나가지 않는 범위
+  const inY = (v: number) => P.f(v) >= Y0 && P.f(v) <= Y1;
+  let lo = Math.ceil((X0 + 0.25) / st) * st;
+  let hi = Math.floor((X1 - 0.25) / st) * st;
+  while (hi > lo && !inY(hi)) hi = cleanFloat(hi - st);
+  while (lo < hi && !inY(lo)) lo = cleanFloat(lo + st);
   const qx = (v: number) => clamp(cleanFloat(roundTo(v, st)), lo, hi);
   const [x, setX] = useState(() => qx(r.x ?? lo));
   const [seen, setSeen] = useState<number[]>(() => [qx(r.x ?? lo)]);
