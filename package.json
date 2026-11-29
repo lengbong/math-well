@@ -12,6 +12,7 @@
     "lint": "eslint",
     "typecheck": "npm run gen && next typegen && tsc --noEmit",
     "validate": "npm run gen && tsx scripts/validate-content.ts",
+    "test": "vitest run",
     "e2e": "node scripts/e2e/lessons.mjs",
     "e2e:puzzles": "npm run gen && tsx scripts/e2e/puzzles.ts",
     "e2e:numeric": "npm run gen && tsx scripts/e2e/numeric.ts"
@@ -34,6 +35,7 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   }
 }

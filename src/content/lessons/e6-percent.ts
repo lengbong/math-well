@@ -70,7 +70,7 @@ const lesson: Lesson = {
           type: "text",
           md: "비율은 기준량을 **1**로, 백분율은 기준량을 **100**으로 볼 때의 값이에요. 그래서 비율에 100을 곱하면 백분율, 백분율을 100으로 나누면 비율이에요.",
         },
-        { type: "math", tex: "\\frac{3}{4} = 0.75 \\;\\xrightarrow{\\times 100}\\; 75\\%, \\qquad 120\\% \\;\\xrightarrow{\\div 100}\\; 1.2" },
+        { type: "math", tex: "\\begin{gathered} \\frac{3}{4} = 0.75 \\;\\xrightarrow{\\times 100}\\; 75\\% \\\\ 120\\% \\;\\xrightarrow{\\div 100}\\; 1.2 \\end{gathered}" },
         {
           type: "widget",
           widget: "RatioMixer",

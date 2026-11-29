@@ -125,8 +125,8 @@ const lesson: Lesson = {
           type: "text",
           md: "가로 칸 수 = 가로의 길이, 세로 칸 수 = 세로의 길이, 층 수 = 높이예요. 그러니 쌓기나무를 세지 않고 길이만 곱해도 부피가 나와요.",
         },
-        { type: "math", tex: "(\\text{직육면체의 부피}) = (\\text{가로}) \\times (\\text{세로}) \\times (\\text{높이})" },
-        { type: "math", tex: "(\\text{정육면체의 부피}) = (\\text{한 모서리}) \\times (\\text{한 모서리}) \\times (\\text{한 모서리})" },
+        { type: "math", tex: "\\begin{gathered} (\\text{직육면체의 부피}) \\\\ = (\\text{가로}) \\times (\\text{세로}) \\times (\\text{높이}) \\end{gathered}" },
+        { type: "math", tex: "\\begin{gathered} (\\text{정육면체의 부피}) \\\\ = (\\text{한 모서리}) \\times (\\text{한 모서리}) \\\\ \\times (\\text{한 모서리}) \\end{gathered}" },
         {
           type: "check",
           question: {
@@ -162,7 +162,7 @@ const lesson: Lesson = {
           type: "text",
           md: "1 m = 100 cm이니, 1 m³ 정육면체에는 1 cm³ 쌓기나무가 가로로 100개, 세로로 100줄, 100층 들어가요.",
         },
-        { type: "math", tex: "1\\,\\text{m}^3 = 100 \\times 100 \\times 100\\,\\text{cm}^3 = 1000000\\,\\text{cm}^3" },
+        { type: "math", tex: "\\begin{gathered} 1\\,\\text{m}^3 = 100 \\times 100 \\times 100\\,\\text{cm}^3 \\\\ = 1000000\\,\\text{cm}^3 \\end{gathered}" },
         {
           type: "check",
           question: {

@@ -2,8 +2,8 @@
 
 만지고, 보고, 끝까지 파고드는 수학. 초등 6학년부터 고등학교 3학년까지 쓰는 수학 학습 웹 서비스입니다.
 
-- **개념 지도**: 초6~고3 개념 210개가 선수 관계로 이어져 있습니다.
-- **레슨**: 도입 이야기 → 직접 만지는 위젯으로 단계별 탐구 → "왜?" 파고들기 → 도전 과제. 현재 초6·중1 62개.
+- **개념 지도**: 초6~고3 개념 212개가 선수 관계로 이어져 있습니다.
+- **레슨**: 도입 이야기 → 직접 만지는 위젯으로 단계별 탐구 → "왜?" 파고들기 → 도전 과제. 현재 초6~중3 115개(중학교 전 과정).
 - **실험실**: 모든 위젯을 자유롭게 만져 봅니다.
 - **AI 튜터**: 준비된 설명으로 풀리지 않는 질문을 Claude에게 묻습니다(API 키 필요).
 - **내 기록**: 레벨, 연속 학습일, 배지. 기록은 브라우저에만 저장됩니다.
@@ -29,7 +29,7 @@ korean_history처럼 브랜치에 올린 정적 파일을 그대로 보여 주�
 
 처음 한 번만: 저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `gh-pages` / `(root)` → Save**.
 
-자동 배포를 원하면 `docs/deploy-workflow.yml`을 `.github/workflows/deploy.yml`로 넣고 Source를 GitHub Actions로 바꾸면 됩니다(선택).
+자동 배포: `docs/deploy-workflow.yml`을 `.github/workflows/deploy.yml`로 넣으면, `main`에 올릴 때마다 검사(타입·린트·콘텐츠·테스트)를 통과한 뒤 같은 스크립트로 배포합니다. Pages 설정은 그대로 둡니다.
 
 ## 검사
 
@@ -37,6 +37,7 @@ korean_history처럼 브랜치에 올린 정적 파일을 그대로 보여 주�
 npm run typecheck
 npm run lint
 npm run validate
+npm test          # 단위 테스트(Vitest). 테스트 파일은 대상 옆의 *.test.ts
 npm run build
 ```
 

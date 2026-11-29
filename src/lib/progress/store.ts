@@ -6,7 +6,7 @@
  * (exportData / importData가 그 경계다).
  */
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 import { addDays, todayKey } from "@/lib/review/dates";
 
 export type ConceptStatus = "new" | "learning" | "mastered";
@@ -117,6 +117,74 @@ const blank = (): ConceptProgress => {
 
 type State = ProgressData & Actions;
 
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
+const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : Number(v) || 0);
+
+/**
+ * 저장된(또는 가져온) 기록에서 아는 칸만 형을 맞춰 옮긴다. 손상된 값(concepts: null, 배열 칸에 다른 값 등)이
+ * 화면을 죽이지 않게 하고, 파일에 든 다른 키가 스토어의 동작을 덮어쓰지 않게 한다.
+ */
+function sanitizeProgress(d: Record<string, unknown>): ProgressData {
+  const concepts: ProgressData["concepts"] = {};
+  if (isRecord(d.concepts)) {
+    for (const [id, raw] of Object.entries(d.concepts)) {
+      if (!isRecord(raw)) continue;
+      const base = blank();
+      concepts[id] = {
+        stepsDone: strings(raw.stepsDone),
+        checksDone: strings(raw.checksDone),
+        challengesDone: strings(raw.challengesDone),
+        whysOpened: strings(raw.whysOpened),
+        mastered: raw.mastered === true,
+        firstVisited: typeof raw.firstVisited === "string" ? raw.firstVisited : base.firstVisited,
+        lastVisited: typeof raw.lastVisited === "string" ? raw.lastVisited : base.lastVisited,
+      };
+      // 복습·오답 노트 기록(없을 수 있는 칸). 모양이 맞는 것만 옮긴다.
+      if (isRecord(raw.qs)) {
+        const qs: Record<string, QuestionStat> = {};
+        for (const [k, q] of Object.entries(raw.qs)) if (isRecord(q)) qs[k] = q as QuestionStat;
+        concepts[id].qs = qs;
+      }
+      if (isRecord(raw.review) && typeof raw.review.due === "string" && typeof raw.review.stage === "number") {
+        concepts[id].review = raw.review as unknown as ReviewSchedule;
+      }
+    }
+  }
+  const days: ProgressData["days"] = {};
+  if (isRecord(d.days)) for (const [k, v] of Object.entries(d.days)) if (num(v) > 0) days[k] = num(v);
+  return { version: 1, concepts, xp: num(d.xp), days, widgetsTried: strings(d.widgetsTried), tutorAsks: num(d.tutorAsks) };
+}
+
+/**
+ * 막히거나 꽉 찬 localStorage에서도 죽지 않는 저장소. 쓰기에 실패하면 기록은 화면(메모리)에서만 이어진다.
+ * 감싸지 않으면 저장 실패가 기록 동작(completeStep 등)과 프로필 고르기 밖으로 예외로 튀어나온다.
+ */
+const safeStorage: StateStorage = {
+  getItem: (k) => {
+    try {
+      return localStorage.getItem(k);
+    } catch {
+      return null;
+    }
+  },
+  setItem: (k, v) => {
+    try {
+      localStorage.setItem(k, v);
+    } catch {
+      /* 저장 공간 없음·막힘 */
+    }
+  },
+  removeItem: (k) => {
+    try {
+      localStorage.removeItem(k);
+    } catch {
+      /* 무시 */
+    }
+  },
+};
+
 export const useProgress = create<State>()(
   persist(
     (set, get) => {
@@ -218,14 +286,22 @@ export const useProgress = create<State>()(
           return { version, concepts, xp, days, widgetsTried, tutorAsks };
         },
         importData: (data) => {
-          if (data?.version !== 1 || typeof data.concepts !== "object") throw new Error("알 수 없는 기록 형식이에요");
-          set({ ...emptyProgress(), ...data });
+          const d: unknown = data;
+          if (!isRecord(d) || d.version !== 1 || !isRecord(d.concepts)) throw new Error("알 수 없는 기록 형식이에요");
+          set(sanitizeProgress(d));
         },
         reset: () => set(emptyProgress()),
       };
     },
     // 이름은 프로필을 고를 때 profiles.ts가 바꾼다. 고르기 전에는 아무 칸도 건드리지 않는다.
-    { name: "mathwell:progress:_none", version: 1, skipHydration: true },
+    {
+      name: "mathwell:progress:_none",
+      version: 1,
+      skipHydration: true,
+      storage: createJSONStorage(() => safeStorage),
+      // 저장된 칸이 JSON으로는 읽혀도 모양이 망가져 있을 수 있다(concepts: null 등). 읽을 때도 같은 검사를 거친다.
+      merge: (persisted, current) => (isRecord(persisted) ? { ...current, ...sanitizeProgress(persisted) } : current),
+    },
   ),
 );
 

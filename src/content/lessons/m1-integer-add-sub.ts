@@ -110,7 +110,7 @@ const lesson: Lesson = {
         },
         {
           type: "math",
-          tex: "a + b = b + a \\quad(\\text{교환법칙}) \\qquad (a + b) + c = a + (b + c) \\quad(\\text{결합법칙})",
+          tex: "\\begin{gathered} a + b = b + a \\quad(\\text{교환법칙}) \\\\ (a + b) + c = a + (b + c) \\quad(\\text{결합법칙}) \\end{gathered}",
         },
         {
           type: "check",

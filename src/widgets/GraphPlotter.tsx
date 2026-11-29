@@ -216,7 +216,7 @@ export default function GraphPlotter({ params, onState }: WidgetProps<Params, St
         <DragPoint
           x={hx}
           y={clamp(aHandleY, yMin, yMax)}
-          label={mode === "linear" ? "기울기 손잡이" : "모양 손잡이"}
+          label={mode === "linear" ? (b === 0 && lk("b") ? "a 손잡이" : "기울기 손잡이") : "모양 손잡이"}
           tone="function"
           constrain={onVertical(hx)}
           clampToStage={false}
@@ -235,7 +235,13 @@ export default function GraphPlotter({ params, onState }: WidgetProps<Params, St
 
   return (
     <WidgetFrame
-      hint="슬라이더나 그래프 위 점(●)을 움직여 보세요"
+      hint={
+        (mode === "linear" ? ["a", "b"] : mode === "vertex" ? ["a", "p", "q"] : ["a"]).every(lk)
+          ? raw.table
+            ? "표의 x 칸을 눌러 그래프 위의 점을 확인해 보세요"
+            : undefined
+          : "슬라이더나 그래프 위 점(●)을 움직여 보세요"
+      }
       readout={
         <>
           <Readout tone="function">

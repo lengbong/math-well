@@ -136,7 +136,7 @@ const lesson: Lesson = {
           params: { l: 10, m: 10, n: 75, select: "c", lock: ["l", "m"] },
           caption: "∠c, 동위각 ∠g, 엇각 ∠f가 모두 같아요. ∠b는 ∠c와 어떤 관계인가요?",
         },
-        { type: "math", tex: "\\angle c = \\angle b\\ (\\text{맞꼭지각}),\\quad \\angle b = \\angle f\\ (\\text{동위각})\\quad\\Longrightarrow\\quad \\angle c = \\angle f\\ (\\text{엇각})" },
+        { type: "math", tex: "\\begin{gathered} \\angle c = \\angle b\\ (\\text{맞꼭지각}),\\quad \\angle b = \\angle f\\ (\\text{동위각}) \\\\ \\Longrightarrow\\quad \\angle c = \\angle f\\ (\\text{엇각}) \\end{gathered}" },
         {
           type: "check",
           question: {

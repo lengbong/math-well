@@ -109,7 +109,7 @@ scripts/                  gen-registry, validate-content
 
 ## 9. 배포
 
-GitHub Pages(https://lengbong.github.io/math-well/). `next.config.ts`의 `output: "export"`로 `out/`에 정적 파일을 만들고, `scripts/publish-pages.sh`가 그 결과만 `gh-pages` 브랜치에 올린다(Pages 설정: Deploy from a branch → gh-pages). 자동 배포 워크플로는 `docs/deploy-workflow.yml`(선택).
+GitHub Pages(https://lengbong.github.io/math-well/). `next.config.ts`의 `output: "export"`로 `out/`에 정적 파일을 만들고, `scripts/publish-pages.sh`가 그 결과만 `gh-pages` 브랜치에 올린다(Pages 설정: Deploy from a branch → gh-pages). `docs/deploy-workflow.yml`을 `.github/workflows/deploy.yml`로 넣으면 `main`에 올릴 때마다 검사 뒤 이 스크립트로 자동 배포한다.
 
 - 서버 기능을 쓰지 않는다: Route Handler, 서버에서 `searchParams` 읽기, cookies/headers, 이미지 최적화.
 - 주소의 쿼리(`?from=`, `?c=`)는 클라이언트에서 `useSearchParams`로 읽고 `<Suspense>`로 감싼다.
@@ -123,4 +123,5 @@ GitHub Pages(https://lengbong.github.io/math-well/). `next.config.ts`의 `output
 - 색·그림자·모서리는 토큰으로만. 외부 글꼴·이미지·CDN을 불러오지 않는다.
 - 의존성을 새로 추가하지 않는다(react, next, tailwind, zustand, katex, @anthropic-ai/sdk로 충분).
 - 화면 글은 모두 한국어 해요체. 수학 용어는 한국 교과서(2022 개정 교육과정) 표기를 따른다.
-- 끝내기 전에 `npm run typecheck`, `npm run lint`, `npm run validate`를 통과시킨다.
+- 끝내기 전에 `npm run typecheck`, `npm run lint`, `npm run validate`, `npm test`를 통과시킨다.
+- 단위 테스트는 Vitest로, 대상 파일 옆에 `*.test.ts`로 둔다(순수 로직 위주. 기대값은 구현이 아니라 이 문서와 의도에서 정한다).
