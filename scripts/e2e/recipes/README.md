@@ -11,4 +11,4 @@ const R: Record<string, Recipe> = {
 export default R;
 ```
 
-키가 다른 파일과 겹치면 점검이 멈춘다.
+이 폴더의 파일끼리 키가 겹치면 점검이 멈춘다. `../recipes.ts`에 같은 키가 있으면 이 폴더의 것이 덮어쓴다(기존 레슨의 퍼즐을 고칠 때 recipes.ts를 건드리지 않고 조작을 바꾸려면 여기에 같은 키로 쓴다).

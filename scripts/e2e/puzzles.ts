@@ -260,10 +260,13 @@ async function loadExtraRecipes() {
   } catch {
     return;
   }
+  // 폴더 파일끼리 키가 겹치면 멈춘다. recipes.ts의 키는 폴더 파일이 덮어쓴다(레슨을 고쳐 쓸 때 조작도 바꿀 수 있게).
+  const fromFolder = new Map<string, string>();
   for (const f of files) {
     const mod = (await import(pathToFileURL(join(dir, f)).href)) as { default?: Record<string, unknown> };
     for (const [k, v] of Object.entries(mod.default ?? {})) {
-      if (k in RECIPES) throw new Error(`조작 목록 키가 겹쳐요: ${k} (${f})`);
+      if (fromFolder.has(k)) throw new Error(`조작 목록 키가 겹쳐요: ${k} (${fromFolder.get(k)}, ${f})`);
+      fromFolder.set(k, f);
       (RECIPES as Record<string, unknown>)[k] = v;
     }
   }
