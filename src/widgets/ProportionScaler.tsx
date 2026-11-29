@@ -133,7 +133,9 @@ export default function ProportionScaler({ params, onState }: WidgetProps<Params
           <Readout tone="function">
             <Tex>{texRule(R)}</Tex>
           </Readout>
-          <Readout label={nm.x === "x" ? "x" : `${nm.x} x`}>{xs(x)}</Readout>
+          <Readout label={nm.x === "x" ? "x" : `${nm.x} x`} tone="gold">
+            {xs(x)}
+          </Readout>
           <Readout label={nm.y === "y" ? "y" : `${nm.y} y`} tone="function">
             {ys(y)}
           </Readout>
@@ -240,8 +242,8 @@ export default function ProportionScaler({ params, onState }: WidgetProps<Params
           </>
         )}
         {join && sorted.length >= 2 && <Point x={0} y={apply(R, 0)} tone={apply(R, 0) === 0 ? "good" : "bad"} radius={5} hollow />}
-        <Segment from={[x, 0]} to={[x, y]} tone="gold" weight={1.25} dashed />
-        <Segment from={[0, y]} to={[x, y]} tone="gold" weight={1.25} dashed />
+        <Segment from={[x, 0]} to={[x, y]} tone="function" weight={1.5} dashed />
+        <Segment from={[0, y]} to={[x, y]} tone="gold" weight={1.5} dashed />
         {sorted.map(([hx, hy]) => (
           <Point key={hx} x={hx} y={hy} tone={hx === x ? "gold" : "function"} radius={hx === x ? 7 : 5} />
         ))}

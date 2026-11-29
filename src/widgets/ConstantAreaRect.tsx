@@ -2,7 +2,7 @@
 /**
  * 넓이가 일정한 직사각형: 왼쪽 아래 꼭짓점을 원점에 두고 오른쪽 위 꼭짓점을 끌면
  * 넓이(가로 × 세로)를 지키면서 모양이 바뀐다. 가로가 2배가 되면 세로는 ½배가 되고,
- * 지나간 꼭짓점들이 매끄러운 곡선을 이룬다(반비례). 견주기용으로 "가로 + 세로가 일정"(둘레가 일정)도 있다.
+ * 가로(아래 변)는 주황, 세로(오른쪽 변)는 파랑으로 칠한다. 지나간 꼭짓점들이 매끄러운 곡선을 이룬다(반비례). 견주기용으로 "가로 + 세로가 일정"(둘레가 일정)도 있다.
  */
 import { useRef, useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
@@ -14,6 +14,7 @@ import {
   Point,
   Readout,
   Rect,
+  Segment,
   Slider,
   Stage,
   Toggle,
@@ -127,7 +128,7 @@ export default function ConstantAreaRect({ params, onState }: WidgetProps<Params
       hint="오른쪽 위 꼭짓점(●)을 끌어 보세요"
       readout={
         <>
-          <Readout label="가로">{`${fmtNum(x)} ${u}`}</Readout>
+          <Readout label="가로" tone="gold">{`${fmtNum(x)} ${u}`}</Readout>
           <Readout label="세로" tone="function">{`${approx(y)} ${u}`}</Readout>
           <Readout label={keepLabel} tone="good">
             {keepVal}
@@ -172,10 +173,12 @@ export default function ConstantAreaRect({ params, onState }: WidgetProps<Params
         <Rect x={0} y={0} width={x} height={y} tone="brand" fillTone="brand" fillOpacity={0.22} weight={2} />
         {showCurve && <FunctionPlot f={(t) => (keep === "area" ? total / t : total - t)} domain={keep === "area" ? [total / V, V] : [0, total]} tone="function" weight={2} dashed />}
         {showTrail && sortedTrail.map(([tx, ty]) => <Point key={tx} x={tx} y={ty} tone="function" radius={3.5} />)}
-        <Label x={x / 2} y={0} place="n" gap={6} tone="brand" weight="bold" size={13}>
+        <Segment from={[0, 0]} to={[x, 0]} tone="gold" weight={4} />
+        <Segment from={[x, 0]} to={[x, y]} tone="function" weight={4} />
+        <Label x={x / 2} y={0} place="n" gap={6} tone="gold" weight="bold" size={13}>
           {`가로 ${fmtNum(x)}`}
         </Label>
-        <Label x={x} y={y / 2} place="e" gap={6} tone="brand" weight="bold" size={13}>
+        <Label x={x} y={y / 2} place="e" gap={6} tone="function" weight="bold" size={13}>
           {`세로 ${approx(y)}`}
         </Label>
         <DragPoint

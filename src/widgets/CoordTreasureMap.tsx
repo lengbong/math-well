@@ -14,9 +14,11 @@ import {
   Segment,
   Stage,
   Toggle,
+  Vector,
   WidgetFrame,
   clamp,
   fmtNum,
+  josa,
   roundTo,
   useReportState,
   useStage,
@@ -42,6 +44,7 @@ export const meta: WidgetMeta = {
  * - quadrants: 사분면 이름과 색 보이기. 기본 false
  * - quadrantToggle: 사분면 보기 스위치 보이기. 기본 true
  * - guides: 탐험가에서 두 축으로 내린 점선(좌표 읽기). 기본 true
+ * - walk: 원점에서 탐험가까지 "가로로 x(주황 화살표) → 세로로 y(파란 화살표)" 걸음 보이기. 기본 true
  * - lock: true면 탐험가를 움직일 수 없다(읽기 전용)
  *
  * onState: { x, y, quadrant: 1|2|3|4|0(축 위), axis: "x"|"y"|"origin"|null, found: number[], allFound, swapped: boolean }
@@ -57,6 +60,7 @@ type Params = {
   quadrants?: boolean;
   quadrantToggle?: boolean;
   guides?: boolean;
+  walk?: boolean;
   lock?: boolean;
 };
 
@@ -92,6 +96,7 @@ export default function CoordTreasureMap({ params, onState }: WidgetProps<Params
     quadrants: false,
     quadrantToggle: true,
     guides: true,
+    walk: true,
     lock: false as boolean | string[],
   });
   const [xMin, xMax, yMin, yMax] = p.view.length === 4 && p.view[1] > p.view[0] && p.view[3] > p.view[2] ? p.view : [-5, 5, -5, 5];
@@ -131,7 +136,7 @@ export default function CoordTreasureMap({ params, onState }: WidgetProps<Params
     p.clue === "hidden" && !ok ? "?" : p.clue === "words" ? `x좌표 ${fmtNum(t[0])}, y좌표 ${fmtNum(t[1])}` : `(${fmtNum(t[0])}, ${fmtNum(t[1])})`;
 
   let msg: string | null = null;
-  if (justFound >= 0) msg = allFound && treasures.length > 1 ? "보물을 모두 찾았어요!" : `보물 ${justFound + 1}을(를) 찾았어요!`;
+  if (justFound >= 0) msg = allFound && treasures.length > 1 ? "보물을 모두 찾았어요!" : `${josa(`보물 ${justFound + 1}`, "을/를")} 찾았어요!`;
   else if (swapped) msg = "앗, x좌표와 y좌표가 서로 바뀐 자리예요.";
   else if (allFound) msg = "보물을 모두 찾았어요!";
 
@@ -141,8 +146,8 @@ export default function CoordTreasureMap({ params, onState }: WidgetProps<Params
       readout={
         <>
           <Readout label="점 P" tone="brand">{`(${fmtNum(x)}, ${fmtNum(y)})`}</Readout>
-          <Readout label="x좌표">{fmtNum(x)}</Readout>
-          <Readout label="y좌표">{fmtNum(y)}</Readout>
+          <Readout label="x좌표" tone={p.walk ? "gold" : undefined}>{fmtNum(x)}</Readout>
+          <Readout label="y좌표" tone={p.walk ? "function" : undefined}>{fmtNum(y)}</Readout>
           <Readout label="위치">{where}</Readout>
           {msg && (
             <Readout tone={swapped && justFound < 0 ? "bad" : "good"} emphasis>
@@ -191,14 +196,16 @@ export default function CoordTreasureMap({ params, onState }: WidgetProps<Params
         {treasures.map((t, i) => (found.includes(i) ? <Treasure key={i} x={t[0]} y={t[1]} n={i + 1} /> : null))}
         {landmarks.map((l, i) => (
           <g key={`l${i}`}>
-            <Point x={l.at[0]} y={l.at[1]} tone="function" radius={5} />
-            <Label x={l.at[0]} y={l.at[1]} place={l.at[0] >= 0 ? "ne" : "nw"} tone="function" weight="bold" size={14}>
+            <Point x={l.at[0]} y={l.at[1]} tone="data" radius={5} />
+            <Label x={l.at[0]} y={l.at[1]} place={l.at[0] >= 0 ? "ne" : "nw"} tone="data" weight="bold" size={14}>
               {l.name}
             </Label>
           </g>
         ))}
-        {p.guides && x !== 0 && <Segment from={[x, 0]} to={[x, y]} tone="brand" weight={1.25} dashed opacity={0.7} />}
+        {p.guides && !p.walk && x !== 0 && <Segment from={[x, 0]} to={[x, y]} tone="brand" weight={1.25} dashed opacity={0.7} />}
         {p.guides && y !== 0 && <Segment from={[0, y]} to={[x, y]} tone="brand" weight={1.25} dashed opacity={0.7} />}
+        {p.walk && x !== 0 && (y === 0 ? <Vector from={[0, 0]} to={[x, 0]} tone="gold" weight={4} headSize={11} /> : <Segment from={[0, 0]} to={[x, 0]} tone="gold" weight={4} />)}
+        {p.walk && y !== 0 && <Vector from={[x, 0]} to={[x, y]} tone="function" weight={4} headSize={11} />}
         <Label x={x} y={y} place={x >= 0 ? (y >= 0 ? "ne" : "se") : y >= 0 ? "nw" : "sw"} gap={12} tone="brand" weight="bold" size={14}>
           {`P(${fmtNum(x)}, ${fmtNum(y)})`}
         </Label>
