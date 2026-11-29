@@ -794,3 +794,83 @@ async function sketch(c: Ctx, truth: (h: number[][]) => number[][]) {
     for (let col = 0; col < g[r].length; col++)
       if (g[r][col]) await c.press(pad.getByRole("button", { name: `${r + 1}번째 줄 ${col + 1}번째 칸` }), "Enter");
 }
+
+/* ───────── 고1: 여러 가지 방정식과 부등식 ───────── */
+
+/** HigherDegreeRootSplitter: x축 위의 점을 근으로 옮기고(키보드) 나누기 버튼을 누른다 */
+async function h1SplitRoots(c: Ctx, roots: number[]) {
+  for (const r of roots) {
+    await c.setSlider(c.slider("x축 위의 점"), r);
+    await c.click(/^남은 식을 .+ 나누기$/);
+  }
+}
+/** InequalityOverlapLine(rays): n번째 줄의 경계(키보드)·방향·●/○(마우스)를 맞춘다 */
+async function h1SetRay(c: Ctx, n: 1 | 2, boundary: number, dir: "left" | "right", closed: boolean) {
+  const mark = n === 1 ? "①" : "②";
+  await c.setSlider(c.slider(`${mark}의 경계`), boundary);
+  await radio(c, `${mark}의 방향`, dir === "left" ? "경계보다 작은 쪽" : "경계보다 큰 쪽");
+  if ((await c.state()).rows[n - 1].closed !== closed) await c.card.getByRole("switch", { name: new RegExp(`^${mark}`) }).click();
+}
+/** InequalityOverlapLine(common): 금색 구간의 두 끝(키보드)과 ●/○(마우스). 구간이 뒤집히지 않게 먼 쪽 끝부터 옮긴다 */
+async function h1MarkCommon(c: Ctx, lo: number, hi: number, incLo: boolean, incHi: boolean) {
+  const s = await c.state();
+  if (hi > s.hi) {
+    await c.setSlider(c.slider("오른쪽 끝"), hi);
+    await c.setSlider(c.slider("왼쪽 끝"), lo);
+  } else {
+    await c.setSlider(c.slider("왼쪽 끝"), lo);
+    await c.setSlider(c.slider("오른쪽 끝"), hi);
+  }
+  if (incLo !== s.includeLo) await c.card.getByRole("switch", { name: /^왼쪽 끝/ }).click();
+  if (incHi !== s.includeHi) await c.card.getByRole("switch", { name: /^오른쪽 끝/ }).click();
+}
+/** AbsoluteInequalityBand: 중심과 오른쪽 끝(키보드), 부등호(마우스) */
+async function h1SetBand(c: Ctx, center: number, r: number, relName: string) {
+  await c.setSlider(c.slider("중심"), center);
+  await c.setSlider(c.slider("오른쪽 끝(거리)"), center + r);
+  await radio(c, "부등호", relName);
+}
+/** ParabolaSignReader(mark): 두 경계(키보드), 사이/바깥과 ●/○(마우스) */
+async function h1MarkParabola(c: Ctx, lo: number, hi: number, region: "두 점 사이" | "두 점 바깥", closed: boolean) {
+  const s = await c.state();
+  if (hi > s.hi) {
+    await c.setSlider(c.slider("오른쪽 경계"), hi);
+    await c.setSlider(c.slider("왼쪽 경계"), lo);
+  } else {
+    await c.setSlider(c.slider("왼쪽 경계"), lo);
+    await c.setSlider(c.slider("오른쪽 경계"), hi);
+  }
+  await radio(c, "칠할 곳", region);
+  if (closed !== s.closed) await c.card.getByRole("switch", { name: /^경계의 수/ }).click();
+}
+
+Object.assign(RECIPES, {
+  // 여러 가지 방정식
+  "h1-higher-degree-equation s:cubic-factor.4": (c) => h1SplitRoots(c, [1]),
+  "h1-higher-degree-equation s:linear-quadratic.5": async (c) => {
+    // 직선 위의 점을 키보드로 x = 2, x = 3에 차례로 놓는다
+    await c.setSlider(c.slider("직선 위의 점"), 2);
+    await c.setSlider(c.slider("직선 위의 점"), 3);
+  },
+  "h1-higher-degree-equation c:quartic-split": (c) => h1SplitRoots(c, [-1, 2, 3]),
+
+  // 연립일차부등식
+  "h1-linear-inequality-system s:overlap.3": async (c) => {
+    await h1SetRay(c, 1, 2, "right", false);
+    await h1SetRay(c, 2, 5, "left", true);
+  },
+  "h1-linear-inequality-system s:absolute.4": (c) => h1SetBand(c, 2, 3, "보다 작거나 같다"),
+  "h1-linear-inequality-system s:cases.3": (c) => h1MarkCommon(c, 2, 3, true, false),
+  "h1-linear-inequality-system c:draw-both": async (c) => {
+    await h1SetRay(c, 1, -2, "right", true);
+    await h1SetRay(c, 2, 3, "left", false);
+  },
+  "h1-linear-inequality-system c:make-abs": (c) => h1SetBand(c, -2, 3, "보다 작거나 같다"),
+
+  // 이차부등식
+  "h1-quadratic-inequality s:two-roots.4": (c) => h1MarkParabola(c, -2, 3, "두 점 바깥", true),
+  "h1-quadratic-inequality s:touch-or-miss.3": (c) => c.press(c.slider("꼭짓점"), "ArrowUp"),
+  "h1-quadratic-inequality s:system.3": (c) => h1MarkCommon(c, 1, 3, true, false),
+  "h1-quadratic-inequality c:mark-upside-down": (c) => h1MarkParabola(c, -1, 3, "두 점 사이", false),
+  "h1-quadratic-inequality c:system-two-quadratics": (c) => h1MarkCommon(c, -2, 1, false, false),
+} satisfies Record<string, Recipe>);
