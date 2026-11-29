@@ -10,7 +10,6 @@ import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
 import {
   FunctionPlot,
-  Label,
   Readout,
   Rect,
   Slider,
@@ -210,28 +209,24 @@ export default function H3IntegSubstStrips({ params, onState }: WidgetProps<Para
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="min-w-0">
           <p className="mb-1 text-sm text-ink-soft">
-            x 밭: <Tex>{`y = ${forget ? P.hForgetTex : P.hTex}`}</Tex>
+            x 밭: <Tex>{`y = ${forget ? P.hForgetTex : P.hTex}`}</Tex>, <Tex>{`x: ${P.aTex} \\to ${P.bTex}`}</Tex>
           </p>
           <Stage xMin={P.a - padL} xMax={P.b + padL} yMin={-0.12 * P.yMaxL} yMax={P.yMaxL} aspect={0.72} grid axes={{ xLabel: "x", yLabel: "" }} label="x 밭: 적분할 함수 아래를 막대로 자른 그림">
             {strips.map((q, i) => (
               <Rect key={i} x={q.x0} y={0} width={q.x1 - q.x0} height={q.hl} tone={i === k - 1 ? "gold" : "function"} fillTone={i === k - 1 ? "gold" : "function"} fillOpacity={i === k - 1 ? 0.55 : 0.22} />
             ))}
             <FunctionPlot f={h} domain={[P.a, P.b]} tone={forget ? "bad" : "function"} />
-            <Label x={P.a} y={0} place="sw" tex={P.aTex} />
-            <Label x={P.b} y={0} place="se" tex={P.bTex} />
           </Stage>
         </div>
         <div className="min-w-0">
           <p className="mb-1 text-sm text-ink-soft">
-            t 밭(<Tex>{P.gTex}</Tex>): <Tex>{`y = ${P.fTex}`}</Tex>
+            t 밭(<Tex>{P.gTex}</Tex>): <Tex>{`y = ${P.fTex}`}</Tex>, <Tex>{`t: ${P.gaTex} \\to ${P.gbTex}`}</Tex>
           </p>
           <Stage xMin={ga - padR} xMax={gb + padR} yMin={-0.12 * P.yMaxR} yMax={P.yMaxR} aspect={0.72} grid axes={{ xLabel: "t", yLabel: "" }} label="t 밭: 옮겨 심은 막대와 f(t)의 그래프">
             {strips.map((q, i) => (
               <Rect key={i} x={q.t0} y={0} width={q.t1 - q.t0} height={q.hr} tone={i === k - 1 ? "gold" : "algebra"} fillTone={i === k - 1 ? "gold" : "algebra"} fillOpacity={i === k - 1 ? 0.55 : 0.22} />
             ))}
             <FunctionPlot f={P.f} domain={[ga, gb]} tone="algebra" />
-            <Label x={ga} y={0} place="sw" tex={P.gaTex} />
-            <Label x={gb} y={0} place="se" tex={P.gbTex} />
           </Stage>
         </div>
       </div>
