@@ -19,18 +19,13 @@ Object.assign(RECIPES, {
 
   // 원과 현
   "m3-chord-properties s:find-center.1": (c) =>
-    // 두 현의 수직이등분선이 만나는 곳(조각 위 네 점에서 같은 거리)으로 P를: 먼저 위로, 그다음 왼쪽으로
+    // 원래 중심은 (0, −1.5)(두 현의 수직이등분선이 만나는 곳). P를 먼저 위로, 그다음 옆으로. 가까이 가면 중심에 붙는다
     c.until(
       (s) => s.atCenter,
       async () => {
-        const s = await c.state();
-        const far = s.PA + s.PB + s.PC + s.PD;
-        const P = c.slider("점 P");
-        await c.press(P, "ArrowUp");
-        if ((await c.state()).PA + (await c.state()).PB + (await c.state()).PC + (await c.state()).PD >= far) {
-          await c.press(P, "ArrowDown");
-          await c.press(P, "ArrowLeft");
-        }
+        const [x, y] = (await c.state()).P;
+        const key = Math.abs(y + 1.5) > 0.15 ? (y < -1.5 ? "ArrowUp" : "ArrowDown") : x > 0 ? "ArrowLeft" : "ArrowRight";
+        await c.press(c.slider("점 P"), key);
       },
       60,
     ),

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { RECIPES, stepTo, seek, moveXY, radio, type Ctx, type Recipe } from "../recipes";
 
 /** 풀이 판(부등식): x항 → 좌변, 상수항 → 우변, x의 계수로 나누며 음수면 부등호 방향 바꾸기 */
