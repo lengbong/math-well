@@ -30,6 +30,7 @@ import {
   isLocked,
   useReducedMotion,
   useReportState,
+  useStage,
   withDefaults,
   type Vec2,
 } from "@/widgets/kit";
@@ -61,6 +62,8 @@ export interface AreaRearrangerParams {
   cut?: number;
   /** 넓이 식 보이기. 기본 true */
   showFormula?: boolean;
+  /** 직사각형 칸(1 cm²)마다 번호 쓰기. 기본 false */
+  count?: boolean;
   /** 잠금: "base", "height", "offset", "top", "shape", "cut" */
   lock?: boolean | string[];
 }
@@ -97,6 +100,7 @@ export default function AreaRearranger({ params, onState }: WidgetProps<AreaRear
     maxBase: 7,
     cut: 0,
     showFormula: true,
+    count: false,
     lock: false as boolean | string[],
   });
   const valid = (s: unknown): s is Shape => s === "rect" || s === "parallelogram" || s === "triangle" || s === "trapezoid" || s === "rhombus";
@@ -158,9 +162,17 @@ export default function AreaRearranger({ params, onState }: WidgetProps<AreaRear
       hint={shape === "rect" ? "꼭짓점을 끌어 보세요" : "꼭짓점을 끌어 모양을 바꾸고, 아래 버튼으로 바꿔 맞춰 보세요"}
       readout={
         <>
-          <Readout label={shape === "trapezoid" ? "아랫변" : shape === "rect" ? "가로" : shape === "rhombus" ? "한 대각선" : "밑변"}>{a} cm</Readout>
-          {shape === "trapezoid" && <Readout label="윗변">{tt} cm</Readout>}
-          <Readout label={shape === "rect" ? "세로" : shape === "rhombus" ? "다른 대각선" : "높이"}>{h} cm</Readout>
+          <Readout label={shape === "trapezoid" ? "아랫변" : shape === "rect" ? "가로" : shape === "rhombus" ? "한 대각선" : "밑변"} tone="function">
+            {a} cm
+          </Readout>
+          {shape === "trapezoid" && (
+            <Readout label="윗변" tone="algebra">
+              {tt} cm
+            </Readout>
+          )}
+          <Readout label={shape === "rect" ? "세로" : shape === "rhombus" ? "다른 대각선" : "높이"} tone="bad">
+            {h} cm
+          </Readout>
           {p.showFormula && (
             <Readout label="넓이" tone="geometry" emphasis>
               <Tex>{formula(shape, a, tt, h)}</Tex>
@@ -192,7 +204,7 @@ export default function AreaRearranger({ params, onState }: WidgetProps<AreaRear
       }
     >
       <Stage xMin={xMin} xMax={xMax} yMin={-1.2} yMax={maxH + 0.8} grid={{ step: 1 }} maxHeight={360} label={`${NAMES[shape]} 넓이 ${area}제곱센티미터`}>
-        <Shapes shape={shape} a={a} t={tt} h={h} o={oo} cut={cut} />
+        <Shapes shape={shape} a={a} t={tt} h={h} o={oo} cut={cut} count={p.count} />
         {/* 끌 수 있는 꼭짓점 */}
         {shape === "rhombus" ? (
           <>
@@ -300,13 +312,13 @@ function formula(shape: Shape, a: number, t: number, h: number): string {
 
 /* ───────── 그림 ───────── */
 
-function Shapes({ shape, a, t, h, o, cut }: { shape: Shape; a: number; t: number; h: number; o: number; cut: number }) {
+function Shapes({ shape, a, t, h, o, cut, count }: { shape: Shape; a: number; t: number; h: number; o: number; cut: number; count?: boolean }) {
   const heightFoot: Vec2 = [o, 0];
   const top: Vec2 = [o, h];
   const heightLine = (
     <>
       {(o < 0 || o > a) && <Segment from={[Math.min(0, o), 0]} to={[Math.max(a, o), 0]} tone="faint" dashed weight={1.5} />}
-      <Segment from={top} to={heightFoot} tone="bad" dashed weight={1.75} />
+      <Segment from={top} to={heightFoot} tone="bad" dashed weight={2.5} />
       <AngleMark vertex={heightFoot} a={top} b={[o + (o < a ? 1 : -1), 0]} radius={9} tone="bad" />
     </>
   );
@@ -327,8 +339,8 @@ function Shapes({ shape, a, t, h, o, cut }: { shape: Shape; a: number; t: number
         {pieces.map((pc, i) => (
           <Polygon key={i} points={pc} tone="gold" fillTone="gold" fillOpacity={0.3} weight={1.5} dashed={cut > 0 && cut < 0.999} />
         ))}
-        <Segment from={[0, h / 2]} to={[a, h / 2]} tone="bad" dashed weight={1.75} />
-        <Segment from={[a / 2, 0]} to={[a / 2, h]} tone="bad" dashed weight={1.75} />
+        <Segment from={[0, h / 2]} to={[a, h / 2]} tone="function" dashed weight={2.25} />
+        <Segment from={[a / 2, 0]} to={[a / 2, h]} tone="bad" dashed weight={2.25} />
       </>
     );
   }
@@ -337,6 +349,9 @@ function Shapes({ shape, a, t, h, o, cut }: { shape: Shape; a: number; t: number
     return (
       <>
         <Polygon points={[[0, 0], [a, 0], [a, h], [0, h]]} tone="geometry" fillTone="geometry" fillOpacity={0.22} weight={2.5} />
+        {count && <SquareNumbers a={a} h={h} />}
+        <Segment from={[0, 0]} to={[a, 0]} tone="function" weight={4} />
+        <Segment from={[0, 0]} to={[0, h]} tone="bad" weight={4} />
       </>
     );
   }
@@ -351,6 +366,7 @@ function Shapes({ shape, a, t, h, o, cut }: { shape: Shape; a: number; t: number
         {cut > 0 && <Polygon points={[[0, 0], [a, 0], [a + o, h], [o, h]]} tone="faint" dashed fill={false} weight={1.25} />}
         <Polygon points={rest} tone="geometry" fillTone="geometry" fillOpacity={0.22} weight={2.5} />
         {o > 0 && <Polygon points={piece} tone={cut > 0 ? "gold" : "geometry"} fillTone={cut > 0 ? "gold" : "geometry"} fillOpacity={cut > 0 ? 0.35 : 0.22} weight={2.5} />}
+        <Segment from={[0, 0]} to={[a, 0]} tone="function" weight={4} />
         {heightLine}
       </>
     );
@@ -366,7 +382,27 @@ function Shapes({ shape, a, t, h, o, cut }: { shape: Shape; a: number; t: number
     <>
       {cut > 0 && <Polygon points={copy} tone="gold" fillTone="gold" fillOpacity={0.3} weight={2.25} dashed={cut < 0.999} />}
       <Polygon points={pts} tone="geometry" fillTone="geometry" fillOpacity={0.25} weight={2.5} />
+      <Segment from={[0, 0]} to={[a, 0]} tone="function" weight={4} />
+      {shape === "trapezoid" && <Segment from={[o, h]} to={[o + t, h]} tone="algebra" weight={4} />}
       {heightLine}
     </>
   );
+}
+
+/** 직사각형 안 1 cm² 칸마다 번호(한 줄씩 왼쪽부터). 칸이 너무 많으면 쓰지 않는다 */
+function SquareNumbers({ a, h }: { a: number; h: number }) {
+  const s = useStage();
+  if (a * h > 42) return null;
+  const fs = Math.max(9, Math.min(14, s.unitX * 0.36));
+  const items = [];
+  for (let r = 0; r < h; r++)
+    for (let c = 0; c < a; c++) {
+      const [x, y] = s.toSvg([c + 0.5, h - r - 0.5]);
+      items.push(
+        <text key={`${r}-${c}`} x={x} y={y + fs * 0.35} textAnchor="middle" fontSize={fs} className="fill-strand-geometry font-semibold tabular-nums">
+          {r * a + c + 1}
+        </text>,
+      );
+    }
+  return <g aria-hidden="true">{items}</g>;
 }
