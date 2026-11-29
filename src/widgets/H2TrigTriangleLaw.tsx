@@ -1,0 +1,339 @@
+"use client";
+/**
+ * 사인법칙과 코사인법칙(고2 대수, 삼각함수).
+ *
+ * - "sine": 반지름 R인 원(외접원) 위에 꼭짓점 A, B, C. 꼭짓점을 원을 따라 옮겨도 a ÷ sin A는 늘 지름 2R이다.
+ *   "지름 그리기"를 켜면 B에서 지름 BA'을 긋는다. 같은 호 BC 위의 원주각이라 ∠A' = ∠A(또는 180° − ∠A),
+ *   지름 위의 원주각이라 ∠BCA' = 90°. 그래서 a = 2R × sin A.
+ * - "cosine": 두 변 b, c와 그 끼인각 A를 정한다. C에서 AB(또는 그 연장선)에 수선 CH를 내리면
+ *   보라 가로 AH = b cos A, 파란 높이 CH = b sin A. 직각삼각형 CHB에 피타고라스 정리를 쓰면
+ *   a² = (c − b cos A)² + (b sin A)² = b² + c² − 2bc cos A. A = 90°이면 피타고라스 정리 그대로.
+ *
+ * params
+ * - mode: "sine" | "cosine". 기본 "sine"
+ * - sine: R(기본 2), rSlider(기본 false), pos: 꼭짓점 A, B, C의 원 위 자리(도, 5° 단위. 기본 [110, 215, 325]),
+ *   diameter(지름 그리기 처음 상태, 기본 false), allRatios(세 비 모두, 기본 false), lock: ["A","B","C","R"]
+ * - cosine: b, c(기본 3, 5), A(끼인각, 도, 5° 단위, 기본 60), max(변의 최댓값, 기본 6), lock: ["b","c","A"]
+ *
+ * onState
+ * - sine: { mode, R, A, B, C, a, b, c, ratioA, ratioB, ratioC, twoR, diameter }  (A, B, C = 삼각형의 각, 도)
+ * - cosine: { mode, b, c, A, a, a2, cosA }
+ */
+import { useState } from "react";
+import type { WidgetMeta, WidgetProps } from "@/content/types";
+import {
+  AngleMark,
+  Circle,
+  DragPoint,
+  Label,
+  Point,
+  Polygon,
+  Readout,
+  Segment,
+  Slider,
+  Stage,
+  Toggle,
+  WidgetFrame,
+  angleDeg,
+  dist,
+  fmtNum,
+  isLocked,
+  useReportState,
+  withDefaults,
+  type Constraint,
+  type Vec2,
+} from "@/widgets/kit";
+import { clean } from "./H2TrigShared";
+
+export const meta: WidgetMeta = {
+  title: "외접원과 수선: 사인법칙·코사인법칙",
+  description: "외접원 위에서 꼭짓점을 옮겨도 a ÷ sin A는 지름 2R로 같아요. 수선을 내려 피타고라스 정리를 넓히면 코사인법칙이 돼요.",
+  strand: "geometry",
+  lab: true,
+};
+
+type Params = {
+  mode?: "sine" | "cosine";
+  R?: number;
+  rSlider?: boolean;
+  pos?: number[];
+  diameter?: boolean;
+  allRatios?: boolean;
+  b?: number;
+  c?: number;
+  A?: number;
+  max?: number;
+  lock?: boolean | string[];
+};
+
+export type H2TrigTriangleLawState =
+  | { mode: "sine"; R: number; A: number; B: number; C: number; a: number; b: number; c: number; ratioA: number; ratioB: number; ratioC: number; twoR: number; diameter: boolean }
+  | { mode: "cosine"; b: number; c: number; A: number; a: number; a2: number; cosA: number };
+
+const n2 = (v: number) => fmtNum(v, { digits: 2 });
+const n3 = (v: number) => fmtNum(v, { digits: 3 });
+const rad = (d: number) => (d * Math.PI) / 180;
+
+export default function H2TrigTriangleLaw({ params, onState }: WidgetProps<Params, H2TrigTriangleLawState>) {
+  const p = withDefaults(params, {
+    mode: "sine" as string,
+    R: 2,
+    rSlider: false,
+    pos: [110, 215, 325] as number[],
+    diameter: false,
+    allRatios: false,
+    b: 3,
+    c: 5,
+    A: 60,
+    max: 6,
+    lock: false as boolean | string[],
+  });
+  if (p.mode === "cosine") return <Cosine b0={p.b} c0={p.c} A0={p.A} max={p.max} lock={p.lock} onState={onState} />;
+  const pos = Array.isArray(p.pos) && p.pos.length === 3 ? p.pos : [110, 215, 325];
+  return <Sine R0={p.R} rSlider={p.rSlider} pos0={pos} diam0={p.diameter} all={p.allRatios} lock={p.lock} onState={onState} />;
+}
+
+type Report = WidgetProps<Params, H2TrigTriangleLawState>["onState"];
+
+/* ───────── 사인법칙: 외접원 ───────── */
+
+const STEP = 5;
+const norm = (d: number) => ((Math.round(d) % 360) + 360) % 360;
+
+function Sine({ R0, rSlider, pos0, diam0, all, lock, onState }: { R0: number; rSlider: boolean; pos0: number[]; diam0: boolean; all: boolean; lock: boolean | string[]; onState: Report }) {
+  const [R, setR] = useState(R0);
+  const [pos, setPos] = useState<number[]>(pos0.map(norm));
+  const [diam, setDiam] = useState(diam0);
+  const at = (d: number): Vec2 => [R * Math.cos(rad(d)), R * Math.sin(rad(d))];
+  const [A, B, C] = pos.map(at);
+  const a = dist(B, C);
+  const b = dist(C, A);
+  const c = dist(A, B);
+  const angA = angleDeg(A, B, C);
+  const angB = angleDeg(B, C, A);
+  const angC = angleDeg(C, A, B);
+  const sinA = Math.sin(rad(angA));
+  const ratio = (s: number, ang: number) => clean(s / Math.sin(rad(ang)), 6);
+  useReportState(onState, {
+    mode: "sine",
+    R,
+    A: clean(angA, 6),
+    B: clean(angB, 6),
+    C: clean(angC, 6),
+    a: clean(a, 6),
+    b: clean(b, 6),
+    c: clean(c, 6),
+    ratioA: ratio(a, angA),
+    ratioB: ratio(b, angB),
+    ratioC: ratio(c, angC),
+    twoR: 2 * R,
+    diameter: diam,
+  });
+
+  const move = (i: number) => (q: Vec2) => {
+    const d = norm(Math.round(((Math.atan2(q[1], q[0]) * 180) / Math.PI) / STEP) * STEP);
+    // 다른 꼭짓점과 10° 안으로 겹치지 않게
+    if (pos.some((o, j) => j !== i && Math.min(Math.abs(o - d), 360 - Math.abs(o - d)) < 10)) return;
+    setPos((ps) => ps.map((o, j) => (j === i ? d : o)));
+  };
+  const onRing: Constraint = Object.assign(
+    (q: Vec2): Vec2 => {
+      const d = Math.round(((Math.atan2(q[1], q[0]) * 180) / Math.PI) / STEP) * STEP;
+      return at(d);
+    },
+    {
+      along: (q: Vec2, dir: 1 | -1): Vec2 => {
+        const d = Math.round(((Math.atan2(q[1], q[0]) * 180) / Math.PI) / STEP) * STEP + dir * STEP;
+        return at(d);
+      },
+    },
+  );
+  const A2: Vec2 = [-B[0], -B[1]]; // B의 맞은편 끝(지름 BA')
+  const out = (P: Vec2, k = 0.42): Vec2 => [P[0] * (1 + k / R), P[1] * (1 + k / R)];
+  const V = (rSlider ? 3 : R) + 0.9;
+  const names = ["A", "B", "C"];
+  return (
+    <WidgetFrame
+      hint="꼭짓점을 원을 따라 끌어 보세요. 분홍 비는 어떻게 될까요?"
+      readout={
+        <>
+          <Readout label="a (변 BC)" tone="data">
+            {n2(a)}
+          </Readout>
+          <Readout label="∠A">{`${fmtNum(angA, { digits: 1 })}°`}</Readout>
+          <Readout label="sin A">{n3(sinA)}</Readout>
+          <Readout label="a ÷ sin A" tone="data" emphasis>
+            {n2(a / sinA)}
+          </Readout>
+          <Readout label="지름 2R" tone="geometry" emphasis>
+            {n2(2 * R)}
+          </Readout>
+          {all && (
+            <>
+              <Readout label="b ÷ sin B" tone="brand">
+                {n2(b / Math.sin(rad(angB)))}
+              </Readout>
+              <Readout label="c ÷ sin C" tone="gold">
+                {n2(c / Math.sin(rad(angC)))}
+              </Readout>
+            </>
+          )}
+        </>
+      }
+      controls={
+        <>
+          <Toggle label="지름 BA′ 그리기" checked={diam} onChange={setDiam} tone="geometry" />
+          {rSlider && !isLocked(lock, "R") && <Slider label="외접원의 반지름 R" value={R} onChange={setR} min={1} max={3} step={0.5} format={n2} tone="geometry" />}
+        </>
+      }
+    >
+      <Stage xMin={-V} xMax={V} yMin={-V} yMax={V} maxHeight={380} label={`반지름 ${n2(R)}인 외접원과 삼각형 ABC. a = ${n2(a)}, A = ${fmtNum(angA, { digits: 1 })}°`}>
+        <Circle center={[0, 0]} r={R} tone="soft" weight={1.75} />
+        <Point x={0} y={0} tone="soft" radius={3} />
+        <Label x={0} y={0} place="se" tone="soft" size={12}>
+          O
+        </Label>
+        <Polygon points={[A, B, C]} tone="ink" weight={1.5} fillTone="faint" fillOpacity={0.08} />
+        <Segment from={C} to={A} tone="brand" weight={3} />
+        <Segment from={A} to={B} tone="gold" weight={3} />
+        <Segment from={B} to={C} tone="data" weight={5} />
+        <Label x={(B[0] + C[0]) / 2} y={(B[1] + C[1]) / 2} place={(B[1] + C[1]) / 2 > 0 ? "n" : "s"} tone="data" size={14} weight="bold">
+          a
+        </Label>
+        <AngleMark vertex={A} a={B} b={C} tone="data" radius={22} right={false} />
+        {diam && (
+          <>
+            <Segment from={B} to={A2} tone="geometry" weight={3.5} />
+            <Segment from={A2} to={C} tone="geometry" weight={2} dashed />
+            <AngleMark vertex={A2} a={B} b={C} tone="data" radius={22} right={false} />
+            <AngleMark vertex={C} a={B} b={A2} tone="geometry" radius={12} />
+            <Point x={A2[0]} y={A2[1]} tone="geometry" radius={4.5} />
+            <Label x={out(A2)[0]} y={out(A2)[1]} place="c" tone="geometry" size={14} weight="bold">
+              A′
+            </Label>
+            <Label x={(B[0] * 0.3 + A2[0] * 0.7)} y={(B[1] * 0.3 + A2[1] * 0.7)} place="e" tone="geometry" size={13} weight="bold">
+              {`2R = ${n2(2 * R)}`}
+            </Label>
+          </>
+        )}
+        {[A, B, C].map((P, i) => (
+          <Label key={names[i]} x={out(P)[0]} y={out(P)[1]} place="c" tone="ink" size={15} weight="bold">
+            {names[i]}
+          </Label>
+        ))}
+        {[A, B, C].map((P, i) =>
+          isLocked(lock, names[i]) ? (
+            <Point key={i} x={P[0]} y={P[1]} tone="ink" radius={4.5} />
+          ) : (
+            <DragPoint key={i} x={P[0]} y={P[1]} onChange={move(i)} constrain={onRing} tone="ink" label={`꼭짓점 ${names[i]}`} valueText={() => `원 위 ${pos[i]}° 자리`} />
+          ),
+        )}
+      </Stage>
+    </WidgetFrame>
+  );
+}
+
+/* ───────── 코사인법칙: 수선 내리기 ───────── */
+
+/** √ 꼴: 49 → "7", 19 → "√19", 정수가 아니면 소수 */
+function rootText(sq: number): string {
+  const r = Math.sqrt(sq);
+  if (Math.abs(r - Math.round(r)) < 1e-9) return String(Math.round(r));
+  if (Math.abs(sq - Math.round(sq)) < 1e-9) return `√${Math.round(sq)} ≈ ${n2(r)}`;
+  return n2(r);
+}
+
+function Cosine({ b0, c0, A0, max, lock, onState }: { b0: number; c0: number; A0: number; max: number; lock: boolean | string[]; onState: Report }) {
+  const [b, setB] = useState(b0);
+  const [c, setC] = useState(c0);
+  const [A, setA] = useState(A0);
+  const cosA = clean(Math.cos(rad(A)));
+  const sinA = clean(Math.sin(rad(A)));
+  const a2 = clean(b * b + c * c - 2 * b * c * cosA, 9);
+  const a = Math.sqrt(a2);
+  useReportState(onState, { mode: "cosine", b, c, A, a: clean(a, 9), a2, cosA });
+
+  const PA: Vec2 = [0, 0];
+  const PB: Vec2 = [c, 0];
+  const PC: Vec2 = [b * cosA, b * sinA];
+  const H: Vec2 = [b * cosA, 0];
+  const hb = c - b * cosA; // HB(부호 있는 가로)
+  const xMin = -max - 0.6;
+  const xMax = max + 0.8;
+  const cosTxt = (v: number) => (v < 0 ? `(${n3(v)})` : n3(v));
+  return (
+    <WidgetFrame
+      hint="두 변 b, c와 끼인각 A를 바꿔 보세요. 분홍 변 a는 얼마일까요?"
+      readout={
+        <>
+          <Readout label="보라 AH = b cos A" tone="algebra">
+            {`${n2(b)} × ${cosTxt(cosA)} = ${n2(b * cosA)}`}
+          </Readout>
+          <Readout label="파란 CH = b sin A" tone="function">
+            {`${n2(b)} × ${n3(sinA)} = ${n2(b * sinA)}`}
+          </Readout>
+          <Readout label="a² = b² + c² − 2bc cos A" tone="data" emphasis>
+            {`${n2(b * b)} + ${n2(c * c)} − ${n2(2 * b * c)} × ${cosTxt(cosA)} = ${n2(a2)}`}
+          </Readout>
+          <Readout label="a" tone="data" emphasis>
+            {rootText(a2)}
+          </Readout>
+          <Readout label="피타고라스와의 차이 b² + c² − a²">{n2(b * b + c * c - a2)}</Readout>
+        </>
+      }
+      controls={
+        <>
+          {!isLocked(lock, "A") && <Slider label="끼인각 A" value={A} onChange={setA} min={5} max={175} step={5} unit="°" tone="data" marks={[90]} />}
+          {!isLocked(lock, "b") && <Slider label="변 b (AC)" value={b} onChange={setB} min={1} max={max} step={1} tone="brand" />}
+          {!isLocked(lock, "c") && <Slider label="변 c (AB)" value={c} onChange={setC} min={1} max={max} step={1} tone="gold" />}
+        </>
+      }
+    >
+      <Stage xMin={xMin} xMax={xMax} yMin={-1.1} yMax={max + 0.5} maxHeight={360} grid label={`b = ${b}, c = ${c}, 끼인각 ${A}°인 삼각형. a = ${rootText(a2)}`}>
+        <Segment from={[xMin, 0]} to={[xMax, 0]} tone="faint" weight={1} dashed />
+        <Polygon points={[PA, PB, PC]} tone="ink" weight={0} fillTone="data" fillOpacity={0.06} />
+        {/* 수선과 그 발 */}
+        <Segment from={H} to={PC} tone="function" weight={4} dashed={false} />
+        {Math.abs(b * cosA) > 1e-9 && <Segment from={PA} to={H} tone="algebra" weight={5} />}
+        {A !== 90 && <AngleMark vertex={H} a={[H[0] + (hb >= 0 ? 1 : -1), 0]} b={PC} tone="function" radius={11} />}
+        <Segment from={PA} to={PB} tone="gold" weight={3} />
+        <Segment from={PA} to={PC} tone="brand" weight={3} />
+        <Segment from={PB} to={PC} tone="data" weight={5} />
+        <AngleMark vertex={PA} a={PB} b={PC} tone="data" radius={24} label={`${A}°`} right={A === 90} />
+        <Label x={c / 2} y={0} place="s" gap={14} tone="gold" size={14} weight="bold">
+          {`c = ${c}`}
+        </Label>
+        <Label x={PC[0] / 2} y={PC[1] / 2} place={cosA >= 0 ? "nw" : "ne"} tone="brand" size={14} weight="bold">
+          {`b = ${b}`}
+        </Label>
+        <Label x={(PB[0] + PC[0]) / 2} y={(PB[1] + PC[1]) / 2} place={cosA >= 0 ? "ne" : "nw"} tone="data" size={15} weight="bold">
+          a
+        </Label>
+        {Math.abs(b * cosA) > 0.3 && (
+          <Label x={H[0] / 2} y={0} place="n" tone="algebra" size={12} weight="bold">
+            b cos A
+          </Label>
+        )}
+        {b * sinA > 0.6 && (
+          <Label x={H[0]} y={PC[1] / 2} place={hb >= 0 ? "w" : "e"} tone="function" size={12} weight="bold">
+            b sin A
+          </Label>
+        )}
+        {[
+          [PA, "A", "sw"],
+          [PB, "B", "se"],
+          [PC, "C", "n"],
+        ].map(([P, nm, pl]) => (
+          <Label key={nm as string} x={(P as Vec2)[0]} y={(P as Vec2)[1]} place={pl as "sw"} tone="ink" size={15} weight="bold">
+            {nm as string}
+          </Label>
+        ))}
+        {A !== 90 && (
+          <Label x={H[0]} y={0} place="s" tone="function" size={13} weight="bold">
+            H
+          </Label>
+        )}
+      </Stage>
+    </WidgetFrame>
+  );
+}
