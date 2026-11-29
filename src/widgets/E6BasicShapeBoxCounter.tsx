@@ -329,6 +329,7 @@ function Box(props: {
                   aria-pressed={edges.includes(i)}
                   aria-label={`${DIRS[d]} 방향 모서리 ${edgeOrd(i)}${hid ? ", 보이지 않는 모서리" : ""}`}
                   className="cursor-pointer outline-none"
+                  style={{ outline: "none" }}
                   onClick={() => pickEdge(i)}
                   onKeyDown={keyAct(() => pickEdge(i))}
                   onFocus={() => setFocus(id)}
@@ -354,6 +355,7 @@ function Box(props: {
                   aria-pressed={verts.includes(v)}
                   aria-label={`꼭짓점 ${v + 1}${v === HIDDEN_V ? ", 보이지 않는 꼭짓점" : ""}`}
                   className="cursor-pointer outline-none"
+                  style={{ outline: "none" }}
                   onClick={() => pickVert(v)}
                   onKeyDown={keyAct(() => pickVert(v))}
                   onFocus={() => setFocus(id)}
