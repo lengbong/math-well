@@ -95,8 +95,8 @@ export interface H3SeqLimitCupState {
 }
 
 /** 컵은 무대 왼쪽(음수 x) 구역: 그 구역의 비율로 잡아 항의 개수와 상관없이 같은 폭 */
-const cupL = (xMin: number) => xMin * 0.9;
-const cupR = (xMin: number) => xMin * 0.3;
+const cupL = (xMin: number) => xMin * 0.94;
+const cupR = (xMin: number) => xMin * 0.44;
 
 export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H3SeqLimitCupState>) {
   const p = withDefaults(params, {
@@ -159,10 +159,10 @@ export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H
           <Readout tone="function">
             <Tex>{S.tex(a, r)}</Tex>
           </Readout>
-          <Readout label={`이번에 부은 양 a${sub(n)}`} tone="gold">
+          <Readout label={<>이번에 부은 양 <Tex>{`a_{${n}}`}</Tex></>} tone="gold">
             {fmtS(an)}
           </Readout>
-          <Readout label={`물 높이 S${sub(n)}`} tone="function" emphasis>
+          <Readout label={<>물 높이 <Tex>{`S_{${n}}`}</Tex></>} tone="function" emphasis>
             {fmtS(sn)}
           </Readout>
           {p.showSum && sum !== null && (
@@ -199,11 +199,11 @@ export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H
       }
     >
       <Stage
-        xMin={-0.3 * (nMax + 0.8)}
+        xMin={-0.36 * (nMax + 0.8)}
         xMax={nMax + 0.8}
         yMin={yMin}
         yMax={yMax}
-        aspect={0.6}
+        aspect={0.7}
         axes={{ xLabel: "n", yLabel: "", step: [xStep(nMax), yStep], format: (v, ax) => (ax === "x" ? (v > 0 ? String(v) : "") : fmtNum(v)) }}
         grid={false}
         label={`컵에 ${n}개의 항을 부은 물 높이 ${fmtS(sn)}와 부분합의 점`}
@@ -216,7 +216,7 @@ export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H
           <Point key={i} x={i + 1} y={clamp(v, yMin, yMax)} tone={i === n - 1 ? "function" : "faint"} radius={i === n - 1 ? 5.5 : 3.5} />
         ))}
         {over && (
-          <Label x={-0.18 * (nMax + 0.8)} y={yMax} place="s" tone="bad" weight="bold">
+          <Label x={-0.25 * (nMax + 0.8)} y={yMax} place="s" tone="bad" weight="bold">
             넘쳐요!
           </Label>
         )}
@@ -224,9 +224,6 @@ export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H
     </WidgetFrame>
   );
 }
-
-const SUBS = "₀₁₂₃₄₅₆₇₈₉";
-const sub = (n: number) => String(n).split("").map((d) => SUBS[Number(d)]).join("");
 
 function xStep(nMax: number) {
   return nMax <= 12 ? 1 : nMax <= 30 ? 5 : nMax <= 60 ? 10 : 20;

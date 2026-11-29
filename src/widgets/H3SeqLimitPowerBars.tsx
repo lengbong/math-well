@@ -49,6 +49,7 @@ export const meta: WidgetMeta = {
  * - zones: 공비 수직선(−1 < r ≤ 1 구간)을 보일지. 기본 false
  * - verdict: 수렴·발산 판정 글을 보일지. 기본 true
  * - unit: 막대 값 뒤 단위(예: "mg"). 기본 ""
+ * - rLabel: r 슬라이더 이름(예: "남는 비율"). percent: r을 %로 보이기. hint: 위쪽 안내 글
  * - x: { p, q, d, min, max, step, start } 가 있으면 r = (p·x + q)/d 이고 x를 움직인다
  *
  * onState: { r, x, kind, converges, limit, last }
@@ -66,6 +67,9 @@ type Params = {
   verdict?: boolean;
   unit?: string;
   x?: XMode;
+  rLabel?: string;
+  percent?: boolean;
+  hint?: string;
 };
 
 export interface H3SeqLimitPowerBarsState {
@@ -100,6 +104,9 @@ export default function H3SeqLimitPowerBars({ params, onState }: WidgetProps<Par
     verdict: true,
     unit: "",
     x: undefined as XMode | undefined,
+    rLabel: undefined as string | undefined,
+    percent: false,
+    hint: undefined as string | undefined,
   });
   const [rMin, rMax, rStep] = p.rRange.length === 3 ? p.rRange : [-1.5, 1.5, 0.05];
   const xm = p.x ? { p: p.x.p ?? 1, q: p.x.q ?? 0, d: p.x.d ?? 1, min: p.x.min ?? -5, max: p.x.max ?? 5, step: p.x.step ?? 1, start: p.x.start ?? 0 } : null;
@@ -140,7 +147,7 @@ export default function H3SeqLimitPowerBars({ params, onState }: WidgetProps<Par
 
   return (
     <WidgetFrame
-      hint={xm ? "x를 움직여 보세요. r이 따라 바뀌어요" : "r을 움직여 막대가 어떻게 되는지 보세요"}
+      hint={p.hint ?? (xm ? "x를 움직여 보세요. r이 따라 바뀌어요" : "r을 움직여 막대가 어떻게 되는지 보세요")}
       readout={
         <>
           <Readout tone="function">
@@ -166,14 +173,14 @@ export default function H3SeqLimitPowerBars({ params, onState }: WidgetProps<Par
           <Slider label={<Tex>x</Tex>} ariaLabel="x" value={xRaw} onChange={setX} min={xm.min} max={xm.max} step={xm.step} format={(v) => fmtFrac(v)} tone="algebra" />
         ) : (
           <Slider
-            label={<Tex>r</Tex>}
-            ariaLabel="공비 r"
+            label={p.rLabel ?? <Tex>r</Tex>}
+            ariaLabel={p.rLabel ?? "공비 r"}
             value={rRaw}
             onChange={setR}
             min={rMin}
             max={rMax}
             step={rStep}
-            format={(v) => fmtFrac(cleanFloat(roundTo(v, rStep, rMin)), { maxDen: 20 })}
+            format={(v) => (p.percent ? `${Math.round(cleanFloat(roundTo(v, rStep, rMin)) * 100)}%` : fmtFrac(cleanFloat(roundTo(v, rStep, rMin)), { maxDen: 20 }))}
             marks={[-1, 0, 1].filter((m) => m >= rMin && m <= rMax)}
             tone="algebra"
           />
@@ -196,7 +203,7 @@ export default function H3SeqLimitPowerBars({ params, onState }: WidgetProps<Par
         xMax={nMax + 0.8}
         yMin={yMin}
         yMax={yMax}
-        aspect={0.55}
+        aspect={0.7}
         grid={{ step: [1, yMax > 6 ? niceStep(yMax) : 0.5] }}
         axes={{ xLabel: "n", yLabel: "", step: [2, yMax > 6 ? niceStep(yMax) : 0.5], format: (v, ax) => (ax === "x" ? (v > 0 ? String(v) : "") : fmtNum(v)) }}
         label={`r = ${fmtNum(r)}일 때 막대 ${nMax}개`}

@@ -19,7 +19,7 @@ const lesson: Lesson = {
     md: `$0.9$, $0.99$, $0.999$, $0.9999$, … 9를 하나씩 끝없이 붙여 가는 수들이 있어요. 이 수들은 점점 커지는데, 끝없이 커질까요? 아니면 어딘가에서 멈출까요?
 
 아래 그림은 이 수들을 차례로 점으로 찍은 거예요. 아래쪽 ◆를 오른쪽으로 끌면, 그 자리의 수가 몇인지 보여요.`,
-    widget: { widget: "H3SeqLimitDots", params: { seq: "nines", nMax: 12, showBand: false, gateAt: 1 } },
+    widget: { widget: "H3SeqLimitDots", params: { seq: "nines", nMax: 12, showBand: false, showLimit: false, gateAt: 1 } },
   },
 
   steps: [

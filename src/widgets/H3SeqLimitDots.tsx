@@ -17,6 +17,7 @@ import {
   Slider,
   Stage,
   Tex,
+  Toggle,
   WidgetFrame,
   clamp,
   cleanFloat,
@@ -81,6 +82,7 @@ const BANDS = [1, 0.5, 0.3, 0.2, 0.1, 0.05, 0.03];
  * - gate: 문지기 N을 둘지. 기본 true / gateAt: 처음 자리. 기본 1
  * - squeeze: 샌드위치 두 수열을 함께 그릴지(SEQS에 있을 때). 기본 false
  * - showLimit: 극한값 점선과 글자. 기본 true
+ * - zoom: '띠에 맞춰 확대' 스위치(세로를 띠 반폭의 4배까지만 보이게). 기본 true
  *
  * onState: { seq, limit, kind, band, center, gate, aGate, allInside, firstGood, atFirst }
  *   allInside = 문지기 N부터 끝(nMax)까지 모든 점이 띠 안(|aₙ − 가운데| < 반폭)
@@ -99,6 +101,7 @@ type Params = {
   gateAt?: number;
   squeeze?: boolean;
   showLimit?: boolean;
+  zoom?: boolean;
 };
 
 export interface H3SeqLimitDotsState {
@@ -128,6 +131,7 @@ export default function H3SeqLimitDots({ params, onState }: WidgetProps<Params, 
     gateAt: 1,
     squeeze: false,
     showLimit: true,
+    zoom: true,
   });
   const choices = (p.choices ?? [p.seq]).filter((k) => k in SEQS);
   const [key, setKey] = useState(() => (p.seq in SEQS ? p.seq : "inv"));
@@ -138,6 +142,7 @@ export default function H3SeqLimitDots({ params, onState }: WidgetProps<Params, 
   const nMax = clamp(Math.round(p.nMax), 5, 60);
   const [gateRaw, setGate] = useState(() => clamp(Math.round(p.gateAt), 1, nMax));
   const [centerRaw, setCenter] = useState(p.center);
+  const [zoomed, setZoomed] = useState(false);
 
   const s = SEQS[key];
   const band = BANDS[bandIdx];
@@ -171,7 +176,8 @@ export default function H3SeqLimitDots({ params, onState }: WidgetProps<Params, 
     atFirst: showBand && firstGood !== null && gate === firstGood,
   });
 
-  const [yMin, yMax] = s.y;
+  const zoomOn = zoomed && showBand && p.zoom;
+  const [yMin, yMax] = zoomOn ? [center - 4 * band, center + 4 * band] : s.y;
   const kindText =
     s.kind === "plus" ? "점이 한없이 위로 올라가요" : s.kind === "minus" ? "점이 한없이 아래로 내려가요" : s.kind === "osc" ? "점이 두 높이를 오가요" : null;
 
@@ -228,13 +234,14 @@ export default function H3SeqLimitDots({ params, onState }: WidgetProps<Params, 
               tone="gold"
             />
           )}
+          {showBand && p.zoom && <Toggle label="띠에 맞춰 확대" checked={zoomed} onChange={setZoomed} tone="gold" />}
           {p.moveBand && (
             <Slider
               label="띠의 가운데"
               value={centerRaw}
               onChange={setCenter}
-              min={Math.ceil(yMin * 2) / 2}
-              max={Math.floor(yMax * 2) / 2}
+              min={Math.ceil(s.y[0] * 2) / 2}
+              max={Math.floor(s.y[1] * 2) / 2}
               step={0.1}
               format={(v) => fmtNum(v, { digits: 1 })}
               tone="gold"
@@ -248,16 +255,16 @@ export default function H3SeqLimitDots({ params, onState }: WidgetProps<Params, 
         xMax={nMax + 0.8}
         yMin={yMin}
         yMax={yMax}
-        aspect={0.62}
+        aspect={0.7}
         grid={{ step: [5, niceY(yMax - yMin)] }}
-        axes={{ xLabel: "n", yLabel: "aₙ", step: [5, niceY(yMax - yMin)], format: (v, ax) => (ax === "x" ? (v > 0 ? String(v) : "") : fmtNum(v)) }}
+        axes={{ xLabel: "n", yLabel: "aₙ", step: [5, niceY(yMax - yMin)], format: (v, ax) => (ax === "x" ? (v > 0 ? String(v) : "") : fmtNum(v, { digits: 3 })) }}
         label={`수열 ${s.name}의 항을 점 (n, aₙ)으로 찍은 그림`}
       >
         {showBand && <Band center={center} half={band} />}
         {showBand && p.showLimit && s.limit !== null && !p.moveBand && (
           <>
             <Segment from={[0, s.limit]} to={[nMax + 0.8, s.limit]} tone="gold" weight={1.5} dashed />
-            <Label x={nMax + 0.6} y={s.limit} place="nw" tone="gold" weight="bold">
+            <Label x={nMax + 0.6} y={Math.min(s.limit + band, yMax)} place="nw" tone="gold" weight="bold">
               {`극한값 ${fmtNum(s.limit)}`}
             </Label>
           </>
@@ -314,10 +321,10 @@ function fmtLong(v: number) {
 }
 
 function niceY(range: number) {
-  if (range > 40) return 10;
-  if (range > 12) return 2;
-  if (range > 3) return 1;
-  return 0.5;
+  const raw = range / 5;
+  const m = Math.pow(10, Math.floor(Math.log10(raw)));
+  const k = raw / m;
+  return (k < 1.5 ? 1 : k < 3.5 ? 2 : k < 7.5 ? 5 : 10) * m;
 }
 
 /** 주황 띠: 가운데 ± 반폭 */
