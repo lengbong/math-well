@@ -794,3 +794,58 @@ async function sketch(c: Ctx, truth: (h: number[][]) => number[][]) {
     for (let col = 0; col < g[r].length; col++)
       if (g[r][col]) await c.press(pad.getByRole("button", { name: `${r + 1}번째 줄 ${col + 1}번째 칸` }), "Enter");
 }
+
+/* ───────── 고1: 집합과 명제 ───────── */
+
+/** 조건 부호("div:6")에서 수만 */
+const h1setNum = (code: string) => Number(String(code).split(":")[1]);
+/** 벤 다이어그램 조각: 조각은 잘린 모양이라 마우스 한가운데가 다른 조각일 수 있어 키보드(Tab → Enter)로 칠한다 */
+async function h1setPaint(c: Ctx, names: RegExp[]) {
+  for (const name of names) await c.press(c.card.getByRole("button", { name }), "Enter");
+}
+
+Object.assign(RECIPES, {
+  // 집합: 스위치를 맞춰 부분집합 8개를 모두 담기 / □ 안의 수를 Stepper로
+  "h1-set c:collect-all-eight": async (c) => {
+    const els = ["a", "b", "c"];
+    for (let mask = 0; mask < 8; mask++) {
+      for (let i = 0; i < 3; i++) {
+        const want = !!(mask & (1 << i));
+        const has = (await c.state()).current.includes(els[i]);
+        if (want !== has) await c.card.getByRole("switch", { name: `원소 ${els[i]}`, exact: true }).click();
+      }
+      await c.click("바구니에 담기");
+    }
+  },
+  "h1-set c:three-element-subset": (c) => stepTo(c, "A의 수", (s) => h1setNum(s.p), 4),
+  "h1-set c:multiples-inside": (c) => stepTo(c, "A의 수", (s) => h1setNum(s.p), 6),
+
+  // 집합의 연산: 조각 칠하기
+  "h1-set-operations c:paint-difference": (c) => h1setPaint(c, [/^A에만 속하는 곳/]),
+  "h1-set-operations c:paint-ac-union-b": (c) => h1setPaint(c, [/^어느 집합에도 속하지 않는 바깥/, /^B에만 속하는 곳/, /^A, B 모두에 속하는 곳/]),
+  "h1-set-operations c:paint-three-sets": (c) => h1setPaint(c, [/^A에만 속하는 곳/, /^A, C에만 속하는 곳/, /^B, C에만 속하는 곳/, /^A, B, C 모두에 속하는 곳/]),
+
+  // 명제: 반례 카드만 누르기 / □ 안의 수
+  "h1-proposition c:find-counterexamples": async (c) => {
+    await c.card.getByRole("button", { name: "수 카드 6, 눌러서 놓기", exact: true }).click();
+    await c.press(c.card.getByRole("button", { name: "수 카드 12, 눌러서 놓기", exact: true }), "Enter");
+  },
+  "h1-proposition c:smallest-bound": (c) => stepTo(c, "q의 수", (s) => h1setNum(s.q), 9),
+  "h1-proposition c:widest-true": (c) => stepTo(c, "p의 수", (s) => h1setNum(s.p), 2),
+
+  // 필요조건과 충분조건
+  "h1-necessary-sufficient c:sufficient-only": (c) => stepTo(c, "p의 수", (s) => h1setNum(s.p), 6),
+  "h1-necessary-sufficient c:necessary-only": (c) => stepTo(c, "p의 수", (s) => h1setNum(s.p), 6),
+
+  // 산술평균과 기하평균: 슬라이더 / 지름 위의 점을 키보드로
+  "h1-proof c:fence-min": async (c) => {
+    await c.setSlider(c.slider("a"), 6);
+    await c.setSlider(c.slider("b"), 6);
+  },
+  "h1-proof c:geometric-mean-8": (c) =>
+    c.until(
+      (s) => s.a === 4,
+      () => c.press(c.slider("지름을 나누는 점"), "ArrowLeft"),
+      20,
+    ),
+} satisfies Record<string, Recipe>);
