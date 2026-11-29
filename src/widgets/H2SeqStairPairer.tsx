@@ -17,7 +17,7 @@
  */
 import { useState, type ReactNode } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { Label, Readout, Rect, Segment, Stage, Stepper, Tex, Toggle, WidgetFrame, fmtNum, isLocked, useReportState, withDefaults } from "@/widgets/kit";
+import { Label, Readout, Rect, Segment, Stage, Stepper, Tex, Toggle, WidgetFrame, fmtNum, isLocked, josa, useReportState, withDefaults } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "등차수열 계단",
@@ -95,6 +95,19 @@ export default function H2SeqStairPairer({ params, onState }: WidgetProps<H2SeqS
   const yMax = yHi + span * 0.14;
   const cols = Math.max(n, 4);
   const w = 0.62;
+  // 바꿀 수 있는 것만 안내한다
+  const free = [
+    !isLocked(p.lock, "a") && "첫째항",
+    !isLocked(p.lock, "d") && "공차",
+    !isLocked(p.lock, "n") && "항의 개수",
+  ].filter((v): v is string => !!v);
+  const hint = pair
+    ? "파란 계단은 같은 계단을 거꾸로 뒤집어 얹은 거예요"
+    : free.length
+      ? `${free.slice(0, -1).map((v) => `${v}, `).join("")}${josa(free[free.length - 1], "을/를")} 바꿔 계단이 어떻게 변하는지 보세요`
+      : "막대마다 주황 블록과 보라 블록을 세어 보세요";
+  // 뒤집어 얹은 계단 안의 블록이 보이도록(첫째항·공차가 음수가 아닐 때): 위에 주황, 그 아래 보라
+  const showFlipBlocks = a > 0 && d >= 0;
 
   const formula: ReactNode = (
     <span className="inline-flex flex-wrap items-baseline gap-x-1">
@@ -131,7 +144,7 @@ export default function H2SeqStairPairer({ params, onState }: WidgetProps<H2SeqS
 
   return (
     <WidgetFrame
-      hint={pair ? "파란 계단은 같은 계단을 거꾸로 뒤집어 얹은 거예요" : "첫째항과 공차를 바꿔 계단이 어떻게 변하는지 보세요"}
+      hint={hint}
       readout={
         <>
           {p.showFormula && (
@@ -212,8 +225,16 @@ export default function H2SeqStairPairer({ params, onState }: WidgetProps<H2SeqS
               ))}
               {/* 지금 높이 */}
               <Segment from={[x - 0.04, v]} to={[x + w + 0.04, v]} tone="ink" weight={2.5} />
+              {pair && showFlipBlocks && (
+                <>
+                  {Array.from({ length: n - 1 - i }, (_, j) => (
+                    <Rect key={`f${j}`} x={x} y={v + j * d} width={w} height={d} tone="algebra" fillOpacity={0.14} dashed weight={1} />
+                  ))}
+                  <Rect x={x} y={v + (n - 1 - i) * d} width={w} height={a} tone="gold" fillOpacity={0.2} dashed weight={1} />
+                </>
+              )}
               {pair && (
-                <Rect x={x} y={v} width={w} height={terms[n - 1 - i]} tone="function" fillOpacity={0.16} dashed weight={1.5} />
+                <Rect x={x} y={v} width={w} height={terms[n - 1 - i]} tone="function" fillOpacity={showFlipBlocks ? 0.08 : 0.16} dashed weight={1.75} />
               )}
               {pair ? (
                 <>

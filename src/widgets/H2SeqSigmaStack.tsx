@@ -107,11 +107,61 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
   const reshape = reshapeOn && kind === "odd" && m === 1 && pr.reshapeControl;
   useReportState(onState, { kind, m, n, p, q, c, values, sum, pair, reshape });
 
-  // f(k) 글
-  const fTex = kind === "k" ? "k" : kind === "odd" ? "(2k-1)" : kind === "sq" ? "k^2" : kind === "lin" ? `(${p}k+${q})` : `${c}`;
-  const fWord = kind === "lin" ? `${p}k + ${q}` : kind === "const" ? `${c}` : KIND_LABEL[kind];
+  // f(k) 글. 일차식 pk + q는 1k, 0k, + 0을 쓰지 않는다
+  const pk = p === 1 ? "k" : `${p}k`;
+  const linTerms = p === 0 ? "q" : q === 0 ? "p" : "pq";
+  const fTex = kind === "k" ? "k" : kind === "odd" ? "(2k-1)" : kind === "sq" ? "k^2" : kind === "lin" ? (linTerms === "q" ? `${q}` : linTerms === "p" ? pk : `(${pk}+${q})`) : `${c}`;
+  const fWord =
+    kind === "lin" ? (linTerms === "q" ? `${q}` : linTerms === "p" ? pk : `${pk} + ${q}`) : kind === "const" ? `${c}` : KIND_LABEL[kind];
   // 목적격 조사: k(케이)를, 2k − 1(일)을, k²(제곱)을, 수는 josa로
-  const obj = kind === "k" ? "를" : kind === "odd" || kind === "sq" ? "을" : josa(kind === "lin" ? q : c, "을/를").slice(String(kind === "lin" ? q : c).length);
+  const lastNum = kind === "lin" ? (linTerms === "p" ? null : q) : c;
+  const obj =
+    kind === "k" || (kind === "lin" && lastNum == null)
+      ? "를"
+      : kind === "odd" || kind === "sq"
+        ? "을"
+        : josa(lastNum as number, "을/를").slice(String(lastNum).length);
+  // Σ 기호의 각 부분을 그림과 같은 색으로: 위(끝 번호) 분홍, 아래(시작 번호) 초록, 더할 것 파랑(상수 부분 주황)
+  const fNode: ReactNode =
+    kind === "lin" ? (
+      linTerms === "q" ? (
+        <span className={Q_TX}>
+          <Tex>{`${q}`}</Tex>
+        </span>
+      ) : linTerms === "p" ? (
+        <span className={F_TX}>
+          <Tex>{pk}</Tex>
+        </span>
+      ) : (
+        <span className="inline-flex items-baseline">
+          <Tex>{"("}</Tex>
+          <span className={F_TX}>
+            <Tex>{pk}</Tex>
+          </span>
+          <Tex>{"+"}</Tex>
+          <span className={Q_TX}>
+            <Tex>{`${q}`}</Tex>
+          </span>
+          <Tex>{")"}</Tex>
+        </span>
+      )
+    ) : (
+      <span className={F_TX}>
+        <Tex>{fTex}</Tex>
+      </span>
+    );
+  const sigmaNode: ReactNode = (
+    <span className="inline-flex items-center gap-x-1.5">
+      <span className="inline-flex flex-col items-center leading-none" aria-hidden>
+        <b className={`text-xs ${N_TX}`}>{n}</b>
+        <span className="text-[26px] leading-[1.05] text-ink">Σ</span>
+        <b className={`text-xs ${M_TX}`}>{`k=${m}`}</b>
+      </span>
+      {fNode}
+      <Tex>{`= ${sum}`}</Tex>
+      <span className="sr-only">{`k=${m}부터 ${n}까지 ${fWord}의 합은 ${sum}`}</span>
+    </span>
+  );
 
   // 그림 크기(viewBox 단위)
   const colW = 22;
@@ -120,7 +170,7 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
   const H = Math.max(...values, pair ? n + 1 : 0, 1);
   const cell = Math.min(22, 230 / H);
   const plotH = reshape ? Math.min(22, 230 / n) * n : H * cell;
-  const top = 10;
+  const top = 18; // 맨 위 블록 위의 수 글자가 잘리지 않게
   const base = top + plotH;
   const cols = ks.length;
   const vbW = Math.max(x0 * 2 + cols * (colW + gap), 140);
@@ -140,7 +190,7 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
             y={base - (r + 1) * s}
             width={s}
             height={s}
-            className={k % 2 ? "fill-strand-function-soft stroke-strand-function" : "fill-strand-geometry-soft stroke-strand-geometry"}
+            className={k % 2 ? "fill-strand-function-soft stroke-strand-function" : "fill-strand-algebra-soft stroke-strand-algebra"}
             strokeWidth={1}
           />,
         );
@@ -214,13 +264,11 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
       readout={
         <>
           <Readout label="Σ로 쓰면" tone="brand" emphasis>
-            <span className="inline-flex flex-wrap items-center gap-x-2">
-              <Tex>{`\\displaystyle\\sum_{k=${m}}^{${n}} ${fTex} = ${sum}`}</Tex>
-            </span>
+            {sigmaNode}
           </Readout>
           <Readout label="읽기">
             <span className="text-sm">
-              k가 <b className={M_TX}>{m}</b>부터 <b className={N_TX}>{n}</b>까지일 때 <b className={F_TX}>{kind === "lin" ? <><span>{p}k</span> + <span className={Q_TX}>{q}</span></> : fWord}</b>
+              k가 <b className={M_TX}>{m}</b>부터 <b className={N_TX}>{n}</b>까지일 때 <b className={F_TX}>{kind === "lin" && linTerms === "pq" ? <><span>{pk}</span> + <span className={Q_TX}>{q}</span></> : kind === "lin" && linTerms === "q" ? <span className={Q_TX}>{q}</span> : fWord}</b>
               {obj} 모두 더하기
             </span>
           </Readout>

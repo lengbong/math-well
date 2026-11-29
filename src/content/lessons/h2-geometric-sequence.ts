@@ -19,7 +19,7 @@ const lesson: Lesson = {
     md: `어떤 세포는 한 시간마다 둘로 나뉘어요. 처음 1개였다면 1시간 뒤 2개, 2시간 뒤 4개, 3시간 뒤 8개예요.
 
 하루(24시간)가 지나면 몇 개일까요? 아래 막대를 보세요. 다음 막대는 앞 막대 **두 개를 이어 붙인** 것이에요. 항의 개수를 늘리면 막대가 어떻게 자라는지 보세요.`,
-    widget: { widget: "H2SeqGrowthBars", params: { a: 1, r: 2, n: 4, lock: ["a", "r"] } },
+    widget: { widget: "H2SeqGrowthBars", params: { a: 1, r: 2, n: 4, lock: ["a", "r"], showFormula: false } },
   },
 
   steps: [
@@ -30,7 +30,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "H2SeqGrowthBars",
-          params: { a: 1, r: 2, n: 5, rOptions: [2, 3], lock: ["a"] },
+          params: { a: 1, r: 2, n: 5, rOptions: [2, 3], lock: ["a"], showFormula: false },
           caption: "공비를 2와 3으로 바꿔 보세요. 각 막대 안의 금은 무엇을 뜻하나요? 다음 막대는 앞 막대 몇 개인가요?",
         },
         {
@@ -130,7 +130,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "공비 $r > 1$이면 점점 커지고, $0 < r < 1$이면 점점 작아지고, $r < 0$이면 부호가 번갈아 바뀌어요. 일반항 $a_n = ar^{n-1}$은 어느 경우에나 같아요.",
+          md: "첫째항이 양수일 때, 공비 $r > 1$이면 점점 커지고, $0 < r < 1$이면 점점 작아지고, $r < 0$이면 부호가 번갈아 바뀌어요. 일반항 $a_n = ar^{n-1}$은 어느 경우에나 같아요.",
         },
       ],
     },
@@ -198,7 +198,7 @@ $2S$에서 $S$를 빼면 가운데는 다 지워지고 **양 끝만** 남아요:
         {
           type: "callout",
           tone: "warn",
-          md: "공비가 1이면 $r - 1 = 0$이라 나눌 수 없어요. 이때는 모든 항이 $a$이니 $S_n = na$예요. 공비가 1보다 작으면 $S_n = \\dfrac{a(1 - r^n)}{1 - r}$로 쓰면 분자·분모가 양수라 계산이 편해요(같은 식이에요).",
+          md: "공비가 1이면 $r - 1 = 0$이라 나눌 수 없어요. 이때는 모든 항이 $a$이니 $S_n = na$예요. 공비가 $0 < r < 1$이면 $S_n = \\dfrac{a(1 - r^n)}{1 - r}$로 쓰면 괄호 안이 양수라 계산이 편해요(분자·분모에 $-1$을 곱한 같은 식이에요).",
         },
       ],
     },

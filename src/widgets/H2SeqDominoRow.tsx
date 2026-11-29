@@ -111,7 +111,7 @@ export default function H2SeqDominoRow({ params, onState }: WidgetProps<H2SeqDom
     if (k < count) x += linkOk(k) ? NEAR : FAR;
   }
   const vbW = x + 30;
-  const vbH = BASE + 56;
+  const vbH = BASE + 64;
   const label = (k: number) => (p.labelP ? `P(${k})` : `${k}`);
   const firstStanding = !isFallen(1);
 
@@ -170,8 +170,8 @@ export default function H2SeqDominoRow({ params, onState }: WidgetProps<H2SeqDom
                 onKeyDown={press(() => toggleGap(k))}
                 className={`outline-none ${lock ? "" : "cursor-pointer"} [&:focus-visible>rect]:stroke-brand`}
               >
-                <rect x={mid - 14} y={BASE + 18} width={28} height={34} rx={6} className={ok ? "fill-strand-geometry-soft" : "fill-bad-soft"} stroke="transparent" strokeWidth={2} />
-                <text x={mid} y={BASE + 40} textAnchor="middle" className={`text-[13px] font-bold ${ok ? "fill-strand-geometry" : "fill-bad"}`}>
+                <rect x={mid - 14} y={BASE + 20} width={28} height={42} rx={6} className={ok ? "fill-strand-geometry-soft" : "fill-bad-soft"} stroke="transparent" strokeWidth={2} />
+                <text x={mid} y={BASE + 46} textAnchor="middle" className={`text-[13px] font-bold ${ok ? "fill-strand-geometry" : "fill-bad"}`}>
                   {ok ? "⇔" : "✕"}
                 </text>
               </g>

@@ -10,6 +10,7 @@
  * - a(첫째항, 기본 1), aMin/aMax(1..5), r(공비, 기본 2), rOptions(기본 [2, 3]), n(항의 개수, 기본 5), nMax(8)
  * - lock: true 또는 ["a","r","n"] 중 일부
  * - sum: 합 구하기 칸(S·rS 두 줄)을 보일지(기본 false)
+ * - showFormula: 일반항 식(거듭제곱)을 보일지(기본 true). 일반항을 배우기 전에는 false
  *
  * onState: { a, r, n, terms, last, sum, cancel }
  */
@@ -34,6 +35,7 @@ export type H2SeqGrowthParams = {
   nMax?: number;
   lock?: boolean | string[];
   sum?: boolean;
+  showFormula?: boolean;
 };
 
 export interface H2SeqGrowthState {
@@ -67,6 +69,7 @@ export default function H2SeqGrowthBars({ params, onState }: WidgetProps<H2SeqGr
     nMax: 8,
     lock: false as boolean | string[],
     sum: false,
+    showFormula: true,
   });
   const opts = p.rOptions.includes(p.r) ? p.rOptions : [p.r, ...p.rOptions];
   const aLo = Math.min(p.aMin, Math.round(p.a));
@@ -85,7 +88,7 @@ export default function H2SeqGrowthBars({ params, onState }: WidgetProps<H2SeqGr
   const lo = Math.min(0, ...terms);
   const hi = Math.max(0, ...terms);
   const span = Math.max(hi - lo, 1e-6);
-  const yMin = lo - span * 0.06;
+  const yMin = lo - span * (lo < 0 ? 0.16 : 0.06); // 음수 막대 아래 값 글자가 aₖ 이름표와 겹치지 않게
   const yMax = hi + span * 0.14;
   const cols = Math.max(n, 4);
   const w = 0.62;
@@ -95,25 +98,38 @@ export default function H2SeqGrowthBars({ params, onState }: WidgetProps<H2SeqGr
       hint={p.sum ? "S 줄과 rS 줄에서 같은 수가 위아래로 놓였는지 보세요" : "다음 막대는 앞 막대를 공비만큼 이어 붙인 거예요"}
       readout={
         <>
-          <Readout label="일반항" tone="algebra">
-            <span className="inline-flex flex-wrap items-baseline gap-x-1">
-              <Tex>{"a_n ="}</Tex>
-              <b className={A}>{f(a)}</b>
-              <span className="text-ink-soft">×</span>
-              <b className={R}>{fp(r)}</b>
-              <Tex>{"^{\\,n-1}"}</Tex>
-            </span>
-          </Readout>
+          {p.showFormula && (
+            <Readout label="일반항" tone="algebra">
+              <span className="inline-flex flex-wrap items-baseline gap-x-1">
+                <Tex>{"a_n ="}</Tex>
+                <b className={A}>{f(a)}</b>
+                <span className="text-ink-soft">×</span>
+                <span className="inline-flex items-baseline">
+                  <b className={R}>{fp(r)}</b>
+                  <Tex>{"^{n-1}"}</Tex>
+                </span>
+              </span>
+            </Readout>
+          )}
           <Readout label={`제${n}항`} tone="brand" emphasis>
-            <span className="inline-flex flex-wrap items-baseline gap-x-1">
-              <Tex>{`a_{${n}} =`}</Tex>
-              <b className={A}>{f(a)}</b>
-              <span className="text-ink-soft">×</span>
-              <b className={R}>{fp(r)}</b>
-              <Tex>{`^{${n - 1}}`}</Tex>
-              <span className="text-ink-soft">=</span>
-              <b>{f(last)}</b>
-            </span>
+            {p.showFormula ? (
+              <span className="inline-flex flex-wrap items-baseline gap-x-1">
+                <Tex>{`a_{${n}} =`}</Tex>
+                <b className={A}>{f(a)}</b>
+                <span className="text-ink-soft">×</span>
+                <span className="inline-flex items-baseline">
+                  <b className={R}>{fp(r)}</b>
+                  <Tex>{`^{${n - 1}}`}</Tex>
+                </span>
+                <span className="text-ink-soft">=</span>
+                <b>{f(last)}</b>
+              </span>
+            ) : (
+              <span className="inline-flex flex-wrap items-baseline gap-x-1">
+                <Tex>{`a_{${n}} =`}</Tex>
+                <b>{f(last)}</b>
+              </span>
+            )}
           </Readout>
           {p.sum && (
             <Readout label="합" tone="function">
