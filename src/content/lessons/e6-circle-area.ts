@@ -2,6 +2,8 @@
  * 원의 넓이(초6 원의 넓이 단원).
  * 마름모·정사각형·모눈으로 어림한 뒤(CircleAreaGrid), 원을 부채꼴로 잘라 엇갈려 붙여(CircleSectorRearranger)
  * 반지름 × 반지름 × 원주율을 스스로 끌어낸다. 원주율은 3.14로 쓴다(π 기호는 중1부터).
+ * 레슨 내내 한 그림: "원 = 피자, 조각을 엇갈려 붙이면 직사각형". 색: 위 반원 호 = 초록, 아래 반원 호 = 파랑(가로),
+ * 반지름(세로) = 주황.
  */
 import type { Lesson } from "@/content/types";
 import type { CircleSectorRearrangerState } from "@/widgets/CircleSectorRearranger";
@@ -128,20 +130,17 @@ const lesson: Lesson = {
       title: "가로는 원주의 반, 세로는 반지름",
       blocks: [
         {
-          type: "text",
-          md: "붙여 만든 직사각형을 살펴봐요. 아래 변은 파란 호, 곧 원주의 절반이에요. 위 변도 초록 호, 원주의 나머지 절반이에요. 세로는 부채꼴의 곧은 변, 곧 **반지름**이에요.",
-        },
-        {
           type: "widget",
           widget: "CircleSectorRearranger",
           params: { pieces: 32, radius: 3, spread: 1 },
-          caption: "반지름을 바꿔 보세요. 가로와 세로는 어떻게 바뀌나요?",
+          caption: "'원으로 되돌리기'와 '잘라 붙이기'를 번갈아 눌러 보세요. 파란 호와 주황 선은 원의 어디에서 왔나요?",
         },
         {
-          type: "math",
-          tex: "\\begin{gathered} (\\text{원의 넓이}) = (\\text{원주}) \\times \\frac{1}{2} \\times (\\text{반지름}) \\\\ = (\\text{반지름}) \\times (\\text{원주율}) \\times (\\text{반지름}) \\end{gathered}",
+          type: "text",
+          md: "붙여 만든 직사각형을 살펴봐요.\n\n- **가로**(아래 변): 파란 호들이 모인 것, 곧 원주의 반이에요. 위 변의 초록 호들이 나머지 반이에요.\n- **세로**(주황 선): 부채꼴의 곧은 변, 곧 **반지름**이에요.\n\n원주는 (반지름) × 2 × (원주율)이니, 그 반인 가로는 (반지름) × (원주율)이에요.",
         },
-        { type: "math", tex: "\\begin{gathered} (\\text{원의 넓이}) \\\\ = (\\text{반지름}) \\times (\\text{반지름}) \\times (\\text{원주율}) \\end{gathered}" },
+        { type: "math", tex: "\\begin{gathered} (\\text{가로}) = (\\text{원주}) \\div 2 \\\\ = (\\text{반지름}) \\times (\\text{원주율}) \\end{gathered}" },
+        { type: "math", tex: "\\begin{gathered} (\\text{원의 넓이}) = (\\text{가로}) \\times (\\text{세로}) \\\\ = (\\text{반지름}) \\times (\\text{원주율}) \\times (\\text{반지름}) \\end{gathered}" },
         {
           type: "check",
           question: {
@@ -156,7 +155,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "(원의 넓이) = (반지름) × (반지름) × (원주율)\n잘라 붙인 직사각형의 가로 = 원주의 $\\frac{1}{2}$ = (반지름) × (원주율), 세로 = (반지름)이기 때문이에요.",
+          md: "곱하는 순서를 바꿔 이렇게 기억해요.\n**(원의 넓이) = (반지름) × (반지름) × (원주율)**\n잘라 붙인 직사각형의 가로(파란 호) = (반지름) × (원주율), 세로(주황 선) = (반지름)이기 때문이에요.",
         },
       ],
     },
@@ -207,6 +206,28 @@ const lesson: Lesson = {
   ],
 
   whys: [
+    {
+      id: "why-use-area",
+      question: "원의 넓이는 어디에 써요?",
+      answer: [
+        {
+          type: "text",
+          md: "둥근 것의 크기를 견줄 때 써요. 피자나 케이크가 얼마나 큰지, 둥근 화단에 잔디를 얼마나 깔아야 하는지, 둥근 식탁보에 천이 얼마나 드는지 알 수 있어요. 지름만 보고 견주면 속기 쉬워서 넓이로 견줘야 해요.",
+        },
+      ],
+      children: [
+        {
+          id: "why-use-later",
+          question: "다음에는 어디에 또 나와요?",
+          answer: [
+            {
+              type: "text",
+              md: "곧 배울 **원기둥**은 밑면이 원이에요. 원기둥을 펼치면 원 두 개와 직사각형이 나오고, 그 직사각형의 가로가 바로 원주예요. 중학교에 가면 캔이나 둥근 물통에 물이 얼마나 들어가는지도 원의 넓이로 구해요.",
+            },
+          ],
+        },
+      ],
+    },
     {
       id: "why-r-twice",
       question: "왜 반지름을 두 번 곱해요?",
