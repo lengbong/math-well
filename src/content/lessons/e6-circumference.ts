@@ -36,17 +36,17 @@ const lesson: Lesson = {
           type: "widget",
           widget: "CircleRoller",
           params: { diameter: 1.5, rulers: false, showRatio: false },
-          caption: "지름을 바꿔 가며 한 바퀴씩 굴려 보세요. 지름이 커지면 원주는 어떻게 되나요?",
+          caption: "지름을 바꿔 가며 한 바퀴씩 굴려 보세요. 지름이 커지면 바닥에 펴진 파란 선은 어떻게 되나요?",
         },
         {
           type: "check",
           question: {
             kind: "choice",
-            prompt: "지름이 길어지면 원주는 어떻게 될까요?",
+            prompt: "지름이 길어지면 바닥에 펴진 파란 선, 곧 바퀴의 둘레는 어떻게 될까요?",
             choices: ["길어져요", "짧아져요", "그대로예요", "지름과 상관없어요"],
             answer: 0,
             hints: ["지름이 1 cm일 때와 3 cm일 때 한 바퀴 굴린 거리를 비교해 봐요."],
-            explain: "큰 바퀴일수록 한 바퀴에 더 멀리 가요. 지름이 길수록 원주도 길어요.",
+            explain: "큰 바퀴일수록 한 바퀴에 더 멀리 가요. 지름이 길수록 바퀴의 둘레도 길어요.",
           },
         },
         {

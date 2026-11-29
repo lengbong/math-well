@@ -72,7 +72,7 @@ const lesson: Lesson = {
         },
         {
           type: "math",
-          tex: "\\begin{gathered} (\\text{겉넓이}) \\\\ = (\\text{가로} \\times \\text{세로} + \\text{세로} \\times \\text{높이} \\\\ + \\text{가로} \\times \\text{높이}) \\times 2 \\end{gathered}",
+          tex: "\\begin{gathered} (\\text{겉넓이}) \\\\ = (\\text{가로} \\times \\text{세로} + \\text{가로} \\times \\text{높이} \\\\ + \\text{세로} \\times \\text{높이}) \\times 2 \\end{gathered}",
         },
         {
           type: "check",
@@ -81,8 +81,8 @@ const lesson: Lesson = {
             prompt: "가로 5 cm, 세로 3 cm, 높이 2 cm인 직육면체의 겉넓이는 몇 cm²일까요?",
             answer: 62,
             unit: "cm²",
-            hints: ["한 꼭짓점에서 만나는 세 면의 넓이를 먼저 구해요: $5 \\times 3$, $3 \\times 2$, $5 \\times 2$.", "세 넓이의 합에 2를 곱해요."],
-            explain: "$5 \\times 3 = 15$, $3 \\times 2 = 6$, $5 \\times 2 = 10$. 세 면의 합은 31이고, 짝이 하나씩 더 있으니 $31 \\times 2 = 62$(cm²)예요.",
+            hints: ["파랑·초록·주황 세 면의 넓이를 먼저 구해요: $5 \\times 3$, $5 \\times 2$, $3 \\times 2$.", "세 넓이의 합에 2를 곱해요."],
+            explain: "파란 면 $5 \\times 3 = 15$, 초록 면 $5 \\times 2 = 10$, 주황 면 $3 \\times 2 = 6$. 세 면의 합은 31이고, 짝이 하나씩 더 있으니 $31 \\times 2 = 62$(cm²)예요.",
           },
         },
         {

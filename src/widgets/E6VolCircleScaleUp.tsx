@@ -84,21 +84,21 @@ function CubePanel({ k }: { k: number }) {
     lines.push({ x1: ox + S, y1: oy + i * c, x2: ox + S + dx, y2: oy + i * c + dy });
     lines.push({ x1: ox + S + t * dx, y1: oy + t * dy, x2: ox + S + t * dx, y2: oy + S + t * dy });
   }
-  // 맨 앞 아래 왼쪽의 작은 정육면체 하나
-  const ux = ox, uy = oy + S - c, ex = dx / k, ey = dy / k;
+  // 맨 앞 위 오른쪽 모서리의 작은 정육면체 하나(앞·위·오른쪽 세 면이 다 보인다)
+  const ex = dx / k, ey = dy / k;
+  const ux = ox + S - c;
+  const uFront: [number, number][] = [[ux, oy], [ox + S, oy], [ox + S, oy + c], [ux, oy + c]];
+  const uTop: [number, number][] = [[ux, oy], [ox + S, oy], [ox + S + ex, oy + ey], [ux + ex, oy + ey]];
+  const uRight: [number, number][] = [[ox + S, oy], [ox + S + ex, oy + ey], [ox + S + ex, oy + c + ey], [ox + S, oy + c]];
   return (
     <svg viewBox="0 0 200 190" width="100%" role="img" aria-label={`정육면체를 가로, 세로, 높이 모두 ${k}칸으로 나눈 그림`} className="block">
       <rect x={ox} y={oy} width={S} height={S} className={CUBE.fillSoft} />
       <polygon points={pts(top)} className={CUBE.fillSoft} />
       <polygon points={pts(right)} className={CUBE.fillSoft} />
       <polygon points={pts(right)} className="fill-ink" opacity={0.06} />
-      <rect x={ux} y={uy} width={c} height={c} className={CUBE.fill} opacity={0.5} />
-      {k === 1 && (
-        <>
-          <polygon points={pts(top)} className={CUBE.fill} opacity={0.35} />
-          <polygon points={pts(right)} className={CUBE.fill} opacity={0.45} />
-        </>
-      )}
+      <polygon points={pts(uFront)} className={CUBE.fill} opacity={0.5} />
+      <polygon points={pts(uTop)} className={CUBE.fill} opacity={0.35} />
+      <polygon points={pts(uRight)} className={CUBE.fill} opacity={0.65} />
       <g className={CUBE.stroke} strokeWidth={0.9}>
         {lines.map((l, i) => (
           <line key={i} {...l} />
@@ -109,7 +109,6 @@ function CubePanel({ k }: { k: number }) {
         <polygon points={pts(top)} />
         <polygon points={pts(right)} />
       </g>
-      {k > 1 && <polyline points={pts([[ux, uy], [ux + ex, uy + ey], [ux + c + ex, uy + ey]])} fill="none" className={CUBE.stroke} strokeWidth={1.6} />}
     </svg>
   );
 }
