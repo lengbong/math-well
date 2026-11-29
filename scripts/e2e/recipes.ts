@@ -1149,3 +1149,48 @@ Object.assign(RECIPES, {
   "h1-point-line-distance c:find-foot": h1LineToFoot,
   "h1-point-line-distance c:distance-three": (c) => moveXY(c, c.slider("점 P"), 5, 0),
 } satisfies Record<string, Recipe>);
+
+/* ───────── 고1: 다항식(h1-polynomial-operations, h1-remainder-theorem, h1-factor-higher) ───────── */
+
+/** 세로셈 판: 남은 식의 맨 앞 계수 ÷ 나누는 식의 맨 앞 계수를 몫에 쓰고 내려 쓰기를 끝까지 */
+async function polyLongDivide(c: Ctx) {
+  await c.until(
+    (s) => s.done,
+    async () => {
+      const s = await c.state();
+      const need = s.current[0] / s.divisor[0];
+      if (s.trial !== need) await stepTo(c, "몫에 쓸 계수", (st) => st.trial, need);
+      await c.waitState((st) => st.lead === 0);
+      await c.click("내려 쓰기");
+    },
+    8,
+  );
+}
+/** 인수 벗겨 내기: 작은 수부터 넣어 보다가 값이 0이 되면 묶어 내기를 끝까지 */
+async function polyPeel(c: Ctx) {
+  await c.until(
+    (s) => s.done,
+    async () => {
+      for (const x of [1, -1, 2, -2, 3, -3, 4, -4, 6, -6]) {
+        await c.card.getByRole("button", { name: new RegExp(`^x에 ${String(x).replace("-", "−")} 넣기`) }).click();
+        const s = await c.waitState((st) => st.a === x);
+        if (s.value === 0) break;
+      }
+      await c.click(/묶어 내기/);
+    },
+    6,
+  );
+}
+
+Object.assign(RECIPES, {
+  "h1-polynomial-operations c:divide-linear": polyLongDivide,
+  "h1-polynomial-operations c:divide-quadratic": polyLongDivide,
+  "h1-remainder-theorem c:make-identity": async (c) => {
+    await stepTo(c, "a의 값", (s) => s.values[0], 3);
+    await stepTo(c, "b의 값", (s) => s.values[1], 2);
+  },
+  "h1-remainder-theorem c:find-k": (c) => stepTo(c, "k의 값", (s) => s.k, 2),
+  "h1-factor-higher c:peel-cubic": polyPeel,
+  "h1-factor-higher c:k-for-factor": (c) => stepTo(c, "k의 값", (s) => s.k, -1),
+  "h1-factor-higher c:peel-quartic": polyPeel,
+} satisfies Record<string, Recipe>);
