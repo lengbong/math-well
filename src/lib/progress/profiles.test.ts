@@ -377,7 +377,8 @@ describe("손상된 저장소", () => {
       JSON.stringify({ v: 1, lastId: "gone", profiles: [null, 3, { id: 7, name: "숫자 id" }, { id: "x" }, good] }),
     );
     const page = await open();
-    expect(page.useProfiles.getState().profiles).toEqual([good]);
+    // 예전 프로필에는 학년을 정한 학년도(gradeYear)가 없어서, 읽을 때 올해 학년도로 채운다
+    expect(page.useProfiles.getState().profiles).toEqual([{ ...good, gradeYear: 2026 }]);
     expect(page.useProfiles.getState().lastId).not.toBe("gone");
     // 한 명만 남았으니 그 아이로 시작한다
     expect(page.useProfiles.getState().phase).toBe("ready");

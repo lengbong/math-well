@@ -5,8 +5,9 @@
  *
  * 비 a : b 에서 오른쪽(b)이 기준량, 왼쪽(a)이 비교하는 양이다. 비율 = a ÷ b.
  */
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
+import { useReportState, josa } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "비율 섞기",
@@ -107,13 +108,7 @@ export default function RatioMixer({ params, onState }: WidgetProps<RatioMixerPa
   }, [a, b, ca, cb]);
 
   // 부모가 매번 새 함수를 넘겨도 상태가 바뀔 때만 알린다
-  const report = useRef(onState);
-  useEffect(() => {
-    report.current = onState;
-  });
-  useEffect(() => {
-    report.current?.(state);
-  }, [state]);
+  useReportState(onState, state);
 
   const percentText = round(state.percent, 1) === state.percent ? `${state.percent}%` : `약 ${round(state.percent, 1)}%`;
   const vsCompare =
@@ -228,7 +223,7 @@ function Scene({
   const glassX = cmp ? 196 : 236;
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[30rem]" role="img" aria-label={`${la} ${a}, ${lb} ${b}을 섞은 잔`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[30rem]" role="img" aria-label={`${la} ${a}, ${lb} ${josa(b, "을/를")} 섞은 잔`}>
       <CupRow y={20} label={la} n={a} max={max} perRow={perRow} kind="juice" onPick={setA} />
       <CupRow y={20 + rowH + 22} label={lb} n={b} max={max} perRow={perRow} kind="water" onPick={setB} />
 

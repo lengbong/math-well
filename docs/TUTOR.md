@@ -1,9 +1,13 @@
 # AI 튜터
 
-> **GitHub Pages로 옮기면서 바뀐 점 (2026-11)**
-> GitHub Pages는 정적 파일만 올리므로 서버 경로 `src/app/api/tutor/route.ts`를 지웠다(git 기록에 남아 있다).
-> 패널은 이제 빌드 때 받은 `NEXT_PUBLIC_TUTOR_URL`로 아래 API와 같은 형식의 요청을 보낸다. 주소가 없으면 `no_key`로 처리한다.
-> 키를 어디에 둘지(브라우저에 직접 넣기 / 키를 숨기는 중계 서버)는 아직 정하지 않았다. 아래 내용은 원래 서버 경로 기준이다.
+> **지금 방식 (GitHub Pages, 서버 없음)**
+> - 부모님이 **내 기록 → AI 튜터 설정**에 Anthropic API 키를 넣으면, 키는 그 컴퓨터 브라우저의 localStorage(`mathwell:tutor-settings`)에만 저장되고 브라우저가 Anthropic API를 바로 부른다(`src/lib/tutor/direct.ts`, SDK `dangerouslyAllowBrowser`). 같은 컴퓨터의 모든 프로필이 함께 쓴다.
+> - 모델: 기본 `claude-opus-5-5`, 설정에서 Sonnet 5.5 / Haiku 5.5로 바꿀 수 있다. effort `low`, max_tokens 6000, 자동 캐시. Opus·Sonnet은 거절 시 서버 쪽 대체(`server-side-fallback-2026-07-01`, `fallbacks: "default"`), Haiku 5.5는 대체가 없어 거절을 그대로 안내한다.
+> - "연결 확인"은 답을 만들지 않는 모델 조회(`models.retrieve`)라 비용이 없다.
+> - 키가 없으면 패널이 묻기 전부터 "아직 연결되지 않았어요"와 설정 링크를 보여 준다.
+> - 대안: 빌드 때 `NEXT_PUBLIC_TUTOR_URL`(키를 숨긴 중계 서버)을 주면 키가 없는 컴퓨터는 그 주소로 묻는다. 형식은 아래 API 절과 같다.
+> - 한계: 키가 브라우저에 있으므로, 그 컴퓨터를 쓰는 사람은 개발자 도구로 키를 볼 수 있다. 결제 한도가 낮은 전용 키와 콘솔의 월 사용 한도를 권한다.
+> - 아래 "API" 절은 원래 서버 경로(지금은 지움, git 기록에 있음) 기준이다.
 
 아이가 준비된 설명("왜?" 나무, 뿌리 개념)으로 풀리지 않는 궁금증을 Claude에게 묻는 곳이다.
 설계 원칙은 `DESIGN.md` 4·6장. 이 문서는 동작, 설정, 비용, 한계를 적는다.

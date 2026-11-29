@@ -297,8 +297,28 @@ export function useOrbit(init: View3, opts: { pitchMin?: number; pitchMax?: numb
       e.preventDefault();
     },
   };
-  return { view, setView, rotate, bind, dragging };
+  /**
+   * 누를 수 있는 조각(data-tap)에 붙이는 props. 마우스 누르기와 똑같이 키보드로도 누를 수 있게
+   * Tab으로 들어가 Enter/Space로 누른다(화살표는 그대로 위로 올라가 입체를 돌린다).
+   * 이벤트를 멈추지(stopPropagation) 않는다: 퍼즐 엔진이 바깥에서 '만짐'을 듣는다.
+   */
+  const tap = (key: string, label: string, pressed?: boolean) => ({
+    "data-tap": key,
+    role: "button" as const,
+    tabIndex: opts.disabled ? -1 : 0,
+    "aria-label": label,
+    "aria-pressed": pressed,
+    onKeyDown: (e: KeyboardEvent<SVGElement>) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      if (!opts.disabled) tapRef.current?.(key);
+    },
+  });
+  return { view, setView, rotate, bind, dragging, tap };
 }
+
+/** 키보드로 고른 조각을 보이게 하는 CSS(그 조각 안의 .mw-tap-ring 을 드러낸다). 위젯마다 한 번 넣는다. */
+export const TAP_RING_CSS = `[data-tap]:focus{outline:none}[data-tap]:focus-visible .mw-tap-ring{opacity:1}`;
 
 /** 돌리기 버튼 한 쌍(키보드·스위치 사용자용) */
 export function RotateButtons({ rotate }: { rotate: (dy: number, dp: number) => void }) {
@@ -585,13 +605,14 @@ export default function PrismPyramidViewer({ params, onState }: WidgetProps<Reco
       const pts = f.v.map((i) => SP[i]);
       const tapF = effMode === "count" && target === "f";
       content.push(
-        <polygon
-          key={`f${k}`}
-          points={ptsAttr(pts)}
-          className={`${fill.cls} ${tapF ? "cursor-pointer" : ""}`}
-          fillOpacity={fill.op}
-          data-tap={tapF ? `f:${k}` : undefined}
-        />,
+        tapF ? (
+          <g key={`f${k}`} {...orbit.tap(`f:${k}`, `면 ${k + 1}`, mk.f.includes(k))} className="cursor-pointer">
+            <polygon points={ptsAttr(pts)} className={fill.cls} fillOpacity={fill.op} />
+            <polygon points={ptsAttr(pts)} className="mw-tap-ring fill-none stroke-brand opacity-0" strokeWidth={4} strokeLinejoin="round" />
+          </g>
+        ) : (
+          <polygon key={`f${k}`} points={ptsAttr(pts)} className={fill.cls} fillOpacity={fill.op} />
+        ),
       );
     });
     const vis = edges.map((ed) => ed.faces.some((k) => front[k]));
@@ -631,7 +652,8 @@ export default function PrismPyramidViewer({ params, onState }: WidgetProps<Reco
           b = SP[ed.b];
         const on = mk.e.includes(ed.key);
         content.push(
-          <g key={`te${ed.key}`} data-tap={`e:${ed.key}`} className="cursor-pointer">
+          <g key={`te${ed.key}`} {...orbit.tap(`e:${ed.key}`, `모서리 ${ed.a + 1}-${ed.b + 1}`, on)} className="cursor-pointer">
+            <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} className="mw-tap-ring stroke-brand opacity-0" strokeWidth={10} strokeLinecap="round" />
             {on && <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} className="stroke-gold" strokeWidth={5} strokeLinecap="round" />}
             <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="transparent" strokeWidth={22} strokeLinecap="round" />
           </g>,
@@ -645,8 +667,9 @@ export default function PrismPyramidViewer({ params, onState }: WidgetProps<Reco
         const on = effMode === "count" && target === "v" && mk.v.includes(i);
         const tapV = effMode === "count" && target === "v";
         content.push(
-          <g key={`v${i}`} data-tap={tapV ? `v:${i}` : undefined} className={tapV ? "cursor-pointer" : undefined}>
+          <g key={`v${i}`} {...(tapV ? orbit.tap(`v:${i}`, `꼭짓점 ${i + 1}${visible ? "" : "(보이지 않는 쪽)"}`, on) : {})} className={tapV ? "cursor-pointer" : undefined}>
             {tapV && <circle cx={q[0]} cy={q[1]} r={20} fill="transparent" />}
+            {tapV && <circle cx={q[0]} cy={q[1]} r={12} className="mw-tap-ring fill-none stroke-brand opacity-0" strokeWidth={3} />}
             {on ? (
               <circle cx={q[0]} cy={q[1]} r={7} className="fill-gold stroke-surface" strokeWidth={2} />
             ) : (
@@ -816,12 +839,15 @@ export default function PrismPyramidViewer({ params, onState }: WidgetProps<Reco
       }
     >
       <div ref={wrapRef} className="w-full">
+        <style href="mw-tap-ring" precedence="default">
+          {TAP_RING_CSS}
+        </style>
         <svg
           width="100%"
           height={H}
           viewBox={`0 0 ${W} ${H}`}
-          role="img"
-          aria-label={`${desc} 화살표 키로 돌릴 수 있어요.`}
+          role={effMode === "count" ? "group" : "img"}
+          aria-label={`${desc} 화살표 키로 돌릴 수 있어요.${effMode === "count" ? " Tab으로 하나씩 골라 Enter로 표시해요." : ""}`}
           tabIndex={0}
           className={`block select-none focus:outline-hidden focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-brand rounded-xl ${orbit.dragging ? "cursor-grabbing" : "cursor-grab"}`}
           style={{ touchAction: "none" }}

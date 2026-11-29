@@ -136,9 +136,29 @@ export function useAnimation({ onFrame, autoPlay = false, speed: speed0 = 1, dur
  * - 처음 그려질 때 한 번 부른다(퍼즐이 초기 상태도 판정할 수 있게).
  * - 넘기는 값은 JSON으로 한 번 왕복한 복사본이다(직렬화 가능 보장, 부모가 고쳐도 위젯에 영향 없음).
  */
+/**
+ * 자동 점검(scripts/e2e/puzzles.ts)용 엿보기. 점검 스크립트가 `window.__mwProbe`를 심었을 때만
+ * 보고된 상태를 그쪽에도 건넨다. 평소에는 아무 일도 하지 않는다.
+ */
+export function probe(json: string) {
+  if (typeof window === "undefined") return;
+  const p = (window as unknown as { __mwProbe?: (s: unknown) => void }).__mwProbe;
+  if (typeof p === "function") {
+    try {
+      p(JSON.parse(json));
+    } catch {
+      /* 점검용이라 무시 */
+    }
+  }
+}
+
 export function useReportState<S>(onState: ((s: S) => void) | undefined, state: S): void {
   const key = JSON.stringify(state);
-  const emit = useEffectEvent((k: string) => onState?.(JSON.parse(k) as S));
+  const emit = useEffectEvent((k: string) => {
+    if (!onState) return;
+    onState(JSON.parse(k) as S);
+    probe(k);
+  });
   useEffect(() => {
     if (key !== undefined) emit(key);
   }, [key]);

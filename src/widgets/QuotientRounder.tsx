@@ -21,6 +21,7 @@ import {
   useReportState,
   withDefaults,
   useStage,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -231,7 +232,7 @@ function Magnifier({ exact, place, intPart, digits, rounded }: { exact: number; 
       <p className="px-2 pt-1 text-xs text-ink-faint">
         돋보기: 몫은 {gwaWa(fmtNum(lo, { digits: place, fixed: true }))} {fmtNum(hi, { digits: place, fixed: true })} 사이에 있어요
       </p>
-      <NumberLine min={lo} max={hi} step={unit} subdivisions={10} labels={(v) => fmtNum(v, { digits: place, fixed: true })} above={56} label={`${lo}와 ${hi} 사이를 확대한 수직선`}>
+      <NumberLine min={lo} max={hi} step={unit} subdivisions={10} labels={(v) => fmtNum(v, { digits: place, fixed: true })} above={56} label={`${josa(lo, "과/와")} ${hi} 사이를 확대한 수직선`}>
         <Midpoint x={(lo + hi) / 2} />
         <Point x={Math.min(Math.max(exact, lo), hi)} y={0} tone="number" />
         <Label x={Math.min(Math.max(exact, lo), hi)} y={12} place="n">

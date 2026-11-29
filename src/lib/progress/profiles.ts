@@ -9,16 +9,42 @@
  * - 프로필 기능 전에 쌓인 기록(`mathwell:progress`, `mathwell:tutor:<개념 id>`)은 처음 만든 프로필이 물려받는다.
  */
 import { create } from "zustand";
+import { GRADES } from "@/content/curriculum";
 import type { GradeId } from "@/content/types";
 import { emptyProgress, useProgress } from "./store";
 
 export type ProfileColor = "brand" | "number" | "algebra" | "function" | "geometry" | "data";
 export const PROFILE_COLORS: ProfileColor[] = ["brand", "function", "geometry", "algebra", "data", "number"];
 
+/* ───────── 학년: 초5도 고를 수 있고, 3월마다 저절로 올라간다 ───────── */
+
+/** 프로필 학년. 콘텐츠는 초6부터지만, 초5는 초6 단원 앞의 "기초 다지기"(초5 내용)부터 시작한다. */
+export type ProfileGrade = "e5" | GradeId;
+export const PROFILE_GRADES: { id: ProfileGrade; short: string; label: string }[] = [
+  { id: "e5", short: "초5", label: "초등 5학년" },
+  ...GRADES.map((g) => ({ id: g.id, short: g.short, label: g.label })),
+];
+const gradeIdx = (g: ProfileGrade) => Math.max(0, PROFILE_GRADES.findIndex((x) => x.id === g));
+export const gradeInfo = (g: ProfileGrade) => PROFILE_GRADES[gradeIdx(g)];
+
+/** 학년도: 3월에 시작한다(1~2월은 앞 해 학년도). */
+export const schoolYear = (d = new Date()) => (d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1);
+
+/** 오늘 기준 학년: 정해 둔 학년에서 학년도가 바뀐 만큼 올린다(고3에서 멈춘다). */
+export function currentGrade(p: Pick<Profile, "grade" | "gradeYear">): ProfileGrade {
+  const i = gradeIdx(p.grade) + Math.max(0, schoolYear() - p.gradeYear);
+  return PROFILE_GRADES[Math.min(i, PROFILE_GRADES.length - 1)].id;
+}
+
+/** 추천·시작점에 쓸 콘텐츠 학년(초5 → 초6의 기초 다지기부터) */
+export const contentGrade = (g: ProfileGrade): GradeId => (g === "e5" ? "e6" : g);
+
 export interface Profile {
   id: string;
   name: string;
-  grade: GradeId;
+  /** gradeYear 학년도에 정한 학년. 지금 학년은 currentGrade()로 구한다. */
+  grade: ProfileGrade;
+  gradeYear: number;
   color: ProfileColor;
   createdAt: string;
 }
@@ -55,7 +81,7 @@ interface State {
   switchTo: (id: string) => void;
   /** 고르기 화면으로 돌아가기 */
   requestPick: () => void;
-  add: (input: { name: string; grade: GradeId; color: ProfileColor }) => Promise<Profile>;
+  add: (input: { name: string; grade: ProfileGrade; color: ProfileColor }) => Promise<Profile>;
   update: (id: string, patch: Partial<Pick<Profile, "name" | "grade" | "color">>) => void;
   remove: (id: string) => void;
 }
@@ -120,7 +146,9 @@ function readStored(): Stored {
   try {
     const d = JSON.parse(ls.get(PROFILES_KEY) ?? "null") as Stored | null;
     if (d?.v === 1 && Array.isArray(d.profiles)) {
-      const profiles = d.profiles.filter((p) => p && typeof p.id === "string" && typeof p.name === "string");
+      const profiles = d.profiles
+        .filter((p) => p && typeof p.id === "string" && typeof p.name === "string")
+        .map((p) => ({ ...p, gradeYear: Number.isFinite(p.gradeYear) ? p.gradeYear : schoolYear() }));
       return { v: 1, profiles, lastId: profiles.some((p) => p.id === d.lastId) ? d.lastId : null };
     }
   } catch {
@@ -217,6 +245,7 @@ export const useProfiles = create<State>()((set, get) => ({
       id: newId(),
       name: name.trim().slice(0, NAME_MAX) || "이름 없음",
       grade,
+      gradeYear: schoolYear(),
       color,
       createdAt: new Date().toISOString(),
     };
@@ -231,7 +260,7 @@ export const useProfiles = create<State>()((set, get) => ({
   update: (id, patch) => {
     const profiles = get().profiles.map((p) =>
       p.id === id
-        ? { ...p, ...patch, name: patch.name !== undefined ? patch.name.trim().slice(0, NAME_MAX) || p.name : p.name }
+        ? { ...p, ...patch, ...(patch.grade ? { gradeYear: schoolYear() } : {}), name: patch.name !== undefined ? patch.name.trim().slice(0, NAME_MAX) || p.name : p.name }
         : p,
     );
     writeStored(profiles, get().lastId);

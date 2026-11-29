@@ -6,7 +6,7 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { Readout, Segmented, Slider, Tex, WidgetFrame, clamp, fmtNum, gcd, isLocked, useReportState, withDefaults } from "@/widgets/kit";
+import { Readout, Segmented, Slider, Tex, WidgetFrame, clamp, fmtNum, gcd, isLocked, useReportState, withDefaults, josa } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "소수 재기 막대",
@@ -117,7 +117,7 @@ export default function DecimalMeasureBar({ params, onState }: WidgetProps<Param
   const showB = fmtNum((B * factor) / 100, { digits: 2 });
   const unitAt = factor === 1 ? u : factor === 10 ? `0.1 ${u}` : p.smallUnit || `0.01 ${u}`;
   const scaleNote =
-    factor === 1 ? `1 ${u}를 1로 재요` : factor === 10 ? `0.1 ${u}를 1로 재요 (두 수 모두 ×10)` : `${p.smallUnit ? `1 ${p.smallUnit}(0.01 ${u})` : `0.01 ${u}`}를 1로 재요 (두 수 모두 ×100)`;
+    factor === 1 ? `${josa(`1 ${u}`, "을/를")} 1로 재요` : factor === 10 ? `${josa(`0.1 ${u}`, "을/를")} 1로 재요 (두 수 모두 ×10)` : `${p.smallUnit ? josa(`1 ${p.smallUnit}(0.01 ${u})`, "을/를") : josa(`0.01 ${u}`, "을/를")} 1로 재요 (두 수 모두 ×100)`;
 
   const lockA = isLocked(p.lock, "a");
   const lockB = isLocked(p.lock, "b");
@@ -234,7 +234,7 @@ function BarDrawing({ A, B, factor, unitAt, leftover }: { A: number; B: number; 
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[34rem]" role="img" aria-label={`길이 ${A / 100}인 띠를 길이 ${B / 100}인 조각으로 재면 ${whole}개${rem ? `와 조금 남아요` : ""}`}>
       <text x={L} y={tapeY - 10} className="fill-ink-soft text-[11px]">
         나누어지는 수 {label(A)}
-        {factor === 1 ? ` ${unitAt}` : unitAt.startsWith("0.") ? ` (${unitAt}가 ${label(A)}개)` : ` ${unitAt}`}
+        {factor === 1 ? ` ${unitAt}` : unitAt.startsWith("0.") ? ` (${josa(unitAt, "이/가")} ${label(A)}개)` : ` ${unitAt}`}
       </text>
       <rect x={L} y={tapeY} width={A * px} height={tapeH} rx={4} className="fill-strand-number/80" />
       {minors.map((v) => (

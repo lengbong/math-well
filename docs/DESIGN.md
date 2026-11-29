@@ -18,6 +18,7 @@
 | `/` | 홈 | 이어서 하기, 오늘의 추천, 연속 학습일, 레벨 |
 | `/map` | 개념 지도 | 초6~고3 전체 개념을 갈래(가로 5줄) × 학년(세로)으로. 익힌 개념이 밝아진다 |
 | `/concept/[id]` | 레슨 | 도입 이야기 → 단계별 탐구 → 왜? 파고들기 → 도전 과제. 옆에 AI 튜터 |
+| `/review` | 오늘의 복습 | 익힌 개념을 1·3·7·21·60일 뒤 다시 묻는 짧은 세트. `/review/notes` = 오답 노트 |
 | `/lab` | 실험실 | 모든 위젯을 목적 없이 자유롭게 만져 보는 곳 |
 | `/me` | 내 기록 | 레벨, 배지, 학습 달력, 갈래별 성장, 기록 내보내기/가져오기 |
 
@@ -73,11 +74,18 @@
 
 `src/lib/progress/store.ts`(zustand + localStorage). 서버 없음.
 
+**복습·오답 노트**: `src/lib/review/`. 기록은 `concepts[id]` 안의 선택 필드라 예전 기록과 내보내기 파일이 그대로 호환된다.
+- `qs`: 문제별 기록(키 `c:<도전 id>` / `k:<확인 문제 경로>`): 처음 틀림, 힌트 수, 마지막으로 맞힌 날, 오답 노트 여부와 연속 정답 수.
+- 오답 노트: 처음 틀렸거나 힌트 2개 이상, 또는 넘어간 문제. 틀림 없이·힌트 1개 이하로 연달아 두 번 맞히면 빠진다.
+- `review`: 익히면 다음 날부터 1→3→7→21→60일 간격(이후 60일마다), 하나라도 놓치면 1일로. 복습 정답당 +3 XP.
+- 레슨의 블록 순서·도전 id를 바꾸면 그 문제 기록이 끊긴다(작가 안내 참고).
+
 **프로필(여러 아이)**: `src/lib/progress/profiles.ts`. 한 PC를 형제가 번갈아 쓴다.
 - 프로필 목록 `mathwell:profiles`, 아이마다 기록 `mathwell:progress:<id>`, 튜터 대화 `mathwell:tutor:<id>:<개념 id>`.
 - 앱을 열면 `ProfileGate`가 프로필을 읽는다. 프로필이 없거나, 둘 이상인데 이 탭에서 아직 안 골랐으면 "누가 공부하나요?"를 보여 준다(탭마다 sessionStorage).
 - 쓰던 중 바꾸기는 새로 고침으로 처리한다(화면에 남은 상태가 섞이지 않게).
-- 아이마다 학년을 정한다. 홈의 시작점과 추천은 그 학년부터(아래 학년 개념은 아는 것으로 본다. 파고들기로는 언제든 내려간다).
+- 아이마다 학년을 정한다(초5~고3). 매년 3월 1일에 저절로 한 학년 올라간다(`currentGrade`, 정한 학년 + 지난 학년도 수). 초5는 초6 단원 앞의 "기초 다지기"부터 시작한다.
+- 홈의 시작점과 추천은 그 학년부터(아래 학년 개념은 아는 것으로 본다. 파고들기로는 언제든 내려간다).
 - 기록 의존 UI는 `useProgressReady()`(= 프로필을 골라 기록을 읽음)가 true일 때만 그린다. `exportData/importData`가 나중의 계정 동기화 경계.
 
 - XP: 단계 5, 확인 문제 5, 왜? 열기 2, 도전 10/20/30, 익힘 50.
@@ -101,7 +109,7 @@ scripts/                  gen-registry, validate-content
 
 ## 9. 배포
 
-GitHub Pages(https://lengbong.github.io/math-well/). `next.config.ts`의 `output: "export"`로 `out/`에 정적 파일을 만들고, `scripts/publish-pages.sh`가 그 결과만 `gh-pages` 브랜치에 올린다(Pages 설정: Deploy from a branch → gh-pages). 자동 배포 워크플로는 `docs/deploy-workflow.yml`(선택).
+GitHub Pages(https://lengbong.github.io/math-well/). `next.config.ts`의 `output: "export"`로 `out/`에 정적 파일을 만들고, `scripts/publish-pages.sh`가 그 결과만 `gh-pages` 브랜치에 올린다(Pages 설정: Deploy from a branch → gh-pages). `docs/deploy-workflow.yml`을 `.github/workflows/deploy.yml`로 넣으면 `main`에 올릴 때마다 검사 뒤 이 스크립트로 자동 배포한다.
 
 - 서버 기능을 쓰지 않는다: Route Handler, 서버에서 `searchParams` 읽기, cookies/headers, 이미지 최적화.
 - 주소의 쿼리(`?from=`, `?c=`)는 클라이언트에서 `useSearchParams`로 읽고 `<Suspense>`로 감싼다.

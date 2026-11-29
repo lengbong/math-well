@@ -39,6 +39,7 @@ import {
   fmtFrac,
   fmtNum,
   fmtSigned,
+  josa,
   onCircle,
   onGraph,
   onHorizontal,
@@ -95,6 +96,12 @@ export function KitDemo() {
         <FormatDemo />
       </Section>
 
+      <Section id="checks" title="고친 것 확인용" note="좁은 그리드 칸의 Segmented, 0 눈금 숫자(zero), 평각 AngleMark, 받침에 맞는 조사(josa)">
+        <NarrowSegmentedDemo />
+        <ZeroAxesDemo />
+        <StraightAngleDemo />
+      </Section>
+
       <Section id="widgets" title="본보기 위젯" note="각 위젯 아래에 onState로 받은 마지막 상태와 호출 횟수를 보여 준다(무한 루프 확인용).">
         <Logged name="NumberLineExplorer · point, 1/4" render={(on) => <NumberLineExplorer params={{ min: -3, max: 3, denominator: 4, value: -0.75, target: 1.5 }} onState={on} />} />
         <Logged name="NumberLineExplorer · add" render={(on) => <NumberLineExplorer params={{ mode: "add", min: -10, max: 10, start: -3, change: 5 }} onState={on} />} />
@@ -104,6 +111,52 @@ export function KitDemo() {
         <Logged name="GraphPlotter · vertex" render={(on) => <GraphPlotter params={{ mode: "vertex", a: 1, p: 1, q: -2, lock: ["q"] }} onState={on} />} />
       </Section>
     </main>
+  );
+}
+
+/** 좁은 2칸 그리드 안의 Segmented: 칸을 밀어 넓히지 않고 다음 줄로 내려가야 한다 */
+function NarrowSegmentedDemo() {
+  const [v, setV] = useState("a");
+  const opts = ["가로 막대", "세로 막대", "꺾은선", "원그래프", "띠그래프"].map((l, i) => ({ value: "abcde"[i], label: l }));
+  return (
+    <WidgetFrame title="좁은 칸의 Segmented">
+      <div data-testid="narrow-grid" className="grid grid-cols-2 gap-2" style={{ width: 300 }}>
+        <div className="rounded-lg border border-dashed border-line p-1">
+          <Segmented label="그래프" value={v} onChange={setV} options={opts} />
+        </div>
+        <div className="rounded-lg border border-dashed border-line p-1 text-xs text-ink-soft">옆 칸(150px 그대로여야 해요)</div>
+      </div>
+    </WidgetFrame>
+  );
+}
+
+function ZeroAxesDemo() {
+  return (
+    <WidgetFrame title="0 눈금 숫자: zero">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <Stage xMin={-1} xMax={6} yMin={-1} yMax={5} grid axes={{ zero: true, origin: false }} label="원점에 0" />
+        <Stage xMin={0} xMax={6} yMin={2} yMax={7} grid axes={{ zero: true, origin: false }} label="x축은 y=2에서, 0은 x에만" />
+        <Stage xMin={-3} xMax={3} yMin={-1} yMax={1} height={90} axes={{ show: "x", zero: "x", origin: false, yLabel: "" }} label="x축만" />
+      </div>
+    </WidgetFrame>
+  );
+}
+
+function StraightAngleDemo() {
+  const [t, setT] = useState(180);
+  const B: Vec2 = [2 * Math.cos((t * Math.PI) / 180), 2 * Math.sin((t * Math.PI) / 180)];
+  return (
+    <WidgetFrame
+      title="AngleMark: 평각과 직각"
+      readout={<Readout label="조사">{`${josa(3, "으로/로")} 나누기 · ${josa(2, "으로/로")} 나누기 · ${josa("3/4", "을/를")} · ${josa("1학년 전체", "과/와")}`}</Readout>}
+      controls={<Slider label="각" value={t} onChange={setT} min={10} max={180} step={10} unit="°" />}
+    >
+      <Stage xMin={-3} xMax={3} yMin={-0.8} yMax={2.6} label="각 AOB">
+        <Ray from={[0, 0]} to={[2, 0]} />
+        <Ray from={[0, 0]} to={B} tone="geometry" />
+        <AngleMark vertex={[0, 0]} a={[2, 0]} b={B} label={`${t}°`} />
+      </Stage>
+    </WidgetFrame>
   );
 }
 

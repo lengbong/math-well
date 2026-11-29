@@ -1,7 +1,7 @@
-# 이 파일을 저장소의 .github/workflows/deploy.yml 로 넣는다(GitHub 웹: Add file → Create new file).
-# 이 세션의 GitHub 앱에 workflows 권한이 없어 직접 올리지 못해 여기 둔다.
-# main에 올리면 정적 사이트를 만들어 GitHub Pages에 배포한다.
-# 처음 한 번: 저장소 Settings → Pages → Build and deployment → Source를 "GitHub Actions"로.
+# 이 파일을 저장소의 .github/workflows/deploy.yml 로 넣으면 켜진다(GitHub 웹: Add file → Create new file → 내용 붙여 넣기).
+# Claude 세션의 GitHub 앱에는 workflows 권한이 없어 직접 올리지 못해 여기 둔다.
+# main에 올리면 검사 → 정적 사이트 빌드 → gh-pages 브랜치에 올린다.
+# 저장소 Settings → Pages의 Source는 "Deploy from a branch: gh-pages / (root)" 그대로 둔다.
 name: Deploy to GitHub Pages
 
 on:
@@ -10,16 +10,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,26 +26,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
       - run: npm run validate
       - run: npm test
-      - name: Build static site
-        run: npm run build
+      - name: Build and publish to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ./scripts/publish-pages.sh
         env:
-          # 저장소 이름 하위 경로: https://<사용자>.github.io/<저장소>/
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-          # 튜터 주소(선택). 저장소 Settings → Secrets and variables → Actions → Variables에 TUTOR_URL로 넣는다.
+          REPO_NAME: ${{ github.event.repository.name }}
+          # 튜터 주소(선택). Settings → Secrets and variables → Actions → Variables에 TUTOR_URL로 넣는다.
           NEXT_PUBLIC_TUTOR_URL: ${{ vars.TUTOR_URL }}
-      - run: touch out/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: out
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

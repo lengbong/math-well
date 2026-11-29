@@ -7,6 +7,7 @@
  */
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
+import { addDays, todayKey } from "@/lib/review/dates";
 
 export type ConceptStatus = "new" | "learning" | "mastered";
 
@@ -20,7 +21,52 @@ export interface ConceptProgress {
   mastered: boolean;
   firstVisited: string;
   lastVisited: string;
+  /**
+   * 문제마다의 풀이 기록(복습·오답 노트용). 없을 수 있다(예전 기록).
+   * 키: 도전 과제는 `c:<도전 id>`, 본문 확인 문제는 `k:<블록 경로>`(checksDone의 키와 같은 경로).
+   */
+  qs?: Record<string, QuestionStat>;
+  /** 간격 반복 복습 일정. 익히면 생긴다. 없으면(예전 기록) 익힌 개념은 lastVisited 다음 날을 복습일로 본다. */
+  review?: ReviewSchedule;
 }
+
+/** 한 문제의 기록. 작게 저장하려고 기본값(없음·0)인 칸은 넣지 않는다. */
+export interface QuestionStat {
+  /** 1 = 처음 맞히기 전에 틀린 적이 있어요 */
+  miss?: 1;
+  /** 한 번에 열어 본 힌트 수의 최댓값 */
+  hints?: number;
+  /** 마지막으로 맞힌 날(YYYY-MM-DD) */
+  ok?: string;
+  /** 1 = 오답 노트에 들어 있어요(틀렸거나 힌트를 2개 이상 열었을 때) */
+  note?: 1;
+  /** 오답 노트에 있는 동안 깨끗하게(틀리지 않고 힌트 1개 이하) 연달아 맞힌 횟수. 2가 되면 빠진다 */
+  run?: number;
+  /** 오답 노트에서 빠진(정복한) 마지막 날 */
+  cleared?: string;
+}
+
+export interface ReviewSchedule {
+  /** REVIEW_INTERVALS의 몇 번째 간격에 있는지(0 = 1일) */
+  stage: number;
+  /** 다음 복습일(YYYY-MM-DD). 이 날이 되면 "오늘의 복습"에 나온다 */
+  due: string;
+  /** 마지막으로 복습한 날 */
+  last?: string;
+  /** 복습한 날들(최근 것만 조금) */
+  log?: string[];
+}
+
+/** 복습 간격(일): 익힘 → 1일 → 3일 → 7일 → 21일 → 60일 → 이후 60일마다. 복습에서 놓치면 처음(1일)으로. */
+export const REVIEW_INTERVALS = [1, 3, 7, 21, 60] as const;
+
+/** QuestionCard가 알려 주는 풀이 사건 */
+export type AttemptEvent =
+  | { t: "miss" }
+  | { t: "hint"; n: number }
+  | { t: "solved"; wrong: number; hints: number }
+  /** 복습에서 "넘어갈게요"(놓친 것으로 본다) */
+  | { t: "skip" };
 
 export interface ProgressData {
   version: 1;
@@ -34,7 +80,7 @@ export interface ProgressData {
   tutorAsks: number;
 }
 
-export const XP = { step: 5, check: 5, why: 2, challenge: { 1: 10, 2: 20, 3: 30 }, master: 50 } as const;
+export const XP = { step: 5, check: 5, why: 2, challenge: { 1: 10, 2: 20, 3: 30 }, master: 50, review: 3 } as const;
 
 interface Actions {
   visit: (conceptId: string) => void;
@@ -44,6 +90,13 @@ interface Actions {
   openWhy: (conceptId: string, whyId: string) => void;
   /** 레슨 화면이 "모든 단계 + 도전 과제 절반 이상"을 확인하고 부른다 */
   markMastered: (conceptId: string) => void;
+  /**
+   * 문제 풀이 사건을 기록한다(오답 노트 넣고 빼기, 마지막으로 맞힌 날).
+   * xp를 주면 맞혔을 때만 더한다(복습·오답 노트 다시 풀기). 레슨의 xp는 기존 completeCheck/completeChallenge가 준다.
+   */
+  recordAttempt: (conceptId: string, key: string, ev: AttemptEvent, opts?: { xp?: number }) => void;
+  /** 오늘의 복습에서 이 개념 문제를 다 풀었을 때. remembered=false면 간격을 처음으로 */
+  finishReview: (conceptId: string, remembered: boolean) => void;
   tryWidget: (name: string) => void;
   countTutorAsk: () => void;
   exportData: () => ProgressData;
@@ -88,6 +141,15 @@ function sanitizeProgress(d: Record<string, unknown>): ProgressData {
         firstVisited: typeof raw.firstVisited === "string" ? raw.firstVisited : base.firstVisited,
         lastVisited: typeof raw.lastVisited === "string" ? raw.lastVisited : base.lastVisited,
       };
+      // 복습·오답 노트 기록(없을 수 있는 칸). 모양이 맞는 것만 옮긴다.
+      if (isRecord(raw.qs)) {
+        const qs: Record<string, QuestionStat> = {};
+        for (const [k, q] of Object.entries(raw.qs)) if (isRecord(q)) qs[k] = q as QuestionStat;
+        concepts[id].qs = qs;
+      }
+      if (isRecord(raw.review) && typeof raw.review.due === "string" && typeof raw.review.stage === "number") {
+        concepts[id].review = raw.review as unknown as ReviewSchedule;
+      }
     }
   }
   const days: ProgressData["days"] = {};
@@ -160,10 +222,62 @@ export const useProgress = create<State>()(
             if (c.mastered) return s;
             const day = today();
             return {
-              concepts: { ...s.concepts, [id]: { ...c, mastered: true } },
+              concepts: {
+                ...s.concepts,
+                [id]: { ...c, mastered: true, review: c.review ?? { stage: 0, due: addDays(todayKey(), REVIEW_INTERVALS[0]) } },
+              },
               xp: s.xp + XP.master,
               days: { ...s.days, [day]: (s.days[day] ?? 0) + XP.master },
             };
+          }),
+        recordAttempt: (id, key, ev, opts) =>
+          set((s) => {
+            const c = s.concepts[id] ?? blank();
+            const prev = c.qs?.[key];
+            const q: QuestionStat = { ...prev };
+            const day = today();
+            let gain = 0;
+            const toNote = () => {
+              q.note = 1;
+              delete q.run;
+            };
+            if (ev.t === "miss" || ev.t === "skip") {
+              if (!q.ok) q.miss = 1;
+              toNote();
+            } else if (ev.t === "hint") {
+              if (ev.n > (q.hints ?? 0)) q.hints = ev.n;
+              if (ev.n >= 2) toNote();
+            } else {
+              q.ok = day;
+              if (ev.hints > (q.hints ?? 0)) q.hints = ev.hints;
+              const clean = ev.wrong === 0 && ev.hints < 2;
+              if (!clean) toNote();
+              else if (q.note) {
+                const run = (q.run ?? 0) + 1;
+                if (run >= 2) {
+                  delete q.note;
+                  delete q.run;
+                  q.cleared = day;
+                } else q.run = run;
+              }
+              gain = opts?.xp ?? 0;
+            }
+            if (prev && JSON.stringify(prev) === JSON.stringify(q) && !gain) return s;
+            return {
+              concepts: { ...s.concepts, [id]: { ...c, qs: { ...c.qs, [key]: q } } },
+              ...(gain ? { xp: s.xp + gain, days: { ...s.days, [day]: (s.days[day] ?? 0) + gain } } : {}),
+            };
+          }),
+        finishReview: (id, remembered) =>
+          set((s) => {
+            const c = s.concepts[id];
+            if (!c) return s;
+            const day = today();
+            const last = REVIEW_INTERVALS.length - 1;
+            const stage = remembered ? Math.min((c.review?.stage ?? 0) + 1, last) : 0;
+            const log = [...(c.review?.log ?? []).filter((d) => d !== day), day].slice(-30);
+            const review: ReviewSchedule = { stage, due: addDays(day, REVIEW_INTERVALS[stage]), last: day, log };
+            return { concepts: { ...s.concepts, [id]: { ...c, review } } };
           }),
         tryWidget: (name) => set((s) => (s.widgetsTried.includes(name) ? s : { widgetsTried: [...s.widgetsTried, name] })),
         countTutorAsk: () => set((s) => ({ tutorAsks: s.tutorAsks + 1 })),

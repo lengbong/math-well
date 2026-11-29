@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Question } from "@/content/types";
+import type { AttemptEvent } from "@/lib/progress/store";
 import { Md } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
 import { closeEnough, parseNumeric } from "./answer";
@@ -23,9 +24,12 @@ export function QuestionCard({
   onSolved,
   solvedBefore = false,
   compact = false,
+  onAttempt,
 }: {
   question: Question;
   onSolved?: () => void;
+  /** 풀이 기록용 사건(처음 틀림, 힌트 열기, 맞힘). 복습·오답 노트가 이것으로 쌓인다 */
+  onAttempt?: (ev: AttemptEvent) => void;
   /** 기록상 이미 맞힌 문제인지(표시만 하고 다시 풀 수 있다) */
   solvedBefore?: boolean;
   compact?: boolean;
@@ -36,16 +40,36 @@ export function QuestionCard({
   const [feedback, setFeedback] = useState<string | null>(null);
   const hints = question.hints ?? [];
   const fbId = useId();
+  // 맞힌 순간의 틀린 수·힌트 수를 기록하려고 최신 값을 따로 들고 있는다(퍼즐 타이머가 옛 콜백을 부를 수 있어서)
+  const tally = useRef({ wrong: 0, hints: 0, solved: false });
+  const attemptRef = useRef(onAttempt);
+  useEffect(() => {
+    attemptRef.current = onAttempt;
+  }, [onAttempt]);
 
   const succeed = useCallback(() => {
     setSolved(true);
     setFeedback(null);
+    if (!tally.current.solved) {
+      tally.current.solved = true;
+      attemptRef.current?.({ t: "solved", wrong: tally.current.wrong, hints: tally.current.hints });
+    }
     onSolved?.();
   }, [onSolved]);
 
   const fail = (msg?: string) => {
     setFeedback(msg ?? NUDGES[wrong % NUDGES.length]);
     setWrong((w) => w + 1);
+    // msg가 있는 경우는 "수로 읽을 수 없어요"(형식 안내)라 틀린 것으로 세지 않는다
+    if (msg) return;
+    if (tally.current.wrong++ === 0) attemptRef.current?.({ t: "miss" });
+  };
+
+  const openHint = () => {
+    const n = hintsShown + 1;
+    setHintsShown(n);
+    tally.current.hints = n;
+    attemptRef.current?.({ t: "hint", n });
   };
 
   return (
@@ -81,7 +105,7 @@ export function QuestionCard({
           {hintsShown < hints.length && (
             <button
               type="button"
-              onClick={() => setHintsShown((n) => n + 1)}
+              onClick={openHint}
               className={`rounded-full px-3 py-1.5 text-sm transition focus-visible:outline-2 focus-visible:outline-brand ${
                 wrong > 0 ? "bg-brand-soft font-medium text-brand-deep" : "text-ink-soft hover:bg-sunken"
               }`}

@@ -6,7 +6,7 @@
 import { Stage, DragPoint, Slider, WidgetFrame, Readout, useReportState } from "@/widgets/kit";
 ```
 
-살아 있는 예: 개발 서버에서 **`/kit-demo`** (`src/app/kit-demo/KitDemo.tsx`). 본보기 위젯: `NumberLineExplorer`, `BalanceScale`, `GraphPlotter`.
+살아 있는 예: 개발 서버(`npm run dev`)에서만 열리는 **`/kit-demo`** (`src/app/kit-demo/KitDemo.tsx`). 본보기 위젯: `NumberLineExplorer`, `BalanceScale`, `GraphPlotter`.
 
 ## 0. 위젯 파일의 뼈대
 
@@ -64,8 +64,10 @@ export default function LineMaker({ params, onState }: WidgetProps<Params, State
 | `maxHeight` | equalScale일 때 높이 상한(기본 520). 넘으면 폭을 줄여 가운데 정렬 |
 | `padding` | 그림 영역 바깥 여백 px(기본 10) |
 | `grid` | `true` 또는 `{ step?: number \| [sx, sy], subdivisions?: number }` |
-| `axes` | `true` 또는 `{ xLabel?, yLabel?, step?, labels?, format?(v, axis), origin?, show?: "both"\|"x"\|"y" }` |
+| `axes` | `true` 또는 `{ xLabel?, yLabel?, step?, labels?, format?(v, axis), origin?, show?: "both"\|"x"\|"y", zero? }` |
 | `onBackgroundPointerDown` | 빈 바탕을 누르면 `(p: Vec2, e)` (점 찍기 등) |
+
+`axes.zero`: 0 눈금에도 숫자를 쓴다(`true` = 두 축, `"x"`/`"y"` = 그 축만). 두 축이 원점에서 만나면 원점 자리에 "0" 하나만 쓰고(origin이 true면 그 자리는 O), 축 선과 겹치면 옆으로 비켜 쓴다. 통계 그래프·한 축만 보이는 무대에서 `{ origin: false, zero: true }`로 쓴다.
 
 Stage는 실제 폭을 재서 viewBox를 맞춘다. 그래서 **SVG 1 단위 = 화면 1px** — 글자 크기·잡는 영역·선 굵기를 px로 생각하면 된다. 눈금 숫자는 화면 밀도에 맞게 자동으로 성기게 찍힌다.
 
@@ -145,7 +147,7 @@ const drag = useStageDrag<SVGRectElement>({ onMove({ point, start, delta }) {} }
 <Rect x={0} y={0} width={0.5} height={f(0)} tone="gold" />  // (x,y) = 왼쪽 아래
 <Circle center={[0, 0]} r={3} fill />
 <Arc center={[0, 0]} r={1} from={0} to={Math.PI / 3} sector />   // 라디안, 반시계
-<AngleMark vertex={B} a={A} b={C} label="60°" />            // 90°면 자동 직각 표시. tex="\theta"도 가능
+<AngleMark vertex={B} a={A} b={C} label="60°" />            // 90°면 자동 직각 표시. 180°(평각)는 a→b 반시계 쪽 반원. tex="\theta"도 가능
 <Label x={1} y={2} place="ne">A</Label>                     // place: c n s e w ne nw se sw
 <Label x={1} y={2} tex="\frac{1}{2}" />                     // KaTeX
 ```
@@ -204,6 +206,7 @@ FunctionPlot은 화면 2px 간격으로 표본을 뜨고, 이웃 표본이 벌�
 <PlaybackControls anim={anim} speeds={[0.5, 1, 2]} />
 ```
 
+- Segmented: 칸이 좁으면 숨은 가로 스크롤 대신 **다음 줄로** 내려간다(`min-w-0` + 줄바꿈). 그래서 좁은 그리드·flex 칸을 밀어 넓히지 않는다.
 - Slider: 트랙 아무 데나 눌러 바로 옮기고 끈다. 썸에서 ←→↑↓ / Shift·PageUp·PageDown(큰 걸음) / Home / End. 범위가 음수~양수면 0에서부터 채워지고 0 표시가 생긴다. 세로로 쓸면 페이지가 스크롤된다.
 - 모두 높이 44px 이상, 토큰 색, `focus-visible` 링.
 
@@ -261,6 +264,8 @@ isLocked(p.lock, "a");   // lock이 true거나 ["a", …]에 있으면 true
 | `fmtFrac(x, { maxDen=100, mixed })` | −0.75 → "−3/4", 1.5 → "3/2" / "1 1/2", π → "3.142" |
 | `fmtParen(x)` / `texParen(x, {frac})` | −3 → "(−3)" (식 안에서) |
 | `fmtCoord([x, y])` / `texCoord` | "(2, −1)" |
+| `josa(word, "으로/로" \| "을/를" \| "이/가" \| "은/는" \| "과/와" \| "이에요/예요")` | `josa(3, "으로/로")` → "3으로", `josa("3/4", "을/를")` → "3/4을"(4분의 3), `josa("5 kg", "을/를")` → "5 kg을" |
+| `finalSound(word)` | 끝소리 `"none" \| "rieul" \| "other"` (수는 한자어로, 분수는 분자, 단위는 읽는 소리로) |
 | `texNum`, `texFrac(x)` | "\frac{3}{4}" |
 | `texPoly(coeffs, { variable, frac })` | `[-3, 2]` → "2x - 3", `[0,0,-1]` → "-x^{2}" |
 | `texLinear(a, b, { frac, lhs })` | "y = \frac{1}{2}x - 1" |
@@ -274,6 +279,11 @@ isLocked(p.lock, "a");   // lock이 true거나 ["a", …]에 있으면 true
 (갈래 이름 = 갈래 색). 직접 그릴 때는 `tone("algebra").fill / .stroke / .text / .bg / .bgSoft / .fillSoft / .ring / .css`를 className으로 쓴다. 클래스 이름을 문자열로 조립하지 말 것(`fill-${x}`는 Tailwind가 만들지 않는다).
 
 ## 10. 알아 둘 것
+
+- **화면 글에서 수·이름 뒤의 조사는 `josa()`로** 붙인다. `${d}로`처럼 쓰면 "3로 나누기"가 된다(바르게는 "3으로").
+- 위젯 안에서 `stopPropagation()`을 쓰지 말 것: 퍼즐 엔진은 위젯 바깥에서 pointerdown/keydown을 듣고 '학생이 만졌다'를 판정한다. 막으면 목표를 만들어도 "맞았어요"가 뜨지 않는다.
+- 3D 장면(`useOrbit`)의 누를 수 있는 조각은 `{...orbit.tap(key, "이름", 눌림여부)}`를 붙인다. 마우스 누르기와 같은 일을 Tab → Enter/Space로도 하게 된다. 초점 표시는 조각 안에 `className="mw-tap-ring … opacity-0"` 도형을 하나 두고 `<style href="mw-tap-ring" precedence="default">{TAP_RING_CSS}</style>`를 넣는다(예: `CuboidSurfacePainter`, `PrismPyramidViewer`). 이때 svg의 role은 `img`가 아니라 `group`.
+- `useReportState`는 점검 스크립트가 `window.__mwProbe`를 심었을 때만 상태를 그쪽에도 건넨다(`scripts/e2e/puzzles.ts`). `onState`를 직접 부르지 말고 늘 `useReportState`/`useWidgetState`를 쓰면 자동 점검에 잡힌다.
 
 - SVG `fill`/`stroke` *속성*(attribute)에 `var(--color-…)`를 넣지 말 것(속성은 CSS가 아니라 변수가 풀리지 않는다) — className(`fill-brand`) 또는 `style`로.
 - 눈금이 다른 무대(`height`/`aspect`)에서는 `Circle`이 타원으로, `AngleMark`가 화면상의 각으로 그려진다. 기하는 equalScale로.

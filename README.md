@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-AI 튜터는 아직 연결 전입니다. 연결하지 않아도 나머지는 모두 동작합니다(`docs/TUTOR.md`).
+AI 튜터: 사이트의 **내 기록 → AI 튜터 설정**에 Anthropic API 키를 넣으면 그 컴퓨터에서 바로 쓸 수 있습니다(키는 그 브라우저에만 저장). 연결하지 않아도 나머지는 모두 동작합니다(`docs/TUTOR.md`).
 
 ## 배포 (GitHub Pages)
 
@@ -29,7 +29,7 @@ korean_history처럼 브랜치에 올린 정적 파일을 그대로 보여 주�
 
 처음 한 번만: 저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `gh-pages` / `(root)` → Save**.
 
-자동 배포를 원하면 `docs/deploy-workflow.yml`을 `.github/workflows/deploy.yml`로 넣고 Source를 GitHub Actions로 바꾸면 됩니다(선택).
+자동 배포: `docs/deploy-workflow.yml`을 `.github/workflows/deploy.yml`로 넣으면, `main`에 올릴 때마다 검사(타입·린트·콘텐츠·테스트)를 통과한 뒤 같은 스크립트로 배포합니다. Pages 설정은 그대로 둡니다.
 
 ## 검사
 

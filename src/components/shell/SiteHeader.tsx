@@ -25,12 +25,15 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors ${
+                    aria-label={item.label}
+                    title={item.label}
+                    className={`flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition-colors lg:px-3 ${
                       active ? "bg-brand-soft text-brand-deep" : "text-ink-soft hover:bg-sunken hover:text-ink"
                     }`}
                   >
                     <item.Icon className="h-4 w-4" />
-                    {item.label}
+                    {/* 좁은 PC 창(640~1024px)에서는 아이콘만 */}
+                    <span className="hidden lg:inline">{item.label}</span>
                   </Link>
                 </li>
               );

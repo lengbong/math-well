@@ -35,6 +35,7 @@ import {
   DEG,
   HaloText,
   RotateButtons,
+  TAP_RING_CSS,
   applyAffine,
   applyLinear,
   centroid3,
@@ -211,7 +212,7 @@ export default function CuboidSurfacePainter({ params, onState }: WidgetProps<Re
       grid.push(<line key={`v${j}`} x1={q1[0]} y1={q1[1]} x2={q2[0]} y2={q2[1]} />);
     }
     content.push(
-      <g key={`f${it.k}`} data-tap={`f:${it.k}`} className="cursor-pointer">
+      <g key={`f${it.k}`} {...orbit.tap(`f:${it.k}`, `${FACE_NAME[it.k]} 면`, painted.includes(it.k))} className="cursor-pointer">
         <polygon points={ptsAttr(it.pts)} className="fill-surface" />
         <polygon points={ptsAttr(it.pts)} className={fill.cls} fillOpacity={fill.op} />
         <g className="stroke-ink-faint" strokeWidth={0.8} opacity={0.7}>
@@ -236,6 +237,7 @@ export default function CuboidSurfacePainter({ params, onState }: WidgetProps<Re
             />
           );
         })}
+        <polygon points={ptsAttr(it.pts)} className="mw-tap-ring fill-none stroke-brand opacity-0" strokeWidth={4} strokeLinejoin="round" />
       </g>,
     );
   }
@@ -360,12 +362,15 @@ export default function CuboidSurfacePainter({ params, onState }: WidgetProps<Re
       }
     >
       <div ref={wrapRef} className="w-full">
+        <style href="mw-tap-ring" precedence="default">
+          {TAP_RING_CSS}
+        </style>
         <svg
           width="100%"
           height={H}
           viewBox={`0 0 ${W} ${H}`}
-          role="img"
-          aria-label={`가로 ${a}, 세로 ${b}, 높이 ${c}인 직육면체. 칠한 면 ${painted.map((i) => FACE_NAME[i]).join(", ") || "없음"}. 화살표 키로 돌릴 수 있어요.`}
+          role="group"
+          aria-label={`가로 ${a}, 세로 ${b}, 높이 ${c}인 직육면체. 칠한 면 ${painted.map((i) => FACE_NAME[i]).join(", ") || "없음"}. 화살표 키로 돌리고, Tab으로 면을 골라 Enter로 칠해요.`}
           tabIndex={0}
           className={`block select-none focus:outline-hidden focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-brand ${orbit.dragging ? "cursor-grabbing" : "cursor-grab"}`}
           style={{ touchAction: "none" }}

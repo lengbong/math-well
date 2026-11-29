@@ -6,7 +6,7 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { KitButton, Readout, Segmented, Tex, WidgetFrame, gcd, useReportState, withDefaults } from "@/widgets/kit";
+import { KitButton, Readout, Segmented, Tex, WidgetFrame, gcd, useReportState, withDefaults, josa, finalSound } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "비의 성질 띠",
@@ -90,18 +90,8 @@ function texQ(x: Q, decimal: boolean): string {
 }
 const plainQ = (x: Q, decimal: boolean) => (x[1] === 1 ? String(x[0]) : decimal && terminating(x) ? String(Math.round(val(x) * 1000) / 1000) : `${x[0]}/${x[1]}`);
 
-/** 끝 글자의 받침: 한글은 글자로, 숫자는 읽는 소리로(영·일·삼·육·칠·팔·십·백·천) */
-function batchim(t: string): "none" | "rieul" | "other" {
-  const c = t.trim().slice(-1);
-  if (/[0-9]/.test(c)) {
-    // 끝이 0이면 영·십·백·천·만 모두 받침
-    return "178".includes(c) ? "rieul" : "036".includes(c) ? "other" : "none";
-  }
-  const code = c.charCodeAt(0) - 0xac00;
-  if (code < 0 || code > 11171) return "none";
-  const j = code % 28;
-  return j === 0 ? "none" : j === 8 ? "rieul" : "other";
-}
+/** 끝소리(분수 "3/4"는 "4분의 3"으로 읽어 분자를 본다): kit의 finalSound */
+const batchim = (t: string) => finalSound(t);
 const eul = (t: string) => t + (batchim(t) === "none" ? "를" : "을");
 const euro = (t: string) => t + (batchim(t) === "other" ? "으로" : "로");
 const gwa = (t: string) => t + (batchim(t) === "none" ? "와" : "과");
@@ -233,7 +223,7 @@ function Tapes({ a, b, la, lb, dec }: { a: Q; b: Q; la: string; lb: string; dec:
   ];
   const showTicks = pxPer >= 3;
   return (
-    <svg viewBox={`0 0 ${W} 124`} className="mx-auto block h-auto w-full max-w-[34rem]" role="img" aria-label={`${la} ${plainQ(a, dec)}, ${lb} ${plainQ(b, dec)}을 나타낸 두 띠`}>
+    <svg viewBox={`0 0 ${W} 124`} className="mx-auto block h-auto w-full max-w-[34rem]" role="img" aria-label={`${la} ${plainQ(a, dec)}, ${lb} ${josa(plainQ(b, dec), "을/를")} 나타낸 두 띠`}>
       {rows.map((r) => {
         const w = r.v * pxPer;
         const n = Math.floor(r.v + 1e-9);

@@ -6,6 +6,8 @@ import { WidgetHost } from "@/components/common/WidgetHost";
 import { Callout } from "./Callout";
 import { QuestionCard } from "./QuestionCard";
 import { useLesson } from "./LessonContext";
+import { useProgress } from "@/lib/progress/store";
+import { checkKey } from "@/lib/review/questions";
 
 /**
  * 본문 블록 렌더러. path는 확인 문제의 기록 키를 만드는 데 쓴다
@@ -48,10 +50,15 @@ function BlockView({ block, path }: { block: Block; path: string }) {
 }
 
 function Check({ question, path }: { question: Extract<Block, { type: "check" }>["question"]; path: string }) {
-  const { onCheckSolved, checksDone } = useLesson();
+  const { onCheckSolved, checksDone, conceptId } = useLesson();
   return (
     <div className="my-4">
-      <QuestionCard question={question} solvedBefore={checksDone.includes(path)} onSolved={() => onCheckSolved(path)} />
+      <QuestionCard
+        question={question}
+        solvedBefore={checksDone.includes(path)}
+        onSolved={() => onCheckSolved(path)}
+        onAttempt={(ev) => useProgress.getState().recordAttempt(conceptId, checkKey(path), ev)}
+      />
     </div>
   );
 }

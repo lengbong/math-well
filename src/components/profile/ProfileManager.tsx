@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { gradeOf } from "@/content/curriculum";
-import { MAX_PROFILES, peekXp, useProfiles } from "@/lib/progress/profiles";
+import { MAX_PROFILES, currentGrade, gradeInfo, peekXp, useProfiles } from "@/lib/progress/profiles";
 import { levelOf } from "@/lib/progress/store";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { ProfileForm } from "./ProfileForm";
@@ -49,7 +48,7 @@ export function ProfileManager() {
                     )}
                   </p>
                   <p className="text-xs text-ink-soft">
-                    {gradeOf(p.grade).label} · Lv.{levelOf(peekXp(p.id)).level}
+                    {gradeInfo(currentGrade(p)).label} · Lv.{levelOf(peekXp(p.id)).level}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-1.5">

@@ -134,7 +134,7 @@ describe("computeBadges", () => {
   it("배지 id는 서로 다르고, 조건 글은 해요체로 끝난다", () => {
     const badges = computeBadges(data(), ALL);
     expect(new Set(badges.map((b) => b.id)).size).toBe(badges.length);
-    for (const b of badges) expect(b.rule, b.id).toMatch(/요\.$/);
+    for (const b of badges) expect(b.rule, b.id).toMatch(/요(\([^)]*\))?\.$/);
   });
 
   it("기록을 고치지 않는다(순수 함수)", () => {
