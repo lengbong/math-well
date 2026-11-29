@@ -20,6 +20,7 @@ import {
   WidgetFrame,
   clamp,
   fmtNum,
+  josa,
   tone as toneOf,
   useReportState,
   withDefaults,
@@ -175,7 +176,7 @@ export default function E6RatioGridBandPie({
             {total}
             {p.unit} = 100칸
           </Readout>
-          <Readout label={`1${p.unit}이 차지하는 칸`}>
+          <Readout label={`1${josa(p.unit, "이/가")} 차지하는 칸`}>
             {fmtNum(perOne, { digits: 2 })}칸
           </Readout>
         </>
