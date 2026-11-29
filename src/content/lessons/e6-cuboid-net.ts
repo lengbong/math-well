@@ -1,11 +1,15 @@
 /**
  * 직육면체와 전개도(기초 다지기, 초5 내용 복습).
  * 상자를 접었다 폈다 하며 면·모서리·꼭짓점, 평행한 면과 수직인 면, 전개도에서 만나는 모서리를 본다.
- * 위젯: BoxNetFolder(cuboid = 직육면체 전개도, build = 정육면체 전개도 만들기).
+ * 위젯: E6BasicShapeBoxCounter(겨냥도에서 모서리·꼭짓점 세기), BoxNetFolder(cuboid = 직육면체 전개도, build = 정육면체 전개도 만들기).
+ * 색: 모서리 방향 = 파란 가로, 분홍 세로, 주황 높이. 전개도에서 마주 보는 면 = 같은 색.
  */
 import type { Lesson } from "@/content/types";
 import type { BoxNetFolderState } from "@/widgets/BoxNetFolder";
+import type { E6BasicShapeBoxCounterState } from "@/widgets/E6BasicShapeBoxCounter";
 
+const counter = (s: unknown): E6BasicShapeBoxCounterState | null =>
+  s && typeof s === "object" && "hiddenEdges" in s && "showHidden" in s ? (s as E6BasicShapeBoxCounterState) : null;
 const box = (s: unknown): BoxNetFolderState | null =>
   s && typeof s === "object" && "valid" in s && "fold" in s ? (s as BoxNetFolderState) : null;
 
@@ -26,14 +30,14 @@ const lesson: Lesson = {
       title: "면, 모서리, 꼭짓점",
       blocks: [
         {
-          type: "text",
-          md: "직사각형 6개로 둘러싸인 도형을 **직육면체**라고 해요. 직육면체에서 선분으로 둘러싸인 부분을 **면**, 면과 면이 만나는 선분을 **모서리**, 모서리와 모서리가 만나는 점을 **꼭짓점**이라고 해요.",
+          type: "widget",
+          widget: "E6BasicShapeBoxCounter",
+          params: { a: 4, b: 3, c: 2, hidden: true },
+          caption: "상자의 선을 하나씩 눌러 세어 보세요. 같은 색끼리는 몇 개씩인가요? 크기를 바꿔도 개수가 그대로인가요?",
         },
         {
-          type: "widget",
-          widget: "BoxNetFolder",
-          params: { fold: 1, a: 4, b: 3, c: 2 },
-          caption: "상자를 돌려 보며 모서리와 꼭짓점을 세어 보세요. 가로·세로·높이를 바꿔도 개수가 그대로인가요?",
+          type: "text",
+          md: "이 상자처럼 직사각형 6개로 둘러싸인 도형을 **직육면체**라고 해요. 초록 직사각형 하나하나를 **면**, 면과 면이 만나는 선분(눌러 본 선)을 **모서리**, 모서리와 모서리가 만나는 점을 **꼭짓점**이라고 해요. 모서리는 놓인 방향에 따라 **파란 가로**, **분홍 세로**, **주황 높이** 세 무리로 나뉘어요.",
         },
         {
           type: "check",
@@ -65,18 +69,66 @@ const lesson: Lesson = {
       ],
     },
     {
+      id: "sketch",
+      title: "겨냥도: 숨은 모서리는 점선",
+      blocks: [
+        {
+          type: "widget",
+          widget: "E6BasicShapeBoxCounter",
+          params: { a: 4, b: 3, c: 2, lock: ["dims"] },
+          caption: "지금 그림에서 보이는 모서리와 꼭짓점을 세어 보세요. '보이지 않는 부분'을 켜면 무엇이 더 나타나나요?",
+        },
+        {
+          type: "text",
+          md: "상자를 앞에서 비스듬히 보면 뒤쪽 모서리 몇 개는 가려져요. 그래서 직육면체를 그릴 때 **보이는 모서리는 실선**, **보이지 않는 모서리는 점선**으로 그려요. 이렇게 직육면체의 모양을 잘 알 수 있게 그린 그림을 **직육면체의 겨냥도**라고 해요.",
+        },
+        {
+          type: "check",
+          question: {
+            kind: "puzzle",
+            prompt: "'보이지 않는 부분'을 켜고, **보이지 않는 모서리만** 모두 눌러 골라 보세요.",
+            widget: "E6BasicShapeBoxCounter",
+            params: { a: 4, b: 3, c: 2, mode: "edges", lock: ["dims", "mode"] },
+            goal: (s) => {
+              const k = counter(s);
+              return !!k && k.showHidden && k.hiddenEdges === 3 && k.visibleEdges === 0;
+            },
+            hints: ["스위치를 켜면 점선이 나타나요.", "점선은 모두 한 꼭짓점(빈 점)에서 나와요. 그 꼭짓점에 붙은 선을 찾아보세요."],
+            explain: "보이지 않는 모서리는 점선 3개예요. 셋 다 뒤쪽 아래의 **보이지 않는 꼭짓점** 하나에서 가로·세로·높이 방향으로 하나씩 뻗어 나와요.",
+          },
+        },
+        {
+          type: "check",
+          question: {
+            kind: "numeric",
+            prompt: "직육면체의 겨냥도에서 **보이는 모서리**는 몇 개일까요?",
+            answer: 9,
+            unit: "개",
+            hints: ["모서리는 모두 12개예요.", "그중 점선으로 그리는 보이지 않는 모서리는 몇 개였나요?"],
+            explain: "모서리 12개 가운데 보이지 않는 모서리(점선)가 3개이니, 보이는 모서리(실선)는 $12 - 3 = 9$(개)예요.",
+          },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          title: "겨냥도에서 보이는 것과 보이지 않는 것",
+          md: "보이는 면 3개, 보이는 모서리 9개(실선), 보이는 꼭짓점 7개.\n보이지 않는 면 3개, 보이지 않는 모서리 3개(점선), 보이지 않는 꼭짓점 1개.",
+        },
+      ],
+    },
+    {
       id: "parallel-perpendicular",
       title: "마주 보는 면, 만나는 면",
       blocks: [
         {
-          type: "text",
-          md: "전개도에서 면 하나를 누르고 끝까지 접어 보세요. 고른 면과 **마주 보는 면**이 점선으로 표시돼요. 마주 보는 면은 같은 색으로 칠해 두었어요.",
-        },
-        {
           type: "widget",
           widget: "BoxNetFolder",
           params: { fold: 0.6, a: 4, b: 3, c: 2, lock: ["dims"] },
-          caption: "아랫면을 고르고 끝까지 접어 보세요. 마주 보는 면은 어느 것인가요? 나머지 네 면은 아랫면과 어떻게 만나나요?",
+          caption: "전개도에서 아랫면을 눌러 고르고 끝까지 접어 보세요. 마주 보는 면은 어느 것인가요? 나머지 네 면은 아랫면과 어떻게 만나나요?",
+        },
+        {
+          type: "text",
+          md: "면을 고르면 그 면과 **마주 보는 면**이 점선으로 표시돼요. 마주 보는 두 면은 **같은 색**이에요. 접어 보면 같은 색 두 면은 상자의 위와 아래, 앞과 뒤, 왼쪽과 오른쪽처럼 서로 떨어져 마주 봐요.",
         },
         {
           type: "text",
@@ -105,14 +157,14 @@ const lesson: Lesson = {
       title: "전개도: 만나는 모서리 찾기",
       blocks: [
         {
-          type: "text",
-          md: "직육면체의 모서리를 잘라 펼친 그림을 **전개도**라고 해요. 접으면 따로 떨어져 있던 두 모서리가 만나서 한 모서리가 돼요. **만나는 모서리** 스위치를 켜 보세요.",
-        },
-        {
           type: "widget",
           widget: "BoxNetFolder",
           params: { a: 4, b: 3, c: 2, edges: true, layouts: ["cross", "side", "stair"], lock: ["dims"] },
-          caption: "같은 번호의 모서리는 접었을 때 만나요. 전개도 모양을 바꿔도 짝은 몇 쌍인가요?",
+          caption: "같은 번호가 붙은 두 모서리를 찾고, 접기 슬라이더를 움직여 보세요. 두 모서리는 어떻게 되나요?",
+        },
+        {
+          type: "text",
+          md: "직육면체의 모서리를 잘라 펼친 그림을 **전개도**라고 해요. 접으면 따로 떨어져 있던 같은 번호의 두 모서리가 만나서 한 모서리가 돼요. 전개도 모양(가, 나, 다)을 바꿔도 이런 짝은 늘 같은 수만큼 있어요.",
         },
         {
           type: "check",
@@ -142,14 +194,14 @@ const lesson: Lesson = {
       title: "전개도의 길이",
       blocks: [
         {
-          type: "text",
-          md: "전개도의 각 변은 직육면체의 가로·세로·높이 가운데 하나예요. 슬라이더로 크기를 바꾸면서 전개도의 어느 변이 어느 길이인지 살펴보세요.",
-        },
-        {
           type: "widget",
           widget: "BoxNetFolder",
           params: { a: 5, b: 3, c: 2, layouts: ["cross"] },
-          caption: "높이를 바꾸면 전개도의 어느 부분이 늘어나나요?",
+          caption: "높이 슬라이더만 움직여 보세요. 전개도의 어느 부분이 늘어나나요?",
+        },
+        {
+          type: "text",
+          md: "전개도의 변은 모두 직육면체의 **가로·세로·높이** 가운데 하나와 길이가 같아요. 높이를 바꾸면 앞면·뒷면·왼쪽 면·오른쪽 면처럼 높이를 가진 면만 늘어나요.",
         },
         {
           type: "check",
@@ -174,14 +226,14 @@ const lesson: Lesson = {
       title: "정육면체 전개도 만들기",
       blocks: [
         {
-          type: "text",
-          md: "이번에는 정사각형 6칸을 직접 붙여 정육면체의 전개도를 만들어 봐요. 빈칸을 누르면 붙고, 붙은 칸을 누르면 떨어져요. 다 붙였으면 접어서 상자가 닫히는지 확인해요.",
-        },
-        {
           type: "widget",
           widget: "BoxNetFolder",
           params: { mode: "build", cells: [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]] },
-          caption: "지금은 십자 모양이에요. 칸을 옮겨 다른 모양의 전개도를 찾아보세요. 접으면 면이 겹치는 모양은 어떤 것인가요?",
+          caption: "빈칸을 누르면 칸이 붙고, 붙은 칸을 누르면 떨어져요. 칸을 옮겨 다른 모양을 만들고 접어 보세요. 면이 겹치는 모양은 어떤 것인가요?",
+        },
+        {
+          type: "text",
+          md: "**정육면체**는 정사각형 6개로 둘러싸인 직육면체예요. 그래서 정사각형 6칸을 변끼리 붙이면 전개도 후보가 돼요. 그런데 접었을 때 면이 겹치지 않고 상자가 닫혀야 진짜 전개도예요.",
         },
         {
           type: "check",
@@ -323,6 +375,28 @@ const lesson: Lesson = {
             {
               type: "text",
               md: "한 줄로 이어진 칸을 접으면 상자를 한 바퀴 빙 둘러싸요. 옆면은 4개뿐이니 다섯째 칸은 첫째 칸 위에 겹쳐요. 한 줄에는 **4칸까지만** 이어질 수 있어요.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "why-where-net",
+      question: "전개도는 어디에 써요?",
+      answer: [
+        {
+          type: "text",
+          md: "과자 상자나 택배 상자는 공장에서 큰 종이에 **전개도를 찍어 잘라 낸 뒤 접어서** 만들어요. 상자를 펼쳐 보면 풀칠하는 날개가 붙은 전개도가 보여요. 같은 상자도 전개도를 어떻게 그리느냐에 따라 버리는 종이의 양이 달라져요.",
+        },
+      ],
+      children: [
+        {
+          id: "why-box-shape",
+          question: "상자는 왜 대부분 직육면체예요?",
+          answer: [
+            {
+              type: "text",
+              md: "직육면체는 면이 모두 직사각형이고 모서리끼리 직각으로 만나서, 트럭이나 창고에 **빈틈없이 차곡차곡 쌓을 수 있어요.** 공 모양 상자라면 사이사이에 빈 곳이 생겨요.",
             },
           ],
         },
