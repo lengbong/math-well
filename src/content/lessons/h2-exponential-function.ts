@@ -40,7 +40,7 @@ const lesson: Lesson = {
           type: "callout",
           tone: "idea",
           title: "지수함수",
-          md: "$a > 0$, $a \\ne 1$일 때 $y = a^x$를 $a$를 **밑**으로 하는 **지수함수**라고 해요. $x$가 1만큼 커질 때마다 $y$는 $a$배가 돼요.",
+          md: "$a > 0$, $a \\ne 1$일 때 $y = a^x$를 $a$를 **밑**으로 하는 **지수함수**라고 해요. $x$가 1만큼 커질 때마다 $y$는 $a$배가 돼요. 밑에 이런 조건이 붙는 까닭은 3단계에서 그림으로 봐요.",
         },
         {
           type: "check",
@@ -82,7 +82,7 @@ const lesson: Lesson = {
             choices: ["1.5", "2.83", "3", "4"],
             answer: 1,
             hints: ["$x = 1$에서 2, $x = 2$에서 4예요. 그 사이 어디쯤일까요?", "$2^{1.5} = 2^1 \\times 2^{0.5}$이에요."],
-            explain: "$2^{1.5} = 2 \\times 2^{0.5} = 2\\sqrt{2} \\approx 2.83$이에요. 2와 4의 한가운데인 3보다 조금 작아요. 곡선이 아래로 볼록하게 휘어 있기 때문이에요.",
+            explain: "$2^{1.5} = 2 \\times 2^{0.5} = 2\\sqrt{2} \\approx 2.83$이에요. 2와 4의 한가운데인 3보다 조금 작아요. 곡선이 두 막대 꼭대기 $(1, 2)$, $(2, 4)$를 잇는 직선보다 아래로 처져 있기 때문이에요.",
           },
         },
       ],
@@ -126,7 +126,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "H2ExpFnGrowthBars",
-          params: { a: 2, bases: [2], reflect: true, jumps: false },
+          params: { a: 2, bases: [2], reflect: true, jumps: false, view: [-3.5, 3.5, -8.8, 8.8] },
           caption: "'y축 대칭'을 고르면 어떤 식이 되나요? 오른쪽으로 한 칸 갈 때 몇 배가 되나요? 'x축 대칭'도 골라 보세요.",
         },
         {

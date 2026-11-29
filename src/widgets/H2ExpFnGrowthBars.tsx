@@ -46,7 +46,7 @@ export const meta: WidgetMeta = {
  * - bases: 고를 수 있는 밑 목록. 기본 [1/3, 1/2, 2, 3] (1을 넣으면 '지수함수가 아니에요'를 보여 준다)
  * - bars: 정수 x마다 막대. 기본 true
  * - jumps: 막대 사이 '×a' 화살. 기본 true
- * - curve: 처음에 곡선을 보일지. 기본 true
+ * - curve: 곡선을 보일지(curveToggle이 있으면 처음 값). 기본 true
  * - curveToggle: '곡선 보기' 스위치. 기본 false
  * - probe: 칸 사이 x를 짚는 슬라이더. 기본 false. probeStep 기본 0.5, probeX 처음 값 기본 0.5
  * - reflect: 대칭이동 고르기. 기본 false
@@ -160,13 +160,14 @@ export default function H2ExpFnGrowthBars({ params, onState }: WidgetProps<Param
   const hit = (mk: number[]) => close(f(mk[0]), mk[1]);
   const throughMarks = marks.length > 0 && marks.every(hit);
 
-  useReportState(onState, { a, m, n, reflect, x: px, y: py, curve: curve || !p.curveToggle, throughMarks, isExp });
+  // 곡선 스위치가 있으면 그 값, 없으면 params.curve 그대로(1단계처럼 막대만 보일 때)
+  const showCurve = p.curveToggle ? curve : p.curve;
+  useReportState(onState, { a, m, n, reflect, x: px, y: py, curve: showCurve, throughMarks, isExp });
 
   // 식
   const expo = sx === 1 ? texShift(m) : m === 0 ? "-x" : `-(${texShift(m)})`;
   const tail = n === 0 ? "" : ` ${n > 0 ? "+" : "-"} ${texFrac(Math.abs(n))}`;
   const eq = `y = ${sy < 0 ? "-" : ""}${texBase(a)}^{${expo}}${tail}`;
-  const showCurve = curve || !p.curveToggle;
   const showAsym = p.asymptote || p.shift;
   const ratio = Math.pow(a, sx); // 오른쪽으로 한 칸 갈 때 막대가 몇 배
 

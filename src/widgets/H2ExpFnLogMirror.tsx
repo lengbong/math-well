@@ -284,7 +284,7 @@ export default function H2ExpFnLogMirror({ params, onState }: WidgetProps<Params
           <>
             <Point x={1 + m} y={n} tone="geometry" radius={5} />
             {!pair && (
-              <Label x={1 + m} y={n} place="se" tone="geometry" size={13}>
+              <Label x={1 + m} y={n} place={a > 1 ? "se" : "ne"} gap={a > 1 && n === 0 ? 18 : 8} tone="geometry" size={13}>
                 {`(${fmtFrac(1 + m)}, ${fmtFrac(n)})`}
               </Label>
             )}
