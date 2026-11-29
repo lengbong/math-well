@@ -235,7 +235,7 @@ export default function H2DerivUseTangentRuler({ params, onState }: WidgetProps<
           {mvt ? (
             <>
               <Readout label="평균변화율(청록 점선의 기울기)" tone="brand">
-                <Tex>{`\\frac{f(${texFrac(hi)}) - f(${texFrac(lo)})}{${texFrac(hi)} - ${texFrac(lo)}} = ${texFrac(secant)}`}</Tex>
+                <Tex>{`\\frac{f(${texFrac(hi)}) - f(${texFrac(lo)})}{${texFrac(hi)} - ${lo < 0 ? `(${texFrac(lo)})` : texFrac(lo)}} = ${texFrac(secant)}`}</Tex>
               </Readout>
               <Readout label="보라 자의 기울기" tone="algebra" emphasis>
                 <Tex>{`f'(${texFrac(x0)}) = ${texFrac(m)}`}</Tex>

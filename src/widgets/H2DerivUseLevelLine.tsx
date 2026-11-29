@@ -251,6 +251,19 @@ export default function H2DerivUseLevelLine({ params, onState }: WidgetProps<Par
                     {`${isMax ? "최대 " : isMin ? "최소 " : ""}${fmtFrac(f(c))}`}
                   </Label>
                 )}
+                {(f(c) > yMax || f(c) < yMin) && (
+                  // 무대 밖으로 나간 후보: 막대 끝(무대 가장자리)에 값과 화살표를 적는다
+                  <Label
+                    x={c}
+                    y={f(c) > yMax ? yMax : yMin}
+                    place={f(c) > yMax ? (c > (xMin + xMax) / 2 ? "sw" : "se") : c > (xMin + xMax) / 2 ? "nw" : "ne"}
+                    tone={t === "faint" ? "soft" : t}
+                    size={12}
+                    weight={isMax || isMin ? "bold" : "normal"}
+                  >
+                    {`${isMax ? "최대 " : isMin ? "최소 " : ""}${fmtFrac(f(c))} ${f(c) > yMax ? "↑" : "↓"}`}
+                  </Label>
+                )}
               </g>
             );
           })}

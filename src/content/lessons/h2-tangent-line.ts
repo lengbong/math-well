@@ -35,7 +35,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "H2DerivUseTangentRuler",
-          params: { coeffs: [0, 0, 1], a: 1, equation: "slope" },
+          params: { coeffs: [0, 0, 1], a: 1, equation: "slope", view: [-3, 3, -2, 10] },
           caption: "16배로 확대하면 곡선과 보라 자를 구별할 수 있나요? 1배로 돌아와 점을 옮기면 보라 계단의 높이는 어떻게 변하나요?",
         },
         {
@@ -161,7 +161,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "warn",
-          md: "P는 곡선 위의 점이 아니라서 **P에서의 미분계수 $f'(0)$은 접선의 기울기가 아니에요.** 곡선 밖의 점이 나오면 접점부터 $(t, f(t))$로 두어요.",
+          md: "P는 곡선 위의 점이 아니라서 **P의 $x$좌표를 넣은 $f'(0)$은 접선의 기울기가 아니에요.** 곡선 밖의 점이 나오면 접점부터 $(t, f(t))$로 두어요.",
         },
         {
           type: "check",

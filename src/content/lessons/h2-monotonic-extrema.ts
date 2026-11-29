@@ -146,7 +146,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "H2DerivUseSlopeWalker",
-          params: { coeffs: [0, 0, 0, 1], x: -1.5, view: [-2, 2, -4, 4], derivView: [-2, 8] },
+          params: { coeffs: [0, 0, 0, 1], x: -1.5, view: [-1.5, 1.5, -4, 4], derivView: [-2, 8] },
           caption: "x = 0의 왼쪽과 오른쪽에서 산길의 색은 다른가요? 아래 보라 그래프는 x축을 뚫고 지나가나요, 닿기만 하나요?",
         },
         {

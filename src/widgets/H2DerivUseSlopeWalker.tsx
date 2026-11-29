@@ -47,8 +47,8 @@ export const meta: WidgetMeta = {
  * - coeffs: f의 오름차순 계수. 기본 [0, -3, 0, 1] (y = x³ − 3x)
  * - x: 처음 위치. 기본 -2
  * - step: 걷는 간격. 기본 0.25
- * - view: [xMin, xMax, yMin, yMax]. 기본 [-2.5, 2.5, -4, 4]
- * - derivView: [yMin, yMax] 아래 무대(f′)의 세로 범위. 기본 [-4, 10]
+ * - view: [xMin, xMax, yMin, yMax]. 기본 [-2.25, 2.25, -5, 5] (산길이 무대 밖으로 나가지 않는 범위)
+ * - derivView: [yMin, yMax] 아래 무대(f′)의 세로 범위. 기본 [-4, 13]
  * - deriv: 아래 기울기 그래프. 기본 true
  * - paint: 오르막·내리막 칠하기. 기본 true / paintToggle: 칠하기 켜고 끄는 단추. 기본 false
  * - marks: 꼭대기·골짜기 표시. 기본 true
@@ -83,8 +83,8 @@ export default function H2DerivUseSlopeWalker({ params, onState }: WidgetProps<P
     coeffs: [0, -3, 0, 1] as number[],
     x: -2,
     step: 0.25,
-    view: [-2.5, 2.5, -4, 4] as number[],
-    derivView: [-4, 10] as number[],
+    view: [-2.25, 2.25, -5, 5] as number[],
+    derivView: [-4, 13] as number[],
     deriv: true,
     paint: true,
     paintToggle: false,
@@ -94,8 +94,8 @@ export default function H2DerivUseSlopeWalker({ params, onState }: WidgetProps<P
   const d1 = polyDeriv(coeffs);
   const f = (x: number) => cleanFloat(polyEval(coeffs, x));
   const fp = (x: number) => cleanFloat(polyEval(d1, x));
-  const [xMin, xMax, yMin, yMax] = r.view.length === 4 && r.view[1] > r.view[0] && r.view[3] > r.view[2] ? r.view : [-2.5, 2.5, -4, 4];
-  const [dMin, dMax] = r.derivView.length === 2 && r.derivView[1] > r.derivView[0] ? r.derivView : [-4, 10];
+  const [xMin, xMax, yMin, yMax] = r.view.length === 4 && r.view[1] > r.view[0] && r.view[3] > r.view[2] ? r.view : [-2.25, 2.25, -5, 5];
+  const [dMin, dMax] = r.derivView.length === 2 && r.derivView[1] > r.derivView[0] ? r.derivView : [-4, 13];
   const st = r.step > 0 ? r.step : 0.25;
   const snapX = (v: number) => cleanFloat(clamp(roundTo(v, st, 0), xMin, xMax));
 
