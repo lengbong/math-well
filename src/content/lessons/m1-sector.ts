@@ -1,6 +1,8 @@
 /**
  * 부채꼴의 호의 길이와 넓이(중1, 평면도형의 성질).
  * 위젯: SectorArcExplorer
+ * 레슨 내내 한 그림: 부채꼴 = 피자 한 조각. "이 조각은 피자 한 판의 몇 분의 몇?"이 모든 공식의 뿌리다.
+ * 색: 부채꼴(넓이) 주황, 호 파랑, 중심각 초록, 현·활꼴 분홍.
  */
 import type { Lesson } from "@/content/types";
 import type { SectorArcState } from "@/widgets/SectorArcExplorer";
@@ -28,16 +30,19 @@ const lesson: Lesson = {
       title: "부채꼴의 이름들",
       blocks: [
         {
-          type: "text",
-          md: `원 O에서 원 위의 두 점 A, B를 잡으면 원이 두 부분으로 나뉘어요. 이 가운데 한 부분을 **호 AB**라 하고 $\\overset{\\frown}{AB}$로 써요. 두 점을 이은 선분은 **현 AB**예요.
-
-두 반지름 OA, OB와 호 AB로 둘러싸인 도형이 **부채꼴 AOB**, 두 반지름이 이루는 각 ∠AOB가 **중심각**이에요. 현 AB와 호 AB로 둘러싸인 도형은 **활꼴**이라고 해요.`,
-        },
-        {
           type: "widget",
           widget: "SectorArcExplorer",
-          params: { r: 5, rMax: 6, angle: 100, show: ["chord"], lock: ["r"] },
-          caption: "주황 부분이 부채꼴, 분홍 부분이 활꼴이에요. 중심각을 180°로 만들면 어떻게 될까요?",
+          params: { r: 5, rMax: 6, angle: 100, show: ["chord"], labels: true, lock: ["r"] },
+          caption: "피자 한 조각처럼 생긴 그림에 이름표가 붙어 있어요. 점 B를 끌어 중심각을 180°로 만들면 이름표들이 어떻게 되나요?",
+        },
+        {
+          type: "text",
+          md: `피자 한 조각으로 이름을 익혀요. 피자의 가운데가 원의 중심 O, 조각의 두 칼자국이 반지름 OA, OB예요.
+
+- **파란 굽은 선**(피자의 둥근 테두리)이 **호 AB**예요. $\\overset{\\frown}{AB}$로 써요.
+- 주황과 분홍을 합친 **조각 전체**(두 반지름과 호로 둘러싸인 도형)가 **부채꼴 AOB**예요.
+- 조각 끝 뾰족한 곳의 **초록 각** ∠AOB가 **중심각**이에요.
+- 두 점 A, B를 곧게 이은 **분홍 선분**이 **현 AB**, 현과 호 사이의 **분홍 부분**이 **활꼴**이에요.`,
         },
         {
           type: "check",
@@ -104,9 +109,7 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: `원 한 바퀴는 360°예요. 중심각이 $x°$인 부채꼴은 원을 $\\frac{x}{360}$만큼 차지하니, 호의 길이도 원의 둘레 $2\\pi r$의 $\\frac{x}{360}$이에요.
-
-아래 막대에서 중심각의 비율과 호의 비율이 늘 똑같이 움직이는지 확인해 보세요.`,
+          md: "중심각이 60°인 조각은 피자 한 판(360°)의 몇 분의 몇일까요? 아래 막대에서 **초록**(중심각 ÷ 360°)과 **파랑**(호 ÷ 원의 둘레)이 늘 똑같이 움직이는지 보세요.",
         },
         {
           type: "widget",
@@ -114,7 +117,7 @@ const lesson: Lesson = {
           params: { r: 6, angle: 60, show: ["arc", "ratio"] },
           caption: "반지름 6, 중심각 60°이면 호의 길이는 원의 둘레의 몇 분의 몇인가요?",
         },
-        { type: "math", tex: "l = 2\\pi r \\times \\frac{x}{360}" },
+        { type: "math", tex: "(\\text{호}) = (\\text{원의 둘레}) \\times (\\text{몇 분의 몇})" },
         {
           type: "check",
           question: {
@@ -129,7 +132,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "반지름이 $r$, 중심각이 $x°$인 부채꼴의 호의 길이는 $l = 2\\pi r \\times \\frac{x}{360}$이에요. 원주율 $\\pi$는 어림하지 않고 그대로 남겨 써요.",
+          md: "원의 둘레는 $2\\pi r$, 중심각이 $x°$인 조각은 한 판의 $\\frac{x}{360}$이에요. 그래서 반지름이 $r$, 중심각이 $x°$인 부채꼴의 호의 길이는 $l = 2\\pi r \\times \\frac{x}{360}$이에요. 원주율 $\\pi$는 어림하지 않고 그대로 남겨 써요.",
         },
       ],
     },
@@ -139,7 +142,7 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "넓이도 같은 생각이에요. 원의 넓이 $\\pi r^2$ 가운데 중심각이 차지하는 비율 $\\frac{x}{360}$만큼이 부채꼴의 넓이예요.",
+          md: "넓이도 같은 생각이에요. 중심각이 90°인 조각은 피자 한 판의 몇 분의 몇일까요? **주황 막대**(넓이 ÷ 원의 넓이)를 보세요.",
         },
         {
           type: "widget",
@@ -147,7 +150,7 @@ const lesson: Lesson = {
           params: { r: 4, angle: 90, show: ["area", "ratio"] },
           caption: "중심각이 90°이면 넓이는 원의 넓이의 몇 분의 몇인가요?",
         },
-        { type: "math", tex: "S = \\pi r^2 \\times \\frac{x}{360}" },
+        { type: "math", tex: "S = \\underbrace{\\pi r^2}_{\\text{원의 넓이}} \\times \\underbrace{\\frac{x}{360}}_{\\text{몇 분의 몇}}" },
         {
           type: "check",
           question: {
@@ -171,16 +174,16 @@ const lesson: Lesson = {
       title: "호의 길이로 넓이 구하기",
       blocks: [
         {
-          type: "text",
-          md: `넓이 공식을 조금 바꿔 써 볼까요? $\\pi r^2 \\times \\frac{x}{360}$에서 $r$ 하나를 앞으로 꺼내면 나머지가 바로 호의 길이예요.`,
-        },
-        { type: "math", tex: "S = \\pi r^2 \\times \\frac{x}{360} = \\frac{1}{2} \\times r \\times \\left(2\\pi r \\times \\frac{x}{360}\\right) = \\frac{1}{2} r l" },
-        {
           type: "widget",
           widget: "SectorArcExplorer",
-          params: { r: 6, angle: 120, show: ["arc", "area", "halfRL"] },
-          caption: "반지름과 중심각을 바꿔도 ½ × 반지름 × 호의 길이가 늘 넓이와 같은지 확인해 보세요.",
+          params: { r: 6, angle: 120, show: ["arc", "area", "fan"], pieces: 4 },
+          caption: "피자 조각을 가느다란 삼각형으로 잘라 보세요. 조각 수를 늘릴수록 삼각형들의 넓이 합은 부채꼴의 넓이에 어떻게 다가가나요?",
         },
+        {
+          type: "text",
+          md: "잘게 자를수록 삼각형 하나하나의 **높이는 반지름 $r$에 가까워지고**, **밑변들을 이은 꺾은선은 파란 호** $l$에 가까워져요. 그래서 삼각형들의 넓이를 모두 더한 값은 밑변이 $l$, 높이가 $r$인 삼각형 하나의 넓이 $\\frac{1}{2} \\times l \\times r$에 가까워지고, 끝없이 잘게 자르면 부채꼴의 넓이와 같아져요.",
+        },
+        { type: "math", tex: "S = \\frac{1}{2} \\times r \\times l" },
         {
           type: "check",
           question: {
@@ -195,13 +198,38 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "반지름이 $r$, 호의 길이가 $l$인 부채꼴의 넓이는 $S = \\frac{1}{2} r l$이에요. 중심각을 몰라도 넓이를 구할 수 있어요. 밑변이 $l$, 높이가 $r$인 삼각형의 넓이와 꼴이 같아요.",
+          md: "반지름이 $r$, 호의 길이가 $l$인 부채꼴의 넓이는 $S = \\frac{1}{2} r l$이에요. 중심각을 몰라도 넓이를 구할 수 있어요. 식으로도 확인돼요: $\\pi r^2 \\times \\frac{x}{360}$에서 $r$ 하나를 앞으로 꺼내면 $\\frac{1}{2} \\times r \\times \\left(2\\pi r \\times \\frac{x}{360}\\right)$이고, 괄호 안이 바로 호의 길이예요.",
         },
       ],
     },
   ],
 
   whys: [
+    {
+      id: "why-use-sector",
+      question: "부채꼴의 넓이와 호의 길이는 어디에 써요?",
+      answer: [
+        {
+          type: "text",
+          md: `피자·케이크를 몇 조각으로 나눌 때 한 조각의 크기, 시계 바늘 끝이 지나간 길, 와이퍼가 닦는 유리의 넓이, 스프링클러가 물을 뿌리는 땅의 넓이가 모두 부채꼴이에요.
+
+원뿔 모양 고깔모자를 종이로 만들 때도 펼친 모양이 부채꼴이라, 호의 길이로 모자 입구의 둘레를 맞춰요. 원그래프에서 각 부분의 크기도 중심각에 정비례해서 그려요.`,
+        },
+      ],
+      children: [
+        {
+          id: "why-pie-chart",
+          question: "원그래프도 부채꼴이에요?",
+          answer: [
+            {
+              type: "text",
+              md: "네. 전체의 25%인 항목은 중심각을 $360° \\times \\frac{25}{100} = 90°$로 그려요. 넓이가 중심각에 정비례하니, 조각의 넓이가 비율을 그대로 보여 줘요.",
+            },
+          ],
+          leadsTo: "e6-pie-graph",
+        },
+      ],
+    },
     {
       id: "why-proportional",
       question: "왜 호의 길이와 넓이가 중심각에 정비례해요?",
@@ -328,7 +356,7 @@ const lesson: Lesson = {
         prompt: "반지름이 6 cm, 중심각이 120°인 부채꼴의 호의 길이는 $\\square\\pi$ cm예요. □에 알맞은 수를 쓰세요.",
         answer: 4,
         unit: "π",
-        hints: ["$l = 2\\pi r \\times \\frac{x}{360}$", "120°는 360°의 $\\frac{1}{3}$이에요."],
+        hints: ["120°짜리 조각은 피자 한 판(360°)의 몇 분의 몇인가요? $\\frac{1}{3}$이에요.", "원의 둘레 $2\\pi \\times 6 = 12\\pi$의 $\\frac{1}{3}$을 구해요."],
         explain: "$2\\pi \\times 6 \\times \\frac{120}{360} = 12\\pi \\times \\frac{1}{3} = 4\\pi\\,(\\text{cm})$예요.",
       },
     },
@@ -341,7 +369,7 @@ const lesson: Lesson = {
         prompt: "반지름이 10 cm, 중심각이 72°인 부채꼴의 넓이는 $\\square\\pi\\,\\text{cm}^2$예요. □에 알맞은 수를 쓰세요.",
         answer: 20,
         unit: "π",
-        hints: ["$S = \\pi r^2 \\times \\frac{x}{360}$", "72°는 360°의 $\\frac{1}{5}$이에요."],
+        hints: ["72°짜리 조각은 피자 한 판(360°)의 몇 분의 몇인가요? $360 \\div 72 = 5$이니 $\\frac{1}{5}$이에요.", "원의 넓이 $\\pi \\times 10^2 = 100\\pi$의 $\\frac{1}{5}$을 구해요."],
         explain: "$\\pi \\times 10^2 \\times \\frac{72}{360} = 100\\pi \\times \\frac{1}{5} = 20\\pi\\,(\\text{cm}^2)$예요.",
       },
     },
