@@ -12,6 +12,9 @@
  * - a, b: 처음에 골라 둘 선(기본 없음)
  * - plane: 색칠해 보여 줄 평면의 꼭짓점들(예: ["A","C","G","E"])
  * - move: 꼬인 위치일 때 평행이동 복사본을 보여 줄지 처음값(기본 true), moveToggle(기본 true)
+ * - pick: 선을 눌러 고를 수 있는지(기본 true). false면 선 고르기·위치 관계 표시를 숨기고 그림만 돌린다
+ * - shadow: plane을 아랫면 위로 수직으로 비춘 그림자를 보여 주는 단추를 둔다(기본 false).
+ *   켜면 plane의 각 꼭짓점에서 아랫면으로 금색 점선(빛)과 회색 그림자, 두 넓이와 그 비를 보여 준다
  *
  * onState: { a, b, relation: "same"|"meet"|"parallel"|"skew"|null, angle: 도(소수 첫째 자리) | null }
  */
@@ -240,7 +243,7 @@ function TapLine({ pr, a, b, tapProps, children }: { pr: Proj; a: P3; b: P3; tap
   const [x1, y1] = pr.pt(a);
   const [x2, y2] = pr.pt(b);
   return (
-    <g {...tapProps} className="cursor-pointer">
+    <g {...tapProps} className={Object.keys(tapProps).length ? "cursor-pointer" : undefined}>
       <line x1={x1} y1={y1} x2={x2} y2={y2} className="mw-tap-ring stroke-brand opacity-0" strokeWidth={9} strokeLinecap="round" strokeOpacity={0.45} />
       {children}
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="transparent" strokeWidth={22} strokeLinecap="round" />
@@ -318,6 +321,8 @@ export default function H3SpaceCubeLines({ params, onState }: WidgetProps<Record
     plane: undefined as unknown,
     move: true,
     moveToggle: true,
+    pick: true,
+    shadow: false,
   });
   const lines: string[] = Array.isArray(p.lines)
     ? (p.lines as unknown[]).filter(isName)
@@ -335,9 +340,20 @@ export default function H3SpaceCubeLines({ params, onState }: WidgetProps<Record
     b: isName(p.b) ? p.b : null,
   }));
   const [move, setMove] = useState(p.move);
+  const [shadowOn, setShadowOn] = useState(false);
+  const pick = p.pick;
+  const plane3 = plane.map((c) => CUBE[c]);
+  const planeDown = plane3.map((q) => [q[0], q[1], 0] as P3);
+  const areaOf = (pts: P3[]) => {
+    let acc: P3 = [0, 0, 0];
+    for (let i = 1; i + 1 < pts.length; i++) acc = padd(acc, pcross(psub(pts[i], pts[0]), psub(pts[i + 1], pts[0])));
+    return plen(acc) / 2;
+  };
+  const planeName = plane.join("");
+  const downName = plane3.map((q) => Object.keys(CUBE).find((k) => plen(psub(CUBE[k], [q[0], q[1], 0])) < 1e-9) ?? "?").join("");
 
   const onTap = (key: string) => {
-    if (!key.startsWith("l:")) return;
+    if (!pick || !key.startsWith("l:")) return;
     const n = key.slice(2);
     setSel((s) => {
       if (fixed) return n === fixed ? s : { a: fixed, b: s.b === n ? null : n };
@@ -396,8 +412,17 @@ export default function H3SpaceCubeLines({ params, onState }: WidgetProps<Record
 
   return (
     <WidgetFrame
-      hint={fixed ? `선을 눌러 ${josa(fixed, "과/와")} 비교할 선을 골라 보세요. 끌면 돌아가요` : "선을 두 개 눌러 골라 보세요. 끌면 돌아가요"}
+      hint={!pick ? "그림을 끌면 돌아가요" : fixed ? `선을 눌러 ${josa(fixed, "과/와")} 비교할 선을 골라 보세요. 끌면 돌아가요` : "선을 두 개 눌러 골라 보세요. 끌면 돌아가요"}
       readout={
+        !pick ? (
+          p.shadow && shadowOn && plane3.length >= 3 ? (
+            <>
+              <Readout label={`삼각형 ${planeName}의 넓이 S`} tone="geometry">{`약 ${fmtNum(areaOf(plane3), { digits: 2 })}`}</Readout>
+              <Readout label={`그림자 ${downName}의 넓이 S′`} tone="ink" emphasis>{`약 ${fmtNum(areaOf(planeDown), { digits: 2 })}`}</Readout>
+              <Readout label="S′ ÷ S = cos θ" tone="gold">{`약 ${fmtNum(areaOf(planeDown) / (areaOf(plane3) || 1), { digits: 3 })}`}</Readout>
+            </>
+          ) : null
+        ) : (
         <>
           <Readout label="고른 선" tone="function">
             {a ? `파랑 ${a}` : "파랑: 아직 없음"}
@@ -415,10 +440,12 @@ export default function H3SpaceCubeLines({ params, onState }: WidgetProps<Record
             </Readout>
           )}
         </>
+        )
       }
       controls={
         <>
-          {p.moveToggle && <Toggle label="꼬인 위치면 평행이동해 보기" checked={move} onChange={setMove} />}
+          {p.shadow && <Toggle label="아랫면에 수직으로 빛 비추기" checked={shadowOn} onChange={setShadowOn} />}
+          {pick && p.moveToggle && <Toggle label="꼬인 위치면 평행이동해 보기" checked={move} onChange={setMove} />}
           <RotateButtons rotate={orbit.rotate} />
         </>
       }
@@ -427,7 +454,7 @@ export default function H3SpaceCubeLines({ params, onState }: WidgetProps<Record
         orbit={orbit}
         radius={2.1}
         center={CUBE_CENTER}
-        role="group"
+        role={pick ? "group" : "img"}
         label={`정육면체 ABCD-EFGH. ${a ? `파랑 선 ${a}` : ""} ${b ? `분홍 선 ${b}` : ""} ${relation ? REL_TEXT[relation] : ""} ${angle !== null ? `이루는 각 ${fmtDeg(angle)}` : ""}.`}
       >
         {(pr) => (
@@ -435,7 +462,12 @@ export default function H3SpaceCubeLines({ params, onState }: WidgetProps<Record
             {FACES.map((f, i) => (
               <Poly key={f.v} pr={pr} pts={f.v.split("").map((c) => CUBE[c])} cls="fill-sunken" op={faceVis[i] ? 0.35 : 0.15} />
             ))}
-            {plane.length >= 3 && <Poly pr={pr} pts={plane.map((c) => CUBE[c])} cls="fill-strand-geometry" op={0.28} stroke="stroke-strand-geometry" w={1.5} />}
+            {p.shadow && shadowOn && plane3.length >= 3 && (
+              <>
+                <Poly pr={pr} pts={planeDown} cls="fill-ink" op={0.3} stroke="stroke-ink" w={1.5} />
+              </>
+            )}
+            {plane.length >= 3 && <Poly pr={pr} pts={plane3} cls="fill-strand-geometry" op={0.28} stroke="stroke-strand-geometry" w={1.5} />}
             {/* 바탕 모서리 */}
             {EDGES.map((n) => {
               const [u, v] = ends(n);
@@ -446,7 +478,7 @@ export default function H3SpaceCubeLines({ params, onState }: WidgetProps<Record
               const [u, v] = ends(n);
               const col = colorOf(n);
               const isEdge = EDGES.includes(n);
-              const tapProps = fixed && n === fixed ? {} : orbit.tap(`l:${n}`, `${lineKind(n)} ${n}`, n === a || n === b);
+              const tapProps = !pick || (fixed && n === fixed) ? {} : orbit.tap(`l:${n}`, `${lineKind(n)} ${n}`, n === a || n === b);
               return (
                 <TapLine key={n} pr={pr} a={u} b={v} tapProps={tapProps}>
                   {col ? (
@@ -459,6 +491,8 @@ export default function H3SpaceCubeLines({ params, onState }: WidgetProps<Record
                 </TapLine>
               );
             })}
+            {/* 그림자 빛줄기(아랫면으로 수직) */}
+            {p.shadow && shadowOn && plane3.map((q, i) => (plen(psub(q, planeDown[i])) > 1e-9 ? <Seg key={`drop${i}`} pr={pr} a={q} b={planeDown[i]} cls="stroke-gold" w={2.6} dashed /> : null))}
             {/* 만나는 점과 각 */}
             {relation === "meet" && meetAt && a && b && (
               <>

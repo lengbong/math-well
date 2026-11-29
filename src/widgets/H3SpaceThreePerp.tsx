@@ -142,7 +142,7 @@ export default function H3SpaceThreePerp({ params, onState }: WidgetProps<Record
         {(pr) => (
           <>
             <Poly pr={pr} pts={floor} cls="fill-strand-geometry-soft" op={0.6} stroke="stroke-strand-geometry" w={1} />
-            <Txt pr={pr} p={floor[0]} dx={8} dy={-12} cls="fill-strand-geometry" size={12}>
+            <Txt pr={pr} p={floor[1]} away={[d / 2, 0, 0]} off={16} cls="fill-strand-geometry" size={12}>
               바닥 α
             </Txt>
             {wall && <Poly pr={pr} pts={[P, O, H]} cls="fill-gold" op={0.18} />}

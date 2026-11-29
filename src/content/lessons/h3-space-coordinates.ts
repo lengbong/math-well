@@ -66,7 +66,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "H3SpaceCoordBox",
-          params: { mode: "distance", A: [0, 1, 0], B: [2, 3, 1], min: 0 },
+          params: { mode: "distance", A: [0, 1, 0], B: [2, 3, 1], min: 0, max: 3 },
           caption: "A와 B를 맞은편 꼭짓점으로 하는 상자예요. 보라 점선(바닥 대각선)을 먼저 구하고, 그다음 분홍 AB를 구해요.",
         },
         {
@@ -78,7 +78,11 @@ const lesson: Lesson = {
 
 그래서 AB$^2$ = 가로$^2$ + 세로$^2$ + 높이$^2$이에요. 그림에서 $4 + 4 + 1 = 9$라 AB = 3이에요.`,
         },
-        { type: "math", tex: "\\overline{AB} = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}" },
+        {
+          type: "text",
+          md: "A$(x_1, y_1, z_1)$, B$(x_2, y_2, z_2)$이면 상자의 가로·세로·높이는 $x_2 - x_1$, $y_2 - y_1$, $z_2 - z_1$이에요.",
+        },
+        { type: "math", tex: "\\begin{aligned}\\overline{AB}^2 = {} & (x_2 - x_1)^2 + (y_2 - y_1)^2 \\\\ & + (z_2 - z_1)^2\\end{aligned}" },
         {
           type: "check",
           question: {
@@ -104,7 +108,7 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "puzzle",
-            prompt: "선분 AB를 $m : n$으로 나누는 점 P를 움직여, P가 $(3, 2, 2)$가 되게 해 보세요.",
+            prompt: "$m$과 $n$을 바꿔, 선분 AB를 $m : n$으로 나누는 금색 점 P가 $(3, 2, 2)$가 되게 해 보세요.",
             widget: "H3SpaceCoordBox",
             params: { mode: "section", A: [1, 4, 0], B: [4, 1, 3], m: 1, n: 1, min: 0 },
             goal: (s) => {
@@ -112,16 +116,20 @@ const lesson: Lesson = {
               return !!t && t.P[0] === 3 && t.P[1] === 2 && t.P[2] === 2;
             },
             hints: ["$x$좌표만 보면 1에서 4까지 3칸이에요. P의 $x$좌표가 3이려면 A 쪽 몇 칸, B 쪽 몇 칸이어야 할까요?", "A에서 2칸, B까지 1칸이에요. $m : n = 2 : 1$이에요."],
-            explain: "$m : n = 2 : 1$이면 P $= \\left(\\frac{2 \\times 4 + 1 \\times 1}{3}, \\frac{2 \\times 1 + 1 \\times 4}{3}, \\frac{2 \\times 3 + 1 \\times 0}{3}\\right) = (3, 2, 2)$예요.",
+            explain: "$m : n = 2 : 1$이면 $x$좌표는 $\\frac{2 \\times 4 + 1 \\times 1}{3} = 3$, $y$좌표는 $\\frac{2 \\times 1 + 1 \\times 4}{3} = 2$, $z$좌표는 $\\frac{2 \\times 3 + 1 \\times 0}{3} = 2$예요. 그래서 P$(3, 2, 2)$예요.",
           },
         },
         {
           type: "text",
           md: `선분 AB 위의 점 P가 $\\overline{AP} : \\overline{PB} = m : n$이면 P는 AB를 $m : n$으로 **내분**한다고 해요.
 
-선분을 x축, y축, z축에 각각 비춰 보면, 그림자도 똑같이 $m : n$으로 나뉘어요. 그래서 고1에서 배운 수직선 위의 내분점 공식을 **좌표마다 따로** 쓰면 돼요.`,
+위젯의 값 표시줄처럼 $x$, $y$, $z$좌표를 **하나씩 따로** 계산하면 돼요. 바닥에 비친 회색 그림자 선분도 똑같이 $m : n$으로 나뉘는 것처럼, 각 축 방향으로도 같은 비로 나뉘기 때문이에요. 고1에서 배운 수직선 위의 내분점 공식을 좌표마다 쓰는 거예요.`,
         },
-        { type: "math", tex: "P\\left(\\frac{mx_2 + nx_1}{m + n},\\ \\frac{my_2 + ny_1}{m + n},\\ \\frac{mz_2 + nz_1}{m + n}\\right)" },
+        { type: "math", tex: "x = \\frac{mx_2 + nx_1}{m + n}" },
+        {
+          type: "text",
+          md: "$y$좌표, $z$좌표도 같은 꼴이에요: $\\frac{my_2 + ny_1}{m + n}$, $\\frac{mz_2 + nz_1}{m + n}$.",
+        },
         {
           type: "check",
           question: {
@@ -222,7 +230,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "수직선 위의 점은 수 하나, 평면 위의 점은 수 두 개(가로, 세로)로 정해졌어요. 공간에는 **높이**라는 방향이 하나 더 있어서 수 세 개가 필요해요. 엘리베이터가 있는 건물에서 '몇 동, 몇 호' 말고 '몇 층'까지 말해야 하는 것과 같아요.",
+          md: "수직선 위의 점은 수 하나, 평면 위의 점은 수 두 개(가로, 세로)로 정해졌어요. 공간에는 **높이**라는 방향이 하나 더 있어서 수 세 개가 필요해요. 큰 건물에서 친구를 찾을 때 지도 위의 자리만으로는 모자라고 '몇 층'까지 알아야 하는 것과 같아요.",
         },
       ],
       children: [

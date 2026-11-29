@@ -74,7 +74,7 @@ $\\cos\\theta = \\dfrac{\\text{밑변}}{\\text{빗변}} = \\dfrac{AB'}{AB}$
 
 예요. 그래서 그림자 길이는 막대 길이의 $\\cos\\theta$배예요. 이때 $\\theta$를 **직선 AB와 바닥이 이루는 각**이라고 해요. 직선과 그 정사영이 이루는 각이에요.`,
         },
-        { type: "math", tex: "\\overline{A'B'} = \\overline{AB}\\cos\\theta" },
+        { type: "math", tex: "\\overline{AB'} = \\overline{AB}\\cos\\theta" },
         {
           type: "check",
           question: {
@@ -170,8 +170,8 @@ $\\cos\\theta = \\dfrac{\\text{밑변}}{\\text{빗변}} = \\dfrac{AB'}{AB}$
         {
           type: "widget",
           widget: "H3SpaceCubeLines",
-          params: { plane: ["A", "F", "H"], lines: ["AF", "FH", "AH", "BD"], moveToggle: false },
-          caption: "초록 삼각형 AFH를 아랫면에 수직으로 비추면 A는 A, F는 B, H는 D로 떨어져요. 그림자는 어떤 삼각형인가요?",
+          params: { plane: ["A", "F", "H"], lines: ["AF", "FH", "AH", "BD"], pick: false, shadow: true },
+          caption: "'빛 비추기'를 켜서 초록 삼각형 AFH를 아랫면에 수직으로 비춰 보세요. F와 H는 어디로 떨어지나요? 그림자는 어떤 삼각형인가요?",
         },
         {
           type: "text",
@@ -179,7 +179,7 @@ $\\cos\\theta = \\dfrac{\\text{밑변}}{\\text{빗변}} = \\dfrac{AB'}{AB}$
 
 $\\cos\\theta = \\dfrac{S'}{S}$
 
-예요. 한 모서리가 2인 정육면체에서 삼각형 AFH는 한 변이 $2\\sqrt{2}$인 정삼각형이라 $S = \\frac{\\sqrt{3}}{4} \\times 8 = 2\\sqrt{3}$이에요. 그림자 삼각형 ABD는 $S' = \\frac{1}{2} \\times 2 \\times 2 = 2$예요. 그래서 평면 AFH와 아랫면이 이루는 각은 $\\cos\\theta = \\frac{2}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{3}$을 만족해요.`,
+예요. 한 모서리가 2인 정육면체에서 삼각형 AFH의 세 변은 모두 면의 대각선이라, 한 변이 $2\\sqrt{2}$인 정삼각형이에요. 한 변이 $a$인 정삼각형의 넓이는 $\\frac{\\sqrt{3}}{4}a^2$이니 $S = \\frac{\\sqrt{3}}{4} \\times 8 = 2\\sqrt{3}$이에요. 그림에서 F는 B로, H는 D로 떨어지니 그림자는 삼각형 ABD이고 $S' = \\frac{1}{2} \\times 2 \\times 2 = 2$예요. 그래서 평면 AFH와 아랫면이 이루는 각은 $\\cos\\theta = \\frac{2}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{3}$을 만족해요.`,
         },
         {
           type: "check",
@@ -265,7 +265,7 @@ $\\cos\\theta = \\dfrac{S'}{S}$
           answer: [
             {
               type: "text",
-              md: "직사각형 넓이가 가로 × 세로라는 것에서 나와요. 아주 가는 띠는 거의 직사각형이라 (길이) × (폭)으로 넓이를 구할 수 있어요. 나중에 적분에서도 이렇게 잘게 잘라 넓이를 구해요.",
+              md: "직사각형 넓이가 가로 × 세로라는 것에서 나와요. 아주 가는 띠는 거의 직사각형이라 (길이) × (폭)으로 넓이를 구할 수 있어요. 적분으로 넓이를 구할 때도 이렇게 잘게 잘라 더해요.",
             },
           ],
         },
@@ -350,15 +350,18 @@ $\\cos\\theta = \\dfrac{S'}{S}$
     },
     {
       id: "boss-cube-section",
-      title: "보스: 정육면체의 비스듬한 단면",
+      title: "보스: 모서리 중점을 지나는 단면",
       level: 3,
       question: {
         kind: "choice",
-        prompt: "한 모서리의 길이가 2인 정육면체 ABCD-EFGH에서 평면 BDE와 평면 ABCD가 이루는 각을 $\\theta$라 할 때, $\\cos\\theta$의 값은 무엇일까요?",
-        choices: ["$\\dfrac{\\sqrt{3}}{3}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{6}}{3}$"],
+        prompt: "한 모서리의 길이가 2인 정육면체 ABCD-EFGH에서 모서리 AE의 중점을 M이라 해요. 평면 BDM과 평면 ABCD가 이루는 각을 $\\theta$라 할 때, $\\cos\\theta$의 값은 무엇일까요?",
+        choices: ["$\\dfrac{\\sqrt{6}}{3}$", "$\\dfrac{\\sqrt{3}}{3}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{1}{2}$"],
         answer: 0,
-        hints: ["삼각형 BDE를 평면 ABCD 위로 정사영하면 E는 A로 떨어져요. 그림자는 삼각형 ABD예요.", "삼각형 BDE는 한 변이 $2\\sqrt{2}$인 정삼각형이에요. 두 넓이를 구해 $\\cos\\theta = \\frac{S'}{S}$로 계산해요."],
-        explain: "BD, DE, EB는 모두 면의 대각선이라 삼각형 BDE는 한 변이 $2\\sqrt{2}$인 정삼각형이고 $S = \\frac{\\sqrt{3}}{4} \\times (2\\sqrt{2})^2 = 2\\sqrt{3}$이에요. 정사영은 삼각형 ABD라 $S' = \\frac{1}{2} \\times 2 \\times 2 = 2$예요. $\\cos\\theta = \\frac{2}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{3}$이에요.",
+        hints: [
+          "삼각형 BDM을 평면 ABCD 위로 정사영하면 M은 A로 떨어져요. 그림자는 삼각형 ABD이고 넓이는 2예요.",
+          "정사각형 ABCD의 중심을 O라 하면 $AO \\perp BD$이고 $MA \\perp$ (평면 ABCD)예요. 삼수선 정리로 $MO \\perp BD$이니 MO가 삼각형 BDM의 높이예요.",
+        ],
+        explain: "정사각형 ABCD의 중심을 O라 하면 $AO = \\sqrt{2}$, $AM = 1$이고 삼수선 정리로 $MO \\perp BD$예요. $MO = \\sqrt{2 + 1} = \\sqrt{3}$이라 $S = \\frac{1}{2} \\times 2\\sqrt{2} \\times \\sqrt{3} = \\sqrt{6}$이에요. 정사영은 삼각형 ABD라 $S' = 2$예요. $\\cos\\theta = \\frac{2}{\\sqrt{6}} = \\frac{\\sqrt{6}}{3}$이에요. (직각삼각형 MAO에서 $\\cos\\theta = \\frac{AO}{MO} = \\frac{\\sqrt{2}}{\\sqrt{3}}$로 확인해도 같아요.)",
       },
     },
   ],

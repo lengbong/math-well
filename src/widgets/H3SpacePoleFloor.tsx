@@ -6,7 +6,8 @@
  *   바닥 위의 빨강·파랑 두 직선, 그리고 마음대로 돌리는 회색 직선과 이루는 각을 본다.
  *   빨강·파랑과 모두 90°이면 회색 선을 어떻게 돌려도 90°다(직선과 평면의 수직).
  * mode "hinge": 교선(경첩)을 공유하는 두 반평면을 노트북처럼 펼친다. 교선 위의 점 O에서
- *   각 판 위에 교선과 수직인 반직선을 그어 그 사잇각(이면각)을 잰다. '비스듬히 긋기'를 켜면
+ *   각 판 위에 교선과 수직인 반직선을 그어 그 사잇각(이면각의 크기)을 잰다. 두 평면이 이루는 각은
+ *   이면각 θ와 180° − θ 가운데 크지 않은 쪽(0° ~ 90°)이다(교과서 정의). '비스듬히 긋기'를 켜면
  *   교선과 45°로 그은 두 반직선의 사잇각이 이면각과 달라지는 것을 볼 수 있다.
  *
  * params
@@ -21,7 +22,7 @@
  *
  * onState:
  * - pole: { mode, tx, ty, phi, angRed, angBlue, angGray, upright }
- * - hinge: { mode, theta, slant, slantAngle }
+ * - hinge: { mode, theta, angle(두 평면이 이루는 각), slant, slantAngle }
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
@@ -55,7 +56,7 @@ export const meta: WidgetMeta = {
 
 export type H3SpacePoleFloorState =
   | { mode: "pole"; tx: number; ty: number; phi: number; angRed: number; angBlue: number; angGray: number; upright: boolean }
-  | { mode: "hinge"; theta: number; slant: boolean; slantAngle: number };
+  | { mode: "hinge"; theta: number; angle: number; slant: boolean; slantAngle: number };
 
 const dirAt = (deg: number): P3 => [Math.cos(deg * DEG), Math.sin(deg * DEG), 0];
 
@@ -241,7 +242,8 @@ function Hinge({ p, onState }: { p: P; onState?: (s: H3SpacePoleFloorState) => v
   const sA = padd(pmul(nA, c45), pmul(e, c45));
   const sB = padd(pmul(nB, c45), pmul(e, c45));
   const slantAngle = round1(angleDeg3(sA, sB));
-  useReportState(onState, { mode: "hinge", theta, slant, slantAngle });
+  const angle = Math.min(theta, 180 - theta);
+  useReportState(onState, { mode: "hinge", theta, angle, slant, slantAngle });
 
   const U = 3,
     V = 2.4;
@@ -260,8 +262,11 @@ function Hinge({ p, onState }: { p: P; onState?: (s: H3SpacePoleFloorState) => v
       hint="슬라이더로 판을 펼쳐 보세요. 그림을 끌면 돌려 볼 수 있어요"
       readout={
         <>
-          <Readout label="두 평면이 이루는 각" tone="gold" emphasis>
+          <Readout label="이면각 ∠AOB" tone="gold" emphasis>
             {fmtDeg(theta)}
+          </Readout>
+          <Readout label="두 평면이 이루는 각" tone="brand" emphasis>
+            {theta > 90 ? `${fmtDeg(angle)} (= 180° − ${fmtDeg(theta)})` : fmtDeg(angle)}
           </Readout>
           {slant && (
             <Readout label="비스듬한 두 반직선의 사잇각" tone="data">
@@ -278,7 +283,7 @@ function Hinge({ p, onState }: { p: P; onState?: (s: H3SpacePoleFloorState) => v
         </>
       }
     >
-      <SpaceStage orbit={orbit} radius={3.3} center={[0.6, 0, 1.1]} label={`교선을 공유하는 두 판. 두 평면이 이루는 각 ${fmtDeg(theta)}.`}>
+      <SpaceStage orbit={orbit} radius={3.3} center={[0.6, 0, 1.1]} label={`교선을 공유하는 두 판. 이면각 ${fmtDeg(theta)}, 두 평면이 이루는 각 ${fmtDeg(angle)}.`}>
         {(pr) => {
           const A = pmul(nA, r);
           const B = pmul(nB, r);

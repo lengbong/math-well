@@ -26,7 +26,7 @@
  */
 import { useState, type ReactNode } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { Readout, Stepper, Toggle, WidgetFrame, clamp, fmtFrac, fmtNum, isLocked, useReportState, withDefaults } from "@/widgets/kit";
+import { Readout, Stepper, Toggle, WidgetFrame, clamp, fmtFrac, fmtNum, isLocked, josa, useReportState, withDefaults } from "@/widgets/kit";
 import { RotateButtons, useOrbit } from "@/widgets/PrismPyramidViewer";
 import { Dot, Path3, Poly, Seg, SpaceStage, TEXTBOOK_VIEW, Txt, padd, pmul, psub, type P3, type Proj } from "@/widgets/H3SpaceCubeLines";
 
@@ -236,6 +236,7 @@ export default function H3SpaceCoordBox({ params, onState }: WidgetProps<Record<
     label = `A${coord(A0)}, B${coord(B)}, 거리의 제곱 ${d2}.`;
     readout = (
       <>
+        <Readout label="두 점">{`A${coord(A0)}, B${coord(B)}`}</Readout>
         <Readout label="세 모서리" tone="number">{`${fmtNum(Math.abs(d[0]))}, ${fmtNum(Math.abs(d[1]))}, ${fmtNum(Math.abs(d[2]))}`}</Readout>
         <Readout label="바닥 대각선²" tone="algebra">{`${par(d[0])}² + ${par(d[1])}² = ${floor2}`}</Readout>
         <Readout label="AB²" tone="data" emphasis>{`${floor2} + ${par(d[2])}² = ${d2}`}</Readout>
@@ -257,14 +258,18 @@ export default function H3SpaceCoordBox({ params, onState }: WidgetProps<Record<
           <Seg pr={pr} a={A0} b={B} cls="stroke-strand-data" w={4} />
           <Dot pr={pr} p={A0} r={5} cls="fill-ink" />
           <Dot pr={pr} p={B} r={5.5} cls="fill-strand-data" />
-          <Txt pr={pr} p={A0} dx={-14} dy={12}>{`A${coord(A0)}`}</Txt>
-          <Txt pr={pr} p={B} dy={-15} cls="fill-strand-data">{`B${coord(B)}`}</Txt>
+          <Txt pr={pr} p={A0} away={B} off={14}>
+            A
+          </Txt>
+          <Txt pr={pr} p={B} away={A0} off={14} cls="fill-strand-data">
+            B
+          </Txt>
         </>
       );
     };
   } else if (mode === "section") {
     hint = "단추로 m과 n을 바꿔 보세요. 선분이 m + n칸으로 나뉘어요";
-    label = `A${coord(A0)}, B${coord(B)}를 ${m} : ${n}으로 내분하는 점 P${coord(SP)}.`;
+    label = `A${coord(A0)}, ${josa(`B${coord(B)}`, "을/를")} ${josa(`${m} : ${n}`, "으로/로")} 내분하는 점 P${coord(SP)}.`;
     readout = (
       <>
         <Readout label="m : n" tone="data">{`${m} : ${n}`}</Readout>
