@@ -113,12 +113,12 @@ function DiffBar({ pf, pf2, diff }: { pf: number; pf2: number; diff: number }) {
   const k = (W - 20) / Math.max(pf, pf2, 1e-9);
   const short = Math.min(pf, pf2);
   return (
-    <svg viewBox={`0 0 ${W} 62`} width="100%" className="block max-w-md" role="img" aria-label={`파란 줄 ${n2(pf)}, 주황 줄 ${n2(pf2)}, 차 ${n2(diff)}`}>
+    <svg viewBox={`0 0 ${W} 64`} width="100%" className="block max-w-md" role="img" aria-label={`파란 줄 ${n2(pf)}, 주황 줄 ${n2(pf2)}, 차 ${n2(diff)}`}>
+      <rect x={10 + short * k} y={4} width={Math.max(0, diff * k)} height={27} className={`${tone("algebra").fillSoft} ${tone("algebra").stroke}`} strokeWidth={1.5}  />
       <line x1={10} x2={10 + pf * k} y1={10} y2={10} className={tone("function").stroke} strokeWidth={7} />
       <line x1={10} x2={10 + pf2 * k} y1={24} y2={24} className={tone("gold").stroke} strokeWidth={7} />
-      <rect x={10 + short * k} y={4} width={Math.max(0, diff * k)} height={27} className={`${tone("algebra").fillSoft} ${tone("algebra").stroke}`} strokeWidth={1.5} fillOpacity={0.6} />
       <line x1={10} x2={10} y1={2} y2={32} className={tone("ink").stroke} strokeWidth={1.5} />
-      <text x={W / 2} y={52} textAnchor="middle" fontSize={13} className={tone("algebra").fill}>
+      <text x={W / 2} y={56} textAnchor="middle" fontSize={16} className={tone("algebra").fill}>
         {`긴 줄 − 짧은 줄 = ${n2(diff)} (늘 같아요)`}
       </text>
     </svg>

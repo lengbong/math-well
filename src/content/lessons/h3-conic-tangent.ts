@@ -111,9 +111,12 @@ const lesson: Lesson = {
 
 같은 방법으로 타원과 쌍곡선도 구할 수 있어요. 이 둘은 위아래(양쪽)에서 하나씩 스쳐서 접선이 **두 개**예요.`,
         },
-        { type: "math", tex: "y^2 = 4px:\\; y = mx + \\dfrac{p}{m}" },
-        { type: "math", tex: "\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1:\\; y = mx \\pm \\sqrt{a^2m^2 + b^2}" },
-        { type: "math", tex: "\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1:\\; y = mx \\pm \\sqrt{a^2m^2 - b^2}" },
+        { type: "text", md: "포물선 $y^2 = 4px$에 접하고 기울기가 $m$인 직선:" },
+        { type: "math", tex: "y = mx + \\dfrac{p}{m}" },
+        { type: "text", md: "타원 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$에 접하고 기울기가 $m$인 직선:" },
+        { type: "math", tex: "y = mx \\pm \\sqrt{a^2m^2 + b^2}" },
+        { type: "text", md: "쌍곡선 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$에 접하고 기울기가 $m$인 직선($a^2m^2 > b^2$일 때):" },
+        { type: "math", tex: "y = mx \\pm \\sqrt{a^2m^2 - b^2}" },
         {
           type: "check",
           question: {

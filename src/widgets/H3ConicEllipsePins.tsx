@@ -106,12 +106,12 @@ function StringBar({ pf, pf2, total }: { pf: number; pf2: number; total: number 
   const x1 = 10 + pf * k;
   const x2 = 10 + (pf + pf2) * k;
   return (
-    <svg viewBox={`0 0 ${W} 46`} width="100%" className="block max-w-md" role="img" aria-label={`파란 줄 ${n2(pf)}과 주황 줄 ${n2(pf2)}을 이으면 ${n2(total)}`}>
+    <svg viewBox={`0 0 ${W} 50`} width="100%" className="block max-w-md" role="img" aria-label={`파란 줄 ${n2(pf)}과 주황 줄 ${n2(pf2)}을 이으면 ${n2(total)}`}>
       <line x1={10} x2={x1} y1={16} y2={16} className={tone("function").stroke} strokeWidth={8} strokeLinecap="butt" />
       <line x1={x1} x2={x2} y1={16} y2={16} className={tone("gold").stroke} strokeWidth={8} strokeLinecap="butt" />
       <line x1={10} x2={10} y1={6} y2={26} className={tone("ink").stroke} strokeWidth={1.5} />
       <line x1={W - 10} x2={W - 10} y1={6} y2={26} className={tone("ink").stroke} strokeWidth={1.5} />
-      <text x={W / 2} y={42} textAnchor="middle" fontSize={13} className={tone("algebra").fill}>
+      <text x={W / 2} y={46} textAnchor="middle" fontSize={16} className={tone("algebra").fill}>
         {`줄 길이 2a = ${n2(total)} (늘 같아요)`}
       </text>
     </svg>

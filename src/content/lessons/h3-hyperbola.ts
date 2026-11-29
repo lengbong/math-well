@@ -123,7 +123,7 @@ const lesson: Lesson = {
           type: "callout",
           tone: "idea",
           title: "좌우로 열린 쌍곡선",
-          md: "$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$: 초점 $(\\pm c, 0)$, $c^2 = a^2 + b^2$, 꼭짓점 $(\\pm a, 0)$, 주축의 길이 $2a$",
+          md: "$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$\n- 초점 $(\\pm c, 0)$, $c^2 = a^2 + b^2$\n- 꼭짓점 $(\\pm a, 0)$, 주축의 길이 $2a$",
         },
       ],
     },
@@ -157,7 +157,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$의 점근선: $y = \\pm\\dfrac{b}{a}x$ (가로 $2a$, 세로 $2b$ 상자의 대각선)",
+          md: "$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$의 점근선은\n$y = \\pm\\dfrac{b}{a}x$\n가로 $2a$, 세로 $2b$인 상자의 대각선이에요.",
         },
       ],
     },

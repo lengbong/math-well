@@ -294,7 +294,7 @@ function Slide({
     xInt: null,
   });
   const [xMin, xMax, yMin, yMax] = view;
-  const lineTone = tangent ? "good" : "brand";
+  const lineTone = "function";
   const status = cross ? "한 점에서 만나지만 뚫고 지나가요(접선이 아니에요)" : COUNT_TEXT[count];
   const dText = quad ? `${n2(clean(D))} ${D > EPS ? "> 0" : D < -EPS ? "< 0" : "= 0"}` : "x²항이 없어요(일차방정식)";
   return (
@@ -303,7 +303,7 @@ function Slide({
       readout={
         <>
           <Readout label="곡선" tone="geometry">{curveText(spec)}</Readout>
-          <Readout label="직선" tone={lineTone}>{lineText(m, k)}</Readout>
+          <Readout label="직선" tone={tangent ? "good" : lineTone}>{lineText(m, k)}</Readout>
           <Readout label="대입한 식" tone="ink">{quadText(qa, qb, qc)}</Readout>
           <Readout label="판별식 D" tone={tangent ? "good" : "ink"} emphasis={tangent}>{dText}</Readout>
           <Readout label="만나는 점" tone={tangent ? "good" : cross ? "bad" : "data"}>{`${count}개 · ${status}`}</Readout>
@@ -318,7 +318,7 @@ function Slide({
     >
       <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes maxHeight={460} label={`${curveText(spec)}와 직선 ${lineText(m, k)}. 만나는 점 ${count}개`}>
         <CurveDraw spec={spec} xMax={Math.max(-xMin, xMax)} yMax={Math.max(-yMin, yMax)} />
-        <Line from={[0, k]} to={[1, m + k]} tone={lineTone} weight={2.5} />
+        <Line from={[0, k]} to={[1, m + k]} tone={lineTone} weight={tangent ? 3.5 : 2.5} />
         {xs.map((x) => (
           <Point key={x} x={x} y={m * x + k} tone={tangent ? "good" : "data"} radius={6} />
         ))}
@@ -445,7 +445,7 @@ function PointMode({ spec, T0, view, onState }: { spec: Spec; T0: Vec2 | null; v
     >
       <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes maxHeight={460} label={`${curveText(spec)} 위의 점 T(${n2(x1)}, ${n2(y1)})에서의 접선 ${simple}`}>
         <CurveDraw spec={spec} xMax={Math.max(-xMin, xMax)} yMax={Math.max(-yMin, yMax)} />
-        <Line from={T} to={[x1 + dir[0], y1 + dir[1]]} tone="good" weight={3} />
+        <Line from={T} to={[x1 + dir[0], y1 + dir[1]]} tone="function" weight={3} />
         {pts.map((q) => (
           <Point key={`${q[0]},${q[1]}`} x={q[0]} y={q[1]} tone="faint" radius={3} />
         ))}
