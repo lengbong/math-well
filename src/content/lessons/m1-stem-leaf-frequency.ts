@@ -40,7 +40,7 @@ const lesson: Lesson = {
           type: "widget",
           widget: "StemLeafBuilder",
           params: { data: JUMP, mode: "stem" },
-          caption: "맨 앞 카드 67을 고르고, 67의 십의 자리 숫자 6이 적힌 줄을 눌러 보세요. 줄에는 어떤 숫자가 남나요? 몇 개 더 넣어 보고 나면 '한꺼번에 넣기'를 눌러도 돼요.",
+          caption: "맨 앞 카드 67을 고르고, 67의 십의 자리 숫자 6이 적힌 줄을 눌러 보세요. 줄에는 어떤 숫자가 남나요? 몇 개 더 넣어 보고 나면 '나머지 한꺼번에 넣기'를 눌러도 돼요.",
         },
         {
           type: "text",
@@ -157,7 +157,7 @@ const lesson: Lesson = {
           type: "widget",
           widget: "StemLeafBuilder",
           params: { data: JUMP, mode: "table", classWidth: 5, classStart: 50 },
-          caption: "같은 카드 20장을 너비 5인 상자에 넣어요. 경계값(55, 60, 65, …)에 주의하며 몇 개 넣어 본 뒤 '한꺼번에 넣기'를 눌러 보세요. 어느 상자가 가장 많은가요?",
+          caption: "같은 카드 20장을 너비 5인 상자에 넣어요. 경계값(55, 60, 65, …)에 주의하며 몇 개 넣어 본 뒤 '나머지 한꺼번에 넣기'를 눌러 보세요. 어느 상자가 가장 많은가요?",
         },
         {
           type: "text",

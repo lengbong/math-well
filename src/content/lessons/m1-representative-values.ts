@@ -311,7 +311,7 @@ const lesson: Lesson = {
       children: [
         {
           id: "why-balance",
-          question: "위젯의 ▲를 받침점이라고 했는데, 무슨 뜻이에요?",
+          question: "점그림의 평균 표시는 왜 금색 받침대(▲) 모양이에요?",
           answer: [
             {
               type: "text",
