@@ -873,6 +873,8 @@ Object.assign(RECIPES, {
     await c.setSlider(c.slider("p"), 3);
     await c.setSlider(c.slider("q"), 2);
   },
+} satisfies Record<string, Recipe>);
+
 /* ───────── 고1: 복소수와 이차방정식, 이차방정식과 이차함수 ───────── */
 
 Object.assign(RECIPES, {
