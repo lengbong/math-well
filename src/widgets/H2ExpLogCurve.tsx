@@ -89,6 +89,7 @@ export interface H2ExpLogCurveState {
   N: number;
 }
 
+const ROOT_NAME: Record<number, string> = { 2: "제곱근", 3: "세제곱근", 4: "네제곱근", 5: "다섯제곱근", 6: "여섯제곱근" };
 const isInt = (v: number) => Math.abs(v - Math.round(v)) < 1e-9;
 const num = (v: number, d = 2) => (v < 0 ? `-${fmtNum(-v, { digits: d })}` : fmtNum(v, { digits: d }));
 const rootTex = (n: number, inner: string) => (n === 2 ? `\\sqrt{${inner}}` : `\\sqrt[${n}]{${inner}}`);
@@ -195,7 +196,7 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
         hint="n을 바꾸고 가로줄의 높이 a를 옮겨 보세요"
         readout={
           <>
-            <Readout label={`실수인 ${n}제곱근`} tone="good" emphasis>
+            <Readout label={`실수인 ${ROOT_NAME[n] ?? `${n}제곱근`}`} tone="good" emphasis>
               {roots.length}개
             </Readout>
             <Readout label="" tone="good">
@@ -215,7 +216,7 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
           xMax={xMax}
           yMin={yMin}
           yMax={yMax}
-          aspect={0.85}
+          height={340}
           grid={{ step: [1, 2] }}
           axes={{ step: [1, 4] }}
           label={`y = x의 ${n}제곱 곡선과 높이 ${fmtNum(a)}인 가로줄. 만나는 점 ${roots.length}개`}
@@ -298,7 +299,7 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
           </>
         }
       >
-        <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.8} grid={{ step: [0.5, 1] }} axes={{ step: [1, 1] }} label={`y = ${base}의 x제곱 위의 점. 지금 x = ${fmtFrac(exX)}`}>
+        <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} height={340} grid={{ step: [0.5, 1] }} axes={{ step: [1, 1] }} label={`y = ${base}의 x제곱 위의 점. 지금 x = ${fmtFrac(exX)}`}>
           {res === 0 ? <FunctionPlot f={f} domain={[xLo, xMax]} /> : dots.map((t) => <Point key={t} x={t} y={base ** t} tone="function" radius={isInt(t) ? 5 : 3.5} />)}
           {res === 0 && <Label x={2.6} y={Math.min(8.4, base ** 2.6)} place="w" tone="function" tex={`y = ${base}^{x}`} />}
           {chordOn && (
@@ -345,7 +346,7 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
       }
       controls={<Slider label="높이 N" value={N} onChange={setNh} min={P.NMin} max={P.NMax} step={P.NStep} tone="gold" format={(v) => fmtFrac(v)} valueText={(v) => `N ${fmtFrac(v)}`} />}
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.8} grid={{ step: [0.5, 1] }} axes={{ step: [1, 1] }} label={`y = ${base}의 x제곱 곡선. 높이 ${fmtFrac(N)}에서 x는 ${fmtNum(logX)}`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} height={340} grid={{ step: [0.5, 1] }} axes={{ step: [1, 1] }} label={`y = ${base}의 x제곱 곡선. 높이 ${fmtFrac(N)}에서 x는 ${fmtNum(logX)}`}>
         <FunctionPlot f={f} />
         <Label x={2.6} y={Math.min(8.4, base ** 2.6)} place="w" tone="function" tex={`y = ${base}^{x}`} />
         <Segment from={[0, N]} to={[logX, N]} tone="gold" weight={2.5} />
