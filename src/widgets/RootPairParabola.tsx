@@ -24,6 +24,7 @@ import {
   cleanFloat,
   fmtFrac,
   isLocked,
+  josa,
   onHorizontal,
   roundTo,
   useReportState,
@@ -121,16 +122,25 @@ export default function RootPairParabola({ params, onState }: WidgetProps<RootPa
       {factor(beta, "text-strand-data")}
     </span>
   );
+  // 0인 항은 쓰지 않고, x의 계수 1은 생략한다(x² − x − 6)
   const expanded = (
     <span>
       {aTxt}x<sup>2</sup>{" "}
-      <span className="font-bold text-strand-function">
-        {b < 0 ? MINUS : "+"} {abs(b)}
-      </span>
-      x{" "}
-      <span className="font-bold text-strand-algebra">
-        {c < 0 ? MINUS : "+"} {abs(c)}
-      </span>{" "}
+      {b !== 0 && (
+        <>
+          <span className="font-bold text-strand-function">
+            {b < 0 ? MINUS : "+"} {Math.abs(b) === 1 ? "" : abs(b)}
+          </span>
+          x{" "}
+        </>
+      )}
+      {c !== 0 && (
+        <>
+          <span className="font-bold text-strand-algebra">
+            {c < 0 ? MINUS : "+"} {abs(c)}
+          </span>{" "}
+        </>
+      )}
       = 0
     </span>
   );
@@ -199,7 +209,7 @@ export default function RootPairParabola({ params, onState }: WidgetProps<RootPa
 
   return (
     <WidgetFrame hint="초록 α와 분홍 β를 x축 위에서 끌어 보세요" readout={readout} controls={controls}>
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.78} grid axes label={`두 근이 ${f(alpha)}과 ${f(beta)}인 포물선`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.78} grid axes label={`두 근이 ${josa(f(alpha), "과/와")} ${f(beta)}인 포물선`}>
         <Segment from={[xMin, 0]} to={[xMax, 0]} tone="ink" weight={2.5} opacity={0.5} />
         {p.showSum && <Segment from={[mid, yMin]} to={[mid, yMax]} tone="function" weight={1.5} dashed opacity={0.6} />}
         {p.showSum && <Label x={mid} y={yMax} place="se" tone="function" size={12}>{`가운데 ${f(mid)}`}</Label>}

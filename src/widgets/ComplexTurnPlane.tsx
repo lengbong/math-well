@@ -506,16 +506,21 @@ function TargetRing({ at }: { at: Vec2 }) {
   );
 }
 
+/** 허수 bi를 KaTeX로: 0 → 0, 1 → i, −1 → −i, 3 → 3i */
+const iTex = (v: number) => (v === 0 ? "0" : v === 1 ? "i" : v === -1 ? "-i" : `${num(v)}i`);
+const txtI = (v: number) => iTex(v).replace(/-/g, "−");
+
 /** (a + bi)(c + di)를 2×2 칸으로. 실수 칸 = 주황, i 칸 = 보라, i×i 칸은 −1로 뒤집혀 주황이 된다. */
 function MultiplyGrid({ a, b, c, d }: { a: number; b: number; c: number; d: number }) {
   const cell = (v: number, unit: "" | "i" | "ii") => {
     if (unit === "") return { tex: num(v), cls: "bg-strand-number-soft text-strand-number" };
-    if (unit === "i") return { tex: v === 0 ? "0" : `${num(v)}i`, cls: "bg-strand-algebra-soft text-strand-algebra" };
-    return { tex: `${num(v)}i^{2} = ${num(z0(-v))}`, cls: "bg-strand-number-soft text-strand-number ring-2 ring-gold" };
+    if (unit === "i") return { tex: iTex(v), cls: "bg-strand-algebra-soft text-strand-algebra" };
+    const ii = v === 0 ? "0" : v === 1 ? "i^{2}" : v === -1 ? "-i^{2}" : `${num(v)}i^{2}`;
+    return { tex: v === 0 ? "0" : `${ii} = ${num(z0(-v))}`, cls: "bg-strand-number-soft text-strand-number ring-2 ring-gold" };
   };
   const rows = [
     { head: num(a), headCls: "text-strand-number", cells: [cell(a * c, ""), cell(a * d, "i")] },
-    { head: b === 1 ? "i" : b === -1 ? "-i" : `${num(b)}i`, headCls: "text-strand-algebra", cells: [cell(b * c, "i"), cell(b * d, "ii")] },
+    { head: iTex(b), headCls: "text-strand-algebra", cells: [cell(b * c, "i"), cell(b * d, "ii")] },
   ];
   const re = z0(a * c - b * d);
   const im = z0(a * d + b * c);
@@ -530,7 +535,7 @@ function MultiplyGrid({ a, b, c, d }: { a: number; b: number; c: number; d: numb
                 <Tex>{num(c)}</Tex>
               </th>
               <th className="px-3 font-semibold text-strand-algebra">
-                <Tex>{d === 1 ? "i" : d === -1 ? "-i" : `${num(d)}i`}</Tex>
+                <Tex>{iTex(d)}</Tex>
               </th>
             </tr>
           </thead>
@@ -552,7 +557,7 @@ function MultiplyGrid({ a, b, c, d }: { a: number; b: number; c: number; d: numb
       </div>
       <p className="text-xs">
         <span className="font-semibold text-strand-number">주황 칸(실수)</span>끼리 더하면 {fmtSigned(re)},{" "}
-        <span className="font-semibold text-strand-algebra">보라 칸(i가 붙은 것)</span>끼리 더하면 {fmtSigned(im)}i. 테두리 칸은{" "}
+        <span className="font-semibold text-strand-algebra">보라 칸(i가 붙은 것)</span>끼리 더하면 {txtI(im)}. 테두리 칸은{" "}
         <span className="font-semibold text-gold">i × i = −1</span>이라 뒤집혀서 실수 칸이 됐어요.
       </p>
     </div>
