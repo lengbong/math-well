@@ -1,11 +1,16 @@
 /**
  * 정비례(중1, 좌표평면과 그래프). 2022 개정: '함수'라는 말 없이 정비례 관계로 다룬다.
- * 위젯: ProportionScaler(몇 배 실험), GraphPlotter(linear, b = 0 잠금)
+ * 위젯: ProportionScaler(몇 배 실험), M1GraphStairs(정비례 계단), GraphPlotter(linear, b = 0 잠금)
+ * 레슨 내내 한 그림: 정비례 = 같은 계단으로 올라가는 점들. 가로로 1칸(주황) 갈 때마다 세로로 a칸(파랑).
+ * x는 늘 주황, y는 늘 파랑으로 말하고 칠한다.
  */
 import type { Lesson } from "@/content/types";
+import type { M1GraphStairsState } from "@/widgets/M1GraphStairs";
 
 type Plot = { mode: string; a: number; b: number; throughMarks: boolean };
 const plot = (s: unknown): Plot | null => (s && typeof s === "object" && "throughMarks" in s && "a" in s ? (s as Plot) : null);
+const stairs = (s: unknown): M1GraphStairsState | null =>
+  s && typeof s === "object" && "throughMarks" in s && "a" in s && !("mode" in s) ? (s as M1GraphStairsState) : null;
 
 const MARBLE = { x: "구슬 수", xUnit: "개", y: "무게", yUnit: "g" };
 /** y = ax 만 다루도록 b를 0에 잠근 GraphPlotter */
@@ -30,7 +35,7 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "구슬 수를 $x$개, 무게를 $y$ g이라 해요. $x$를 ×2, ×3, ×½로 바꿀 때마다 $y$가 몇 배가 되는지 그래프 바로 아래 값 표시줄에 나타나요.",
+          md: "구슬 수(**주황**)를 ×2, ×3, ×½ 단추로 바꿔 보세요. 그때마다 무게(**파랑**)가 몇 배가 되는지 그래프 바로 아래 값 표시줄에 나타나요.",
         },
         {
           type: "widget",
@@ -53,7 +58,7 @@ const lesson: Lesson = {
           type: "callout",
           tone: "idea",
           title: "정비례",
-          md: "두 변수 $x$, $y$에서 $x$의 값이 2배, 3배, 4배, …로 변함에 따라 $y$의 값도 2배, 3배, 4배, …로 변하는 관계가 있으면 **$y$는 $x$에 정비례한다**고 해요.",
+          md: "구슬 수를 $x$개, 무게를 $y$ g이라 해요. 이처럼 두 변수 $x$, $y$에서 $x$의 값이 2배, 3배, 4배, …로 변함에 따라 $y$의 값도 2배, 3배, 4배, …로 변하는 관계가 있으면 **$y$는 $x$에 정비례한다**고 해요.",
         },
       ],
     },
@@ -140,18 +145,28 @@ $y = ax$ $(a \\neq 0)$
         },
         {
           type: "text",
-          md: "$x$의 값의 범위를 수 전체로 넓혀 음수와 분수도 넣으면, 점이 빈틈없이 채워져 **직선**이 돼요. 표의 칸을 눌러 보고, 직선 위의 점을 끌어 $a$를 바꿔 보세요.",
+          md: "왜 한 줄로 설까요? 이웃한 점끼리 **계단**으로 이어 보면 보여요. 아래는 $y = 2x$의 점들이에요. $x$에 음수도 넣어 왼쪽까지 점을 찍었어요.",
         },
         {
           type: "widget",
-          widget: "GraphPlotter",
-          params: { ...LINE, a: 2 },
-          caption: "아래 칸의 'a의 값'이 바뀌면 직선이 어떻게 달라지는지 보세요.",
+          widget: "M1GraphStairs",
+          params: { a: 2, lock: true },
+          caption: "주황 계단(가로)과 파란 계단(세로)의 길이가 어디서나 같나요? 계단이 x = 0에서 어느 점을 밟나요?",
         },
         {
           type: "callout",
           tone: "idea",
-          md: "$x$의 값의 범위가 수 전체일 때, 정비례 관계 $y = ax$ $(a \\neq 0)$의 그래프는 **원점을 지나는 직선**이에요. $x = 0$이면 $y = a \\times 0 = 0$이니 언제나 원점 $(0, 0)$을 지나요.",
+          md: "정비례 $y = 2x$에서는 가로로 **1칸**(주황) 갈 때마다 세로로 늘 **2칸**(파랑)씩 가요. 계단이 모두 똑같으니 점들이 **한 줄**로 서고, $x = 0$이면 $y = 2 \\times 0 = 0$이라 계단이 **원점**을 밟아요. 점 사이에 분수인 $x$도 모두 넣으면 점이 빈틈없이 이어져, 그래프는 **원점을 지나는 직선**이 돼요.",
+        },
+        {
+          type: "check",
+          question: {
+            kind: "numeric",
+            prompt: "정비례 관계 $y = 5x$의 그래프 위에서 $x$가 1만큼 커질 때마다 $y$는 얼마만큼씩 커질까요?",
+            answer: 5,
+            hints: ["계단으로 생각해요. 가로로 1칸 가면 세로로 몇 칸 갈까요?", "$x = 1$일 때와 $x = 2$일 때의 $y$를 비교해 봐요."],
+            explain: "$x = 1$이면 $y = 5$, $x = 2$이면 $y = 10$이에요. 가로로 1칸 갈 때마다 세로로 늘 **5칸**씩, 똑같은 계단이에요.",
+          },
         },
       ],
     },
@@ -161,36 +176,36 @@ $y = ax$ $(a \\neq 0)$
       blocks: [
         {
           type: "text",
-          md: "$a$ 슬라이더를 양수에서 음수로, 작은 수에서 큰 수로 바꿔 보세요. 직선이 지나는 사분면과 기울어진 정도가 어떻게 달라지나요?",
+          md: "이번에는 계단 높이 $a$를 직접 바꿔 보세요. 파란 점을 위아래로 끌거나 슬라이더를 움직여, $a$를 큰 수, 작은 수, 그리고 **음수**로도 만들어 보세요.",
         },
         {
           type: "widget",
-          widget: "GraphPlotter",
-          params: { ...LINE, a: 1, table: false },
-          caption: "a가 음수가 되면 직선은 어느 사분면을 지나나요?",
+          widget: "M1GraphStairs",
+          params: { a: 1, line: true, table: false },
+          caption: "a가 음수가 되면 파란 계단은 어느 쪽으로 가나요? 직선은 어느 사분면을 지나나요?",
         },
         {
           type: "callout",
           tone: "idea",
           md: `정비례 관계 $y = ax$의 그래프는
 
-- $a > 0$이면 오른쪽 위로 향하는 직선이고, 제1사분면과 제3사분면을 지나요. $x$의 값이 커지면 $y$의 값도 커져요.
-- $a < 0$이면 오른쪽 아래로 향하는 직선이고, 제2사분면과 제4사분면을 지나요. $x$의 값이 커지면 $y$의 값은 작아져요.
-- $a$의 절댓값이 클수록 직선은 $y$축에 가까워져요.`,
+- $a > 0$이면 계단이 올라가서 오른쪽 위로 향하는 직선이고, 제1사분면과 제3사분면을 지나요. $x$의 값이 커지면 $y$의 값도 커져요.
+- $a < 0$이면 계단이 내려가서 오른쪽 아래로 향하는 직선이고, 제2사분면과 제4사분면을 지나요. $x$의 값이 커지면 $y$의 값은 작아져요.
+- $a$의 절댓값이 클수록 계단이 높아서(가팔라서) 직선은 $y$축에 가까워져요.`,
         },
         {
           type: "check",
           question: {
             kind: "puzzle",
-            prompt: "초록 고리의 점 $(2, 6)$을 지나는 정비례 그래프를 만들어 보세요.",
-            widget: "GraphPlotter",
-            params: { ...LINE, a: 1, table: false, marks: [[2, 6]] },
+            prompt: "계단 높이를 바꿔 초록 고리의 점 $(2, 6)$을 지나는 정비례 그래프를 만들어 보세요.",
+            widget: "M1GraphStairs",
+            params: { a: 1, line: true, table: false, marks: [[2, 6]] },
             goal: (s) => {
-              const g = plot(s);
-              return !!g && g.throughMarks && g.b === 0;
+              const g = stairs(s);
+              return !!g && g.throughMarks && g.a === 3;
             },
-            hints: ["$y = ax$에 $x = 2$, $y = 6$을 넣으면 $a$는 얼마일까요?", "$6 = a \\times 2$를 만족하는 $a$를 찾아 슬라이더를 맞춰요."],
-            explain: "$6 = a \\times 2$이니 $a = 3$이에요. $y = 3x$의 그래프는 원점과 점 $(2, 6)$을 지나요.",
+            hints: ["원점에서 가로로 2칸 가는 동안 세로로 6칸 올라가야 해요. 계단은 2개예요.", "계단 2개로 6칸을 올라가려면 계단 하나의 높이는 몇 칸일까요?"],
+            explain: "가로 2칸에 세로 6칸이니 계단 하나의 높이는 $6 \\div 2 = 3$, 곧 $a = 3$이에요. 식으로는 $6 = a \\times 2$에서 $a = 3$이고, $y = 3x$의 그래프는 원점과 점 $(2, 6)$을 지나요.",
           },
         },
       ],
@@ -198,6 +213,16 @@ $y = ax$ $(a \\neq 0)$
   ],
 
   whys: [
+    {
+      id: "why-where-used",
+      question: "정비례는 어디에 써요? 왜 배워요?",
+      answer: [
+        {
+          type: "text",
+          md: "물건 값(개수 × 한 개 값), 일정한 빠르기로 간 거리(시간 × 1시간에 가는 거리), 수도에서 받은 물(시간 × 1분에 나오는 양)처럼 **'하나에 얼마'가 정해진 상황**은 모두 정비례예요. $y = ax$ 하나만 알면 표를 끝없이 만들지 않아도 어떤 $x$에서든 $y$를 바로 구하고, 거꾸로 $y$에서 $x$도 구할 수 있어요. 중학교 2학년에 배우는 일차함수도 이 직선에서 출발해요.",
+        },
+      ],
+    },
     {
       id: "why-through-origin",
       question: "왜 정비례 그래프는 꼭 원점을 지나요?",
@@ -295,7 +320,7 @@ $y = ax$ $(a \\neq 0)$
       answer: [
         {
           type: "text",
-          md: "$x$가 1만큼 늘 때 $y$는 $a$만큼 늘어요. $a$가 클수록 오른쪽으로 조금만 가도 위로 많이 올라가니 직선이 가파르게 서서 $y$축 쪽으로 다가가요. $a$가 음수일 때도 절댓값이 클수록 아래로 빠르게 내려가서 가팔라져요.",
+          md: "$x$가 1만큼 늘 때 $y$는 $a$만큼 늘어요. 계단으로 보면 가로 1칸마다 세로 $a$칸이에요. $a$가 클수록 오른쪽으로 조금만 가도 위로 많이 올라가니 직선이 가파르게 서서 $y$축 쪽으로 다가가요. $a$가 음수일 때도 절댓값이 클수록 아래로 빠르게 내려가서 가팔라져요.",
         },
       ],
     },
