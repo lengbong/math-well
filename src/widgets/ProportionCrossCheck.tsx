@@ -131,7 +131,7 @@ function Drawing({ terms, u, showProducts, labels, ok }: { terms: number[]; u: n
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[32rem]" role="img" aria-label={`${show(a)} 대 ${show(b)} 는 ${show(c)} 대 ${show(d)}`}>
       {/* 외항 호(위) */}
       <path d={`M${XS[0]} ${y - 26} C ${XS[0] + 30} ${y - 82}, ${XS[3] - 30} ${y - 82}, ${XS[3]} ${y - 26}`} className="fill-none stroke-strand-algebra" strokeWidth={2} />
-      <text x={W / 2} y={y - 70} textAnchor="middle" className="fill-strand-algebra text-[13px] font-semibold">
+      <text x={W / 2} y={y - 73} textAnchor="middle" className="fill-strand-algebra text-[13px] font-semibold">
         외항
       </text>
       {/* 내항 호(아래) */}

@@ -264,9 +264,16 @@ function Solid({ r, h, t, yaw, setYaw, labels }: { r: number; h: number; t: numb
           <text x={s.sx(wl[0])} y={s.sy(wl[1]) + 16} textAnchor="end" fontSize={12} className={`${fn.fill} stroke-surface`} strokeWidth={3} paintOrder="stroke">
             가로 = 원주
           </text>
-          <text x={s.sx(hl[0]) + 6} y={s.sy(hl[1]) + 4} fontSize={12} className="fill-ink stroke-surface" strokeWidth={3} paintOrder="stroke">
-            높이 {fmtNum(h)} cm
-          </text>
+          {/* 오른쪽에 자리가 모자라면(좁은 화면에서 다 펼쳤을 때) 옆면 안쪽에 쓴다 */}
+          {(() => {
+            const text = `높이 ${fmtNum(h)} cm`;
+            const inside = s.sx(hl[0]) + 6 + 26 + text.length * 6 > s.width;
+            return (
+              <text x={s.sx(hl[0]) + (inside ? -6 : 6)} y={s.sy(hl[1]) + 4} textAnchor={inside ? "end" : "start"} fontSize={12} className="fill-ink stroke-surface" strokeWidth={3} paintOrder="stroke">
+                {text}
+              </text>
+            );
+          })()}
         </g>
       )}
     </g>
