@@ -252,7 +252,7 @@ function Trace({ axis, pp, m, n, P0, hide, view, onState }: { axis: Axis; pp: nu
         <Segment from={P} to={F} tone="function" weight={3.5} />
         <Point x={H[0]} y={H[1]} tone="gold" radius={4} />
         <Label x={H[0]} y={H[1]} place={axis === "x" ? "w" : "s"} tone="gold" weight="bold">H</Label>
-        <Label x={F[0]} y={F[1]} place="se" tone="function" weight="bold">초점 F</Label>
+        <Label x={F[0]} y={F[1]} place={axis === "x" ? "s" : "se"} gap={axis === "x" ? 24 : 8} tone="function" weight="bold">초점 F</Label>
         <DirectrixLabel axis={axis} p={pp} m={m} n={n} view={view} />
         <DragPoint
           x={P[0]}
@@ -397,7 +397,7 @@ function Shape({
         <Segment from={Pd} to={F} tone="function" weight={3.5} />
         <Point x={Hd[0]} y={Hd[1]} tone="gold" radius={4} />
         <Point x={m} y={n} tone="ink" radius={4} />
-        <Label x={F[0]} y={F[1]} place={axis === "x" ? "se" : "e"} tone="function" weight="bold">F</Label>
+        <Label x={F[0]} y={F[1]} place={axis === "x" ? "s" : "e"} gap={axis === "x" ? 24 : 8} tone="function" weight="bold">F</Label>
         <DirectrixLabel axis={axis} p={pp} m={m} n={n} view={view} />
         <DragPoint
           x={Pd[0]}

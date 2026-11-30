@@ -14,7 +14,7 @@
  * - move: 꼬인 위치일 때 평행이동 복사본을 보여 줄지 처음값(기본 true), moveToggle(기본 true)
  * - pick: 선을 눌러 고를 수 있는지(기본 true). false면 선 고르기·위치 관계 표시를 숨기고 그림만 돌린다
  * - shadow: plane을 아랫면 위로 수직으로 비춘 그림자를 보여 주는 단추를 둔다(기본 false).
- *   켜면 plane의 각 꼭짓점에서 아랫면으로 금색 점선(빛)과 회색 그림자, 두 넓이와 그 비를 보여 준다
+ *   켜면 plane의 각 꼭짓점에서 아랫면으로 주황 점선(빛)과 회색 그림자, 두 넓이와 그 비를 보여 준다
  *
  * onState: { a, b, relation: "same"|"meet"|"parallel"|"skew"|null, angle: 도(소수 첫째 자리) | null }
  */
@@ -121,7 +121,8 @@ export function SpaceStage({
   children: (pr: Proj) => ReactNode;
 }) {
   const [ref, W] = useMeasuredWidth<HTMLDivElement>();
-  const H = Math.round(clamp(W * aspect, minH, maxH));
+  // 좁은 화면에서는 높이가 그림 크기를 정하므로(가로가 남는다) 정사각형에 가깝게 키워 그림을 크게 그린다
+  const H = Math.round(clamp(W * (W < 440 ? Math.max(aspect, 0.95) : aspect), minH, maxH));
   const scale = Math.min(W, H) / (2 * radius);
   const pr = makeProj(orbit.view, center, scale, W, H);
   return (

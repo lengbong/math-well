@@ -76,7 +76,7 @@ function Steps({ from, comp }: { from: Vec2; comp: Vec2 }) {
   if (comp[0] !== 0) {
     out.push(<Segment key="h" from={from} to={corner} tone={X_TONE} weight={5} opacity={0.85} />);
     out.push(
-      <Label key="hl" x={(from[0] + corner[0]) / 2} y={from[1]} place={comp[1] >= 0 ? "s" : "n"} gap={10} tone={X_TONE} size={14} weight="bold">
+      <Label key="hl" x={(from[0] + corner[0]) / 2} y={from[1]} place={comp[1] >= 0 ? "s" : "n"} gap={comp[1] >= 0 && from[1] === 0 ? 24 : 10} tone={X_TONE} size={14} weight="bold">
         {`${comp[0] > 0 ? "→" : "←"} ${Math.abs(comp[0])}`}
       </Label>,
     );

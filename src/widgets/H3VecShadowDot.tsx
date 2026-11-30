@@ -35,6 +35,7 @@ import {
   isLocked,
   texParen,
   useReportState,
+  useStage,
   withDefaults,
   type Tone,
   type Vec2,
@@ -153,11 +154,45 @@ export default function H3VecShadowDot({ params, onState }: WidgetProps<Record<s
         <Vector from={O} to={a} tone={A_TONE} weight={4.5} headSize={14} />
         <Vector from={O} to={b} tone={B_TONE} weight={4.5} headSize={14} />
         {p.showShadow && la2 > 0 && lb2 > 0 && !perpendicular && <Segment from={O} to={foot} tone={S_TONE} weight={8} opacity={0.8} />}
-        <Label x={a[0]} y={a[1]} place="se" gap={18} tone={A_TONE} tex={`\\vec{a}${tc(a).replace(/−/g, "-")}`} />
-        <Label x={b[0]} y={b[1]} place="ne" gap={18} tone={B_TONE} tex={`\\vec{b}${tc(b).replace(/−/g, "-")}`} />
+        <TipLabel v={a} other={b} tone={A_TONE} tex={`\\vec{a}${tc(a).replace(/−/g, "-")}`} />
+        <TipLabel v={b} other={a} tone={B_TONE} tex={`\\vec{b}${tc(b).replace(/−/g, "-")}`} />
         {lk("a") ? <Point x={a[0]} y={a[1]} tone={A_TONE} /> : <DragPoint x={a[0]} y={a[1]} snap={1} label="파란 화살표 a의 끝점" tone={A_TONE} valueText={() => `a${tc(a)}`} onChange={(v) => setA(fit(v))} />}
         {lk("b") ? <Point x={b[0]} y={b[1]} tone={B_TONE} /> : <DragPoint x={b[0]} y={b[1]} snap={1} label="주황 화살표 b의 끝점" tone={B_TONE} valueText={() => `b${tc(b)}`} onChange={(v) => setB(fit(v))} />}
       </Stage>
     </WidgetFrame>
   );
+}
+
+/**
+ * 화살표 끝의 이름표. 끝점 너머(화살표가 뻗는 쪽)에서 다른 화살표의 반대편으로 조금 비켜 쓴다.
+ * 글자 가운데를 직접 정해(place "c") 가장자리에서도 제 화살표 위로 돌아오지 않게 한다.
+ */
+function TipLabel({ v, other, tone, tex }: { v: Vec2; other: Vec2; tone: Tone; tex: string }) {
+  const s = useStage();
+  const HW = 34, HH = 11; // 글자 상자의 반폭·반높이(px) 어림
+  const len = Math.hypot(v[0], v[1]);
+  // 화면 방향(y는 아래가 +)
+  let ux = len > 0 ? v[0] / len : 1;
+  let uy = len > 0 ? -v[1] / len : 0;
+  // 다른 화살표가 있는 쪽의 반대로 비킨다(없으면 위쪽)
+  const cross = v[0] * other[1] - v[1] * other[0]; // > 0: other가 반시계 쪽
+  const side = cross > 0 ? 1 : cross < 0 ? -1 : uy > 0 ? 1 : -1;
+  // 화면에서 v의 시계 방향 수직은 (−uy, ux)
+  ux += 0.7 * side * -uy;
+  uy += 0.7 * side * (len > 0 ? v[0] / len : 1);
+  const n = Math.hypot(ux, uy) || 1;
+  ux /= n;
+  uy /= n;
+  const d = HW * Math.abs(ux) + HH * Math.abs(uy) + 12;
+  const tx = s.sx(v[0]), ty = s.sy(v[1]);
+  let cx = tx + ux * d;
+  let cy = ty + uy * d;
+  if (cx < HW + 2 || cx > s.width - HW - 2) {
+    // 좌우 가장자리: 옆으로는 자리가 없으니 끝점의 위나 아래(화살표가 뻗는 쪽)에 쓴다
+    cx = tx;
+    cy = ty + (v[1] < 0 || (v[1] === 0 && uy >= 0) ? 1 : -1) * (HH + 16);
+  }
+  cx = clamp(cx, HW + 2, s.width - HW - 2);
+  cy = clamp(cy, HH + 2, s.height - HH - 2);
+  return <Label x={s.mx(cx)} y={s.my(cy)} place="c" tone={tone} tex={tex} />;
 }

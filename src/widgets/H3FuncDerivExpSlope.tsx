@@ -1,10 +1,10 @@
 "use client";
 /**
  * 기울기와 높이(고3 미적분Ⅱ, 지수함수와 로그함수의 미분).
- * mode "exp": y = aˣ 위의 점 P에서 접선을 긋는다. 접선이 x축과 만나는 점 T와 P의 발 H 사이의 밑변 TH(금색)는
+ * mode "exp": y = aˣ 위의 점 P에서 접선을 긋는다. 접선이 x축과 만나는 점 T와 P의 발 H 사이의 밑변 TH(주황)는
  *   P를 어디로 옮겨도 같다(1/ln a). 그래서 기울기 = 높이 PH(초록) ÷ 밑변 TH, 곧 기울기는 늘 높이에 비례한다.
  *   a를 바꿔 밑변이 꼭 1칸이 되게 하면(a = e) 기울기 = 높이.
- * mode "log": y = ln x 위의 점 P에서 접선을 긋는다. P에서 y축까지 가로 길이(초록)는 x, 접선은 그동안 늘 1만큼(금색) 내려간다.
+ * mode "log": y = ln x 위의 점 P에서 접선을 긋는다. P에서 y축까지 가로 길이(초록)는 x, 접선은 그동안 늘 1만큼(주황) 내려간다.
  *   그래서 기울기 = 1 ÷ x. 흐린 y = eˣ와 거울 y = x를 켜면 지수함수 그림을 뒤집은 것임이 보인다.
  */
 import { useState } from "react";
@@ -116,7 +116,7 @@ function ExpMode({ p, onState }: { p: P; onState?: (s: H3FuncDerivExpSlopeState)
   const aTex = isE ? "e" : fmtNum(a, { digits: 2 });
   return (
     <WidgetFrame
-      hint="점 P(●)를 곡선을 따라 끌어 보세요. 금색 밑변의 길이가 바뀌나요?"
+      hint="점 P(●)를 곡선을 따라 끌어 보세요. 주황 밑변의 길이가 바뀌나요?"
       readout={
         <>
           <Readout tone="function">
@@ -206,7 +206,7 @@ function LogMode({ p, onState }: { p: P; onState?: (s: H3FuncDerivExpSlopeState)
 
   return (
     <WidgetFrame
-      hint="점 P(●)를 곡선을 따라 끌어 보세요. 금색 세로 길이가 바뀌나요?"
+      hint="점 P(●)를 곡선을 따라 끌어 보세요. 주황 세로 길이가 바뀌나요?"
       readout={
         <>
           <Readout tone="function">
@@ -230,7 +230,7 @@ function LogMode({ p, onState }: { p: P; onState?: (s: H3FuncDerivExpSlopeState)
           <>
             <Line from={[0, 0]} to={[1, 1]} tone="soft" weight={1.5} dashed opacity={0.8} />
             <FunctionPlot f={Math.exp} tone="faint" weight={2} dashed />
-            {/* 거울에 비친 삼각형: y = eˣ 위의 P′에서 밑변(금색)은 늘 1, 높이(초록)는 x */}
+            {/* 거울에 비친 삼각형: y = eˣ 위의 P′에서 밑변(주황)은 늘 1, 높이(초록)는 x */}
             <Line from={[py - 1, 0]} to={[py, px]} tone="gold" weight={1.5} opacity={0.6} />
             <Segment from={[py - 1, 0]} to={[py, 0]} tone="gold" weight={4} dashed opacity={0.7} />
             <Segment from={[py, 0]} to={[py, px]} tone="geometry" weight={3} dashed opacity={0.7} />
@@ -242,7 +242,7 @@ function LogMode({ p, onState }: { p: P; onState?: (s: H3FuncDerivExpSlopeState)
         )}
         <FunctionPlot f={(x) => (x > 0 ? Math.log(x) : NaN)} domain={[0.02, X1]} />
         <Line from={[px, py]} to={[0, yInt]} tone="gold" weight={2} />
-        {/* P에서 y축까지 가로(초록), 그동안 접선이 내려간 1(금색) */}
+        {/* P에서 y축까지 가로(초록), 그동안 접선이 내려간 1(주황) */}
         <Segment from={[0, py]} to={[px, py]} tone="geometry" weight={4} dashed />
         <Segment from={[0, py]} to={[0, yInt]} tone="gold" weight={6} />
         <Point x={0} y={yInt} tone="gold" radius={5} />

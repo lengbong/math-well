@@ -178,6 +178,8 @@ export default function H3SeqLimitDots({ params, onState }: WidgetProps<Params, 
 
   const zoomOn = zoomed && showBand && p.zoom;
   const [yMin, yMax] = zoomOn ? [center - 4 * band, center + 4 * band] : s.y;
+  // 극한값이 0이면 점선이 x축 위에 놓여 묻힌다. 그때는 굵게 그려 축 위로 드러나게 한다
+  const limitWeight = s.limit !== null && Math.abs(s.limit) < 1e-9 ? 3.5 : 1.5;
   const kindText =
     s.kind === "plus" ? "점이 한없이 위로 올라가요" : s.kind === "minus" ? "점이 한없이 아래로 내려가요" : s.kind === "osc" ? "점이 두 높이를 오가요" : null;
 
@@ -263,14 +265,14 @@ export default function H3SeqLimitDots({ params, onState }: WidgetProps<Params, 
         {showBand && <Band center={center} half={band} />}
         {showBand && p.showLimit && s.limit !== null && !p.moveBand && (
           <>
-            <Segment from={[0, s.limit]} to={[nMax + 0.8, s.limit]} tone="gold" weight={1.5} dashed />
+            <Segment from={[0, s.limit]} to={[nMax + 0.8, s.limit]} tone="gold" weight={limitWeight} dashed />
             <Label x={nMax + 0.6} y={Math.min(s.limit + band, yMax)} place="nw" tone="gold" weight="bold">
               {`극한값 ${fmtNum(s.limit)}`}
             </Label>
           </>
         )}
         {!showBand && p.showLimit && s.limit !== null && (
-          <Segment from={[0, s.limit]} to={[nMax + 0.8, s.limit]} tone="gold" weight={1.5} dashed />
+          <Segment from={[0, s.limit]} to={[nMax + 0.8, s.limit]} tone="gold" weight={limitWeight} dashed />
         )}
         {p.squeeze && s.squeeze && (
           <>

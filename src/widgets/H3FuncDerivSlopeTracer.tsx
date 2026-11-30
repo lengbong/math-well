@@ -1,8 +1,8 @@
 "use client";
 /**
  * 기울기 따라 그리기(고3 미적분Ⅱ, 삼각함수의 미분).
- * y = sin x(또는 cos x) 위의 점 P를 옮기면 그 점의 접선(금색)과 기울기가 보이고,
- * 같은 x 위에 '기울기 점'(분홍)이 찍힌다. 여러 곳에 찍어 보면 분홍 점들이 cos x(또는 −sin x)의 그래프를 이룬다.
+ * y = sin x(또는 cos x) 위의 점 P를 옮기면 그 점의 접선(주황)과 기울기가 보이고,
+ * 같은 x 위에 '기울기 점'(분홍)이 찍힌다. x·y 눈금 한 칸의 길이가 같아(equalScale) 기울기 1인 접선이 45°로 보인다. 여러 곳에 찍어 보면 분홍 점들이 cos x(또는 −sin x)의 그래프를 이룬다.
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
@@ -108,9 +108,8 @@ export default function H3FuncDerivSlopeTracer({ params, onState }: WidgetProps<
         xMax={2 * Math.PI + 0.35}
         yMin={-1.7}
         yMax={1.7}
-        aspect={0.6}
         grid={{ step: [Math.PI / 4, 0.5] }}
-        axes={{ step: [Math.PI / 2, 0.5], format: (v, ax) => (ax === "x" ? fmtPi(v) : fmtNum(v)) }}
+        axes={{ step: [Math.PI / 2, 1], format: (v, ax) => (ax === "x" ? fmtPi(v) : fmtNum(v)) }}
         label={`y = ${fn} x 그래프. 점 P의 x좌표 ${k * 15}도, 접선의 기울기 ${fmtNum(m, { digits: 3 })}`}
       >
         {showD && <FunctionPlot f={df} domain={[0, 2 * Math.PI]} tone="data" weight={2} dashed />}

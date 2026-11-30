@@ -1,7 +1,7 @@
 /**
  * 여러 가지 삼각함수와 덧셈정리(고3 미적분Ⅱ, 여러 가지 함수의 미분).
  * 그림 언어 ① 원에 접선 긋기: 단위원 위의 점 P에서 그은 접선이 x축과 만나는 T, y축과 만나는 S.
- *   금색 OT = sec θ, 파랑 PT = tan θ, 분홍 OS = csc θ, 보라 PS = cot θ.
+ *   주황 OT = sec θ, 파랑 PT = tan θ, 분홍 OS = csc θ, 보라 PS = cot θ.
  * 그림 언어 ② 두 번 돌리기: α만큼 돌린 방향으로 파랑 cos β만큼, 다시 직각으로 초록 sin β만큼 가면 P = (cos(α+β), sin(α+β)).
  *   P의 높이 = 파랑 조각의 높이 + 초록 조각의 높이, P의 가로 = 파랑 조각의 가로 − 초록 조각의 가로.
  * 흐름: sin 75°는? → sec·csc·cot → 1 + tan² = sec² → sin 덧셈정리 → cos 덧셈정리 → tan 덧셈정리와 두 직선의 각
@@ -18,7 +18,7 @@ const segs = (s: unknown): H3FuncDerivTrigSegmentsState | null =>
 
 const B = "#2563eb"; // 파랑
 const G = "#059669"; // 초록
-const Y = "#d97706"; // 금색
+const Y = "#d97706"; // 주황
 
 const lesson: Lesson = {
   conceptId: "h3-trig-addition",
@@ -37,12 +37,22 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "H3FuncDerivTrigSegments",
-          params: { theta: 40, view: "sec" },
-          caption: "각 θ를 키워 보세요. 금색 OT는 길어지나요, 짧아지나요? 'y축 쪽'도 눌러 보세요.",
+          params: { theta: 40, view: "sec", views: false },
+          caption: "각 θ를 키워 보세요. 주황 OT는 길어지나요, 짧아지나요?",
         },
         {
           type: "text",
-          md: `반지름이 1인 원 위의 점 P에서 원에 접하는 선을 그었어요. 접선은 반지름 OP와 수직이에요.\n\n직각삼각형 OPT에서 $\\cos\\theta = \\frac{1}{\\textcolor{${Y}}{\\text{OT}}}$이니 $\\textcolor{${Y}}{\\text{OT}} = \\frac{1}{\\cos\\theta}$예요. 이 길이에 **시컨트**라는 이름을 붙여요. 같은 방법으로 y축 쪽 OS는 $\\frac{1}{\\sin\\theta}$, PS는 $\\frac{1}{\\tan\\theta}$예요.`,
+          md: `반지름이 1인 원 위의 점 P에서 원에 접하는 선을 그었어요. 접선은 반지름 OP와 수직이에요.\n\n직각삼각형 OPT에서 $\\cos\\theta = \\frac{1}{\\textcolor{${Y}}{\\text{OT}}}$이니 $\\textcolor{${Y}}{\\text{OT}} = \\frac{1}{\\cos\\theta}$예요. 이 길이에 **시컨트**라는 이름을 붙이고 $\\sec\\theta$라고 써요.`,
+        },
+        {
+          type: "widget",
+          widget: "H3FuncDerivTrigSegments",
+          params: { theta: 40, view: "csc" },
+          caption: "이번에는 같은 접선이 y축과 만나는 점 S를 보세요. θ를 키우면 분홍 OS와 보라 PS는 어떻게 되나요? '모두'도 눌러 보세요.",
+        },
+        {
+          type: "text",
+          md: "직각삼각형 OPS에서 같은 방법으로 분홍 OS는 $\\frac{1}{\\sin\\theta}$이에요. 이것이 **코시컨트** $\\csc\\theta$예요.\n\n보라 PS는 $\\frac{1}{\\tan\\theta}$이고, **코탄젠트** $\\cot\\theta$라고 해요.",
         },
         {
           type: "callout",
@@ -52,12 +62,13 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "tangent-segments.3",
           question: {
             kind: "numeric",
             prompt: "$\\sec 60^\\circ$의 값은 얼마일까요?",
             answer: 2,
             hints: ["$\\sec\\theta = \\frac{1}{\\cos\\theta}$예요.", "$\\cos 60^\\circ = \\frac{1}{2}$이에요."],
-            explain: "$\\sec 60^\\circ = \\frac{1}{\\cos 60^\\circ} = \\frac{1}{1/2} = 2$예요. 위젯에서 θ = 60°로 하면 금색 OT가 2까지 가요.",
+            explain: "$\\sec 60^\\circ = \\frac{1}{\\cos 60^\\circ} = \\frac{1}{1/2} = 2$예요. 위젯에서 θ = 60°로 하면 주황 OT가 2까지 가요.",
           },
         },
       ],
@@ -339,7 +350,7 @@ const lesson: Lesson = {
           const m = segs(s);
           return !!m && Math.abs(1 + m.tan * m.tan - 4) < 1e-3;
         },
-        hints: ["$1 + \\tan^2\\theta$는 무엇과 같았나요?", "$\\sec^2\\theta = 4$이면 금색 OT의 길이는 2예요."],
+        hints: ["$1 + \\tan^2\\theta$는 무엇과 같았나요?", "$\\sec^2\\theta = 4$이면 주황 OT의 길이는 2예요."],
         explain: "$1 + \\tan^2\\theta = \\sec^2\\theta = 4$이니 $\\sec\\theta = 2$, 곧 $\\cos\\theta = \\frac{1}{2}$이고 θ = 60°예요. 이때 $\\tan 60^\\circ = \\sqrt{3}$이라 $1 + 3 = 4$로 맞아요.",
       },
     },

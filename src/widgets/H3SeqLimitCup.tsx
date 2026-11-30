@@ -155,6 +155,9 @@ export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H
     while (d < 12 && Number(v.toFixed(d)) === Math.round(v)) d++;
     return v.toFixed(d).replace(/0+$/, "").replace(/\.$/, "").replace("-", "−");
   };
+  // 마지막 눈금 숫자와 축 이름 n이 붙지 않게, 마지막 눈금이 축 끝에 가까우면 오른쪽 여백을 늘린다
+  const lastTick = Math.floor(nMax / xStep(nMax)) * xStep(nMax);
+  const xEnd = nMax + Math.max(0.8, 0.13 * nMax - (nMax - lastTick));
   const rim = typeof p.rim === "number" ? Math.min(p.rim, yMax) : yMax;
   const over = sn > rim + 1e-12;
 
@@ -207,7 +210,7 @@ export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H
     >
       <Stage
         xMin={-0.36 * (nMax + 0.8)}
-        xMax={nMax + 0.8}
+        xMax={xEnd}
         yMin={yMin}
         yMax={yMax}
         aspect={0.7}

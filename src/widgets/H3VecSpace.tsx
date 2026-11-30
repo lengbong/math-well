@@ -118,6 +118,25 @@ function planeInBox(n: V3, A: V3, L: number): V3[] {
   return pts.sort((p, q) => Math.atan2(dotV(sub(p, c), e2), dotV(sub(p, c), e1)) - Math.atan2(dotV(sub(q, c), e2), dotV(sub(q, c), e1)));
 }
 
+/** 평면 위 점들의 볼록 껍질(반시계 순서) */
+function convexHull(pts: [number, number][]): [number, number][] {
+  const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (p.length < 3) return p;
+  const cr = (o: [number, number], a: [number, number], b: [number, number]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower: [number, number][] = [];
+  for (const q of p) {
+    while (lower.length >= 2 && cr(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop();
+    lower.push(q);
+  }
+  const upper: [number, number][] = [];
+  for (let i = p.length - 1; i >= 0; i--) {
+    const q = p[i];
+    while (upper.length >= 2 && cr(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop();
+    upper.push(q);
+  }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+
 /** 직선 A + t·u 가 상자 [-L, L]³ 안에 있는 t 구간 */
 function lineInBox(A: V3, u: V3, L: number): [number, number] | null {
   let t0 = -Infinity;
@@ -258,14 +277,6 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
     line(`gy${i}`, [-L, i, 0], [L, i, 0], "stroke-line", 1);
   }
 
-  // 평면은 축보다 먼저(뒤에) 깐다
-  if (mode === "plane") {
-    const poly = planeInBox(n, A, L);
-    if (poly.length >= 3) {
-      const pts = poly.map(S);
-      g.push(<polygon key="plane" points={pts.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" ")} className="fill-strand-geometry stroke-strand-geometry" fillOpacity={0.16} strokeWidth={1.5} strokeOpacity={0.6} />);
-    }
-  }
   /** 구: 화면에 비친 원 + 적도(앞쪽 반은 실선, 뒤쪽 반은 점선) */
   const ballAt = (key: string, c3: V3, rr: number, tn: Tone) => {
     const c = S(c3);
@@ -278,7 +289,56 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
     }
   };
   const ball = mode === "plane" && Array.isArray(p.ball) && p.ball.length === 4 && p.ball.every((x) => typeof x === "number") ? { c: [p.ball[0], p.ball[1], p.ball[2]] as V3, r: p.ball[3] } : null;
+  // 그리는 순서로 앞뒤를 나타낸다: 구 전체 → 평면(반투명) → 구에서 평면보다 앞에 있는 조각.
+  // 그러면 평면 뒤쪽의 구는 평면에 덮여 흐리게, 앞쪽의 구는 평면을 가리고 또렷하게 보인다.
   if (ball) ballAt("ball", ball.c, ball.r, "data");
+  if (mode === "plane") {
+    const poly = planeInBox(n, A, L);
+    if (poly.length >= 3) {
+      const pts = poly.map(S);
+      g.push(<polygon key="plane" points={pts.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" ")} className="fill-strand-geometry stroke-strand-geometry" fillOpacity={0.16} strokeWidth={1.5} strokeOpacity={0.6} />);
+    }
+  }
+  if (ball && nzV(n)) {
+    // 보는 쪽: 평면에서 법선 방향으로 간 점이 화면에서 더 앞(깊이 값이 큼)이면 +, 아니면 −
+    const dn = S(addV(A, n))[2] - S(A)[2];
+    if (Math.abs(dn) > 1e-6) {
+      const side = Math.sign(dn);
+      const pts: [number, number][] = [];
+      const add = (q: V3) => {
+        const sp = S(q);
+        pts.push([sp[0], sp[1]]);
+      };
+      // 구면 위의 점 가운데 평면보다 앞쪽인 것
+      for (let i = 0; i <= 14; i++) {
+        const ph = (Math.PI * i) / 14;
+        for (let j = 0; j < 36; j++) {
+          const th = (2 * Math.PI * j) / 36;
+          const q = addV(ball.c, [ball.r * Math.sin(ph) * Math.cos(th), ball.r * Math.sin(ph) * Math.sin(th), ball.r * Math.cos(ph)]);
+          if (side * dotV(n, sub(q, A)) >= 0) add(q);
+        }
+      }
+      // 평면이 구를 자른 원
+      const nl = Math.hypot(...n);
+      const nu = mulV(n, 1 / nl);
+      const off = dotV(nu, sub(ball.c, A));
+      if (Math.abs(off) < ball.r) {
+        const cc = sub(ball.c, mulV(nu, off));
+        const cr = Math.sqrt(ball.r * ball.r - off * off);
+        const ref: V3 = Math.abs(nu[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0];
+        const e1r = crossV(nu, ref);
+        const e1 = mulV(e1r, 1 / Math.hypot(...e1r));
+        const e2 = crossV(nu, e1);
+        for (let j = 0; j < 48; j++) {
+          const th = (2 * Math.PI * j) / 48;
+          add(addV(cc, addV(mulV(e1, cr * Math.cos(th)), mulV(e2, cr * Math.sin(th)))));
+        }
+      }
+      const hull = convexHull(pts);
+      if (hull.length >= 3)
+        g.push(<polygon key="ball-front" points={hull.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" ")} className={`${toneOf("data").fill} ${toneOf("data").stroke}`} fillOpacity={0.22} strokeWidth={2} strokeLinejoin="round" />);
+    }
+  }
   const ballDist = ball && nzV(n) ? Math.abs(dotV(n, sub(ball.c, A))) / Math.hypot(...n) : null;
   const tangent = ball && ballDist !== null && Math.abs(ballDist - ball.r) < 1e-9;
   if (mode === "sphere") ballAt("sph", C, r, "geometry");
@@ -298,7 +358,7 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
       const q = mulV(e, i);
       const s = S(q);
       g.push(<circle key={`tk${name}${i}`} cx={s[0]} cy={s[1]} r={1.8} className="fill-ink-soft" />);
-      text(`tl${name}${i}`, q, String(i), "fill-ink-faint", name === "z" ? -12 : 0, name === "z" ? 0 : 13, 10);
+      text(`tl${name}${i}`, q, String(i), "fill-ink-faint", name === "z" ? -12 : 0, name === "z" ? 0 : 13, 11);
     }
     text(`al${name}`, mulV(e, axisEnd + 0.3), name, "fill-ink-soft", 0, 0, 15);
   }

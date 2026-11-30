@@ -2,7 +2,7 @@
 /**
  * 이자 나눠 받기(고3 미적분Ⅱ, 지수함수와 로그함수의 미분).
  * 1년 이자율 100%를 n번으로 나눠 받으면 한 번에 (1 + 1/n)배씩 n번 불어난다.
- * 계단(금색)이 n을 키울수록 매끄러운 곡선에 붙고, 1년 뒤 금액 (1 + 1/n)ⁿ은 끝없이 커지지 않고 2.718…(e)에 다가간다.
+ * 계단(주황)이 n을 키울수록 매끄러운 곡선에 붙고, 1년 뒤 금액 (1 + 1/n)ⁿ은 끝없이 커지지 않고 2.718…(e)에 다가간다.
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
@@ -84,7 +84,7 @@ export default function H3FuncDerivCompound({ params, onState }: WidgetProps<Par
     >
       <Stage
         xMin={-0.06}
-        xMax={1.08}
+        xMax={1.32}
         yMin={-0.25}
         yMax={3.2}
         aspect={0.62}

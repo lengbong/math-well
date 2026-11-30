@@ -2,8 +2,8 @@
 /**
  * 부채꼴 끼워 넣기(고3 미적분Ⅱ, 삼각함수의 극한).
  * 반지름 1인 원에서 중심각 x(라디안)를 정하면
- *   mode "length": 파란 높이 sin x < 금색 호 x < 초록 접선 조각 tan x
- *   mode "area":   파란 삼각형 ½sin x < 금색 부채꼴 ½x < 초록 삼각형 ½tan x
+ *   mode "length": 파란 높이 sin x < 주황 호 x < 초록 접선 조각 tan x
+ *   mode "area":   파란 삼각형 ½sin x < 주황 부채꼴 ½x < 초록 삼각형 ½tan x
  * '자동 확대'를 켜면 x가 작아질수록 점 A 둘레를 크게 확대해 늘 같은 크기로 보여 준다.
  * 확대해 보면 세 길이(넓이)가 거의 같아진다: sin x / x → 1.
  */
@@ -63,7 +63,7 @@ export default function H3FuncDerivSectorSqueeze({ params, onState }: WidgetProp
           <Readout label={mode === "area" ? "파란 삼각형" : "파란 높이"} tone="function">
             <Tex>{`${half}\\sin x = ${f4(mode === "area" ? s / 2 : s)}`}</Tex>
           </Readout>
-          <Readout label={mode === "area" ? "금색 부채꼴" : "금색 호"} tone="gold">
+          <Readout label={mode === "area" ? "주황 부채꼴" : "주황 호"} tone="gold">
             <Tex>{`${half}x = ${f4(mode === "area" ? x / 2 : x)}`}</Tex>
           </Readout>
           <Readout label={mode === "area" ? "초록 삼각형" : "초록 접선 조각"} tone="geometry">
