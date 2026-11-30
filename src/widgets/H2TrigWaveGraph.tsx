@@ -204,12 +204,7 @@ function Trace({ fn0, fnChoice, deg0, maxDeg, ghost, onState }: { fn0: Fn; fnCho
             </Label>
           </g>
         ))}
-        {ticks.map((d) => (
-          <g key={d}>
-            <Segment from={[((d * PI) / 180) * K, -0.05]} to={[((d * PI) / 180) * K, 0.05]} tone="soft" weight={1.25} />
-            <Label x={((d * PI) / 180) * K} y={0} place={isSin && d % 360 === 270 ? "n" : "s"} tone="soft" size={12} tex={texPi(d)} />
-          </g>
-        ))}
+        <TraceTicks ticks={ticks} isSin={isSin} />
         {ghost && <FunctionPlot f={(x) => F[fn](x / K)} domain={[0, xMaxG]} tone="faint" weight={1.5} dashed />}
         {deg > 0 && <FunctionPlot f={(x) => F[fn](x / K)} domain={[0, gx]} tone={col} weight={3} />}
         {/* 옮겨 적기: 높이(또는 가로)를 그래프의 막대로 */}
@@ -218,6 +213,24 @@ function Trace({ fn0, fnChoice, deg0, maxDeg, ghost, onState }: { fn0: Fn; fnCho
         <Point x={gx} y={value} tone={col} radius={5} />
       </Stage>
     </WidgetFrame>
+  );
+}
+
+/** trace 그래프의 x축 눈금(π/2 간격). 좁은 화면에서 눈금 글자가 서로 붙으면 π 간격으로만 글자를 쓴다 */
+function TraceTicks({ ticks, isSin }: { ticks: number[]; isSin: boolean }) {
+  const s = useStage();
+  const sparse = (PI / 2) * K * s.unitX < 30;
+  return (
+    <>
+      {ticks.map((d) => (
+        <g key={d}>
+          <Segment from={[((d * PI) / 180) * K, -0.05]} to={[((d * PI) / 180) * K, 0.05]} tone="soft" weight={1.25} />
+          {(!sparse || d % 180 === 0) && (
+            <Label x={((d * PI) / 180) * K} y={0} place={isSin && d % 360 === 270 ? "n" : "s"} tone="soft" size={12} tex={texPi(d)} />
+          )}
+        </g>
+      ))}
+    </>
   );
 }
 

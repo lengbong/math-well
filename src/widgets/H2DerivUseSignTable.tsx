@@ -1,7 +1,7 @@
 "use client";
 /**
  * 증감표 채우기(고2, 미적분Ⅰ). 그림 비유: "산길 지도".
- * - 위: 보라 기울기 그래프 y = f′(x). x축 위(초록)·아래(주황)가 바로 보인다.
+ * - 위: 보라 기울기 그래프 y = f′(x). x축 위(초록)·아래(빨강)가 바로 보인다.
  * - 아래: 증감표. f′(x) 줄의 칸을 눌러 +/−를, f(x) 줄의 칸을 눌러 ↗/↘를 고르고,
  *   f′(x) = 0인 열에서는 극대/극소/극값 아님을 고른다. 모두 맞으면 파란 산길(f의 그래프)이 나타난다.
  */
@@ -176,7 +176,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
         <div className="mb-2">
           <p className="mb-1 text-xs text-ink-soft">
             보라 기울기 그래프 <span className={tone("algebra").text}>y = f′(x)</span> · x축 위는 <span className={good.text}>초록</span>, 아래는{" "}
-            <span className={bad.text}>주황</span>
+            <span className={bad.text}>빨강</span>
           </p>
           <Stage xMin={xMin} xMax={xMax} yMin={dMin} yMax={dMax} aspect={0.4} grid axes label={`기울기 그래프 ${dTex}`}>
             <FillBetween f={(t) => Math.max(fp(t), 0)} tone="good" opacity={0.25} />
@@ -185,7 +185,8 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
             {crit.map((c) => (
               <g key={c}>
                 <Point x={c} y={0} tone="ink" radius={4} hollow />
-                <Label x={c} y={0} place="s" size={12} weight="bold">
+                {/* c = 0이면 원점 O 자리와 겹치므로 x축 위쪽(곡선이 없는 쪽)으로 올려 쓴다 */}
+                <Label x={c} y={0} place={Math.abs(c) < 1e-9 ? (fp(c - 0.05) > 0 ? "ne" : "nw") : "s"} size={12} weight="bold">
                   {fmtFrac(c)}
                 </Label>
               </g>
@@ -197,7 +198,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
         <table className="w-full min-w-max border-collapse text-center text-sm">
           <thead>
             <tr>
-              <th scope="col" className="border border-line bg-sunken px-1.5 py-1.5">
+              <th scope="col" className="border border-line bg-sunken px-1 py-1.5">
                 <Tex>x</Tex>
               </th>
               {cuts.slice(0, -1).map((_, i) => (
@@ -207,7 +208,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
           </thead>
           <tbody>
             <tr>
-              <th scope="row" className="border border-line bg-sunken px-1.5 py-1.5">
+              <th scope="row" className="border border-line bg-sunken px-1 py-1.5">
                 <span className={tone("algebra").text}>
                   <Tex>{"f'(x)"}</Tex>
                 </span>
@@ -227,7 +228,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
                     </button>
                   </td>,
                   i < crit.length ? (
-                    <td key={`z${i}`} className="border border-line bg-sunken px-1.5 font-semibold">
+                    <td key={`z${i}`} className="border border-line bg-sunken px-1 font-semibold">
                       0
                     </td>
                   ) : null,
@@ -235,7 +236,7 @@ export default function H2DerivUseSignTable({ params, onState }: WidgetProps<Par
               })}
             </tr>
             <tr>
-              <th scope="row" className="border border-line bg-sunken px-1.5 py-1.5">
+              <th scope="row" className="border border-line bg-sunken px-1 py-1.5">
                 <span className={tone("function").text}>
                   <Tex>{"f(x)"}</Tex>
                 </span>
@@ -288,7 +289,7 @@ function IntervalHead({ i, crit }: { i: number; crit: number[] }) {
         ⋯
       </th>
       {i < crit.length && (
-        <th scope="col" className="border border-line bg-sunken px-1.5 py-1.5">
+        <th scope="col" className="border border-line bg-sunken px-1 py-1.5">
           <Tex>{texFrac(crit[i])}</Tex>
         </th>
       )}

@@ -1,7 +1,7 @@
 "use client";
 /**
  * 접선의 방정식과 평균값 정리(고2, 미적분Ⅰ). 그림 비유: "곡선에 자 대기".
- * - tangent 모드: 파란 곡선 위의 금색 점(접점)을 끌면 그 점에 댄 보라 자(접선)가 따라온다.
+ * - tangent 모드: 파란 곡선 위의 주황 점(접점)을 끌면 그 점에 댄 보라 자(접선)가 따라온다.
  *   보라 계단(오른쪽 1, 위로 f'(a))이 기울기를 보여 주고, '확대'를 키우면 곡선이 자와 겹쳐 보인다.
  *   through: [x, y]를 주면 곡선 밖의 점 P를 찍고, 지금 자가 P를 지나는지 알려 준다.
  * - mvt 모드: 구간 [lo, hi]의 두 끝을 잇는 청록 점선(평균변화율)과, 곡선 위의 점 c에 댄 보라 자를 비교한다.
@@ -30,8 +30,11 @@ import {
   texLinear,
   texPoly,
   useReportState,
+  useStage,
   withDefaults,
 } from "@/widgets/kit";
+import type { Place, Vec2 } from "@/widgets/kit";
+import { pickPlace } from "@/widgets/H2LimitLabelPlace";
 
 export const meta: WidgetMeta = {
   title: "곡선에 자 대기",
@@ -225,7 +228,7 @@ export default function H2DerivUseTangentRuler({ params, onState }: WidgetProps<
           ? "보라 자를 댄 점 c를 곡선을 따라 옮겨, 청록 점선과 나란해지는 곳을 찾아보세요"
           : z > 1
             ? "확대한 상태예요. 점을 옮기려면 확대를 1배로 돌리세요"
-            : "금색 점을 곡선을 따라 끌어 보세요"
+            : "주황 점을 곡선을 따라 끌어 보세요"
       }
       readout={
         <>
@@ -246,7 +249,7 @@ export default function H2DerivUseTangentRuler({ params, onState }: WidgetProps<
             </>
           ) : (
             <>
-              <Readout label="접점(금색 점)" tone="gold">
+              <Readout label="접점(주황 점)" tone="gold">
                 <Tex>{pointTex}</Tex>
               </Readout>
               {r.equation !== "none" && (
@@ -307,21 +310,13 @@ export default function H2DerivUseTangentRuler({ params, onState }: WidgetProps<
         <FunctionPlot f={f} weight={z > 1 ? 4 : 2.75} />
         {mvt && <Line from={[lo, flo]} to={[hi, fhi]} tone="brand" weight={2.25} dashed />}
         <Line from={[x0, fx0]} to={[x0 + 1, fx0 + m]} tone="algebra" weight={z > 1 ? 2 : 2.75} opacity={0.9} />
-        {r.triangle && z === 1 && !mvt && <SlopeSteps x={x0} y={fx0} m={m} left={x0 + 1.2 > vx1} />}
+        {r.triangle && z === 1 && !mvt && <SlopeSteps x={x0} y={fx0} m={m} f={f} />}
         {mvt && (
           <>
             <Point x={lo} y={flo} tone="brand" radius={5} />
             <Point x={hi} y={fhi} tone="brand" radius={5} />
-            <Label x={lo} y={flo} place="nw" tone="brand" size={13} weight="bold">
-              A
-            </Label>
-            <Label x={hi} y={fhi} place="ne" tone="brand" size={13} weight="bold">
-              B
-            </Label>
             <Segment from={[x0, 0]} to={[x0, fx0]} tone="algebra" weight={1.25} dashed opacity={0.7} />
-            <Label x={x0} y={0} place={fx0 >= 0 ? "s" : "n"} tone="algebra" size={13} weight="bold">
-              {`c = ${fmtFrac(x0)}`}
-            </Label>
+            <MvtNames f={f} lo={lo} hi={hi} c={x0} m={m} cText={`c = ${fmtFrac(x0)}`} />
           </>
         )}
         {P && (
@@ -352,23 +347,84 @@ export default function H2DerivUseTangentRuler({ params, onState }: WidgetProps<
   );
 }
 
-const fmtPoint = (p: [number, number]) => `(${fmtFrac(p[0])}, ${fmtFrac(p[1])})`;
-
-/** 보라 계단: 오른쪽으로 1 갈 때 위로 m. 오른쪽이 무대 밖이면 접점의 왼쪽에 그린다 */
-function SlopeSteps({ x, y, m, left }: { x: number; y: number; m: number; left: boolean }) {
-  // 왼쪽: (x − 1, y − m)에서 오른쪽으로 1, 위로 m 올라 접점에 닿는다
-  const x0 = left ? x - 1 : x;
-  const y0 = left ? y - m : y;
+/** 평균값 정리 장면의 이름표 A, B, c: 곡선·두 직선·눈금 숫자와 겹치지 않는 쪽에 둔다 */
+function MvtNames({ f, lo, hi, c, m, cText }: { f: (t: number) => number; lo: number; hi: number; c: number; m: number; cText: string }) {
+  const s = useStage();
+  const flo = f(lo);
+  const fhi = f(hi);
+  const fc = f(c);
+  const chord = (t: number) => flo + ((fhi - flo) / (hi - lo)) * (t - lo);
+  const tangent = (t: number) => fc + m * (t - c);
+  const ob = { curves: [f, chord, tangent], axes: true, points: [[lo, flo], [hi, fhi], [c, fc]] as Vec2[] };
+  const around: Place[] = ["nw", "ne", "sw", "se", "n", "s", "w", "e"];
+  const pa = pickPlace(s, [lo, flo], "A", { size: 13, bold: true, candidates: around }, ob);
+  const pb = pickPlace(s, [hi, fhi], "B", { size: 13, bold: true, candidates: ["ne", ...around] }, { ...ob, boxes: pa ? [pa.box] : [] });
+  const taken = [pa?.box, pb?.box].filter((b) => !!b) as { x0: number; x1: number; y0: number; y1: number }[];
+  const cSides: Place[] = fc >= 0 ? ["s", "se", "sw", "n", "ne", "nw"] : ["n", "ne", "nw", "s", "se", "sw"];
+  const pc = pickPlace(s, [c, 0], cText, { size: 13, bold: true, candidates: cSides }, { ...ob, segments: [[[c, 0], [c, fc]]], boxes: taken });
   return (
     <>
-      <Segment from={[x0, y0]} to={[x0 + 1, y0]} tone="soft" weight={1.75} />
-      <Segment from={[x0 + 1, y0]} to={[x0 + 1, y0 + m]} tone="algebra" weight={3} />
-      <Label x={x0 + 0.5} y={y0} place={m >= 0 ? "s" : "n"} tone="soft" size={12}>
+      <Label x={lo} y={flo} place={pa?.place ?? "nw"} tone="brand" size={13} weight="bold">
+        A
+      </Label>
+      <Label x={hi} y={fhi} place={pb?.place ?? "ne"} tone="brand" size={13} weight="bold">
+        B
+      </Label>
+      <Label x={c} y={0} place={pc?.place ?? cSides[0]} tone="algebra" size={13} weight="bold">
+        {cText}
+      </Label>
+    </>
+  );
+}
+
+const fmtPoint = (p: [number, number]) => `(${fmtFrac(p[0])}, ${fmtFrac(p[1])})`;
+
+/**
+ * 보라 계단: 오른쪽으로 1 갈 때 위로 m. 접점의 오른쪽·왼쪽, 가로선이 아래·위인 네 자리 가운데
+ * 가로선이 x축과, 세로선이 y축과 겹치지 않고 숫자가 곡선·눈금 숫자에 붙지 않는 자리를 고른다.
+ */
+function SlopeSteps({ x, y, m, f }: { x: number; y: number; m: number; f: (t: number) => number }) {
+  const s = useStage();
+  const tangent = (t: number) => y + m * (t - x);
+  const flat = Math.abs(m) < 1e-9;
+  const mText = fmtFrac(m);
+  // 가로선 [xr, xr + 1] (높이 yr), 세로선 x = xv (yr에서 other까지). 접선 위 어디에 그려도 기울기는 같다.
+  // 앞쪽일수록 먼저 고른다: 접점 오른쪽 → 왼쪽 → 한 칸 떨어진 곳 → 세로선이 먼저인 모양
+  const runFirst = (xb: number) => ({ xr: xb, yr: tangent(xb), xv: xb + 1, other: tangent(xb + 1) });
+  const riseFirst = (xb: number) => ({ xr: xb, yr: tangent(xb + 1), xv: xb, other: tangent(xb) });
+  const shapes = [runFirst(x), runFirst(x - 1), runFirst(x + 1), runFirst(x - 2), riseFirst(x), riseFirst(x - 1), riseFirst(x + 1), riseFirst(x - 2)];
+  let best: { xr: number; yr: number; xv: number; other: number; runPlace: Place; risePlace: Place; score: number } | null = null;
+  for (let order = 0; order < shapes.length; order++) {
+    const sh = shapes[order];
+    const yLo = Math.min(sh.yr, sh.other);
+    const yHi = Math.max(sh.yr, sh.other);
+    let score = order * 0.1;
+    if (sh.xr < s.xMin || sh.xr + 1 > s.xMax || yLo < s.yMin || yHi > s.yMax) score += 20;
+    if (s.yMin <= 0 && s.yMax >= 0 && Math.abs(s.sy(sh.yr) - s.sy(0)) < 12) score += 6; // 가로선이 x축 위에
+    if (!flat && s.xMin <= 0 && s.xMax >= 0 && Math.abs(s.sx(sh.xv) - s.sx(0)) < 6) score += 6; // 세로선이 y축 위에
+    // 숫자는 접선의 반대쪽(삼각형 바깥)에
+    const runSides: Place[] = flat ? ["s", "n"] : tangent(sh.xr + 0.5) > sh.yr ? ["s"] : ["n"];
+    const risePlace: Place = sh.xv > sh.xr ? "e" : "w";
+    const ob = { curves: [f], axes: true, points: [[x, y] as Vec2], pointRadius: 12 };
+    const one = pickPlace(s, [sh.xr + 0.5, sh.yr], "1", { size: 12, gap: 6, candidates: runSides }, ob);
+    const runPlace = one?.place ?? runSides[0];
+    const rise = flat ? null : pickPlace(s, [sh.xv, (sh.yr + sh.other) / 2], mText, { size: 12, bold: true, gap: 6, candidates: [risePlace] }, { ...ob, boxes: one ? [one.box] : [] });
+    score += (one?.score ?? 0) + (rise?.score ?? 0);
+    if (!best || score < best.score) best = { ...sh, runPlace, risePlace, score };
+  }
+  if (!best) return null;
+  const b = best;
+  const yEnd = b.other;
+  return (
+    <>
+      <Segment from={[b.xr, b.yr]} to={[b.xr + 1, b.yr]} tone="soft" weight={1.75} />
+      <Segment from={[b.xv, b.yr]} to={[b.xv, yEnd]} tone="algebra" weight={3} />
+      <Label x={b.xr + 0.5} y={b.yr} place={b.runPlace} gap={6} tone="soft" size={12}>
         1
       </Label>
-      {Math.abs(m) > 1e-9 && (
-        <Label x={x0 + 1} y={y0 + m / 2} place={left ? "w" : "e"} tone="algebra" size={12} weight="bold">
-          {fmtFrac(m)}
+      {!flat && (
+        <Label x={b.xv} y={(b.yr + yEnd) / 2} place={b.risePlace} gap={6} tone="algebra" size={12} weight="bold">
+          {mText}
         </Label>
       )}
     </>

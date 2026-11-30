@@ -39,6 +39,7 @@ import {
   fmtNum,
   isLocked,
   useReportState,
+  useStage,
   withDefaults,
   type Constraint,
   type Vec2,
@@ -331,27 +332,17 @@ function Cosine({ b0, c0, A0, max, lock, onState }: { b0: number; c0: number; A0
         <Segment from={PA} to={PC} tone="brand" weight={3} />
         <Segment from={PB} to={PC} tone="data" weight={5} />
         <AngleMark vertex={PA} a={PB} b={PC} tone="data" radius={24} right={A === 90} />
-        <Label x={c * 0.78} y={0} place="s" gap={14} tone="gold" size={14} weight="bold">
+        {/* 수선의 발 H가 가까이 오면 "c = …"를 변의 왼쪽 부분으로 옮겨 H와 떼어 놓는다 */}
+        <Label x={Math.abs(H[0] - c * 0.78) < c * 0.25 ? c * 0.32 : c * 0.78} y={0} place="s" gap={14} tone="gold" size={14} weight="bold">
           {`c = ${c}`}
         </Label>
-        <Label x={PC[0] / 2} y={PC[1] / 2} place={cosA >= 0 ? "nw" : "w"} tone="brand" size={14} weight="bold">
-          {`b = ${b}`}
-        </Label>
+        <SideBName C={PC} text={`b = ${b}`} />
         <Label x={(PB[0] + PC[0]) / 2} y={(PB[1] + PC[1]) / 2} place="ne" tone="data" size={15} weight="bold">
           a
         </Label>
-        {Math.abs(b * cosA) > 0.3 && (
-          <Label x={H[0] / 2} y={0} place={cosA >= 0 ? "n" : "s"} tone="algebra" size={12} weight="bold">
-            b cos A
-          </Label>
-        )}
-        {b * sinA > 0.6 && (
-          <Label x={H[0]} y={PC[1] / 2} place={cosA >= 0 ? "e" : "w"} tone="function" size={12} weight="bold">
-            b sin A
-          </Label>
-        )}
+        <LegNames ah={b * cosA} ch={b * sinA} c={c} />
         {[
-          [PA, "A", "sw"],
+          [PA, "A", cosA >= 0 ? "sw" : "se"],
           [PB, "B", "se"],
           [PC, "C", "n"],
         ].map(([P, nm, pl]) => (
@@ -366,5 +357,65 @@ function Cosine({ b0, c0, A0, max, lock, onState }: { b0: number; c0: number; A0
         )}
       </Stage>
     </WidgetFrame>
+  );
+}
+
+/**
+ * 수선의 두 조각 이름 "b cos A"(보라 AH), "b sin A"(파란 CH). 좁은 화면에서 변·다른 이름과 겹치지 않게
+ * 들어갈 자리가 있을 때만 그림 안에 쓴다(없으면 값 표시줄의 "보라 AH = b cos A", "파란 CH = b sin A"가 알려 준다).
+ * A = (0, 0), H = (ah, 0), C = (ah, ch), B = (c, 0).
+ */
+function LegNames({ ah, ch, c }: { ah: number; ch: number; c: number }) {
+  const s = useStage();
+  const W = 56; // 이름 한 개의 폭(px, 12px 굵은 글씨)
+  const ux = s.unitX;
+  const uy = s.unitY;
+  const acute = ah >= 0;
+  // b cos A: 예각이면 AH 위쪽(삼각형 안, 높이 22px 자리에서 폭이 W 이상일 때), 둔각이면 연장선 아래
+  const insideW = acute && ch > 1e-9 ? Math.abs(ah) * ux * (1 - 22 / (ch * uy)) : 0;
+  const showCos = acute ? insideW >= W + 14 : Math.abs(ah) * ux >= W;
+  // b sin A: CH의 가운데 높이에서 오른쪽(변 a까지) 또는 왼쪽(변 b까지)에 자리가 있을 때
+  const roomE = acute ? ((c - ah) / 2) * ux : 0;
+  const roomW = acute ? (ah / 2) * ux : Infinity;
+  const tall = ch * uy >= 30;
+  const sinPlace: "e" | "w" | null = !tall ? null : roomE >= W + 12 ? "e" : roomW >= W + 12 && !(showCos && ch * uy < 70) ? "w" : null;
+  return (
+    <>
+      {showCos && (
+        <Label x={acute ? ah * 0.62 : ah / 2} y={0} place={acute ? "n" : "s"} tone="algebra" size={12} weight="bold">
+          b cos A
+        </Label>
+      )}
+      {sinPlace && (
+        <Label x={ah} y={ch / 2} place={sinPlace} tone="function" size={12} weight="bold">
+          b sin A
+        </Label>
+      )}
+    </>
+  );
+}
+
+/**
+ * 변 b(AC)의 이름. 예각이면 변의 왼쪽 위(삼각형 밖). 둔각이면 C가 A의 왼쪽 위라 그 자리에 수선 CH가 있으므로,
+ * 직각삼각형 HAC 안에 자리가 있으면 그 안에, 없으면 삼각형 ABC 안쪽(변의 오른쪽 위)에 쓴다.
+ */
+function SideBName({ C, text }: { C: Vec2; text: string }) {
+  const s = useStage();
+  if (C[0] >= 0) {
+    return (
+      <Label x={C[0] / 2} y={C[1] / 2} place="nw" tone="brand" size={14} weight="bold">
+        {text}
+      </Label>
+    );
+  }
+  const fits = (Math.abs(C[0]) / 2) * s.unitX >= 60 && C[1] * s.unitY >= 60;
+  return fits ? (
+    <Label x={C[0] / 2} y={C[1] / 2} place="sw" gap={4} tone="brand" size={14} weight="bold">
+      {text}
+    </Label>
+  ) : (
+    <Label x={C[0] * 0.45} y={C[1] * 0.45} place="ne" gap={5} tone="brand" size={14} weight="bold">
+      {text}
+    </Label>
   );
 }

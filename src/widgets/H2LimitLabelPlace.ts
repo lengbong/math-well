@@ -88,9 +88,22 @@ export function collisions(s: StageApi, box: Box, ob: Obstacles): number {
   if (ob.axes) {
     const ax = s.sy(0);
     const ay = s.sx(0);
-    // x축 선과 그 아래 눈금 숫자, y축 선과 그 왼쪽 눈금 숫자
-    if (s.yMin <= 0 && s.yMax >= 0 && b.y0 < ax + 20 && b.y1 > ax - 3) n += 2;
-    if (s.xMin <= 0 && s.xMax >= 0 && b.x0 < ay + 3 && b.x1 > ay - 24) n += 2;
+    const hasX = s.yMin <= 0 && s.yMax >= 0;
+    const hasY = s.xMin <= 0 && s.xMax >= 0;
+    // 축 선
+    if (hasX && box.y0 < ax + 2 && box.y1 > ax - 2) n += 2;
+    if (hasY && box.x0 < ay + 2 && box.x1 > ay - 2) n += 2;
+    // 눈금 숫자: x축 아래·y축 왼쪽의 정수 자리(눈금이 촘촘하면 띠 전체로 본다)
+    if (hasX && b.y0 < ax + 20 && b.y1 > ax + 3) {
+      const dense = s.unitX < 24;
+      const near = Math.round(s.mx((b.x0 + b.x1) / 2));
+      if (dense || [near - 1, near, near + 1].some((k) => b.x0 < s.sx(k) + 9 && b.x1 > s.sx(k) - 9)) n += 2;
+    }
+    if (hasY && b.x0 < ay - 3 && b.x1 > ay - 24) {
+      const dense = s.unitY < 20;
+      const near = Math.round(s.my((b.y0 + b.y1) / 2));
+      if (dense || [near - 1, near, near + 1].some((k) => b.y0 < s.sy(k) + 8 && b.y1 > s.sy(k) - 8)) n += 2;
+    }
   }
   for (const o of ob.boxes ?? []) if (hit(b, o)) n += 3;
   return n;

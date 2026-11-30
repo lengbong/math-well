@@ -1,9 +1,9 @@
 "use client";
 /**
  * 뚜껑 없는 상자의 부피 최대(고2, 미적분Ⅰ, 도함수의 활용).
- * - 위: 한 변이 L인 정사각형 종이. 네 귀퉁이에서 한 변이 x인 정사각형(주황)을 잘라 내고 점선을 따라 접으면
+ * - 위: 한 변이 L인 정사각형 종이. 네 귀퉁이에서 한 변이 x인 정사각형(빨강)을 잘라 내고 점선을 따라 접으면
  *   밑면이 (L − 2x) × (L − 2x), 높이가 x인 상자가 된다.
- * - 아래: 부피 V(x) = x(L − 2x)²의 파란 그래프와 금색 점, 그 점에 댄 보라 자(접선). 자가 평평해지는 곳이 꼭대기다.
+ * - 아래: 부피 V(x) = x(L − 2x)²의 파란 그래프와 주황 점, 그 점에 댄 보라 자(접선). 자가 평평해지는 곳이 꼭대기다.
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
@@ -94,7 +94,7 @@ export default function H2DerivUseBoxFold({ params, onState }: WidgetProps<Param
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="min-w-0">
-          <p className="mb-1 text-xs text-ink-soft">{`한 변이 ${fmtFrac(L)} cm인 종이(주황: 잘라 내는 부분)`}</p>
+          <p className="mb-1 text-xs text-ink-soft">{`한 변이 ${fmtFrac(L)} cm인 종이(빨강: 잘라 내는 부분)`}</p>
           <Stage xMin={-1.2} xMax={L + 1.2} yMin={-1.2} yMax={L + 1.2} maxHeight={300} label={`한 변 ${fmtFrac(L)}인 종이에서 귀퉁이 ${fmtFrac(x)}씩 잘라 내기`}>
             <Rect x={0} y={0} width={L} height={L} tone="soft" fillTone="function" fillOpacity={0.08} weight={1.5} />
             {[
