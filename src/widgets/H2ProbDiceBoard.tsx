@@ -2,7 +2,7 @@
 /**
  * 주사위 판 — 고2 확률과 통계, 확률의 뜻과 덧셈정리.
  * 주사위 두 개를 던지는 표본공간을 6×6 = 36칸 판으로 빈틈없이 깔고, 사건은 칠한 칸(표본공간의 부분집합)으로 본다.
- * 확률 = 칠한 칸 ÷ 36. 두 사건 A(파랑)와 B(분홍)를 함께 칠하면 겹친 칸(금색)이 드러나서,
+ * 확률 = 칠한 칸 ÷ 36. 두 사건 A(파랑)와 B(분홍)를 함께 칠하면 겹친 칸(주황)이 드러나서,
  * P(A∪B) = P(A) + P(B) − P(A∩B)에서 왜 겹친 칸을 한 번 빼는지 보인다. 여사건은 칠하지 않은 칸이다.
  * sim을 켜면 실제로 여러 번 던져 상대도수가 수학적 확률에 다가가는 것(통계적 확률)을 볼 수 있다.
  *
@@ -247,15 +247,23 @@ export default function H2ProbDiceBoard({ params, onState }: WidgetProps<H2ProbD
               {" · "}
               <span className="font-semibold text-strand-data">B: {H2_DICE_EVENTS[bKey].name}</span>
               {" · "}
-              <span className="font-semibold text-gold">금색 = 겹친 칸</span>
+              <span className="font-semibold text-gold">주황 = 겹친 칸</span>
             </>
           )}
         </div>
         <div className="w-full max-w-[22rem] overflow-x-auto">
           <table className="mx-auto w-full border-separate border-spacing-[3px] text-xs" aria-label="주사위 두 개의 36가지 결과">
             <thead>
+              {/* 머리글: 줄 번호 위에 "첫째", 칸 번호 위에 "둘째"(좁은 화면에서도 한 줄) */}
               <tr>
-                <th className="w-8 text-[10px] font-normal text-ink-faint">첫째＼둘째</th>
+                <th rowSpan={2} scope="col" className="w-8 whitespace-nowrap align-bottom text-[11px] font-normal text-ink-soft">
+                  첫째
+                </th>
+                <th colSpan={6} scope="colgroup" className="whitespace-nowrap text-[11px] font-normal text-ink-soft">
+                  둘째
+                </th>
+              </tr>
+              <tr>
                 {[1, 2, 3, 4, 5, 6].map((y) => (
                   <th key={y} className="font-bold text-ink-soft">
                     {y}

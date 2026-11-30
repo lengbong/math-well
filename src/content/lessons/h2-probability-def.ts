@@ -2,7 +2,7 @@
  * 확률의 뜻과 덧셈정리 — 고2 확률과 통계, 확률.
  * 그림 비유(레슨 내내 같다): 주사위 판. 주사위 두 개의 결과 36가지를 빈틈없이 깐 6×6 판이 표본공간,
  * 사건은 판에서 칠한 칸들(부분집합), 확률은 칠한 칸 ÷ 36.
- * 색: 사건 A 파랑, 사건 B 분홍, 겹친 칸(A∩B) 금색. 여사건은 칠하지 않은 회색 칸.
+ * 색: 사건 A 파랑, 사건 B 분홍, 겹친 칸(A∩B) 주황. 여사건은 칠하지 않은 회색 칸.
  * 위젯: H2ProbDiceBoard(새로 만듦)
  */
 import type { Lesson } from "@/content/types";
@@ -139,11 +139,11 @@ const lesson: Lesson = {
           type: "widget",
           widget: "H2ProbDiceBoard",
           params: { a: "firstEven", b: "sum7", aChoices: ["firstEven", "sum7", "double", "sum10", "first1"], bChoices: ["sum7", "double", "sum10", "sumLe4", "first1"] },
-          caption: "A와 B를 바꿔 가며 금색 칸(겹친 칸)을 보세요. 파란 칸 수 + 분홍 칸 수에서 무엇을 빼야 '둘 중 하나라도 칠한 칸'이 되나요?",
+          caption: "A와 B를 바꿔 가며 주황 칸(겹친 칸)을 보세요. 파란 칸 수 + 분홍 칸 수에서 무엇을 빼야 '둘 중 하나라도 칠한 칸'이 되나요?",
         },
         {
           type: "text",
-          md: `'A 또는 B'는 $A \\cup B$, 'A이고 B'는 $A \\cap B$예요. 파란 칸(A)과 분홍 칸(B)을 그냥 더하면 **금색 칸(겹친 칸)을 두 번** 세게 돼요. 그래서 한 번 빼요. 칸 수를 36으로 나누면 확률의 식이 돼요.`,
+          md: `'A 또는 B'는 $A \\cup B$, 'A이고 B'는 $A \\cap B$예요. 파란 칸(A)과 분홍 칸(B)을 그냥 더하면 **주황 칸(겹친 칸)을 두 번** 세게 돼요. 그래서 한 번 빼요. 칸 수를 36으로 나누면 확률의 식이 돼요.`,
         },
         { type: "math", tex: "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)" },
         {
@@ -159,7 +159,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "A와 B가 동시에 일어나지 않으면($A \\cap B = \\varnothing$) **서로 배반사건**이라 하고, 금색 칸이 없으니 $P(A \\cup B) = P(A) + P(B)$예요.",
+          md: "A와 B가 동시에 일어나지 않으면($A \\cap B = \\varnothing$) **서로 배반사건**이라 하고, 주황 칸이 없으니 $P(A \\cup B) = P(A) + P(B)$예요.",
         },
       ],
     },
@@ -227,7 +227,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "$P(A)$에도 금색 칸이 들어 있고 $P(B)$에도 들어 있어요. 그냥 더하면 금색 칸이 두 번 세어지니까 한 번을 빼서 **한 번만** 세게 만드는 거예요. 집합에서 $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$와 같은 생각이에요.",
+          md: "$P(A)$에도 주황 칸이 들어 있고 $P(B)$에도 들어 있어요. 그냥 더하면 주황 칸이 두 번 세어지니까 한 번을 빼서 **한 번만** 세게 만드는 거예요. 집합에서 $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$와 같은 생각이에요.",
         },
       ],
       children: [
@@ -237,7 +237,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "배반사건은 금색 칸이 하나도 없어서 $P(A \\cap B) = 0$이에요. 뺄 것이 없으니 더하기만 하면 돼요. 중학교에서 배운 '두 사건이 동시에 일어나지 않으면 확률을 더한다'가 바로 이것이에요.",
+              md: "배반사건은 주황 칸이 하나도 없어서 $P(A \\cap B) = 0$이에요. 뺄 것이 없으니 더하기만 하면 돼요. 중학교에서 배운 '두 사건이 동시에 일어나지 않으면 확률을 더한다'가 바로 이것이에요.",
             },
           ],
           leadsTo: "m2-probability-rules",

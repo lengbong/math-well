@@ -214,7 +214,7 @@ export default function H2TrigFerrisWheel({ params, onState }: WidgetProps<Param
         </>
       }
     >
-      <Stage xMin={-V} xMax={V} yMin={-V} yMax={V} maxHeight={380} axes={{ labels: false }} label={`반지름 ${n2(r)}인 관람차에서 ${fmtAngle(deg)} 돈 칸 P(${n2(x)}, ${n2(y)})`}>
+      <Stage xMin={-V} xMax={V} yMin={-V} yMax={V} maxHeight={380} axes={{ labels: false, origin: false }} label={`반지름 ${n2(r)}인 관람차에서 ${fmtAngle(deg)} 돈 칸 P(${n2(x)}, ${n2(y)})`}>
         {q > 0 && <Rect x={qShade[q][0]} y={qShade[q][1]} width={V} height={V} tone="brand" weight={0} fillTone="brand" fillOpacity={0.05} />}
         {/* 바퀴살 */}
         {Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4).map((a, i) => (
@@ -237,16 +237,7 @@ export default function H2TrigFerrisWheel({ params, onState }: WidgetProps<Param
         {/* cos = 가로(보라), sin = 높이(파랑) */}
         {Math.abs(x) > 1e-9 && <Segment from={[0, 0]} to={[x, 0]} tone="algebra" weight={6} />}
         {Math.abs(y) > 1e-9 && <Segment from={[x, 0]} to={P} tone="function" weight={6} />}
-        {Math.abs(x) > 1e-9 && (
-          <Label x={x / 2} y={0} place={y >= 0 ? "s" : "n"} tone="algebra" size={13} weight="bold">
-            {n2(x)}
-          </Label>
-        )}
-        {Math.abs(y) > 1e-9 && (
-          <Label x={x} y={y / 2} place={showTan ? (x >= 0 ? "w" : "e") : x >= 0 ? "e" : "w"} tone="function" size={13} weight="bold">
-            {n2(y)}
-          </Label>
-        )}
+        <LegLabels x={x} y={y} sinSide={showTan ? (x >= 0 ? "w" : "e") : x >= 0 ? "e" : "w"} inside={showTan} />
         <Segment from={[0, 0]} to={P} tone="ink" weight={2.5} />
         {deg !== 0 && <Sweep r={r * 0.28} to={th} />}
         <Point x={0} y={0} tone="ink" radius={3.5} />
@@ -254,7 +245,8 @@ export default function H2TrigFerrisWheel({ params, onState }: WidgetProps<Param
           O
         </Label>
         {p.rSlider && (
-          <Label x={-r} y={0} place="sw" tone="soft" size={12}>
+          // 반지름 표시는 P의 맞은편 사분면 대각선 쪽 원 위에(가로·높이 숫자, O와 겹치지 않게)
+          <Label x={(x > 0 ? -1 : 1) * r * Math.SQRT1_2} y={(y >= 0 ? -1 : 1) * r * Math.SQRT1_2} place={`${y >= 0 ? "s" : "n"}${x > 0 ? "w" : "e"}`} tone="soft" size={12}>
             {`r = ${n2(r)}`}
           </Label>
         )}
@@ -269,11 +261,40 @@ export default function H2TrigFerrisWheel({ params, onState }: WidgetProps<Param
         ) : (
           <Point x={P[0]} y={P[1]} tone="brand" radius={5} />
         )}
-        <Label x={P[0]} y={P[1]} place={y >= 0 ? (x >= 0 ? "ne" : "nw") : x >= 0 ? "se" : "sw"} gap={16} tone="brand" size={13} weight="bold">
+        <Label x={P[0]} y={P[1]} place={y >= 0 ? (x >= 0 ? "ne" : "nw") : x >= 0 ? "e" : "w"} gap={y >= 0 ? 16 : 18} tone="brand" size={13} weight="bold">
           P
         </Label>
       </Stage>
     </WidgetFrame>
+  );
+}
+
+/**
+ * 가로(보라)·높이(파랑) 길이 숫자. 선분이 화면에서 짧으면(반지름이 작거나 각이 축에 가까울 때)
+ * 가로 숫자는 원점 반대쪽 끝으로 밀어 O와 떼고, 높이 숫자는 매달린 칸(상자)을 비켜 간다.
+ * inside(tan을 볼 때): 높이 숫자가 삼각형 안쪽에 오므로 빗변과 덜 겹치게 아래쪽(높이의 0.3)에 둔다.
+ */
+function LegLabels({ x, y, sinSide, inside }: { x: number; y: number; sinSide: "e" | "w"; inside: boolean }) {
+  const s = useStage();
+  const xPx = Math.abs(x) * s.unitX;
+  const yPx = Math.abs(y) * s.unitY;
+  const shortX = xPx < 56;
+  const vert = y >= 0 ? "s" : "n";
+  // 칸 상자는 P 아래 9~24px, 폭 22px에 걸린다
+  const nearCabin = y > 0 && yPx < 66;
+  return (
+    <>
+      {Math.abs(x) > 1e-9 && (
+        <Label x={shortX ? x : x / 2} y={0} place={shortX ? (`${vert}${x < 0 ? "w" : "e"}` as "sw" | "se" | "nw" | "ne") : vert} gap={shortX ? 4 : undefined} tone="algebra" size={13} weight="bold">
+          {n2(x)}
+        </Label>
+      )}
+      {Math.abs(y) > 1e-9 && (
+        <Label x={x} y={inside ? y * 0.3 : y / 2} place={sinSide} gap={nearCabin && !inside ? 15 : undefined} tone="function" size={13} weight="bold">
+          {n2(y)}
+        </Label>
+      )}
+    </>
   );
 }
 

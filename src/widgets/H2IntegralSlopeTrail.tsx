@@ -3,8 +3,8 @@
  * 부정적분(고2 미적분Ⅰ). 그림 비유: "기울기 표지판을 따라 걷는 길".
  * - 아래 무대: 점마다 그 x에서의 기울기 f(x)를 짧은 선(표지판)으로 그린다. 같은 x에서는 높이와 상관없이 표지판이 모두 평행하다.
  *   보라 곡선 y = F(x)가 표지판을 그대로 따라가면 F'(x) = f(x), 곧 F는 f의 부정적분이다.
- * - 금색 점(출발점)을 위아래로 끌면 적분상수 C만 바뀌고, 곡선은 표지판을 여전히 따라간다(같은 표지판을 따르는 길이 여럿).
- * - build 모드: 위 무대에 기울기 그래프 y = f(x)(파랑)와 학생이 만든 F를 미분한 y = F'(x)(금색 점선)를 겹친다.
+ * - 주황 점(출발점)을 위아래로 끌면 적분상수 C만 바뀌고, 곡선은 표지판을 여전히 따라간다(같은 표지판을 따르는 길이 여럿).
+ * - build 모드: 위 무대에 기울기 그래프 y = f(x)(파랑)와 학생이 만든 F를 미분한 y = F'(x)(주황 점선)를 겹친다.
  *   항의 계수 슬라이더로 F를 만들어 두 그래프가 겹치게 하면 "미분을 거꾸로" 한 것이다.
  */
 import { useState } from "react";
@@ -32,6 +32,7 @@ import {
   useStage,
   withDefaults,
 } from "@/widgets/kit";
+import type { Place } from "@/widgets/kit";
 import { isPoly, pDer, pEqual, pEval, pInt, type Poly } from "./H2IntegralPoly";
 
 export const meta: WidgetMeta = {
@@ -50,7 +51,7 @@ export const meta: WidgetMeta = {
  * - kRange: [min, max, step] 계수 슬라이더 범위. 기본 [-3, 3, 0.5]
  * - C: 처음 적분상수. 기본 0 / cRange: [min, max, step]. 기본 [-4, 4, 0.5]
  * - lock: true | ["C"] — C를 잠그면 출발점·C 슬라이더가 없다
- * - anchorX: 출발점(금색)의 x. 기본 0
+ * - anchorX: 출발점(주황)의 x. 기본 0
  * - target: [x, y] 곡선이 지나야 할 점(선택)
  * - field: 표지판 보이기(기본 true) / fieldStep: 표지판 x 간격(기본 0.5)
  * - slopePanel: 위 무대(기울기 그래프) 보이기. 기본: build면 true
@@ -150,13 +151,17 @@ export default function H2IntegralSlopeTrail({ params, onState }: WidgetProps<Pa
   const FTex = `${texPoly(noC, { frac: true })}${C === 0 ? "" : C > 0 ? ` + ${texFrac(C)}` : ` - ${texFrac(-C)}`}`;
   const ax = clamp(r.anchorX, xMin, xMax);
   const base0 = pEval(noC, ax);
+  const startIn = base0 + C >= yMin && base0 + C <= yMax;
+  const tgtIn = !!tgt && tgt[0] >= xMin && tgt[0] <= xMax && tgt[1] >= yMin && tgt[1] <= yMax;
+  /** 가장자리 이름표가 무대 옆으로 잘리지 않게: 오른쪽 끝 가까이면 글자를 왼쪽으로, 왼쪽 끝 가까이면 오른쪽으로 뻗는다 */
+  const edgeSide = (x: number) => (x > xMax - 0.3 * (xMax - xMin) ? "w" : x < xMin + 0.3 * (xMax - xMin) ? "e" : "");
   const ghostCs = r.ghosts && !build ? [-3, -2, -1, 1, 2, 3].map((d) => C + d) : [];
 
   const hint = build
-    ? "계수 슬라이더로 보라 곡선을 바꿔, 금색 점선이 파란 그래프와 겹치게 해 보세요"
+    ? "계수 슬라이더로 보라 곡선을 바꿔, 주황 점선이 파란 그래프와 겹치게 해 보세요"
     : lockC
       ? "보라 곡선이 표지판을 어떻게 따라가는지 보세요"
-      : "금색 출발점을 위아래로 끌어 보세요";
+      : "주황 출발점을 위아래로 끌어 보세요";
 
   return (
     <WidgetFrame
@@ -238,7 +243,7 @@ export default function H2IntegralSlopeTrail({ params, onState }: WidgetProps<Pa
                 </>
               )}
             </p>
-            <Stage xMin={xMin} xMax={xMax} yMin={sMin} yMax={sMax} aspect={0.42} grid axes={{ yLabel: "기울기" }} label={`기울기 그래프 y = ${fTex}`}>
+            <Stage xMin={xMin} xMax={xMax} yMin={sMin} yMax={sMax} aspect={0.42} grid axes label={`기울기 그래프 y = ${fTex}`}>
               <FunctionPlot f={(x) => pEval(f, x)} />
               {build && <FunctionPlot f={(x) => pEval(Fp, x)} tone="gold" dashed weight={2.5} />}
             </Stage>
@@ -256,9 +261,20 @@ export default function H2IntegralSlopeTrail({ params, onState }: WidgetProps<Pa
               <FunctionPlot key={g} f={(x) => pEval(noC, x) + g} tone="algebra" weight={1.5} opacity={0.3} />
             ))}
             <FunctionPlot f={(x) => pEval(F, x)} tone="algebra" weight={3} />
-            {tgt && <Point x={tgt[0]} y={tgt[1]} tone={through ? "good" : "brand"} radius={7} hollow={!through} />}
-            {tgt && <Label x={tgt[0]} y={tgt[1]} place="se" tone={through ? "good" : "brand"} size={13}>{`(${fmtFrac(tgt[0])}, ${fmtFrac(tgt[1])})`}</Label>}
-            {!lockC && base0 + C >= yMin && base0 + C <= yMax && (
+            {tgt && tgtIn && <Point x={tgt[0]} y={tgt[1]} tone={through ? "good" : "brand"} radius={7} hollow={!through} />}
+            {tgt && tgtIn && <Label x={tgt[0]} y={tgt[1]} place="se" tone={through ? "good" : "brand"} size={13}>{`(${fmtFrac(tgt[0])}, ${fmtFrac(tgt[1])})`}</Label>}
+            {/* 무대 밖의 목표 점·출발점은 가장자리에 ▲▼로 어느 쪽에 있는지 알린다 */}
+            {tgt && !tgtIn && (
+              <Label x={clamp(tgt[0], xMin, xMax)} y={clamp(tgt[1], yMin, yMax)} place={tgt[1] > yMax ? (`s${edgeSide(tgt[0])}` as Place) : tgt[1] < yMin ? (`n${edgeSide(tgt[0])}` as Place) : tgt[0] > xMax ? "w" : "e"} tone="brand" size={13} weight="bold">
+                {`${tgt[1] > yMax ? "▲" : tgt[1] < yMin ? "▼" : tgt[0] > xMax ? "▶" : "◀"} 점 (${fmtFrac(tgt[0])}, ${fmtFrac(tgt[1])})`}
+              </Label>
+            )}
+            {!lockC && !startIn && (
+              <Label x={ax} y={base0 + C > yMax ? yMax : yMin} place={`${base0 + C > yMax ? "s" : "n"}${edgeSide(ax) || "e"}` as Place} tone="gold" size={13} weight="bold">
+                {`${base0 + C > yMax ? "▲" : "▼"} 출발점 (높이 ${fmtFrac(base0 + C)})`}
+              </Label>
+            )}
+            {!lockC && startIn && (
               <DragPoint
                 x={ax}
                 y={base0 + C}

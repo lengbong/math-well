@@ -71,6 +71,8 @@ const PRESETS: Record<string, Preset> = {
 /** 다가가기 단계: a까지의 거리 h */
 const HS = [1, 0.5, 0.1, 0.01, 0.001];
 const ZOOMS = [1, 10, 100, 1000];
+/** 이 거리까지 다가가면 극한값(주황)을 보여 준다 */
+const REVEAL_H = 0.01;
 
 /**
  * params
@@ -78,7 +80,8 @@ const ZOOMS = [1, 10, 100, 1000];
  * - side: "both" | "left" | "right". 기본 "both"
  * - step: 처음 다가가기 단계(0~4, h = 1, 0.5, 0.1, 0.01, 0.001). 기본 0
  * - zoom: 확대 버튼을 보일지. 기본 true
- * - showLimit: 극한값(주황 점선과 값)을 알려 줄지. 기본 true
+ * - showLimit: 극한값(주황 점선과 값)을 알려 줄지. 기본 true.
+ *   켜져 있어도 두 점이 거리 0.01까지 한 번 다가가기 전에는 가려 둔다(답을 미리 보여 주지 않게).
  * - plug: 구멍 메우기 점(슬라이더로 높이 조절). 기본 false
  * - plugY: 메우기 점의 처음 높이. plugRange: [최소, 최대, 간격]. 기본 [L − 3, L + 3, 0.5]
  * - showFormula: 식을 보일지. 기본 true
@@ -130,6 +133,14 @@ export default function H2LimitApproach({ params, onState }: WidgetProps<Params,
 
   const [si, setSi] = useState(() => clamp(Math.round(r.step), 0, HS.length - 1));
   const [zi, setZi] = useState(0);
+  // 극한값은 충분히 다가간 적이 있어야(거리 0.01 이하) 보여 준다
+  const [seen, setSeen] = useState(() => HS[clamp(Math.round(r.step), 0, HS.length - 1)] <= REVEAL_H);
+  const moveTo = (v: number) => {
+    const i = clamp(Math.round(v), 0, HS.length - 1);
+    setSi(i);
+    if (HS[i] <= REVEAL_H) setSeen(true);
+  };
+  const limitOn = r.showLimit && seen;
   const base = P.L ?? P.cy;
   const pr = r.plugRange && r.plugRange.length === 3 && r.plugRange[1] > r.plugRange[0] && r.plugRange[2] > 0 ? r.plugRange : [base - 3, base + 3, 0.5];
   const [plugY, setPlugY] = useState(() => clamp(roundTo(r.plugY ?? pr[0], pr[2], pr[0]), pr[0], pr[1]));
@@ -158,6 +169,8 @@ export default function H2LimitApproach({ params, onState }: WidgetProps<Params,
   const hy = 2.5 / Z;
   const cy = r.plug && Z === 1 ? base : P.cy;
   const view = { xMin: a - hw, xMax: a + hw, yMin: cy - hy, yMax: cy + hy };
+
+  const showAxes = Z === 1 && a - hw < 0 && a + hw > 0;
 
   const f = (x: number) => {
     if (Math.abs(x - a) < 1e-12) return NaN;
@@ -188,7 +201,15 @@ export default function H2LimitApproach({ params, onState }: WidgetProps<Params,
           )}
           {r.showLimit && (
             <Readout label="두 점의 높이가 모이는 곳(주황)" tone="gold">
-              {P.L != null ? fmtNum(P.L) : P.blowUp ? "없어요: 한없이 커져요" : `없어요: 왼쪽 ${fmtNum(P.Lm)}, 오른쪽 ${fmtNum(P.Lp)}`}
+              {!limitOn ? (
+                <span className="font-normal text-ink-soft">더 다가가면 보여요</span>
+              ) : P.L != null ? (
+                fmtNum(P.L)
+              ) : P.blowUp ? (
+                "없어요: 한없이 커져요"
+              ) : (
+                `없어요: 왼쪽 ${fmtNum(P.Lm)}, 오른쪽 ${fmtNum(P.Lp)}`
+              )}
             </Readout>
           )}
           {r.plug && (
@@ -203,7 +224,7 @@ export default function H2LimitApproach({ params, onState }: WidgetProps<Params,
           <Slider
             label="다가가기"
             value={si}
-            onChange={(v) => setSi(Math.round(v))}
+            onChange={moveTo}
             min={0}
             max={HS.length - 1}
             step={1}
@@ -240,10 +261,10 @@ export default function H2LimitApproach({ params, onState }: WidgetProps<Params,
         {...view}
         aspect={0.62}
         grid
-        axes={Z === 1 && a - hw < 0 && a + hw > 0 ? true : false}
+        axes={showAxes}
         label={`${P.tex.replace(/\\/g, "")}의 그래프와 x = ${a}의 양쪽에서 다가가는 두 점`}
       >
-        <Guides a={a} L={r.showLimit ? P.L : null} />
+        <Guides a={a} L={limitOn ? P.L : null} onAxis={showAxes && a === 0} />
         <FunctionPlot f={f} domain={[view.xMin, a]} />
         <FunctionPlot f={f} domain={[a, view.xMax]} />
         {/* x = a 자리: 구멍과 함숫값 */}
@@ -259,12 +280,13 @@ export default function H2LimitApproach({ params, onState }: WidgetProps<Params,
 }
 
 /** x = a 세로 점선과 y = L 가로 점선(주황) */
-function Guides({ a, L }: { a: number; L: number | null }) {
+function Guides({ a, L, onAxis }: { a: number; L: number | null; onAxis: boolean }) {
   const s = useStage();
   return (
     <>
       <Segment from={[a, s.yMin]} to={[a, s.yMax]} tone="faint" weight={1.5} dashed />
-      <Label x={a} y={s.yMax} place="se" tone="soft" size={12}>{`x = ${fmtNum(a)}`}</Label>
+      {/* x = a가 y축과 겹치면 축 이름 y와 글자가 겹치므로 쓰지 않는다(y축이 곧 x = 0) */}
+      {!onAxis && <Label x={a} y={s.yMax} place="se" tone="soft" size={12}>{`x = ${fmtNum(a)}`}</Label>}
       {L != null && L >= s.yMin && L <= s.yMax && (
         <>
           <Segment from={[s.xMin, L]} to={[s.xMax, L]} tone="gold" weight={1.5} dashed />

@@ -64,7 +64,8 @@ const PRESETS: Record<string, Preset> = {
     right: (x, k) => k * x - 2,
     at: (k) => 2 * k - 2,
     tex: (k) => `f(x) = \\begin{cases} x^2 & (x < 2) \\\\ ${k ? `${k} - 2` : "-2"} & (x \\ge 2) \\end{cases}`,
-    view: [-1, 4, -1, 9],
+    // k = 0이면 f(2) = −2라서 아래로 −3까지 보여 준다(점이 무대 밖으로 나가지 않게)
+    view: [-1, 4, -3, 9],
     kRange: [0, 5, 0.5],
   },
   // (x² − 1)/(x − 1) (x ≠ 1), k (x = 1): k = 2이면 연속

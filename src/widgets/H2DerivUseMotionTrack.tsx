@@ -2,8 +2,8 @@
 /**
  * 속도와 가속도(고2, 미적분Ⅰ). 그림 비유: "위치 그래프에 댄 자의 기울기 = 속도".
  * - 위: 수직선 위를 달리는 점 P. 분홍 화살표가 지금 움직이는 방향과 빠르기(속도)를 보여 준다.
- * - 아래: 시각 t에 따른 위치 x(t)의 파란 그래프와 금색 점, 그 점에 댄 보라 자(접선). 자의 기울기가 속도 v(t)예요.
- * - 시각 슬라이더(또는 금색 점 끌기)로 t를 바꾼다. v = 0이 되는 순간 점이 멈췄다가 방향을 바꾼다.
+ * - 아래: 시각 t에 따른 위치 x(t)의 파란 그래프와 주황 점, 그 점에 댄 보라 자(접선). 자의 기울기가 속도 v(t)예요.
+ * - 시각 슬라이더(또는 주황 점 끌기)로 t를 바꾼다. v = 0이 되는 순간 점이 멈췄다가 방향을 바꾼다.
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
@@ -99,7 +99,7 @@ export default function H2DerivUseMotionTrack({ params, onState }: WidgetProps<P
 
   return (
     <WidgetFrame
-      hint="시각 슬라이더를 움직이거나 아래 그래프의 금색 점을 끌어 보세요"
+      hint="시각 슬라이더를 움직이거나 아래 그래프의 주황 점을 끌어 보세요"
       readout={
         <>
           <Readout label={`시각 t = ${fmtFrac(t)}`} tone="gold">

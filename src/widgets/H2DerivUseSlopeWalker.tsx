@@ -1,9 +1,9 @@
 "use client";
 /**
  * 함수의 증가·감소와 극값(고2, 미적분Ⅰ). 그림 비유: "산길을 걷는 사람과 손에 든 자".
- * - 위 무대: 파란 산길 y = f(x) 위를 금색 점(걷는 사람)이 걷는다. 손에 든 보라 자(접선)가 오르막이면 위로, 내리막이면 아래로 기운다.
- * - paint: 오르막 구간(f′ > 0)은 초록, 내리막 구간(f′ < 0)은 주황으로 산길을 칠한다.
- * - deriv: 아래 무대에 보라 자의 기울기를 x마다 찍은 그래프 y = f′(x)를 그리고, x축 위는 초록·아래는 주황으로 채운다.
+ * - 위 무대: 파란 산길 y = f(x) 위를 주황 점(걷는 사람)이 걷는다. 손에 든 보라 자(접선)가 오르막이면 위로, 내리막이면 아래로 기운다.
+ * - paint: 오르막 구간(f′ > 0)은 초록, 내리막 구간(f′ < 0)은 빨강으로 산길을 칠한다.
+ * - deriv: 아래 무대에 보라 자의 기울기를 x마다 찍은 그래프 y = f′(x)를 그리고, x축 위는 초록·아래는 빨강으로 채운다.
  *   두 무대는 x 눈금이 같고, 걷는 사람의 x 위치가 아래 무대에도 세로 점선으로 보인다.
  * - marks: f′(x) = 0인 곳에 꼭대기(극대 ▲)·골짜기(극소 ▼)·"평평하지만 극값 아님"을 표시한다.
  */
@@ -34,6 +34,7 @@ import {
   withDefaults,
 } from "@/widgets/kit";
 import { polyDeriv, polyEval, polyRealRoots } from "@/widgets/H2DerivUseTangentRuler";
+import { pickPlace } from "@/widgets/H2LimitLabelPlace";
 
 export const meta: WidgetMeta = {
   title: "산길 걷기와 기울기 그래프",
@@ -129,7 +130,7 @@ export default function H2DerivUseSlopeWalker({ params, onState }: WidgetProps<P
 
   return (
     <WidgetFrame
-      hint="금색 점(걷는 사람)을 산길을 따라 끌거나, 누른 뒤 ←/→ 키로 걸어 보세요"
+      hint="주황 점(걷는 사람)을 산길을 따라 끌거나, 누른 뒤 ←/→ 키로 걸어 보세요"
       readout={
         <>
           <Readout tone="function">
@@ -159,7 +160,7 @@ export default function H2DerivUseSlopeWalker({ params, onState }: WidgetProps<P
           pieces.map((p) =>
             p.s === 0 ? null : <FunctionPlot key={`${p.u}`} f={f} domain={[p.u, p.v]} tone={p.s > 0 ? "good" : "bad"} weight={3.5} />,
           )}
-        {r.marks && cps.map((c) => <PeakMark key={c.x} x={c.x} y={c.y} kind={c.kind} />)}
+        {r.marks && cps.map((c) => <PeakMark key={c.x} x={c.x} y={c.y} kind={c.kind} f={f} />)}
         <Ruler x={x} y={fx} m={m} />
         <DragPoint
           x={x}
@@ -180,7 +181,7 @@ export default function H2DerivUseSlopeWalker({ params, onState }: WidgetProps<P
         <div className="mt-2">
           <p className="mb-1 text-xs text-ink-soft">
             아래: 보라 자의 기울기를 x마다 찍은 그래프 <span className={tone("algebra").text}>y = f′(x)</span> · x축 위는{" "}
-            <span className={tone("good").text}>초록</span>, 아래는 <span className={tone("bad").text}>주황</span>
+            <span className={tone("good").text}>초록</span>, 아래는 <span className={tone("bad").text}>빨강</span>
           </p>
           <Stage xMin={xMin} xMax={xMax} yMin={dMin} yMax={dMax} aspect={0.32} grid axes label={`기울기 그래프 ${dTex}`}>
             <FillBetween f={(t) => Math.max(fp(t), 0)} tone="good" opacity={0.25} />
@@ -226,7 +227,7 @@ function Ruler({ x, y, m }: { x: number; y: number; m: number }) {
 }
 
 /** 꼭대기(▲ 극대)·골짜기(▼ 극소)·평평한 곳 표시 */
-function PeakMark({ x, y, kind }: { x: number; y: number; kind: Kind }) {
+function PeakMark({ x, y, kind, f }: { x: number; y: number; kind: Kind; f: (t: number) => number }) {
   const s = useStage();
   if (y < s.yMin || y > s.yMax) return null;
   const px = s.sx(x);
@@ -236,7 +237,15 @@ function PeakMark({ x, y, kind }: { x: number; y: number; kind: Kind }) {
     return (
       <>
         <circle cx={px} cy={py} r={6} className="fill-surface stroke-ink-soft" strokeWidth={2} pointerEvents="none" />
-        <Label x={x} y={y} place="se" tone="soft" size={12} gap={10}>
+        {/* 곡선·축 눈금과 겹치지 않는 쪽에 */}
+        <Label
+          x={x}
+          y={y}
+          place={pickPlace(s, [x, y], "평평하지만 극값 아님", { size: 12, gap: 10, candidates: ["se", "nw", "ne", "sw"] }, { curves: [f], axes: true })?.place ?? "se"}
+          tone="soft"
+          size={12}
+          gap={10}
+        >
           평평하지만 극값 아님
         </Label>
       </>

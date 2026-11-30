@@ -123,7 +123,7 @@ export default function H2ProbTableFilter({ params, onState }: WidgetProps<H2Pro
             <Readout label="P(A | B)" tone="brand" emphasis>
               <span className="inline-flex items-baseline gap-x-1">
                 <span className="text-xs text-ink-soft">
-                  <span className="text-gold">금색</span> ÷ 남은 줄
+                  <span className="text-gold">주황</span> ÷ 남은 줄
                 </span>
                 <Tex>{fr(nAB, nB)}</Tex>
               </span>
@@ -132,7 +132,7 @@ export default function H2ProbTableFilter({ params, onState }: WidgetProps<H2Pro
             <Readout label="P(B | A)" tone="brand" emphasis>
               <span className="inline-flex items-baseline gap-x-1">
                 <span className="text-xs text-ink-soft">
-                  <span className="text-gold">금색</span> ÷ 남은 칸
+                  <span className="text-gold">주황</span> ÷ 남은 칸
                 </span>
                 <Tex>{fr(nAB, nA)}</Tex>
               </span>
@@ -141,7 +141,7 @@ export default function H2ProbTableFilter({ params, onState }: WidgetProps<H2Pro
             <Readout label="P(A∩B)">
               <span className="inline-flex items-baseline gap-x-1">
                 <span className="text-xs text-ink-soft">
-                  <span className="text-gold">금색</span> ÷ 전체
+                  <span className="text-gold">주황</span> ÷ 전체
                 </span>
                 <Tex>{fr(nAB, N)}</Tex>
               </span>

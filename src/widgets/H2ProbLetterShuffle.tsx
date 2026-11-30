@@ -286,7 +286,7 @@ export default function H2ProbLetterShuffle({ params, onState }: WidgetProps<H2P
                     </span>
                   ))}
                   {tags && (
-                    <span className={`ml-1 text-[10px] tracking-normal ${perWord(w) === perWordTotal ? "text-good" : "text-ink-faint"}`}>
+                    <span className={`ml-1 text-[11px] tracking-normal ${perWord(w) === perWordTotal ? "text-good" : "text-ink-faint"}`}>
                       {perWord(w)}/{perWordTotal}
                     </span>
                   )}

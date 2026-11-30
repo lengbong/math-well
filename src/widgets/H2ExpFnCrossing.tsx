@@ -5,6 +5,7 @@
  * 곡선이 가로선보다 위(또는 아래)에 있는 x의 범위가 부등식의 해다.
  * answer 모드: 학생이 x축 위의 경계점(◆)을 끌고 '왼쪽/오른쪽'을 골라 해를 칠한다. 칠한 곳 위의 곡선이
  * 부등식을 만족하면 초록, 아니면 빨강으로 바뀐다. 로그는 정의역(x > m) 밖은 칠해지지 않는다.
+ * answer 모드에서는 만나는 점의 x좌표(값과 내림 점선)를 ◆가 그 자리에 닿기 전까지 숨긴다(답을 미리 알려 주지 않게).
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
@@ -176,6 +177,10 @@ export default function H2ExpFnCrossing({ params, onState }: WidgetProps<Params,
 
   useReportState(onState, { kind, a, m, k, ineq, cross, solLo, solHi, b, side, lo, hi, matches });
 
+  // answer 모드: 만나는 점의 x좌표는 학생이 ◆를 그 자리에 놓았을 때만 알려 준다
+  const found = cross != null && Math.abs(b - cross) <= p.bStep / 2 + 1e-9;
+  const showCrossX = !p.answer || found;
+
   const ab = texFrac(a);
   const inner = m === 0 ? "x" : `x ${m > 0 ? "-" : "+"} ${texFrac(Math.abs(m))}`;
   const lhs = kind === "exp" ? `${Number.isInteger(a) ? ab : `\\left(${ab}\\right)`}^{${inner}}` : `\\log_{${ab}} ${m === 0 ? "x" : `(${inner})`}`;
@@ -223,7 +228,7 @@ export default function H2ExpFnCrossing({ params, onState }: WidgetProps<Params,
           </Readout>
           {cross != null && cross >= xMin - 1e-9 && cross <= xMax + 1e-9 && (
             <Readout label="만나는 점의 x좌표" tone="geometry">
-              <Tex>{`x = ${crossTex}`}</Tex>
+              {showCrossX ? <Tex>{`x = ${crossTex}`}</Tex> : "◆를 만나는 점 바로 아래에 놓으면 보여요"}
             </Readout>
           )}
           {cross == null && kind === "exp" && (
@@ -310,7 +315,7 @@ export default function H2ExpFnCrossing({ params, onState }: WidgetProps<Params,
         {showBand && vHi > vLo && <TruthCurve f={f} lo={vLo} hi={vHi} sat={sat} />}
         {cross != null && cross >= xMin && cross <= xMax && k >= yMin && k <= yMax && (
           <>
-            <Segment from={[cross, 0]} to={[cross, k]} tone="geometry" weight={1.5} dashed />
+            {showCrossX && <Segment from={[cross, 0]} to={[cross, k]} tone="geometry" weight={1.5} dashed />}
             <Point x={cross} y={k} tone="geometry" radius={6} hollow={ineq !== "none" && strict} />
           </>
         )}

@@ -204,12 +204,7 @@ function Trace({ fn0, fnChoice, deg0, maxDeg, ghost, onState }: { fn0: Fn; fnCho
             </Label>
           </g>
         ))}
-        {ticks.map((d) => (
-          <g key={d}>
-            <Segment from={[((d * PI) / 180) * K, -0.05]} to={[((d * PI) / 180) * K, 0.05]} tone="soft" weight={1.25} />
-            <Label x={((d * PI) / 180) * K} y={0} place={isSin && d % 360 === 270 ? "n" : "s"} tone="soft" size={12} tex={texPi(d)} />
-          </g>
-        ))}
+        <TraceTicks ticks={ticks} isSin={isSin} />
         {ghost && <FunctionPlot f={(x) => F[fn](x / K)} domain={[0, xMaxG]} tone="faint" weight={1.5} dashed />}
         {deg > 0 && <FunctionPlot f={(x) => F[fn](x / K)} domain={[0, gx]} tone={col} weight={3} />}
         {/* 옮겨 적기: 높이(또는 가로)를 그래프의 막대로 */}
@@ -218,6 +213,24 @@ function Trace({ fn0, fnChoice, deg0, maxDeg, ghost, onState }: { fn0: Fn; fnCho
         <Point x={gx} y={value} tone={col} radius={5} />
       </Stage>
     </WidgetFrame>
+  );
+}
+
+/** trace 그래프의 x축 눈금(π/2 간격). 좁은 화면에서 눈금 글자가 서로 붙으면 π 간격으로만 글자를 쓴다 */
+function TraceTicks({ ticks, isSin }: { ticks: number[]; isSin: boolean }) {
+  const s = useStage();
+  const sparse = (PI / 2) * K * s.unitX < 30;
+  return (
+    <>
+      {ticks.map((d) => (
+        <g key={d}>
+          <Segment from={[((d * PI) / 180) * K, -0.05]} to={[((d * PI) / 180) * K, 0.05]} tone="soft" weight={1.25} />
+          {(!sparse || d % 180 === 0) && (
+            <Label x={((d * PI) / 180) * K} y={0} place={isSin && d % 360 === 270 ? "n" : "s"} tone="soft" size={12} tex={texPi(d)} />
+          )}
+        </g>
+      ))}
+    </>
   );
 }
 
@@ -348,18 +361,24 @@ function Transform({
   );
 }
 
-/** 한 주기의 길이를 가로 화살표로 */
+/** 한 주기의 길이를 가로 화살표로. from = 0 이상인 첫 주기의 시작(b를 바꿔도 화살표의 시작은 그대로라 길이만 달라진다) */
 function PeriodBracket({ from, len, y }: { from: number; len: number; y: number }) {
   const s = useStage();
   const [x0, py] = s.toSvg([from, y]);
   const [x1] = s.toSvg([from + len, y]);
   if (x1 - x0 < 16) return null;
+  // '한 주기' 글자가 y축 눈금 숫자(축 왼쪽)·y축과 붙지 않게: 화살표가 짧으면 글자만 y축 오른쪽으로 민다
+  const half = 21; // 12px 굵은 글자 "한 주기"의 반 폭
+  const hasAxis = s.xMin <= 0 && s.xMax >= 0;
+  // 화살표가 무대 맨 위 가까이 있으면 축 이름 y(축 오른쪽 위)도 비켜 간다
+  const left = s.sx(0) + (py - 18 < s.plot.top + 18 ? 24 : 6);
+  const tx = hasAxis ? Math.max((x0 + x1) / 2, left + half) : (x0 + x1) / 2;
   return (
     <g pointerEvents="none">
       <line x1={x0} y1={py} x2={x1} y2={py} className={tone("algebra").stroke} strokeWidth={1.75} />
       <path d={arrowHead([x0, py], -1, 0, 7)} className={tone("algebra").fill} />
       <path d={arrowHead([x1, py], 1, 0, 7)} className={tone("algebra").fill} />
-      <SvgLabelAt px={(x0 + x1) / 2} py={py - 2} place="n" text="한 주기" tone="algebra" size={12} weight="bold" />
+      <SvgLabelAt px={tx} py={py - 2} place="n" text="한 주기" tone="algebra" size={12} weight="bold" />
     </g>
   );
 }

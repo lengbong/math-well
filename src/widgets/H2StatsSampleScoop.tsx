@@ -3,8 +3,9 @@
  * 국자로 떠서 평균 내기 — 고2 표본평균의 분포 / 표본비율의 분포.
  * 모집단(숫자 카드 주머니 또는 빨강·흰 구슬 항아리)에서 국자로 n개를 떠서(복원추출) 평균을 낸다.
  * 뜰 때마다 표본평균이 달라지고, 그 값을 아래 수직선에 점(분홍)으로 쌓는다.
- * 국자가 클수록(n이 클수록) 점 더미가 모평균(금색 받침점) 둘레로 좁게 모인다. 퍼진 정도 = σ/√n.
+ * 국자가 클수록(n이 클수록) 점 더미가 모평균(주황 받침점) 둘레로 좁게 모인다. 퍼진 정도 = σ/√n.
  * exact를 켜면 모든 경우를 따진 표본평균의 확률분포(옅은 막대)를 함께 보여 준다.
+ * 막대의 세로축(확률)은 고를 수 있는 모든 국자 크기에 같은 눈금을 쓴다. 그래야 n을 바꿨을 때 막대 높이를 서로 비교할 수 있다.
  * mode "prop"이면 구슬 항아리에서 빨간 구슬의 비율(표본비율 p̂)을 쌓는다(빨강 = 1, 흰 = 0인 평균과 같다).
  *
  * params
@@ -130,6 +131,10 @@ export default function H2StatsSampleScoop({ params, onState }: WidgetProps<Para
   const exact = o.exact
     ? [...sumDist(values, probs, n).entries()].map(([sm, q]) => [tidy(sm / n), q] as [number, number]).sort((a, b) => a[0] - b[0])
     : null;
+  // 세로축(확률)의 꼭대기: 고를 수 있는 모든 n에서 가장 높은 막대. n을 바꿔도 눈금이 그대로다
+  const exactTop = o.exact
+    ? Math.max(...[...new Set([...(o.lockN ? [] : nChoices), n])].map((k) => Math.max(...sumDist(values, probs, k).values())))
+    : 1;
 
   const lo = Math.min(...values);
   const hi = Math.max(...values);
@@ -195,10 +200,10 @@ export default function H2StatsSampleScoop({ params, onState }: WidgetProps<Para
         yMin={0}
         yMax={1}
         height={200}
-        padding={{ top: 12, right: 14, bottom: 34, left: 14 }}
+        padding={{ top: exact ? 22 : 12, right: 14, bottom: 34, left: exact ? 40 : 14 }}
         label={`${nm}의 더미: ${draws}개, 국자 크기 ${n}`}
       >
-        <Pile means={means} exact={exact} popMean={popMean} lo={lo} hi={hi} prop={prop} n={n} />
+        <Pile means={means} exact={exact} exactTop={exactTop} popMean={popMean} lo={lo} hi={hi} prop={prop} n={n} />
       </Stage>
     </WidgetFrame>
   );
@@ -213,7 +218,7 @@ function Population({ prop, values, weights, p, last }: { prop: boolean; values:
           <span className="text-xs text-ink-soft">항아리(모집단): 빨간 구슬 비율 {fmtNum(p)}</span>
           <div className="grid w-fit grid-cols-10 gap-1 rounded-2xl border-2 border-line bg-sunken p-2" aria-hidden="true">
             {Array.from({ length: 20 }, (_, i) => (
-              <span key={i} className={`size-3.5 rounded-full ${i < red ? "bg-strand-data" : "border border-ink-faint bg-surface"}`} />
+              <span key={i} className={`size-3.5 rounded-full ${i < red ? "bg-bad" : "border border-ink-faint bg-surface"}`} />
             ))}
           </div>
         </div>
@@ -224,7 +229,7 @@ function Population({ prop, values, weights, p, last }: { prop: boolean; values:
             </span>
             <div className="flex max-w-xs flex-wrap gap-0.5" aria-hidden="true">
               {last.slice(0, 100).map((v, i) => (
-                <span key={i} className={`size-2 rounded-full ${v ? "bg-strand-data" : "border border-ink-faint bg-surface"}`} />
+                <span key={i} className={`size-2 rounded-full ${v ? "bg-bad" : "border border-ink-faint bg-surface"}`} />
               ))}
               {last.length > 100 && <span className="text-xs text-ink-faint">…</span>}
             </div>
@@ -266,7 +271,7 @@ function Population({ prop, values, weights, p, last }: { prop: boolean; values:
 
 const halo = { stroke: "var(--color-surface)", strokeWidth: 3, paintOrder: "stroke" as const, fontVariantNumeric: "tabular-nums" as const };
 
-function Pile({ means, exact, popMean, lo, hi, prop, n }: { means: number[]; exact: [number, number][] | null; popMean: number; lo: number; hi: number; prop: boolean; n: number }) {
+function Pile({ means, exact, exactTop, popMean, lo, hi, prop, n }: { means: number[]; exact: [number, number][] | null; exactTop: number; popMean: number; lo: number; hi: number; prop: boolean; n: number }) {
   const s = useStage();
   const y0 = s.sy(0);
   const H = y0 - s.plot.top;
@@ -280,21 +285,40 @@ function Pile({ means, exact, popMean, lo, hi, prop, n }: { means: number[]; exa
   const maxStack = Math.max(1, ...stacks.values());
   const colPx = Math.max(2, res * s.unitX);
   const r = Math.max(1.3, Math.min(5, colPx / 2 - 0.4, H / maxStack / 2 - 0.3));
-  const eMax = exact ? Math.max(...exact.map((e) => e[1])) : 1;
+  // 확률 눈금: 꼭대기(exactTop)까지 2~5칸이 되게
+  const pStep = [0.02, 0.05, 0.1, 0.2, 0.25, 0.5].find((v) => exactTop / v <= 5) ?? 0.5;
+  const pH = (q: number) => (q / exactTop) * H * 0.9;
+  const pTicks: number[] = [];
+  for (let v = pStep; v <= exactTop / 0.9 + 1e-9; v += pStep) pTicks.push(tidy(v));
   const ticks: number[] = [];
   const st = prop ? 0.1 : (hi - lo) / Math.min(hi - lo, 6);
   for (let v = lo; v <= hi + 1e-9; v += st) ticks.push(tidy(v));
   const seen = new Map<number, number>();
   return (
     <g aria-hidden="true" className="pointer-events-none">
+      {exact && (
+        <>
+          <text x={s.plot.left - 6} y={s.plot.top - 8} textAnchor="end" fontSize={11} className="fill-ink-soft">
+            확률
+          </text>
+          {pTicks.map((v) => (
+            <g key={v}>
+              <path d={`M${s.plot.left} ${y0 - pH(v)}H${s.plot.right}`} className="stroke-line" strokeWidth={1} />
+              <text x={s.plot.left - 6} y={y0 - pH(v) + 4} textAnchor="end" fontSize={11} className="fill-ink-soft" style={{ fontVariantNumeric: "tabular-nums" }}>
+                {fmtNum(v)}
+              </text>
+            </g>
+          ))}
+        </>
+      )}
       {exact?.map(([x, q]) => {
-        const h = (q / eMax) * H * 0.92;
+        const h = pH(q);
         const w = Math.max(2, Math.min(30, colPx * 0.8));
         return (
           <g key={x}>
             <rect x={s.sx(x) - w / 2} y={y0 - h} width={w} height={h} className="fill-strand-data-soft stroke-strand-data" strokeWidth={1} opacity={0.75} />
             {exact.length <= 9 && (
-              <text x={s.sx(x)} y={y0 - h - 4} textAnchor="middle" fontSize={10} className="fill-strand-data" style={halo}>
+              <text x={s.sx(x)} y={y0 - h - 4} textAnchor="middle" fontSize={11} className="fill-strand-data" style={halo}>
                 {fmtFrac(q, { maxDen: 400 })}
               </text>
             )}

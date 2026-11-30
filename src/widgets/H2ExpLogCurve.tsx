@@ -33,6 +33,7 @@ import {
   onGraph,
   roundTo,
   useReportState,
+  useStage,
   withDefaults,
 } from "@/widgets/kit";
 
@@ -222,14 +223,14 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
           label={`y = x의 ${n}제곱 곡선과 높이 ${fmtNum(a)}인 가로줄. 만나는 점 ${roots.length}개`}
         >
           <FunctionPlot f={f} />
-          {/* 이름표는 곡선이 높이 10을 지나는 곳 오른쪽 아래(빈 곳)에 붙인다 */}
-          <Label x={10 ** (1 / n)} y={10} place="se" tone="function" tex={`y = x^{${n}}`} />
+          <CurveName n={n} a={a} />
           <Segment from={[xMin, a]} to={[xMax, a]} tone="gold" weight={2.5} />
           <Label x={xMin + 0.1} y={a} place="ne" tone="gold" tex={`y = ${aTex}`} />
           {tX != null && (
             <>
               <Point x={tX} y={0} tone="good" radius={11} hollow />
-              <Label x={tX} y={0} place={a < 0 ? "sw" : "nw"} tone="good" size={12}>
+              {/* x축 눈금 숫자(축 아래)와 붙어 읽히지 않게 고리 왼쪽 옆, 축 높이에 쓴다(띄어 쓴 말이면 빈칸으로 축 선이 비쳐 보인다) */}
+              <Label x={tX} y={0} place="w" gap={16} tone="good" size={12} weight="bold">
                 목표
               </Label>
             </>
@@ -239,7 +240,16 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
               <Segment from={[r, 0]} to={[r, a]} tone="good" weight={1.5} dashed />
               <Point x={r} y={a} tone="good" radius={6} />
               <Point x={r} y={0} tone="good" radius={4} />
-              <Label x={r} y={0} place={a >= 0 ? "s" : "n"} tone="good" weight="bold">
+              {/* 값은 눈금 숫자가 없는 쪽(축 위, 점선 옆)에. 가로줄이 축에 붙어 있으면(a = 0, 1: 값이 눈금과 같다) 축 아래에.
+                  목표 고리와 같은 자리면 고리 위로 띄운다 */}
+              <Label
+                x={r}
+                y={0}
+                place={tX != null && Math.abs(r - tX) < 1e-9 ? "n" : a < 0 ? "n" : a < 2 ? "s" : r >= 0 ? "ne" : "nw"}
+                gap={tX != null && Math.abs(r - tX) < 1e-9 ? 14 : a >= 2 ? 5 : 8}
+                tone="good"
+                weight="bold"
+              >
                 {fmtNum(r, { digits: 2 })}
               </Label>
             </g>
@@ -358,10 +368,40 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
         </Label>
         <Point x={logX} y={N} tone="function" radius={5} />
         <Point x={logX} y={0} tone="good" radius={6} />
-        <Label x={logX} y={0} place="s" tone="good" weight="bold">
+        {/* 눈금 숫자와 붙지 않게: x ≥ 0이면 축 위 오른쪽(그쪽 곡선은 높이 1 위), x < 0이면 곡선 위의 점 왼쪽 위(곡선 위쪽 빈 곳) */}
+        <Label x={logX} y={logX >= 0 ? 0 : N} place={logX >= 0 ? "ne" : "nw"} gap={logX >= 0 ? 5 : 8} tone="good" weight="bold">
           {fmtNum(logX, { digits: 2 })}
         </Label>
       </Stage>
     </WidgetFrame>
   );
+}
+
+/**
+ * 곡선 이름표 y = xⁿ. 곡선이 높이 H를 지나는 곳 오른쪽 아래에 붙이되, 오른쪽 자리가 모자라면 왼쪽 위에 붙이고,
+ * 주황 가로줄(높이 a)과 겹치는 높이는 피한다. 만나는 점에서 내린 초록 점선(x = ⁿ√a)이 이름표를 가로지르면
+ * 이름표를 그 점선의 오른쪽으로 옮긴다.
+ */
+function CurveName({ n, a }: { n: number; a: number }) {
+  const s = useStage();
+  const pad = 6 / s.unitY;
+  const tall = 26 / s.unitY;
+  const wide = 62;
+  let pick: { H: number; place: "se" | "nw" } = { H: 10, place: "se" };
+  for (const H of [10, 14, 6]) {
+    const x = H ** (1 / n);
+    const place = s.sx(x) + wide <= s.plot.right ? "se" : "nw";
+    const lo = place === "se" ? H - tall : H;
+    const hi = place === "se" ? H : H + tall;
+    if (a < lo - pad || a > hi + pad) {
+      pick = { H, place };
+      break;
+    }
+  }
+  let x = pick.H ** (1 / n);
+  // 오른쪽 만나는 점(a > 0일 때 x = ⁿ√a)의 점선은 높이 0부터 a까지 선다
+  const r = a > 0 ? a ** (1 / n) : null;
+  if (pick.place === "se" && r != null && r > x && a > pick.H - tall && s.sx(r) < s.sx(x) + wide + 8 && s.sx(r) + wide + 8 <= s.plot.right) x = r;
+  // 왼쪽 위에 붙일 때는 가파르게 올라가는 곡선이 지수 글자에 닿지 않게 조금 더 띄운다
+  return <Label x={x} y={pick.H} place={pick.place} gap={pick.place === "nw" ? 16 : undefined} tone="function" tex={`y = x^{${n}}`} />;
 }

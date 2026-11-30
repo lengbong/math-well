@@ -3,10 +3,10 @@
 import type { Ctx, Recipe } from "../recipes";
 
 /** 결과 카드를 골라 값 칸에 놓기 */
-async function sortCards(c: Ctx, cards: { label: string; x: number }[]) {
+async function sortCards(c: Ctx, cards: { label: string; x: number }[], slot: (x: number) => string = (x) => `X=${x}`) {
   for (const { label, x } of cards) {
     await c.click(new RegExp(`^${label} 고르기`));
-    await c.click(`X=${x} 칸에 놓기`);
+    await c.click(`${slot(x)} 칸에 놓기`);
   }
 }
 const count = (label: string) => [...label].filter((ch) => ch === "앞").length;
@@ -30,7 +30,7 @@ async function collectLine(c: Ctx, line: string) {
 const R: Record<string, Recipe> = {
   /* 이산확률변수와 확률분포 */
   "h2-random-variable s:attach-number.1": (c) =>
-    sortCards(c, ["앞앞", "앞뒤", "뒤앞", "뒤뒤"].map((label) => ({ label, x: count(label) }))),
+    sortCards(c, ["앞앞", "앞뒤", "뒤앞", "뒤뒤"].map((label) => ({ label, x: count(label) })), (x) => `앞면 ${x}개`),
   "h2-random-variable s:sum-is-one.1": (c) => step(c, "X=2의 블록 수", "늘리기", 3),
   "h2-random-variable s:balance-point.1": (c) => c.setSlider(c.slider("받침점"), 3),
   "h2-random-variable c:three-coins": (c) =>

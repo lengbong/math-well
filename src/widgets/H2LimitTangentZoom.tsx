@@ -31,6 +31,8 @@ import {
   useStage,
   withDefaults,
 } from "@/widgets/kit";
+import type { Place, Vec2 } from "@/widgets/kit";
+import { pickPlace, type Obstacles } from "@/widgets/H2LimitLabelPlace";
 
 export const meta: WidgetMeta = {
   title: "확대하면 직선이 되는 곡선",
@@ -156,6 +158,13 @@ export default function H2LimitTangentZoom({ params, onState }: WidgetProps<Para
   const tx = (v: number) => fx(v).replace(/−/g, "-");
   const showTangent = showT;
 
+  const lineAt = (k: number) => (x: number) => fa + k * (x - a);
+  const lines = [
+    ...(showTangent && fprime != null ? [lineAt(fprime)] : []),
+    ...(r.guess ? [lineAt(m)] : []),
+    ...(sec != null ? [lineAt(sec)] : []),
+  ];
+
   return (
     <WidgetFrame
       hint={r.secant ? "'Q를 P로'를 오른쪽으로 옮겨 Q를 P에 가까이 보내 보세요. 확대 버튼으로 P 근처를 크게 볼 수 있어요" : "확대 버튼을 눌러 P 근처를 크게 보세요"}
@@ -231,18 +240,14 @@ export default function H2LimitTangentZoom({ params, onState }: WidgetProps<Para
         </>
       }
     >
+      {/* 이름표가 피해야 할 직선들(접선, 분홍 자, 할선) */}
       <Stage {...view} aspect={0.72} grid axes={Z === 1 ? { xLabel: xs, yLabel: ys } : false} label={`${P.tex}의 그래프와 점 P 근처`}>
         {showTangent && fprime != null && <ClipLine x0={a} y0={fa} m={fprime} tone="ink" dashed />}
         {r.guess && <ClipLine x0={a} y0={fa} m={m} tone="data" />}
         {sec != null && <ClipLine x0={a} y0={fa} m={sec} tone="gold" />}
         <FunctionPlot f={P.f} />
         {xq != null && fq != null && <Point x={xq} y={fq} tone="gold" radius={6} />}
-        {xq != null && fq != null && (
-          <Label x={xq} y={fq} place={h != null && h > 0 ? "se" : "nw"} tone="gold" size={14} weight="bold">
-            Q
-          </Label>
-        )}
-        {Z > 1 && <ScaleNote hw={hw} xs={xs} />}
+        {Z > 1 && <ScaleNote hw={hw} xs={xs} f={P.f} lines={lines} />}
         <DragPoint
           x={a}
           y={fa}
@@ -257,20 +262,55 @@ export default function H2LimitTangentZoom({ params, onState }: WidgetProps<Para
           bubble={() => `P(${fmtFrac(a)}, ${fmtNum(fa)})`}
           onChange={([x]) => setA(qa(x))}
         />
-        <Label x={a} y={fa} place="nw" size={14} weight="bold">
-          P
-        </Label>
+        <Names f={P.f} lines={lines} p={[a, fa]} q={xq != null && fq != null ? [xq, fq] : null} axes={Z === 1} />
       </Stage>
     </WidgetFrame>
   );
 }
 
-/** 확대했을 때 보이는 가로 폭 안내 */
-function ScaleNote({ hw, xs }: { hw: number; xs: string }) {
+type Fn = (x: number) => number;
+
+/** 이름표 P, Q: 곡선·직선·축 눈금·서로와 겹치지 않는 쪽에 둔다 */
+function Names({ f, lines, p, q, axes }: { f: Fn; lines: Fn[]; p: Vec2; q: Vec2 | null; axes: boolean }) {
   const s = useStage();
+  const ob: Obstacles = { curves: [f, ...lines], axes };
+  const around: Place[] = ["nw", "se", "ne", "sw", "n", "s", "w", "e"];
+  const pp = pickPlace(s, p, "P", { bold: true, candidates: around }, { ...ob, points: q ? [q] : [] });
+  const pq = q && pickPlace(s, q, "Q", { bold: true, candidates: around }, { ...ob, points: [p], boxes: pp ? [pp.box] : [] });
   return (
-    <Label x={s.xMin} y={s.yMin} place="ne" tone="soft" size={12}>
-      {`보이는 가로 폭: ${xs}의 값으로 ${fmtNum(hw * 2, { digits: 3 })}만큼`}
+    <>
+      {q && (
+        <Label x={q[0]} y={q[1]} place={pq?.place ?? "se"} tone="gold" size={14} weight="bold">
+          Q
+        </Label>
+      )}
+      <Label x={p[0]} y={p[1]} place={pp?.place ?? "nw"} size={14} weight="bold">
+        P
+      </Label>
+    </>
+  );
+}
+
+/** 확대했을 때 보이는 가로 폭 안내. 네 귀퉁이 가운데 곡선·직선이 지나지 않는 곳에 둔다 */
+function ScaleNote({ hw, xs, f, lines }: { hw: number; xs: string; f: Fn; lines: Fn[] }) {
+  const s = useStage();
+  const text = `보이는 가로 폭: ${xs}의 값으로 ${fmtNum(hw * 2, { digits: 3 })}만큼`;
+  const corners: [Vec2, Place][] = [
+    [[s.xMax, s.yMin], "nw"],
+    [[s.xMin, s.yMax], "se"],
+    [[s.xMin, s.yMin], "ne"],
+    [[s.xMax, s.yMax], "sw"],
+  ];
+  let best: { at: Vec2; place: Place; score: number } | null = null;
+  for (const [at, place] of corners) {
+    const got = pickPlace(s, at, text, { size: 12, candidates: [place] }, { curves: [f, ...lines] });
+    if (got && (!best || got.score < best.score)) best = { at, place, score: got.score };
+    if (got?.score === 0) break;
+  }
+  const c = best ?? { at: corners[0][0], place: corners[0][1] };
+  return (
+    <Label x={c.at[0]} y={c.at[1]} place={c.place} tone="soft" size={12}>
+      {text}
     </Label>
   );
 }

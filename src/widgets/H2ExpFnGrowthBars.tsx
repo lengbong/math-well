@@ -327,12 +327,20 @@ function Bars({ ks, f, n }: { ks: number[]; f: (x: number) => number; n: number 
         if (y2 - y1 < 0.5) return null;
         const cx = s.sx(k);
         const over = yA < s.plot.top; // 위로 넘침
-        const txtY = h > 0 ? y1 - 9 : y2 + 10;
+        // 높이 글자: 막대가 충분히 크면 막대 안쪽 끝에 쓴다(꼭대기의 점·곡선·옆 눈금 숫자와 붙지 않게).
+        // 작은 막대는 안에 못 쓰니 바깥(끝 너머)에 쓴다.
+        const text = fmtFrac(Math.abs(h), { maxDen: 1000 });
+        const inside = y2 - y1 >= 20 && text.length * 7.5 <= w + 2;
+        // y축 위에 선 막대: 안에 쓸 때는 축 선을 피해 오른쪽 반에, 작아서 못 쓸 때는 꼭대기의 점·y축 눈금 숫자를 피해 막대 오른쪽 옆에
+        const onAxis = Math.abs(cx - s.sx(0)) < 1;
+        const beside = !inside && onAxis && y2 - y1 >= 10;
+        const txtY = inside ? (h > 0 ? y1 + 12 : y2 - 12) : beside ? (y1 + y2) / 2 + 1 : h > 0 ? y1 - 9 : y2 + 10;
+        const txtX = inside && onAxis && w >= 24 ? cx + w / 4 : beside ? cx + w / 2 + 4 + text.length * 3.5 : cx;
         return (
           <g key={k}>
             <rect x={cx - w / 2} y={y1} width={w} height={y2 - y1} rx={3} className="fill-strand-function-soft stroke-strand-function" strokeWidth={1.5} />
             {showText && !over && (
-              <SvgLabelAt px={cx} py={txtY} place="c" text={fmtFrac(Math.abs(h), { maxDen: 1000 })} tone="function" size={12} weight="bold" />
+              <SvgLabelAt px={txtX} py={txtY} place="c" text={text} tone="function" size={12} weight="bold" />
             )}
             {over && (
               <text x={cx} y={s.plot.top + 14} textAnchor="middle" fontSize={12} className="fill-ink-soft">

@@ -2,7 +2,7 @@
 /**
  * 이항분포 막대 — 고2 이항분포.
  * 시행 횟수 n과 성공 확률 p를 바꾸면 B(n, p)의 막대(분홍)가 바로 바뀐다.
- * 금색 받침점은 평균 np(확률 막대 시소와 같은 그림), 보라 띠는 평균 ± 표준편차.
+ * 주황 받침점은 평균 np(확률 막대 시소와 같은 그림), 보라 띠는 평균 ± 표준편차.
  * range를 켜면 고른 범위의 막대를 진하게 칠하고 그 확률의 합을 보여 준다.
  *
  * params
@@ -90,7 +90,7 @@ export default function H2StatsBinomialBars({ params, onState }: WidgetProps<Par
 
   useReportState(onState, { kind: "binomial", n, p: tidy(p), mean, variance, sd: tidy(sd), lo: L, hi: H, rangeProb, probs: probs.map((v) => tidy(v)) });
 
-  const yTop = Math.max(0.12, Math.max(...probs) * 1.22);
+  const yTop = Math.max(0.12, Math.max(...probs) * (o.sdBand ? 1.36 : 1.22)); // 띠 이름표가 가장 높은 막대의 숫자와 겹치지 않게
 
   return (
     <WidgetFrame
@@ -162,8 +162,10 @@ export default function H2StatsBinomialBars({ params, onState }: WidgetProps<Par
       >
         {o.sdBand && <SdBand mean={mean} sd={sd} yTop={yTop} />}
         {o.fulcrum && <Tri x={mean} yTop={yTop} part="base" />}
-        <Bars probs={probs} lo={o.range ? L : -1} hi={o.range ? H : -2} />
+        <Bars probs={probs} lo={o.range ? L : -1} hi={o.range ? H : -2} part="bars" />
         {o.fulcrum && <Tri x={mean} yTop={yTop} part="line" />}
+        {/* 숫자는 평균 점선보다 위에 그려 점선이 숫자를 긋지 않게 */}
+        <Bars probs={probs} lo={o.range ? L : -1} hi={o.range ? H : -2} part="labels" />
       </Stage>
     </WidgetFrame>
   );
@@ -171,7 +173,7 @@ export default function H2StatsBinomialBars({ params, onState }: WidgetProps<Par
 
 const halo = { stroke: "var(--color-surface)", strokeWidth: 3, paintOrder: "stroke" as const, fontVariantNumeric: "tabular-nums" as const };
 
-function Bars({ probs, lo, hi }: { probs: number[]; lo: number; hi: number }) {
+function Bars({ probs, lo, hi, part }: { probs: number[]; lo: number; hi: number; part: "bars" | "labels" }) {
   const s = useStage();
   const n = probs.length - 1;
   const w = Math.max(3, Math.min(48, s.unitX * 0.8));
@@ -180,27 +182,29 @@ function Bars({ probs, lo, hi }: { probs: number[]; lo: number; hi: number }) {
   const showP = s.unitX >= 34;
   return (
     <g aria-hidden="true" className="pointer-events-none">
-      <path d={`M${s.plot.left} ${y0}H${s.plot.right}`} className="stroke-ink-soft" strokeWidth={1.5} />
+      {part === "bars" && <path d={`M${s.plot.left} ${y0}H${s.plot.right}`} className="stroke-ink-soft" strokeWidth={1.5} />}
       {probs.map((v, k) => {
         const inR = k >= lo && k <= hi;
         const h = v * s.unitY;
         return (
           <g key={k}>
-            <rect
-              x={s.sx(k) - w / 2}
-              y={y0 - h}
-              width={w}
-              height={h}
-              className={inR ? "fill-strand-data stroke-strand-data" : "fill-strand-data-soft stroke-strand-data"}
-              strokeWidth={1}
-              style={{ transition: "y 160ms, height 160ms" }}
-            />
-            {showP && v >= 0.0005 && (
-              <text x={s.sx(k)} y={y0 - h - 5} textAnchor="middle" fontSize={10} className="fill-strand-data" style={halo}>
+            {part === "bars" && (
+              <rect
+                x={s.sx(k) - w / 2}
+                y={y0 - h}
+                width={w}
+                height={h}
+                className={inR ? "fill-strand-data stroke-strand-data" : "fill-strand-data-soft stroke-strand-data"}
+                strokeWidth={1}
+                style={{ transition: "y 160ms, height 160ms" }}
+              />
+            )}
+            {part === "labels" && showP && v >= 0.0005 && (
+              <text x={s.sx(k)} y={y0 - h - 5} textAnchor="middle" fontSize={11} className="fill-strand-data" style={halo}>
                 {v.toFixed(3).replace(/^0/, "")}
               </text>
             )}
-            {(k % every === 0 || k === n) && (
+            {part === "bars" && (k % every === 0 || k === n) && (
               <text x={s.sx(k)} y={y0 + 15} textAnchor="middle" fontSize={11} fontWeight={600} className="fill-ink-soft" style={halo}>
                 {k}
               </text>
@@ -212,7 +216,7 @@ function Bars({ probs, lo, hi }: { probs: number[]; lo: number; hi: number }) {
   );
 }
 
-/** 금색 받침점. base = 세모(눈금 글자 아래에 깔리게 막대보다 먼저), line = 점선(막대 위에) */
+/** 주황 받침점. base = 세모(눈금 글자 아래에 깔리게 막대보다 먼저), line = 점선(막대 위에) */
 function Tri({ x, yTop, part }: { x: number; yTop: number; part: "base" | "line" }) {
   const s = useStage();
   const cx = s.sx(x);

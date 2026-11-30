@@ -29,6 +29,7 @@ import {
   roundTo,
   texFrac,
   useReportState,
+  SvgLabelAt,
   useStage,
   withDefaults,
 } from "@/widgets/kit";
@@ -284,9 +285,7 @@ export default function H2ExpFnLogMirror({ params, onState }: WidgetProps<Params
           <>
             <Point x={1 + m} y={n} tone="geometry" radius={5} />
             {!pair && (
-              <Label x={1 + m} y={n} place={a > 1 ? "se" : "ne"} gap={a > 1 && n === 0 ? 18 : 8} tone="geometry" size={13}>
-                {`(${fmtFrac(1 + m)}, ${fmtFrac(n)})`}
-              </Label>
+              <AnchorName x={1 + m} y={n} below={a > 1} onAxis={n === 0} text={`(${fmtFrac(1 + m)}, ${fmtFrac(n)})`} />
             )}
           </>
         )}
@@ -348,5 +347,19 @@ function MarkRing({ x, y, hit }: { x: number; y: number; hit: boolean }) {
       <circle cx={s.sx(x)} cy={s.sy(y)} r={9} className={hit ? "fill-good-soft stroke-good" : "fill-none stroke-good"} strokeWidth={2.5} />
       <circle cx={s.sx(x)} cy={s.sy(y)} r={2.5} className="fill-good" />
     </g>
+  );
+}
+
+/**
+ * 점 (1 + m, n)의 좌표 글자. 점이 x축 위에 있고 글자가 아래로 갈 때는 x축 눈금 숫자와 한 줄로 붙어 읽히지 않게
+ * 눈금 숫자 줄보다 아래, 곡선(왼쪽 아래로 내려간다)을 피해 조금 오른쪽에 쓴다.
+ */
+function AnchorName({ x, y, below, onAxis, text }: { x: number; y: number; below: boolean; onAxis: boolean; text: string }) {
+  const s = useStage();
+  if (below && onAxis) return <SvgLabelAt px={s.sx(x) + 16} py={s.sy(y)} place="s" gap={22} text={text} tone="geometry" size={13} />;
+  return (
+    <Label x={x} y={y} place={below ? "se" : "ne"} tone="geometry" size={13}>
+      {text}
+    </Label>
   );
 }

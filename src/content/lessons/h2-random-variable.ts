@@ -1,7 +1,7 @@
 /**
  * 이산확률변수와 확률분포 — 고2 확률과 통계.
  * 그림 비유(레슨 내내 같다): 확률 막대 시소. 확률변수의 값(파랑)이 시소 판 위의 자리이고,
- * 그 값이 나올 확률만큼 분홍 블록을 쌓는다(블록 높이의 합 = 1). 시소가 수평이 되는 금색 받침점이 평균(기댓값),
+ * 그 값이 나올 확률만큼 분홍 블록을 쌓는다(블록 높이의 합 = 1). 시소가 수평이 되는 주황 받침점이 평균(기댓값),
  * 받침점에서 떨어진 거리(보라 화살표)의 제곱을 확률만큼 평균 낸 것이 분산이다.
  * 단계: 결과에 수 붙이기 → 확률의 합은 1 → 받침점 = 기댓값 → 흩어진 정도 = 분산 → 모든 값 바꾸기(aX+b).
  * 위젯: H2StatsBalanceBeam(새로 만듦)
@@ -31,8 +31,8 @@ const lesson: Lesson = {
 
 앞면이 2개면 1000원을 받으니 이득이고, 0개면 한 푼도 못 받아요. 그럼 **여러 번 하면** 이득일까요, 손해일까요?
 
-아래 시소 판에는 앞면의 개수 0, 1, 2(파랑)가 있고, 그 개수가 나올 확률만큼 분홍 블록이 쌓여 있어요. 금색 받침점은 어디쯤에 있나요?`,
-    widget: { widget: "H2StatsBalanceBeam", params: { values: [0, 1, 2], den: 4, counts: [1, 2, 1], fulcrum: "mean", name: "X", table: false } },
+아래 시소 판에는 앞면의 개수 0, 1, 2(파랑)가 있고, 그 개수가 나올 확률만큼 분홍 블록이 쌓여 있어요. 주황 받침점은 어디쯤에 있나요?`,
+    widget: { widget: "H2StatsBalanceBeam", params: { values: [0, 1, 2], den: 4, counts: [1, 2, 1], fulcrum: "mean", name: "X", table: false, meanLabel: "받침점의 자리" } },
   },
 
   steps: [
@@ -50,7 +50,7 @@ const lesson: Lesson = {
             kind: "puzzle",
             prompt: "결과 카드 네 장을 각각 **앞면의 개수** 칸에 놓아 보세요. 카드 한 장이 블록 하나($\\frac{1}{4}$)가 돼요.",
             widget: "H2StatsBalanceBeam",
-            params: { values: [0, 1, 2], den: 4, outcomes: TWO, fulcrum: "none", name: "X" },
+            params: { values: [0, 1, 2], den: 4, outcomes: TWO, fulcrum: "none", name: "X", slotLabel: "앞면 {x}개", table: false },
             goal: (s) => {
               const b = bal(s);
               return !!b && b.den === 4 && b.values.length === 3 && b.placedAll && b.wrong === 0;
@@ -116,7 +116,7 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "puzzle",
-            prompt: "금색 받침점을 끌어 시소를 **수평**으로 만들어 보세요.",
+            prompt: "주황 받침점을 끌어 시소를 **수평**으로 만들어 보세요.",
             widget: "H2StatsBalanceBeam",
             params: { values: [1, 2, 3, 4], den: 10, counts: [1, 2, 3, 4], fulcrum: "drag", fulcrumAt: 1, xMin: 0, xMax: 5, table: false },
             goal: (s) => {

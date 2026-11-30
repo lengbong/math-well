@@ -30,6 +30,18 @@ import {
   useStage,
   withDefaults,
 } from "@/widgets/kit";
+import { pickPlace } from "@/widgets/H2LimitLabelPlace";
+
+/** 이름표 P: 곡선·접선·축 눈금과 겹치지 않고 무대 안에 들어오는 쪽에 둔다 */
+function PName({ x, y, f, m }: { x: number; y: number; f: (t: number) => number; m: number }) {
+  const s = useStage();
+  const got = pickPlace(s, [x, y], "P", { bold: true, candidates: ["nw", "ne", "sw", "se", "n", "s", "w", "e"] }, { curves: [f, (t) => y + m * (t - x)], axes: true });
+  return (
+    <Label x={x} y={y} place={got?.place ?? "nw"} size={14} weight="bold">
+      P
+    </Label>
+  );
+}
 
 export const meta: WidgetMeta = {
   title: "기울기를 모아 그린 그래프",
@@ -187,9 +199,7 @@ export default function H2LimitSlopeTracer({ params, onState }: WidgetProps<Para
             bubble={() => `P(${fmtFrac(x)}, ${fmtNum(fx)})`}
             onChange={([v]) => move(v)}
           />
-          <Label x={x} y={fx} place="nw" size={14} weight="bold">
-            P
-          </Label>
+          <PName x={x} y={fx} f={P.f} m={slope} />
         </Stage>
         <div className="text-xs text-ink-soft">아래: 가로 = P의 x, 세로 = 그 점에서 접선의 기울기</div>
         <Stage xMin={X0} xMax={X1} yMin={P.bot[0]} yMax={P.bot[1]} aspect={0.55} grid axes={{ xLabel: "x", yLabel: "기울기" }} label="아래: 점 P의 x와 접선의 기울기를 모은 점들">

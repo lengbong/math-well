@@ -54,7 +54,7 @@ export interface H2SeqStairState {
 
 const A = "text-gold"; // 첫째항: 주황
 const D = "text-strand-algebra"; // 공차: 보라
-const P = "text-strand-function"; // 거꾸로 쌓은 계단: 파랑
+const P = "text-ink-soft"; // 거꾸로 쌓은 계단: 회색 점선(Σ 레슨의 H2SeqSigmaStack과 같은 색)
 
 const clampInt = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(v)));
 const neg = (v: number) => (v < 0 ? `(${fmtNum(v)})` : fmtNum(v));
@@ -102,7 +102,7 @@ export default function H2SeqStairPairer({ params, onState }: WidgetProps<H2SeqS
     !isLocked(p.lock, "n") && "항의 개수",
   ].filter((v): v is string => !!v);
   const hint = pair
-    ? "파란 계단은 같은 계단을 거꾸로 뒤집어 얹은 거예요"
+    ? "회색 점선 계단은 같은 계단을 거꾸로 뒤집어 얹은 거예요"
     : free.length
       ? `${free.slice(0, -1).map((v) => `${v}, `).join("")}${josa(free[free.length - 1], "을/를")} 바꿔 계단이 어떻게 변하는지 보세요`
       : "막대마다 주황 블록과 보라 블록을 세어 보세요";
@@ -165,7 +165,7 @@ export default function H2SeqStairPairer({ params, onState }: WidgetProps<H2SeqS
             </span>
           </Readout>
           {p.showSum && (
-            <Readout label="합" tone={pair ? "function" : undefined}>
+            <Readout label="합" tone={pair ? "brand" : undefined}>
               {sumNode}
             </Readout>
           )}
@@ -182,7 +182,7 @@ export default function H2SeqStairPairer({ params, onState }: WidgetProps<H2SeqS
             )}
             {!isLocked(p.lock, "n") && <Stepper label="항의 개수 n" ariaLabel="항의 개수" value={n} onChange={setN} min={1} max={p.nMax} unit="개" />}
           </div>
-          {p.pairControl && <Toggle label="거꾸로 하나 더 쌓기" checked={pair} onChange={setPair} tone="function" />}
+          {p.pairControl && <Toggle label="거꾸로 하나 더 쌓기" checked={pair} onChange={setPair} tone="brand" />}
         </div>
       }
       footer={
@@ -234,14 +234,14 @@ export default function H2SeqStairPairer({ params, onState }: WidgetProps<H2SeqS
                 </>
               )}
               {pair && (
-                <Rect x={x} y={v} width={w} height={terms[n - 1 - i]} tone="function" fillOpacity={showFlipBlocks ? 0.08 : 0.16} dashed weight={1.75} />
+                <Rect x={x} y={v} width={w} height={terms[n - 1 - i]} tone="soft" fillOpacity={showFlipBlocks ? 0.06 : 0.14} dashed weight={1.75} />
               )}
               {pair ? (
                 <>
                   <Label x={i + 0.5} y={v / 2} place="c" gap={0} size={13} weight="bold">
                     {fmtNum(v)}
                   </Label>
-                  <Label x={i + 0.5} y={v + terms[n - 1 - i] / 2} place="c" gap={0} size={13} weight="bold" tone="function">
+                  <Label x={i + 0.5} y={v + terms[n - 1 - i] / 2} place="c" gap={0} size={13} weight="bold" tone="soft">
                     {fmtNum(terms[n - 1 - i])}
                   </Label>
                 </>

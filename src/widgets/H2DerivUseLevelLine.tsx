@@ -5,7 +5,7 @@
  *   만나는 점의 수 = 방정식 f(x) = k의 서로 다른 실근의 수. 분홍 점선은 극댓값·극솟값 높이(개수가 바뀌는 문턱).
  *   from을 주면 x ≥ from인 부분만 보고, 곡선이 가로선 아래로 내려가는 곳이 있는지(부등식 f(x) ≥ k) 알려 준다.
  * - window 모드: x의 범위(청록 창문)를 두 손잡이로 정하면, 후보(양 끝 + 창문 안의 극값)의 막대를 비교해
- *   최댓값(금색 ▲)과 최솟값(분홍 ▼)을 보여 준다.
+ *   최댓값(주황 ▲)과 최솟값(분홍 ▼)을 보여 준다.
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
@@ -247,7 +247,7 @@ export default function H2DerivUseLevelLine({ params, onState }: WidgetProps<Par
                 <Segment from={[c, 0]} to={[c, clamp(f(c), yMin, yMax)]} tone={t} weight={isMax || isMin ? 5 : 3.5} opacity={0.8} />
                 {f(c) >= yMin && f(c) <= yMax && <Point x={c} y={f(c)} tone={t === "faint" ? "soft" : t} radius={5} />}
                 {f(c) >= yMin && f(c) <= yMax && (
-                  <Label x={c} y={f(c)} place={isMin ? "s" : "n"} tone={t === "faint" ? "soft" : t} size={12} weight={isMax || isMin ? "bold" : "normal"}>
+                  <Label x={c} y={f(c)} place={f(c) < 0 || (isMin && f(c) === 0) ? "s" : "n"} tone={t === "faint" ? "soft" : t} size={12} weight={isMax || isMin ? "bold" : "normal"}>
                     {`${isMax ? "최대 " : isMin ? "최소 " : ""}${fmtFrac(f(c))}`}
                   </Label>
                 )}
@@ -260,6 +260,8 @@ export default function H2DerivUseLevelLine({ params, onState }: WidgetProps<Par
                     tone={t === "faint" ? "soft" : t}
                     size={12}
                     weight={isMax || isMin ? "bold" : "normal"}
+                    // 아래로 나간 값은 범위 손잡이(무대 맨 아래)에 가리지 않게 손잡이 위로 띄운다
+                    gap={f(c) > yMax ? 8 : 44}
                   >
                     {`${isMax ? "최대 " : isMin ? "최소 " : ""}${fmtFrac(f(c))} ${f(c) > yMax ? "↑" : "↓"}`}
                   </Label>
@@ -332,7 +334,7 @@ function WindowBand({ lo, hi }: { lo: number; hi: number }) {
   );
 }
 
-/** 곡선이 가로선보다 아래로 내려간 부분을 주황으로 */
+/** 곡선이 가로선보다 아래로 내려간 부분을 빨강으로 */
 function BelowShade({ f, k, from }: { f: (x: number) => number; k: number; from: number }) {
   const s = useStage();
   const n = 240;
