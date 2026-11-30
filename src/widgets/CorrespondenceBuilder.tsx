@@ -15,7 +15,8 @@
  * - guessInit: 처음 규칙 { op1, k, op2?, c? }. 기본 □ + 1
  * - revealAll: 표의 ○를 처음부터 다 보일지. 기본 false(바꿔 본 칸만 보인다)
  *
- * 색: joined의 양 끝 의자와 sticks의 맨 왼쪽 막대(식의 '+ 상수'에 해당)는 주황색(gold).
+ * 색: joined의 양 끝 의자, sticks의 맨 왼쪽 막대, candles에서 언니 쪽에 더 있는 초 3개(식의 '+ 상수'에 해당)는 주황색(gold).
+ *     탁자는 주황 의자와 헷갈리지 않게 회색.
  *
  * onState: { scene, n, out, visited, guess, guessText, matchesVisited, ruleCorrect }
  *   (ruleCorrect = 만든 규칙이 □ = 1..maxN 모두에서 맞음, matchesVisited = 바꿔 본 칸에서 모두 맞음)
@@ -251,7 +252,7 @@ function sceneSize(scene: Scene, maxN: number): [number, number] {
     case "sticks":
       return [maxN + 1, 2];
     case "candles":
-      return [1.6 + (maxN + 3) * 0.55, 3.6];
+      return [1.6 + (maxN + 3) * 0.55, 3.95];
     default:
       return [10, 3];
   }
@@ -272,7 +273,7 @@ function SceneShapes({ scene, n, out }: { scene: Scene; n: number; maxN: number;
     <rect key={key} x={s.sx(x)} y={s.sy(y + h)} width={w * s.unitX} height={h * s.unitY} rx={rx} className={cls} />
   );
   const chair = "fill-strand-function stroke-surface";
-  const table = "fill-strand-number-soft stroke-strand-number";
+  const table = "fill-sunken stroke-ink-faint";
 
   if (scene === "tables" || scene === "joined") {
     const items: ReactNode[] = [];
@@ -315,7 +316,8 @@ function SceneShapes({ scene, n, out }: { scene: Scene; n: number; maxN: number;
   }
 
   if (scene === "candles") {
-    const row = (y: number, count: number, label: string, key: string) => (
+    // 언니 쪽에서 '나'보다 더 있는 초(식의 '+ 3')는 주황색
+    const row = (y: number, count: number, label: string, key: string, base = count) => (
       <g key={key}>
         <text x={s.sx(0.1)} y={s.sy(y + 0.35)} className="fill-ink-soft text-[12px]">
           {label}
@@ -325,17 +327,22 @@ function SceneShapes({ scene, n, out }: { scene: Scene; n: number; maxN: number;
           const x = 1.4 + i * 0.55;
           return (
             <g key={i}>
-              {R(x, y + 0.3, 0.16, 0.75, "fill-strand-function", `c${i}`, 1)}
+              {R(x, y + 0.3, 0.16, 0.75, i >= base ? "fill-gold" : "fill-strand-function", `c${i}`, 1)}
               <ellipse cx={s.sx(x + 0.08)} cy={s.sy(y + 1.22)} rx={0.09 * s.unitX} ry={0.15 * s.unitY} className="fill-gold" />
             </g>
           );
         })}
+        {count > base && (
+          <text x={s.sx(1.4 + ((base + count - 1) / 2) * 0.55 + 0.08)} y={s.sy(y + 1.5)} textAnchor="middle" className="fill-gold text-[12px] font-semibold">
+            {count - base}개 더
+          </text>
+        )}
       </g>
     );
     return (
       <g aria-hidden="true">
-        {row(2.05, n, "나", "me")}
-        {row(0.25, out, "언니", "sis")}
+        {row(2.4, n, "나", "me")}
+        {row(0.25, out, "언니", "sis", n)}
       </g>
     );
   }

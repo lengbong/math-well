@@ -67,7 +67,7 @@ const SHAPE_NAME: Record<Exclude<Shape, "between">, string> = {
   pie: "원그래프",
 };
 
-const W = 360;
+const W = 336; // 띠(320)에 양옆 여백만: 390폭 화면에서 글자가 11px 아래로 줄지 않게
 const H = 260;
 const CX = W / 2;
 const CY = H / 2 + 4;
@@ -99,7 +99,8 @@ function bandPoint(s: number, v: number, t: number): P {
   if (t <= 2) {
     const k = t - 1;
     const R = R1 / k;
-    const phi = (s - L / 2) / R;
+    // 왼쪽 끝(0%)을 맨 위에 붙잡아 두고 시계 방향으로 만다. 다 말면 0%가 처음부터 원의 맨 위에 있다
+    const phi = s / R;
     const r = R - v * BH;
     return [r * Math.sin(phi), -r * Math.cos(phi) + R];
   }
@@ -107,7 +108,7 @@ function bandPoint(s: number, v: number, t: number): P {
   const rOut = lerp(R1, RP, u);
   const rIn = lerp(R1 - BH, 0, u);
   const r = v < 0 ? rOut - v * BH : rOut - v * (rOut - rIn);
-  const phi = (s - L / 2) / R1 + Math.PI * u;
+  const phi = s / R1;
   return [r * Math.sin(phi), -r * Math.cos(phi)];
 }
 
@@ -305,9 +306,16 @@ function Drawing({
   const labelAt = (from: number, to: number): P => {
     const mid = (from + to) / 2;
     if (t < 1) {
-      const j = clamp(Math.floor(mid), 0, 99);
       const k = ease(t);
-      const g = gridCorner(j, 0.5, 0.5);
+      // 모눈에서는 그 항목이 차지한 칸들의 한가운데(무게중심)
+      let gx = 0, gy = 0, cnt = 0;
+      for (let j = Math.round(from); j < Math.round(to); j++) {
+        const q = gridCorner(j, 0.5, 0.5);
+        gx += q[0];
+        gy += q[1];
+        cnt++;
+      }
+      const g: P = cnt ? [gx / cnt, gy / cnt] : gridCorner(clamp(Math.floor(mid), 0, 99), 0.5, 0.5);
       const b = bandPoint(mid * CW, 0.5, 1);
       return T([lerp(g[0], b[0], k), lerp(g[1], b[1], k)]);
     }
@@ -382,7 +390,7 @@ function Drawing({
             x={at[0]}
             y={at[1] + 3}
             textAnchor="middle"
-            className="fill-ink-faint text-[10px]"
+            className="fill-ink-faint text-[12px]"
             opacity={tickOpacity}
           >
             {m}
@@ -397,9 +405,9 @@ function Drawing({
           <g key={it.name + i} className="pointer-events-none">
             <text
               x={x}
-              y={y - 2}
+              y={y - 3}
               textAnchor="middle"
-              className={`fill-surface ${toneOf(it.tone).stroke} text-[11px] font-semibold`}
+              className={`fill-surface ${toneOf(it.tone).stroke} text-[12px] font-semibold`}
               strokeWidth={3}
               strokeLinejoin="round"
               paintOrder="stroke"
@@ -408,9 +416,9 @@ function Drawing({
             </text>
             <text
               x={x}
-              y={y + 11}
+              y={y + 13}
               textAnchor="middle"
-              className={`fill-surface ${toneOf(it.tone).stroke} text-[11px]`}
+              className={`fill-surface ${toneOf(it.tone).stroke} text-[12px]`}
               strokeWidth={3}
               strokeLinejoin="round"
               paintOrder="stroke"

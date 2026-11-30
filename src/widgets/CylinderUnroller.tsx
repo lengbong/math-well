@@ -265,7 +265,7 @@ function Solid({ r, h, t, yaw, setYaw, labels }: { r: number; h: number; t: numb
             가로 = 원주
           </text>
           <text x={s.sx(hl[0]) + 6} y={s.sy(hl[1]) + 4} fontSize={12} className="fill-ink stroke-surface" strokeWidth={3} paintOrder="stroke">
-            높이 {fmtNum(h)}
+            높이 {fmtNum(h)} cm
           </text>
         </g>
       )}

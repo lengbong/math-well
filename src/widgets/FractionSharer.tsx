@@ -21,6 +21,7 @@ export const meta: WidgetMeta = {
  * - maxDen: 분모 b 최댓값. 기본 8
  * - name: 무엇을 나누는지. 기본 "피자"
  * - unit: 단위. 기본 "판"
+ * - aLabel, bLabel: 조절 이름. 기본 "분자", "분모". 자연수를 나눌 때(b=1 잠금) aLabel을 "피자 판 수"처럼 바꾼다
  * - lock: true | ["a", "b", "n", "k"]
  *
  * onState: { a, b, n, k, pieces, shareable, share }
@@ -36,6 +37,8 @@ type Params = {
   maxDen?: number;
   name?: string;
   unit?: string;
+  aLabel?: string;
+  bLabel?: string;
   lock?: boolean | string[];
 };
 
@@ -86,6 +89,8 @@ export default function FractionSharer({ params, onState }: WidgetProps<Params, 
     maxDen: 8,
     name: "피자",
     unit: "판",
+    aLabel: "분자",
+    bLabel: "분모",
     lock: false as boolean | string[],
   });
   const maxWhole = clamp(Math.round(p.maxWhole), 1, 4);
@@ -145,8 +150,8 @@ export default function FractionSharer({ params, onState }: WidgetProps<Params, 
         <>
           {!locked("k") && <Stepper label="한 조각을 몇 개로 자를까" value={k} onChange={setK} min={1} max={8} tone="gold" />}
           {!locked("n") && <Stepper label="사람 수" value={n} onChange={setN} min={2} max={6} unit="명" />}
-          {!locked("a") && <Stepper label="분자" value={a} onChange={setA} min={1} max={b * maxWhole} tone="number" />}
-          {!locked("b") && <Stepper label="분모" value={b} onChange={setB} min={1} max={maxDen} tone="number" />}
+          {!locked("a") && <Stepper label={p.aLabel} value={a} onChange={setA} min={1} max={b * maxWhole} tone="number" />}
+          {!locked("b") && <Stepper label={p.bLabel} value={b} onChange={setB} min={1} max={maxDen} tone="number" />}
         </>
       }
       footer={
@@ -206,7 +211,7 @@ function Bars({ W, bars, a, b, k, n, each, name, unit }: { W: number; bars: numb
               );
             })}
             <rect x={x0} y={y} width={bw} height={bh} rx={5} className="fill-none stroke-ink-soft" strokeWidth={1.5} />
-            <text x={x0 + 4} y={y + bh + 11} className="fill-ink-faint text-[10px]">
+            <text x={x0 + 4} y={y + bh + 11} className="fill-ink-soft text-[11px]">
               1{unit}
             </text>
           </g>

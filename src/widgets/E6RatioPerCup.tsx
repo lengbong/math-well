@@ -172,9 +172,9 @@ function Drawing({
   const slice = CUP / b;
   const cw = Math.min(
     CUP,
-    (W - 80 - (Math.max(a, b) - 1) * gap) / Math.max(a, b),
+    (W - 90 - (Math.max(a, b) - 1) * gap) / Math.max(a, b),
   );
-  const rowX = (n: number) => (W - 24 - (n * cw + (n - 1) * gap)) / 2;
+  const rowX = (n: number) => (W - 84 - (n * cw + (n - 1) * gap)) / 2;
 
   // 위: 원액 컵(조각선), 가운데: 물컵 위에 쌓인 조각, 아래: 물컵
   const juiceY = 22;
@@ -187,7 +187,12 @@ function Drawing({
   const oneY = baseY - CUP;
   const cmpY = cmpRate !== null ? baseY - cmpRate * CUP : null;
   const lineL = Math.min(wx, jx) - 4;
-  const lineR = W - 62;
+  const lineR = W - 70;
+  // 두 기준선이 가까우면 이름표를 위아래로 벌려 겹치지 않게 한다
+  const near = cmpY !== null && Math.abs(cmpY - oneY) < 16;
+  const cmpBelow = cmpY !== null && cmpY > oneY;
+  const oneLabelY = near ? (cmpBelow ? oneY - 3 : oneY + 13) : oneY + 4;
+  const cmpLabelY = cmpY === null ? 0 : near ? (cmpBelow ? cmpY + 13 : cmpY - 3) : cmpY + 4;
 
   return (
     <svg
@@ -196,7 +201,7 @@ function Drawing({
       role="img"
       aria-label={`원액 ${a}컵을 물 ${b}컵에 똑같이 나누면 물 1컵마다 원액 ${fracText(a, b)}컵이에요`}
     >
-      <text x={6} y={13} className="fill-ink-soft text-[11px]">
+      <text x={6} y={13} className="fill-ink-soft text-[13px]">
         원액 {a}컵 · 한 컵을 {b}조각으로
       </text>
       {Array.from({ length: a }, (_, j) => (
@@ -227,7 +232,7 @@ function Drawing({
         x={W / 2}
         y={juiceY + CUP + 20}
         textAnchor="middle"
-        className="fill-ink-faint text-[11px]"
+        className="fill-ink-faint text-[13px]"
       >
         ↓ 물컵마다 한 조각씩 ↓
       </text>
@@ -242,7 +247,7 @@ function Drawing({
         strokeDasharray="3 3"
         strokeWidth={1}
       />
-      <text x={lineR + 4} y={oneY + 4} className="fill-ink-faint text-[10px]">
+      <text x={lineR + 4} y={oneLabelY} className="fill-ink-faint text-[13px]">
         1컵
       </text>
       {cmpY !== null && (
@@ -258,8 +263,8 @@ function Drawing({
           />
           <text
             x={lineR + 4}
-            y={cmpY + (Math.abs(cmpY - oneY) < 12 ? -6 : 4)}
-            className="fill-brand text-[10px] font-semibold"
+            y={cmpLabelY}
+            className="fill-brand text-[13px] font-semibold"
           >
             견본 {cmpText}
           </text>
@@ -294,7 +299,7 @@ function Drawing({
           </g>
         );
       })}
-      <text x={6} y={H - 8} className="fill-ink-soft text-[11px]">
+      <text x={6} y={H - 8} className="fill-ink-soft text-[13px]">
         물 {b}컵 · 한 컵 위에 원액 {fracText(a, b)}컵
       </text>
     </svg>

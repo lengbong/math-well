@@ -364,8 +364,16 @@ function Shapes({ shape, a, t, h, o, cut, count }: { shape: Shape; a: number; t:
     return (
       <>
         {cut > 0 && <Polygon points={[[0, 0], [a, 0], [a + o, h], [o, h]]} tone="faint" dashed fill={false} weight={1.25} />}
-        <Polygon points={rest} tone="geometry" fillTone="geometry" fillOpacity={0.22} weight={2.5} />
-        {o > 0 && <Polygon points={piece} tone={cut > 0 ? "gold" : "geometry"} fillTone={cut > 0 ? "gold" : "geometry"} fillOpacity={cut > 0 ? 0.35 : 0.22} weight={2.5} />}
+        {/* 높이 점선이 지나는 변(x = o)에는 초록 테두리를 긋지 않는다. 겹치면 빨강·초록이 번갈아 보인다 */}
+        <Polygon points={rest} tone="geometry" fillTone="geometry" fillOpacity={0.22} weight={0} />
+        <Polygon points={[[o, h], [a + o, h], [a, 0], [o, 0]]} closed={false} tone="geometry" weight={2.5} />
+        {o > 0 && cut > 0 && <Polygon points={piece} tone="gold" fillTone="gold" fillOpacity={0.35} weight={2.5} />}
+        {o > 0 && cut <= 0 && (
+          <>
+            <Polygon points={piece} tone="geometry" fillTone="geometry" fillOpacity={0.22} weight={0} />
+            <Polygon points={[[o, 0], [0, 0], [o, h]]} closed={false} tone="geometry" weight={2.5} />
+          </>
+        )}
         <Segment from={[0, 0]} to={[a, 0]} tone="function" weight={4} />
         {heightLine}
       </>

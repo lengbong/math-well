@@ -4,7 +4,7 @@
  * 수는 바뀌어도 두 띠의 길이 관계(비율)는 그대로이고, 1을 재는 눈금만 촘촘해지거나 성겨진다.
  * 같은 수를 더하거나 한쪽만 바꾸면 띠 모양이 달라진다. 소수·분수의 비를 간단한 자연수의 비로 바꾸는 연습에 쓴다.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
 import { KitButton, Readout, Segmented, Tex, WidgetFrame, gcd, useReportState, withDefaults, josa, finalSound } from "@/widgets/kit";
 
@@ -212,11 +212,31 @@ export default function RatioTermScaler({ params, onState }: WidgetProps<Params,
 
 /* ───────── 그림 ───────── */
 
-const W = 360;
 const X0 = 54;
-const TW = W - X0 - 12;
+
+/** 그림 폭을 틀의 실제 폭에 맞춘다(글자가 좁은 화면에서 줄어들지 않게). */
+function useWidth<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [w, setW] = useState(360);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver((e) => {
+      const x = Math.round(e[0].contentRect.width);
+      if (x > 0) setW(x);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, w] as const;
+}
 
 function Tapes({ a, b, la, lb, dec, mix, share0 }: { a: Q; b: Q; la: string; lb: string; dec: boolean; mix: boolean; share0: number }) {
+  const [ref, boxW] = useWidth<HTMLDivElement>();
+  const W = Math.min(544, Math.max(260, boxW));
+  const TW = W - X0 - 12;
+  // 글자 크기(px 그대로): 넓으면 조금 키운다
+  const fs = W >= 460 ? 14 : 12;
   const va = val(a);
   const vb = val(b);
   const share = va / (va + vb);
@@ -231,13 +251,14 @@ function Tapes({ a, b, la, lb, dec, mix, share0 }: { a: Q; b: Q; la: string; lb:
   ];
   const showTicks = pxPer >= 3;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[34rem]" role="img" aria-label={`${la} ${plainQ(a, dec)}, ${lb} ${josa(plainQ(b, dec), "을/를")} 나타낸 두 띠`}>
+    <div ref={ref} className="mx-auto w-full max-w-[34rem] min-w-0">
+    <svg viewBox={`0 0 ${W} ${H}`} fontSize={fs} className="block h-auto w-full" role="img" aria-label={`${la} ${plainQ(a, dec)}, ${lb} ${josa(plainQ(b, dec), "을/를")} 나타낸 두 띠`}>
       {rows.map((r) => {
         const w = r.v * pxPer;
         const n = Math.floor(r.v + 1e-9);
         return (
           <g key={r.name}>
-            <text x={6} y={r.y + 20} className="fill-ink-soft text-[12px]">
+            <text x={6} y={r.y + 20} className="fill-ink-soft">
               {r.name}
             </text>
             <rect x={X0} y={r.y} width={TW} height={30} rx={5} className="fill-sunken" />
@@ -246,7 +267,7 @@ function Tapes({ a, b, la, lb, dec, mix, share0 }: { a: Q; b: Q; la: string; lb:
               Array.from({ length: Math.min(n, 400) }, (_, i) => (
                 <path key={i} d={`M${X0 + (i + 1) * pxPer} ${r.y + 2}V${r.y + 28}`} className="stroke-surface" strokeWidth={pxPer >= 8 ? 1.4 : 0.8} />
               ))}
-            <text x={Math.min(X0 + w + 6, W - 8)} y={r.y + 47} textAnchor={X0 + w + 6 > W - 40 ? "end" : "start"} className="fill-ink text-[12px] font-semibold" style={{ fontVariantNumeric: "tabular-nums" }}>
+            <text x={Math.min(X0 + w + 6, W - 8)} y={r.y + 47} textAnchor={X0 + w + 6 > W - 40 ? "end" : "start"} className="fill-ink font-semibold" style={{ fontVariantNumeric: "tabular-nums" }}>
               {plainQ(r.q, dec)}
             </text>
           </g>
@@ -254,7 +275,7 @@ function Tapes({ a, b, la, lb, dec, mix, share0 }: { a: Q; b: Q; la: string; lb:
       })}
       {mix && (
         <g>
-          <text x={6} y={my + 14} className="fill-ink-soft text-[12px]">
+          <text x={6} y={my + 14} className="fill-ink-soft">
             섞으면
           </text>
           <rect x={X0} y={my} width={share * TW} height={22} rx={4} className="fill-strand-number transition-[width] duration-300" opacity={0.85} />
@@ -263,23 +284,24 @@ function Tapes({ a, b, la, lb, dec, mix, share0 }: { a: Q; b: Q; la: string; lb:
           {moved && (
             <g>
               <path d={`M${X0 + share0 * TW} ${my - 5}V${my + 27}`} className="stroke-ink" strokeWidth={1.6} strokeDasharray="3 3" />
-              <text x={X0 + share0 * TW} y={my + 40} textAnchor="middle" className="fill-ink text-[10px]">
+              <text x={X0 + share0 * TW} y={my + 40} textAnchor="middle" fontSize={fs - 1} className="fill-ink">
                 처음 경계
               </text>
             </g>
           )}
           {!moved && (
-            <text x={X0 + TW} y={my + 40} textAnchor="end" className="fill-ink-faint text-[10px]">
+            <text x={X0 + TW} y={my + 40} textAnchor="end" fontSize={fs - 1} className="fill-ink-soft">
               한 컵에 부었을 때 {josa(la, "과/와")} {josa(lb, "이/가")} 차지하는 몫
             </text>
           )}
         </g>
       )}
       {!showTicks && (
-        <text x={W - 10} y={mix ? 194 : 118} textAnchor="end" className="fill-ink-faint text-[10px]">
+        <text x={W - 10} y={mix ? 194 : 118} textAnchor="end" fontSize={fs - 1} className="fill-ink-soft">
           1을 나타내는 눈금이 너무 촘촘해서 그리지 않았어요
         </text>
       )}
     </svg>
+    </div>
   );
 }

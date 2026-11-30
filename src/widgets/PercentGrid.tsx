@@ -220,7 +220,7 @@ function GridDrawing({
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[28rem]" role="img" aria-label={`100칸 모눈 가운데 ${fmtNum(cells, { digits: 1 })}칸이 칠해져 있어요`}>
       {!amount && (
         <g>
-          <text x={6} y={12} className="fill-ink-soft text-[11px]">
+          <text x={6} y={12} className="fill-ink-soft text-[13px]">
             기준량 {base}
             {unit}
           </text>

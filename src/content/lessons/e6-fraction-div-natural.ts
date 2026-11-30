@@ -23,7 +23,7 @@ const lesson: Lesson = {
 그렇다고 몫을 0이라고 할 수는 없겠죠? 피자는 **자를 수 있으니까요**.
 
 아래에서 '한 조각을 몇 개로 자를까'를 바꿔 보세요. 몇 개로 자르면 4명이 똑같이 나눌 수 있을까요? 한 사람은 몇 판을 먹게 될까요?`,
-    widget: { widget: "FractionSharer", params: { a: 3, b: 1, n: 4, k: 1, lock: ["b"] } },
+    widget: { widget: "FractionSharer", params: { a: 3, b: 1, n: 4, k: 1, lock: ["b"], aLabel: "피자 판 수" } },
   },
 
   steps: [
@@ -34,7 +34,7 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "FractionSharer",
-          params: { a: 3, b: 1, n: 4, k: 1, lock: ["b"] },
+          params: { a: 3, b: 1, n: 4, k: 1, lock: ["b"], aLabel: "피자 판 수" },
           caption: "'한 조각을 몇 개로 자를까'를 하나씩 올려 보세요. 몇에서 4명이 똑같이 나눌 수 있게 되나요? 1번 사람(주황)은 몇 조각을 받나요?",
         },
         {

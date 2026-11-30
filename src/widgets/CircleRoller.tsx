@@ -242,7 +242,8 @@ function Scene({ d, t, rulers, xMax }: { d: number; t: number; rulers: boolean; 
       <line x1={mx} y1={my} x2={sx1} y2={sy1} className={num.stroke} strokeWidth={2.5} strokeLinecap="round" />
       <circle cx={mx} cy={my} r={5} className="fill-bad stroke-surface" strokeWidth={1.5} />
       {t === 0 && (
-        <text x={mx + 8} y={my - 8} fontSize={11} className="fill-bad">
+        // 바퀴 오른쪽 바깥, 바닥 바로 위에 쓴다(바퀴가 작아도 바퀴 선과 겹치지 않게)
+        <text x={mx + Math.sqrt(Math.max(0, 2 * R * 16 - 256)) + 5} y={g - 8} fontSize={12} className="fill-bad stroke-surface" strokeWidth={3} paintOrder="stroke">
           출발점
         </text>
       )}
