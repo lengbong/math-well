@@ -78,6 +78,7 @@ export default function H3FuncDerivTrigSegments({ params, onState }: WidgetProps
   // 빗변 이름을 쓸 자리: 삼각형 안에서 가장 넓은 곳 가까이(직각의 발 쪽으로 조금 치우쳐)
   const secX = sec * 0.62;
   const cscY = csc * 0.5;
+  // T·S가 축 끝 가까이 가면 축 이름(x, y)과 붙으므로 그때만 이름표를 축 바깥쪽(아래·왼쪽)에 쓴다
   const max = Math.max(1.25, (1 / Math.sin((R[0] * Math.PI) / 180)) * 1.04, (1 / Math.cos((R[1] * Math.PI) / 180)) * 1.04);
 
   return (
@@ -154,7 +155,7 @@ export default function H3FuncDerivTrigSegments({ params, onState }: WidgetProps
             <Segment from={P} to={T} tone="function" weight={4} />
             <AngleMark vertex={P} a={O} b={T} radius={12} tone="soft" />
             <Point x={T[0]} y={0} tone="gold" radius={5} />
-            <Label x={T[0]} y={0} place="ne" tone="gold" weight="bold">
+            <Label x={T[0]} y={0} place={sec > max - 0.4 ? "s" : "ne"} gap={sec > max - 0.4 ? 14 : undefined} tone="gold" weight="bold">
               T
             </Label>
             {/* 변이 짧거나 삼각형이 얇아 이름을 쓸 자리가 없으면 숨긴다(값 표시줄에 같은 색으로 있다) */}
@@ -176,7 +177,7 @@ export default function H3FuncDerivTrigSegments({ params, onState }: WidgetProps
             <Segment from={P} to={S} tone="algebra" weight={4} />
             <AngleMark vertex={P} a={S} b={O} radius={12} tone="soft" />
             <Point x={0} y={S[1]} tone="data" radius={5} />
-            <Label x={0} y={S[1]} place="ne" tone="data" weight="bold">
+            <Label x={0} y={S[1]} place={csc > max - 0.4 ? "w" : "ne"} tone="data" weight="bold">
               S
             </Label>
             <IfRoom units={cot} px={64}>

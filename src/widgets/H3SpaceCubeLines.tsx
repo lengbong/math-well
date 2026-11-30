@@ -108,6 +108,7 @@ export function SpaceStage({
   aspect = 0.72,
   minH = 250,
   maxH = 400,
+  narrowAspect,
   children,
 }: {
   orbit: ReturnType<typeof useOrbit>;
@@ -118,11 +119,14 @@ export function SpaceStage({
   aspect?: number;
   minH?: number;
   maxH?: number;
+  /** 폭이 440px보다 좁을 때 쓸 높이 비(aspect보다 클 때만) */
+  narrowAspect?: number;
   children: (pr: Proj) => ReactNode;
 }) {
   const [ref, W] = useMeasuredWidth<HTMLDivElement>();
-  // 좁은 화면에서는 높이가 그림 크기를 정하므로(가로가 남는다) 정사각형에 가깝게 키워 그림을 크게 그린다
-  const H = Math.round(clamp(W * (W < 440 ? Math.max(aspect, 0.95) : aspect), minH, maxH));
+  // 좁은 화면에서는 높이가 그림 크기를 정한다(가로가 남는다). narrowAspect를 주면 그때만 더 높게 잡아 그림을 크게 그린다.
+  // 가로로 넓은 장면(바닥 판 등)은 좌우가 잘리므로 주지 않는다.
+  const H = Math.round(clamp(W * (W < 440 && narrowAspect != null ? Math.max(aspect, narrowAspect) : aspect), minH, maxH));
   const scale = Math.min(W, H) / (2 * radius);
   const pr = makeProj(orbit.view, center, scale, W, H);
   return (
@@ -456,6 +460,7 @@ export default function H3SpaceCubeLines({ params, onState }: WidgetProps<Record
         radius={2.1}
         center={CUBE_CENTER}
         role={pick ? "group" : "img"}
+        narrowAspect={0.95}
         label={`정육면체 ABCD-EFGH. ${a ? `파랑 선 ${a}` : ""} ${b ? `분홍 선 ${b}` : ""} ${relation ? REL_TEXT[relation] : ""} ${angle !== null ? `이루는 각 ${fmtDeg(angle)}` : ""}.`}
       >
         {(pr) => (

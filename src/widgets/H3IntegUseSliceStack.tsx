@@ -296,7 +296,7 @@ export default function H3IntegUseSliceStack({ params, onState }: WidgetProps<Pa
             <Point x={proj(0, 0, 0)[0]} y={proj(0, 0, 0)[1]} tone="ink" radius={3.5} />
             {/* 세로 변 옆에 쓰면 단면(주황 원)의 테두리와 겹친다. 중심 O에서 단면 반대쪽에 쓴다. 칼이 중심에 가까우면 테두리가 O 둘레를 지나므로 쓰지 않는다(값 표시줄에 x가 있다) */}
             {Math.abs(knife) >= 1 && (
-              <Label x={proj(0, 0, 0)[0]} y={proj(0, 0, 0)[1]} place={knife > 0 ? "s" : "n"} tone="brand" size={13} weight="bold">
+              <Label x={proj(0, 0, 0)[0]} y={proj(0, 0, 0)[1]} place={knife > 0 ? "s" : "n"} gap={12} tone="brand" size={13} weight="bold">
                 {`|x| = ${fmtNum(Math.abs(knife))}`}
               </Label>
             )}

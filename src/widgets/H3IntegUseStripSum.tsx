@@ -34,6 +34,7 @@ import {
   toFraction,
   tone,
   useReportState,
+  useStage,
   withDefaults,
 } from "@/widgets/kit";
 import type { Tone } from "@/widgets/kit";
@@ -403,10 +404,19 @@ export default function H3IntegUseStripSum({ params, onState }: WidgetProps<Para
             <Segment from={[xl(km), (p.tower ? f(xr(km)) : f(samp(km)))]} to={[xr(km), (p.tower ? f(xr(km)) : f(samp(km)))]} tone="brand" weight={4} />
             <Label x={(xl(km) + xr(km)) / 2} y={(p.tower ? f(xr(km)) : f(samp(km)))} place="n" tone="brand" size={13} tex="\Delta x" />
             <Segment from={[p.tower ? xr(km) : samp(km), 0]} to={[p.tower ? xr(km) : samp(km), f(p.tower ? xr(km) : samp(km))]} tone="gold" weight={3.5} />
-            <Label x={p.tower ? xr(km) : samp(km)} y={f(p.tower ? xr(km) : samp(km)) / 2} place={rule === "left" && !p.tower ? "w" : "e"} tone="gold" size={13} tex={rule === "left" && !p.tower ? "f(x_{k-1})" : "f(x_k)"} />
+            {/* tower에서는 오른쪽에 쌓은 기둥까지의 틈이 좁으면(좁은 화면) 높이 이름이 기둥과 겹치므로 쓰지 않는다 */}
+            <IfRoom units={p.tower ? towerX - xr(km) : Infinity} px={52}>
+              <Label x={p.tower ? xr(km) : samp(km)} y={f(p.tower ? xr(km) : samp(km)) / 2} place={rule === "left" && !p.tower ? "w" : "e"} tone="gold" size={13} tex={rule === "left" && !p.tower ? "f(x_{k-1})" : "f(x_k)"} />
+            </IfRoom>
           </>
         )}
       </Stage>
     </WidgetFrame>
   );
+}
+
+/** 그 가로 길이(수학 단위)가 화면에서 px 이상일 때만 그린다 */
+function IfRoom({ units, px, children }: { units: number; px: number; children: ReactNode }) {
+  const s = useStage();
+  return units * s.unitX >= px ? <>{children}</> : null;
 }

@@ -142,14 +142,19 @@ export default function H3DiffMethodConcavity({ params, onState }: WidgetProps<P
   else if (near(x, lo) || near(x, hi)) status = "구간의 끝이에요";
   else status = "f″ = 0이지만 볼록한 방향은 바뀌지 않아요";
 
+  // P와 Q 사이에 변곡점이 끼어 있으면, 곡선이 선분의 한쪽에만 있어도 그 구간이 한 방향으로 볼록한 것은 아니다
+  const [ca, cb] = x < qx ? [x, qx] : [qx, x];
+  const chordCross = p.chord && F.infl.some((t) => t > ca + 1e-7 && t < cb - 1e-7);
   const chordStatus =
-    chordSide === "below"
-      ? "P와 Q 사이의 곡선이 선분 PQ보다 아래에 있어요 · 아래로 볼록(컵 ∪)"
-      : chordSide === "above"
-        ? "P와 Q 사이의 곡선이 선분 PQ보다 위에 있어요 · 위로 볼록(뚜껑 ∩)"
-        : chordSide === "mixed"
-          ? "P와 Q 사이에서 곡선이 선분 PQ를 넘나들어요 · 볼록한 방향이 바뀌는 곳이 끼어 있어요"
-          : "P와 Q를 서로 다른 곳에 놓아 보세요";
+    chordCross && (chordSide === "below" || chordSide === "above")
+      ? `P와 Q 사이의 곡선이 선분 PQ보다 ${chordSide === "below" ? "아래" : "위"}에 있지만, 그 사이에 볼록한 방향이 바뀌는 곳이 끼어 있어요`
+      : chordSide === "below"
+        ? "P와 Q 사이의 곡선이 선분 PQ보다 아래에 있어요 · 아래로 볼록(컵 ∪)"
+        : chordSide === "above"
+          ? "P와 Q 사이의 곡선이 선분 PQ보다 위에 있어요 · 위로 볼록(뚜껑 ∩)"
+          : chordSide === "mixed"
+            ? "P와 Q 사이에서 곡선이 선분 PQ를 넘나들어요 · 볼록한 방향이 바뀌는 곳이 끼어 있어요"
+            : "P와 Q를 서로 다른 곳에 놓아 보세요";
   const qs = F.pi ? piText(qx) : fmtNum(qx);
 
   return (
@@ -157,7 +162,7 @@ export default function H3DiffMethodConcavity({ params, onState }: WidgetProps<P
       hint={p.chord ? "점 P와 Q를 옮기며 그 사이의 곡선이 분홍 선분 PQ보다 위에 있는지 아래에 있는지 보세요" : "점 P를 옮기며 파란 접선이 어느 쪽으로 도는지 보세요"}
       readout={
         p.chord ? (
-          <Readout tone={chordSide === "below" ? "geometry" : chordSide === "above" ? "number" : "ink"} emphasis>
+          <Readout tone={chordCross ? "ink" : chordSide === "below" ? "geometry" : chordSide === "above" ? "number" : "ink"} emphasis>
             {chordStatus}
           </Readout>
         ) : (
