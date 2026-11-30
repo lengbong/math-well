@@ -4,6 +4,7 @@ import { GRADES, STRANDS, gradeIndex } from "../src/content/curriculum";
 import { lessonLoaders } from "../src/content/lessons/registry.gen";
 import { widgetLoaders } from "../src/widgets/registry.gen";
 import type { Block, Question, WhyNode } from "../src/content/types";
+import { lessonQuestions } from "../src/lib/review/questions";
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
@@ -56,6 +57,25 @@ const checkWhy = (where: string, n: WhyNode) => {
   n.children?.forEach((c) => checkWhy(where, c));
 };
 
+/**
+ * 분수 뒤 조사: `$\\frac{a}{b}$`는 "b분의 a"로 읽으므로 조사는 분자 a의 받침을 따른다.
+ * (영·일·삼·육·칠·팔은 받침 있음 → 을/은/과, 그중 일·칠·팔은 ㄹ받침이라 "로". 이·사·오·구는 를/는/와/로)
+ */
+const FRAC_JOSA = /\\d?frac\{(\d+)\}\{\d+\}\s*\$(으로|로|을|를|은|는|과|와)(?![가-힣])/g;
+function checkFractionJosa(where: string, text: string) {
+  for (const m of text.matchAll(FRAC_JOSA)) {
+    const d = m[1].slice(-1);
+    const bat = "013678".includes(d);
+    const want: Record<string, string> = {
+      을: bat ? "을" : "를", 를: bat ? "을" : "를",
+      은: bat ? "은" : "는", 는: bat ? "은" : "는",
+      과: bat ? "과" : "와", 와: bat ? "과" : "와",
+      으로: bat && !"178".includes(d) ? "으로" : "로", 로: bat && !"178".includes(d) ? "으로" : "로",
+    };
+    if (want[m[2]] !== m[2]) err(`${where}: 분수 뒤 조사 "${m[0].slice(-12)}" → "${want[m[2]]}" (분자 ${m[1]}의 받침을 따름)`);
+  }
+}
+
 async function main() {
   for (const [id, load] of Object.entries(lessonLoaders)) {
     if (!byId.has(id)) err(`레슨 ${id}: 개념 그래프에 없음`);
@@ -75,6 +95,13 @@ async function main() {
       checkQ(`${id}/challenge/${ch.id}`, ch.question);
     }
     lesson.whys.forEach((w) => checkWhy(id, w));
+    // 기록 키(도전 id, 확인 문제 자리 또는 key)가 레슨 안에서 겹치면 서로의 기록을 덮어쓴다.
+    const keys = new Set<string>();
+    for (const q of lessonQuestions(lesson)) {
+      if (keys.has(q.key)) err(`${id}: 기록 키 중복 ${q.key}`);
+      keys.add(q.key);
+    }
+    checkFractionJosa(id, JSON.stringify(lesson));
   }
   console.log(`개념 ${CONCEPTS.length}개, 레슨 ${Object.keys(lessonLoaders).length}개, 위젯 ${widgetNames.size}개`);
   if (errors.length) {

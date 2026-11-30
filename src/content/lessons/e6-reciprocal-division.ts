@@ -49,7 +49,7 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "물 $\\frac{2}{3}$ L가 병의 $\\frac{4}{7}$을 채웠어요. 병 하나 가득이면 몇 L일까요?",
+            prompt: "물 $\\frac{2}{3}$ L가 병의 $\\frac{4}{7}$를 채웠어요. 병 하나 가득이면 몇 L일까요?",
             answer: 7 / 6,
             unit: "L",
             hints: ["먼저 병의 $\\frac{1}{7}$, 곧 한 칸에 든 물을 구해요: $\\frac{2}{3} \\div 4$", "한 칸의 7배가 병 가득이에요."],
@@ -123,7 +123,7 @@ const lesson: Lesson = {
             kind: "numeric",
             prompt: "$\\frac{5}{6} \\div \\frac{3}{4}$을 계산해 보세요.",
             answer: 10 / 9,
-            hints: ["$\\frac{3}{4}$의 역수를 곱해요.", "$\\frac{5}{6} \\times \\frac{4}{3}$을 계산하고 약분해요."],
+            hints: ["$\\frac{3}{4}$의 역수를 곱해요.", "$\\frac{5}{6} \\times \\frac{4}{3}$를 계산하고 약분해요."],
             explain: "$\\frac{5}{6} \\div \\frac{3}{4} = \\frac{5}{6} \\times \\frac{4}{3} = \\frac{20}{18} = \\frac{10}{9} = 1\\frac{1}{9}$이에요.",
           },
         },
@@ -158,10 +158,10 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "$\\frac{3}{5} \\div \\frac{9}{10}$을 계산해 보세요. 어느 방법을 써도 좋아요.",
+            prompt: "$\\frac{3}{5} \\div \\frac{9}{10}$를 계산해 보세요. 어느 방법을 써도 좋아요.",
             answer: 2 / 3,
             hints: ["역수를 곱하면 $\\frac{3}{5} \\times \\frac{10}{9}$이에요.", "곱하기 전에 약분하면 편해요: 3과 9, 5와 10."],
-            explain: "$\\frac{3}{5} \\times \\frac{10}{9} = \\frac{30}{45} = \\frac{2}{3}$이에요. 통분하면 $\\frac{6}{10} \\div \\frac{9}{10} = 6 \\div 9 = \\frac{2}{3}$으로 같아요.",
+            explain: "$\\frac{3}{5} \\times \\frac{10}{9} = \\frac{30}{45} = \\frac{2}{3}$이에요. 통분하면 $\\frac{6}{10} \\div \\frac{9}{10} = 6 \\div 9 = \\frac{2}{3}$로 같아요.",
           },
         },
         {
@@ -190,7 +190,7 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "$1\\frac{3}{5} \\div \\frac{2}{3}$을 계산해 보세요.",
+            prompt: "$1\\frac{3}{5} \\div \\frac{2}{3}$를 계산해 보세요.",
             answer: 12 / 5,
             hints: ["$1\\frac{3}{5}$을 가분수로 바꿔요.", "$\\frac{8}{5} \\times \\frac{3}{2}$을 계산해요."],
             explain: "$1\\frac{3}{5} = \\frac{8}{5}$이니 $\\frac{8}{5} \\times \\frac{3}{2} = \\frac{24}{10} = \\frac{12}{5} = 2\\frac{2}{5}$예요.",

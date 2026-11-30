@@ -74,7 +74,7 @@ const lesson: Lesson = {
             prompt: "모집단(1, 2, 3 카드)의 분산은 $\\sigma^2 = \\frac{2}{3}$이에요. 크기 2인 표본의 표본평균 $\\overline{X}$의 분산 $\\mathrm{V}(\\overline{X})$를 위의 확률분포로 구해 보세요.",
             answer: 1 / 3,
             hints: ["편차는 −1, −0.5, 0, 0.5, 1이에요.", "(편차)² × 확률을 모두 더해요."],
-            explain: "$1 \\times \\frac{1}{9} + \\frac{1}{4} \\times \\frac{2}{9} + 0 + \\frac{1}{4} \\times \\frac{2}{9} + 1 \\times \\frac{1}{9} = \\frac{3}{9} = \\frac{1}{3}$이에요. 모집단의 분산 $\\frac{2}{3}$을 2로 나눈 값이에요.",
+            explain: "$1 \\times \\frac{1}{9} + \\frac{1}{4} \\times \\frac{2}{9} + 0 + \\frac{1}{4} \\times \\frac{2}{9} + 1 \\times \\frac{1}{9} = \\frac{3}{9} = \\frac{1}{3}$이에요. 모집단의 분산 $\\frac{2}{3}$를 2로 나눈 값이에요.",
           },
         },
         {

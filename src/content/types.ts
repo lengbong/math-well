@@ -52,7 +52,16 @@ export type Block =
       title?: string;
       md: string;
     }
-  | { type: "check"; question: Question }
+  | {
+      type: "check";
+      question: Question;
+      /**
+       * 기록 키(선택). 없으면 블록의 자리(`<단계 id>.<블록 번호>`)가 키다.
+       * 이미 공개된 레슨에서 이 문제 앞에 블록을 넣거나 순서를 바꿀 때, **옮기기 전의 자리**를 적어 두면
+       * 아이들의 풀이·오답 기록이 이어진다(예: `key: "split.3"`). 새 문제에는 쓰지 않는다.
+       */
+      key?: string;
+    }
   | { type: "reveal"; label: string; blocks: Block[] };
 
 export interface LessonStep {

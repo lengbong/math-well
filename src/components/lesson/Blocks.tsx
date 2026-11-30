@@ -12,7 +12,8 @@ import { sfx } from "@/lib/sound";
 
 /**
  * 본문 블록 렌더러. path는 확인 문제의 기록 키를 만드는 데 쓴다
- * (예: "s2.3" = 단계 s2의 네 번째 블록). 레슨을 고쳐 블록 순서가 바뀌면 키도 바뀐다.
+ * (예: "s2.3" = 단계 s2의 네 번째 블록). 레슨을 고쳐 블록 순서가 바뀌면 키도 바뀌므로,
+ * 공개된 레슨의 확인 문제를 옮길 때는 블록의 `key`에 옛 자리를 적어 기록을 잇는다.
  */
 export function Blocks({ blocks, path }: { blocks: Block[]; path: string }) {
   return (
@@ -44,7 +45,7 @@ function BlockView({ block, path }: { block: Block; path: string }) {
     case "callout":
       return <Callout tone={block.tone} title={block.title} md={block.md} />;
     case "check":
-      return <Check question={block.question} path={path} />;
+      return <Check question={block.question} path={block.key ?? path} />;
     case "reveal":
       return <Reveal label={block.label} blocks={block.blocks} path={path} />;
   }

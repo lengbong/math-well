@@ -371,7 +371,7 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "puzzle",
-        prompt: "수직선 위에 $-\\frac{5}{3}$을 나타내는 점을 찍어 보세요.",
+        prompt: "수직선 위에 $-\\frac{5}{3}$를 나타내는 점을 찍어 보세요.",
         widget: "NumberLineExplorer",
         params: { mode: "point", min: -3, max: 3, denominator: 3, value: 0, lock: ["denominator"] },
         goal: (s) => {
@@ -379,7 +379,7 @@ const lesson: Lesson = {
           return !!v && near(v.value, -5 / 3);
         },
         hints: ["한 칸이 세 조각으로 나뉘어 있어요. 한 조각은 $\\frac{1}{3}$이에요.", "$-\\frac{5}{3} = -1\\frac{2}{3}$이에요. −1과 −2 사이 어디일까요?"],
-        explain: "$-\\frac{5}{3}$은 0에서 왼쪽으로 $\\frac{1}{3}$을 5번 간 곳이에요. $-1$보다 $\\frac{2}{3}$만큼 더 왼쪽, 곧 −1과 −2 사이에서 −2에 더 가까운 눈금이에요.",
+        explain: "$-\\frac{5}{3}$는 0에서 왼쪽으로 $\\frac{1}{3}$을 5번 간 곳이에요. $-1$보다 $\\frac{2}{3}$만큼 더 왼쪽, 곧 −1과 −2 사이에서 −2에 더 가까운 눈금이에요.",
       },
     },
     {

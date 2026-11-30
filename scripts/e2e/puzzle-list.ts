@@ -23,7 +23,7 @@ type Found = { path: string; q: Question; inReveal: boolean };
 function walk(blocks: Block[], path: string, inReveal: boolean, out: Found[]) {
   blocks.forEach((b, i) => {
     const p = `${path}.${i}`;
-    if (b.type === "check") out.push({ path: p, q: b.question, inReveal });
+    if (b.type === "check") out.push({ path: b.key ?? p, q: b.question, inReveal });
     if (b.type === "reveal") walk(b.blocks, p, true, out);
   });
 }

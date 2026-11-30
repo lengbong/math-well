@@ -4,6 +4,7 @@
  * - 도전 과제: `c:<도전 id>`
  * - 본문 확인 문제: `k:<블록 경로>` — Blocks.tsx가 만드는 경로와 같다.
  *   단계 본문은 `<단계 id>.<블록 번호>`, 왜? 답은 `why:<노드 id>.<블록 번호>`, 펼치기 안은 `.<번호>`가 더 붙는다.
+ *   블록에 `key`가 있으면(옮긴 문제의 옛 자리) 그것이 경로를 대신한다.
  */
 import type { Block, Lesson, Question, WhyNode } from "@/content/types";
 
@@ -25,7 +26,7 @@ const LEVEL = { 1: "몸풀기", 2: "도전", 3: "보스" } as const;
 function walk(blocks: Block[], path: string, source: string, out: LessonQuestion[]) {
   blocks.forEach((b, i) => {
     const p = `${path}.${i}`;
-    if (b.type === "check") out.push({ key: checkKey(p), question: b.question, source, kind: "check" });
+    if (b.type === "check") out.push({ key: checkKey(b.key ?? p), question: b.question, source, kind: "check" });
     else if (b.type === "reveal") walk(b.blocks, p, source, out);
   });
 }

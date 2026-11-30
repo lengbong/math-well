@@ -280,7 +280,7 @@ $\\triangle ABC \\backsim \\triangle DEF$이고 $\\overline{AB} = 4$, $\\overlin
           answer: [
             {
               type: "text",
-              md: "비의 전항과 후항에 0이 아닌 같은 수를 곱하거나 나누어도 비율은 변하지 않아요. $4 : 6$의 비율 $\\frac{4}{6}$과 $2 : 3$의 비율 $\\frac{2}{3}$은 약분하면 같은 수예요.",
+              md: "비의 전항과 후항에 0이 아닌 같은 수를 곱하거나 나누어도 비율은 변하지 않아요. $4 : 6$의 비율 $\\frac{4}{6}$와 $2 : 3$의 비율 $\\frac{2}{3}$는 약분하면 같은 수예요.",
             },
           ],
           leadsTo: "e6-ratio-properties",

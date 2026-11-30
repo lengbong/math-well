@@ -284,7 +284,7 @@ const lesson: Lesson = {
         choices: ["$\\dfrac{8}{15}$", "$\\dfrac{15}{17}$", "$\\dfrac{8}{17}$", "$\\dfrac{17}{8}$"],
         answer: 2,
         hints: ["$\\sin A$의 분모는 빗변이에요."],
-        explain: "$\\sin A = \\dfrac{\\overline{BC}}{\\overline{AB}} = \\dfrac{8}{17}$이에요. $\\dfrac{15}{17}$은 $\\cos A$, $\\dfrac{8}{15}$는 $\\tan A$예요.",
+        explain: "$\\sin A = \\dfrac{\\overline{BC}}{\\overline{AB}} = \\dfrac{8}{17}$이에요. $\\dfrac{15}{17}$는 $\\cos A$, $\\dfrac{8}{15}$은 $\\tan A$예요.",
       },
     },
     {
