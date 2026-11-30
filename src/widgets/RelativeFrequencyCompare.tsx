@@ -150,7 +150,7 @@ export default function RelativeFrequencyCompare({ params, onState }: WidgetProp
         p.table ? (
           // w-0 min-w-full: 표가 바깥 틀을 밀어 넓히지 않고, 좁으면 표 안에서만 가로로 밀린다
           <div className="w-0 min-w-full overflow-x-auto">
-            <table className="w-full border-collapse text-sm [&_td]:px-1 [&_th]:px-1">
+            <table className="w-full border-collapse text-sm [&_td]:px-0.5 [&_th]:px-0.5 sm:[&_td]:px-1 sm:[&_th]:px-1">
               <caption className="sr-only">도수와 상대도수 표</caption>
               <thead>
                 <tr className="border-b-2 border-ink-soft text-xs text-ink-soft">
@@ -166,9 +166,9 @@ export default function RelativeFrequencyCompare({ params, onState }: WidgetProp
                 </tr>
                 <tr className="border-b border-line text-xs text-ink-faint">
                   <th scope="col" className="py-1 text-center font-normal">도수</th>
-                  <th scope="col" className="py-1 text-right font-normal">상대도수</th>
+                  <th scope="col" className="py-1 text-right font-normal leading-tight">{REL_HEAD}</th>
                   <th scope="col" className="py-1 text-center font-normal">도수</th>
-                  <th scope="col" className="py-1 text-right font-normal">상대도수</th>
+                  <th scope="col" className="py-1 text-right font-normal leading-tight">{REL_HEAD}</th>
                 </tr>
               </thead>
               <tbody>
@@ -222,6 +222,15 @@ export default function RelativeFrequencyCompare({ params, onState }: WidgetProp
     </WidgetFrame>
   );
 }
+
+/** 좁은 화면에서는 "상대도수" 머리글을 두 줄로 접어 표가 처음 화면에 다 들어오게 한다 */
+const REL_HEAD = (
+  <>
+    상대
+    <br className="sm:hidden" />
+    도수
+  </>
+);
 
 function niceInt(raw: number) {
   for (const s of [1, 2, 5, 10, 20, 25, 50, 100]) if (raw <= s) return s;

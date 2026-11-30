@@ -357,7 +357,7 @@ function DataDots({ data }: { data: number[] }) {
   const r = clamp(s.unitX * 0.45, 1.8, 3.2);
   return (
     <g aria-hidden="true" className="pointer-events-none">
-      <text x={s.plot.left - 6} y={base + 3} textAnchor="end" fontSize={10} className="fill-ink-faint">
+      <text x={s.plot.left - 6} y={base + 3} textAnchor="end" fontSize={11} className="fill-ink-faint">
         자료
       </text>
       {data.map((v, i) => {

@@ -27,6 +27,7 @@ export const meta: WidgetMeta = {
 };
 
 /**
+ * 값 표시줄에는 ∠b와 ∠f만 둔다(옮긴 각은 늘 ∠b와 같아서 그림의 주황 각 표시로만 보여 준다).
  * 직선 n 위의 위 교점에서 직선 l과 n이 이루는 오른쪽 위 각 ∠b(주황).
  * 점선 직선 l′(l의 복사본)을 n을 따라 아래로 끌면 방향이 그대로라서 각도 그대로 따라 내려온다.
  * 아래 교점의 직선 m과 n이 이루는 오른쪽 위 각 ∠f(청록)에 닿았을 때, l ∥ m이면 l′이 m에 완전히 포개진다.
@@ -93,7 +94,6 @@ export default function M1FigSlideAngle({ params, onState }: WidgetProps<Params,
       readout={
         <>
           <Readout label="∠b (위)" tone="gold">{v(b)}</Readout>
-          <Readout label="옮긴 각" tone="gold">{v(b)}</Readout>
           <Readout label="∠f (아래)" tone="brand">{v(f)}</Readout>
           {fits && (
             <Readout tone="good" emphasis>
@@ -131,7 +131,8 @@ export default function M1FigSlideAngle({ params, onState }: WidgetProps<Params,
         <Line from={add(C, rl, -L)} to={add(C, rl, L)} weight={2.5} tone="gold" dashed />
         <AngleMark vertex={T} a={add(T, rl)} b={add(T, u)} radius={34} tone="gold" label={`b ${v(b)}`} />
         <AngleMark vertex={M} a={add(M, rm)} b={add(M, u)} radius={fits ? 46 : 34} tone={fits ? "good" : "brand"} label={`f ${v(f)}`} />
-        {t > 0 && !arrived && <AngleMark vertex={C} a={add(C, rl)} b={add(C, u)} radius={28} tone="gold" />}
+        {/* 옮긴 각: 내려가는 동안, 그리고 닿았는데 어긋났을 때(∠f 바깥쪽에 그려 견준다) */}
+        {t > 0 && !fits && <AngleMark vertex={C} a={add(C, rl)} b={add(C, u)} radius={arrived ? 50 : 28} tone="gold" />}
         <Point x={T[0]} y={T[1]} />
         <Point x={M[0]} y={M[1]} />
         <Label x={-4.3} y={T[1] + (-4.3 - T[0]) * Math.tan(rad(lDeg))} place="n" weight="bold">
@@ -140,7 +141,7 @@ export default function M1FigSlideAngle({ params, onState }: WidgetProps<Params,
         <Label x={-4.3} y={M[1] + (-4.3 - M[0]) * Math.tan(rad(mDeg))} place="s" weight="bold">
           m
         </Label>
-        <Label x={add(T, u, 1.15)[0]} y={add(T, u, 1.15)[1]} place="e" weight="bold" tone="soft">
+        <Label x={add(T, u, 1.15)[0]} y={add(T, u, 1.15)[1]} place="w" weight="bold" tone="soft">
           n
         </Label>
         <DragPoint

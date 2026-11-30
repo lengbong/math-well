@@ -26,14 +26,14 @@ const lesson: Lesson = {
       title: "이항은 양변에서 같은 수를 빼는 일",
       blocks: [
         {
-          type: "text",
-          md: "저울에서 $2x + 3 = 9$의 추 3개를 없애려면 **양쪽에서** 3개씩 빼야 했어요. 저울로 먼저 해 보세요.",
-        },
-        {
           type: "widget",
           widget: "BalanceScale",
           params: { equation: "2x + 3 = 9", allowDivide: false },
-          caption: "양쪽에서 1 추를 하나씩 세 번 빼 보세요. 왼쪽 추가 사라질 때 오른쪽은 어떻게 되나요?",
+          caption: "2x + 3 = 9인 저울이에요. 양쪽에서 1 추를 하나씩 세 번 빼 보세요. 왼쪽 추가 사라질 때 오른쪽은 어떻게 되나요?",
+        },
+        {
+          type: "text",
+          md: "저울에서 $2x + 3 = 9$의 추 3개를 없애려면 **양쪽에서** 3개씩 빼야 했어요.",
         },
         {
           type: "text",

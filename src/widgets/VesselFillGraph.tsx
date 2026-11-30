@@ -6,6 +6,7 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
+import { useSvgFit } from "@/widgets/M1SvgFit";
 import {
   FunctionPlot,
   PlaybackControls,
@@ -213,6 +214,7 @@ export default function VesselFillGraph({ params, onState }: WidgetProps<Params,
 function VesselView({ id, h }: { id: VesselId; h: number }) {
   const W = 160;
   const VH = 220;
+  const { ref: svgRef, fs } = useSvgFit(W);
   const cx = W / 2;
   const top = 14;
   const bot = 206;
@@ -240,10 +242,10 @@ function VesselView({ id, h }: { id: VesselId; h: number }) {
     water.push(`${cx + r(Math.min(hh, H - 1e-6)) * k},${yOf(hh)}`);
   }
   return (
-    <svg viewBox={`0 0 ${W} ${VH}`} className="mx-auto block h-auto w-full max-w-48" role="img" aria-label={`${PROFILE[id].name}에 물이 ${fmtNum(h, { digits: 1 })} cm 차 있어요`}>
+    <svg ref={svgRef} viewBox={`0 0 ${W} ${VH}`} className="mx-auto block h-auto w-full max-w-48" role="img" aria-label={`${PROFILE[id].name}에 물이 ${fmtNum(h, { digits: 1 })} cm 차 있어요`}>
       {h > 0.01 && <path d={`M${water.join(" L")} Z`} className="fill-strand-function-soft stroke-strand-function" strokeWidth={1.5} />}
       <path d={outline} className="stroke-ink-soft" strokeWidth={3} fill="none" strokeLinejoin="round" />
-      <text x={cx} y={VH - 1} textAnchor="middle" fontSize={11} className="fill-ink-faint">
+      <text x={cx} y={VH - 2} textAnchor="middle" fontSize={fs(11)} className="fill-ink-faint">
         {PROFILE[id].name}
       </text>
     </svg>

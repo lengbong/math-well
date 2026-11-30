@@ -185,14 +185,11 @@ const lesson: Lesson = {
       title: "이건 안 돼요: SSA와 세 각",
       blocks: [
         {
-          type: "text",
-          md: "두 변 a, b와 한 각 $\\angle B$를 정했는데, 이번에는 $\\angle B$가 두 변 사이에 **끼어 있지 않아요.** 조건을 모두 만족하는 삼각형을 찾아보세요. 하나뿐일까요?",
-        },
-        {
           type: "check",
+          key: "not-enough.1",
           question: {
             kind: "puzzle",
-            prompt: "두 변과 끼이지 않은 각(SSA)이 주어졌어요. 조건을 모두 만족하는 **서로 다른 삼각형 두 개**를 찾아보세요.",
+            prompt: "두 변 a, b와 한 각 $\\angle B$를 정했어요. 이번에는 $\\angle B$가 두 변 사이에 **끼어 있지 않아요**(SSA). 삼각형은 하나뿐일까요? 조건을 모두 만족하는 **서로 다른 삼각형 두 개**를 찾아보세요.",
             widget: "TriangleDeterminer",
             params: { mode: "SSA", a: 6, b: 4, B: 40 },
             goal: (s) => {
@@ -202,6 +199,10 @@ const lesson: Lesson = {
             hints: ["A는 ∠B를 만드는 반직선 위에 있어야 해요. 그 위에서 C까지 거리가 4인 곳을 찾아요.", "'A가 놓일 수 있는 자리 보기'를 켜면 C를 중심으로 한 원이 반직선과 두 번 만나는 게 보여요."],
             explain: "C를 중심으로 반지름 4인 원이 ∠B의 반직선과 두 점에서 만나요. 그래서 a, b, ∠B가 같은데도 모양이 다른 삼각형이 두 개 생겨요. SSA로는 합동이라고 말할 수 없어요.",
           },
+        },
+        {
+          type: "text",
+          md: "두 변 a, b와 $\\angle B$는 그대로인데 삼각형이 **두 개** 나왔어요. $\\angle B$가 두 변 사이에 끼어 있지 않으면, C에서 길이 b만큼 떨어진 점이 반직선 위에 두 군데 생길 수 있기 때문이에요.",
         },
         {
           type: "callout",

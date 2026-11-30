@@ -22,6 +22,7 @@ import {
   Toggle,
   WidgetFrame,
   clamp,
+  gcd,
   isLocked,
   useReportState,
   withDefaults,
@@ -58,6 +59,13 @@ const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const rot = (v: V3): V3 => [v[0] * Math.cos(PHI) - v[2] * Math.sin(PHI), v[1], v[0] * Math.sin(PHI) + v[2] * Math.cos(PHI)];
+
+/** 자르는 높이(전체 높이에 대한 비율)를 기약분수로: 0.5 → "전체의 1/2" */
+const cutLabel = (v: number) => {
+  const num = Math.round(v * 10);
+  const g = gcd(num, 10);
+  return `전체의 ${num / g}/${10 / g}`;
+};
 
 type Face = { pts: V3[]; tone: Tone; fill: number; key: string };
 
@@ -151,7 +159,7 @@ export default function M1ShapeFrustumCut({ params, onState }: WidgetProps<Param
       controls={
         <>
           {!lockN && <Stepper label="밑면의 변의 수" value={n} onChange={setN} min={3} max={8} />}
-          <Slider label="자르는 높이" value={cut} onChange={setCut} min={0.2} max={0.8} step={0.1} tone="gold" format={(v) => `${Math.round(v * 10)}/10`} />
+          <Slider label="자르는 높이" value={cut} onChange={setCut} min={0.2} max={0.8} step={0.1} tone="gold" format={cutLabel} />
           <Toggle label="윗부분 들어 올리기" checked={lifted} onChange={setLifted} tone="function" />
         </>
       }
