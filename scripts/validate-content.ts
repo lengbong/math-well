@@ -5,6 +5,7 @@ import { lessonLoaders } from "../src/content/lessons/registry.gen";
 import { widgetLoaders } from "../src/widgets/registry.gen";
 import type { Block, Question, WhyNode } from "../src/content/types";
 import { lessonQuestions } from "../src/lib/review/questions";
+import { closeEnough, parseNumeric } from "../src/components/lesson/answer";
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
@@ -76,6 +77,30 @@ function checkFractionJosa(where: string, text: string) {
   }
 }
 
+/** 학생이 쓸 법한 글: 정수·유한소수는 그대로, 아니면 분수(분모 1000 이하). e2e:numeric과 같은 규칙. */
+function asTyped(x: number): string {
+  const r = Math.round(x * 1e6) / 1e6;
+  if (Math.abs(r - x) < 1e-9 && String(r).length <= 9) return String(r);
+  for (let d = 2; d <= 1000; d++) {
+    const n = Math.round(x * d);
+    if (Math.abs(n / d - x) < 1e-9) return `${n}/${d}`;
+  }
+  return String(Math.round(x * 100) / 100);
+}
+/**
+ * 수 입력 문제(도전 과제 + 본문·왜? 속 확인 문제 모두): 정답을 학생이 칠 수 있는 꼴로 넣으면 맞고,
+ * 정답 + 1은 틀려야 한다. 화면 점검(e2e:numeric)은 도전 과제만 눌러 보므로, 나머지는 여기서 같은 판정 함수로 본다.
+ */
+function checkNumericTypable(where: string, q: Extract<Question, { kind: "numeric" }>) {
+  if (!Number.isFinite(q.answer)) return err(`${where}: 수 입력 정답이 수가 아님`);
+  const typed = asTyped(q.answer) + (q.unit && !q.unit.includes("π") ? q.unit : "");
+  const v = parseNumeric(typed, q.unit);
+  if (v === null || !closeEnough(v, q.answer, q.tolerance))
+    err(`${where}: 수 입력 정답 ${q.answer}을(를) "${typed}"로 넣어도 맞지 않음(소수로만 쓸 수 있는 값이면 tolerance가 필요)`);
+  const wrong = parseNumeric(asTyped(q.answer + 1 + (q.tolerance ?? 0)), q.unit);
+  if (wrong !== null && closeEnough(wrong, q.answer, q.tolerance)) err(`${where}: 수 입력이 틀린 값도 맞다고 함(tolerance ${q.tolerance})`);
+}
+
 async function main() {
   for (const [id, load] of Object.entries(lessonLoaders)) {
     if (!byId.has(id)) err(`레슨 ${id}: 개념 그래프에 없음`);
@@ -100,6 +125,7 @@ async function main() {
     for (const q of lessonQuestions(lesson)) {
       if (keys.has(q.key)) err(`${id}: 기록 키 중복 ${q.key}`);
       keys.add(q.key);
+      if (q.question.kind === "numeric") checkNumericTypable(`${id}/${q.key}`, q.question);
     }
     checkFractionJosa(id, JSON.stringify(lesson));
   }
