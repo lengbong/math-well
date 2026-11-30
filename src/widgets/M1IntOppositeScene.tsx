@@ -7,6 +7,7 @@
  */
 import { useRef, useState, type KeyboardEvent, type PointerEvent as RPointerEvent } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
+import { useSvgFit } from "@/widgets/M1SvgFit";
 import { KitButton, Readout, Segmented, Tex, WidgetFrame, clamp, isLocked, useReportState, withDefaults } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -123,7 +124,7 @@ export default function M1IntOppositeScene({ params, onState }: WidgetProps<M1In
   const [zx, zy] = pos(0);
   const [px, py] = pos(value);
 
-  const svgRef = useRef<SVGSVGElement>(null);
+  const { ref: svgRef, fs } = useSvgFit(W);
   const dragging = useRef(false);
   const fromClient = (cx: number, cy: number) => {
     const svg = svgRef.current;
@@ -217,21 +218,21 @@ export default function M1IntOppositeScene({ params, onState }: WidgetProps<M1In
         className="mx-auto block h-auto w-full"
         style={{ maxWidth: vert ? 380 : 620 }}
         role="img"
-        aria-label={`${sc.name} 눈금. 0을 기준으로 ${vert ? "위" : "오른쪽"}는 ${sc.up}, ${vert ? "아래" : "왼쪽"}는 ${sc.down}. 지금 ${sc.word(value)}, 수로 ${signed(value)}`}
+        aria-label={`${sc.name} 눈금. 0을 기준으로 ${vert ? "위는" : "오른쪽은"} ${sc.up}, ${vert ? "아래는" : "왼쪽은"} ${sc.down}. 지금 ${sc.word(value)}, 수로 ${signed(value)}`}
       >
         {/* 두 영역: + 쪽 주황, − 쪽 파랑 */}
         {vert ? (
           <>
             <rect x={20} y={A.y0! - 14} width={W - 40} height={zy - A.y0! + 14} rx={12} className="fill-strand-number-soft" />
             <rect x={20} y={zy} width={W - 40} height={A.y1! - zy + 14} rx={12} className="fill-strand-function-soft" />
-            <text x={W - 30} y={A.y0! + 6} textAnchor="end" fontSize={14} fontWeight={700} className="fill-strand-number">
+            <text x={W - 30} y={A.y0! + 6} textAnchor="end" fontSize={fs(14)} fontWeight={700} className="fill-strand-number">
               {sc.up} (+)
             </text>
-            <text x={W - 30} y={A.y1! + 2} textAnchor="end" fontSize={14} fontWeight={700} className="fill-strand-function">
+            <text x={W - 30} y={A.y1! + 2} textAnchor="end" fontSize={fs(14)} fontWeight={700} className="fill-strand-function">
               {sc.down} (−)
             </text>
             <path d={`M28 ${zy}H${W - 28}`} className="stroke-ink" strokeWidth={1.5} strokeDasharray="6 4" />
-            <text x={W - 30} y={zy - 6} textAnchor="end" fontSize={12} className="fill-ink-soft">
+            <text x={W - 30} y={zy - 6} textAnchor="end" fontSize={fs(12)} className="fill-ink-soft">
               기준 0
             </text>
           </>
@@ -239,10 +240,10 @@ export default function M1IntOppositeScene({ params, onState }: WidgetProps<M1In
           <>
             <rect x={14} y={14} width={zx - 14} height={H - 28} rx={12} className="fill-strand-function-soft" />
             <rect x={zx} y={14} width={W - 14 - zx} height={H - 28} rx={12} className="fill-strand-number-soft" />
-            <text x={26} y={34} fontSize={13} fontWeight={700} className="fill-strand-function">
+            <text x={26} y={34} fontSize={fs(13)} fontWeight={700} className="fill-strand-function">
               ← {sc.down} (−)
             </text>
-            <text x={W - 26} y={34} textAnchor="end" fontSize={13} fontWeight={700} className="fill-strand-number">
+            <text x={W - 26} y={34} textAnchor="end" fontSize={fs(13)} fontWeight={700} className="fill-strand-number">
               {sc.up} (+) →
             </text>
           </>
@@ -283,11 +284,11 @@ export default function M1IntOppositeScene({ params, onState }: WidgetProps<M1In
               {scene === "line" && !zero && <circle cx={x} cy={y} r={3.2} className={cls} />}
               {showLabel &&
                 (vert ? (
-                  <text x={x - 16} y={y + 4.5} textAnchor="end" fontSize={13} fontWeight={zero ? 700 : 600} className={cls} style={{ fontVariantNumeric: "tabular-nums" }}>
+                  <text x={x - 16} y={y + 4.5} textAnchor="end" fontSize={fs(13)} fontWeight={zero ? 700 : 600} className={cls} style={{ fontVariantNumeric: "tabular-nums" }}>
                     {signed(v * sc.scale)}
                   </text>
                 ) : (
-                  <text x={x} y={y + 26} textAnchor="middle" fontSize={sc.scale > 1 ? 10 : 13} fontWeight={zero ? 700 : 600} className={cls} style={{ fontVariantNumeric: "tabular-nums" }}>
+                  <text x={x} y={y + 26} textAnchor="middle" fontSize={fs(sc.scale > 1 ? 10 : 13)} fontWeight={zero ? 700 : 600} className={cls} style={{ fontVariantNumeric: "tabular-nums" }}>
                     {signed(v * sc.scale)}
                   </text>
                 ))}
@@ -295,7 +296,7 @@ export default function M1IntOppositeScene({ params, onState }: WidgetProps<M1In
           );
         })}
         {sc.unit && (
-          <text x={vert ? A.x! - 16 : A.x1! + 10} y={vert ? A.y0! - 18 : A.y! + 44} textAnchor="end" fontSize={11} className="fill-ink-faint">
+          <text x={vert ? A.x! - 16 : A.x1! + 10} y={vert ? Math.max(A.y0! - 18, fs(12)) : A.y! + 44} textAnchor="end" fontSize={fs(12)} className="fill-ink-faint">
             단위: {sc.unit}
           </text>
         )}
@@ -347,7 +348,7 @@ export default function M1IntOppositeScene({ params, onState }: WidgetProps<M1In
             x={vert ? px + 18 : px}
             y={vert ? py + 5 : py - 16}
             textAnchor={vert ? "start" : "middle"}
-            fontSize={15}
+            fontSize={fs(15)}
             fontWeight={700}
             className={`${value > 0 ? "fill-strand-number" : value < 0 ? "fill-strand-function" : "fill-ink"} stroke-surface`}
             strokeWidth={3}

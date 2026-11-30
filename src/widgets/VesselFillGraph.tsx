@@ -6,6 +6,7 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
+import { useSvgFit } from "@/widgets/M1SvgFit";
 import {
   FunctionPlot,
   PlaybackControls,
@@ -213,6 +214,7 @@ export default function VesselFillGraph({ params, onState }: WidgetProps<Params,
 function VesselView({ id, h }: { id: VesselId; h: number }) {
   const W = 160;
   const VH = 220;
+  const { ref: svgRef, fs } = useSvgFit(W);
   const cx = W / 2;
   const top = 14;
   const bot = 206;
@@ -239,12 +241,25 @@ function VesselView({ id, h }: { id: VesselId; h: number }) {
     const hh = (h * i) / steps;
     water.push(`${cx + r(Math.min(hh, H - 1e-6)) * k},${yOf(hh)}`);
   }
+  // 좁은 화면에서 글자를 키우면 이름이 그릇 바닥에 닿거나 옆이 잘린다: 그때만 아래를 늘리고, 긴 이름은 폭에 맞춘다
+  const name = PROFILE[id].name;
+  const fsz = fs(11);
+  const grown = fsz > 11;
+  const vh = grown ? Math.max(VH, bot + fsz + 10) : VH;
+  const nameWidth = [...name].reduce((w, ch) => w + (ch === " " ? 0.3 : 1), 0) * fsz;
   return (
-    <svg viewBox={`0 0 ${W} ${VH}`} className="mx-auto block h-auto w-full max-w-48" role="img" aria-label={`${PROFILE[id].name}에 물이 ${fmtNum(h, { digits: 1 })} cm 차 있어요`}>
+    <svg ref={svgRef} viewBox={`0 0 ${W} ${vh}`} className="mx-auto block h-auto w-full max-w-48" role="img" aria-label={`${PROFILE[id].name}에 물이 ${fmtNum(h, { digits: 1 })} cm 차 있어요`}>
       {h > 0.01 && <path d={`M${water.join(" L")} Z`} className="fill-strand-function-soft stroke-strand-function" strokeWidth={1.5} />}
       <path d={outline} className="stroke-ink-soft" strokeWidth={3} fill="none" strokeLinejoin="round" />
-      <text x={cx} y={VH - 1} textAnchor="middle" fontSize={11} className="fill-ink-faint">
-        {PROFILE[id].name}
+      <text
+        x={cx}
+        y={grown ? vh - 4 : VH - 1}
+        textAnchor="middle"
+        fontSize={fsz}
+        className="fill-ink-faint"
+        {...(grown && nameWidth > W - 6 ? { textLength: W - 6, lengthAdjust: "spacingAndGlyphs" as const } : {})}
+      >
+        {name}
       </text>
     </svg>
   );

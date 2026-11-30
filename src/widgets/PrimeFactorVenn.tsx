@@ -6,7 +6,8 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { KitButton, Readout, Stepper, Tex, WidgetFrame, gcd as gcdOf, isLocked, useReportState, withDefaults } from "@/widgets/kit";
+import { useSvgFit } from "@/widgets/M1SvgFit";
+import { KitButton, Readout, Stepper, Tex, WidgetFrame, gcd as gcdOf, isLocked, josa, useReportState, withDefaults } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "소인수 벤 다이어그램",
@@ -17,7 +18,7 @@ export const meta: WidgetMeta = {
 
 /**
  * params
- * - A, B: 두 수. 기본 12, 18
+ * - A, B: 왼쪽·오른쪽 수. 기본 12, 18 (화면에는 이름 대신 수 자체를 보여 준다)
  * - max: 바꿀 수 있는 최댓값. 기본 200
  * - lock: true | ["A","B"]
  */
@@ -101,6 +102,7 @@ export default function PrimeFactorVenn({ params, onState }: WidgetProps<PrimeFa
   const up = prod(left) * mp * prod(right);
 
   useReportState(onState, { A, B, middle, middleProduct: mp, unionProduct: up, complete, gcd: g, lcm: l });
+  const { ref: svgRef, fs } = useSvgFit(W);
 
   const tapSide = (side: "L" | "R", p: number) => {
     const other = side === "L" ? fb : fa;
@@ -108,7 +110,7 @@ export default function PrimeFactorVenn({ params, onState }: WidgetProps<PrimeFa
       setMerged({ ...merged, [p]: mOf(p) + 1 });
       setMsg(null);
     } else {
-      const name = side === "L" ? `B(${B})` : `A(${A})`;
+      const name = side === "L" ? `오른쪽 수 ${B}` : `왼쪽 수 ${A}`;
       setMsg(`${name}에는 짝지을 ${ga(p)} 더 없어요. 이 소인수는 한쪽에만 있는 소인수예요.`);
     }
   };
@@ -151,7 +153,7 @@ export default function PrimeFactorVenn({ params, onState }: WidgetProps<PrimeFa
         <circle cx={x} cy={y} r={22} className="fill-transparent" />
         <circle cx={x} cy={y} r={21.5} className="ring fill-none stroke-brand opacity-0" strokeWidth={3} />
         <circle cx={x} cy={y} r={18} className={cls} strokeWidth={2} />
-        <text x={x} y={y + 6} textAnchor="middle" fontSize={17} fontWeight={700} className="fill-ink" pointerEvents="none">
+        <text x={x} y={y + 6} textAnchor="middle" fontSize={fs(17)} fontWeight={700} className="fill-ink" pointerEvents="none">
           {p}
         </text>
       </g>
@@ -189,8 +191,8 @@ export default function PrimeFactorVenn({ params, onState }: WidgetProps<PrimeFa
             </p>
           )}
           <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
-            {!isLocked(P.lock, "A") && <Stepper label="A" value={A} onChange={changeA} min={2} max={hi} tone="algebra" />}
-            {!isLocked(P.lock, "B") && <Stepper label="B" value={B} onChange={changeB} min={2} max={hi} tone="function" />}
+            {!isLocked(P.lock, "A") && <Stepper label="왼쪽 수" value={A} onChange={changeA} min={2} max={hi} tone="algebra" />}
+            {!isLocked(P.lock, "B") && <Stepper label="오른쪽 수" value={B} onChange={changeB} min={2} max={hi} tone="function" />}
             <KitButton variant="ghost" onClick={reset} disabled={!middle.length}>
               짝 풀기
             </KitButton>
@@ -198,24 +200,24 @@ export default function PrimeFactorVenn({ params, onState }: WidgetProps<PrimeFa
         </div>
       }
     >
-      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 560 }} aria-label={`A = ${A}, B = ${B}의 소인수 벤 다이어그램`}>
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 560 }} aria-label={`${josa(A, "과/와")} ${B}의 소인수 벤 다이어그램`}>
         <ellipse cx={145} cy={140} rx={130} ry={112} className="fill-strand-algebra-soft stroke-strand-algebra" strokeWidth={2} fillOpacity={0.55} />
         <ellipse cx={255} cy={140} rx={130} ry={112} className="fill-strand-function-soft stroke-strand-function" strokeWidth={2} fillOpacity={0.55} />
-        <text x={8} y={20} fontSize={16} fontWeight={700} className="fill-strand-algebra">
-          A = {A}
+        <text x={8} y={20} fontSize={fs(18)} fontWeight={700} className="fill-strand-algebra" style={{ fontVariantNumeric: "tabular-nums" }}>
+          {A}
         </text>
-        <text x={W - 8} y={20} textAnchor="end" fontSize={16} fontWeight={700} className="fill-strand-function">
-          B = {B}
+        <text x={W - 8} y={20} textAnchor="end" fontSize={fs(18)} fontWeight={700} className="fill-strand-function" style={{ fontVariantNumeric: "tabular-nums" }}>
+          {B}
         </text>
-        <text x={200} y={18} textAnchor="middle" fontSize={13} className="fill-ink-soft">
+        <text x={200} y={18} textAnchor="middle" fontSize={fs(13)} className="fill-ink-soft">
           둘 다 가진 것
         </text>
-        {left.map((p, i) => bead(`L${i}`, p, slots(COLS.L, left.length)[i], () => tapSide("L", p), "A 쪽", "fill-surface stroke-strand-algebra"))}
+        {left.map((p, i) => bead(`L${i}`, p, slots(COLS.L, left.length)[i], () => tapSide("L", p), `왼쪽 원(${A})`, "fill-surface stroke-strand-algebra"))}
         {middle.map((p, i) => bead(`M${i}`, p, slots(COLS.M, middle.length)[i], () => tapMiddle(p), "가운데", "fill-gold-soft stroke-gold"))}
-        {right.map((p, i) => bead(`R${i}`, p, slots(COLS.R, right.length)[i], () => tapSide("R", p), "B 쪽", "fill-surface stroke-strand-function"))}
+        {right.map((p, i) => bead(`R${i}`, p, slots(COLS.R, right.length)[i], () => tapSide("R", p), `오른쪽 원(${B})`, "fill-surface stroke-strand-function"))}
       </svg>
       <p className="px-2 pb-1 text-center text-xs text-ink-faint">
-        <Tex>{`A = ${texSplit(middle, left)},\\quad B = ${texSplit(middle, right)}`}</Tex>
+        <Tex>{`${A} = ${texSplit(middle, left)},\\quad ${B} = ${texSplit(middle, right)}`}</Tex>
         {middle.length > 0 && <span className="ml-2">(밑줄: 가운데 구슬)</span>}
       </p>
     </WidgetFrame>

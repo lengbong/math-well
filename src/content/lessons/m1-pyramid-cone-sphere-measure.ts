@@ -63,12 +63,12 @@ const lesson: Lesson = {
     },
     {
       id: "cone-surface",
-      title: "원뿔의 겉넓이: 옆면은 부채꼴",
+      title: "원뿔의 옆면을 펼치면 부채꼴",
       blocks: [
         {
           type: "widget",
           widget: "ConeNetSector",
-          params: { r: 2, l: 6 },
+          params: { r: 2, l: 6, show: ["angle"] },
           caption: "고깔모자를 펼치듯 '펼치기'를 끝까지 끌어 보세요. 초록 옆면은 어떤 도형이 되나요? 파란 호는 어디에 붙어 있었나요?",
         },
         {
@@ -76,13 +76,48 @@ const lesson: Lesson = {
           md: `원뿔의 옆면을 펼치면 **부채꼴**(피자 조각 모양)이 돼요. 꼭짓점에서 밑면 둘레까지 옆면을 따라 그은 선분을 **모선**이라 하고, 그 길이를 $l$이라고 해요.
 
 - 부채꼴의 **반지름**은 모선의 길이 $l$이에요.
-- 부채꼴의 **파란 호**는 원뿔일 때 주황 밑면을 한 바퀴 둘렀어요. 그러니 호의 길이는 밑면의 둘레 $2\\pi r$이에요.
-
-부채꼴의 넓이는 $\\frac{1}{2} \\times (\\text{반지름}) \\times (\\text{호의 길이})$였죠. 여기에 넣으면 옆넓이가 나와요. 겉넓이는 여기에 주황 밑면 $\\pi r^2$ 한 장을 더해요.`,
+- 부채꼴의 **파란 호**는 원뿔일 때 주황 밑면을 한 바퀴 둘렀어요. 그러니 호의 길이는 밑면의 둘레 $2\\pi r$이에요.`,
+        },
+        {
+          type: "check",
+          question: {
+            kind: "numeric",
+            prompt: "밑면의 반지름이 3 cm, 모선의 길이가 8 cm인 원뿔의 옆면을 펼쳤어요. 이 부채꼴의 **호의 길이**는 $\\square\\pi\\,\\text{cm}$예요. □에 알맞은 수를 쓰세요.",
+            answer: 6,
+            unit: "π",
+            hints: ["부채꼴의 호는 원뿔일 때 어디에 붙어 있었나요?", "밑면의 둘레는 $2\\pi \\times 3$이에요."],
+            explain: "부채꼴의 호는 밑면을 한 바퀴 둘렀으니 길이가 밑면의 둘레와 같아요. $2\\pi \\times 3 = 6\\pi\\,(\\text{cm})$예요. 모선의 길이 8 cm는 부채꼴의 반지름이에요.",
+          },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          md: "원뿔의 옆면을 펼친 부채꼴: **반지름 = 모선의 길이** $l$, **호의 길이 = 밑면의 둘레** $2\\pi r$.",
+        },
+      ],
+    },
+    {
+      id: "cone-area",
+      title: "원뿔의 겉넓이",
+      blocks: [
+        {
+          type: "widget",
+          widget: "ConeNetSector",
+          params: { r: 2, l: 6, unfold: 1, show: ["lateral", "surface"] },
+          caption: "밑면의 반지름과 모선의 길이를 바꿔 보세요. 옆넓이는 두 길이와 어떤 관계인가요?",
+        },
+        {
+          type: "text",
+          md: "부채꼴의 넓이는 $\\frac{1}{2} \\times (\\text{반지름}) \\times (\\text{호의 길이})$였죠. 반지름에 모선의 길이 $l$, 호의 길이에 $2\\pi r$을 넣으면 초록 옆면의 넓이, 곧 **옆넓이**가 나와요.",
         },
         { type: "math", tex: "(\\text{옆넓이}) = \\frac{1}{2} \\times l \\times 2\\pi r = \\pi r l" },
         {
+          type: "text",
+          md: "겉넓이는 여기에 주황 밑면 $\\pi r^2$ 한 장을 더해요.",
+        },
+        {
           type: "check",
+          key: "cone-surface.3",
           question: {
             kind: "numeric",
             prompt: "밑면의 반지름이 3 cm, 모선의 길이가 8 cm인 원뿔의 겉넓이는 $\\square\\pi\\,\\text{cm}^2$예요. □에 알맞은 수를 쓰세요.",

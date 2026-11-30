@@ -120,8 +120,8 @@ export default function M1IntFlipChain({ params, onState }: WidgetProps<M1IntFli
         ) : undefined
       }
     >
-      <ol className="flex flex-wrap items-stretch justify-center gap-2 py-2" aria-label="곱하는 수 카드와 방향">
-        <li className="flex min-w-0 flex-col items-center justify-end gap-1 px-1">
+      <ol className="flex flex-wrap items-stretch justify-center gap-x-1 gap-y-2 py-2 sm:gap-2" aria-label="곱하는 수 카드와 방향">
+        <li className="flex min-w-0 flex-col items-center justify-end gap-1 sm:px-1">
           <span className="text-xs text-ink-faint">출발</span>
           <Arrow d={1} />
         </li>
@@ -141,7 +141,7 @@ export default function M1IntFlipChain({ params, onState }: WidgetProps<M1IntFli
               </div>
               {!locked ? (
                 <KitButton onClick={() => flip(idx)} aria-label={`${i + 1}번째 수의 부호 바꾸기`}>
-                  ± 부호
+                  ±<span className="hidden sm:inline">&nbsp;부호</span>
                 </KitButton>
               ) : (
                 <span className="h-11" aria-hidden="true" />

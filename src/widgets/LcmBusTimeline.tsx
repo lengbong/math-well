@@ -5,6 +5,7 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
+import { useSvgFit } from "@/widgets/M1SvgFit";
 import { Readout, Stepper, WidgetFrame, isLocked, useReportState, withDefaults } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -50,6 +51,7 @@ export default function LcmBusTimeline({ params, onState }: WidgetProps<LcmBusTi
   const together: number[] = [];
   for (let t = lcm; t <= span; t += lcm) together.push(t);
   useReportState(onState, { a, b, together, lcm });
+  const { ref: svgRef, fs } = useSvgFit(VW);
 
   const x = (t: number) => L + ((R - L) * t) / span;
   const YA = 34;
@@ -85,15 +87,15 @@ export default function LcmBusTimeline({ params, onState }: WidgetProps<LcmBusTi
         </>
       }
     >
-      <svg viewBox={`0 0 ${VW} 150`} className="mx-auto block h-auto w-full" style={{ maxWidth: 600 }} role="img" aria-label={`가 버스 ${a}분마다, 나 버스 ${b}분마다. 함께 출발하는 시각 ${[0, ...together].join(", ")}분`}>
+      <svg ref={svgRef} viewBox={`0 0 ${VW} 150`} className="mx-auto block h-auto w-full" style={{ maxWidth: 600 }} role="img" aria-label={`가 버스 ${a}분마다, 나 버스 ${b}분마다. 함께 출발하는 시각 ${[0, ...together].join(", ")}분`}>
         {/* 함께 출발하는 시각: 세로 띠 */}
         {[0, ...together].map((t) => (
           <rect key={`t${t}`} x={x(t) - 7} y={14} width={14} height={YAX - 14} rx={7} className="fill-gold-soft" />
         ))}
-        <text x={L - 4} y={YA - 14} fontSize={12} fontWeight={600} className="fill-strand-algebra">
+        <text x={L - 4} y={YA - 14} fontSize={fs(12)} fontWeight={600} className="fill-strand-algebra">
           가 버스
         </text>
-        <text x={L - 4} y={YB - 14} fontSize={12} fontWeight={600} className="fill-strand-function">
+        <text x={L - 4} y={YB - 14} fontSize={fs(12)} fontWeight={600} className="fill-strand-function">
           나 버스
         </text>
         <path d={`M${L} ${YA}H${R}`} className="stroke-line" strokeWidth={1.5} />
@@ -110,14 +112,14 @@ export default function LcmBusTimeline({ params, onState }: WidgetProps<LcmBusTi
           <g key={`x${t}`}>
             <path d={`M${x(t)} ${YAX - 4}V${YAX + 4}`} className="stroke-ink-soft" strokeWidth={1.2} />
             {!together.some((c) => Math.abs(x(c) - x(t)) < 20) && (
-              <text x={x(t)} y={YAX + 18} textAnchor="middle" fontSize={11} className="fill-ink-faint">
+              <text x={x(t)} y={YAX + 18} textAnchor="middle" fontSize={fs(11)} className="fill-ink-faint">
                 {t}
               </text>
             )}
           </g>
         ))}
         {together.map((t) => (
-          <text key={`l${t}`} x={x(t)} y={YAX + 18} textAnchor="middle" fontSize={12} fontWeight={700} className="fill-gold">
+          <text key={`l${t}`} x={x(t)} y={YAX + 18} textAnchor="middle" fontSize={fs(12)} fontWeight={700} className="fill-gold">
             {t}
           </text>
         ))}

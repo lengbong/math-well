@@ -5,6 +5,7 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
+import { useSvgFit } from "@/widgets/M1SvgFit";
 import { Readout, Slider, WidgetFrame, isLocked, useReportState, withDefaults } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -55,6 +56,7 @@ export default function GcdSquareTiler({ params, onState }: WidgetProps<GcdSquar
   const ny = Math.floor(H / s);
   useReportState(onState, { W, H, s, fits, tiles: fits ? nx * ny : 0, found });
 
+  const { ref: svgRef, fs } = useSvgFit(VW);
   const k = (VW - 40) / W; // cm → px
   const ox = 20;
   const oy = 12;
@@ -87,7 +89,7 @@ export default function GcdSquareTiler({ params, onState }: WidgetProps<GcdSquar
       }
       controls={!isLocked(p.lock, "s") && <Slider label="타일 한 변" value={s} onChange={setS} min={1} max={sMax} step={1} unit="cm" marks tone="number" />}
     >
-      <svg viewBox={`0 0 ${VW} ${VH}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 520 }} role="img" aria-label={`가로 ${W}cm, 세로 ${H}cm 바닥에 한 변 ${s}cm 타일 ${fits ? "딱 맞게" : "빈틈 있게"} 깔기`}>
+      <svg ref={svgRef} viewBox={`0 0 ${VW} ${VH}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 520 }} role="img" aria-label={`가로 ${W}cm, 세로 ${H}cm 바닥에 한 변 ${s}cm 타일 ${fits ? "딱 맞게" : "빈틈 있게"} 깔기`}>
         {/* 바닥(남는 곳이 보이도록 빈틈 색) */}
         <rect x={ox} y={oy} width={W * k} height={H * k} className={fits ? "fill-surface" : "fill-bad-soft"} />
         {Array.from({ length: nx * ny }, (_, i) => (
@@ -103,10 +105,10 @@ export default function GcdSquareTiler({ params, onState }: WidgetProps<GcdSquar
           />
         ))}
         <rect x={ox} y={oy} width={W * k} height={H * k} className="fill-none stroke-ink" strokeWidth={2} />
-        <text x={ox + (W * k) / 2} y={oy + H * k + 20} textAnchor="middle" fontSize={13} className="fill-ink-soft">
+        <text x={ox + (W * k) / 2} y={oy + H * k + 20} textAnchor="middle" fontSize={fs(13)} className="fill-ink-soft">
           가로 {W}cm
         </text>
-        <text x={ox - 6} y={oy + (H * k) / 2} textAnchor="middle" fontSize={13} className="fill-ink-soft" transform={`rotate(-90 ${ox - 6} ${oy + (H * k) / 2})`}>
+        <text x={ox - 6} y={oy + (H * k) / 2} textAnchor="middle" fontSize={fs(13)} className="fill-ink-soft" transform={`rotate(-90 ${ox - 6} ${oy + (H * k) / 2})`}>
           세로 {H}cm
         </text>
       </svg>

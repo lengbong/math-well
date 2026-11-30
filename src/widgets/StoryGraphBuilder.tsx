@@ -6,6 +6,7 @@
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
+import { useSvgFit } from "@/widgets/M1SvgFit";
 import {
   KitButton,
   PlaybackControls,
@@ -328,13 +329,14 @@ function SceneView({ scene, value, yMax, rate }: { scene: SceneId; value: number
 function WalkScene({ value, yMax, rate }: { value: number; yMax: number; rate: number | null }) {
   const W = 420;
   const H = 100;
+  const { ref: svgRef, fs } = useSvgFit(W);
   const x0 = 46;
   const x1 = 360;
   const road = 74;
   const px = x0 + ((x1 - x0) * value) / yMax;
   const dir = rate == null || rate === 0 ? 0 : rate > 0 ? 1 : -1;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[480px]" role="img" aria-label={`집에서 ${fmtNum(value * 100)} m 떨어진 곳에 있어요`}>
+    <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[480px]" role="img" aria-label={`집에서 ${fmtNum(value * 100)} m 떨어진 곳에 있어요`}>
       <rect x={x0} y={road - 3} width={x1 - x0} height={6} rx={3} className="fill-sunken" />
       {Array.from({ length: yMax + 1 }, (_, i) => {
         const x = x0 + ((x1 - x0) * i) / yMax;
@@ -342,7 +344,7 @@ function WalkScene({ value, yMax, rate }: { value: number; yMax: number; rate: n
           <g key={i}>
             <path d={`M${x} ${road + 4}v6`} className="stroke-ink-faint" strokeWidth={1} />
             {(yMax <= 8 || i % 2 === 0) && (
-              <text x={x} y={road + 22} textAnchor="middle" fontSize={12} className="fill-ink-faint" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <text x={x} y={road + 22} textAnchor="middle" fontSize={fs(12)} className="fill-ink-faint" style={{ fontVariantNumeric: "tabular-nums" }}>
                 {i * 100}
               </text>
             )}
@@ -354,7 +356,7 @@ function WalkScene({ value, yMax, rate }: { value: number; yMax: number; rate: n
         <path d="M2 16 L16 3 L30 16 V32 H2 Z" className="fill-gold-soft stroke-gold" strokeWidth={2} strokeLinejoin="round" />
         <rect x={12} y={21} width={8} height={11} className="fill-gold" />
       </g>
-      <text x={x0 - 18} y={road + 22} textAnchor="middle" fontSize={12} fontWeight={700} className="fill-ink-soft">
+      <text x={x0 - 18} y={road + 22} textAnchor="middle" fontSize={fs(12)} fontWeight={700} className="fill-ink-soft">
         집
       </text>
       {/* 공원(나무) */}
@@ -362,7 +364,7 @@ function WalkScene({ value, yMax, rate }: { value: number; yMax: number; rate: n
         <rect x={10} y={22} width={5} height={16} className="fill-gold" />
         <circle cx={12.5} cy={16} r={13} className="fill-strand-geometry-soft stroke-strand-geometry" strokeWidth={2} />
       </g>
-      <text x={x1 + 18} y={road - 46} textAnchor="middle" fontSize={12} fontWeight={700} className="fill-ink-soft">
+      <text x={x1 + 18} y={road - 46} textAnchor="middle" fontSize={fs(12)} fontWeight={700} className="fill-ink-soft">
         공원
       </text>
       {/* 사람 */}
@@ -380,7 +382,7 @@ function WalkScene({ value, yMax, rate }: { value: number; yMax: number; rate: n
           />
         )}
         {rate === 0 && (
-          <text x={14} y={-38} fontSize={12} className="fill-ink-soft">
+          <text x={14} y={-38} fontSize={fs(12)} className="fill-ink-soft">
             쉬는 중
           </text>
         )}
@@ -392,6 +394,7 @@ function WalkScene({ value, yMax, rate }: { value: number; yMax: number; rate: n
 function TankScene({ value, yMax, rate }: { value: number; yMax: number; rate: number | null }) {
   const W = 420;
   const H = 150;
+  const { ref: svgRef, fs } = useSvgFit(W);
   const tx = 140;
   const tw = 130;
   const top = 34;
@@ -399,16 +402,19 @@ function TankScene({ value, yMax, rate }: { value: number; yMax: number; rate: n
   const level = bot - ((bot - top) * value) / yMax;
   const inflow = rate != null && rate > 0 ? rate : 0;
   const outflow = rate != null && rate < 0 ? -rate : 0;
+  // 좁은 화면에서 글자를 키우면 눈금 숫자가 위아래로 붙는다: 그때만 한 칸 건너 적는다(넓은 화면은 그대로)
+  const grown = fs(12) > 12;
+  const dense = grown && (bot - top) / yMax < fs(12) * 1.15;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[480px]" role="img" aria-label={`물통에 물이 ${fmtNum(value)} L 들어 있어요`}>
+    <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[480px]" role="img" aria-label={`물통에 물이 ${fmtNum(value)} L 들어 있어요`}>
       {/* 눈금 */}
       {Array.from({ length: yMax + 1 }, (_, i) => {
         const y = bot - ((bot - top) * i) / yMax;
         return (
           <g key={i}>
             <path d={`M${tx - 8} ${y}h8`} className="stroke-ink-faint" strokeWidth={1} />
-            {(yMax <= 8 || i % 2 === 0) && (
-              <text x={tx - 12} y={y + 4} textAnchor="end" fontSize={12} className="fill-ink-faint" style={{ fontVariantNumeric: "tabular-nums" }}>
+            {((yMax <= 8 && !dense) || i % 2 === 0) && (
+              <text x={tx - 12} y={y + 4} textAnchor="end" fontSize={fs(12)} className="fill-ink-faint" style={{ fontVariantNumeric: "tabular-nums" }}>
                 {`${i} L`}
               </text>
             )}
@@ -427,14 +433,15 @@ function TankScene({ value, yMax, rate }: { value: number; yMax: number; rate: n
       {/* 빼는 마개 */}
       <path d={`M${tx + tw} ${bot - 8} h26`} className="stroke-ink-soft" strokeWidth={8} strokeLinecap="round" />
       {outflow > 0 && value > 0 && <path d={`M${tx + tw + 30} ${bot - 6} q8 6 8 14`} className="stroke-strand-function" strokeWidth={outflow * 3} fill="none" strokeLinecap="round" opacity={0.8} />}
-      <text x={tx + tw / 2} y={Math.min(bot - 8, level + 18)} textAnchor="middle" fontSize={13} fontWeight={700} className="fill-strand-function" style={{ fontVariantNumeric: "tabular-nums" }}>
+      <text x={tx + tw / 2} y={Math.min(bot - 8, level + 18)} textAnchor="middle" fontSize={fs(13)} fontWeight={700} className="fill-strand-function" style={{ fontVariantNumeric: "tabular-nums" }}>
         {`${fmtNum(value)} L`}
       </text>
-      <text x={10} y={44} fontSize={12} className="fill-ink-faint">
+      {/* 글자를 키운 좁은 화면에서는 눈금 숫자와 붙지 않게 물통 오른쪽 위에 적는다 */}
+      <text x={grown ? tx + tw + 12 : 10} y={grown ? 22 : 44} fontSize={fs(12)} className="fill-ink-faint">
         {inflow === 2 ? "수도: 세게" : inflow === 1 ? "수도: 약하게" : "수도: 잠금"}
       </text>
       {outflow > 0 && (
-        <text x={tx + tw + 44} y={bot + 4} fontSize={12} className="fill-ink-faint">
+        <text x={tx + tw + 44} y={bot + 4} fontSize={fs(12)} className="fill-ink-faint">
           빼는 중
         </text>
       )}

@@ -74,7 +74,7 @@ export default function PrimeTileRectangles({ params, onState }: WidgetProps<Pri
           <Readout label={`${n}의 약수`}>
             {divs.join(", ")} ({divs.length}개)
           </Readout>
-          <Readout tone={kind === "prime" ? "good" : kind === "composite" ? "function" : "faint"} emphasis>
+          <Readout tone={kind === "prime" ? "good" : kind === "composite" ? "number" : "faint"} emphasis>
             {kind === "prime" ? "소수" : kind === "composite" ? "합성수" : "1: 소수도 합성수도 아니에요"}
           </Readout>
         </>

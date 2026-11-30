@@ -147,7 +147,9 @@ export default function M1AlgClearFractions({ params, onState }: WidgetProps<Par
       readout={
         <>
           <Readout tone="algebra">
-            <Tex>{`${sideTex(eq.L, k)} = ${sideTex(eq.R, k)}`}</Tex>
+            <span className="inline-block py-1 text-base">
+              <Tex>{`\\displaystyle ${sideTex(eq.L, k)} = ${sideTex(eq.R, k)}`}</Tex>
+            </span>
           </Readout>
           <Readout tone={allInteger ? "good" : "bad"} emphasis>
             {k === 1 ? "아직 아무것도 곱하지 않았어요" : allInteger ? "모든 항이 정수가 됐어요" : `아직 ${leftWord}가 남은 항: ${leftCount}개`}
@@ -223,9 +225,9 @@ function Side({ terms, k, name }: { terms: Term[]; k: number; name: string }) {
               × {k}
             </span>
             <span
-              className={`min-w-9 rounded-lg border-2 bg-surface px-1 text-center text-base font-semibold ${r.int ? "border-good text-good" : "border-dashed border-bad text-bad"}`}
+              className={`min-w-9 rounded-lg border-2 bg-surface px-1.5 py-1 text-center text-base leading-none font-semibold ${r.int ? "border-good text-good" : "border-dashed border-bad text-bad"}`}
             >
-              <Tex>{`${rs}${r.tex}`}</Tex>
+              <Tex>{`\\displaystyle ${rs}${r.tex}`}</Tex>
             </span>
           </div>
         );

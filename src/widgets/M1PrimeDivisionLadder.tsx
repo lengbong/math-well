@@ -1,7 +1,7 @@
 "use client";
 /**
  * 나눗셈 사다리로 소인수분해: 지금 몫을 나누어떨어지게 하는 소수를 골라 한 칸씩 내려간다.
- * 나눈 소수(왼쪽 금색 동그라미)와 마지막 몫(아래 금색 동그라미)이 소인수분해 나무의 잎과 같다.
+ * 나눈 소수(왼쪽 주황 동그라미)와 마지막 몫(아래 주황 동그라미)이 소인수분해 나무의 잎과 같다.
  * 나무를 "늘 가장 작은 소수 × 나머지"로 쪼갠 것을 세로로 적은 것이다.
  */
 import { useState } from "react";
@@ -148,7 +148,7 @@ export default function M1PrimeDivisionLadder({ params, onState }: WidgetProps<M
                 </>
               ) : (
                 <>
-                  몫 <b className="text-ink">{josa(q, "이/가")}</b> 소수가 되어 끝났어요. 왼쪽 금색 소수와 맨 아래 금색 몫을 모두 곱하면 {josa(n, "이/가")} 돼요.
+                  몫 <b className="text-ink">{josa(q, "이/가")}</b> 소수가 되어 끝났어요. 왼쪽 주황 소수와 맨 아래 주황 몫을 모두 곱하면 {josa(n, "이/가")} 돼요.
                 </>
               )}
             </p>
