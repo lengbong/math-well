@@ -182,7 +182,7 @@ function Pole({ p, onState }: { p: P; onState?: (s: H3SpacePoleFloorState) => vo
           return (
             <>
               <Poly pr={pr} pts={floor} cls="fill-strand-geometry-soft" op={0.7} stroke="stroke-strand-geometry" w={1.2} />
-              <Txt pr={pr} p={[R, R, 0]} dx={-14} dy={-10} cls="fill-strand-geometry" size={12}>
+              <Txt pr={pr} p={[R * 0.78, -R * 0.78, 0]} cls="fill-strand-geometry" size={12}>
                 바닥 α
               </Txt>
               <Seg pr={pr} a={r1} b={r2} cls="stroke-bad" w={2.5} />

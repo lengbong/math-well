@@ -1,6 +1,6 @@
 /**
  * 정사영(고3 기하, 공간도형).
- * 레슨 내내 쓰는 그림: 한낮의 그림자. 빛이 바닥에 수직으로 내리쬘 때(금색 점선) 생기는
+ * 레슨 내내 쓰는 그림: 한낮의 그림자. 빛이 바닥에 수직으로 내리쬘 때(주황 점선) 생기는
  * 그림자(회색)가 정사영이다. 분홍 막대의 그림자 길이 = 막대 × cos θ,
  * 파랑 판의 그림자 넓이 = 판 × cos θ(경첩 방향은 그대로, 경첩에 수직인 방향만 cos θ배).
  * 위젯: H3SpaceShadow(segment / plate), H3SpaceCubeLines(정육면체 속 단면)
@@ -30,7 +30,7 @@ const lesson: Lesson = {
           type: "widget",
           widget: "H3SpaceShadow",
           params: { mode: "segment", theta: 40, cos: false },
-          caption: "B에서 금색 점선을 따라 수직으로 내려간 점이 B′이에요. 막대 위의 다른 점들도 이렇게 내려가면 어디에 모일까요?",
+          caption: "B에서 주황 점선을 따라 수직으로 내려간 점이 B′이에요. 막대 위의 다른 점들도 이렇게 내려가면 어디에 모일까요?",
         },
         {
           type: "text",
@@ -68,7 +68,7 @@ const lesson: Lesson = {
         },
         {
           type: "text",
-          md: `분홍 막대 AB, 회색 그림자 AB′, 금색 점선 BB′은 B′에서 직각인 **직각삼각형**을 만들어요. A에서의 각이 $\\theta$이니, 중3에서 배운 삼각비로
+          md: `분홍 막대 AB, 회색 그림자 AB′, 주황 점선 BB′은 B′에서 직각인 **직각삼각형**을 만들어요. A에서의 각이 $\\theta$이니, 중3에서 배운 삼각비로
 
 $\\cos\\theta = \\dfrac{\\text{밑변}}{\\text{빗변}} = \\dfrac{AB'}{AB}$
 

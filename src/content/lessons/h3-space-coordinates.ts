@@ -108,7 +108,7 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "puzzle",
-            prompt: "$m$과 $n$을 바꿔, 선분 AB를 $m : n$으로 나누는 금색 점 P가 $(3, 2, 2)$가 되게 해 보세요.",
+            prompt: "$m$과 $n$을 바꿔, 선분 AB를 $m : n$으로 나누는 주황 점 P가 $(3, 2, 2)$가 되게 해 보세요.",
             widget: "H3SpaceCoordBox",
             params: { mode: "section", A: [1, 4, 0], B: [4, 1, 3], m: 1, n: 1, min: 0 },
             goal: (s) => {

@@ -2,11 +2,11 @@
 /**
  * 정적분과 급수(고3, 미적분II). "넓이 = 잘게 자른 막대 넓이의 합".
  * - 곡선 y = f(x) 아래, a ≤ x ≤ b를 n등분해 초록 막대를 세운다. 막대 폭 Δx = (b − a)/n(청록),
- *   높이는 막대 오른쪽 끝(또는 왼쪽 끝)의 함숫값 f(x_k)(금색).
- * - 막대가 곡선 위로 삐져나온 조각은 주황, 막대가 못 채운 부분은 파란 바탕(실제 넓이)으로 보인다.
- * - tower: 오른쪽 끝 막대가 왼쪽 끝 막대보다 더 가진 주황 조각들을 오른쪽에 한 줄로 쌓는다.
+ *   높이는 막대 오른쪽 끝(또는 왼쪽 끝)의 함숫값 f(x_k)(주황).
+ * - 막대가 곡선 위로 삐져나온 조각은 빨강, 막대가 못 채운 부분은 파란 바탕(실제 넓이)으로 보인다.
+ * - tower: 오른쪽 끝 막대가 왼쪽 끝 막대보다 더 가진 빨간 조각들을 오른쪽에 한 줄로 쌓는다.
  *   쌓은 기둥은 폭 Δx, 높이 f(b) − f(a)라서 두 합의 차이 = (f(b) − f(a))Δx → 0 이 눈에 보인다.
- * - 값 표시줄의 Σ 식은 금색 f(x_k)와 청록 Δx를 같은 색으로 칠해 그림과 잇는다.
+ * - 값 표시줄의 Σ 식은 주황 f(x_k)와 청록 Δx를 같은 색으로 칠해 그림과 잇는다.
  *
  * 다른 H3IntegUse 위젯이 함수 목록(INTEG_FNS)과 식 만들기 도우미를 가져다 쓴다.
  */
@@ -34,6 +34,7 @@ import {
   toFraction,
   tone,
   useReportState,
+  useStage,
   withDefaults,
 } from "@/widgets/kit";
 import type { Tone } from "@/widgets/kit";
@@ -112,7 +113,7 @@ export function ColorTex({ t, children }: { t: Tone; children: string }) {
   );
 }
 
-/** Σ f(x_k)Δx 를 금색 f(x_k), 청록 Δx로 칠한 식 */
+/** Σ f(x_k)Δx 를 주황 f(x_k), 청록 Δx로 칠한 식 */
 export function SigmaFormula({
   fn,
   a,
@@ -155,7 +156,7 @@ export function SigmaFormula({
   );
 }
 
-/** 막대 하나: 곡선 아래 부분(초록), 곡선 위로 삐져나온 조각(주황), 못 채운 곳(파랑), 테두리 */
+/** 막대 하나: 곡선 아래 부분(초록), 곡선 위로 삐져나온 조각(빨강), 못 채운 곳(파랑), 테두리 */
 export function BarPiece({ f, xl, xr, h, thin = false, gap = true }: { f: (x: number) => number; xl: number; xr: number; h: number; thin?: boolean; gap?: boolean }) {
   const under = (x: number) => Math.max(0, Math.min(f(x), h));
   return (
@@ -180,7 +181,7 @@ export function BarPiece({ f, xl, xr, h, thin = false, gap = true }: { f: (x: nu
  * - abStep: a·b 슬라이더 간격(기본 0.5) / abRange: [min, max](기본 [0, 3])
  * - showExact: 실제 넓이(정적분 값)와 차이를 보여 준다. 기본 true
  * - showSigma: Σ 식을 보여 준다. 기본 true
- * - showGap: 삐져나온 조각을 주황으로. 기본 true
+ * - showGap: 삐져나온 조각을 빨강으로. 기본 true
  * - tower: 오른쪽 끝 합 − 왼쪽 끝 합의 조각을 오른쪽에 쌓는다. 기본 false
  * - view: [xMin, xMax, yMin, yMax]. 기본은 구간에 맞춰 자동
  *
@@ -295,7 +296,7 @@ export default function H3IntegUseStripSum({ params, onState }: WidgetProps<Para
 
   return (
     <WidgetFrame
-      hint={p.tower ? "막대 개수를 늘리며 오른쪽에 쌓인 주황 기둥을 보세요" : "막대 개수 n을 바꿔 보세요"}
+      hint={p.tower ? "막대 개수를 늘리며 오른쪽에 쌓인 빨간 기둥을 보세요" : "막대 개수 n을 바꿔 보세요"}
       readout={
         <>
           <Readout label="막대 개수">
@@ -312,7 +313,7 @@ export default function H3IntegUseStripSum({ params, onState }: WidgetProps<Para
               <Readout label="왼쪽 끝 막대 합" tone="geometry">
                 {fmtNum(left, { digits: 4 })}
               </Readout>
-              <Readout label="차이(주황 기둥)" tone="bad" emphasis>
+              <Readout label="차이(빨간 기둥)" tone="bad" emphasis>
                 {fmtNum(right - left, { digits: 4 })}
               </Readout>
             </>
@@ -373,9 +374,9 @@ export default function H3IntegUseStripSum({ params, onState }: WidgetProps<Para
       >
         {/* 실제 넓이(곡선 아래 a ~ b): 옅은 파란 바탕 */}
         <FillBetween f={(x) => Math.max(f(x), 0)} from={a} to={b} tone="function" opacity={0.1} pxStep={1} />
-        {/* 막대: 곡선 아래 = 초록, 곡선 위로 삐져나온 조각 = 주황, 막대가 못 채운 곳 = 파랑 */}
+        {/* 막대: 곡선 아래 = 초록, 곡선 위로 삐져나온 조각 = 빨강, 막대가 못 채운 곳 = 파랑 */}
         {!p.tower && ks.map((k) => <BarPiece key={k} f={f} xl={xl(k)} xr={xr(k)} h={f(samp(k))} thin={thin} gap={p.showGap} />)}
-        {/* tower: 왼쪽 끝 막대(초록) + 오른쪽 끝 막대가 더 가진 조각(주황), 그 조각을 오른쪽에 쌓기 */}
+        {/* tower: 왼쪽 끝 막대(초록) + 오른쪽 끝 막대가 더 가진 조각(빨강), 그 조각을 오른쪽에 쌓기 */}
         {p.tower &&
           ks.map((k) => {
             const lo = f(xl(k));
@@ -397,16 +398,25 @@ export default function H3IntegUseStripSum({ params, onState }: WidgetProps<Para
           </>
         )}
         <FunctionPlot f={f} weight={2.75} />
-        {/* 막대 하나의 폭(청록)과 높이(금색) */}
+        {/* 막대 하나의 폭(청록)과 높이(주황) */}
         {mark && (
           <>
             <Segment from={[xl(km), (p.tower ? f(xr(km)) : f(samp(km)))]} to={[xr(km), (p.tower ? f(xr(km)) : f(samp(km)))]} tone="brand" weight={4} />
             <Label x={(xl(km) + xr(km)) / 2} y={(p.tower ? f(xr(km)) : f(samp(km)))} place="n" tone="brand" size={13} tex="\Delta x" />
             <Segment from={[p.tower ? xr(km) : samp(km), 0]} to={[p.tower ? xr(km) : samp(km), f(p.tower ? xr(km) : samp(km))]} tone="gold" weight={3.5} />
-            <Label x={p.tower ? xr(km) : samp(km)} y={f(p.tower ? xr(km) : samp(km)) / 2} place={rule === "left" && !p.tower ? "w" : "e"} tone="gold" size={13} tex={rule === "left" && !p.tower ? "f(x_{k-1})" : "f(x_k)"} />
+            {/* tower에서는 오른쪽에 쌓은 기둥까지의 틈이 좁으면(좁은 화면) 높이 이름이 기둥과 겹치므로 쓰지 않는다 */}
+            <IfRoom units={p.tower ? towerX - xr(km) : Infinity} px={52}>
+              <Label x={p.tower ? xr(km) : samp(km)} y={f(p.tower ? xr(km) : samp(km)) / 2} place={rule === "left" && !p.tower ? "w" : "e"} tone="gold" size={13} tex={rule === "left" && !p.tower ? "f(x_{k-1})" : "f(x_k)"} />
+            </IfRoom>
           </>
         )}
       </Stage>
     </WidgetFrame>
   );
+}
+
+/** 그 가로 길이(수학 단위)가 화면에서 px 이상일 때만 그린다 */
+function IfRoom({ units, px, children }: { units: number; px: number; children: ReactNode }) {
+  const s = useStage();
+  return units * s.unitX >= px ? <>{children}</> : null;
 }

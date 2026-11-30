@@ -2,10 +2,10 @@
 /**
  * 원에 접선 긋기(고3 미적분Ⅱ, 여러 가지 삼각함수).
  * 단위원 위의 점 P(cos θ, sin θ)에서 접선을 그으면 x축과 T, y축과 S에서 만난다.
- * OT = sec θ(금색), PT = tan θ(파랑), OS = csc θ(분홍), PS = cot θ(보라).
+ * OT = sec θ(주황), PT = tan θ(파랑), OS = csc θ(분홍), PS = cot θ(보라).
  * 직각삼각형 OPT(P가 직각)에서 1² + tan²θ = sec²θ, OPS에서 1² + cot²θ = csc²θ가 피타고라스 정리로 보인다.
  */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
 import {
   AngleMark,
@@ -23,6 +23,7 @@ import {
   clamp,
   fmtNum,
   useReportState,
+  useStage,
   withDefaults,
 } from "@/widgets/kit";
 
@@ -74,6 +75,10 @@ export default function H3FuncDerivTrigSegments({ params, onState }: WidgetProps
   const S: [number, number] = [0, csc];
   const showSec = view !== "csc";
   const showCsc = view !== "sec";
+  // 빗변 이름을 쓸 자리: 삼각형 안에서 가장 넓은 곳 가까이(직각의 발 쪽으로 조금 치우쳐)
+  const secX = sec * 0.62;
+  const cscY = csc * 0.5;
+  // T·S가 축 끝 가까이 가면 축 이름(x, y)과 붙으므로 그때만 이름표를 축 바깥쪽(아래·왼쪽)에 쓴다
   const max = Math.max(1.25, (1 / Math.sin((R[0] * Math.PI) / 180)) * 1.04, (1 / Math.cos((R[1] * Math.PI) / 180)) * 1.04);
 
   return (
@@ -150,15 +155,20 @@ export default function H3FuncDerivTrigSegments({ params, onState }: WidgetProps
             <Segment from={P} to={T} tone="function" weight={4} />
             <AngleMark vertex={P} a={O} b={T} radius={12} tone="soft" />
             <Point x={T[0]} y={0} tone="gold" radius={5} />
-            <Label x={T[0]} y={0} place="s" tone="gold" weight="bold">
+            <Label x={T[0]} y={0} place={sec > max - 0.4 ? "s" : "ne"} gap={sec > max - 0.4 ? 14 : undefined} tone="gold" weight="bold">
               T
             </Label>
-            <Label x={(c + sec) / 2} y={s / 2} place="ne" tone="function" weight="bold">
-              tan θ
-            </Label>
-            <Label x={sec * 0.62} y={0} place="n" tone="gold" weight="bold">
-              sec θ
-            </Label>
+            {/* 변이 짧거나 삼각형이 얇아 이름을 쓸 자리가 없으면 숨긴다(값 표시줄에 같은 색으로 있다) */}
+            <IfRoom units={tan} px={64}>
+              <Label x={(c + sec) / 2} y={s / 2} place="ne" tone="function" weight="bold">
+                tan θ
+              </Label>
+            </IfRoom>
+            <IfRoom units={Math.min(secX * tan, (sec - secX) / tan)} px={30}>
+              <Label x={secX} y={0} place="n" tone="gold" weight="bold">
+                sec θ
+              </Label>
+            </IfRoom>
           </>
         )}
         {showCsc && (
@@ -167,15 +177,19 @@ export default function H3FuncDerivTrigSegments({ params, onState }: WidgetProps
             <Segment from={P} to={S} tone="algebra" weight={4} />
             <AngleMark vertex={P} a={S} b={O} radius={12} tone="soft" />
             <Point x={0} y={S[1]} tone="data" radius={5} />
-            <Label x={0} y={S[1]} place="w" tone="data" weight="bold">
+            <Label x={0} y={S[1]} place={csc > max - 0.4 ? "w" : "ne"} tone="data" weight="bold">
               S
             </Label>
-            <Label x={c / 2} y={(s + csc) / 2} place="ne" tone="algebra" weight="bold">
-              cot θ
-            </Label>
-            <Label x={0} y={csc * 0.62} place="e" tone="data" weight="bold">
-              csc θ
-            </Label>
+            <IfRoom units={cot} px={64}>
+              <Label x={c / 2} y={(s + csc) / 2} place="ne" tone="algebra" weight="bold">
+                cot θ
+              </Label>
+            </IfRoom>
+            <IfRoom units={Math.min(cscY * cot, (csc - cscY) / cot)} px={58}>
+              <Label x={0} y={cscY} place="e" tone="data" weight="bold">
+                csc θ
+              </Label>
+            </IfRoom>
           </>
         )}
         <Point x={c} y={s} tone="ink" radius={5} />
@@ -185,4 +199,10 @@ export default function H3FuncDerivTrigSegments({ params, onState }: WidgetProps
       </Stage>
     </WidgetFrame>
   );
+}
+
+/** 그 길이(수학 단위)가 화면에서 px 이상일 때만 그린다 */
+function IfRoom({ units, px, children }: { units: number; px: number; children: ReactNode }) {
+  const s = useStage();
+  return units * s.unitX >= px ? <>{children}</> : null;
 }

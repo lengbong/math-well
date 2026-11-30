@@ -94,7 +94,8 @@ function Bars({ rows }: { rows: { name: string; tex: string; len: number; sign: 
             <rect x={left} y={cy - bh / 2} width={w} height={bh} rx={3} className={`${t.fill}`} opacity={0.85} />
             {r.ticks.map((tk, k) => {
               const step = tk.every * unit;
-              if (!(step >= 4)) return null;
+              // 눈금이 촘촘해 셀 수 없으면 긋지 않는다(배율은 값 표시줄에 있다)
+              if (!(step >= (k === 0 ? 9 : 6))) return null;
               const xs: number[] = [];
               for (let px = step; px < w - 0.5; px += step) xs.push(left + px);
               const tt = toneOf(tk.tone as never);

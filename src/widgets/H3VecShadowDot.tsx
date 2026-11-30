@@ -35,6 +35,7 @@ import {
   isLocked,
   texParen,
   useReportState,
+  useStage,
   withDefaults,
   type Tone,
   type Vec2,
@@ -153,11 +154,71 @@ export default function H3VecShadowDot({ params, onState }: WidgetProps<Record<s
         <Vector from={O} to={a} tone={A_TONE} weight={4.5} headSize={14} />
         <Vector from={O} to={b} tone={B_TONE} weight={4.5} headSize={14} />
         {p.showShadow && la2 > 0 && lb2 > 0 && !perpendicular && <Segment from={O} to={foot} tone={S_TONE} weight={8} opacity={0.8} />}
-        <Label x={a[0]} y={a[1]} place="se" gap={18} tone={A_TONE} tex={`\\vec{a}${tc(a).replace(/−/g, "-")}`} />
-        <Label x={b[0]} y={b[1]} place="ne" gap={18} tone={B_TONE} tex={`\\vec{b}${tc(b).replace(/−/g, "-")}`} />
+        <TipLabel v={a} other={b} tone={A_TONE} tex={`\\vec{a}${tc(a).replace(/−/g, "-")}`} />
+        <TipLabel v={b} other={a} tone={B_TONE} tex={`\\vec{b}${tc(b).replace(/−/g, "-")}`} />
         {lk("a") ? <Point x={a[0]} y={a[1]} tone={A_TONE} /> : <DragPoint x={a[0]} y={a[1]} snap={1} label="파란 화살표 a의 끝점" tone={A_TONE} valueText={() => `a${tc(a)}`} onChange={(v) => setA(fit(v))} />}
         {lk("b") ? <Point x={b[0]} y={b[1]} tone={B_TONE} /> : <DragPoint x={b[0]} y={b[1]} snap={1} label="주황 화살표 b의 끝점" tone={B_TONE} valueText={() => `b${tc(b)}`} onChange={(v) => setB(fit(v))} />}
       </Stage>
     </WidgetFrame>
   );
+}
+
+/**
+ * 화살표 끝의 이름표. 끝점 둘레의 여러 자리 가운데 화살표·끝점·눈금 숫자·축 이름(x, y)과 겹치지 않는 곳을 고른다.
+ * 겹치지 않는 자리가 여럿이면 끝점 너머(화살표가 뻗는 쪽)에서 다른 화살표의 반대편으로 조금 비킨 자리에 가장 가까운 곳.
+ * 글자 가운데를 직접 정한다(place "c").
+ */
+function TipLabel({ v, other, tone, tex }: { v: Vec2; other: Vec2; tone: Tone; tex: string }) {
+  const s = useStage();
+  const HW = 4 + 3.8 * tex.replace(/\\vec\{(.)\}/, "$1").length, HH = 11; // 글자 상자의 반폭·반높이(px) 어림
+  const len = Math.hypot(v[0], v[1]);
+  // 화면 방향(y는 아래가 +)
+  const vx = len > 0 ? v[0] / len : 1;
+  const vy = len > 0 ? -v[1] / len : 0;
+  // 다른 화살표가 있는 쪽의 반대로 비킨다(없으면 위쪽). 화면에서 v의 시계 방향 수직은 (−vy, vx)
+  const cross = v[0] * other[1] - v[1] * other[0]; // > 0: other가 반시계 쪽
+  const side = cross > 0 ? 1 : cross < 0 ? -1 : vy > 0 ? 1 : -1;
+  const want = Math.atan2(vy + 0.7 * side * vx, vx + 0.7 * side * -vy);
+  const ox = s.sx(0), oy = s.sy(0);
+  const tx = s.sx(v[0]), ty = s.sy(v[1]);
+  const qx = s.sx(other[0]), qy = s.sy(other[1]);
+  type Box = [number, number, number, number]; // 왼쪽, 위, 오른쪽, 아래
+  const hitBox = (b: Box, c: Box) => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3];
+  /** 선분이 상자를 지나는지(선분을 잘게 나눠 본다) */
+  const hitSeg = (b: Box, x1: number, y1: number, x2: number, y2: number) => {
+    const n = Math.max(2, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 4));
+    for (let i = 0; i <= n; i++) {
+      const x = x1 + ((x2 - x1) * i) / n, y = y1 + ((y2 - y1) * i) / n;
+      if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) return true;
+    }
+    return false;
+  };
+  let best: [number, number] = [tx, ty - HH - 16];
+  let bestCost = Infinity;
+  // 끝점에서 가까운 고리(12px)를 먼저, 자리가 없으면 조금 먼 고리(22px)
+  for (let k = 0; k < 48; k++) {
+    const far = k >= 24;
+    const ang = want + (k * Math.PI) / 12;
+    const ux = Math.cos(ang), uy = Math.sin(ang);
+    const d = HW * Math.abs(ux) + HH * Math.abs(uy) + (far ? 22 : 12);
+    const cx = tx + ux * d, cy = ty + uy * d;
+    const box: Box = [cx - HW, cy - HH, cx + HW, cy + HH];
+    const wide: Box = [box[0] - 4, box[1] - 4, box[2] + 4, box[3] + 4];
+    let cost = Math.min(k % 24, 24 - (k % 24)) * 1.5 + (far ? 8 : 0); // 바라는 방향에서 벗어난 만큼
+    if (box[0] < 2 || box[2] > s.width - 2 || box[1] < 2 || box[3] > s.height - 2) cost += 1000;
+    if (hitSeg(wide, ox, oy, tx, ty)) cost += 100; // 제 화살표
+    if (hitSeg(wide, ox, oy, qx, qy)) cost += 100; // 다른 화살표
+    if (hitBox(wide, [qx - 8, qy - 8, qx + 8, qy + 8])) cost += 100; // 다른 끝점
+    if (hitBox(box, [ox - 26, 0, ox + 1, s.height])) cost += 40; // y축 눈금 숫자
+    if (hitBox(box, [0, oy - 1, s.width, oy + 20])) cost += 40; // x축 눈금 숫자
+    if (hitBox(box, [s.width - 22, oy - 26, s.width, oy])) cost += 60; // 축 이름 x
+    if (hitBox(box, [ox, 0, ox + 26, 22])) cost += 60; // 축 이름 y
+    if (cost < bestCost) {
+      bestCost = cost;
+      best = [cx, cy];
+    }
+  }
+  const cx = clamp(best[0], HW + 2, s.width - HW - 2);
+  const cy = clamp(best[1], HH + 2, s.height - HH - 2);
+  return <Label x={s.mx(cx)} y={s.my(cy)} place="c" tone={tone} tex={tex} />;
 }

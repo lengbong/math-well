@@ -50,6 +50,8 @@ interface Preset {
   greenTex: string;
   blueTex: string;
   view: number[];
+  /** 0.1 간격에 없는 끝값(예: π/2). 슬라이더의 오른쪽 끝이 이 값이 된다 */
+  bEnd?: { value: number; text: string };
 }
 
 const PRESETS: Record<string, Preset> = {
@@ -79,14 +81,15 @@ const PRESETS: Record<string, Preset> = {
     gTex: "\\sin x",
     greenTex: "\\int_{0}^{b} x\\cos x\\,dx",
     blueTex: "\\int_{0}^{b} 1\\cdot\\sin x\\,dx",
-    view: [-0.15, 1.75, -0.12, 1.15],
+    view: [-0.15, 1.95, -0.12, 1.15],
+    bEnd: { value: Math.PI / 2, text: "π/2" },
   },
 };
 
 /**
  * params
  * - preset: "xex"(f = x, g = eˣ) | "xcos"(f = x, g = sin x). 기본 "xex"
- * - b: 처음 b. 기본 0.5 (0.1 간격)
+ * - b: 처음 b. 기본 0.5 (0.1 간격. xcos는 오른쪽 끝이 π/2라서 1.5 다음이 π/2)
  * - numbers: 넓이 값을 보일지. 기본 true
  *
  * onState: { preset, b, green, blue, rect }  (넓이는 소수 넷째 자리까지)
@@ -107,7 +110,11 @@ export default function H3IntegPartsArea({ params, onState }: WidgetProps<Params
   const p = withDefaults(params, { preset: "xex" as string, b: 0.5, numbers: true });
   const key = p.preset in PRESETS ? p.preset : "xex";
   const P = PRESETS[key];
-  const [b, setB] = useState(() => clamp(cleanFloat(roundTo(p.b, 0.1)), P.bMin, P.bMax));
+  const bTop = P.bEnd ? P.bEnd.value : P.bMax;
+  // 0.1 간격으로 맞추되, 마지막 눈금(bMax)을 넘으면 끝값(bEnd)에 붙인다
+  const snapB = (v: number) => (P.bEnd && v > (P.bMax + P.bEnd.value) / 2 ? P.bEnd.value : clamp(cleanFloat(roundTo(v, 0.1)), P.bMin, P.bMax));
+  const fmtB = (v: number) => (P.bEnd && Math.abs(v - P.bEnd.value) < 1e-9 ? P.bEnd.text : fmtNum(v));
+  const [b, setB] = useState(() => snapB(p.b));
 
   const ub = P.f(b), vb = P.g(b);
   const va = P.g(P.a);
@@ -141,7 +148,7 @@ export default function H3IntegPartsArea({ params, onState }: WidgetProps<Params
           </Readout>
         </>
       }
-      controls={<Slider label={<Tex>b</Tex>} ariaLabel="b" value={b} onChange={(v) => setB(clamp(cleanFloat(roundTo(v, 0.1)), P.bMin, P.bMax))} min={P.bMin} max={P.bMax} step={0.1} format={(v) => fmtNum(v)} tone="gold" />}
+      controls={<Slider label={<Tex>b</Tex>} ariaLabel="b" value={b} onChange={(v) => setB(snapB(v))} min={P.bMin} max={bTop} step={0.1} format={fmtB} valueText={(v) => `b = ${fmtB(v)}`} tone="gold" />}
     >
       <p className="mb-1 text-sm text-ink-soft">
         가로 <Tex>{`f(x) = ${P.fTex}`}</Tex>, 세로 <Tex>{`g(x) = ${P.gTex}`}</Tex>, <Tex>{`x`}</Tex>는 <Tex>{`${P.a}`}</Tex>에서 <Tex>b</Tex>까지

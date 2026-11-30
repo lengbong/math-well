@@ -1,6 +1,6 @@
 /**
  * 지수함수와 로그함수의 미분(고3 미적분Ⅱ, 여러 가지 함수의 미분).
- * 그림 언어: 지수함수 곡선 위의 점 P에서 그은 접선의 직각삼각형. 초록 = 높이 PH, 금색 = 밑변 TH(접선이 x축과 만나는 곳까지).
+ * 그림 언어: 지수함수 곡선 위의 점 P에서 그은 접선의 직각삼각형. 초록 = 높이 PH, 주황 = 밑변 TH(접선이 x축과 만나는 곳까지).
  *   밑변은 P를 어디로 옮겨도 같아서 '기울기 = 높이 ÷ 밑변'은 늘 높이에 비례한다. 밑변이 꼭 1이 되는 밑이 e.
  * 흐름: 이자 나눠 받기로 e 만나기 → 기울기는 높이에 비례 → 기울기 = 높이인 곡선 eˣ → 자연로그와 aˣ의 미분 → ln x의 미분(거울)
  * 위젯: H3FuncDerivCompound(이자 계단), H3FuncDerivExpSlope(exp: 높이와 밑변, log: 가로와 1)
@@ -13,7 +13,7 @@ const slope = (s: unknown): H3FuncDerivExpSlopeState | null =>
 
 const B = "#2563eb"; // 파랑(곡선)
 const G = "#059669"; // 초록(높이)
-const Y = "#d97706"; // 금색(밑변·접선)
+const Y = "#d97706"; // 주황(밑변·접선)
 
 const lesson: Lesson = {
   conceptId: "h3-exp-log-derivative",
@@ -35,7 +35,7 @@ const lesson: Lesson = {
           type: "widget",
           widget: "H3FuncDerivCompound",
           params: { index: 1 },
-          caption: "n을 끝까지 늘려 보세요. 금색 계단의 끝은 어디까지 올라가나요? '2.718… 선 보기'도 켜 보세요.",
+          caption: "n을 끝까지 늘려 보세요. 주황 계단의 끝은 어디까지 올라가나요? '2.718… 선 보기'도 켜 보세요.",
         },
         {
           type: "text",
@@ -70,11 +70,11 @@ const lesson: Lesson = {
           type: "widget",
           widget: "H3FuncDerivExpSlope",
           params: { mode: "exp", a: 2, px: 0 },
-          caption: "점 P를 이리저리 옮겨 보세요. 초록 높이는 바뀌는데, 금색 밑변 TH는 어떤가요?",
+          caption: "점 P를 이리저리 옮겨 보세요. 초록 높이는 바뀌는데, 주황 밑변 TH는 어떤가요?",
         },
         {
           type: "text",
-          md: `파란 곡선 $\\textcolor{${B}}{y = 2^x}$ 위의 점 P에서 접선(금색 선)을 그었어요. 접선의 기울기는 직각삼각형의 $\\frac{\\textcolor{${G}}{\\text{높이 PH}}}{\\textcolor{${Y}}{\\text{밑변 TH}}}$예요.\n\nP를 어디로 옮겨도 **금색 밑변은 늘 1.44**예요. 그래서 높이가 2배가 되면 기울기도 2배가 돼요. "기울기 ÷ 높이"는 늘 0.693으로 같아요.`,
+          md: `파란 곡선 $\\textcolor{${B}}{y = 2^x}$ 위의 점 P에서 접선(주황 선)을 그었어요. 접선의 기울기는 직각삼각형의 $\\frac{\\textcolor{${G}}{\\text{높이 PH}}}{\\textcolor{${Y}}{\\text{밑변 TH}}}$예요.\n\nP를 어디로 옮겨도 **주황 밑변은 늘 1.44**예요. 그래서 높이가 2배가 되면 기울기도 2배가 돼요. "기울기 ÷ 높이"는 늘 0.693으로 같아요.`,
         },
         {
           type: "text",
@@ -107,11 +107,11 @@ const lesson: Lesson = {
           type: "widget",
           widget: "H3FuncDerivExpSlope",
           params: { mode: "exp", a: 2, px: 0.5, aSlider: true },
-          caption: "밑 a를 바꿔 보세요. 금색 밑변이 꼭 1칸이 되는 a는 얼마쯤인가요?",
+          caption: "밑 a를 바꿔 보세요. 주황 밑변이 꼭 1칸이 되는 a는 얼마쯤인가요?",
         },
         {
           type: "text",
-          md: `a를 키우면 곡선이 가팔라지고 금색 밑변은 짧아져요. 밑변이 **꼭 1**이 되면 기울기 = $\\frac{\\textcolor{${G}}{\\text{높이}}}{1}$ = 높이예요. 그때 a는 약 2.72, 바로 앞에서 만난 수 $e$예요.\n\n$y = e^x$는 어느 점에서나 **기울기가 높이와 같은** 곡선이에요. 특히 $x = 0$에서 높이 1이니 기울기도 1이에요.`,
+          md: `a를 키우면 곡선이 가팔라지고 주황 밑변은 짧아져요. 밑변이 **꼭 1**이 되면 기울기 = $\\frac{\\textcolor{${G}}{\\text{높이}}}{1}$ = 높이예요. 그때 a는 약 2.72, 바로 앞에서 만난 수 $e$예요.\n\n$y = e^x$는 어느 점에서나 **기울기가 높이와 같은** 곡선이에요. 특히 $x = 0$에서 높이 1이니 기울기도 1이에요.`,
         },
         {
           type: "callout",
@@ -361,7 +361,7 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "puzzle",
-        prompt: "밑 $a$를 조절해서 **'기울기 ÷ 높이'가 1**이 되게, 곧 금색 밑변 TH가 꼭 1이 되게 해 보세요.",
+        prompt: "밑 $a$를 조절해서 **'기울기 ÷ 높이'가 1**이 되게, 곧 주황 밑변 TH가 꼭 1이 되게 해 보세요.",
         widget: "H3FuncDerivExpSlope",
         params: { mode: "exp", a: 2, px: 0.5, aSlider: true },
         goal: (s) => {

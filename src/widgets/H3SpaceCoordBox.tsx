@@ -77,7 +77,7 @@ function Axes({ pr, lo, hi }: { pr: Proj; lo: number; hi: number }) {
       q[i] = k;
       out.push(<Dot key={`t${i}${k}`} pr={pr} p={q} r={2.2} cls={AX_FILL[i]} />);
       out.push(
-        <Txt key={`tl${i}${k}`} pr={pr} p={q} dx={i === 2 ? -11 : 0} dy={i === 2 ? 0 : 11} cls="fill-ink-faint" size={10}>
+        <Txt key={`tl${i}${k}`} pr={pr} p={q} dx={i === 2 ? -11 : 0} dy={i === 2 ? 0 : 11} cls="fill-ink-faint" size={11}>
           {fmtNum(k)}
         </Txt>,
       );

@@ -3,7 +3,7 @@
  * 넓이·부피·거리(고3, 미적분II) — 단면을 쌓아 만든 입체의 부피. "부피 = 얇은 판의 부피의 합".
  * - 위: 뿔(사각뿔·원뿔)이나 구를 n장의 얇은 판(초록)으로 쌓아 어림한다. 판 한 장의 부피 = 단면의 넓이 × 두께 Δx.
  *   판의 단면은 뿔은 판의 아래쪽 끝(오른쪽 끝, 바깥에서 감싸는 판), 구는 판의 가운데에서 잰다.
- *   칼(청록 평면)을 위아래로 움직이면 그 높이의 단면(금색)과 넓이 S(x)가 보인다.
+ *   칼(청록 평면)을 위아래로 움직이면 그 높이의 단면(주황)과 넓이 S(x)가 보인다.
  * - 아래: 단면의 넓이 그래프 y = S(x)와 그 아래 막대. 판 한 장 = 막대 하나(높이 S, 폭 Δx)라서
  *   입체의 부피 = S(x) 그래프 아래 넓이 = ∫ S(x) dx 가 된다(정적분과 급수 레슨의 막대와 같은 그림).
  * - 사각뿔·원뿔은 꼭짓점에서 내려온 거리 x(0 ≤ x ≤ h), 구는 중심에서 잰 높이 x(−r ≤ x ≤ r).
@@ -294,8 +294,9 @@ export default function H3IntegUseSliceStack({ params, onState }: WidgetProps<Pa
             <Segment from={proj(0, 0, knife)} to={proj(wk, 0, knife)} tone="gold" weight={3} />
             <Segment from={proj(0, 0, 0)} to={proj(wk, 0, knife)} tone="ink" weight={2.5} />
             <Point x={proj(0, 0, 0)[0]} y={proj(0, 0, 0)[1]} tone="ink" radius={3.5} />
-            {Math.abs(knife) > 0.3 && (
-              <Label x={proj(0, 0, knife / 2)[0]} y={proj(0, 0, knife / 2)[1]} place="w" tone="brand" size={13} weight="bold">
+            {/* 세로 변 옆에 쓰면 단면(주황 원)의 테두리와 겹친다. 중심 O에서 단면 반대쪽에 쓴다. 칼이 중심에 가까우면 테두리가 O 둘레를 지나므로 쓰지 않는다(값 표시줄에 x가 있다) */}
+            {Math.abs(knife) >= 1 && (
+              <Label x={proj(0, 0, 0)[0]} y={proj(0, 0, 0)[1]} place={knife > 0 ? "s" : "n"} gap={12} tone="brand" size={13} weight="bold">
                 {`|x| = ${fmtNum(Math.abs(knife))}`}
               </Label>
             )}

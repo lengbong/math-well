@@ -164,8 +164,8 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "H3IntegPartsArea",
-          params: { preset: "xcos", b: 1.5 },
-          caption: "f = x, g = sin x예요. 초록(∫x cos x dx)은 사각형에서 파랑(∫sin x dx)을 뺀 것인가요?",
+          params: { preset: "xcos", b: 1 },
+          caption: "f = x, g = sin x예요. b를 오른쪽 끝 π/2까지 늘려 보세요. 초록(∫x cos x dx)은 사각형에서 파랑(∫sin x dx)을 뺀 것인가요?",
         },
         {
           type: "text",

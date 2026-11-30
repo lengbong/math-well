@@ -41,13 +41,16 @@ export const meta: WidgetMeta = {
  * - x: 처음 P의 x좌표. 기본: 함수마다
  * - slopeGraph: 아래에 기울기 그래프(f′)를 그릴지. 기본 true
  * - colors: 볼록 방향에 따라 곡선을 초록·주황으로 칠할지. 기본 true
- * - marks: 변곡점(금색)과 극점(검정)을 표시할지. 기본 false
+ * - chord: 접선 대신 곡선 위의 두 점 P, Q를 잇는 선분(현)을 보인다(볼록의 정의). Q 슬라이더가 생긴다. 기본 false
+ * - q: 처음 Q의 x좌표(chord일 때). 기본: P에서 오른쪽으로 네 칸
+ * - marks: 변곡점(분홍. 주황은 위로 볼록인 곡선의 색이라 쓰지 않는다)과 극점(검정)을 표시할지. 기본 false
  *
  * onState: { fn, x, y, d1, d2, concave: "up" | "down" | "flat", inflection, extremum: "max" | "min" | null }
  *   concave "up" = 아래로 볼록(f″ > 0), "down" = 위로 볼록(f″ < 0). inflection = P가 변곡점.
  *   extremum = P에서 f′ = 0이고 극대/극소인지.
+ *   chord일 때 더: q(Q의 x좌표), chordSide: "below"(P와 Q 사이의 곡선이 선분보다 아래 = 아래로 볼록) | "above" | "mixed" | "none"(P = Q)
  */
-type Params = { fn?: string; x?: number; slopeGraph?: boolean; colors?: boolean; marks?: boolean };
+type Params = { fn?: string; x?: number; slopeGraph?: boolean; colors?: boolean; marks?: boolean; chord?: boolean; q?: number };
 
 export interface H3DiffMethodConcavityState {
   fn: string;
@@ -58,6 +61,8 @@ export interface H3DiffMethodConcavityState {
   concave: "up" | "down" | "flat";
   inflection: boolean;
   extremum: "max" | "min" | null;
+  q?: number;
+  chordSide?: "below" | "above" | "mixed" | "none";
 }
 
 type Fn = {
@@ -97,11 +102,13 @@ const near = (a: number, b: number) => Math.abs(a - b) < 1e-7;
 const sx = (v: number) => fmtNum(v, { digits: 2 }).replace("−", "-");
 
 export default function H3DiffMethodConcavity({ params, onState }: WidgetProps<Params, H3DiffMethodConcavityState>) {
-  const p = withDefaults(params, { fn: "cubic" as string, x: undefined as number | undefined, slopeGraph: true, colors: true, marks: false });
+  const p = withDefaults(params, { fn: "cubic" as string, x: undefined as number | undefined, slopeGraph: true, colors: true, marks: false, chord: false, q: undefined as number | undefined });
   const name = FNS[p.fn] ? p.fn : "cubic";
   const F = FNS[name];
   const [lo, hi, st] = F.dom;
   const [x, setX] = useState(() => clamp(roundTo(p.x ?? F.x0, st, lo), lo, hi));
+  const [qx, setQx] = useState(() => clamp(roundTo(p.q ?? (p.x ?? F.x0) + 4 * st, st, lo), lo, hi));
+  const qy = r9(F.f(qx));
   const y = r9(F.f(x));
   const d1 = r9(F.d1(x));
   const d2 = r9(F.d2(x));
@@ -109,7 +116,19 @@ export default function H3DiffMethodConcavity({ params, onState }: WidgetProps<P
   const inflection = F.infl.some((q) => near(q, x));
   const ex = F.ext.find((e) => near(e.x, x));
   const extremum = ex ? ex.kind : null;
-  useReportState(onState, { fn: name, x: r9(x), y, d1, d2, concave, inflection, extremum });
+  // 현 PQ: 두 점 사이에서 곡선이 선분보다 아래인지 위인지(간격 st의 1/8마다 본다)
+  let chordSide: "below" | "above" | "mixed" | "none" = "none";
+  if (p.chord && !near(x, qx)) {
+    const [a, b] = x < qx ? [x, qx] : [qx, x];
+    let below = false, above = false;
+    for (let t = a + st / 8; t < b - 1e-9; t += st / 8) {
+      const gap = F.f(t) - (y + ((qy - y) * (t - x)) / (qx - x));
+      if (gap < -1e-9) below = true;
+      else if (gap > 1e-9) above = true;
+    }
+    chordSide = below && above ? "mixed" : below ? "below" : above ? "above" : "none";
+  }
+  useReportState(onState, p.chord ? { fn: name, x: r9(x), y, d1, d2, concave, inflection, extremum, q: r9(qx), chordSide } : { fn: name, x: r9(x), y, d1, d2, concave, inflection, extremum });
 
   const up = (t: number) => (F.d2(t) >= -1e-12 ? F.f(t) : NaN);
   const down = (t: number) => (F.d2(t) <= 1e-12 ? F.f(t) : NaN);
@@ -123,10 +142,30 @@ export default function H3DiffMethodConcavity({ params, onState }: WidgetProps<P
   else if (near(x, lo) || near(x, hi)) status = "구간의 끝이에요";
   else status = "f″ = 0이지만 볼록한 방향은 바뀌지 않아요";
 
+  // P와 Q 사이에 변곡점이 끼어 있으면, 곡선이 선분의 한쪽에만 있어도 그 구간이 한 방향으로 볼록한 것은 아니다
+  const [ca, cb] = x < qx ? [x, qx] : [qx, x];
+  const chordCross = p.chord && F.infl.some((t) => t > ca + 1e-7 && t < cb - 1e-7);
+  const chordStatus =
+    chordCross && (chordSide === "below" || chordSide === "above")
+      ? `P와 Q 사이의 곡선이 선분 PQ보다 ${chordSide === "below" ? "아래" : "위"}에 있지만, 그 사이에 볼록한 방향이 바뀌는 곳이 끼어 있어요`
+      : chordSide === "below"
+        ? "P와 Q 사이의 곡선이 선분 PQ보다 아래에 있어요 · 아래로 볼록(컵 ∪)"
+        : chordSide === "above"
+          ? "P와 Q 사이의 곡선이 선분 PQ보다 위에 있어요 · 위로 볼록(뚜껑 ∩)"
+          : chordSide === "mixed"
+            ? "P와 Q 사이에서 곡선이 선분 PQ를 넘나들어요 · 볼록한 방향이 바뀌는 곳이 끼어 있어요"
+            : "P와 Q를 서로 다른 곳에 놓아 보세요";
+  const qs = F.pi ? piText(qx) : fmtNum(qx);
+
   return (
     <WidgetFrame
-      hint="점 P를 옮기며 파란 접선이 어느 쪽으로 도는지 보세요"
+      hint={p.chord ? "점 P와 Q를 옮기며 그 사이의 곡선이 분홍 선분 PQ보다 위에 있는지 아래에 있는지 보세요" : "점 P를 옮기며 파란 접선이 어느 쪽으로 도는지 보세요"}
       readout={
+        p.chord ? (
+          <Readout tone={chordCross ? "ink" : chordSide === "below" ? "geometry" : chordSide === "above" ? "number" : "ink"} emphasis>
+            {chordStatus}
+          </Readout>
+        ) : (
         <>
           <Readout label="접선의 기울기" tone="function">
             <Tex>{`f'(x) = ${sx(d1)}`}</Tex>
@@ -134,12 +173,14 @@ export default function H3DiffMethodConcavity({ params, onState }: WidgetProps<P
           <Readout label="기울기의 변화율" tone="algebra">
             <Tex>{`f''(x) = ${sx(d2)}`}</Tex>
           </Readout>
-          <Readout tone={inflection ? "gold" : concave === "up" ? "geometry" : concave === "down" ? "number" : "ink"} emphasis>
+          <Readout tone={inflection ? "data" : concave === "up" ? "geometry" : concave === "down" ? "number" : "ink"} emphasis>
             {status}
           </Readout>
         </>
+        )
       }
       controls={
+        <>
         <Slider
           label="점 P의 x좌표"
           value={x}
@@ -151,13 +192,27 @@ export default function H3DiffMethodConcavity({ params, onState }: WidgetProps<P
           valueText={(v) => `x = ${F.pi ? piText(v) : fmtNum(v)}`}
           tone="function"
         />
+        {p.chord && (
+          <Slider
+            label="점 Q의 x좌표"
+            value={qx}
+            onChange={setQx}
+            min={lo}
+            max={hi}
+            step={st}
+            format={(v) => (F.pi ? piText(v) : fmtNum(v))}
+            valueText={(v) => `x = ${F.pi ? piText(v) : fmtNum(v)}`}
+            tone="data"
+          />
+        )}
+        </>
       }
     >
       <div className="mb-1 text-center text-sm text-ink">
         <Tex>{F.tex}</Tex>
-        <span className="ml-2 text-ink-soft">(x = {xs})</span>
+        {!p.chord && <span className="ml-2 text-ink-soft">(x = {xs})</span>}
       </div>
-      <Stage xMin={lo - pad} xMax={hi + pad} yMin={F.y[0]} yMax={F.y[1]} aspect={0.5} grid axes label={`곡선 위의 점 P(${xs}, ${fmtNum(y)})와 접선`}>
+      <Stage xMin={lo - pad} xMax={hi + pad} yMin={F.y[0]} yMax={F.y[1]} aspect={0.5} grid axes label={p.chord ? `곡선 위의 두 점 P(${xs}, ${fmtNum(y)}), Q(${qs}, ${fmtNum(qy)})와 선분 PQ` : `곡선 위의 점 P(${xs}, ${fmtNum(y)})와 접선`}>
         {p.colors ? (
           <>
             <FunctionPlot f={up} domain={[lo, hi]} tone="geometry" weight={3.5} />
@@ -166,18 +221,29 @@ export default function H3DiffMethodConcavity({ params, onState }: WidgetProps<P
         ) : (
           <FunctionPlot f={F.f} domain={[lo, hi]} tone="ink" weight={3} />
         )}
-        <Line from={[x, y]} to={[x + 1, y + d1]} tone="function" weight={2} />
-        {p.marks && F.infl.map((q) => <Point key={`i${q}`} x={q} y={F.f(q)} tone="gold" radius={5} />)}
+        {p.chord ? (
+          !near(x, qx) && <Segment from={[x, y]} to={[qx, qy]} tone="data" weight={2.5} />
+        ) : (
+          <Line from={[x, y]} to={[x + 1, y + d1]} tone="function" weight={2} />
+        )}
+        {p.marks && F.infl.map((q) => <Point key={`i${q}`} x={q} y={F.f(q)} tone="data" radius={5} />)}
         {p.marks && F.ext.map((e) => <Point key={`e${e.x}`} x={e.x} y={F.f(e.x)} tone="ink" radius={4} hollow />)}
         <Point x={x} y={y} tone="function" radius={6} />
-        <Label x={x} y={y} place={d1 > 0 ? "nw" : "ne"} weight="bold">P</Label>
+        <Label x={x} y={y} place={p.chord ? (x <= qx ? "nw" : "ne") : d1 > 0 ? "nw" : "ne"} weight="bold">P</Label>
+        {p.chord && (
+          <>
+            <Point x={qx} y={qy} tone="data" radius={6} />
+            <Label x={qx} y={qy} place={x <= qx ? "ne" : "nw"} weight="bold">Q</Label>
+          </>
+        )}
       </Stage>
       {p.slopeGraph && (
         <div className="mt-2">
           <p className="mb-0.5 text-center text-xs text-ink-soft">
             아래: 기울기 그래프 <Tex>{"y = f'(x)"}</Tex> (보라)
           </p>
-          <Stage xMin={lo - pad} xMax={hi + pad} yMin={F.dy[0]} yMax={F.dy[1]} aspect={0.28} grid axes label="기울기 f′(x)의 그래프">
+          <Stage xMin={lo - pad} xMax={hi + pad} yMin={F.dy[0]} yMax={F.dy[1]} aspect={0.28} grid axes={{ format: (v, ax) => (ax === "x" && d1 < 0 && near(v, x) ? "" : fmtNum(v)) }} label="기울기 f′(x)의 그래프">
+            {/* 점이 x축 바로 아래에 오면 그 자리 눈금 숫자를 가리므로, 그 숫자 하나는 쓰지 않는다(위 그림에 같은 눈금이 있다) */}
             <FunctionPlot f={F.d1} domain={[lo, hi]} tone="algebra" weight={2.5} />
             <Segment from={[x, 0]} to={[x, d1]} tone="function" dashed weight={1.5} />
             <Point x={x} y={d1} tone="algebra" radius={5} />
