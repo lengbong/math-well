@@ -75,14 +75,10 @@ const lesson: Lesson = {
       title: "외항의 곱과 내항의 곱",
       blocks: [
         {
-          type: "text",
-          md: "이번에는 셋째 항을 움직이며 아래 두 막대, **외항의 곱**과 **내항의 곱**을 보세요.",
-        },
-        {
           type: "widget",
           widget: "ProportionCrossCheck",
           params: { terms: [3, 4, 6, 8], unknown: 2, start: 3, min: 1, max: 12 },
-          caption: "보라 막대(외항의 곱)와 파란 막대(내항의 곱)의 길이가 같아지는 순간, 위의 식은 어떻게 되나요?",
+          caption: "셋째 항을 움직이며 아래 두 막대를 보세요. 보라 막대(**외항의 곱**)와 파란 막대(**내항의 곱**)의 길이가 같아지는 순간, 위의 식은 어떻게 되나요?",
         },
         {
           type: "widget",
@@ -92,6 +88,8 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          // 첫 글을 위젯 설명글로 합쳐 자리가 하나 당겨졌다. 기록 키는 옛 자리 그대로
+          key: "cross-products.3",
           question: {
             kind: "numeric",
             prompt: "비례식 $2 : 7 = 6 : 21$에서 외항의 곱은 얼마일까요?",

@@ -50,6 +50,8 @@ export interface ConeSphereSpinnerParams {
   angle?: number;
   /** 이름 표시 처음 켜기. 기본 true */
   names?: boolean;
+  /** 원뿔: 종이의 빗변이 지나간 자리에 30°마다 모선을 선으로 남긴다. 기본 false */
+  generators?: boolean;
   /** 잠금: "radius", "height", "angle", "mode" */
   lock?: boolean | string[];
 }
@@ -89,6 +91,7 @@ export default function ConeSphereSpinner({ params, onState }: WidgetProps<ConeS
     maxHeight: 6,
     angle: 0,
     names: true,
+    generators: false,
     lock: false as boolean | string[],
   });
   const ok = (m: unknown): m is Mode => m === "cylinder" || m === "cone" || m === "sphere";
@@ -186,7 +189,7 @@ export default function ConeSphereSpinner({ params, onState }: WidgetProps<ConeS
       }
     >
       <Stage xMin={-xr} xMax={xr} yMin={-r * 0.45 - 0.9} yMax={H * 0.95 + r * 0.45 + 0.9} maxHeight={360} padding={6} label={`${NAMES[mode].paper}을 ${Math.round(ang)}도 돌린 모양`}>
-        <Drawing mode={mode} r={r} h={H} ang={ang} names={names} />
+        <Drawing mode={mode} r={r} h={H} ang={ang} names={names} generators={p.generators && mode === "cone"} />
       </Stage>
     </WidgetFrame>
   );
@@ -203,7 +206,7 @@ function profile(mode: Mode, r: number, h: number): [number, number][] {
   });
 }
 
-function Drawing({ mode, r, h, ang, names }: { mode: Mode; r: number; h: number; ang: number; names: boolean }) {
+function Drawing({ mode, r, h, ang, names, generators }: { mode: Mode; r: number; h: number; ang: number; names: boolean; generators: boolean }) {
   const s = useStage();
   const elev = (18 * Math.PI) / 180;
   const proj = projector(elev);
@@ -218,7 +221,7 @@ function Drawing({ mode, r, h, ang, names }: { mode: Mode; r: number; h: number;
   }
   const phiEnd = (ang * Math.PI) / 180;
   const nA = Math.max(1, Math.ceil(ang / 7.5));
-  type Q = { pp: V3[]; depth: number; shade: number; kind: "surf" | "paper" };
+  type Q = { pp: V3[]; depth: number; shade: number; kind: "surf" | "paper" | "gen" };
   const quads: Q[] = [];
   for (let k = 0; k < nA; k++) {
     const f0 = (phiEnd * k) / nA, f1 = (phiEnd * (k + 1)) / nA;
@@ -234,6 +237,14 @@ function Drawing({ mode, r, h, ang, names }: { mode: Mode; r: number; h: number;
   // 모양 종이(지금 각도)
   const paperPts = prof.map(([rho, z]) => proj(at(rho, z, phiEnd)));
   quads.push({ pp: paperPts, depth: paperPts.reduce((x, v) => x + v[2], 0) / paperPts.length, shade: 1, kind: "paper" });
+  // 지나간 자리의 모선(30°마다). 옆면 조각보다 조금 앞에 그려 면에 묻히지 않게 한다
+  if (generators) {
+    for (let deg = 0; deg <= Math.min(ang, 330) + 1e-9; deg += 30) {
+      const f = (deg * Math.PI) / 180;
+      const pp = [proj(at(r, 0, f)), proj(at(0, h, f))];
+      quads.push({ pp, depth: (pp[0][2] + pp[1][2]) / 2 - 0.35, shade: 1, kind: "gen" });
+    }
+  }
   quads.sort((u, v) => v.depth - u.depth);
 
   const path = (pp: V3[], close = true) => pp.map((v, i) => `${i ? "L" : "M"}${s.sx(v[0])} ${s.sy(v[1])}`).join("") + (close ? "Z" : "");
@@ -256,7 +267,9 @@ function Drawing({ mode, r, h, ang, names }: { mode: Mode; r: number; h: number;
       {/* 돌리는 축 */}
       <line x1={s.sx(axisBot[0])} y1={s.sy(axisBot[1])} x2={s.sx(axisTop[0])} y2={s.sy(axisTop[1])} className="stroke-ink-soft" strokeWidth={1.5} strokeDasharray="6 4" />
       {quads.map((q, i) =>
-        q.kind === "paper" ? (
+        q.kind === "gen" ? (
+          <path key={i} d={path(q.pp, false)} className={`fill-none ${gold.stroke}`} strokeWidth={2} strokeLinecap="round" />
+        ) : q.kind === "paper" ? (
           <path key={i} d={path(q.pp)} className={`${gold.fill} ${gold.stroke}`} fillOpacity={complete ? 0.25 : 0.55} strokeWidth={2} strokeLinejoin="round" />
         ) : (
           <path

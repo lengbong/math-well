@@ -318,11 +318,11 @@ function BoardDrawing({ pool, share, n, cur, who }: { pool: number[]; share: num
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[32rem]" role="img" aria-label={`가운데에 남은 막대 ${pool.map((c, i) => `${UNIT_NAME[i]} ${c}개`).join(", ")}. 한 ${who}이 받은 막대 ${share.map((c, i) => `${UNIT_NAME[i]} ${c}개`).join(", ")}.`}>
       <rect x={2} y={4} width={W - 4} height={poolH + 34} rx={10} className="fill-sunken" />
-      <text x={12} y={19} className="fill-ink-soft text-[11px]">
+      <text x={12} y={19} className="fill-ink-soft text-[13px]">
         나눌 것
       </text>
       {empty && (
-        <text x={W / 2} y={26 + SQ / 2 + 4} textAnchor="middle" className="fill-ink-faint text-[12px]">
+        <text x={W / 2} y={26 + SQ / 2 + 4} textAnchor="middle" className="fill-ink-faint text-[13px]">
           모두 나눠 줬어요
         </text>
       )}
@@ -334,7 +334,7 @@ function BoardDrawing({ pool, share, n, cur, who }: { pool: number[]; share: num
         return (
           <g key={r} transform={`translate(0 ${y})`}>
             <rect x={2} y={-3} width={W - 4} height={rowH - 2} rx={8} className={r % 2 ? "fill-surface" : "fill-sunken/50"} />
-            <text x={10} y={SQ / 2 + 5} className="fill-ink-soft text-[12px]">
+            <text x={10} y={SQ / 2 + 5} className="fill-ink-soft text-[13px]">
               {r + 1}번
             </text>
             {rowLay.pieces.map((pc, i) => (

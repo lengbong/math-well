@@ -131,12 +131,12 @@ function Drawing({ terms, u, showProducts, labels, ok }: { terms: number[]; u: n
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[32rem]" role="img" aria-label={`${show(a)} 대 ${show(b)} 는 ${show(c)} 대 ${show(d)}`}>
       {/* 외항 호(위) */}
       <path d={`M${XS[0]} ${y - 26} C ${XS[0] + 30} ${y - 82}, ${XS[3] - 30} ${y - 82}, ${XS[3]} ${y - 26}`} className="fill-none stroke-strand-algebra" strokeWidth={2} />
-      <text x={W / 2} y={y - 70} textAnchor="middle" className="fill-strand-algebra text-[12px] font-semibold">
+      <text x={W / 2} y={y - 73} textAnchor="middle" className="fill-strand-algebra text-[13px] font-semibold">
         외항
       </text>
       {/* 내항 호(아래) */}
       <path d={`M${XS[1]} ${y + 16} C ${XS[1] + 20} ${y + 52}, ${XS[2] - 20} ${y + 52}, ${XS[2]} ${y + 16}`} className="fill-none stroke-strand-function" strokeWidth={2} />
-      <text x={W / 2} y={y + 56} textAnchor="middle" className="fill-strand-function text-[12px] font-semibold">
+      <text x={W / 2} y={y + 56} textAnchor="middle" className="fill-strand-function text-[13px] font-semibold">
         내항
       </text>
       {terms.map((t, i) => (
@@ -146,7 +146,7 @@ function Drawing({ terms, u, showProducts, labels, ok }: { terms: number[]; u: n
             {show(t)}
           </text>
           {labels?.[i] && (
-            <text x={XS[i]} y={y + (i === 1 || i === 2 ? 70 : 34)} textAnchor="middle" className="fill-ink-faint text-[11px]">
+            <text x={XS[i]} y={y + (i === 1 || i === 2 ? 70 : 34)} textAnchor="middle" className="fill-ink-faint text-[13px]">
               {labels[i]}
             </text>
           )}
@@ -164,18 +164,18 @@ function Drawing({ terms, u, showProducts, labels, ok }: { terms: number[]; u: n
 
       {showProducts && (
         <g>
-          <text x={10} y={186} className="fill-strand-algebra text-[12px]">
+          <text x={10} y={186} className="fill-strand-algebra text-[13px]">
             외항의 곱
           </text>
           <rect x={110} y={174} width={Math.max(barW(outer), 2)} height={18} rx={4} className="fill-strand-algebra transition-[width] duration-200" />
-          <text x={110 + barW(outer) + 6} y={187} className="fill-ink text-[12px] font-semibold" style={{ fontVariantNumeric: "tabular-nums" }}>
+          <text x={110 + barW(outer) + 6} y={187} className="fill-ink text-[13px] font-semibold" style={{ fontVariantNumeric: "tabular-nums" }}>
             {show(a)}×{show(d)}={show(outer)}
           </text>
-          <text x={10} y={222} className="fill-strand-function text-[12px]">
+          <text x={10} y={222} className="fill-strand-function text-[13px]">
             내항의 곱
           </text>
           <rect x={110} y={210} width={Math.max(barW(inner), 2)} height={18} rx={4} className="fill-strand-function transition-[width] duration-200" />
-          <text x={110 + barW(inner) + 6} y={223} className="fill-ink text-[12px] font-semibold" style={{ fontVariantNumeric: "tabular-nums" }}>
+          <text x={110 + barW(inner) + 6} y={223} className="fill-ink text-[13px] font-semibold" style={{ fontVariantNumeric: "tabular-nums" }}>
             {show(b)}×{show(c)}={show(inner)}
           </text>
         </g>

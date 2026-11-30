@@ -30,7 +30,7 @@ import {
 
 export const meta: WidgetMeta = {
   title: "원 잘라 붙이기",
-  description: "원을 부채꼴로 잘게 잘라 엇갈려 붙이면 어떤 도형에 가까워지는지 봐요.",
+  description: "원을 피자 조각처럼 잘게 잘라 엇갈려 붙이면 어떤 도형에 가까워지는지 봐요.",
   strand: "geometry",
   lab: true,
 };
@@ -210,7 +210,7 @@ function Pieces({ n, r, R, t, labels, pi }: { n: number; r: number; R: number; t
           <line x1={s.sx(X0)} y1={yb - 5} x2={s.sx(X0)} y2={yb + 5} className={fn.stroke} strokeWidth={1.5} />
           <line x1={s.sx(X0 + width)} y1={yb - 5} x2={s.sx(X0 + width)} y2={yb + 5} className={fn.stroke} strokeWidth={1.5} />
           <text x={s.sx(X0 + width / 2)} y={yb + 16} textAnchor="middle" fontSize={12} className={fn.fill}>
-            원주의 반(파란 호) ≈ {fmtNum(r)} × {pi}
+            원주의 반(파란 굽은 선) ≈ {fmtNum(r)} × {pi}
           </text>
           <line x1={s.sx(X0) - 8} y1={s.sy(Ytop - r)} x2={s.sx(X0) - 8} y2={s.sy(Ytop)} className={num.stroke} strokeWidth={2.5} strokeLinecap="round" />
           <text

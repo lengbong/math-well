@@ -262,7 +262,7 @@ function CupRow({
 }) {
   return (
     <g>
-      <text x={4} y={y - 6} className="fill-ink-soft text-[11px]">
+      <text x={4} y={y - 6} className="fill-ink-soft text-[15px]">
         {label} {n}
       </text>
       {Array.from({ length: max }, (_, i) => {
@@ -329,7 +329,7 @@ function Glass({
         strokeDasharray={dashed ? "4 3" : undefined}
         strokeLinejoin="round"
       />
-      <text x={x + w / 2} y={y + inner + 14} textAnchor="middle" className="fill-ink-soft text-[11px]">
+      <text x={x + w / 2} y={y + inner + 14} textAnchor="middle" className="fill-ink-soft text-[15px]">
         {caption}
       </text>
     </g>

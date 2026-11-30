@@ -213,9 +213,15 @@ function Line({ W, L, a, b, c, d, copies, common, name, unit }: { W: number; L: 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full select-none" role="img" aria-label={`${name} ${a}/${b}${unit}에서 ${c}/${d}${unit}씩 ${copies}번 덜어 냄`}>
       <text x={x0} y={14} className="fill-ink-soft text-[11px]">
-        {c}/{d}
-        {unit} 컵
+        {d === 1 ? c : `${c}/${d}`}
+        {unit} 컵{copies === 0 ? " 하나의 크기" : ""}
       </text>
+      {/* 아직 한 번도 안 덜었을 때: 컵 하나의 크기를 흐리게 보여 준다 */}
+      {copies === 0 && (
+        <g opacity={0.55}>
+          <rect x={X(0) + 1} y={cupY} width={Math.max(0, X(v) - X(0) - 2)} height={cupH} rx={4} className="fill-strand-function-soft stroke-strand-function" strokeWidth={1.5} strokeDasharray="4 3" />
+        </g>
+      )}
       {/* 덜어 낸 컵들 */}
       {Array.from({ length: copies }, (_, i) => {
         const s = i * v;
