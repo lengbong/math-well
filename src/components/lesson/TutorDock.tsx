@@ -24,13 +24,16 @@ export function TutorOpenButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-deep px-4 font-semibold text-surface shadow-card transition hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:bottom-6"
+      aria-label="튜터에게 묻기"
+      title="튜터에게 묻기"
+      // 좁은 화면에서는 글자 없이 동그란 단추만: 긴 알약 모양이 위젯 설명을 가렸다.
+      className="fixed right-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 inline-flex size-12 items-center justify-center gap-2 rounded-full bg-brand-deep font-semibold text-surface shadow-card transition hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:right-4 sm:size-auto sm:min-h-12 sm:px-4 lg:bottom-6"
     >
       <svg viewBox="0 0 20 20" className="size-5" aria-hidden>
         <path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H8l-4 3v-3h0.5A1.5 1.5 0 0 1 3 12.5v-8Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
         <path d="M7 8.5h6M7 11h3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
-      튜터에게 묻기
+      <span className="hidden sm:inline">튜터에게 묻기</span>
     </button>
   );
 }

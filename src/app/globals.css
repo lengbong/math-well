@@ -20,8 +20,9 @@
 
   --color-good: #15803d;
   --color-good-soft: #dcf5e3;
-  --color-bad: #c2410c;
-  --color-bad-soft: #fde8dc;
+  /* 주황(gold, 수와 연산 갈래)과 헷갈리지 않게 붉은 쪽으로 */
+  --color-bad: #b91c1c;
+  --color-bad-soft: #fde4e4;
   --color-gold: #d97706;
   --color-gold-soft: #fdf0d0;
 
