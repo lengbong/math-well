@@ -229,8 +229,8 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
           {tX != null && (
             <>
               <Point x={tX} y={0} tone="good" radius={11} hollow />
-              {/* x축 눈금 숫자(축 아래)와 붙어 읽히지 않게 고리 바로 위(가로줄이 아래에 있으면 더 아래)에 띄워 쓴다 */}
-              <Label x={tX} y={0} place={a < 0 ? "s" : "n"} gap={a < 0 ? 26 : 16} tone="good" size={12} weight="bold">
+              {/* x축 눈금 숫자(축 아래)와 붙어 읽히지 않게 고리 왼쪽 옆, 축 높이에 쓴다 */}
+              <Label x={tX} y={0} place="w" gap={16} tone="good" size={12} weight="bold">
                 목표 자리
               </Label>
             </>
@@ -240,8 +240,16 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
               <Segment from={[r, 0]} to={[r, a]} tone="good" weight={1.5} dashed />
               <Point x={r} y={a} tone="good" radius={6} />
               <Point x={r} y={0} tone="good" radius={4} />
-              {/* 값은 눈금 숫자가 없는 쪽(축 위)에. 목표 고리와 같은 자리면 고리 옆으로 비킨다 */}
-              <Label x={r} y={0} place={a < 0 ? "n" : r >= 0 ? "ne" : "nw"} gap={tX != null && Math.abs(r - tX) < 1e-9 ? (a >= 0 ? 12 : 14) : a < 0 ? 8 : 5} tone="good" weight="bold">
+              {/* 값은 눈금 숫자가 없는 쪽(축 위, 점선 옆)에. 가로줄이 축에 붙어 있으면(a = 0, 1: 값이 눈금과 같다) 축 아래에.
+                  목표 고리와 같은 자리면 고리 위로 띄운다 */}
+              <Label
+                x={r}
+                y={0}
+                place={tX != null && Math.abs(r - tX) < 1e-9 ? "n" : a < 0 ? "n" : a < 2 ? "s" : r >= 0 ? "ne" : "nw"}
+                gap={tX != null && Math.abs(r - tX) < 1e-9 ? 14 : a >= 2 ? 5 : 8}
+                tone="good"
+                weight="bold"
+              >
                 {fmtNum(r, { digits: 2 })}
               </Label>
             </g>
@@ -360,8 +368,8 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
         </Label>
         <Point x={logX} y={N} tone="function" radius={5} />
         <Point x={logX} y={0} tone="good" radius={6} />
-        {/* x ≥ 0이면 눈금 숫자와 붙지 않게 축 위 오른쪽에(그쪽 곡선은 높이 1 위에 있다) */}
-        <Label x={logX} y={0} place={logX >= 0 ? "ne" : "s"} gap={logX >= 0 ? 5 : 8} tone="good" weight="bold">
+        {/* 눈금 숫자와 붙지 않게: x ≥ 0이면 축 위 오른쪽(그쪽 곡선은 높이 1 위), x < 0이면 곡선 위의 점 왼쪽 위(곡선 위쪽 빈 곳) */}
+        <Label x={logX} y={logX >= 0 ? 0 : N} place={logX >= 0 ? "ne" : "nw"} gap={logX >= 0 ? 5 : 8} tone="good" weight="bold">
           {fmtNum(logX, { digits: 2 })}
         </Label>
       </Stage>
