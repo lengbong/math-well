@@ -336,7 +336,7 @@ function Cosine({ b0, c0, A0, max, lock, onState }: { b0: number; c0: number; A0
         <Label x={Math.abs(H[0] - c * 0.78) < c * 0.25 ? c * 0.32 : c * 0.78} y={0} place="s" gap={14} tone="gold" size={14} weight="bold">
           {`c = ${c}`}
         </Label>
-        <SideBName C={PC} text={`b = ${b}`} />
+        <SideBName C={PC} c={c} text={`b = ${b}`} />
         <Label x={(PB[0] + PC[0]) / 2} y={(PB[1] + PC[1]) / 2} place="ne" tone="data" size={15} weight="bold">
           a
         </Label>
@@ -398,8 +398,9 @@ function LegNames({ ah, ch, c }: { ah: number; ch: number; c: number }) {
 /**
  * 변 b(AC)의 이름. 예각이면 변의 왼쪽 위(삼각형 밖). 둔각이면 C가 A의 왼쪽 위라 그 자리에 수선 CH가 있으므로,
  * 직각삼각형 HAC 안에 자리가 있으면 그 안에, 없으면 삼각형 ABC 안쪽(변의 오른쪽 위)에 쓴다.
+ * 둔각이 커서 변 b와 변 a 사이가 좁으면(글자가 변 a에 걸친다) 그리지 않는다. 값은 아래 '변 b (AC)' 슬라이더에 있다.
  */
-function SideBName({ C, text }: { C: Vec2; text: string }) {
+function SideBName({ C, c, text }: { C: Vec2; c: number; text: string }) {
   const s = useStage();
   if (C[0] >= 0) {
     return (
@@ -409,12 +410,19 @@ function SideBName({ C, text }: { C: Vec2; text: string }) {
     );
   }
   const fits = (Math.abs(C[0]) / 2) * s.unitX >= 60 && C[1] * s.unitY >= 60;
-  return fits ? (
-    <Label x={C[0] / 2} y={C[1] / 2} place="sw" gap={4} tone="brand" size={14} weight="bold">
-      {text}
-    </Label>
-  ) : (
-    <Label x={C[0] * 0.45} y={C[1] * 0.45} place="ne" gap={5} tone="brand" size={14} weight="bold">
+  if (fits) {
+    return (
+      <Label x={C[0] / 2} y={C[1] / 2} place="sw" gap={4} tone="brand" size={14} weight="bold">
+        {text}
+      </Label>
+    );
+  }
+  // 글자를 놓을 자리(변 b의 0.45 지점)에서 위쪽 변 a까지의 세로 틈
+  const x0 = C[0] * 0.45;
+  const room = ((C[1] * (c - x0)) / (c - C[0]) - C[1] * 0.45) * s.unitY;
+  if (room < 26) return null;
+  return (
+    <Label x={x0} y={C[1] * 0.45} place="ne" gap={5} tone="brand" size={14} weight="bold">
       {text}
     </Label>
   );

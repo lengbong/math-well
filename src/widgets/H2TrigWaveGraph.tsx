@@ -361,30 +361,24 @@ function Transform({
   );
 }
 
-/** 한 주기의 길이를 가로 화살표로. from = 0 이상인 첫 주기의 시작 */
+/** 한 주기의 길이를 가로 화살표로. from = 0 이상인 첫 주기의 시작(b를 바꿔도 화살표의 시작은 그대로라 길이만 달라진다) */
 function PeriodBracket({ from, len, y }: { from: number; len: number; y: number }) {
   const s = useStage();
-  // y축 눈금 숫자와 겹치지 않게: 화살표와 '한 주기' 글자가 y축에서 떨어지는 첫 주기를 고른다(안 되면 처음 주기 그대로)
-  const axisPx = s.sx(0);
-  let start = from;
-  for (let n = 0; n < 8; n++) {
-    const st = from + n * len;
-    if (st + len > s.xMax) break;
-    const mid = s.sx(st + len / 2);
-    if (s.sx(st) >= axisPx + 10 && mid - 26 >= axisPx + 10) {
-      start = st;
-      break;
-    }
-  }
-  const [x0, py] = s.toSvg([start, y]);
-  const [x1] = s.toSvg([start + len, y]);
+  const [x0, py] = s.toSvg([from, y]);
+  const [x1] = s.toSvg([from + len, y]);
   if (x1 - x0 < 16) return null;
+  // '한 주기' 글자가 y축 눈금 숫자(축 왼쪽)·y축과 붙지 않게: 화살표가 짧으면 글자만 y축 오른쪽으로 민다
+  const half = 21; // 12px 굵은 글자 "한 주기"의 반 폭
+  const hasAxis = s.xMin <= 0 && s.xMax >= 0;
+  // 화살표가 무대 맨 위 가까이 있으면 축 이름 y(축 오른쪽 위)도 비켜 간다
+  const left = s.sx(0) + (py - 18 < s.plot.top + 18 ? 24 : 6);
+  const tx = hasAxis ? Math.max((x0 + x1) / 2, left + half) : (x0 + x1) / 2;
   return (
     <g pointerEvents="none">
       <line x1={x0} y1={py} x2={x1} y2={py} className={tone("algebra").stroke} strokeWidth={1.75} />
       <path d={arrowHead([x0, py], -1, 0, 7)} className={tone("algebra").fill} />
       <path d={arrowHead([x1, py], 1, 0, 7)} className={tone("algebra").fill} />
-      <SvgLabelAt px={(x0 + x1) / 2} py={py - 2} place="n" text="한 주기" tone="algebra" size={12} weight="bold" />
+      <SvgLabelAt px={tx} py={py - 2} place="n" text="한 주기" tone="algebra" size={12} weight="bold" />
     </g>
   );
 }

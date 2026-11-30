@@ -32,6 +32,7 @@ import {
   useStage,
   withDefaults,
 } from "@/widgets/kit";
+import type { Place } from "@/widgets/kit";
 import { isPoly, pDer, pEqual, pEval, pInt, type Poly } from "./H2IntegralPoly";
 
 export const meta: WidgetMeta = {
@@ -152,6 +153,8 @@ export default function H2IntegralSlopeTrail({ params, onState }: WidgetProps<Pa
   const base0 = pEval(noC, ax);
   const startIn = base0 + C >= yMin && base0 + C <= yMax;
   const tgtIn = !!tgt && tgt[0] >= xMin && tgt[0] <= xMax && tgt[1] >= yMin && tgt[1] <= yMax;
+  /** 가장자리 이름표가 무대 옆으로 잘리지 않게: 오른쪽 끝 가까이면 글자를 왼쪽으로, 왼쪽 끝 가까이면 오른쪽으로 뻗는다 */
+  const edgeSide = (x: number) => (x > xMax - 0.3 * (xMax - xMin) ? "w" : x < xMin + 0.3 * (xMax - xMin) ? "e" : "");
   const ghostCs = r.ghosts && !build ? [-3, -2, -1, 1, 2, 3].map((d) => C + d) : [];
 
   const hint = build
@@ -262,12 +265,12 @@ export default function H2IntegralSlopeTrail({ params, onState }: WidgetProps<Pa
             {tgt && tgtIn && <Label x={tgt[0]} y={tgt[1]} place="se" tone={through ? "good" : "brand"} size={13}>{`(${fmtFrac(tgt[0])}, ${fmtFrac(tgt[1])})`}</Label>}
             {/* 무대 밖의 목표 점·출발점은 가장자리에 ▲▼로 어느 쪽에 있는지 알린다 */}
             {tgt && !tgtIn && (
-              <Label x={clamp(tgt[0], xMin, xMax)} y={clamp(tgt[1], yMin, yMax)} place={tgt[1] > yMax ? "s" : tgt[1] < yMin ? "n" : tgt[0] > xMax ? "w" : "e"} tone="brand" size={13} weight="bold">
+              <Label x={clamp(tgt[0], xMin, xMax)} y={clamp(tgt[1], yMin, yMax)} place={tgt[1] > yMax ? (`s${edgeSide(tgt[0])}` as Place) : tgt[1] < yMin ? (`n${edgeSide(tgt[0])}` as Place) : tgt[0] > xMax ? "w" : "e"} tone="brand" size={13} weight="bold">
                 {`${tgt[1] > yMax ? "▲" : tgt[1] < yMin ? "▼" : tgt[0] > xMax ? "▶" : "◀"} 점 (${fmtFrac(tgt[0])}, ${fmtFrac(tgt[1])})`}
               </Label>
             )}
             {!lockC && !startIn && (
-              <Label x={ax} y={base0 + C > yMax ? yMax : yMin} place={base0 + C > yMax ? "se" : "ne"} tone="gold" size={13} weight="bold">
+              <Label x={ax} y={base0 + C > yMax ? yMax : yMin} place={`${base0 + C > yMax ? "s" : "n"}${edgeSide(ax) || "e"}` as Place} tone="gold" size={13} weight="bold">
                 {`${base0 + C > yMax ? "▲" : "▼"} 출발점 (높이 ${fmtFrac(base0 + C)})`}
               </Label>
             )}

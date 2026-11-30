@@ -361,7 +361,14 @@ function MvtNames({ f, lo, hi, c, m, cText }: { f: (t: number) => number; lo: nu
   const pb = pickPlace(s, [hi, fhi], "B", { size: 13, bold: true, candidates: ["ne", ...around] }, { ...ob, boxes: pa ? [pa.box] : [] });
   const taken = [pa?.box, pb?.box].filter((b) => !!b) as { x0: number; x1: number; y0: number; y1: number }[];
   const cSides: Place[] = fc >= 0 ? ["s", "se", "sw", "n", "ne", "nw"] : ["n", "ne", "nw", "s", "se", "sw"];
-  const pc = pickPlace(s, [c, 0], cText, { size: 13, bold: true, candidates: cSides }, { ...ob, segments: [[[c, 0], [c, fc]]], boxes: taken });
+  // x축 아래에 쓸 때는 눈금 숫자 줄보다 아래로 내린다(c가 정수이면 눈금 숫자와 같은 자리라 겹친다)
+  const cOb = { ...ob, segments: [[[c, 0], [c, fc]]] as [Vec2, Vec2][], boxes: taken };
+  const cTry = (side: "s" | "n") =>
+    pickPlace(s, [c, 0], cText, { size: 13, bold: true, gap: side === "s" ? 22 : 8, candidates: cSides.filter((v) => v.startsWith(side)) }, cOb);
+  const cFirst = cTry(fc >= 0 ? "s" : "n");
+  const cSecond = cFirst && cFirst.score > 0 ? cTry(fc >= 0 ? "n" : "s") : null;
+  const pc = cSecond && cFirst && cSecond.score < cFirst.score ? cSecond : cFirst;
+  const cGap = pc?.place.startsWith("s") ? 22 : 8;
   return (
     <>
       <Label x={lo} y={flo} place={pa?.place ?? "nw"} tone="brand" size={13} weight="bold">
@@ -370,7 +377,7 @@ function MvtNames({ f, lo, hi, c, m, cText }: { f: (t: number) => number; lo: nu
       <Label x={hi} y={fhi} place={pb?.place ?? "ne"} tone="brand" size={13} weight="bold">
         B
       </Label>
-      <Label x={c} y={0} place={pc?.place ?? cSides[0]} tone="algebra" size={13} weight="bold">
+      <Label x={c} y={0} place={pc?.place ?? cSides[0]} gap={cGap} tone="algebra" size={13} weight="bold">
         {cText}
       </Label>
     </>
@@ -386,7 +393,8 @@ const fmtPoint = (p: [number, number]) => `(${fmtFrac(p[0])}, ${fmtFrac(p[1])})`
 function SlopeSteps({ x, y, m, f }: { x: number; y: number; m: number; f: (t: number) => number }) {
   const s = useStage();
   const tangent = (t: number) => y + m * (t - x);
-  const flat = Math.abs(m) < 1e-9;
+  // 평평한 자(기울기 0)는 계단을 그리지 않는다: 올라가는 높이가 없어 가로선이 자와 겹치고, 숫자 1만 눈금 숫자 옆에 떠 보인다
+  if (Math.abs(m) < 1e-9) return null;
   const mText = fmtFrac(m);
   // 가로선 [xr, xr + 1] (높이 yr), 세로선 x = xv (yr에서 other까지). 접선 위 어디에 그려도 기울기는 같다.
   // 앞쪽일수록 먼저 고른다: 접점 오른쪽 → 왼쪽 → 한 칸 떨어진 곳 → 세로선이 먼저인 모양
@@ -401,14 +409,14 @@ function SlopeSteps({ x, y, m, f }: { x: number; y: number; m: number; f: (t: nu
     let score = order * 0.1;
     if (sh.xr < s.xMin || sh.xr + 1 > s.xMax || yLo < s.yMin || yHi > s.yMax) score += 20;
     if (s.yMin <= 0 && s.yMax >= 0 && Math.abs(s.sy(sh.yr) - s.sy(0)) < 12) score += 6; // 가로선이 x축 위에
-    if (!flat && s.xMin <= 0 && s.xMax >= 0 && Math.abs(s.sx(sh.xv) - s.sx(0)) < 6) score += 6; // 세로선이 y축 위에
+    if (s.xMin <= 0 && s.xMax >= 0 && Math.abs(s.sx(sh.xv) - s.sx(0)) < 6) score += 6; // 세로선이 y축 위에
     // 숫자는 접선의 반대쪽(삼각형 바깥)에
-    const runSides: Place[] = flat ? ["s", "n"] : tangent(sh.xr + 0.5) > sh.yr ? ["s"] : ["n"];
+    const runSides: Place[] = tangent(sh.xr + 0.5) > sh.yr ? ["s"] : ["n"];
     const risePlace: Place = sh.xv > sh.xr ? "e" : "w";
     const ob = { curves: [f], axes: true, points: [[x, y] as Vec2], pointRadius: 12 };
     const one = pickPlace(s, [sh.xr + 0.5, sh.yr], "1", { size: 12, gap: 6, candidates: runSides }, ob);
     const runPlace = one?.place ?? runSides[0];
-    const rise = flat ? null : pickPlace(s, [sh.xv, (sh.yr + sh.other) / 2], mText, { size: 12, bold: true, gap: 6, candidates: [risePlace] }, { ...ob, boxes: one ? [one.box] : [] });
+    const rise = pickPlace(s, [sh.xv, (sh.yr + sh.other) / 2], mText, { size: 12, bold: true, gap: 6, candidates: [risePlace] }, { ...ob, boxes: one ? [one.box] : [] });
     score += (one?.score ?? 0) + (rise?.score ?? 0);
     if (!best || score < best.score) best = { ...sh, runPlace, risePlace, score };
   }
@@ -422,11 +430,9 @@ function SlopeSteps({ x, y, m, f }: { x: number; y: number; m: number; f: (t: nu
       <Label x={b.xr + 0.5} y={b.yr} place={b.runPlace} gap={6} tone="soft" size={12}>
         1
       </Label>
-      {!flat && (
-        <Label x={b.xv} y={(b.yr + yEnd) / 2} place={b.risePlace} gap={6} tone="algebra" size={12} weight="bold">
-          {mText}
-        </Label>
-      )}
+      <Label x={b.xv} y={(b.yr + yEnd) / 2} place={b.risePlace} gap={6} tone="algebra" size={12} weight="bold">
+        {mText}
+      </Label>
     </>
   );
 }

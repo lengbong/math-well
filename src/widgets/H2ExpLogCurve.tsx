@@ -229,9 +229,9 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
           {tX != null && (
             <>
               <Point x={tX} y={0} tone="good" radius={11} hollow />
-              {/* x축 눈금 숫자(축 아래)와 붙어 읽히지 않게 고리 왼쪽 옆, 축 높이에 쓴다 */}
+              {/* x축 눈금 숫자(축 아래)와 붙어 읽히지 않게 고리 왼쪽 옆, 축 높이에 쓴다(띄어 쓴 말이면 빈칸으로 축 선이 비쳐 보인다) */}
               <Label x={tX} y={0} place="w" gap={16} tone="good" size={12} weight="bold">
-                목표 자리
+                목표
               </Label>
             </>
           )}
@@ -379,16 +379,18 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
 
 /**
  * 곡선 이름표 y = xⁿ. 곡선이 높이 H를 지나는 곳 오른쪽 아래에 붙이되, 오른쪽 자리가 모자라면 왼쪽 위에 붙이고,
- * 주황 가로줄(높이 a)과 겹치는 높이는 피한다.
+ * 주황 가로줄(높이 a)과 겹치는 높이는 피한다. 만나는 점에서 내린 초록 점선(x = ⁿ√a)이 이름표를 가로지르면
+ * 이름표를 그 점선의 오른쪽으로 옮긴다.
  */
 function CurveName({ n, a }: { n: number; a: number }) {
   const s = useStage();
   const pad = 6 / s.unitY;
   const tall = 26 / s.unitY;
+  const wide = 62;
   let pick: { H: number; place: "se" | "nw" } = { H: 10, place: "se" };
   for (const H of [10, 14, 6]) {
     const x = H ** (1 / n);
-    const place = s.sx(x) + 62 <= s.plot.right ? "se" : "nw";
+    const place = s.sx(x) + wide <= s.plot.right ? "se" : "nw";
     const lo = place === "se" ? H - tall : H;
     const hi = place === "se" ? H : H + tall;
     if (a < lo - pad || a > hi + pad) {
@@ -396,5 +398,10 @@ function CurveName({ n, a }: { n: number; a: number }) {
       break;
     }
   }
-  return <Label x={pick.H ** (1 / n)} y={pick.H} place={pick.place} tone="function" tex={`y = x^{${n}}`} />;
+  let x = pick.H ** (1 / n);
+  // 오른쪽 만나는 점(a > 0일 때 x = ⁿ√a)의 점선은 높이 0부터 a까지 선다
+  const r = a > 0 ? a ** (1 / n) : null;
+  if (pick.place === "se" && r != null && r > x && a > pick.H - tall && s.sx(r) < s.sx(x) + wide + 8 && s.sx(r) + wide + 8 <= s.plot.right) x = r;
+  // 왼쪽 위에 붙일 때는 가파르게 올라가는 곡선이 지수 글자에 닿지 않게 조금 더 띄운다
+  return <Label x={x} y={pick.H} place={pick.place} gap={pick.place === "nw" ? 16 : undefined} tone="function" tex={`y = x^{${n}}`} />;
 }
