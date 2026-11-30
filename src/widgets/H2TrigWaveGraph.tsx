@@ -348,11 +348,23 @@ function Transform({
   );
 }
 
-/** 한 주기의 길이를 가로 화살표로 */
+/** 한 주기의 길이를 가로 화살표로. from = 0 이상인 첫 주기의 시작 */
 function PeriodBracket({ from, len, y }: { from: number; len: number; y: number }) {
   const s = useStage();
-  const [x0, py] = s.toSvg([from, y]);
-  const [x1] = s.toSvg([from + len, y]);
+  // y축 눈금 숫자와 겹치지 않게: 화살표와 '한 주기' 글자가 y축에서 떨어지는 첫 주기를 고른다(안 되면 처음 주기 그대로)
+  const axisPx = s.sx(0);
+  let start = from;
+  for (let n = 0; n < 8; n++) {
+    const st = from + n * len;
+    if (st + len > s.xMax) break;
+    const mid = s.sx(st + len / 2);
+    if (s.sx(st) >= axisPx + 10 && mid - 26 >= axisPx + 10) {
+      start = st;
+      break;
+    }
+  }
+  const [x0, py] = s.toSvg([start, y]);
+  const [x1] = s.toSvg([start + len, y]);
   if (x1 - x0 < 16) return null;
   return (
     <g pointerEvents="none">

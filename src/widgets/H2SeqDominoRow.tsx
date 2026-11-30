@@ -212,7 +212,7 @@ export default function H2SeqDominoRow({ params, onState }: WidgetProps<H2SeqDom
             );
           })}
           {xs.map((x0, i) => (
-            <text key={`t${i}`} x={x0 + W / 2} y={BASE + 14} textAnchor="middle" className={`${p.labelP ? "text-[11px]" : "text-[12px]"} ${isFallen(i + 1) ? "fill-strand-function font-bold" : "fill-ink-soft"}`}>
+            <text key={`t${i}`} x={x0 + W / 2} y={BASE + 14} textAnchor="middle" className={`${p.labelP ? "text-[11px]" : count > 8 ? "text-[13px]" : "text-[12px]"} ${isFallen(i + 1) ? "fill-strand-function font-bold" : "fill-ink-soft"}`}>
               {label(i + 1)}
             </text>
           ))}

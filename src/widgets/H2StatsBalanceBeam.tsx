@@ -2,7 +2,7 @@
 /**
  * 확률 막대 시소 — 고2 이산확률변수와 확률분포.
  * 수직선(시소 판) 위 값 x마다 확률 블록(분홍, 한 칸 = 1/den)을 쌓는다. 블록 높이의 합은 1.
- * 금색 받침점을 끌어 시소가 수평이 되는 곳을 찾으면 그곳이 평균(기댓값) E(X)다.
+ * 주황 받침점을 끌어 시소가 수평이 되는 곳을 찾으면 그곳이 평균(기댓값) E(X)다.
  * spread를 켜면 받침점에서 각 값까지의 거리(보라 화살표 = 편차)와 분산·표준편차 표가 나온다.
  * transform을 켜면 모든 값을 Y = aX + b로 바꿔 받침점과 퍼짐이 어떻게 따라가는지 본다.
  *
@@ -15,6 +15,9 @@
  * - fulcrumAt: 받침점 처음 자리(기본 values의 첫 값), fulcrumStep: 끌기 간격(기본 0.1)
  * - spread: 편차 화살표와 분산 표(기본 false)
  * - transform: Y = aX + b 바꾸기(기본 false), name: 확률변수 이름(기본 "X")
+ * - slotLabel: 결과 카드를 놓는 칸의 이름 틀(선택). "{x}" 자리에 값이 들어간다(예: "앞면 {x}개" → "앞면 2개 칸에 놓기").
+ *   확률변수 X를 아직 소개하지 않은 곳에서 쓴다. 없으면 "X = 2 칸에 놓기"
+ * - meanLabel: 평균 값 표시의 이름(선택). 없으면 "평균 E(X)". 기호 E(X)를 배우기 전(도입)에 "받침점의 자리"처럼 쓴다
  * - xMin, xMax: 수직선 범위(기본 값 범위에서 1씩 더), yMax: 세로 최댓값(기본 0.6)
  * - table: 확률분포표(기본 true), unit: 값의 단위(기본 "")
  *
@@ -82,6 +85,8 @@ type Params = {
   spread?: boolean;
   transform?: boolean;
   name?: string;
+  slotLabel?: string;
+  meanLabel?: string;
   xMin?: number;
   xMax?: number;
   yMax?: number;
@@ -104,6 +109,8 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
     spread: false,
     transform: false,
     name: "X",
+    slotLabel: undefined as string | undefined,
+    meanLabel: undefined as string | undefined,
     xMin: undefined as number | undefined,
     xMax: undefined as number | undefined,
     yMax: 0.6,
@@ -165,6 +172,9 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
 
   const editable = (i: number) => (Array.isArray(p.edit) ? p.edit.includes(i) : !!p.edit);
   const X = p.name;
+  /** 칸 이름: 화면 글과 낭독용 */
+  const slot = (x: number) => (p.slotLabel ? p.slotLabel.replace("{x}", fmtNum(x)) : `${X} = ${x}`);
+  const slotAria = (x: number) => (p.slotLabel ? p.slotLabel.replace("{x}", fmtNum(x)) : `${X}=${x}`);
   const showStats = sumIsOne && (mode === "mean" || balanced);
   const u = p.unit;
   const place = (x: number) => {
@@ -193,7 +203,7 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
         </Readout>
       )}
       {showStats && countSum > 0 && (
-        <Readout label={`평균 E(${X})`} tone="gold" emphasis>
+        <Readout label={p.meanLabel ?? `평균 E(${X})`} tone="gold" emphasis>
           {fmtFrac(mv.mean, { maxDen: 400 })}
           {u}
         </Readout>
@@ -225,7 +235,7 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
                   key={o.label}
                   type="button"
                   aria-pressed={pick === i}
-                  aria-label={`${o.label} 고르기${placed[i] != null ? ` (지금 ${X}=${placed[i]})` : ""}`}
+                  aria-label={`${o.label} 고르기${placed[i] != null ? ` (지금 ${slotAria(placed[i] as number)})` : ""}`}
                   onClick={() => setPick(i)}
                   className={`min-h-11 rounded-full border-2 px-3 text-sm font-medium outline-none transition focus-visible:ring-4 ring-strand-data/30 ${
                     pick === i
@@ -245,8 +255,8 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
             </div>
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="놓을 칸">
               {base.map((x) => (
-                <KitButton key={x} tone="function" disabled={pick == null} onClick={() => place(x)} aria-label={`${X}=${x} 칸에 놓기`}>
-                  {X} = {x} 칸에 놓기
+                <KitButton key={x} tone="function" disabled={pick == null} onClick={() => place(x)} aria-label={`${slotAria(x)} 칸에 놓기`}>
+                  {slot(x)} 칸에 놓기
                 </KitButton>
               ))}
               <KitButton
@@ -290,7 +300,7 @@ export default function H2StatsBalanceBeam({ params, onState }: WidgetProps<Para
 
   return (
     <WidgetFrame
-      hint={sorting ? "카드를 골라 칸에 놓아 보세요" : mode === "drag" ? "금색 받침점을 끌어 시소를 수평으로 만들어 보세요" : undefined}
+      hint={sorting ? "카드를 골라 칸에 놓아 보세요" : mode === "drag" ? "주황 받침점을 끌어 시소를 수평으로 만들어 보세요" : undefined}
       readout={readout}
       controls={controls}
       footer={p.table ? <DistTable base={p.transform ? base : null} values={values} cnt={cnt} den={p.den} X={X} mean={mv.mean} spread={p.spread && showStats} /> : undefined}

@@ -3,7 +3,7 @@
  * 정적분의 활용: 속도와 거리(고2 미적분Ⅰ). 그림 비유: "속도 그래프 아래 넓이 = 간 거리".
  * - 위 무대: 속도 그래프 v(t). 0초부터 지금 시각 t까지 넓이를 칠한다. v > 0(앞으로)은 파랑, v < 0(뒤로)은 빨강.
  * - 아래 무대: 수직선 위를 움직이는 점 P. 앞으로 간 구간은 파란 화살표, 뒤로 간 구간은 빨간 화살표로 층층이 쌓는다.
- *   화살표 길이의 합이 움직인 거리 ∫|v|dt, 출발점에서 지금 위치까지(금색)가 위치의 변화량 ∫v dt다.
+ *   화살표 길이의 합이 움직인 거리 ∫|v|dt, 출발점에서 지금 위치까지(주황)가 위치의 변화량 ∫v dt다.
  */
 import { useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
@@ -88,7 +88,12 @@ export default function H2IntegralVelocityTrip({ params, onState }: WidgetProps<
   const T = r.T > 0 ? r.T : 5;
   const step = r.tStep > 0 ? r.tStep : 0.25;
   const [vMin, vMax] = r.vView.length === 2 && r.vView[1] > r.vView[0] ? r.vView : [-6, 6];
-  const [kMin, kMax] = r.track.length === 2 && r.track[1] > r.track[0] ? r.track : [-2, 8];
+  const [trackMin, trackMax] = r.track.length === 2 && r.track[1] > r.track[0] ? r.track : [-2, 8];
+  // 0초~T초 사이에 점 P가 가는 가장 먼 곳까지 수직선에 담는다(track보다 멀리 가면 수직선을 늘린다).
+  // 오른쪽은 P 이름표가 축 끝의 단위 글자와 붙지 않게 조금 더 둔다.
+  const reach = [0, ...pRoots(v, 0, T), T].map((s) => r.x0 + pIntegral(v, 0, s));
+  const kMin = Math.min(trackMin, Math.floor(Math.min(...reach) - 1));
+  const kMax = Math.max(trackMax, Math.ceil(Math.max(...reach) + Math.max(1, 0.15 * (trackMax - trackMin))));
   const qt = (x: number) => cleanFloat(clamp(roundTo(x, step), 0, T));
   const [t, setT] = useState(() => qt(r.t));
 
@@ -162,9 +167,9 @@ export default function H2IntegralVelocityTrip({ params, onState }: WidgetProps<
           ))}
           {Math.abs(disp) > 1e-9 && <Vector from={[r.x0, 0.35]} to={[pos, 0.35]} tone="gold" weight={3} />}
           <Point x={r.x0} y={0} tone="ink" radius={5} hollow />
-          <Label x={r.x0} y={0} place="sw" size={12} tone="soft">출발</Label>
+          <Label x={r.x0} y={0} place="s" gap={8} size={12} tone="soft">출발</Label>
           <Point x={pos} y={0} tone="brand" radius={8} />
-          <Label x={pos} y={0} place="ne" size={13} tone="brand" weight="bold">P</Label>
+          <Label x={pos} y={0} place={pos < r.x0 ? "nw" : "ne"} size={13} tone="brand" weight="bold">P</Label>
         </Stage>
       </div>
     </WidgetFrame>

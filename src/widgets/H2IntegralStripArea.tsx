@@ -2,8 +2,8 @@
 /**
  * 정적분(고2 미적분Ⅰ). 그림 비유: "잘게 자른 막대로 넓이 재기".
  * - 곡선 y = f(x)(파랑)와 x축 사이, x = a에서 x = b까지의 넓이를 칠한다. x축 위는 파랑, 아래는 빨강(음수로 센다).
- * - 금색 막대 n개(왼쪽 끝·오른쪽 끝·가운데 높이)의 넓이 합을 보여 준다. n을 늘리면 막대 합이 칠한 넓이에 다가간다.
- * - accumulate 모드: 오른쪽 끝 x를 밀면 넓이 S(x)가 쌓인다. 아래 무대에 S(x)의 그래프(보라)와 그 점의 접선(금색)을 그린다.
+ * - 주황 막대 n개(왼쪽 끝·오른쪽 끝·가운데 높이)의 넓이 합을 보여 준다. n을 늘리면 막대 합이 칠한 넓이에 다가간다.
+ * - accumulate 모드: 오른쪽 끝 x를 밀면 넓이 S(x)가 쌓인다. 아래 무대에 S(x)의 그래프(보라)와 그 점의 접선(주황)을 그린다.
  *   x를 조금 밀 때 새로 붙는 얇은 조각의 넓이 ≈ f(x) × 폭이라, S의 기울기가 곧 f(x)다(S는 f의 부정적분).
  * - 끝점 a, b는 x축 위 점을 끌거나 화살표 키로 옮긴다.
  */
@@ -223,10 +223,10 @@ export default function H2IntegralStripArea({ params, onState }: WidgetProps<Par
               <FillBetween f={(x) => Math.min(fx(x), 0)} from={Math.min(a, b)} to={Math.max(a, b)} tone="bad" opacity={0.28} />
             </>
           )}
-          {showStrips && !acc && bars.map((q, i) => <Rect key={i} x={q.x0} y={0} width={w} height={q.h} tone="gold" fillTone="gold" fillOpacity={0.3} weight={1.25} />)}
-          {acc && <Rect x={b} y={0} width={slice} height={fb} tone="gold" fillTone="gold" fillOpacity={0.7} weight={1} />}
-          <Segment from={[a, 0]} to={[a, fx(a)]} tone="soft" dashed weight={1.5} />
-          <Segment from={[b, 0]} to={[b, fx(b)]} tone="soft" dashed weight={1.5} />
+          {showStrips && !acc && bars.map((q, i) => <Rect key={i} x={q.x0} y={0} width={w} height={clamp(q.h, yMin, yMax)} tone="gold" fillTone="gold" fillOpacity={0.3} weight={1.25} />)}
+          {acc && <Rect x={b} y={0} width={slice} height={clamp(fb, yMin, yMax)} tone="gold" fillTone="gold" fillOpacity={0.7} weight={1} />}
+          <Segment from={[a, 0]} to={[a, clamp(fx(a), yMin, yMax)]} tone="soft" dashed weight={1.5} />
+          <Segment from={[b, 0]} to={[b, clamp(fx(b), yMin, yMax)]} tone="soft" dashed weight={1.5} />
           <FunctionPlot f={fx} />
           {lk("a") ? <Point x={a} y={0} tone="ink" radius={5} /> : <EndPoint x={a} name="왼쪽 끝 a" onChange={(v) => setA(qe(v))} min={ends[0]} max={ends[1]} step={ends[2]} />}
           {lk("b") && !acc ? (

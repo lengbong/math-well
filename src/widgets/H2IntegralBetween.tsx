@@ -2,8 +2,8 @@
 /**
  * 정적분의 활용: 넓이(고2 미적분Ⅰ). 그림 비유: "높이 차이 막대를 옆으로 쓸어 담기".
  * - 두 곡선 y = f(x)(파랑), y = g(x)(보라. 기본은 x축 y = 0) 사이를 x = a부터 x = b까지 칠한다.
- *   f가 위인 곳은 금색, g가 위인 곳은 빨강: 정적분 ∫(f − g)dx에서 빨강은 음수로 세어져 금색과 지워진다.
- * - 금색 세로 막대(칼날)를 곡선을 따라 끌면 그 x에서의 높이 차이 |f(x) − g(x)|가 보인다.
+ *   f가 위인 곳은 주황, g가 위인 곳은 빨강: 정적분 ∫(f − g)dx에서 빨강은 음수로 세어져 주황과 지워진다.
+ * - 주황 세로 막대(칼날)를 곡선을 따라 끌면 그 x에서의 높이 차이 |f(x) − g(x)|가 보인다.
  *   넓이는 이 막대 길이를 a부터 b까지 쓸어 담은 것, 곧 ∫|f − g|dx다.
  * - 두 곡선이 만나는 점(초록)을 표시해, 끝점을 어디에 맞출지·어디서 나눌지 보이게 한다.
  */
@@ -30,7 +30,7 @@ import {
   useReportState,
   withDefaults,
 } from "@/widgets/kit";
-import { isPoly, pAbsIntegral, pEval, pIntegral, pRoots, pSub, type Poly } from "./H2IntegralPoly";
+import { isPoly, pAbsIntegral, pDer, pEval, pIntegral, pRoots, pSub, type Poly } from "./H2IntegralPoly";
 
 export const meta: WidgetMeta = {
   title: "두 곡선 사이의 넓이",
@@ -119,14 +119,27 @@ export default function H2IntegralBetween({ params, onState }: WidgetProps<Param
   const fTex = texPoly(f, { frac: true });
   const gTex = texPoly(g, { frac: true });
   const gap = cleanFloat(fx(sx) - gx(sx));
+  // 만나는 점의 이름표를 곡선·눈금 숫자와 겹치지 않는 쪽에 둔다.
+  // x축과 만날 때: 곡선이 오른쪽 위로 지나가면 왼쪽 위, 왼쪽 위로 지나가면 오른쪽 위(아래에는 눈금 숫자가 있다).
+  // 두 곡선이 만날 때: 맨 왼쪽 점은 왼쪽, 나머지는 오른쪽(두 곡선 사이의 빈 틈).
+  const meetPlace = (x: number, i: number) => {
+    // 오른쪽 끝 가까이에서는 축 이름 x와 붙지 않게 바로 위에 둔다
+    if (gIsAxis) return pEval(pDer(f), x) >= 0 ? ("nw" as const) : x > xMax - 0.25 * (xMax - xMin) ? ("n" as const) : ("ne" as const);
+    const left = i === 0 && meets.length > 1;
+    // x축 위에서 만나면 축 선에 걸치지 않게 비스듬히 위로
+    if (Math.abs(fx(x)) < 1e-9) return left ? ("nw" as const) : ("ne" as const);
+    return left ? ("w" as const) : ("e" as const);
+  };
+  /** 무대 세로 범위 안으로(선·손잡이가 무대 밖으로 삐져나가지 않게) */
+  const cy = (y: number) => clamp(y, yMin, yMax);
 
   return (
     <WidgetFrame
       hint={
         lk("a") && lk("b")
-          ? "금색 막대를 곡선을 따라 끌어 보세요"
+          ? "주황 막대를 곡선을 따라 끌어 보세요"
           : r.scan
-            ? "금색 막대를 곡선을 따라 끌어 보고, x축 위의 끝점도 옮겨 보세요"
+            ? "주황 막대를 곡선을 따라 끌어 보고, x축 위의 끝점도 옮겨 보세요"
             : "x축 위의 끝점을 옮겨 보세요"
       }
       readout={
@@ -158,28 +171,29 @@ export default function H2IntegralBetween({ params, onState }: WidgetProps<Param
       <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.75} grid axes label={`곡선 y = ${fTex}와 ${gIsAxis ? "x축" : `곡선 y = ${gTex}`} 사이, x = ${fmtFrac(a)}부터 ${fmtFrac(b)}까지`}>
         <FillBetween f={(x) => Math.max(fx(x), gx(x))} g={gx} from={lo} to={hi} tone="gold" opacity={0.35} />
         <FillBetween f={(x) => Math.min(fx(x), gx(x))} g={gx} from={lo} to={hi} tone="bad" opacity={0.3} />
-        <Segment from={[a, Math.min(0, fx(a), gx(a))]} to={[a, Math.max(0, fx(a), gx(a))]} tone="soft" dashed weight={1.5} />
-        <Segment from={[b, Math.min(0, fx(b), gx(b))]} to={[b, Math.max(0, fx(b), gx(b))]} tone="soft" dashed weight={1.5} />
+        <Segment from={[a, cy(Math.min(0, fx(a), gx(a)))]} to={[a, cy(Math.max(0, fx(a), gx(a)))]} tone="soft" dashed weight={1.5} />
+        <Segment from={[b, cy(Math.min(0, fx(b), gx(b)))]} to={[b, cy(Math.max(0, fx(b), gx(b)))]} tone="soft" dashed weight={1.5} />
         {gIsAxis ? <Segment from={[xMin, 0]} to={[xMax, 0]} tone="algebra" weight={3} opacity={0.5} /> : <FunctionPlot f={gx} tone="algebra" weight={2.5} />}
         <FunctionPlot f={fx} />
-        {r.scan && <Segment from={[sx, gx(sx)]} to={[sx, fx(sx)]} tone={gap >= 0 ? "gold" : "bad"} weight={5} />}
-        {meets.map((x) => (
+        {r.scan && <Segment from={[sx, cy(gx(sx))]} to={[sx, cy(fx(sx))]} tone={gap >= 0 ? "gold" : "bad"} weight={5} />}
+        {meets.map((x, i) => (
           <g key={x}>
             <Point x={x} y={fx(x)} tone="good" radius={6} />
-            <Label x={x} y={fx(x)} place={fx(x) > (yMin + yMax) / 2 ? "s" : "n"} gap={10} tone="good" size={12}>{`x = ${fmtFrac(x)}`}</Label>
+            <Label x={x} y={fx(x)} place={meetPlace(x, i)} gap={10} tone="good" size={12}>{`x = ${fmtFrac(x)}`}</Label>
           </g>
         ))}
         {lk("a") ? <Point x={a} y={0} tone="ink" radius={5} /> : <EndPoint x={a} name="왼쪽 끝 a" onChange={(v) => setA(qe(v))} ends={ends} />}
         {lk("b") ? <Point x={b} y={0} tone="ink" radius={5} /> : <EndPoint x={b} name="오른쪽 끝 b" onChange={(v) => setB(qe(v))} ends={ends} />}
-        {r.scan && fx(sx) >= yMin && fx(sx) <= yMax && (
+        {/* 곡선이 무대 밖으로 나간 곳에서는 손잡이를 가장자리에 붙여 둔다(사라지면 다시 잡을 수 없다) */}
+        {r.scan && (
           <DragPoint
             x={sx}
-            y={fx(sx)}
+            y={cy(fx(sx))}
             label="높이 차이 막대"
             tone="gold"
             snap={(p) => {
               const x = cleanFloat(clamp(roundTo(p[0], scanStep), xMin, xMax));
-              return [x, fx(x)];
+              return [x, cy(fx(x))];
             }}
             keyStep={scanStep}
             aria={{ now: sx, min: xMin, max: xMax }}

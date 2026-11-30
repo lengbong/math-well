@@ -234,7 +234,7 @@ export default function H2ProbDialLock({ params, onState }: WidgetProps<H2ProbDi
                   ▼
                 </button>
                 <span className={`text-sm font-bold ${SLOT_TEXT[i]}`}>{factors[i]}가지</span>
-                <span className="text-center text-[10px] leading-tight text-ink-faint">
+                <span className="text-center text-[11px] leading-tight text-ink-faint">
                   {repeat ? `${n}개 모두` : i === 0 ? `${n}개 중 하나` : `앞에서 쓴 ${i}개 빼고`}
                 </span>
               </div>
@@ -249,7 +249,7 @@ export default function H2ProbDialLock({ params, onState }: WidgetProps<H2ProbDi
             <table className="mx-auto border-separate border-spacing-1 text-sm" aria-label="두 칸 번호 판">
               <thead>
                 <tr>
-                  <th className="px-1 text-[10px] font-normal text-ink-faint">
+                  <th className="px-1 text-[11px] font-normal text-ink-faint">
                     <span className={SLOT_TEXT[0]}>첫째</span>＼<span className={SLOT_TEXT[1]}>둘째</span>
                   </th>
                   {pool.map((s) => (

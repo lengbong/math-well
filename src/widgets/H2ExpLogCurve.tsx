@@ -33,6 +33,7 @@ import {
   onGraph,
   roundTo,
   useReportState,
+  useStage,
   withDefaults,
 } from "@/widgets/kit";
 
@@ -222,15 +223,15 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
           label={`y = x의 ${n}제곱 곡선과 높이 ${fmtNum(a)}인 가로줄. 만나는 점 ${roots.length}개`}
         >
           <FunctionPlot f={f} />
-          {/* 이름표는 곡선이 높이 10을 지나는 곳 오른쪽 아래(빈 곳)에 붙인다 */}
-          <Label x={10 ** (1 / n)} y={10} place="se" tone="function" tex={`y = x^{${n}}`} />
+          <CurveName n={n} a={a} />
           <Segment from={[xMin, a]} to={[xMax, a]} tone="gold" weight={2.5} />
           <Label x={xMin + 0.1} y={a} place="ne" tone="gold" tex={`y = ${aTex}`} />
           {tX != null && (
             <>
               <Point x={tX} y={0} tone="good" radius={11} hollow />
-              <Label x={tX} y={0} place={a < 0 ? "sw" : "nw"} tone="good" size={12}>
-                목표
+              {/* x축 눈금 숫자(축 아래)와 붙어 읽히지 않게 고리 바로 위(가로줄이 아래에 있으면 더 아래)에 띄워 쓴다 */}
+              <Label x={tX} y={0} place={a < 0 ? "s" : "n"} gap={a < 0 ? 26 : 16} tone="good" size={12} weight="bold">
+                목표 자리
               </Label>
             </>
           )}
@@ -239,7 +240,8 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
               <Segment from={[r, 0]} to={[r, a]} tone="good" weight={1.5} dashed />
               <Point x={r} y={a} tone="good" radius={6} />
               <Point x={r} y={0} tone="good" radius={4} />
-              <Label x={r} y={0} place={a >= 0 ? "s" : "n"} tone="good" weight="bold">
+              {/* 값은 눈금 숫자가 없는 쪽(축 위)에. 목표 고리와 같은 자리면 고리 옆으로 비킨다 */}
+              <Label x={r} y={0} place={a < 0 ? "n" : r >= 0 ? "ne" : "nw"} gap={tX != null && Math.abs(r - tX) < 1e-9 ? (a >= 0 ? 12 : 14) : a < 0 ? 8 : 5} tone="good" weight="bold">
                 {fmtNum(r, { digits: 2 })}
               </Label>
             </g>
@@ -358,10 +360,33 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
         </Label>
         <Point x={logX} y={N} tone="function" radius={5} />
         <Point x={logX} y={0} tone="good" radius={6} />
-        <Label x={logX} y={0} place="s" tone="good" weight="bold">
+        {/* x ≥ 0이면 눈금 숫자와 붙지 않게 축 위 오른쪽에(그쪽 곡선은 높이 1 위에 있다) */}
+        <Label x={logX} y={0} place={logX >= 0 ? "ne" : "s"} gap={logX >= 0 ? 5 : 8} tone="good" weight="bold">
           {fmtNum(logX, { digits: 2 })}
         </Label>
       </Stage>
     </WidgetFrame>
   );
+}
+
+/**
+ * 곡선 이름표 y = xⁿ. 곡선이 높이 H를 지나는 곳 오른쪽 아래에 붙이되, 오른쪽 자리가 모자라면 왼쪽 위에 붙이고,
+ * 주황 가로줄(높이 a)과 겹치는 높이는 피한다.
+ */
+function CurveName({ n, a }: { n: number; a: number }) {
+  const s = useStage();
+  const pad = 6 / s.unitY;
+  const tall = 26 / s.unitY;
+  let pick: { H: number; place: "se" | "nw" } = { H: 10, place: "se" };
+  for (const H of [10, 14, 6]) {
+    const x = H ** (1 / n);
+    const place = s.sx(x) + 62 <= s.plot.right ? "se" : "nw";
+    const lo = place === "se" ? H - tall : H;
+    const hi = place === "se" ? H : H + tall;
+    if (a < lo - pad || a > hi + pad) {
+      pick = { H, place };
+      break;
+    }
+  }
+  return <Label x={pick.H ** (1 / n)} y={pick.H} place={pick.place} tone="function" tex={`y = x^{${n}}`} />;
 }

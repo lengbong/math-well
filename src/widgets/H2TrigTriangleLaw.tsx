@@ -130,6 +130,37 @@ function Sine({ R0, rSlider, pos0, diam0, all, lock, onState }: { R0: number; rS
     diameter: diam,
   });
 
+  const A2: Vec2 = [-B[0], -B[1]]; // B의 맞은편 끝(지름 BA')
+  // "2R = …" 글자 자리: 지름 BA′ 옆 후보들 가운데 변·보조선·꼭짓점 이름에서 가장 먼 곳
+  const twoRAt: Vec2 = (() => {
+    const ux = (A2[0] - B[0]) / (2 * R);
+    const uy = (A2[1] - B[1]) / (2 * R);
+    const nx = -uy;
+    const ny = ux;
+    const off = R * (0.13 + 0.2 * Math.abs(nx)); // 글자가 가로로 길어, 지름이 세로에 가까울수록 더 띄운다
+    const segs: [Vec2, Vec2][] = [[A, B], [B, C], [C, A], [A2, C]];
+    const toSeg = (q: Vec2, [s0, s1]: [Vec2, Vec2]) => {
+      const dx = s1[0] - s0[0];
+      const dy = s1[1] - s0[1];
+      const L2 = dx * dx + dy * dy || 1;
+      const t = Math.max(0, Math.min(1, ((q[0] - s0[0]) * dx + (q[1] - s0[1]) * dy) / L2));
+      return Math.hypot(q[0] - s0[0] - t * dx, q[1] - s0[1] - t * dy);
+    };
+    let best: Vec2 = [B[0] * 0.3 + A2[0] * 0.7, B[1] * 0.3 + A2[1] * 0.7];
+    let bestScore = -1;
+    for (const t of [0.7, 0.3, 0.55, 0.45, 0.82, 0.18]) {
+      for (const sd of [1, -1]) {
+        const q: Vec2 = [B[0] + ux * 2 * R * t + nx * off * sd, B[1] + uy * 2 * R * t + ny * off * sd];
+        const score = Math.min(...segs.map((sg) => toSeg(q, sg)), Math.hypot(q[0], q[1]) + 0.05 * R, ...[A, B, C, A2].map((v) => Math.hypot(q[0] - v[0], q[1] - v[1]) - 0.1 * R));
+        if (score > bestScore + 1e-9) {
+          bestScore = score;
+          best = q;
+        }
+      }
+    }
+    return best;
+  })();
+
   const move = (i: number) => (q: Vec2) => {
     const d = norm(Math.round(((Math.atan2(q[1], q[0]) * 180) / Math.PI) / STEP) * STEP);
     // 다른 꼭짓점과 10° 안으로 겹치지 않게
@@ -148,7 +179,6 @@ function Sine({ R0, rSlider, pos0, diam0, all, lock, onState }: { R0: number; rS
       },
     },
   );
-  const A2: Vec2 = [-B[0], -B[1]]; // B의 맞은편 끝(지름 BA')
   const out = (P: Vec2, k = 0.42): Vec2 => [P[0] * (1 + k / R), P[1] * (1 + k / R)];
   const V = (rSlider ? 3 : R) + 0.9;
   const names = ["A", "B", "C"];
@@ -211,7 +241,7 @@ function Sine({ R0, rSlider, pos0, diam0, all, lock, onState }: { R0: number; rS
             <Label x={out(A2)[0]} y={out(A2)[1]} place="c" tone="geometry" size={14} weight="bold">
               A′
             </Label>
-            <Label x={(B[0] * 0.3 + A2[0] * 0.7)} y={(B[1] * 0.3 + A2[1] * 0.7)} place="e" tone="geometry" size={13} weight="bold">
+            <Label x={twoRAt[0]} y={twoRAt[1]} place="c" tone="geometry" size={13} weight="bold">
               {`2R = ${n2(2 * R)}`}
             </Label>
           </>

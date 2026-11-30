@@ -25,6 +25,8 @@ import {
   useStage,
   withDefaults,
 } from "@/widgets/kit";
+import type { Place, Vec2 } from "@/widgets/kit";
+import { pickPlace, type Box, type Obstacles } from "@/widgets/H2LimitLabelPlace";
 
 export const meta: WidgetMeta = {
   title: "두 점을 잇는 기울기",
@@ -173,14 +175,15 @@ export default function H2LimitSecantSlope({ params, onState }: WidgetProps<Para
           <>
             <Segment from={[a, fa]} to={[b, fa]} tone="geometry" weight={4} />
             <Segment from={[b, fa]} to={[b, fb]} tone="algebra" weight={4} />
-            <Label x={(a + b) / 2} y={fa} place={dy >= 0 ? "s" : "n"} tone="geometry" size={13} weight="bold">
-              {r.plain ? `${fr(dx)}${xu}` : `Δ${xs} = ${fr(dx)}`}
-            </Label>
-            <Label x={b} y={(fa + fb) / 2} place={dx > 0 ? "e" : "w"} tone="algebra" size={13} weight="bold">
-              {r.plain ? `${fr(dy)}${yu}` : `Δ${ys} = ${fr(dy)}`}
-            </Label>
           </>
         )}
+        <Names
+          f={P.f}
+          a={a}
+          b={b}
+          dxText={r.plain ? `${fr(dx)}${xu}` : `Δ${xs} = ${fr(dx)}`}
+          dyText={r.plain ? `${fr(dy)}${yu}` : `Δ${ys} = ${fr(dy)}`}
+        />
         <DragPoint
           x={a}
           y={fa}
@@ -209,10 +212,73 @@ export default function H2LimitSecantSlope({ params, onState }: WidgetProps<Para
           bubble={() => `B(${fr(b)}, ${fr(fb)})`}
           onChange={([x]) => setB(q(x))}
         />
-        <Label x={a} y={fa} place="nw" size={14} weight="bold">A</Label>
-        <Label x={b} y={fb} place="nw" size={14} weight="bold">B</Label>
       </Stage>
     </WidgetFrame>
+  );
+}
+
+/**
+ * 이름표 A, B와 두 막대의 값(Δx, Δy). 곡선·주황 직선·축 눈금·점과 겹치지 않는 자리를 골라 놓는다.
+ * 막대의 값은 놓을 자리가 없으면(좁은 화면, 작은 삼각형) 그리지 않는다. 같은 값이 아래 값 표시줄에 있다.
+ */
+function Names({ f, a, b, dxText, dyText }: { f: (x: number) => number; a: number; b: number; dxText: string; dyText: string }) {
+  const s = useStage();
+  const fa = f(a);
+  const fb = f(b);
+  const dx = b - a;
+  const dy = fb - fa;
+  const A: Vec2 = [a, fa];
+  const B: Vec2 = [b, fb];
+  const secant = dx !== 0 ? [(x: number) => fa + (dy / dx) * (x - a)] : [];
+  const bars: [Vec2, Vec2][] = dx !== 0 ? [[A, [b, fa]], [[b, fa], B]] : [];
+  const base: Obstacles = { curves: [f, ...secant], segments: bars, axes: true };
+  const around: Place[] = ["nw", "ne", "sw", "se", "n", "s", "w", "e"];
+  const pa = pickPlace(s, A, "A", { bold: true, candidates: around }, { ...base, points: [B] });
+  const pb = pickPlace(s, B, "B", { bold: true, candidates: around }, { ...base, points: [A], boxes: pa ? [pa.box] : [] });
+  const taken = [pa?.box, pb?.box].filter((v): v is Box => !!v);
+  const forBars: Obstacles = { ...base, segments: [], points: [A, B], boxes: taken };
+
+  // Δx: 초록 막대의 위나 아래. 가운데가 막히면 직각 쪽·점 A 쪽으로 옮겨 본다
+  let px: { at: Vec2; place: Place; box: Box } | null = null;
+  if (dx !== 0) {
+    const sides: Place[] = dy >= 0 ? ["s", "n"] : ["n", "s"];
+    for (const t of [0.5, 0.7, 0.3]) {
+      const at: Vec2 = [a + dx * t, fa];
+      const got = pickPlace(s, at, dxText, { size: 13, bold: true, gap: 7, candidates: sides, maxScore: 0 }, { ...forBars, segments: [bars[1]] });
+      if (got) {
+        px = { at, place: got.place, box: got.box };
+        break;
+      }
+    }
+  }
+  // Δy: 보라 막대의 바깥쪽 먼저, 막히면 안쪽
+  let py: { at: Vec2; place: Place } | null = null;
+  if (dx !== 0 && dy !== 0) {
+    const sides: Place[] = dx > 0 ? ["e", "w"] : ["w", "e"];
+    for (const t of [0.5, 0.3, 0.7]) {
+      const at: Vec2 = [b, fa + dy * t];
+      const got = pickPlace(s, at, dyText, { size: 13, bold: true, gap: 7, candidates: sides, maxScore: 0 }, { ...forBars, segments: [bars[0]], boxes: px ? [...taken, px.box] : taken });
+      if (got) {
+        py = { at, place: got.place };
+        break;
+      }
+    }
+  }
+  return (
+    <>
+      {px && (
+        <Label x={px.at[0]} y={px.at[1]} place={px.place} gap={7} tone="geometry" size={13} weight="bold">
+          {dxText}
+        </Label>
+      )}
+      {py && (
+        <Label x={py.at[0]} y={py.at[1]} place={py.place} gap={7} tone="algebra" size={13} weight="bold">
+          {dyText}
+        </Label>
+      )}
+      <Label x={a} y={fa} place={pa?.place ?? "nw"} size={14} weight="bold">A</Label>
+      <Label x={b} y={fb} place={pb?.place ?? "nw"} size={14} weight="bold">B</Label>
+    </>
   );
 }
 

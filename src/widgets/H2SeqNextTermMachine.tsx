@@ -156,7 +156,7 @@ export default function H2SeqNextTermMachine({ params, onState }: WidgetProps<H2
           {terms.map((v, i) => (
             <li key={i} className="flex items-center gap-1">
               {i > 0 && (i > 1 || !fib) && (
-                <span className="flex flex-col items-center text-[10px] leading-tight text-strand-algebra">
+                <span className="flex flex-col items-center text-[11px] leading-tight text-strand-algebra">
                   <span className="whitespace-nowrap">{step(i)}</span>
                   <span aria-hidden>→</span>
                 </span>
@@ -165,7 +165,7 @@ export default function H2SeqNextTermMachine({ params, onState }: WidgetProps<H2
               <span
                 className={`flex min-w-12 flex-col items-center rounded-lg border-2 px-2 py-1 ${i === 0 ? "border-gold bg-gold-soft" : i === count - 1 ? "border-brand bg-brand-soft" : "border-line bg-surface"}`}
               >
-                <span className="text-[10px] text-ink-faint">
+                <span className="text-[11px] text-ink-faint">
                   <Tex>{`a_{${i + 1}}`}</Tex>
                 </span>
                 <b className="text-base text-ink" style={{ fontVariantNumeric: "tabular-nums" }}>

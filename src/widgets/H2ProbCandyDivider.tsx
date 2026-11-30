@@ -221,7 +221,7 @@ export default function H2ProbCandyDivider({ params, onState }: WidgetProps<H2Pr
                     ) : (
                       <rect x={cx - 3} y={4} width={6} height={32} rx={2} className="fill-ink" />
                     )}
-                    <text x={cx} y={50} textAnchor="middle" className="fill-ink-faint text-[10px]">
+                    <text x={cx} y={50} textAnchor="middle" className="fill-ink-faint text-[11px]">
                       {k + 1}
                     </text>
                   </g>

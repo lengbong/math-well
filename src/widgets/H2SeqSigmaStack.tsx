@@ -6,6 +6,8 @@
  *   Σ 기호의 각 부분과 그림을 잇는다.
  * - kind "k": '거꾸로 하나 더 쌓기'를 켜면 n × (n + 1) 직사각형 → Σk = n(n + 1)/2
  * - kind "odd": 'ㄱ자로 다시 놓기'를 켜면 2k − 1개 블록이 ㄱ자로 겹겹이 n × n 정사각형 → Σ(2k − 1) = n²
+ * - kind "sq": '세 벌로 직사각형 만들기'를 켜면 정사각형 묶음 세 벌(왼쪽 탑 파랑, 오른쪽 탑 회색 점선, 가운데는 ㄱ자를 편 보라 띠)이
+ *   가로 2n + 1, 세로 1 + 2 + … + n인 직사각형을 채운다 → 3Σk² = (2n + 1) × n(n + 1)/2
  * - kind "lin": 칸마다 파란 pk개 + 주황 q개 → Σ(pk + q) = pΣk + qn
  *
  * params
@@ -14,8 +16,9 @@
  * - p, q(lin, 기본 2, 1), pMax(3), qMax(4), c(const, 기본 3), lock: ["n","p","q"] 등
  * - pairControl: kind "k"에서 '거꾸로 하나 더 쌓기' 스위치(기본 false)
  * - reshapeControl: kind "odd"에서 'ㄱ자로 다시 놓기' 스위치(기본 false)
+ * - tripleControl: kind "sq"에서 '세 벌로 직사각형 만들기' 스위치(기본 false)
  *
- * onState: { kind, m, n, p, q, c, values, sum, pair, reshape }
+ * onState: { kind, m, n, p, q, c, values, sum, pair, reshape, triple }
  */
 import { useState, type ReactNode } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
@@ -58,6 +61,7 @@ export interface H2SeqSigmaState {
   sum: number;
   pair: boolean;
   reshape: boolean;
+  triple: boolean;
 }
 
 const M_TX = "text-strand-geometry"; // 시작: 초록
@@ -85,6 +89,7 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
     lock: false as boolean | string[],
     pairControl: false,
     reshapeControl: false,
+    tripleControl: false,
   });
   const kinds = (pr.kinds ?? [pr.kind]) as SigmaKind[];
   const [kind, setKind] = useState<SigmaKind>(pr.kind as SigmaKind);
@@ -95,6 +100,7 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
   const [q, setQ] = useState(() => clampInt(pr.q, 0, pr.qMax));
   const [pairOn, setPair] = useState(false);
   const [reshapeOn, setReshape] = useState(false);
+  const [tripleOn, setTriple] = useState(false);
 
   const n = Math.min(nRaw, nMax);
   const m = Math.min(mRaw, n);
@@ -105,7 +111,8 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
   const sum = values.reduce((s, v) => s + v, 0);
   const pair = pairOn && kind === "k" && m === 1 && pr.pairControl;
   const reshape = reshapeOn && kind === "odd" && m === 1 && pr.reshapeControl;
-  useReportState(onState, { kind, m, n, p, q, c, values, sum, pair, reshape });
+  const triple = tripleOn && kind === "sq" && m === 1 && pr.tripleControl;
+  useReportState(onState, { kind, m, n, p, q, c, values, sum, pair, reshape, triple });
 
   // f(k) 글. 일차식 pk + q는 1k, 0k, + 0을 쓰지 않는다
   const pk = p === 1 ? "k" : `${p}k`;
@@ -164,17 +171,23 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
   );
 
   // 그림 크기(viewBox 단위)
-  const colW = 22;
-  const gap = 10;
+  // 칸이 9개 이상이면 칸을 좁혀, 390폭에서도 아래 번호 글자가 11px보다 작아지지 않게 한다
+  const many = n - m + 1 > 8;
+  const colW = many ? 17 : 22;
+  const gap = many ? 6 : 10;
   const x0 = 8;
   const H = Math.max(...values, pair ? n + 1 : 0, 1);
   const cell = Math.min(22, 230 / H);
-  const plotH = reshape ? Math.min(22, 230 / n) * n : H * cell;
+  // 세 벌 직사각형: 가로 2n + 1칸, 세로 1 + 2 + … + n칸
+  const triW = 2 * n + 1;
+  const triH = (n * (n + 1)) / 2;
+  const triS = Math.min(18, 232 / triH);
+  const plotH = reshape ? Math.min(22, 230 / n) * n : triple ? triH * triS : H * cell;
   const top = 18; // 맨 위 블록 위의 수 글자가 잘리지 않게
   const base = top + plotH;
   const cols = ks.length;
-  const vbW = Math.max(x0 * 2 + cols * (colW + gap), 140);
-  const vbH = base + 22;
+  const vbW = triple ? Math.max(x0 * 2 + triW * triS, 200) : Math.max(x0 * 2 + cols * (colW + gap), 140);
+  const vbH = base + (triple ? 20 : 22);
   const colX = (i: number) => x0 + i * (colW + gap);
 
   const blocks: ReactNode[] = [];
@@ -198,6 +211,40 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
     blocks.push(
       <text key="lab" x={x0 + n * s + 6} y={base - (n * s) / 2} className="fill-ink-soft text-[11px]" dominantBaseline="middle">
         {`${n} × ${n}`}
+      </text>,
+    );
+  } else if (triple) {
+    // 위에서부터 k = 1, 2, …, n. k번째 띠(세로 k칸): 왼쪽 k칸 = 첫째 벌의 k×k, 오른쪽 k칸 = 둘째 벌의 k×k,
+    // 가운데 2(n − k) + 1칸짜리 가로줄 k개 = 셋째 벌의 정사각형들을 ㄱ자(홀수 개)로 풀어 편 것
+    const s = triS;
+    const tx0 = (vbW - triW * s) / 2;
+    let row = 0;
+    for (let k = 1; k <= n; k++) {
+      const y = top + row * s;
+      const midW = triW - 2 * k;
+      for (let r = 0; r < k; r++) {
+        for (let cc = 0; cc < k; cc++) {
+          blocks.push(
+            <rect key={`l${k}-${r}-${cc}`} x={tx0 + cc * s} y={y + r * s} width={s} height={s} className="fill-strand-function-soft stroke-strand-function" strokeWidth={0.5} strokeOpacity={0.5} />,
+            <rect key={`r${k}-${r}-${cc}`} x={tx0 + (triW - k + cc) * s} y={y + r * s} width={s} height={s} className="fill-sunken stroke-ink-soft" strokeWidth={0.5} strokeOpacity={0.5} />,
+          );
+        }
+        blocks.push(
+          <rect key={`m${k}-${r}`} x={tx0 + k * s + 1} y={y + r * s + 1} width={midW * s - 2} height={s - 2} rx={2} className="fill-strand-algebra-soft stroke-strand-algebra" strokeWidth={1} />,
+        );
+        for (let cc = 1; cc < midW; cc++)
+          blocks.push(<line key={`mt${k}-${r}-${cc}`} x1={tx0 + (k + cc) * s} x2={tx0 + (k + cc) * s} y1={y + r * s + 3} y2={y + (r + 1) * s - 3} className="stroke-strand-algebra" strokeWidth={0.5} strokeOpacity={0.5} />);
+      }
+      blocks.push(
+        <rect key={`lo${k}`} x={tx0} y={y} width={k * s} height={k * s} fill="none" className="stroke-strand-function" strokeWidth={1.5} />,
+        <rect key={`ro${k}`} x={tx0 + (triW - k) * s} y={y} width={k * s} height={k * s} fill="none" className="stroke-ink-soft" strokeWidth={1.25} strokeDasharray="3 2" />,
+      );
+      row += k;
+    }
+    blocks.push(
+      <rect key="outline" x={tx0 - 2} y={top - 2} width={triW * s + 4} height={triH * s + 4} fill="none" className="stroke-brand" strokeWidth={2} />,
+      <text key="wlab" x={vbW / 2} y={base + 15} textAnchor="middle" className="fill-brand text-[11px] font-semibold">
+        {`가로 ${triW}칸 · 세로 ${triH}칸`}
       </text>,
     );
   } else {
@@ -229,7 +276,7 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
               y={base - (v + j + 1) * cell}
               width={colW}
               height={cell}
-              className="fill-strand-algebra-soft stroke-strand-algebra"
+              className="fill-sunken stroke-ink-soft"
               strokeWidth={1}
               strokeDasharray="3 2"
             />,
@@ -246,7 +293,7 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
           textAnchor="middle"
           className={`text-[11px] ${i === 0 ? "fill-strand-geometry font-bold" : i === cols - 1 ? "fill-strand-data font-bold" : "fill-ink-soft"}`}
         >
-          {`k=${k}`}
+          {many && i > 0 ? k : `k=${k}`}
         </text>,
       );
     });
@@ -260,7 +307,7 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
 
   return (
     <WidgetFrame
-      hint={reshape ? "같은 색 ㄱ자 하나가 한 칸의 블록이에요" : pair ? "보라 점선 블록은 같은 계단을 거꾸로 얹은 거예요" : "칸 하나에 쌓인 블록 수가 더하는 수예요"}
+      hint={triple ? "파랑, 회색 점선, 보라 띠가 저마다 정사각형 묶음 한 벌이에요" : reshape ? "같은 색 ㄱ자 하나가 한 칸의 블록이에요" : pair ? "회색 점선 블록은 같은 계단을 거꾸로 얹은 거예요" : "칸 하나에 쌓인 블록 수가 더하는 수예요"}
       readout={
         <>
           <Readout label="Σ로 쓰면" tone="brand" emphasis>
@@ -278,13 +325,18 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
             </span>
           </Readout>
           {pair && (
-            <Readout label="직사각형" tone="algebra">
+            <Readout label="직사각형" tone="brand">
               <Tex>{`2S = ${n}\\times${n + 1} = ${n * (n + 1)},\\ S = ${sum}`}</Tex>
             </Readout>
           )}
           {reshape && (
             <Readout label="정사각형" tone="function">
               <Tex>{`S = ${n}\\times${n} = ${n * n}`}</Tex>
+            </Readout>
+          )}
+          {triple && (
+            <Readout label="직사각형" tone="brand">
+              <Tex>{`3S = ${triW}\\times${triH} = ${triW * triH},\\ S = ${sum}`}</Tex>
             </Readout>
           )}
           {kind === "lin" && m === 1 && (
@@ -310,6 +362,7 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
                   setKind(v);
                   setPair(false);
                   setReshape(false);
+                  setTriple(false);
                 }}
                 options={kinds.map((k) => ({ value: k, label: KIND_LABEL[k] }))}
                 tone="function"
@@ -322,14 +375,15 @@ export default function H2SeqSigmaStack({ params, onState }: WidgetProps<H2SeqSi
             {kind === "lin" && !isLocked(pr.lock, "p") && <Stepper label={<span className={F_TX}>k의 계수 p</span>} ariaLabel="k의 계수" value={p} onChange={setP} min={0} max={pr.pMax} tone="function" />}
             {kind === "lin" && !isLocked(pr.lock, "q") && <Stepper label={<span className={Q_TX}>더하는 수 q</span>} ariaLabel="더하는 수" value={q} onChange={setQ} min={0} max={pr.qMax} tone="gold" />}
           </div>
-          {pr.pairControl && kind === "k" && m === 1 && <Toggle label="거꾸로 하나 더 쌓기" checked={pairOn} onChange={setPair} tone="algebra" />}
+          {pr.pairControl && kind === "k" && m === 1 && <Toggle label="거꾸로 하나 더 쌓기" checked={pairOn} onChange={setPair} tone="brand" />}
+          {pr.tripleControl && kind === "sq" && m === 1 && <Toggle label="세 벌로 직사각형 만들기" checked={tripleOn} onChange={setTriple} tone="brand" />}
           {pr.reshapeControl && kind === "odd" && m === 1 && <Toggle label="ㄱ자로 다시 놓기" checked={reshapeOn} onChange={setReshape} tone="function" />}
         </div>
       }
     >
       <div className="flex justify-center px-2 py-2">
-        <svg viewBox={`0 0 ${vbW} ${vbH}`} width="100%" style={{ maxWidth: vbW * 1.7, maxHeight: 330 }} role="img" aria-label={`k=${m}부터 ${n}까지 ${fWord}개씩 쌓은 블록, 모두 ${sum}개`}>
-          <line x1={0} x2={vbW} y1={base} y2={base} className="stroke-line" strokeWidth={1} />
+        <svg viewBox={`0 0 ${vbW} ${vbH}`} width="100%" style={{ maxWidth: vbW * 1.7, maxHeight: 330 }} role="img" aria-label={triple ? `k² 블록 묶음 세 벌로 채운 가로 ${triW}칸, 세로 ${triH}칸 직사각형. 한 벌은 ${sum}개` : `k=${m}부터 ${n}까지 ${fWord}개씩 쌓은 블록, 모두 ${sum}개`}>
+          {!triple && <line x1={0} x2={vbW} y1={base} y2={base} className="stroke-line" strokeWidth={1} />}
           {blocks}
         </svg>
       </div>

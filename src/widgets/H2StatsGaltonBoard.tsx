@@ -185,7 +185,7 @@ function Hist({ rel, counts }: { rel: number[]; counts: number[] }) {
             />
           )}
           {counts[k] > 0 && s.unitX >= 22 && (
-            <text x={s.sx(k)} y={s.sy(v) - 4} textAnchor="middle" fontSize={10} className="fill-strand-data" style={halo}>
+            <text x={s.sx(k)} y={s.sy(v) - 4} textAnchor="middle" fontSize={11} className="fill-strand-data" style={halo}>
               {counts[k]}
             </text>
           )}
