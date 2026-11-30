@@ -167,14 +167,14 @@ export default function RelativeFrequencyCompare({ params, onState }: WidgetProp
                 <tr className="border-b border-line text-xs text-ink-faint">
                   <th scope="col" className="py-1 text-center font-normal">도수</th>
                   <th scope="col" className="py-1 text-right font-normal leading-tight">{REL_HEAD}</th>
-                  <th scope="col" className="py-1 text-center font-normal">도수</th>
+                  <th scope="col" className={`py-1 text-center font-normal ${GROUP_GAP}`}>도수</th>
                   <th scope="col" className="py-1 text-right font-normal leading-tight">{REL_HEAD}</th>
                 </tr>
               </thead>
               <tbody>
                 {classes.map((c, i) => (
                   <tr key={i} className="border-b border-line">
-                    <th scope="row" className="py-1 pr-1 text-left font-normal whitespace-nowrap tabular-nums text-ink-soft">
+                    <th scope="row" className="py-1 text-left text-[13px] font-normal whitespace-nowrap sm:text-sm tabular-nums text-ink-soft">
                       {c.from}~{c.to}
                       <span className="sr-only"> 미만</span>
                     </th>
@@ -182,7 +182,7 @@ export default function RelativeFrequencyCompare({ params, onState }: WidgetProp
                       <Count v={fa[i]} editable={A.editable} onBump={(d) => bump("a", i, d)} max={p.maxFreq} name={`${ga.name} ${c.from}~${c.to}`} />
                     </td>
                     <td className="py-1 text-right tabular-nums text-brand">{relText(ga.rel[i]).text}</td>
-                    <td className="py-1 text-center">
+                    <td className={`py-1 text-center ${GROUP_GAP}`}>
                       <Count v={fb[i]} editable={B.editable} onBump={(d) => bump("b", i, d)} max={p.maxFreq} name={`${gb.name} ${c.from}~${c.to}`} />
                     </td>
                     <td className="py-1 text-right tabular-nums text-strand-data">{relText(gb.rel[i]).text}</td>
@@ -192,7 +192,7 @@ export default function RelativeFrequencyCompare({ params, onState }: WidgetProp
                   <th scope="row" className="py-1 text-left">합계</th>
                   <td className="py-1 text-center tabular-nums">{ga.total}</td>
                   <td className="py-1 text-right tabular-nums">{ga.total ? "1" : "0"}</td>
-                  <td className="py-1 text-center tabular-nums">{gb.total}</td>
+                  <td className={`py-1 text-center tabular-nums ${GROUP_GAP}`}>{gb.total}</td>
                   <td className="py-1 text-right tabular-nums">{gb.total ? "1" : "0"}</td>
                 </tr>
               </tbody>
@@ -223,6 +223,9 @@ export default function RelativeFrequencyCompare({ params, onState }: WidgetProp
   );
 }
 
+/** 둘째 집단의 도수 칸 왼쪽 여백: 앞 집단의 상대도수와 붙어 "1 200"처럼 한 수로 읽히지 않게 한다 */
+const GROUP_GAP = "pl-1.5! sm:pl-4!";
+
 /** 좁은 화면에서는 "상대도수" 머리글을 두 줄로 접어 표가 처음 화면에 다 들어오게 한다 */
 const REL_HEAD = (
   <>
@@ -240,13 +243,13 @@ function niceInt(raw: number) {
 function Count({ v, editable, onBump, max, name }: { v: number; editable: boolean; onBump: (d: number) => void; max: number; name: string }) {
   if (!editable) return <span className="tabular-nums text-ink">{v}</span>;
   const btn =
-    "grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-base text-ink outline-none transition hover:bg-sunken focus-visible:ring-4 focus-visible:ring-brand/30 disabled:opacity-35";
+    "grid size-10 shrink-0 place-items-center sm:size-11 rounded-full border border-line bg-surface text-base text-ink outline-none transition hover:bg-sunken focus-visible:ring-4 focus-visible:ring-brand/30 disabled:opacity-35";
   return (
     <span className="inline-flex items-center">
       <button type="button" className={btn} onClick={() => onBump(-1)} disabled={v <= 0} aria-label={`${name} 도수 1 줄이기`} style={{ touchAction: "manipulation" }}>
         −
       </button>
-      <span className="w-6 text-center font-semibold tabular-nums text-ink" aria-live="polite">
+      <span className="w-5 text-center font-semibold tabular-nums text-ink sm:w-6" aria-live="polite">
         {v}
       </span>
       <button type="button" className={btn} onClick={() => onBump(1)} disabled={v >= max} aria-label={`${name} 도수 1 늘리기`} style={{ touchAction: "manipulation" }}>

@@ -218,7 +218,7 @@ export default function M1IntOppositeScene({ params, onState }: WidgetProps<M1In
         className="mx-auto block h-auto w-full"
         style={{ maxWidth: vert ? 380 : 620 }}
         role="img"
-        aria-label={`${sc.name} 눈금. 0을 기준으로 ${vert ? "위" : "오른쪽"}는 ${sc.up}, ${vert ? "아래" : "왼쪽"}는 ${sc.down}. 지금 ${sc.word(value)}, 수로 ${signed(value)}`}
+        aria-label={`${sc.name} 눈금. 0을 기준으로 ${vert ? "위는" : "오른쪽은"} ${sc.up}, ${vert ? "아래는" : "왼쪽은"} ${sc.down}. 지금 ${sc.word(value)}, 수로 ${signed(value)}`}
       >
         {/* 두 영역: + 쪽 주황, − 쪽 파랑 */}
         {vert ? (
@@ -296,7 +296,7 @@ export default function M1IntOppositeScene({ params, onState }: WidgetProps<M1In
           );
         })}
         {sc.unit && (
-          <text x={vert ? A.x! - 16 : A.x1! + 10} y={vert ? A.y0! - 18 : A.y! + 44} textAnchor="end" fontSize={fs(12)} className="fill-ink-faint">
+          <text x={vert ? A.x! - 16 : A.x1! + 10} y={vert ? Math.max(A.y0! - 18, fs(12)) : A.y! + 44} textAnchor="end" fontSize={fs(12)} className="fill-ink-faint">
             단위: {sc.unit}
           </text>
         )}

@@ -402,8 +402,9 @@ function TankScene({ value, yMax, rate }: { value: number; yMax: number; rate: n
   const level = bot - ((bot - top) * value) / yMax;
   const inflow = rate != null && rate > 0 ? rate : 0;
   const outflow = rate != null && rate < 0 ? -rate : 0;
-  // 좁은 화면에서 글자를 키우면 눈금 숫자가 위아래로 붙는다: 그때는 한 칸 건너 적는다
-  const dense = (bot - top) / yMax < fs(12) * 1.15;
+  // 좁은 화면에서 글자를 키우면 눈금 숫자가 위아래로 붙는다: 그때만 한 칸 건너 적는다(넓은 화면은 그대로)
+  const grown = fs(12) > 12;
+  const dense = grown && (bot - top) / yMax < fs(12) * 1.15;
   return (
     <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[480px]" role="img" aria-label={`물통에 물이 ${fmtNum(value)} L 들어 있어요`}>
       {/* 눈금 */}
@@ -435,7 +436,8 @@ function TankScene({ value, yMax, rate }: { value: number; yMax: number; rate: n
       <text x={tx + tw / 2} y={Math.min(bot - 8, level + 18)} textAnchor="middle" fontSize={fs(13)} fontWeight={700} className="fill-strand-function" style={{ fontVariantNumeric: "tabular-nums" }}>
         {`${fmtNum(value)} L`}
       </text>
-      <text x={10} y={44} fontSize={fs(12)} className="fill-ink-faint">
+      {/* 글자를 키운 좁은 화면에서는 눈금 숫자와 붙지 않게 물통 오른쪽 위에 적는다 */}
+      <text x={grown ? tx + tw + 12 : 10} y={grown ? 22 : 44} fontSize={fs(12)} className="fill-ink-faint">
         {inflow === 2 ? "수도: 세게" : inflow === 1 ? "수도: 약하게" : "수도: 잠금"}
       </text>
       {outflow > 0 && (

@@ -200,7 +200,7 @@ export default function PrimeFactorVenn({ params, onState }: WidgetProps<PrimeFa
         </div>
       }
     >
-      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 560 }} aria-label={`${A}${josa(A, "과/와")} ${B}의 소인수 벤 다이어그램`}>
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 560 }} aria-label={`${josa(A, "과/와")} ${B}의 소인수 벤 다이어그램`}>
         <ellipse cx={145} cy={140} rx={130} ry={112} className="fill-strand-algebra-soft stroke-strand-algebra" strokeWidth={2} fillOpacity={0.55} />
         <ellipse cx={255} cy={140} rx={130} ry={112} className="fill-strand-function-soft stroke-strand-function" strokeWidth={2} fillOpacity={0.55} />
         <text x={8} y={20} fontSize={fs(18)} fontWeight={700} className="fill-strand-algebra" style={{ fontVariantNumeric: "tabular-nums" }}>
