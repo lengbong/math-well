@@ -34,7 +34,7 @@ const TONE: Record<Tone, { label: string; box: string; tag: string; icon: ReactN
   },
 };
 
-export function Callout({ tone, title, md }: { tone: Tone; title?: string; md: string }) {
+export function Callout({ tone, title, md, linkFrom }: { tone: Tone; title?: string; md: string; linkFrom?: string }) {
   const t = TONE[tone];
   return (
     <aside className={`my-4 rounded-r-card border-l-4 px-4 py-3 ${t.box}`}>
@@ -45,7 +45,7 @@ export function Callout({ tone, title, md }: { tone: Tone; title?: string; md: s
         {t.label}
         {title && <span className="font-semibold text-ink">· {title}</span>}
       </p>
-      <Md className="text-[0.95rem] text-ink">{md}</Md>
+      <Md className="text-[0.95rem] text-ink" linkFrom={linkFrom}>{md}</Md>
     </aside>
   );
 }

@@ -1,11 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import type { Block } from "@/content/types";
 import { Md, Tex } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
 import { Callout } from "./Callout";
 import { QuestionCard } from "./QuestionCard";
-import { useLesson } from "./LessonContext";
+import { LessonContext, useLesson } from "./LessonContext";
 import { useProgress } from "@/lib/progress/store";
 import { checkKey } from "@/lib/review/questions";
 import { sfx } from "@/lib/sound";
@@ -26,9 +26,11 @@ export function Blocks({ blocks, path }: { blocks: Block[]; path: string }) {
 }
 
 function BlockView({ block, path }: { block: Block; path: string }) {
+  // 설명 글(본문·그림 설명·강조 상자)의 개념 낱말에는 링크를 건다. 문제에는 걸지 않는다
+  const linkFrom = useContext(LessonContext)?.conceptId;
   switch (block.type) {
     case "text":
-      return <Md className="text-[1.02rem] text-ink">{block.md}</Md>;
+      return <Md className="text-[1.02rem] text-ink" linkFrom={linkFrom}>{block.md}</Md>;
     case "math":
       return <Tex block>{block.tex}</Tex>;
     case "widget":
@@ -37,13 +39,13 @@ function BlockView({ block, path }: { block: Block; path: string }) {
           <WidgetHost widget={block.widget} params={block.params} />
           {block.caption && (
             <figcaption className="mt-2 text-center text-sm text-ink-soft">
-              <Md>{block.caption}</Md>
+              <Md linkFrom={linkFrom}>{block.caption}</Md>
             </figcaption>
           )}
         </figure>
       );
     case "callout":
-      return <Callout tone={block.tone} title={block.title} md={block.md} />;
+      return <Callout tone={block.tone} title={block.title} md={block.md} linkFrom={linkFrom} />;
     case "check":
       return <Check question={block.question} path={block.key ?? path} />;
     case "reveal":

@@ -164,7 +164,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                         </button>
                       )}
                     </div>
-                    <Md className="mt-3 text-[1.02rem] text-ink">{lesson.hook.md}</Md>
+                    <Md className="mt-3 text-[1.02rem] text-ink" linkFrom={id}>{lesson.hook.md}</Md>
                     {lesson.hook.widget && (
                       <div className="mt-4">
                         <WidgetHost widget={lesson.hook.widget.widget} params={lesson.hook.widget.params} />

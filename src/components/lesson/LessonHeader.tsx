@@ -6,6 +6,7 @@ import { gradeOf, strandOf } from "@/content/curriculum";
 import { READY_IDS } from "@/content/lessons/registry.gen";
 import { digHref, STRAND_STYLE } from "./strand";
 import { sfx } from "@/lib/sound";
+import { MdInline } from "@/components/common/Md";
 
 /** 지나온 길(빵부스러기)과 돌아가기 */
 export function Trail({ trail, current }: { trail: string[]; current: Concept }) {
@@ -58,7 +59,9 @@ export function LessonHeader({ concept }: { concept: Concept }) {
         </span>
       </div>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{concept.title}</h1>
-      <p className="mt-2 text-lg leading-relaxed text-ink-soft">{concept.summary}</p>
+      <p className="mt-2 text-lg leading-relaxed text-ink-soft">
+        <MdInline linkFrom={concept.id}>{concept.summary}</MdInline>
+      </p>
       {concept.why && (
         <p className="mt-2 text-sm text-ink-soft">
           <span className="font-semibold text-ink">이걸 왜 배워요?</span> {concept.why}
