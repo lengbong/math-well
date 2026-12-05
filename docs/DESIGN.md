@@ -17,7 +17,7 @@
 |---|---|---|
 | `/` | 홈 | 이어서 하기, 오늘의 추천, 연속 학습일, 레벨 |
 | `/map` | 개념 지도 | 초6~고3 전체 개념을 갈래(가로 5줄) × 학년(세로)으로. 익힌 개념이 밝아진다 |
-| `/concept/[id]` | 레슨 | 도입 이야기 → 단계별 탐구 → 왜? 파고들기 → 도전 과제. 옆에 AI 튜터 |
+| `/concept/[id]` | 레슨 | 도입 이야기 → 단계별 탐구 → 왜? 파고들기 → 도전 과제. 옆에 AI 튜터. 대본이 있는 개념은 [선생님과 함께] — 3D 선생님이 말로 진행(docs/TEACHER.md) |
 | `/review` | 오늘의 복습 | 익힌 개념을 1·3·7·21·60일 뒤 다시 묻는 짧은 세트. `/review/notes` = 오답 노트 |
 | `/lab` | 실험실 | 모든 위젯을 목적 없이 자유롭게 만져 보는 곳 |
 | `/me` | 내 기록 | 레벨, 배지, 학습 달력, 갈래별 성장, 기록 내보내기/가져오기 |
@@ -52,6 +52,8 @@
 1. **왜? 나무**: 준비된 질문을 눌러 답을 펼치고, 그 안에서 다시 더 깊은 질문으로.
 2. **뿌리 개념**: 레슨 머리에 "이 개념의 뿌리" 칩(prereqs). 누르면 그 개념 레슨으로 내려가고, 지나온 길(빵부스러기)이 남아 돌아올 수 있다.
 3. **AI 튜터**: 준비된 답에 없는 질문. 현재 개념·단계·열어 본 왜?를 맥락으로 받고, 답을 바로 주지 않고 되묻는 방식으로 이끈다.
+
+**선생님과 함께**(docs/TEACHER.md): 대본(`src/content/teacher/<id>.ts`)이 있는 레슨은 3D 선생님이 레슨을 그대로 말로 진행한다 — 블록을 하나씩 꺼내 설명하고, 위젯을 만지거나 문제를 풀 때까지 기다렸다가 반응한다. 막히면 대본의 힌트 → AI 튜터 → 왜? 파고들기. 레슨 내용은 같고, 진행하는 사람만 다르다.
 
 ## 5. 위젯 규칙
 
@@ -101,9 +103,11 @@ src/components/shell/     내비게이션 등 공통 틀
 src/components/map/       개념 지도
 src/components/lesson/    블록 렌더러, 문제 엔진, 왜? 나무, 도전 과제, 위젯 로더
 src/components/tutor/     튜터 패널
-src/content/              types, curriculum, graph, concepts/, lessons/
+src/components/teacher/   선생님과 함께(수업 진행·목소리·화상 패널), teacher3d/ = 3D 교실·선생님
+src/content/              types, curriculum, graph, concepts/, lessons/, teacher/(선생님 대본)
 src/widgets/              위젯(파일 1개 = 위젯 1개), kit/ = 공용 도구
-src/lib/                  progress/, badges 등
+src/lib/                  progress/, badges, teacher/(수업 계획·진행·읽을 말 — 순수 함수) 등
+public/teacher3d/         3D 선생님 에셋(Rocketbox MIT · Poly Haven CC0)
 scripts/                  gen-registry, validate-content
 ```
 
@@ -122,6 +126,7 @@ GitHub Pages(https://lengbong.github.io/math-well/). 브랜치는 `main` 하나�
 - 상호작용이 있는 컴포넌트는 `"use client"`. 기록에 의존하는 UI는 `useProgressReady()`가 true가 된 뒤 그린다.
 - 색·그림자·모서리는 토큰으로만. 외부 글꼴·이미지·CDN을 불러오지 않는다.
 - 의존성을 새로 추가하지 않는다(react, next, tailwind, zustand, katex, @anthropic-ai/sdk로 충분).
+  예외 하나: 3D 선생님(사용자 결정) — `three`, `@react-three/fiber`, `@react-three/drei`. `src/components/teacher3d/`에서만 쓰고, 수업을 시작할 때 `next/dynamic`으로 받는다.
 - 화면 글은 모두 한국어 해요체. 수학 용어는 한국 교과서(2022 개정 교육과정) 표기를 따른다.
 - 끝내기 전에 `npm run typecheck`, `npm run lint`, `npm run validate`, `npm test`를 통과시킨다.
 - 단위 테스트는 Vitest로, 대상 파일 옆에 `*.test.ts`로 둔다(순수 로직 위주. 기대값은 구현이 아니라 이 문서와 의도에서 정한다).

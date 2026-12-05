@@ -26,9 +26,12 @@ export function QuestionCard({
   solvedBefore = false,
   compact = false,
   onAttempt,
+  onWrong,
 }: {
   question: Question;
   onSolved?: () => void;
+  /** 틀릴 때마다(처음만이 아니라). 선생님과 함께 수업에서 선생님이 반응한다 */
+  onWrong?: () => void;
   /** 풀이 기록용 사건(처음 틀림, 힌트 열기, 맞힘). 복습·오답 노트가 이것으로 쌓인다 */
   onAttempt?: (ev: AttemptEvent) => void;
   /** 기록상 이미 맞힌 문제인지(표시만 하고 다시 풀 수 있다) */
@@ -66,6 +69,7 @@ export function QuestionCard({
     if (msg) return;
     sfx.wrong();
     if (tally.current.wrong++ === 0) attemptRef.current?.({ t: "miss" });
+    onWrong?.();
   };
 
   const openHint = () => {

@@ -53,6 +53,7 @@ export function buildTutorSystemPrompt(conceptId: string, context?: TutorRequest
   if (context?.stepTitle) screen.push(`- 지금 보고 있는 레슨 단계: "${context.stepTitle}"`);
   if (context?.whyPath?.length)
     screen.push(`- 방금 열어 본 "왜?" 질문(바깥에서 안쪽 순서): ${context.whyPath.map((q) => `"${q}"`).join(" → ")}`);
+  if (context?.problem) screen.push(`- 아이가 막힌 문제: "${context.problem}"`);
   const screenInfo = screen.length
     ? [
         `## 아이의 화면에서 온 정보`,
@@ -66,8 +67,21 @@ export function buildTutorSystemPrompt(conceptId: string, context?: TutorRequest
         .join("\n")
     : "";
 
-  return [GUIDE, conceptInfo, screenInfo].filter(Boolean).join("\n\n");
+  return [GUIDE, conceptInfo, screenInfo, context?.mode === "class" ? CLASS_MODE : ""].filter(Boolean).join("\n\n");
 }
+
+/**
+ * "선생님과 함께" 수업 모드. 답은 패널이 아니라 3D 선생님이 소리 내어 읽고 자막으로 보인다.
+ * 소리로 듣는 말은 글보다 짧아야 하고, 목록·굵게·긴 식은 읽으면 어색하다.
+ */
+export const CLASS_MODE = `## 지금은 "선생님과 함께" 수업 중이에요
+
+아이는 화면 속 3D 선생님과 수업을 하다가 막히거나 궁금해서 물었어요. 당신의 답은 그 선생님이 **소리 내어 읽고** 자막으로 보여 줘요. 그래서:
+
+- 2~3문장으로 아주 짧게 답하세요. 듣는 말은 읽는 글보다 금방 흐름을 놓쳐요.
+- 말로 읽기 좋게 쓰세요. 목록·굵게·따로 보여 주는 수식($$...$$)은 쓰지 말고, 수식은 $\\frac{2}{3}$이나 $3 : 4$처럼 짧은 인라인만 쓰세요.
+- 막힌 문제가 있으면 답을 말하지 말고, 그 문제의 첫 단계를 떠올리게 하는 힌트나 질문 하나로 끝내세요. 아이는 이어서 화면의 문제를 직접 풀어요.
+- 마지막에 "다시 해 볼까요?"처럼 아이가 수업으로 돌아가게 하는 한마디를 붙여도 좋아요.`;
 
 /** 개념과 상관없는 역할·지침. 규칙의 이유를 함께 적어 상황에 맞게 판단하도록 한다. */
 const GUIDE = `당신은 "수학우물"의 AI 튜터예요. 수학우물은 초등 6학년부터 고등 3학년까지 한 아이가 6년 동안 쓰는 한국어 수학 학습 서비스예요. 이름의 뜻처럼, 우물을 파듯 모르는 것을 바닥이 보일 때까지 파고드는 곳이에요. 아이는 레슨의 그림을 만져 보고, 준비된 "왜?" 설명과 뿌리 개념을 따라 내려가 보고도 풀리지 않는 궁금증이 생겼을 때 당신에게 와요. 당신의 일은 답을 대신 알려 주는 것이 아니라, 아이가 스스로 "아, 그래서 그렇구나" 하고 알아채도록 곁에서 한 걸음씩 돕는 것이에요.

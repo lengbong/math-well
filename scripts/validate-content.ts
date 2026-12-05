@@ -2,6 +2,8 @@
 import { CONCEPTS } from "../src/content/concepts";
 import { GRADES, STRANDS, gradeIndex } from "../src/content/curriculum";
 import { lessonLoaders } from "../src/content/lessons/registry.gen";
+import { teacherLoaders } from "../src/content/teacher/registry.gen";
+import { checkTeacherScript } from "../src/lib/teacher/plan";
 import { widgetLoaders } from "../src/widgets/registry.gen";
 import type { Block, Question, WhyNode } from "../src/content/types";
 import { lessonQuestions } from "../src/lib/review/questions";
@@ -129,7 +131,20 @@ async function main() {
     }
     checkFractionJosa(id, JSON.stringify(lesson));
   }
-  console.log(`개념 ${CONCEPTS.length}개, 레슨 ${Object.keys(lessonLoaders).length}개, 위젯 ${widgetNames.size}개`);
+  // 선생님 대본(src/content/teacher): 짝이 되는 레슨이 있고, 단계·블록 번호·말이 레슨과 맞는지
+  for (const [id, load] of Object.entries(teacherLoaders)) {
+    const script = (await load()).default;
+    if (script.conceptId !== id) err(`선생님 대본 ${id}: conceptId 불일치(${script.conceptId})`);
+    const loadLesson = lessonLoaders[id];
+    if (!loadLesson) {
+      err(`선생님 대본 ${id}: 레슨이 없음`);
+      continue;
+    }
+    for (const m of checkTeacherScript((await loadLesson()).default, script)) err(`선생님 대본 ${id}: ${m}`);
+  }
+  console.log(
+    `개념 ${CONCEPTS.length}개, 레슨 ${Object.keys(lessonLoaders).length}개, 위젯 ${widgetNames.size}개, 선생님 대본 ${Object.keys(teacherLoaders).length}개`,
+  );
   if (errors.length) {
     console.error(errors.map((e) => "✗ " + e).join("\n"));
     process.exit(1);

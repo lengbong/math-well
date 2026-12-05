@@ -1,5 +1,5 @@
 "use client";
-import { useContext, useState } from "react";
+import { useContext, useState, type ReactNode } from "react";
 import type { Block } from "@/content/types";
 import { Md, Tex } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
@@ -15,12 +15,43 @@ import { sfx } from "@/lib/sound";
  * (예: "s2.3" = 단계 s2의 네 번째 블록). 레슨을 고쳐 블록 순서가 바뀌면 키도 바뀌므로,
  * 공개된 레슨의 확인 문제를 옮길 때는 블록의 `key`에 옛 자리를 적어 기록을 잇는다.
  */
-export function Blocks({ blocks, path }: { blocks: Block[]; path: string }) {
+export function Blocks({ blocks, path, limit }: { blocks: Block[]; path: string; limit?: number }) {
+  const point = useContext(LessonContext)?.teacherPoint;
   return (
     <div className="space-y-3">
-      {blocks.map((b, i) => (
-        <BlockView key={i} block={b} path={`${path}.${i}`} />
-      ))}
+      {blocks.slice(0, limit ?? blocks.length).map((b, i) => {
+        const at = `${path}.${i}`;
+        return (
+          <div
+            key={i}
+            data-teacher-at={at}
+            className={`scroll-my-28 rounded-card transition-shadow ${point === at ? "mw-teacher-point" : ""} ${limit !== undefined ? "mw-reveal" : ""}`}
+          >
+            <BlockView block={b} path={at} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * 선생님과 함께 수업 중이면 위젯을 만진 것(누르기·키·값 바꾸기)을 선생님에게 알린다.
+ * 캡처 단계에서 듣는다 — 위젯이 사건을 멈춰도(stopPropagation) 놓치지 않는다. Tab 이동은 만진 것이 아니다.
+ */
+export function TeacherTouch({ at, children }: { at: string; children: ReactNode }) {
+  const send = useContext(LessonContext)?.onTeacherEvent;
+  if (!send) return <>{children}</>;
+  const touch = () => send({ t: "touch", at });
+  return (
+    <div
+      onPointerDownCapture={touch}
+      onChangeCapture={touch}
+      onKeyDownCapture={(e) => {
+        if (e.key !== "Tab" && e.key !== "Shift") touch();
+      }}
+    >
+      {children}
     </div>
   );
 }
@@ -36,7 +67,9 @@ function BlockView({ block, path }: { block: Block; path: string }) {
     case "widget":
       return (
         <figure className="my-4">
-          <WidgetHost widget={block.widget} params={block.params} />
+          <TeacherTouch at={path}>
+            <WidgetHost widget={block.widget} params={block.params} />
+          </TeacherTouch>
           {block.caption && (
             <figcaption className="mt-2 text-center text-sm text-ink-soft">
               <Md linkFrom={linkFrom}>{block.caption}</Md>
@@ -47,21 +80,27 @@ function BlockView({ block, path }: { block: Block; path: string }) {
     case "callout":
       return <Callout tone={block.tone} title={block.title} md={block.md} linkFrom={linkFrom} />;
     case "check":
-      return <Check question={block.question} path={block.key ?? path} />;
+      return <Check question={block.question} path={block.key ?? path} at={path} />;
     case "reveal":
       return <Reveal label={block.label} blocks={block.blocks} path={path} />;
   }
 }
 
-function Check({ question, path }: { question: Extract<Block, { type: "check" }>["question"]; path: string }) {
-  const { onCheckSolved, checksDone, conceptId } = useLesson();
+/** 확인 문제. path는 기록 키(블록의 key가 있으면 그것), at은 블록의 자리(선생님이 짝짓는 데 쓴다) */
+function Check({ question, path, at }: { question: Extract<Block, { type: "check" }>["question"]; path: string; at: string }) {
+  const { onCheckSolved, checksDone, conceptId, onTeacherEvent: teach } = useLesson();
   return (
     <div className="my-4">
       <QuestionCard
         question={question}
         solvedBefore={checksDone.includes(path)}
         onSolved={() => onCheckSolved(path)}
-        onAttempt={(ev) => useProgress.getState().recordAttempt(conceptId, checkKey(path), ev)}
+        onAttempt={(ev) => {
+          useProgress.getState().recordAttempt(conceptId, checkKey(path), ev);
+          if (ev.t === "hint") teach?.({ t: "hint", at, n: ev.n });
+          if (ev.t === "solved") teach?.({ t: "solved", at });
+        }}
+        onWrong={teach && (() => teach({ t: "miss", at }))}
       />
     </div>
   );

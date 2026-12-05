@@ -8,11 +8,22 @@ import type { LessonStep } from "@/content/types";
 import { Blocks } from "./Blocks";
 import { sfx } from "@/lib/sound";
 
+/** 선생님과 함께 수업 중일 때 선생님이 어디까지 칠판에 꺼냈는지 */
+export interface TeacherBoard {
+  /** 선생님이 다루는 단계(도입·마무리면 null) */
+  step: number | null;
+  /** 그 단계에서 꺼낸 마지막 블록 번호(-1 = 아직 없음) */
+  revealUpTo: number;
+  /** 단계 설명이 끝나 "다음 단계"를 기다리는 중 */
+  atEnd: boolean;
+}
+
 export function StepFlow({
   steps,
   current,
   done,
   onNext,
+  teacher,
 }: {
   steps: LessonStep[];
   /** 지금 집중하는 단계 번호(steps.length면 모두 마침) */
@@ -20,6 +31,8 @@ export function StepFlow({
   done: string[];
   /** 지금 단계를 마치고 다음으로 */
   onNext: () => void;
+  /** 선생님과 함께 수업 중이면 블록을 선생님이 꺼낸 만큼만 보이고, 단계 설명이 끝나야 "다음 단계"가 나온다 */
+  teacher?: TeacherBoard;
 }) {
   const [peek, setPeek] = useState<string[]>([]);
   const focusRef = useRef<HTMLHeadingElement>(null);
@@ -67,8 +80,12 @@ export function StepFlow({
           }
           if (i === current) {
             const last = i === steps.length - 1;
+            // 선생님이 이 단계를 다루면 꺼낸 만큼만, 아직 도입 중이면 아무것도(이 단계가 아니면 전부)
+            const limit = !teacher ? undefined : teacher.step === i ? teacher.revealUpTo + 1 : teacher.step === null ? 0 : undefined;
+            // 도입 이야기 중에는 숨기고, 이 단계를 설명 중이면 설명이 끝난 뒤에
+            const canNext = !teacher || (teacher.step === i ? teacher.atEnd : teacher.step !== null);
             return (
-              <li key={s.id} className="rounded-card bg-surface p-4 shadow-card ring-1 ring-brand sm:p-6">
+              <li key={s.id} data-teacher-at={`${s.id}.start`} className="rounded-card bg-surface p-4 shadow-card ring-1 ring-brand sm:p-6">
                 <p className="text-xs font-semibold text-brand">
                   {i + 1}단계 / {steps.length}
                 </p>
@@ -76,16 +93,25 @@ export function StepFlow({
                   {s.title}
                 </h3>
                 <div className="mt-4">
-                  <Blocks blocks={s.blocks} path={s.id} />
+                  <Blocks blocks={s.blocks} path={s.id} limit={limit} />
+                  {limit === 0 && (
+                    <p className="rounded-card border border-dashed border-line px-4 py-6 text-center text-sm text-ink-soft">
+                      {teacher?.step === null ? "도입 이야기가 끝나면 선생님이 여기에 하나씩 꺼내 설명해요." : "선생님이 하나씩 꺼내 설명해요."}
+                    </p>
+                  )}
                 </div>
-                <div className="mt-6 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={onNext}
-                    className="min-h-11 rounded-full bg-brand px-6 font-semibold text-surface transition hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                  >
-                    {last ? "단계 모두 마치기 ✓" : "다음 단계 →"}
-                  </button>
+                <div className="mt-6 flex justify-end" data-teacher-at={`${s.id}.end`}>
+                  {canNext ? (
+                    <button
+                      type="button"
+                      onClick={onNext}
+                      className="min-h-11 rounded-full bg-brand px-6 font-semibold text-surface transition hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                      {last ? "단계 모두 마치기 ✓" : "다음 단계 →"}
+                    </button>
+                  ) : (
+                    <p className="text-sm text-ink-faint">선생님 설명이 끝나면 &lsquo;다음 단계&rsquo;가 나와요.</p>
+                  )}
                 </div>
               </li>
             );

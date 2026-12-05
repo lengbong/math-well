@@ -9,10 +9,14 @@ import { getConcept, nextOf } from "@/content/graph";
 import { lessonLoaders } from "@/content/lessons/registry.gen";
 import { Md } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
+import { bringIntoView, teacherSpot } from "@/components/teacher/scroll";
+import { TeacherAside, TeacherDock } from "@/components/teacher/TeacherPanel";
+import { useTeacherClass } from "@/components/teacher/useTeacherClass";
 import type { TutorContext } from "@/components/tutor/TutorPanel";
 import { useProgress, useProgressReady, type AttemptEvent } from "@/lib/progress/store";
 import { challengeKey } from "@/lib/review/questions";
 import { sfx } from "@/lib/sound";
+import { TeacherTouch } from "./Blocks";
 import { Challenges } from "./Challenges";
 import { LessonContext, type LessonCtx } from "./LessonContext";
 import { LessonHeader, Trail } from "./LessonHeader";
@@ -50,6 +54,9 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
       alive = false;
     };
   }, [id]);
+
+  // 선생님과 함께(대본이 있는 개념만) — 아래 단계·도전 과제 처리가 선생님에게도 알린다
+  const teacher = useTeacherClass(id, lesson, concept.title);
 
   const cp = useProgress((s) => s.concepts[id]);
   const stepsDone = cp?.stepsDone ?? EMPTY;
@@ -89,6 +96,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
     if (s) sfx.step(current === lesson.steps.length - 1);
     if (s) useProgress.getState().completeStep(id, s.id);
     setCurrent(current + 1);
+    teacher.send({ t: "next-step", step: current + 1 });
     checkMastery();
   };
 
@@ -110,14 +118,40 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
   const stepTitle = lesson?.steps[current]?.title;
   const tutorContext: TutorContext = useMemo(() => ({ stepTitle, whyPath, seedQuestion: seed }), [stepTitle, whyPath, seed]);
 
+  /* ── 선생님과 함께(대본이 있는 개념만) ── */
+  const teaching = !!teacher.session;
+  const teacherAt = teacher.view?.pointAt ?? null;
+  const startTeacher = () => {
+    if (!lesson) return;
+    // 단계를 다 마쳤으면 처음부터 다시 듣는다
+    const again = current >= lesson.steps.length;
+    if (again) setCurrent(0);
+    setTutorOpen(false);
+    teacher.start(again ? 0 : current, again || (current === 0 && stepsDone.length === 0));
+  };
+  // 선생님이 가리키는 자리를 화면 안으로(새로 꺼낸 블록이 그려진 다음에)
+  useEffect(() => {
+    if (!teacherAt) return;
+    const raf = requestAnimationFrame(() => {
+      const el = teacherSpot(teacherAt);
+      if (el) bringIntoView(el);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [teacherAt]);
+
+  const teacherSession = teacher.session;
+  const teacherSend = teacher.send;
   const ctx: LessonCtx = useMemo(
     () => ({
       conceptId: id,
       checksDone,
       onCheckSolved: (key) => useProgress.getState().completeCheck(id, key),
-      askTutor,
+      // 수업 중에는 튜터 대신 선생님이 받는다
+      askTutor: teacherSession ? (q?: string) => void (q && teacherSession.ask(q)) : askTutor,
+      onTeacherEvent: teacherSession ? teacherSend : undefined,
+      teacherPoint: teacherAt,
     }),
-    [id, checksDone, askTutor],
+    [id, checksDone, askTutor, teacherSession, teacherSend, teacherAt],
   );
 
   const onOpenWhy = (node: WhyNode, path: string[]) => {
@@ -129,10 +163,19 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
     useProgress.getState().completeChallenge(id, ch.id, ch.level);
     checkMastery();
   };
-  const onAttempt = (ch: Challenge, ev: AttemptEvent) => useProgress.getState().recordAttempt(id, challengeKey(ch.id), ev);
+  const onAttempt = (ch: Challenge, ev: AttemptEvent) => {
+    useProgress.getState().recordAttempt(id, challengeKey(ch.id), ev);
+    if (ev.t === "hint") teacher.send({ t: "hint", at: `c:${ch.id}`, n: ev.n });
+    if (ev.t === "solved") teacher.send({ t: "solved", at: `c:${ch.id}` });
+  };
+  const onWrong = (ch: Challenge) => teacher.send({ t: "miss", at: `c:${ch.id}` });
 
   const [hookOpen, setHookOpen] = useState<boolean | null>(null);
-  const showHook = hookOpen ?? stepsDone.length === 0;
+  // 선생님이 도입 이야기를 하는 동안은 펼쳐 둔다
+  const showHook = teacherAt === "hook" || (hookOpen ?? stepsDone.length === 0);
+  const view = teacher.view;
+  const teacherBoard =
+    view && view.waitingFor !== "done" ? { step: view.step, revealUpTo: view.revealUpTo, atEnd: view.waitingFor === "next-step" } : undefined;
   const mastered = !!cp?.mastered;
 
   return (
@@ -148,9 +191,17 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
 
           {lesson && ready && (
             <>
+              {teacher.available && !teaching && (
+                <TeacherStart again={current >= lesson.steps.length} resume={current > 0 && current < lesson.steps.length} onStart={startTeacher} />
+              )}
+
               <section aria-labelledby="hook-title" className="mb-8">
                 {showHook ? (
-                  <div className="rounded-card border border-gold bg-gold-soft p-4 sm:p-6">
+                  <div
+                    // 선생님은 도입의 그림을 가리킨다(그림이 없으면 도입 전체)
+                    data-teacher-at={lesson.hook.widget ? undefined : "hook"}
+                    className={`rounded-card border border-gold bg-gold-soft p-4 sm:p-6 ${teacherAt === "hook" && !lesson.hook.widget ? "mw-teacher-point" : ""}`}
+                  >
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="text-xs font-semibold text-gold">도입</p>
@@ -158,7 +209,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                           {lesson.hook.title}
                         </h2>
                       </div>
-                      {stepsDone.length > 0 && (
+                      {stepsDone.length > 0 && teacherAt !== "hook" && (
                         <button type="button" onClick={() => (sfx.fold(false), setHookOpen(false))} className="min-h-11 rounded-full px-3 text-sm text-ink-soft hover:bg-surface">
                           접기
                         </button>
@@ -166,8 +217,10 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                     </div>
                     <Md className="mt-3 text-[1.02rem] text-ink" linkFrom={id}>{lesson.hook.md}</Md>
                     {lesson.hook.widget && (
-                      <div className="mt-4">
-                        <WidgetHost widget={lesson.hook.widget.widget} params={lesson.hook.widget.params} />
+                      <div data-teacher-at="hook" className={`mt-4 rounded-card ${teacherAt === "hook" ? "mw-teacher-point" : ""}`}>
+                        <TeacherTouch at="hook">
+                          <WidgetHost widget={lesson.hook.widget.widget} params={lesson.hook.widget.params} />
+                        </TeacherTouch>
                       </div>
                     )}
                   </div>
@@ -190,7 +243,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                 <h2 id="steps-title" className="mb-3 text-lg font-bold text-ink">
                   탐구하기
                 </h2>
-                <StepFlow steps={lesson.steps} current={current} done={stepsDone} onNext={onNext} />
+                <StepFlow steps={lesson.steps} current={current} done={stepsDone} onNext={onNext} teacher={teacherBoard} />
               </section>
 
               {lesson.whys.length > 0 && (
@@ -208,21 +261,57 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                   <h2 id="ch-title" className="mb-1 text-lg font-bold text-ink">
                     도전 과제
                   </h2>
-                  <Challenges challenges={lesson.challenges} done={challengesDone} onSolve={onSolve} onAttempt={onAttempt} />
+                  <Challenges
+                    challenges={lesson.challenges}
+                    done={challengesDone}
+                    onSolve={onSolve}
+                    onAttempt={onAttempt}
+                    onWrong={teaching ? onWrong : undefined}
+                  />
                 </section>
               )}
 
               {mastered && <Mastery celebrate={celebrate} nexts={nextOf(id)} />}
             </>
           )}
+          {/* 아래에 붙은 선생님 화상이 레슨 끝을 가리지 않게 */}
+          {teaching && !isDesktop && <div className="h-[var(--teacher-dock-h,14rem)]" aria-hidden />}
         </div>
 
-        {tutorOpen && isDesktop && <TutorAside conceptId={id} context={tutorContext} panelKey={panelKey} onClose={closeTutor} />}
+        {teaching && isDesktop && <TeacherAside teacher={teacher} stepCount={lesson?.steps.length ?? 0} conceptId={id} />}
+        {!teaching && tutorOpen && isDesktop && <TutorAside conceptId={id} context={tutorContext} panelKey={panelKey} onClose={closeTutor} />}
       </main>
 
-      {!tutorOpen && <TutorOpenButton onClick={() => askTutor()} />}
-      {tutorOpen && !isDesktop && <TutorSheet conceptId={id} context={tutorContext} panelKey={panelKey} onClose={closeTutor} />}
+      {teaching && !isDesktop && <TeacherDock teacher={teacher} stepCount={lesson?.steps.length ?? 0} conceptId={id} />}
+      {!teaching && !tutorOpen && <TutorOpenButton onClick={() => askTutor()} />}
+      {!teaching && tutorOpen && !isDesktop && <TutorSheet conceptId={id} context={tutorContext} panelKey={panelKey} onClose={closeTutor} />}
     </LessonContext.Provider>
+  );
+}
+
+/** 선생님과 함께 시작하기 — 대본이 있는 개념에만. 누르기 전에는 3D·소리를 하나도 받지 않는다 */
+function TeacherStart({ again, resume, onStart }: { again: boolean; resume: boolean; onStart: () => void }) {
+  return (
+    <div className="mb-6 flex flex-col gap-3 rounded-card border border-brand-soft bg-surface p-4 shadow-card sm:flex-row sm:items-center">
+      <svg viewBox="0 0 40 40" className="size-10 shrink-0 text-brand" aria-hidden>
+        <rect x="9" y="5" width="28" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M14 11h10M14 16h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="9" cy="24" r="4" fill="currentColor" />
+        <path d="M2 38c0-5 3-8 7-8s7 3 7 8" fill="currentColor" />
+        <path d="M12 28l8-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      <div className="flex-1">
+        <p className="font-semibold text-ink">선생님과 함께 배우기</p>
+        <p className="mt-0.5 text-sm text-ink-soft">3D 선생님이 그림과 문제를 하나씩 꺼내며 말로 설명해요. 소리가 나와요.</p>
+      </div>
+      <button
+        type="button"
+        onClick={onStart}
+        className="min-h-11 shrink-0 rounded-full bg-brand px-5 font-semibold text-surface transition hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        {again ? "처음부터 다시 듣기" : resume ? "이어서 수업 듣기" : "선생님과 시작하기"}
+      </button>
+    </div>
   );
 }
 

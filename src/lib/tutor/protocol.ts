@@ -15,6 +15,10 @@ export interface TutorRequestContext {
   stepTitle?: string;
   /** 방금 열어 본 "왜?" 질문들(바깥 → 안쪽 순서) */
   whyPath?: string[];
+  /** "선생님과 함께" 수업 중 — 답을 3D 선생님이 소리 내어 읽는다(짧게, 말하기 좋게) */
+  mode?: "class";
+  /** 수업 중 아이가 막힌 문제의 글(md) */
+  problem?: string;
 }
 
 export interface TutorRequest {
@@ -51,6 +55,8 @@ export const TUTOR_LIMITS = {
   sendRecent: 12,
   /** 맥락 문자열 최대 글자 수 */
   contextChars: 160,
+  /** 막힌 문제 글 최대 글자 수 */
+  problemChars: 400,
   /** whyPath 최대 개수 */
   whyPath: 8,
   /** conceptId 최대 길이 */

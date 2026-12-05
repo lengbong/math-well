@@ -152,3 +152,52 @@ export interface WidgetModule {
   default: ComponentType<WidgetProps<any, any>>;
   meta: WidgetMeta;
 }
+
+/* ───────── 선생님과 함께(수업 대본) ───────── */
+
+/**
+ * 선생님 한마디. 문자열이면 자막과 소리가 같은 글(md — 수식은 `$…$`, 소리는 한국어 읽기로 바꿔 읽는다).
+ * 소리를 따로 정하려면 `{ md, say }` — 예: 자막 "$2 : 3$", 소리 "이 대 삼".
+ */
+export type TeacherLine = string | { md: string; say?: string };
+
+/** 단계 안 블록 하나에 대한 선생님의 말. 없는 칸은 블록 내용으로 자동으로 채운다(lib/teacher/plan.ts) */
+export interface TeacherBlockCue {
+  /** 이 블록을 칠판에 꺼내며 하는 말. 없으면: 글·강조 상자·수식은 그대로 읽고, 위젯은 caption, 문제는 prompt */
+  say?: TeacherLine[];
+  /** (위젯) 아이가 직접 만진 뒤 */
+  onTouch?: TeacherLine[];
+  /** (문제) 맞혔을 때. 없으면 "맞았어요" + 풀이 */
+  onSolve?: TeacherLine[];
+  /** (문제) 틀렸을 때마다. 없으면 기본 격려를 돌아가며 */
+  onMiss?: TeacherLine[];
+}
+
+export interface TeacherStepCue {
+  /** 단계를 열며 */
+  intro?: TeacherLine[];
+  /** 블록 번호(0부터, 그 단계의 blocks 순서) → 말 */
+  blocks?: Record<number, TeacherBlockCue>;
+  /** 마지막 블록 뒤, "다음 단계"를 누르기 전에 */
+  outro?: TeacherLine[];
+}
+
+/**
+ * 3D 선생님이 레슨을 진행하는 대본. `src/content/teacher/<conceptId>.ts`, `export default`.
+ * 대본이 있는 레슨에만 "선생님과 함께" 단추가 생긴다. 쓰는 법은 docs/TEACHER.md.
+ */
+export interface TeacherScript {
+  conceptId: string;
+  /** 3D 교실 칠판에 써 둘 줄(첫 줄은 제목, 최대 4줄 더). 글자 그대로 — `$`·TeX 없이 "2 : 3", "÷", "⅔"처럼. 없으면 개념 제목만 */
+  board?: string[];
+  /** 수업을 여는 인사 */
+  greeting: TeacherLine[];
+  /** 이미 마친 단계가 있을 때 인사 뒤에 */
+  resume?: TeacherLine[];
+  /** 도입 이야기: 이야기 → (위젯을 만지면) onTouch → 단계로 넘어가며 after */
+  hook: { say: TeacherLine[]; onTouch?: TeacherLine[]; after?: TeacherLine[] };
+  /** 단계 id → 말 */
+  steps: Record<string, TeacherStepCue>;
+  /** 단계를 모두 마친 뒤(왜? 파고들기·도전 과제 안내) */
+  closing: TeacherLine[];
+}

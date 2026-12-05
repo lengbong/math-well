@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CONCEPTS } from "@/content/concepts";
 import { GRADES, STRANDS } from "@/content/curriculum";
-import { buildTutorSystemPrompt } from "./prompt";
+import { buildTutorSystemPrompt, CLASS_MODE } from "./prompt";
 
 /* 실제 그래프에서 조건에 맞는 개념을 골라 쓴다(특정 개념의 글을 테스트에 박아 두지 않는다). */
 const byId = new Map(CONCEPTS.map((c) => [c.id, c]));
@@ -116,5 +116,23 @@ describe("buildTutorSystemPrompt (DESIGN 6장: 개념 요약·선수 개념·현
       // 화면 글은 지침·개념 정보보다 뒤(맨 끝 구역)에만 나온다
       expect(p.indexOf("STEP-TITLE-MARK")).toBeGreaterThan(p.indexOf("## 이 아이가 아는 말의 범위"));
     });
+  });
+});
+
+describe("수업 모드(선생님과 함께)", () => {
+  it("mode가 class면 소리로 읽는다는 지침과 막힌 문제가 들어간다", () => {
+    const p = buildTutorSystemPrompt(withPrereqs.id, { mode: "class", problem: "물 5컵에 대한 원액 2컵의 비는?" });
+    expect(p).toContain(CLASS_MODE);
+    expect(p).toContain('아이가 막힌 문제: "물 5컵에 대한 원액 2컵의 비는?"');
+    expect(p.indexOf(CLASS_MODE)).toBeGreaterThan(p.indexOf("아이가 막힌 문제"));
+  });
+
+  it("수업 지침에 제어 문자가 섞이지 않는다(템플릿 문자열의 \\f 같은 이스케이프 실수)", () => {
+    expect(CLASS_MODE).toContain("$\\frac{2}{3}$");
+    expect(CLASS_MODE).not.toMatch(/[\u0000-\u0008\u000b-\u001f]/);
+  });
+
+  it("mode가 없으면 수업 지침이 없다", () => {
+    expect(buildTutorSystemPrompt(withPrereqs.id, { stepTitle: "단계" })).not.toContain(CLASS_MODE);
   });
 });

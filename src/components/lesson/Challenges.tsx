@@ -18,12 +18,15 @@ export function Challenges({
   done,
   onSolve,
   onAttempt,
+  onWrong,
 }: {
   challenges: Challenge[];
   done: string[];
   onSolve: (ch: Challenge) => void;
   /** 풀이 기록(복습·오답 노트용) */
   onAttempt?: (ch: Challenge, ev: AttemptEvent) => void;
+  /** 틀릴 때마다(선생님과 함께 수업) */
+  onWrong?: (ch: Challenge) => void;
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const need = Math.ceil(challenges.length / 2);
@@ -63,7 +66,7 @@ export function Challenges({
               </button>
               {isOpen && (
                 <div className="px-3 pb-3">
-                  <QuestionCard question={ch.question} solvedBefore={isDone} onSolved={() => onSolve(ch)} onAttempt={onAttempt && ((ev) => onAttempt(ch, ev))} compact />
+                  <QuestionCard question={ch.question} solvedBefore={isDone} onSolved={() => onSolve(ch)} onAttempt={onAttempt && ((ev) => onAttempt(ch, ev))} onWrong={onWrong && (() => onWrong(ch))} compact />
                 </div>
               )}
             </li>

@@ -8,6 +8,9 @@ const CSS = `
 .mw-sheet { animation: mw-sheet-up .28s cubic-bezier(.2,.8,.2,1) both }
 .mw-rise { animation: mw-rise .45s ease-out both }
 .mw-ripple { animation: mw-ripple 1.8s ease-out 3 both }
+/* 선생님과 함께: 칠판에 새로 꺼낸 블록, 선생님이 가리키는 블록 */
+.mw-reveal { animation: mw-rise .45s ease-out both }
+.mw-teacher-point { outline: 3px solid var(--color-gold); outline-offset: 6px; border-radius: 0.75rem }
 `;
 
 export function LessonStyles() {

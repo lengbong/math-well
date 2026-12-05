@@ -171,6 +171,16 @@ describe("validateTutorRequest: 화면 맥락", () => {
     expectBad(body({ context: { whyPath: [["왜요?"]] } }));
   });
 
+  it("수업 모드: mode는 class만, 막힌 문제는 한 줄로 400자까지", () => {
+    expect(expectOk(body({ context: { mode: "class", problem: "  물 5컵에\n대한 비는?  " } })).context).toEqual({
+      mode: "class",
+      problem: "물 5컵에 대한 비는?",
+    });
+    expectBad(body({ context: { mode: "chat" } }));
+    expectBad(body({ context: { problem: 3 } }));
+    expect(expectOk(body({ context: { problem: "가".repeat(500) } })).context?.problem).toHaveLength(400);
+  });
+
   it("whyPath는 8개까지", () => {
     const qs = (n: number) => Array.from({ length: n }, (_, i) => `왜 ${i}?`);
     expect(expectOk(body({ context: { whyPath: qs(8) } })).context?.whyPath).toHaveLength(8);

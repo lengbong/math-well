@@ -1,4 +1,4 @@
-// src/widgets/*.tsx 와 src/content/lessons/*.ts 를 훑어 레지스트리를 만든다.
+// src/widgets/*.tsx, src/content/lessons/*.ts, src/content/teacher/*.ts 를 훑어 레지스트리를 만든다.
 // 파일만 추가하면 등록되므로 여러 사람이 동시에 작업해도 충돌하지 않는다.
 import { readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -31,4 +31,14 @@ writeFileSync(
     `};\n\n/** 레슨이 준비된 개념 id */\nexport const READY_IDS: string[] = ${JSON.stringify(lessons)};\n`,
 );
 
-console.log(`registry: widgets ${widgets.length}, lessons ${lessons.length}`);
+// 선생님 대본(선생님과 함께 수업): src/content/teacher/<개념 id>.ts
+const teachers = names("src/content/teacher", ".ts");
+writeFileSync(
+  join(root, "src/content/teacher/registry.gen.ts"),
+  `${head}import type { TeacherScript } from "@/content/types";\n\n` +
+    `export const teacherLoaders: Record<string, () => Promise<{ default: TeacherScript }>> = {\n` +
+    teachers.map((n) => `  ${JSON.stringify(n)}: () => import("./${n}"),\n`).join("") +
+    `};\n\n/** 선생님 대본이 있는 개념 id */\nexport const TEACHER_IDS: string[] = ${JSON.stringify(teachers)};\n`,
+);
+
+console.log(`registry: widgets ${widgets.length}, lessons ${lessons.length}, teachers ${teachers.length}`);

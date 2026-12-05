@@ -8,12 +8,12 @@ export type Validated =
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** 맥락 문자열은 시스템 프롬프트에 들어가므로 줄바꿈·제어 문자를 없애고 길이를 자른다. */
-const cleanLine = (s: string) =>
+const cleanLine = (s: string, max: number = L.contextChars) =>
   s
     .replace(/[\u0000-\u001f\u007f]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, L.contextChars);
+    .slice(0, max);
 
 /** 본문(JSON을 읽은 값)을 검사해 튜터 요청으로 바꾼다. 모르는 필드는 버린다. */
 export function validateTutorRequest(body: unknown): Validated {
@@ -43,7 +43,7 @@ export function validateTutorRequest(body: unknown): Validated {
   let ctx: TutorRequestContext | undefined;
   if (context !== undefined && context !== null) {
     if (!isObj(context)) return bad("context");
-    const { stepTitle, whyPath } = context;
+    const { stepTitle, whyPath, mode, problem } = context;
     ctx = {};
     if (stepTitle !== undefined) {
       if (typeof stepTitle !== "string") return bad("context.stepTitle");
@@ -53,8 +53,17 @@ export function validateTutorRequest(body: unknown): Validated {
     if (whyPath !== undefined) {
       if (!Array.isArray(whyPath) || whyPath.length > L.whyPath || !whyPath.every((q) => typeof q === "string"))
         return bad("context.whyPath");
-      const qs = (whyPath as string[]).map(cleanLine).filter(Boolean);
+      const qs = (whyPath as string[]).map((q) => cleanLine(q)).filter(Boolean);
       if (qs.length) ctx.whyPath = qs;
+    }
+    if (mode !== undefined) {
+      if (mode !== "class") return bad("context.mode");
+      ctx.mode = mode;
+    }
+    if (problem !== undefined) {
+      if (typeof problem !== "string") return bad("context.problem");
+      const t = cleanLine(problem, L.problemChars);
+      if (t) ctx.problem = t;
     }
   }
 
