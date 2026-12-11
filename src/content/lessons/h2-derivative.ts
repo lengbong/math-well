@@ -16,9 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "모든 순간의 속도계 기록",
-    md: `미분계수를 구할 때마다 극한을 계산하려면 힘들어요. $x = 1$에서 한 번, $x = 2$에서 또 한 번…
-
-그런데 자동차 속도계 기록처럼 **모든 순간의 기울기를 한 장에 모아 두면** 어떨까요? 위 그림의 점 P를 왼쪽에서 오른쪽으로 옮기며, 아래 그림에 쌓이는 주황 점들이 어떤 모양을 만드는지 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "$y = x^2$ 위의 점마다 기울기 구하기",
+        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "doyun", mood: "happy", pose: "point" }],
+        prop: { item: "paper", label: "$f'(1) = 2$, $f'(2) = 4$" },
+        lines: [
+          { who: "minseo", text: "$x = 1$에서 $2$, $x = 2$에서 $4$… 점마다 극한을 또 계산해야 해?" },
+          { who: "doyun", text: "우리 차 속도계 기록처럼 모든 순간의 기울기를 한 장에 모아 두면 어때?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "기울기도 점점 커지니까 모아 그리면 또 포물선일 거야!" },
+          { who: "harin", text: "왜 포물선이야? 왼쪽에서는 그래프가 내려가잖아." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "기울기를 점으로 모으면 어떤 그래프가 생길까요?" }],
+      },
+    ],
+    md: "위 그림의 점 P를 왼쪽에서 오른쪽으로 옮기며, 아래 그림에 쌓이는 주황 점들이 어떤 모양을 만드는지 보세요.",
     widget: { widget: "H2LimitSlopeTracer", params: { fn: "sq", reveal: false } },
   },
 
@@ -76,6 +99,11 @@ const lesson: Lesson = {
           caption: "이번엔 y = x³이에요. P를 옮겨 주황 점을 모은 뒤, c, n, d를 바꿔 보라 곡선이 점들을 모두 지나게 해 보세요.",
         },
         {
+          type: "anim",
+          anim: "H2DerivPowerSlabs",
+          caption: "정사각형과 정육면체가 $h$만큼 자랄 때 어떤 조각이 몇 개 붙는지 세어 보세요.",
+        },
+        {
           type: "text",
           md: "$y = x^3$의 기울기 점들은 포물선 모양이에요. 보라 곡선을 $3x^2$으로 맞추면 모든 점을 지나요. 지금까지 찾은 것을 나란히 놓아 볼까요?\n\n$x$ → 1, $x^2$ → $2x$, $x^3$ → $3x^2$\n\n**지수가 앞으로 내려오고, 지수는 1 줄어요.**",
         },
@@ -86,6 +114,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "power-rule.3",
           question: {
             kind: "numeric",
             prompt: "$f(x) = x^4$일 때 $f'(2)$의 값은 얼마일까요?",
@@ -373,6 +402,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "포물선이 아니라 직선 $y = 2x$였어! 왼쪽은 기울기가 음수고." },
+        { who: "harin", text: "그럼 $2x$에 넣기만 하면 어느 점의 기울기든 바로 나오네." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "점마다 기울기를 모은 새 함수 $2x$, 이것이 $x^2$의 도함수예요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2DerivPowerSlabs" },
+    tex: "(x^n)' = nx^{n-1}",
+    line: "기울기를 모아 만든 함수가 도함수예요. 붙는 조각 수만큼 지수가 앞으로 내려와요.",
+  },
 };
 
 export default lesson;
