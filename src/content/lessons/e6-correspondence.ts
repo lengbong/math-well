@@ -2,6 +2,8 @@
  * 규칙과 대응(기초 다지기, 초5 내용).
  * 탁자·나이·막대 그림을 키우며 대응표를 채우고, □와 ○를 쓴 식으로 대응 관계를 세워 확인한다.
  * 위젯: CorrespondenceBuilder
+ * 움직이는 그림: E6JoinedTables(도입의 탁자 — 붙일 때마다 맞닿는 쪽 의자 2개가 빠져 2개씩만 는다.
+ * 남는 의자는 탁자마다 위아래 2개와 양 끝 2개, 그래서 ○ = □ × 2 + 2이고 탁자 9개면 20명).
  */
 import type { Lesson } from "@/content/types";
 import type { CorrespondenceBuilderState } from "@/widgets/CorrespondenceBuilder";
@@ -18,10 +20,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "탁자를 이어 붙이면 몇 명이 앉을까?",
-    md: `미술 시간에 모둠 탁자를 한 줄로 길게 이어 붙여 앉기로 했어요. 네모난 탁자 하나에는 4명이 앉을 수 있어요.
-그런데 두 개를 붙였더니 8명이 아니라 6명만 앉을 수 있대요.
-
-우리 반 20명이 모두 한 줄로 앉으려면 탁자를 몇 개 이어 붙여야 할까요? 탁자 수를 바꿔 보며 먼저 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "미술 시간, 탁자를 잇는 날",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        lines: [
+          { who: "doyun", text: "탁자를 한 줄로 길게 이어 붙여서 다 같이 앉자." },
+          { who: "minseo", text: "네모난 탁자 하나에는 4명이 앉을 수 있어." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "우리 반은 20명이니까 $20 \\div 4 = 5$,\n탁자 5개면 돼!" },
+          { who: "harin", text: "두 개를 붙였더니 6명만 앉던데? 왜 8명이 아니지?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "20명이 모두 한 줄로 앉으려면 탁자를 몇 개 이어 붙여야 할까요?" }],
+      },
+    ],
+    md: "아래에서 탁자 수를 바꿔 보며, 탁자를 하나 붙일 때마다 의자가 몇 개씩 늘어나는지 세어 보세요.",
     widget: { widget: "CorrespondenceBuilder", params: { scene: "joined", guess: false } },
   },
 
@@ -131,11 +154,17 @@ const lesson: Lesson = {
           caption: "탁자를 늘려 보세요. 파란 의자와 주황 의자는 각각 몇 개씩 늘어나나요?",
         },
         {
+          type: "anim",
+          anim: "E6JoinedTables",
+          caption: "탁자를 하나씩 이어 붙여요. 붙일 때마다 어떤 의자가 빠지고, 어떤 의자가 남는지 보세요.",
+        },
+        {
           type: "text",
           md: "도입의 문제예요. 탁자를 이어 붙이면 붙는 곳의 의자 자리가 사라져요. 그림을 보면 **파란 의자는 탁자마다 위아래 2개씩**, **주황 의자는 양 끝에 늘 2개**예요. 그래서 계산을 두 번 해야 해요. '한 번 더 계산'을 켜고 식을 세워 보세요.",
         },
         {
           type: "check",
+          key: "joined-tables.2",
           question: {
             kind: "numeric",
             prompt: "탁자를 한 줄로 이어 붙일 때, 탁자가 10개면 의자는 몇 개일까요?",
@@ -361,6 +390,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "붙일 때마다 2개씩 빠지니까 5개로는 12명밖에 못 앉네!" },
+        { who: "minseo", text: "탁자 9개면 위아래 18명에 양 끝 2명, 딱 20명이야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "탁자가 몇 개든 식에 넣으면 바로 알겠다." },
+        { who: "pago", text: "그림에서 까닭을 찾으면 규칙을 식으로 쓸 수 있어요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6JoinedTables" },
+    line: "한 양이 변할 때 다른 양이 규칙에 따라 정해지면 대응 관계예요. □, ○로 식을 세워요.",
+  },
 };
 
 export default lesson;

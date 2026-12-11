@@ -16,9 +16,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "떨어지는 공은 얼마나 빨랐을까?",
-    md: `높은 곳에서 공을 떨어뜨리면 $t$초 동안 약 $s = 5t^2$ m를 떨어져요. 1초 동안 5 m, 3초 동안 45 m예요.
-
-1초에서 3초까지, 공은 1초에 평균 몇 m씩 떨어졌을까요? 두 점 A, B를 끌어 보며 초록 막대(걸린 시간)와 보라 막대(떨어진 거리)를 비교해 보세요.`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "$t$초 동안 떨어진 거리 $s = 5t^2$ m",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "ball", label: "1초 $5$ m · 3초 $45$ m" },
+        lines: [
+          { who: "doyun", text: "공을 떨어뜨리면 1초 동안 $5\\text{ m}$, 3초 동안 $45\\text{ m}$를 떨어진대." },
+          { who: "minseo", text: "그럼 1초에서 3초까지는 1초에 몇\u00a0m씩 떨어진 거지?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "calculator", label: "$45 \\div 3 = 15$" },
+        lines: [
+          { who: "junho", text: "3초에 $45\\text{ m}$니까 $45 \\div 3 = 15$, 1초에 $15\\text{ m}$씩이지!" },
+          { who: "harin", text: "왜 $3$으로 나눠? 우린 1초부터 3초까지를 재는 거잖아." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "1초에서 3초까지, 공은 1초에 평균 몇\u00a0m씩 떨어졌을까요?" }],
+      },
+    ],
+    md: "두 점 A, B를 끌어 보며 초록 막대(걸린 시간)와 보라 막대(떨어진 거리)를 비교해 보세요.",
     widget: { widget: "H2LimitSecantSlope", params: { fn: "fall", a: 1, b: 3, showRate: false, plain: true } },
   },
 
@@ -38,12 +62,18 @@ const lesson: Lesson = {
           md: "1초에서 3초까지 **2초** 동안(초록 막대) 공은 $45 - 5 = 40$ m(보라 막대)를 더 떨어졌어요. 그러니 1초에 평균 $\\frac{40}{2} = 20$ m씩 떨어졌어요.\n\n이것이 이 시간 동안의 **평균 속력**, 초속 20 m예요. 공이 그동안 늘 초속 20 m였다는 뜻은 아니에요. 처음엔 더 느리고 나중엔 더 빨랐지만, 고르게 나누면 20이라는 뜻이에요.",
         },
         {
+          type: "anim",
+          anim: "H2AverageRateGhostBall",
+          caption: "떨어지는 공 옆에 고르게 떨어지는 공을 나란히 놓았어요. 1초마다 떨어진 거리와 두 그래프를 비교해 보세요.",
+        },
+        {
           type: "callout",
           tone: "idea",
           md: "**평균 속력 = (움직인 거리) ÷ (걸린 시간)** = 보라 막대 ÷ 초록 막대예요.",
         },
         {
           type: "check",
+          key: "average-speed.3",
           question: {
             kind: "numeric",
             prompt: "같은 공이 0초에서 2초까지 떨어질 때의 평균 속력은 초속 몇 m일까요?",
@@ -394,6 +424,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "1초부터 재면 2초 동안 $40\\text{ m}$를 떨어졌네. $40 \\div 2 = 20$!" },
+        { who: "harin", text: "처음엔 느리고 나중엔 빨랐는데, 고르게 나누면 $20$이야." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "평균 속력 $20$은 두 점을 잇는 직선의 기울기예요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2AverageRateGhostBall" },
+    tex: "\\frac{\\Delta y}{\\Delta x} = \\frac{f(b) - f(a)}{b - a}",
+    line: "평균변화율은 $\\frac{\\Delta y}{\\Delta x}$, 곧 두 점을 잇는 직선의 기울기예요.",
+  },
 };
 
 export default lesson;

@@ -13,9 +13,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "√2 + √3 = √5일까?",
-    md: `$\\sqrt{2} \\times \\sqrt{3} = \\sqrt{6}$이었어요. 그럼 덧셈도 $\\sqrt{2} + \\sqrt{3} = \\sqrt{5}$일까요? 그럴듯해 보이지만, 수학에서는 그럴듯함보다 확인이 먼저예요.
-
-아래에 길이가 $\\sqrt{2}$인 막대와 $\\sqrt{3}$인 막대를 이어 붙여 두었어요. 위의 $\\sqrt{5}$ 막대와 길이를 견줘 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }],
+        prop: { item: "paper", label: "$\\sqrt{2} \\times \\sqrt{3} = \\sqrt{6}$" },
+        lines: [{ who: "minseo", text: "곱셈은 근호 안끼리 곱하면 됐지." }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "happy" }],
+        prop: { item: "paper", label: "$\\sqrt{2} + \\sqrt{3} = \\sqrt{5}$" },
+        lines: [
+          { who: "junho", text: "덧셈도 근호 안끼리 더하면 끝!" },
+          { who: "doyun", text: "오, 곱셈이랑 규칙이 똑같아서 깔끔하네." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "곱셈에서 되는 게 덧셈에서도 될까?" },
+          { who: "pago", text: "$\\sqrt{2} + \\sqrt{3}$, 정말 $\\sqrt{5}$와 같을까요?" },
+        ],
+      },
+    ],
+    md: "아래에 길이가 $\\sqrt{2}$인 막대와 $\\sqrt{3}$인 막대를 이어 붙여 두었어요. 위의 $\\sqrt{5}$ 막대와 길이를 견줘 보세요.",
     widget: { widget: "RadicalRodTrack", params: { rods: [2, 3], start: [2, 3], compare: 5, maxLength: 4 } },
   },
 
@@ -70,11 +93,17 @@ const lesson: Lesson = {
           caption: "√2 + √3의 길이는 약 얼마인가요? √5는요?",
         },
         {
+          type: "anim",
+          anim: "M3RootSumTriangle",
+          caption: "두 막대를 직각으로 세우면 빗변이 √5예요. 꺾인 길과 곧은 빗변을 견줘 보세요.",
+        },
+        {
           type: "math",
           tex: "\\begin{gathered} \\sqrt{2} + \\sqrt{3} \\approx 1.414 + 1.732 = 3.146 \\\\ \\sqrt{5} \\approx 2.236 \\end{gathered}",
         },
         {
           type: "check",
+          key: "not-merge.3",
           question: {
             kind: "choice",
             prompt: "다음 가운데 옳은 것은 어느 것일까요?",
@@ -375,6 +404,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$\\sqrt{2} + \\sqrt{3} > \\sqrt{5}$" },
+      lines: [
+        { who: "junho", text: "직각으로 세우니까 $\\sqrt{5}$는 곧은 빗변이었어!" },
+        { who: "minseo", text: "꺾인 길 $\\sqrt{2} + \\sqrt{3}$이 더 길어. 같을 수가 없지." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "그럼 $2\\sqrt{2} + 3\\sqrt{2}$는 어떻게 해?" },
+        { who: "pago", text: "근호 안이 같으면 $x$처럼 모아서 $5\\sqrt{2}$예요. 다르면 그대로 둬요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3RootSumTriangle" },
+    tex: "m\\sqrt{a} + n\\sqrt{a} = (m + n)\\sqrt{a}",
+    line: "근호 안이 같은 것끼리만 동류항처럼 더하고 빼요. 근호 안끼리 더하면 안 돼요.",
+  },
 };
 
 export default lesson;

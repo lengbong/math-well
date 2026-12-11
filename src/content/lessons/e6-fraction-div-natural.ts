@@ -18,11 +18,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "피자 3판을 4명이 나누면",
-    md: `피자 **3판**을 친구 **4명**이 똑같이 나누어 먹으려고 해요. $3 \\div 4$는 나누어떨어지지 않아요. 한 판씩 주면 한 사람이 못 먹고, 남는 것도 없어요.
-
-그렇다고 몫을 0이라고 할 수는 없겠죠? 피자는 **자를 수 있으니까요**.
-
-아래에서 '한 조각을 몇 개로 자를까'를 바꿔 보세요. 몇 개로 자르면 4명이 똑같이 나눌 수 있을까요? 한 사람은 몇 판을 먹게 될까요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "토요일 점심, 도윤이네",
+        actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "happy" }],
+        prop: { item: "pizza", count: 3, label: "3판" },
+        lines: [{ who: "doyun", text: "피자 3판 왔어! 넷이서 똑같이 나눠 먹자." }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "junho", text: "$3 \\div 4$는 몫 0, 나머지 3! 한 사람 몫은 0판이야." },
+          { who: "minseo", text: "그럼 아무도 못 먹잖아." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "피자는 자를 수 있잖아." },
+          { who: "pago", text: "그럼 한\u00a0사람은 몇\u00a0판을 먹게 될까요?" },
+        ],
+      },
+    ],
+    md: "넷이 남김없이 똑같이 나누려면 한 판을 몇 조각으로 잘라야 할까요? 아래에서 '한 조각을 몇 개로 자를까'를 바꿔 보세요.",
     widget: { widget: "FractionSharer", params: { a: 3, b: 1, n: 4, k: 1, lock: ["b"], aLabel: "피자 판 수" } },
   },
 
@@ -51,6 +72,11 @@ const lesson: Lesson = {
             hints: ["$1 \\div 7$은 얼마인가요?", "$5 \\div 7$은 $1 \\div 7$이 5개예요."],
             explain: "$1 \\div 7 = \\frac{1}{7}$이고, $5 \\div 7$은 그것이 5개이니 $\\frac{5}{7}$이에요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "E6PizzaShare",
+          caption: "판마다 한 조각씩 받은 세 조각을 한 접시에 모으면 몇 판인지 보세요.",
         },
         {
           type: "callout",
@@ -398,6 +424,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      prop: { item: "pizza", count: 3, label: "한 판에 4조각" },
+      lines: [
+        { who: "harin", text: "판마다 4조각으로 잘라 한\u00a0조각씩 받으면 3조각씩이야." },
+        { who: "junho", text: "0판이 아니라 $\\frac{3}{4}$판이었구나!" },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "$3 \\div 4 = \\frac{3}{4}$. 나누어떨어지지 않아도 몫을 분수로 쓸 수 있어요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "E6PizzaShare" },
+    tex: "\\frac{\\blacktriangle}{\\blacksquare} \\div \\bullet = \\frac{\\blacktriangle}{\\blacksquare \\times \\bullet}",
+    line: "나누어떨어지지 않아도 몫은 분수로 써요. 분수를 자연수로 나누면 분모에 그 자연수를 곱해요.",
+  },
 };
 
 export default lesson;

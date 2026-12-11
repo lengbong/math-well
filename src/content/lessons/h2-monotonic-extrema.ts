@@ -21,9 +21,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "등산 앱의 고도 그래프",
-    md: `등산 앱은 걸어온 길의 높이를 그래프로 보여 줘요. 그래프를 보면 어디가 오르막이고 어디가 내리막인지, 꼭대기와 골짜기가 어디인지 한눈에 알 수 있어요.
-
-그런데 그래프를 **그리지 않고** 식만 보고도 알 수 있을까요? 주황 점(걷는 사람)을 산길을 따라 끌어 보세요. 손에 든 보라 자는 오르막과 내리막에서 각각 어느 쪽으로 기우나요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "주말 등산, 등산 앱의 고도 그래프",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "graph" },
+        lines: [
+          { who: "doyun", text: "앱 그래프를 보면 꼭대기랑 골짜기가 한눈에 보여!" },
+          { who: "minseo", text: "그래프 없이 산길의 식만 있으면 꼭대기를 어떻게 찾지?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "쉽지! 기울기가 $0$인 곳은 무조건 꼭대기야!" },
+          { who: "harin", text: "왜 꼭대기야? 골짜기\u00a0바닥도 평평하잖아." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "평평한 곳이 꼭대기인지 골짜기인지, 무엇을 보면 알 수 있을까요?" }],
+      },
+    ],
+    md: "주황 점(걷는 사람)을 산길을 따라 끌어 보세요. 손에 든 보라 자는 오르막, 꼭대기, 내리막에서 각각 어떻게 기우나요?",
     widget: { widget: "H2DerivUseSlopeWalker", params: { x: -2, deriv: false, paint: false, marks: false } },
   },
 
@@ -44,7 +67,7 @@ const lesson: Lesson = {
         },
         {
           type: "text",
-          md: "오른쪽으로 갈수록 높아지는 구간을 함수가 **증가**한다고 하고, 낮아지는 구간을 **감소**한다고 해요. 정확히는 그 구간의 아무 두 수 $x_1 < x_2$에 대해 $f(x_1) < f(x_2)$이면 증가, $f(x_1) > f(x_2)$이면 감소예요.\n\n오르막(초록)에서는 자의 기울기 $f'(x)$가 양수, 내리막(주황)에서는 음수였어요.",
+          md: "오른쪽으로 갈수록 높아지는 구간을 함수가 **증가**한다고 하고, 낮아지는 구간을 **감소**한다고 해요. 정확히는 그 구간의 아무 두 수 $x_1 < x_2$에 대해 $f(x_1) < f(x_2)$이면 증가, $f(x_1) > f(x_2)$이면 감소예요.\n\n오르막(초록)에서는 자의 기울기 $f'(x)$가 양수, 내리막(빨강)에서는 음수였어요.",
         },
         {
           type: "callout",
@@ -115,6 +138,11 @@ const lesson: Lesson = {
           caption: "▲ 꼭대기에서 자의 기울기는 얼마인가요? 아래 보라 그래프는 그곳에서 x축을 어떻게 지나나요?",
         },
         {
+          type: "anim",
+          anim: "H2ExtremaRulerSigns",
+          caption: "걷는 사람이 지나는 곳마다 자의 기울기 부호를 아래에 적어요. 꼭대기와 골짜기 앞뒤의 부호를 견주어 보세요.",
+        },
+        {
           type: "text",
           md: "$x = -1$에서는 오르막(초록)이 내리막(빨강)으로 바뀌어 그 **근처에서 가장 높아요.** 이런 곳에서 $f(x)$는 **극대**라고 하고, 그때의 값 $f(-1) = 2$를 **극댓값**이라고 해요. 반대로 $x = 1$처럼 내리막이 오르막으로 바뀌어 근처에서 가장 낮은 곳은 **극소**, 그 값 $f(1) = -2$는 **극솟값**이에요. 극댓값과 극솟값을 통틀어 **극값**이라고 해요.",
         },
@@ -125,6 +153,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "peak-valley.4",
           question: {
             kind: "numeric",
             prompt: "함수 $f(x) = x^3 - 3x + 1$의 극솟값은 얼마일까요?",
@@ -420,6 +449,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "골짜기도 기울기 $0$이고, $y = x^3$처럼 그냥 지나가는 곳도 있네." },
+        { who: "harin", text: "평평한 곳 앞뒤에서 기울기 부호가 바뀌는지 보면 돼!" },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "$f'$의 부호가 $+$에서 $-$로 바뀌면 극대, $-$에서 $+$로 바뀌면 극소예요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2ExtremaRulerSigns" },
+    tex: "f' > 0 \\Rightarrow \\mathord{\\nearrow},\\quad f' < 0 \\Rightarrow \\mathord{\\searrow}",
+    line: "평평한 곳 앞뒤에서 기울기 부호가 ${+ \\to -}$면 극대, ${- \\to +}$면 극소예요. 안 바뀌면 극값이 아니에요.",
+  },
 };
 
 export default lesson;

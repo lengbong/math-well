@@ -261,12 +261,27 @@ export function Line({ from, to, color = C.ink, width = 2.5, dashed, progress = 
 
 /* ───────── 묶음 표시 ───────── */
 
+/** 수식을 가운데 맞춰 놓을 때의 절반 높이(MathLabel valign="middle" 기준) */
+function texHalfHeight(tex: string, size: number) {
+  const b = layoutTex(tex, Math.max(size, MIN_TEXT));
+  return (b.h + b.d) / 2;
+}
+
+/** 보통 글(Label)의 너비 어림 — 한글 0.95, 라틴 글자·숫자 0.58, 빈칸 0.28(글자 크기 배). 두 글을 이어 놓을 자리를 셀 때 */
+export function labelWidth(text: string, size: number) {
+  let w = 0;
+  for (const ch of text) w += /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]/.test(ch) ? 0.95 : ch === " " ? 0.28 : /[A-Za-z0-9]/.test(ch) ? 0.58 : 0.6;
+  return w * size;
+}
+
 /** 선분 from→to에 붙는 글자 자리: 오른쪽 법선 방향으로 gap만큼(세로 선이면 옆으로 붙여 쓴다) */
 function sideLabel(at: Pt, n: Pt, gap: number, size: number, label?: string, tex?: string, color?: Color) {
   if (label == null && tex == null) return null;
   const sideways = Math.abs(n[0]) > 0.7;
   const anchor: Anchor = sideways ? (n[0] > 0 ? "start" : "end") : "middle";
-  const k = sideways ? gap : gap + size * 0.6;
+  // 분수처럼 키 큰 수식은 그 절반 높이만큼 더 띄운다(한 줄 글자 기준이면 끝에 겹친다)
+  const tall = tex != null && !sideways ? texHalfHeight(tex, size) : 0;
+  const k = sideways ? gap : gap + (tall > size * 0.75 ? tall : size * 0.6);
   const x = at[0] + n[0] * k;
   const y = at[1] + n[1] * k;
   return tex != null ? (
@@ -334,7 +349,7 @@ export interface DimProps {
   opacity?: number;
 }
 
-/** 길이 표시(치수선) — 글은 선 가운데에 바탕색 테두리로 얹는다 */
+/** 길이 표시(치수선) — 글은 선 가운데, 글 자리만큼 선을 비운다(짧으면 바탕색 테두리로 얹는다) */
 export function Dim({ from, to, offset = 0, label, tex, size = 20, color = C.inkSoft, width = 1.8, ends = "arrow", opacity }: DimProps) {
   const L = Math.hypot(to[0] - from[0], to[1] - from[1]);
   if (L < 1) return null;
@@ -350,6 +365,14 @@ export function Dim({ from, to, offset = 0, label, tex, size = 20, color = C.ink
     <line x1={r2(p[0] - n[0] * 6)} y1={r2(p[1] - n[1] * 6)} x2={r2(p[0] + n[0] * 6)} y2={r2(p[1] + n[1] * 6)} strokeLinecap="round" style={{ stroke: color, strokeWidth: width }} />
   );
   const midPt: Pt = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+  // 글 자리만큼 선을 비운다 — 글자 테두리만으로는 낱말 사이 빈칸으로 선이 비친다("회전판-한-바퀴").
+  // 선이 짧아 비우면 남는 게 없을 때는 예전처럼 글을 선 위에 얹는다
+  const textW = tex != null ? layoutTex(tex, Math.max(size, MIN_TEXT)).w : label != null ? labelWidth(label, size) : 0;
+  const textH = tex != null ? texHalfHeight(tex, size) : size * 0.6;
+  const half = textW > 0 ? Math.abs(u[0]) * (textW / 2) + Math.abs(u[1]) * textH + 4 : 0;
+  const gap = half > 0 && L / 2 - half >= 14 ? half : 0;
+  const at = (s: number): Pt => [midPt[0] + u[0] * s, midPt[1] + u[1] * s];
+  const seg = (p: Pt, q: Pt) => <line x1={r2(p[0])} y1={r2(p[1])} x2={r2(q[0])} y2={r2(q[1])} style={{ stroke: color, strokeWidth: width }} />;
   return (
     <g opacity={opacity}>
       {offset !== 0 && (
@@ -359,11 +382,16 @@ export function Dim({ from, to, offset = 0, label, tex, size = 20, color = C.ink
         </>
       )}
       {ends === "arrow" ? (
-        <Arrow from={midPt} to={B} head="end" color={color} width={width} headSize={9} />
+        <Arrow from={at(gap)} to={B} head="end" color={color} width={width} headSize={9} />
+      ) : gap > 0 ? (
+        <>
+          {seg(A, at(-gap))}
+          {seg(at(gap), B)}
+        </>
       ) : (
-        <line x1={r2(A[0])} y1={r2(A[1])} x2={r2(B[0])} y2={r2(B[1])} style={{ stroke: color, strokeWidth: width }} />
+        seg(A, B)
       )}
-      {ends === "arrow" ? <Arrow from={midPt} to={A} head="end" color={color} width={width} headSize={9} /> : null}
+      {ends === "arrow" ? <Arrow from={at(-gap)} to={A} head="end" color={color} width={width} headSize={9} /> : null}
       {ends === "tick" && (
         <>
           {tick(A)}

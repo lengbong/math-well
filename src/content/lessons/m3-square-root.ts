@@ -14,11 +14,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "넓이가 2인 정사각형",
-    md: `정사각형 색종이의 네 귀퉁이를 가운데로 접으면 넓이가 절반인 정사각형이 생겨요. 한 변이 1인 정사각형 두 개를 붙인 직사각형에서도 넓이가 2인 정사각형을 만들 수 있어요.
-
-아래 모눈에서 기울어진 정사각형의 넓이는 2예요. 그럼 **한 변의 길이**는 얼마일까요? $1$이면 넓이가 $1$이고, $2$이면 넓이가 $4$예요. 그 사이의 어떤 수일 텐데, 제곱해서 꼭 $2$가 되는 수가 있을까요?
-
-점을 끌어 다른 정사각형도 만들어 보세요. 한 변이 자연수가 되는 것은 어떤 때인가요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "색종이 접기 시간",
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }],
+        prop: { item: "paper", label: "한 변 2 · 넓이 4" },
+        lines: [{ who: "minseo", text: "네 귀퉁이를 가운데로 접었더니 넓이가 절반인 2가 됐어!" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "넓이가 절반이면 한 변도 절반이지. 2의 절반, 1!" },
+          { who: "minseo", text: "한 변이 1이면 넓이도 1이잖아." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "1이면 넓이가\u00a01, 2면 넓이가\u00a04… 그\u00a0사이 어디쯤이지?" },
+          { who: "pago", text: "제곱해서 꼭 2가 되는 수가 있을까요?" },
+        ],
+      },
+    ],
+    md: "아래 모눈의 기울어진 정사각형도 넓이가 2예요. 점을 끌어 다른 정사각형도 만들어 보고, 한 변이 자연수가 되는 것은 어떤 때인지 찾아보세요.",
     widget: { widget: "RootSquareTilt", params: { mode: "tilt", a: 1, b: 1, showRoot: false } },
   },
 
@@ -73,6 +94,11 @@ const lesson: Lesson = {
           caption: "한 변이 근호 없이 자연수로 나오는 정사각형은 넓이가 어떤 수일 때인가요?",
         },
         {
+          type: "anim",
+          anim: "M3SquareRootFold",
+          caption: "색종이로 넓이가 2인 정사각형을 만들고, 그 한 변을 자에 대 봐요.",
+        },
+        {
           type: "text",
           md: "양수 $a$의 제곱근 가운데 양수인 것을 $\\sqrt{a}$, 음수인 것을 $-\\sqrt{a}$로 나타내요. 기호 $\\sqrt{\\phantom{a}}$를 **근호**라 하고, $\\sqrt{a}$를 **제곱근 $a$** 또는 **루트 $a$**라고 읽어요. 두 수를 한꺼번에 $\\pm\\sqrt{a}$로 쓰기도 해요.",
         },
@@ -82,6 +108,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "radical.4",
           question: {
             kind: "choice",
             prompt: "'제곱근 $16$'과 같은 것은 어느 것일까요?",
@@ -435,6 +462,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$1.4^2 < 2 < 1.5^2$" },
+      lines: [
+        { who: "junho", text: "한 변이 1이 아니라 $\\sqrt{2}$였구나!" },
+        { who: "minseo", text: "$1.4$보다 길고 $1.5$보다 짧은 길이야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "$-\\sqrt{2}$도 제곱하면 2가 되네!" },
+        { who: "pago", text: "그래서 2의 제곱근은 $\\pm\\sqrt{2}$, 두 개예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3SquareRootFold" },
+    tex: "\\begin{gathered} x^2 = a \\;\\Rightarrow\\; x = \\pm\\sqrt{a} \\\\ (a > 0) \\end{gathered}",
+    line: "제곱해서 a가 되는 수가 a의 제곱근이에요. 양수 a의 제곱근은 양수·음수 두 개예요.",
+  },
 };
 
 export default lesson;

@@ -17,11 +17,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "다시 함께 떠나는 버스",
-    md: `정류장에서 **가 버스**는 6분마다, **나 버스**는 8분마다 출발해요. 지금 막 두 버스가 함께 떠났어요.
-
-두 버스가 다시 **함께** 출발하는 것은 몇 분 뒤일까요? $6 \\times 8 = 48$분 뒤일까요, 아니면 더 빨리 만날까요?
-
-아래 시간표에서 간격을 바꿔 가며 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "street",
+        narration: "버스 정류장",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "bus", count: 2, label: "가 버스 · 나 버스" },
+        lines: [
+          { who: "doyun", text: "가\u00a0버스는 6분마다, 나\u00a0버스는 8분마다 떠나." },
+          { who: "minseo", text: "방금 두 버스가 함께 떠났어." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "$6 \\times 8 = 48$! 48분 뒤에 또 함께 떠날 거야." },
+          { who: "harin", text: "왜 꼭 두 수를 곱해야 해?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "두 버스가 다시 함께 떠나는 건 정말 48분 뒤일까요?" }],
+      },
+    ],
+    md: "아래 시간표에서 두 버스가 다시 함께 떠나는 때를 찾아보세요. 간격을 바꿔 가며 짐작해 봐도 좋아요.",
     widget: { widget: "LcmBusTimeline", params: { a: 6, b: 8, span: 60 } },
   },
 
@@ -146,11 +167,17 @@ const lesson: Lesson = {
           caption: "연한 주황 띠는 몇 분마다 나오나요? 간격을 4분, 10분으로 바꿔 보세요.",
         },
         {
+          type: "anim",
+          anim: "M1LcmBusDepartures",
+          caption: "두 버스가 처음 다시 함께 떠나는 때와 그다음 때를 보세요.",
+        },
+        {
           type: "text",
           md: "보라 점의 시각은 6의 배수, 파란 점의 시각은 8의 배수예요. 연한 주황 띠처럼 두 수의 공통인 배수를 **공배수**, 그 가운데 가장 작은 수(첫 연한 주황 띠)를 **최소공배수**라고 해요. 6과 8의 공배수는 24, 48, 72, …이고 최소공배수는 24예요.",
         },
         {
           type: "check",
+          key: "common-multiple.3",
           question: {
             kind: "numeric",
             prompt: "4의 배수와 10의 배수를 작은 것부터 차례로 늘어놓을 때, 처음으로 겹치는 수는 무엇일까요?",
@@ -420,6 +447,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "clock", label: "24분 뒤" },
+      lines: [
+        { who: "minseo", text: "24분에 벌써 함께 떠나. 6분씩\u00a04번, 8분씩\u00a03번이 다 24분이야." },
+        { who: "junho", text: "48분은 두 번째로 만나는 때였구나!" },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "6과 8의 공배수 가운데 가장 작은 24, 그게 최소공배수예요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1LcmBusDepartures" },
+    line: "공약수 중 가장 큰 수는 최대공약수, 공배수 중 가장 작은 수는 최소공배수예요.",
+  },
 };
 
 export default lesson;

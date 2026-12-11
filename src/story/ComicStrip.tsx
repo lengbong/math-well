@@ -222,10 +222,12 @@ function InlineText({ text }: { text: string }) {
       {bubbleChunks(text).map((c, i) =>
         c.keep ? (
           <span key={i} className={KEEP[c.keep]}>
-            <MdInline>{c.text}</MdInline>
+            <MdInline glue={false}>{c.text}</MdInline>
           </span>
         ) : (
-          <MdInline key={i}>{c.text}</MdInline>
+          <MdInline key={i} glue={false}>
+            {c.text}
+          </MdInline>
         ),
       )}
     </>

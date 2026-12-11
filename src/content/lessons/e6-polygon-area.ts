@@ -2,6 +2,8 @@
  * 평면도형의 넓이(기초 다지기, 초5 내용 복습).
  * 직사각형에서 출발해 잘라 옮기기(평행사변형), 두 개 붙이기(삼각형·사다리꼴), 바깥 조각 접어 넣기(마름모)로
  * 공식이 어디서 오는지 손으로 확인한다. 위젯: AreaRearranger.
+ * 움직이는 그림: E6SlantedBed(도입의 직사각형 꽃밭을 줄마다 옆으로 밀어 평행사변형 꽃밭으로 — 가로 6 m·높이 4 m 그대로라 넓이도 그대로)
+ * 도입의 두 꽃밭(밑변 6 m, 높이 4 m, 평행사변형의 옆변 5 m)은 만화·위젯·그림이 같은 수를 쓴다(위젯은 1 m를 1 cm로 줄인 그림).
  */
 import type { Lesson } from "@/content/types";
 import type { AreaRearrangerState } from "@/widgets/AreaRearranger";
@@ -14,11 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "기울어진 화단은 더 넓을까?",
-    md: `학교 뒤뜰에 꽃밭을 두 개 만들기로 했어요. 하나는 반듯한 **직사각형**, 다른 하나는 옆으로 비스듬히 누운 **평행사변형**이에요. 둘 다 밑변은 6 m, 높이는 4 m예요.
-
-"비스듬한 쪽이 더 길쭉해 보이니까 꽃을 더 많이 심을 수 있겠지?" 정말 그럴까요?
-
-아래 평행사변형의 위쪽 꼭짓점을 옆으로 끌어 보고, 버튼을 눌러 잘라 옮겨 보세요. 넓이가 바뀌는지 먼저 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "park",
+        narration: "학교 뒤뜰에 만들 꽃밭 두 개",
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "neutral" }],
+        prop: { item: "ruler", label: "밑변 6 m · 높이 4 m" },
+        lines: [
+          { who: "minseo", text: "직사각형도 평행사변형도 밑변 6 m, 높이 4 m야." },
+          { who: "doyun", text: "비스듬한 꽃밭은 옆변이 5 m나 되네." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "넓이는 두 변을 곱하잖아. $6 \\times 5 = 30$, 비스듬한\u00a0게 더 넓어!" },
+          { who: "harin", text: "직사각형은 $6 \\times 4$인데, 왜 이건 옆변을 곱해?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "두 꽃밭 중 꽃을 더 많이 심을 수 있는 곳은 어디일까요?" }],
+      },
+    ],
+    md: "아래 그림은 비스듬한 꽃밭의 1 m를 1 cm로 줄여 그린 거예요. 위쪽 꼭짓점을 옆으로 끌어 보고 버튼을 눌러 잘라 옮기며, 넓이가 바뀌는지 짐작해 보세요.",
     widget: { widget: "AreaRearranger", params: { shape: "parallelogram", base: 6, height: 4, offset: 3, showFormula: false, lock: ["base", "height"] } },
   },
 
@@ -88,6 +111,11 @@ const lesson: Lesson = {
             hints: ["위젯에서 꼭짓점을 옆으로 끌어 보세요. 넓이 값이 바뀌나요?", "잘라 옮긴 직사각형의 가로와 세로가 바뀌는지 봐요."],
             explain: "밑변과 높이가 그대로라면 잘라 옮긴 직사각형도 가로 6 cm, 세로 4 cm 그대로예요. 그래서 넓이는 늘 $6 \\times 4 = 24$ cm²예요. 도입의 두 꽃밭은 넓이가 같았던 거예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "E6SlantedBed",
+          caption: "도입의 직사각형 꽃밭을 줄마다 옆으로 밀어요. 무엇이 그대로인지 보세요.",
         },
         {
           type: "callout",
@@ -467,6 +495,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "줄을 옆으로 밀었을 뿐이라 넓이는 그대로 24 m²야!" },
+        { who: "doyun", text: "두 꽃밭에 꽃을 똑같이 심을 수 있겠다." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "옆변 5 m는 넓이랑 상관없었네." },
+        { who: "pago", text: "넓이는 밑변과 높이로 구해요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6SlantedBed" },
+    tex: "\\begin{gathered} (\\text{평행사변형의 넓이}) \\\\ = (\\text{밑변}) \\times (\\text{높이}) \\end{gathered}",
+    line: "비스듬해도 밑변과 높이가 같으면 넓이는 같아요. 삼각형·사다리꼴은 두 개 붙인 평행사변형의 절반이에요.",
+  },
 };
 
 export default lesson;

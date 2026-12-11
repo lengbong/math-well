@@ -20,9 +20,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "직사각형 빨리 찾기",
-    md: `$x^{2}$ 타일 1장, $x$ 막대 7개, 1 타일 12개로 직사각형을 만들려고 해요. 아무렇게나 변을 바꿔 보면 언젠가는 찾겠지만, 시간이 오래 걸려요.
-
-1 타일 12개는 몇 가지 모양의 직사각형으로 놓을 수 있을까요? 그중 $x$ 막대가 딱 7개 붙는 것은 어느 것일까요? **찍어 보기 전에** 먼저 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "타일 퍼즐 2탄",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "doyun", text: "이번엔 $x^2$ 1장, $x$\u00a0막대\u00a07개, 1\u00a0타일\u00a012개로 직사각형 만들기야." },
+          { who: "minseo", text: "두 변을 하나씩 다 바꿔 보면 한참 걸리겠는데…" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "paper", label: "$(x + 2)(x + 6)$" },
+        lines: [
+          { who: "junho", text: "12는 $2 \\times 6$이니까 $(x + 2)(x + 6)$, 끝!" },
+          { who: "minseo", text: "그렇게 놓아 보니 막대 자리가 하나 비는데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "1\u00a0타일 12개를 놓는 방법은 또 있잖아." },
+          { who: "pago", text: "막대가 딱 7개 붙으려면 1\u00a0타일 12개를 어떻게 놓아야 할까요?" },
+        ],
+      },
+    ],
+    md: "**찍어 보기 전에** 먼저 짐작해 보고, 아래에서 두 변을 바꿔 확인해 보세요.",
     widget: { widget: "QuadTileRectangle", params: { p: 1, q: 1, minConst: 0, maxConst: 6, target: [1, 7, 12] } },
   },
 
@@ -122,6 +148,11 @@ const lesson: Lesson = {
           caption: "1 타일이 12개가 되는 두 상수항을 먼저 정하고, x 막대 수를 확인해 보세요.",
         },
         {
+          type: "anim",
+          anim: "M3TileProductSum",
+          caption: "1\u00a0타일 12개를 몇 줄로 놓느냐에 따라 막대 자리가 몇 개 생기는지 보세요.",
+        },
+        {
           type: "reveal",
           label: "곱이 12인 두 자연수 모두 찾기",
           blocks: [
@@ -141,6 +172,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "sum-product.4",
           question: {
             kind: "choice",
             prompt: "$x^{2} + 8x + 15$를 인수분해하면 어느 것일까요?",
@@ -469,6 +501,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$(x + 3)(x + 4)$" },
+      lines: [
+        { who: "junho", text: "$2 \\times 6$은 막대 자리가 8개라서 하나가 비었구나." },
+        { who: "minseo", text: "$3 \\times 4$로 놓으니 막대 7개가 꼭 맞아." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "타일 수는 두 수의 곱, 막대 수는 두 수의 합이네." },
+        { who: "pago", text: "곱이 12, 합이 7인 두\u00a0수를 찾아요. 곱부터 찾으면 빨라요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3TileProductSum" },
+    tex: "\\begin{gathered} x^{2} + (a + b)x + ab \\\\ = (x + a)(x + b) \\end{gathered}",
+    line: "인수분해 공식은 곱셈 공식을 거꾸로 쓴 것이에요. 곱과 합이 맞는 두 수를 찾아요.",
+  },
 };
 
 export default lesson;
