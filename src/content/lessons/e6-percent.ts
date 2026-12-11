@@ -14,13 +14,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "어느 반이 더 찬성했을까?",
-    md: `학교 축제에서 반별로 '체육복 입고 사진 찍기'에 찬성하는지 물었어요.
-
-- 1반: 20명 가운데 **13명** 찬성
-- 2반: 25명 가운데 **16명** 찬성
-
-찬성한 사람은 2반이 더 많아요. 그럼 2반이 더 '찬성하는 편'일까요? 반 학생 수가 달라서 바로 견주기 어려워요.
-아래 모눈은 반 전체를 언제나 **100칸**으로 놓아요. 1반을 칠해 본 다음, 기준량을 25명으로 바꿔 2반도 칠해 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "축제 투표 결과",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "paper", label: "찬성 투표" },
+        lines: [{ who: "doyun", text: "체육복 사진 찬성이 1반은 20명 중 13명, 2반은 25명 중 16명이래." }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "16명이 13명보다 많잖아. 2반이 더 찬성하는 반이야!" },
+          { who: "minseo", text: "그런데 2반은 학생이 5명 더 많은걸." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "찬성한 사람 수만 세면 왜 안 돼?" },
+          { who: "pago", text: "두 반을 똑같은 크기로 맞추면 어느 반이 더 찬성한 걸까요?" },
+        ],
+      },
+    ],
+    md: "아래 모눈은 반 전체를 언제나 **100칸**으로 놓아요. 1반을 칠해 본 다음, 기준량을 25명으로 바꿔 2반도 칠해 보세요.",
     widget: { widget: "PercentGrid", params: { base: 20, part: 13, baseMin: 10, baseMax: 30 } },
   },
 
@@ -54,6 +73,11 @@ const lesson: Lesson = {
             hints: ["기준량이 25명이면 한 명은 100칸 가운데 몇 칸일까요?", "한 명이 4칸이에요. 9명은 몇 칸일까요?"],
             explain: "25명이 100칸을 나누면 한 명이 4칸이에요. 9명은 $9 \\times 4 = 36$칸이니 **36%**예요. $\\frac{9}{25} = \\frac{36}{100}$이라고 생각해도 같아요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "E6VoteHundredGrid",
+          caption: "학생 수가 다른 두 반을 똑같은 100칸 모눈으로 옮겨 봐요. 이제 무엇을 견주면 될까요?",
         },
         {
           type: "callout",
@@ -340,6 +364,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { anim: "E6VoteHundredGrid" },
+      lines: [
+        { who: "minseo", text: "둘 다 100칸으로 맞추니 1반 65칸, 2반 64칸이야." },
+        { who: "junho", text: "찬성한 사람은 2반이 많아도, 찬성하는 비율은 1반이 더 높구나!" },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "기준량을 100으로 맞춘 비율, 그게 백분율이에요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "E6VoteHundredGrid" },
+    tex: "\\frac{13}{20} = \\frac{65}{100} = 65\\%",
+    line: "기준량을 100으로 볼 때의 비율이 백분율이에요. 비율에 100을 곱하고 %를 붙여요.",
+  },
 };
 
 export default lesson;
