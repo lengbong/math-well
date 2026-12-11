@@ -1,8 +1,9 @@
 /**
  * 개념 지도 배치(순수 함수). DOM을 재지 않고 숫자만으로 위치를 정한다.
  *
- * 우물 비유: 위가 초6(우물 입구), 아래로 내려갈수록 고3(깊은 곳).
- * 세로 줄(레인) = 갈래 5개, 가로 띠(밴드) = 학년 7개.
+ * 우물 비유: 위가 초6(우물 입구), 아래로 내려갈수록 고3(깊은 곳). 지도 전체가 우물의 단면이다 —
+ * 왼쪽 돌벽(학년 이름) · 오른쪽 돌벽(wall) · 맨 아래 우물 바닥의 물(foot).
+ * 세로 줄(레인) = 갈래 5개, 가로 띠(밴드 = 지층) = 학년 7개.
  * 한 칸(학년×갈래)에 개념이 많으면 레인 폭에 맞춰 여러 열로 흘려 놓고, 띠 높이는 가장 붐비는 칸에 맞춘다.
  */
 import type { Concept, GradeId, StrandId } from "@/content/types";
@@ -29,21 +30,27 @@ export interface MapLayout {
   height: number;
   gutter: number;
   header: number;
+  /** 오른쪽 돌벽 폭 */
+  wall: number;
+  /** 맨 아래 우물 바닥(물) 높이 */
+  foot: number;
   nodes: Map<string, NodeBox>;
   bands: Band[];
   lanes: Lane[];
 }
 
-export const NODE_H = 40;
+export const NODE_H = 44;
 const GAP_X = 6;
 const GAP_Y = 8;
 const BAND_PAD_Y = 14;
 const LANE_PAD_X = 8;
-const MIN_NODE_W = 100;
+const MIN_NODE_W = 108;
+const FOOT_H = 28;
 
-export const gutterOf = (compact: boolean) => (compact ? 36 : 60);
+export const gutterOf = (compact: boolean) => (compact ? 40 : 64);
+export const wallOf = (compact: boolean) => (compact ? 8 : 12);
 export const minMapWidth = (lanes: number, compact: boolean) =>
-  gutterOf(compact) + lanes * (MIN_NODE_W + 2 * LANE_PAD_X);
+  gutterOf(compact) + wallOf(compact) + lanes * (MIN_NODE_W + 2 * LANE_PAD_X);
 
 export function layoutMap(
   concepts: Concept[],
@@ -53,9 +60,10 @@ export function layoutMap(
   compact: boolean,
 ): MapLayout {
   const gutter = gutterOf(compact);
+  const wall = wallOf(compact);
   const header = 36;
   const W = Math.max(width, minMapWidth(strands.length, compact));
-  const laneW = (W - gutter) / Math.max(1, strands.length);
+  const laneW = (W - gutter - wall) / Math.max(1, strands.length);
   const lanes: Lane[] = strands.map((s, i) => ({ strand: s, x: gutter + i * laneW, w: laneW }));
   const inner = laneW - 2 * LANE_PAD_X;
   const cols = Math.max(1, Math.floor((inner + GAP_X) / (MIN_NODE_W + GAP_X)));
@@ -114,7 +122,7 @@ export function layoutMap(
     y += h;
   }
 
-  return { width: W, height: y, gutter, header, nodes, bands, lanes };
+  return { width: W, height: y + FOOT_H, gutter, header, wall, foot: FOOT_H, nodes, bands, lanes };
 }
 
 /** 선수(p) → 다음(c) 연결선. 아래로 내려가면 세로 곡선, 같은 높이면 옆으로 잇는다. */

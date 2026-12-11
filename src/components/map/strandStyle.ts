@@ -56,43 +56,32 @@ export const STRAND_CLASS: Record<
   },
 };
 
-/**
- * 익힌 노드(갈래 색으로 채움)의 바탕·글자. 글자 대비 4.5:1 이상(WCAG AA)이 되게 갈래마다 정했다.
- * - 수와 연산(#d97706): 흰 글자는 3.2:1이라 진한 글자(ink, 4.6:1)
- * - 도형과 측정(#059669): 흰 글자 3.8:1, 진한 글자 3.9:1이라 바탕을 ink 쪽으로 20% 섞어 흰 글자 5.0:1
- * - 나머지(문자와 식 5.7, 함수 5.2, 자료와 가능성 4.6)는 흰 글자 그대로
- * 클래스 이름은 Tailwind가 찾을 수 있게 통째로 적는다.
- */
-const MASTERED: Record<StrandId, string> = {
-  number: "bg-strand-number text-ink",
-  algebra: "bg-strand-algebra text-white",
-  function: "bg-strand-function text-white",
-  geometry: "bg-[color-mix(in_oklab,var(--color-strand-geometry)_80%,var(--color-ink))] text-white",
-  data: "bg-strand-data text-white",
+/** 갈래 색 토큰(인라인 그림의 fill·stroke용) */
+export const STRAND_VAR: Record<StrandId, string> = {
+  number: "var(--color-strand-number)",
+  algebra: "var(--color-strand-algebra)",
+  function: "var(--color-strand-function)",
+  geometry: "var(--color-strand-geometry)",
+  data: "var(--color-strand-data)",
 };
 
-/** 개념 노드/칩의 상태별 겉모습 */
+/**
+ * 개념 칩(지도 노드·목록·패널)의 상태별 겉모습. 상태는 칩 안의 보석(Gem)이 함께 말해 준다.
+ * - 익힘: 갈래 빛 바탕 + 갈래 테두리 (보석이 빛난다)
+ * - 배우는 중: 흰 바탕 + 굵은 갈래 테두리 (보석은 테두리만)
+ * - 배울 수 있음: 흰 바탕 + 옅은 테두리 / 준비 중: 점선 테두리
+ * 글자는 모두 ink·ink-soft라 어느 바탕에서도 4.5:1을 넘는다.
+ */
 export function nodeClass(strand: StrandId, state: NodeState): string {
   const s = STRAND_CLASS[strand];
   switch (state) {
     case "mastered":
-      return `${MASTERED[strand]} ${s.border} border font-semibold`;
+      return `${s.soft} ${s.border} border text-ink font-semibold`;
     case "learning":
-      return `${s.soft} ${s.border} border-2 text-ink font-medium`;
+      return `bg-surface ${s.border} border-2 text-ink font-medium`;
     case "ready":
       return "bg-surface border border-line text-ink hover:border-ink-faint";
     case "soon":
-      return "bg-paper border border-dashed border-line text-ink-faint";
+      return "bg-paper border border-dashed border-ink-faint/60 text-ink-soft";
   }
 }
-
-/** 지도 띠의 깊이감: 아래(고학년)로 갈수록 물빛이 짙어진다 */
-export const DEPTH_BG = [
-  "bg-brand-soft/10",
-  "bg-brand-soft/20",
-  "bg-brand-soft/30",
-  "bg-brand-soft/40",
-  "bg-brand-soft/55",
-  "bg-brand-soft/70",
-  "bg-brand-soft/85",
-];

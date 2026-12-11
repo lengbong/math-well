@@ -7,13 +7,15 @@ import { GRADES, STRANDS } from "@/content/curriculum";
 import { getConcept, nextOf, rootsOf } from "@/content/graph";
 import { READY_IDS } from "@/content/lessons/registry.gen";
 import type { GradeId, StrandId } from "@/content/types";
+import { contentGrade, currentGrade, useActiveProfile } from "@/lib/progress/profiles";
 import { useProgress, useProgressReady } from "@/lib/progress/store";
 import { nodeStateOf, type NodeState } from "@/lib/recommend";
 import { ConceptPanel } from "./ConceptPanel";
 import { layoutMap } from "./layout";
 import { MapCanvas } from "./MapCanvas";
 import { MapLegend } from "./MapLegend";
-import { MapList } from "./MapList";
+import { MapList, type ScrollReq } from "./MapList";
+import { pagoPick } from "./pagoPick";
 import { STRAND_CLASS } from "./strandStyle";
 
 const READY = new Set(READY_IDS);
@@ -43,6 +45,11 @@ function MapSkeleton() {
 
 function MapInner({ initialId }: { initialId?: string }) {
   const progress = useProgress((s) => s.concepts);
+  const profile = useActiveProfile();
+  const profileGrade = profile ? contentGrade(currentGrade(profile)) : undefined;
+  // 파고가 서 있는 곳 = 홈의 말풍선이 권하는 개념
+  const pago = useMemo(() => pagoPick(CONCEPTS, progress, READY, profileGrade), [progress, profileGrade]);
+  const pagoId = pago?.concept.id ?? null;
   // 이 컴포넌트는 브라우저에서만 그려지므로 window를 바로 읽어도 된다
   const [view, setView] = useState<"map" | "list">(() =>
     window.matchMedia("(max-width: 639px)").matches ? "list" : "map",
@@ -76,8 +83,9 @@ function MapInner({ initialId }: { initialId?: string }) {
   const rootIds = useMemo(() => new Set(selected ? rootsOf(selected).map((c) => c.id) : []), [selected]);
   const nextIds = useMemo(() => new Set(selected ? nextOf(selected).map((c) => c.id) : []), [selected]);
 
-  const [scrollReq, setScrollReq] = useState<{ id: string; n: number; center: boolean } | null>(
-    initialId ? { id: initialId, n: 0, center: true } : null,
+  // 처음 열 때: 주소로 고른 개념, 없으면 파고가 있는 곳을 지도 상자 안에서 보여 준다(목록은 그대로 둔다)
+  const [scrollReq, setScrollReq] = useState<ScrollReq | null>(() =>
+    initialId ? { id: initialId, n: 0, center: true } : pagoId ? { id: pagoId, n: 0, center: true, passive: true } : null,
   );
   const select = useCallback((id: string | null, center = false) => {
     setSelected(id);
@@ -151,6 +159,7 @@ function MapInner({ initialId }: { initialId?: string }) {
       concept={sel}
       states={states}
       progress={progress[sel.id]}
+      pagoReason={pago && sel.id === pago.concept.id ? pago.reason : undefined}
       onSelect={(id) => {
         // 걸러져 안 보이는 개념을 고르면 필터를 풀어 준다
         const c = getConcept(id);
@@ -181,7 +190,7 @@ function MapInner({ initialId }: { initialId?: string }) {
               }}
               placeholder="개념 찾기 (예: 방정식)"
               aria-label="개념 찾기"
-              className="h-10 w-full rounded-xl border border-line bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-ink-faint focus:border-brand"
+              className="h-10 w-full rounded-xl border border-line bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-ink-faint focus:border-brand pointer-coarse:h-11"
             />
           </div>
           {matchIds && (
@@ -196,7 +205,7 @@ function MapInner({ initialId }: { initialId?: string }) {
                 type="button"
                 aria-pressed={view === v}
                 onClick={() => setView(v)}
-                className={`h-8 rounded-lg px-3 font-medium ${view === v ? "bg-brand-soft text-brand-deep" : "text-ink-soft hover:text-ink"}`}
+                className={`h-8 rounded-lg px-3 font-medium pointer-coarse:h-10 ${view === v ? "bg-brand-soft text-brand-deep" : "text-ink-soft hover:text-ink"}`}
               >
                 {v === "map" ? "지도" : "목록"}
               </button>
@@ -212,7 +221,7 @@ function MapInner({ initialId }: { initialId?: string }) {
               type="button"
               aria-pressed={grade === g.id}
               onClick={() => setGrade(g.id)}
-              className={`h-8 shrink-0 rounded-full border px-3 text-xs font-medium ${
+              className={`h-8 shrink-0 rounded-full border px-3 text-xs font-medium pointer-coarse:h-11 ${
                 grade === g.id ? "border-brand bg-brand text-white" : "border-line bg-surface text-ink-soft hover:border-ink-faint"
               }`}
             >
@@ -229,7 +238,7 @@ function MapInner({ initialId }: { initialId?: string }) {
                 type="button"
                 aria-pressed={on && !all}
                 onClick={() => toggleStrand(s.id)}
-                className={`flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium ${
+                className={`flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium pointer-coarse:h-11 ${
                   on && !all ? "border-ink-soft bg-surface text-ink" : on ? "border-line bg-surface text-ink-soft" : "border-line bg-paper text-ink-faint"
                 }`}
               >
@@ -245,7 +254,7 @@ function MapInner({ initialId }: { initialId?: string }) {
                 setGrade("all");
                 setStrands(ALL_STRANDS);
               }}
-              className="h-8 shrink-0 rounded-full px-2 text-xs font-medium text-brand-deep hover:underline"
+              className="h-8 shrink-0 rounded-full px-2 text-xs font-medium text-brand-deep hover:underline pointer-coarse:h-11"
             >
               모두 보기
             </button>
@@ -274,6 +283,7 @@ function MapInner({ initialId }: { initialId?: string }) {
                 onClear={() => select(null)}
                 scrollReq={scrollReq}
                 occludeRight={occludeRight}
+                pagoId={pagoId}
               />
             )}
           </div>
@@ -289,6 +299,7 @@ function MapInner({ initialId }: { initialId?: string }) {
             matchIds={matchIds}
             onSelect={(id) => select(id === selected ? null : id)}
             scrollReq={scrollReq}
+            pagoId={pagoId}
           />
         )}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -298,7 +309,7 @@ function MapInner({ initialId }: { initialId?: string }) {
               개념 {total}개 · 열린 레슨 {readyCount}개 · 익힘 {masteredCount}개
             </span>
             {view === "map" && (
-              <label className="flex items-center gap-1.5">
+              <label className="flex items-center gap-1.5 pointer-coarse:min-h-11">
                 <input
                   type="checkbox"
                   checked={edgeMode === "all"}
