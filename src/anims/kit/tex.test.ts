@@ -43,6 +43,17 @@ describe("layoutTex", () => {
   });
 });
 
+describe("빈칸 기호·비스듬한 화살표", () => {
+  it("\\square·\\bigcirc는 한글만큼 넓게 잰다(좁게 재면 옆 글자와 겹친다)", () => {
+    for (const src of ["\\square", "\\bigcirc", "□"]) expect(measureTex(src, 20).width).toBeCloseTo(0.95 * 20, 1);
+    expect(glyphs(layoutTex("\\square + 3", 20).items).map((g) => g.ch)).toEqual(["□", "+", "3"]);
+  });
+  it("\\nearrow·\\searrow도 쓸 수 있다", () => {
+    expect(glyphs(layoutTex("x \\nearrow", 20).items).map((g) => g.ch)).toEqual(["x", "↗"]);
+    expect(glyphs(layoutTex("y \\searrow", 20).items).map((g) => g.ch)).toEqual(["y", "↘"]);
+  });
+});
+
 describe("잘못 쓴 수식은 개발 중에 오류", () => {
   it.each([
     ["\\unknowncmd x", "모르는 명령"],

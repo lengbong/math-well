@@ -18,9 +18,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "타일 더미로 직사각형 만들기",
-    md: `12를 $2 \\times 2 \\times 3$처럼 곱으로 쪼개는 것을 소인수분해라고 했어요. 식도 곱으로 쪼갤 수 있을까요?
-
-책상 위에 $x^{2}$ 타일 1장, $x$ 막대 5개, 1 타일 6개가 있어요. 이 타일을 **하나도 남기지 않고** 모두 써서 직사각형 하나를 만들 수 있을까요? 직사각형이 된다면 가로와 세로는 무엇일까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "타일 퍼즐 시간",
+        actors: [{ who: "teacher", name: "선생님", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        lines: [
+          { who: "teacher", text: "$x^2$ 타일 1장, $x$ 막대 5개, 1\u00a0타일 6개가 있어요." },
+          { who: "minseo", text: "하나도 남기지 않고 모두 써서 직사각형 하나를 만드는 거죠?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "paper", label: "$x(x + 5) + 6$" },
+        lines: [
+          { who: "junho", text: "막대 5개는 $x^2$ 옆에 다 붙이고, 1\u00a0타일은 옆에 두면 끝!" },
+          { who: "minseo", text: "1\u00a0타일 6개가 따로 남잖아. 그건 직사각형 하나가 아니야." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "막대를 다르게 나누면 빈틈없이 맞을까?" },
+          { who: "pago", text: "직사각형이 된다면 가로와 세로는 무엇일까요?" },
+        ],
+      },
+    ],
+    md: "12를 $2 \\times 2 \\times 3$처럼 곱으로 쪼개듯, 식도 곱으로 쪼갤 수 있을까요? 아래에서 두 변을 바꿔 가며 직사각형을 찾아보세요.",
     widget: { widget: "QuadTileRectangle", params: { p: 1, q: 1, minConst: 0, maxConst: 6, target: [1, 5, 6] } },
   },
 
@@ -40,6 +66,11 @@ const lesson: Lesson = {
           caption: "1 타일 6개를 직사각형으로 놓는 방법은 몇 가지인가요? 그중 x 막대가 5개가 되는 것은?",
         },
         {
+          type: "anim",
+          anim: "M3TilePileRectangle",
+          caption: "흩어진 타일이 어떻게 빈틈없는 직사각형 하나가 되는지, 그 가로와 세로를 보세요.",
+        },
+        {
           type: "math",
           tex: "x^{2} + 5x + 6 \\;\\underset{\\text{전개}}{\\overset{\\text{인수분해}}{\\rightleftarrows}}\\; (x + 2)(x + 3)",
         },
@@ -49,6 +80,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "reverse.4",
           question: {
             kind: "choice",
             prompt: "다음 중 왼쪽 식을 인수분해한 것은 어느 것일까요?",
@@ -359,6 +391,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "막대를 3개, 2개로 나누니까 1\u00a0타일 6개가 모서리에 꼭 맞네!" },
+        { who: "minseo", text: "가로 $x + 3$, 세로 $x + 2$인 직사각형이야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      prop: { item: "paper", label: "$(x + 2)(x + 3)$" },
+      lines: [
+        { who: "harin", text: "흩어진 타일의 합을 두\u00a0변의 곱으로 바꿔 쓴 거네." },
+        { who: "pago", text: "곱으로 나타내는 것이 인수분해예요. 전개를 거꾸로 한 셈이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3TilePileRectangle" },
+    tex: "ma + mb = m(a + b)",
+    line: "인수분해는 다항식을 곱의 꼴로 나타내는 일이에요. 먼저 공통인수를 묶어 내요.",
+  },
 };
 
 export default lesson;

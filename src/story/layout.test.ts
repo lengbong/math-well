@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FRIEND_IDS, GUEST_IDS, PROP_IDS, type ActorId, type ComicActor, type ComicLine, type ComicPanel } from "@/content/types";
 import { LOOKS, figureMetrics, lookOf } from "./cast";
-import { ART_H, ART_W, bubbleChunks, layoutPanel, mathWidth, placeActors, planBubbles, textWidth } from "./layout";
+import { ANIM_PROP_ASPECT, ART_H, ART_W, bubbleChunks, layoutPanel, mathWidth, placeActors, planBubbles, textWidth } from "./layout";
 import { arrangeItems } from "./props-data";
 
 const overlap = (a: readonly [number, number], b: readonly [number, number]) => Math.min(a[1], b[1]) - Math.max(a[0], b[0]) > 0.01;
@@ -115,6 +115,48 @@ describe("placeActors", () => {
         expect(a.tipY).toBeLessThan(a.top + 20);
         expect(Math.abs(a.tipX - a.x)).toBeLessThan(40);
       }
+    }
+  });
+});
+
+describe("움직이는 그림 소품", () => {
+  const casts: ComicActor[][] = [
+    [],
+    [{ who: "pago", pose: "peek" }],
+    [{ who: "minseo" }],
+    [{ who: "pago", pose: "point" }],
+    [{ who: "junho", pose: "point" }],
+    [{ who: "harin" }, { who: "doyun" }],
+    [{ who: "junho", pose: "point" }, { who: "pago" }],
+    [{ who: "harin" }, { who: "doyun" }, { who: "pago", pose: "peek" }],
+  ];
+  const panel = (actors: ComicActor[]): ComicPanel => ({ actors, prop: { anim: "E6TwoChocolates" }, lines: [] });
+
+  it("상자는 그림과 같은 가로:세로로 칸 안에, 옆 사람(손 뻗은 폭)을 덮지 않는다", () => {
+    for (const look of LOOKS)
+      for (const actors of casts) {
+        const { actors: slots, prop } = placeActors(panel(actors), look);
+        const b = prop!.box;
+        expect((b.r - b.l) / (b.b - b.t)).toBeCloseTo(ANIM_PROP_ASPECT, 6);
+        expect(b.l).toBeGreaterThanOrEqual(0);
+        expect(b.r).toBeLessThanOrEqual(ART_W);
+        for (const s of slots) {
+          const m = figureMetrics(s.who, look, s.pose);
+          const span: [number, number] = [s.x - (s.dir === 1 ? m.far : m.near) * s.scale, s.x + (s.dir === 1 ? m.near : m.far) * s.scale];
+          expect(overlap(span, [b.l, b.r]), `${look} ${actors.map((a) => a.who).join("+")} / ${s.who}`).toBe(false);
+        }
+      }
+  });
+
+  it("비어 있는 폭을 쓴다: 빈 칸·한 사람·두 사람이면 예전 상자(그림 약 130×80)보다 크다", () => {
+    for (const look of LOOKS) {
+      const w = (actors: ComicActor[]) => {
+        const b = placeActors(panel(actors), look).prop!.box;
+        return b.r - b.l;
+      };
+      expect(w([])).toBeGreaterThanOrEqual(230);
+      expect(w([{ who: "minseo" }])).toBeGreaterThanOrEqual(180);
+      expect(w([{ who: "harin" }, { who: "doyun" }])).toBeGreaterThanOrEqual(125);
     }
   });
 });

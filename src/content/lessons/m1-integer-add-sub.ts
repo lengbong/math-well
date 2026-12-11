@@ -17,11 +17,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "아침 −3 ℃, 낮에는?",
-    md: `어느 겨울날 아침 기온이 **−3 ℃**였어요. 낮이 되자 기온이 **8 ℃ 올랐어요.** 낮 기온은 몇 ℃일까요?
-
-저녁에는 낮보다 **6 ℃ 내려갔어요.** 그럼 저녁 기온은요?
-
-오르는 것은 오른쪽, 내리는 것은 왼쪽. 아래 수직선에서 시작점과 도착점을 끌어 가며 기온의 변화를 따라가 보세요.`,
+    comic: [
+      {
+        scene: "park",
+        narration: "어느 겨울날 아침",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "thermometer", label: "$-3$ ℃" },
+        lines: [
+          { who: "doyun", text: "지금은 $-3$도인데, 낮에는 8도나 오른대." },
+          { who: "minseo", text: "저녁에는 낮보다 다시 6도 내려간대." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "3 더하기 8은 11이니까, 낮엔 $-11$도야!" },
+          { who: "harin", text: "왜? 8도나 오르는데 더 추워져?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "$-3$도에서 8도 오르면 낮 기온은 몇 도일까요?" }],
+      },
+    ],
+    md: "아래 수직선에서 시작점과 도착점을 끌어 가며 기온의 변화를 따라가 보세요. 오르면 어느 쪽으로, 내리면 어느 쪽으로 가나요?",
     widget: { widget: "NumberLineExplorer", params: { mode: "add", min: -10, max: 10, start: -3, change: 8, op: "+", lock: ["denominator"] } },
   },
 
@@ -153,6 +174,11 @@ const lesson: Lesson = {
             explain:
               "0쌍 3개를 놓아도 값은 2 그대로예요. 이제 (−) 돌 3개를 치우면 (+) 돌 5개가 남아요. 그래서 $2 - (-3) = 5$예요. 결국 (−) 3개를 치운 것은 (+) 3개를 놓은 것과 같아요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M1IntSubtractUndo",
+          caption: "수직선에서 −3을 더했다가 되돌리는 모습을 보세요. −3을 빼면 어느 쪽으로 가나요?",
         },
         {
           type: "math",
@@ -467,6 +493,27 @@ $-3$을 더하면 왼쪽으로 3칸 가니까, 2에 닿으려면 2보다 **오�
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      prop: { item: "thermometer", label: "$5$ ℃" },
+      lines: [
+        { who: "junho", text: "$-3$에서 오른쪽으로 8칸 가면 5! 낮에는 5도구나." },
+        { who: "harin", text: "저녁엔 거기서 왼쪽으로 6칸, $-1$도네." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "맞아요. 오르면 오른쪽, 내리면 왼쪽으로 움직여요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1IntSubtractUndo" },
+    line: "양수를 더하면 오른쪽, 음수를 더하면 왼쪽으로 가요. 빼기는 부호를 바꿔 더해요.",
+  },
 };
 
 export default lesson;

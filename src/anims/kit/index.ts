@@ -21,7 +21,7 @@ export { r2, add, sub, scale, dist, mid, polar, rotate, pts, pathOf, arcPath, po
 export type { Pt } from "./geom";
 
 // 그리기 부품
-export { Label, MathLabel, Arrow, Line, Brace, Dim, Dot, RightAngle, Panel, Fade, Appear, MIN_TEXT } from "./svg";
+export { Label, MathLabel, Arrow, Line, Brace, Dim, Dot, RightAngle, Panel, Fade, Appear, MIN_TEXT, labelWidth } from "./svg";
 export type { LabelProps, MathLabelProps, ArrowProps, LineProps, BraceProps, DimProps, Anchor } from "./svg";
 export { coordWindow, Grid, Axes, Plot, plotPath, numberLine, NumberLine } from "./coord";
 export type { CoordWindow, Tick, AxesProps, PlotProps, NumberLineScale } from "./coord";

@@ -2,6 +2,8 @@
  * 일이 일어날 가능성(기초 다지기, 초5 내용).
  * 회전판·주머니를 실제로 여러 번 돌려 보며 가능성을 말(불가능하다 … 확실하다)과 수(0, 1/2, 1)로 나타낸다.
  * 위젯: ChanceSpinner
+ * 움직이는 그림: E6SpinnerRoll(도입의 청소 당번 회전판을 줄 위에서 한 바퀴 굴리면 테두리가 칸마다 찍혀 줄 전체가 회전판 한 바퀴가 된다.
+ * 왼쪽 끝 0, 가운데 1/2, 오른쪽 끝 1 — 4칸 중 1칸인 청소는 1/4이라 '~아닐 것 같다', 결과가 둘이어도 반반이 아니다).
  */
 import type { Lesson } from "@/content/types";
 import type { ChanceSpinnerState } from "@/widgets/ChanceSpinner";
@@ -15,10 +17,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "청소 당번 회전판",
-    md: `민준이네 모둠은 금요일마다 회전판을 돌려 교실 청소 당번을 정해요. 회전판은 똑같은 크기의 4칸으로 나뉘어 있고, 그중 **1칸만 '청소'**예요.
-민준이는 "내 차례에 청소가 나오면 어쩌지?" 하고 걱정해요.
-
-청소가 나올 것 같나요, 안 나올 것 같나요? 직접 몇 번 돌려 보며 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "금요일, 청소 당번 정하는 날",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "kid", name: "민준", mood: "worried" }],
+        lines: [
+          { who: "minseo", text: "회전판은 크기가 같은 4칸인데, 1칸만 '청소'야." },
+          { who: "kid", text: "내 차례에 청소가 나오면 어쩌지?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "청소 아니면 쉬기,\n둘 중 하나니까 반반이지!" },
+          { who: "harin", text: "1칸이랑 3칸인데,\n그래도 반반일까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "kid", name: "민준", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "청소가 나올 것 같나요,\n안 나올 것 같나요?" }],
+      },
+    ],
+    md: "아래 회전판을 직접 몇 번 돌려 보며, 청소가 얼마나 자주 나오는지 짐작해 보세요.",
     widget: {
       widget: "ChanceSpinner",
       params: {
@@ -97,11 +120,18 @@ const lesson: Lesson = {
           caption: "칸 수를 바꿔 분홍 점을 왼쪽 끝, 가운데, 오른쪽 끝으로 보내 보세요. 분홍 칸과 파랑 칸이 똑같으면 점은 어디에 있나요?",
         },
         {
+          type: "anim",
+          anim: "E6SpinnerRoll",
+          caption: "도입의 청소 당번 회전판을 줄 위에서 한 바퀴 굴려요. 청소 칸은 줄의 어디까지 찍히는지 보세요.",
+        },
+        {
           type: "text",
-          md: "아래 줄은 수직선이에요. 분홍 점이 왼쪽 끝이면 **불가능하다 = 0**, 가운데면 **반반이다 = $\\frac{1}{2}$**, 오른쪽 끝이면 **확실하다 = 1**이에요. 이렇게 가능성을 말 대신 수로 나타내면 더 또렷해요.",
+          md: "분홍·파랑 회전판 밑의 줄도 0부터 1까지의 수직선이에요. 분홍 점이 왼쪽 끝이면 **불가능하다 = 0**, 가운데면 **반반이다 = $\\frac{1}{2}$**, 오른쪽 끝이면 **확실하다 = 1**이에요. 이렇게 가능성을 말 대신 수로 나타내면 더 또렷해요.",
         },
         {
           type: "check",
+          // 앞에 움직이는 그림이 들어와 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          key: "numbers.2",
           question: {
             kind: "numeric",
             prompt: "동전 한 개를 던질 때 그림면이 나올 가능성을 수로 나타내 보세요.",
@@ -492,6 +522,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "청소 칸은 판의 $\\frac{1}{4}$뿐이네. 반반이 아니었어!" },
+        { who: "minseo", text: "줄에 놓으면 반보다 왼쪽이라 '~아닐 것 같다'야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "kid", name: "민준", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "kid", text: "휴, 청소는 잘 안 나오겠다!" },
+        { who: "pago", text: "그래도 0은 아니니까 나올 수는 있어요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6SpinnerRoll" },
+    line: "가능성은 전체 가운데 그 결과가 차지하는 몫이에요. 그래서 0부터 1까지의 수로 나타내요.",
+  },
 };
 
 export default lesson;

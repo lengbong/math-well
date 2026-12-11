@@ -5,6 +5,7 @@
  * - '(분수)의 (분수)' = 남은 주황을 다시 똑같이 잘라 몇 층을 먹기(E6BasicNumCakeCutter).
  *   가로 선을 판 전체로 늘리면 한 판이 '분모 × 분모'칸, 보라가 '분자 × 분자'칸이 된다.
  * 위젯: E6BasicNumCakeCutter(케이크 두 번 자르기), FractionAreaGrid(가로 × 세로 넓이판)
+ * 움직이는 그림: E6CakeCutTwice(도입의 케이크 3/4의 2/3 — 가로 선을 판 전체로 늘려 12칸 중 6칸 = 1/2)
  */
 import type { Lesson } from "@/content/types";
 import type { FractionAreaGridState } from "@/widgets/FractionAreaGrid";
@@ -17,11 +18,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "남은 케이크의 3분의 2",
-    md: `생일 파티가 끝나고 케이크가 $\\frac{3}{4}$ 남았어요. 다음 날 가족이 **남은 케이크의** $\\frac{2}{3}$를 먹었어요.
-
-그럼 가족이 먹은 것은 **처음 케이크 한 판**의 얼마일까요? $\\frac{2}{3}$보다 많을까요, 적을까요?
-
-아래 정사각형이 케이크 한 판이에요. **주황** 부분이 남은 $\\frac{3}{4}$이에요. ②를 누르면 주황 부분만 다시 3층으로 잘라 그중 2층(**보라**)을 먹어요. 보라 부분은 한 판의 얼마쯤일까요?`,
+    comic: [
+      {
+        scene: "kitchen",
+        narration: "생일 파티 다음 날",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "parent", name: "아빠", mood: "happy" }],
+        prop: { item: "cake", label: "남은 케이크 $\\frac{3}{4}$" },
+        lines: [
+          { who: "doyun", text: "파티하고 케이크가 $\\frac{3}{4}$ 남았어요." },
+          { who: "parent", text: "남은 것의 $\\frac{2}{3}$는 오늘 우리 가족이 먹자." },
+        ],
+      },
+      {
+        scene: "kitchen",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "그럼 가족은 케이크의 $\\frac{2}{3}$를 먹는 거네!" },
+          { who: "minseo", text: "한 판이 아니라 남은 것의 $\\frac{2}{3}$인데?" },
+        ],
+      },
+      {
+        scene: "kitchen",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "가족이 먹는 건 한\u00a0판의 얼마일까요? $\\frac{2}{3}$보다 많을까요, 적을까요?" }],
+      },
+    ],
+    md: "아래 정사각형이 케이크 한 판, **주황**이 남은 $\\frac{3}{4}$이에요. ②를 눌러 주황만 다시 3층으로 잘라 2층(**보라**)을 먹으면, 보라는 한 판의 얼마쯤일까요?",
     widget: { widget: "E6BasicNumCakeCutter", params: { a: 3, b: 4, c: 2, d: 3, stage: 1, lock: ["a", "b", "c", "d"] } },
   },
 
@@ -104,13 +126,15 @@ const lesson: Lesson = {
           params: { a: 2, b: 3, c: 3, d: 4, stage: 1 },
           caption: "③에서 가로 선을 판 전체로 늘리면 한 판은 몇 칸이 되나요? 보라는 몇 칸인가요? 조각 수를 바꿔 보세요.",
         },
+        { type: "anim", anim: "E6CakeCutTwice", caption: "도입의 케이크(남은 $\\frac{3}{4}$의 $\\frac{2}{3}$)예요. 가로 선을 판 전체로 늘리면 몇 칸이 되는지 보세요." },
         {
           type: "text",
-          md: "한 판이 세로로 3조각, 가로로 4층이라 $3 \\times 4 = 12$칸이에요. 보라는 주황 2조각 안의 3층이라 $2 \\times 3 = 6$칸이에요. 그래서 먹은 것은 한 판의 $\\frac{6}{12}$이에요.",
+          md: "위젯의 케이크도 같은 방법으로 세어 봐요. 한 판이 세로로 3조각, 가로로 4층이라 $3 \\times 4 = 12$칸이에요. 보라는 주황 2조각 안의 3층이라 $2 \\times 3 = 6$칸이에요. 도입의 케이크와 자르는 순서가 반대여도 먹은 것은 똑같이 한 판의 $\\frac{6}{12}$이에요.",
         },
         { type: "math", tex: "\\frac{2}{3} \\times \\frac{3}{4} = \\frac{2 \\times 3}{3 \\times 4} = \\frac{6}{12} = \\frac{1}{2}" },
         {
           type: "check",
+          key: "frac-times-frac.4",
           question: {
             kind: "numeric",
             prompt: "$\\frac{2}{5} \\times \\frac{3}{4}$을 기약분수로 나타내 보세요.",
@@ -361,6 +385,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "kitchen",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "한 판의 $\\frac{2}{3}$가 아니라 $\\frac{1}{2}$이었네!" },
+        { who: "doyun", text: "12칸 중 6칸, 딱 절반이야." },
+      ],
+    },
+    {
+      scene: "kitchen",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "분모끼리, 분자끼리 곱한 거랑 똑같아." },
+        { who: "pago", text: "'~의'는 곱셈이에요. 남은\u00a0것의 일부라서 작아졌어요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6CakeCutTwice" },
+    tex: "\\frac{3}{4} \\times \\frac{2}{3} = \\frac{3 \\times 2}{4 \\times 3} = \\frac{1}{2}",
+    line: "'~의 몇 분의 몇'은 곱셈이에요. 분자는 분자끼리, 분모는 분모끼리 곱해요.",
+  },
 };
 
 export default lesson;

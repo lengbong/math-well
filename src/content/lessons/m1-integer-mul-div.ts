@@ -3,6 +3,7 @@
  * 나눗셈은 곱셈을 거꾸로 하는 것으로, 유리수의 나눗셈은 역수의 곱셈으로 바꾼다.
  * 한 가지 그림을 끝까지 쓴다: 음수를 곱할 때마다 방향 화살표가 한 번 뒤집힌다(양수 주황 →, 음수 파랑 ←).
  * 둘 곱은 SignedProductFlip(수직선), 여럿 곱·거듭제곱·역수 짝은 M1IntFlipChain(카드 사슬)로 본다.
+ * 도입의 수조 이야기(1분에 −2 cm, 3분 전은 −3분)는 움직이는 그림 M1IntTankRewind로 영상처럼 거꾸로 돌려 본다.
  */
 import type { Lesson } from "@/content/types";
 import type { SignedProductFlipState } from "@/widgets/SignedProductFlip";
@@ -15,11 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "물이 빠지는 수조, 영상을 거꾸로 돌리면",
-    md: `수조의 물 높이가 **1분에 2 cm씩 낮아지고** 있어요. 낮아지는 것을 −로 하면 1분마다 $-2$ cm예요.
-
-**3분 뒤**에는 지금보다 $(-2) \\times 3 = -6$, 곧 6 cm 낮아져요. 그럼 **3분 전**에는 어땠을까요? 시간도 '앞'을 +, '전'을 −로 하면 3분 전은 $-3$분이에요.
-
-$(-2) \\times (-3)$은 얼마일까요? 영상을 거꾸로 돌린다고 생각하며 아래에서 먼저 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "lab",
+        narration: "과학실의 물 빠지는 수조",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "clock", label: "1분마다 $-2$ cm" },
+        lines: [
+          { who: "doyun", text: "물 높이가 1분에 2 cm씩 낮아져. 곧 1분마다 $-2$ cm야." },
+          { who: "minseo", text: "시간은 뒤를 +, 전을\u00a0−로 하자. 3분 뒤는 $(-2) \\times 3$, 곧 $-6$이야." },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "그럼 3분 전도 $-6$이야. 음수 곱하기 음수도 음수니까!" },
+          { who: "harin", text: "왜? 물이 빠지는 중인데 3분 전에 더 낮았다고?" },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "3분 전의 물 높이는 지금보다 높았을까요, 낮았을까요?" }],
+      },
+    ],
+    md: "아래에서 곱하는 수를 3, 2, 1, 0으로 줄여 가며 곱이 어떻게 바뀌는지 보세요. 표의 물음표 칸은 먼저 짐작한 뒤에 열어 봐요.",
     widget: { widget: "SignedProductFlip", params: { x: -2, n: 3 } },
   },
 
@@ -116,6 +138,11 @@ $(-2) \\times (-3)$은 얼마일까요? 영상을 거꾸로 돌린다고 생각�
             explain:
               "$(-2) \\times 0 = 0$에서 곱하는 수가 1씩 줄 때마다 곱이 2씩 커지니 $2, 4, 6$이에요. 수직선으로는 −2를 3번 뛴 $-6$을 뒤집은 $+6$이에요. 도입의 수조도 3분 전에는 지금보다 6 cm 높았어요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M1IntTankRewind",
+          caption: "도입의 수조를 영상처럼 앞으로, 또 거꾸로 돌려 보세요. 3분 전의 물 높이는 지금과 어떻게 다른가요?",
         },
         {
           type: "callout",
@@ -481,6 +508,26 @@ $(-2) \\times 3 = -6$이니, 여기에 더해 0이 되는 $(-2) \\times (-3)$은
       },
     },
   ],
+  outro: [
+    {
+      scene: "lab",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      prop: { item: "clock", label: "$(-2) \\times (-3) = +6$" },
+      lines: [
+        { who: "junho", text: "거꾸로 돌리면 물이 차오르니까, 3분 전엔 6 cm 높았구나!" },
+        { who: "harin", text: "음수 곱하기 음수는 양수였네." },
+      ],
+    },
+    {
+      scene: "lab",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "맞아요. 두 수의 부호가 같으면 곱은 양수예요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1IntTankRewind" },
+    line: "부호가 같은 두 수의 곱은 +, 다른 두 수의 곱은 −예요. 나눗셈도 같아요.",
+  },
 };
 
 export default lesson;

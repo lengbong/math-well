@@ -4,6 +4,7 @@
  *
  * 되는 것: 글자(변수는 기울임, 수·연산은 바로), ^ _ ' , \frac \dfrac, \sqrt, \overline, \left( \right),
  * 그리스 문자, \sin \cos \tan \log …, \times \div \cdot \pm \le \ge \ne \approx \to \infty \angle \triangle \circ …,
+ * 빈칸·도형 \square(□) \bigcirc(○), 비스듬한 화살표 \nearrow \searrow,
  * \text{…}(한글 가능), \textcolor{팔레트 이름}{…}, 띄우기 \, \: \; \! \quad.
  * 모르는 명령은 개발 중에 오류를 낸다(npm run validate·sheet가 잡는다). 한글 옆의 공백은 남긴다.
  */
@@ -110,6 +111,10 @@ const SYMBOLS: Record<string, ReturnType<typeof S>> = {
   rightarrow: S("→", "main", "rel"),
   leftarrow: S("←", "main", "rel"),
   leftrightarrow: S("↔", "main", "rel"),
+  nearrow: S("↗", "main", "rel"),
+  searrow: S("↘", "main", "rel"),
+  nwarrow: S("↖", "main", "rel"),
+  swarrow: S("↙", "main", "rel"),
   Rightarrow: S("⇒", "main", "rel"),
   Leftrightarrow: S("⇔", "main", "rel"),
   in: S("∈", "main", "rel"),
@@ -123,6 +128,9 @@ const SYMBOLS: Record<string, ReturnType<typeof S>> = {
   infty: S("∞", "main", "ord"),
   angle: S("∠", "main", "ord"),
   triangle: S("△", "main", "ord"),
+  square: S("□", "main", "ord"),
+  Box: S("□", "main", "ord"),
+  bigcirc: S("○", "main", "ord"),
   degree: S("°", "main", "ord"),
   prime: S("′", "main", "ord"),
   partial: S("∂", "main", "ord"),
@@ -162,6 +170,8 @@ const SPACES: Record<string, number> = { ",": 3 / 18, ":": 4 / 18, ">": 4 / 18, 
 const IGNORED = new Set(["displaystyle", "textstyle", "limits", "nolimits", "mathit", "mathnormal"]);
 
 const isHangul = (ch: string | undefined) => !!ch && /[ᄀ-ᇿ㄰-㆏가-힣]/.test(ch);
+/** 본문 글꼴에서 한글만큼 넓은 글자: 한글, 화살표(↗), 동그라미 숫자(①), 도형(□ ○ ◇), 전각 기호 */
+const isWide = (ch: string) => isHangul(ch) || /[\u2190-\u21ff\u2460-\u24ff\u25a0-\u25ff\u2600-\u26ff\u3000-\u303f\uff00-\uffef]/.test(ch);
 
 /* ───────── 오류 ───────── */
 
@@ -470,7 +480,7 @@ function textRun(s: string, size: number, color?: string): TexBox {
       d = Math.max(d, m[2] * size);
     } else {
       items.push({ k: "g", font: "sans", ch, x, y: 0, size, color });
-      x += (isHangul(ch) ? HANGUL_EM : 0.62) * size;
+      x += (isWide(ch) ? HANGUL_EM : 0.62) * size;
       h = Math.max(h, 0.8 * size);
       d = Math.max(d, 0.12 * size);
     }

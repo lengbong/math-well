@@ -17,12 +17,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "더는 쪼갤 수 없을 때까지",
-    md: `레고 성을 하나씩 뜯어 보면 결국 **작은 블록**들만 남아요. 수도 그럴까요?
-
-72는 $8 \\times 9$로 쪼갤 수 있어요. 8은 다시 $2 \\times 4$로, 9는 $3 \\times 3$으로 쪼개져요. 이렇게 계속 쪼개면 마지막에는 어떤 수들만 남을까요?
-그리고 처음에 $8 \\times 9$가 아니라 $2 \\times 36$으로 쪼개기 시작하면 남는 것이 달라질까요?
-
-아래 나무에서 72를 직접 쪼개 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "수학 시간",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "box", label: "레고 블록" },
+        lines: [
+          { who: "doyun", text: "레고 성도 다 뜯으면 작은 블록만 남잖아." },
+          { who: "minseo", text: "72도 쪼개 볼게. $8 \\times 9$, 8은 $2 \\times 4$, 9는 $3 \\times 3$." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "paper", label: "$72 = 2 \\times 36$" },
+        lines: [
+          { who: "junho", text: "난 $2 \\times 36$으로 시작할래. 그럼 남는 수도 다르겠지!" },
+          { who: "harin", text: "왜? 쪼개는 수는 똑같이 72잖아." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "끝까지 쪼개면 민서와 준호에게 남는 수는 서로 다를까요?" }],
+      },
+    ],
+    md: "아래 나무에서 72를 끝까지 쪼갠 뒤, 첫 갈래를 바꿔 한 번 더 쪼개 보세요.",
     widget: { widget: "FactorTreeBuilder", params: { n: 72 } },
   },
 
@@ -122,11 +143,17 @@ $2^{3}$에서 곱한 잎 2를 **밑**, 곱한 횟수 3을 **지수**라고 해�
           caption: "한 나무를 끝낸 뒤 ‘처음부터’를 누르고 다른 첫 갈래로 다시 해 보세요.",
         },
         {
+          type: "anim",
+          anim: "M1FactorTreeLeaves",
+          caption: "두 나무의 모양과 바구니에 모인 잎을 견주어 보세요.",
+        },
+        {
           type: "text",
           md: "다 끝낸 나무마다 주황 잎을 작은 수부터 늘어놓아 보세요. $8 \\times 9$로 시작해도, $2 \\times 36$으로 시작해도 잎은 늘 **2, 2, 2, 3, 3**이에요. 나무 모양은 달라도 바구니에 담기는 벽돌은 똑같아요.",
         },
         {
           type: "check",
+          key: "unique.3",
           question: {
             kind: "choice",
             prompt: "민호는 84를 $4 \\times 21$로, 지아는 $2 \\times 42$로 쪼개기 시작했어요. 둘 다 끝까지 쪼갰을 때 결과는 어떨까요?",
@@ -456,6 +483,27 @@ $2^{3}$에서 곱한 잎 2를 **밑**, 곱한 횟수 3을 **지수**라고 해�
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "2, 2, 2, 3, 3" },
+      lines: [
+        { who: "junho", text: "$2 \\times 36$으로 시작해도 2, 2, 2, 3, 3만 남았어!" },
+        { who: "minseo", text: "내 잎이랑 똑같아. 나무\u00a0모양만 다를 뿐이야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "어떻게 쪼개도 $72 = 2^{3} \\times 3^{2}$, 소인수분해는 하나뿐이에요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1FactorTreeLeaves" },
+    line: "소수만 남을 때까지 쪼개면 소인수분해예요. 어떻게 쪼개도 결과는 하나예요.",
+  },
 };
 
 export default lesson;

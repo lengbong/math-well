@@ -137,8 +137,9 @@ summary: {
 - `ComicStrip { panels, grade, label? }` · `Pago { mood?, pose?, size?, label? }` · `Actor { who, look?, mood?, pose?, name? }` · `Prop { item, count? }`.
 - 말풍선은 머리 위에만 놓이고, 짧은 두 말풍선만 나란히 선다. 말풍선 속 수식은 짧게(6~7글자 넘는 식은 +, = 에서 줄이 바뀔 수 있다).
 - 소품에는 색 구분이 없다 — 두 가지를 구별해야 하면 `label`로 적는다(예: "원액 2 · 물 3").
-- 만화 소품으로 넣은 그림 `{ anim }`은 칸 안에서 작게(약 130×115) 그려진다 — 글자가 든 그림은 읽기 어렵다. 식을 보여 줄 때는 `{ item: "paper", label: "$…$" }`가 낫다.
+- 만화 소품으로 넣은 그림 `{ anim }`은 그림과 같은 가로:세로(16:10) 상자에 사람들 사이 빈 폭을 다 써서 그려진다(칸 너비 400 기준) — 사람 없는 칸 약 240×150, 한 사람 옆 약 185×115, 두 사람 사이 약 140×88(둘이 양 끝으로 비켜 선다), 셋이면 앞에 96×60. 마무리 컷에서 깨달음 장면을 다시 보여 주기 좋다. 그래도 그림 속 작은 글자는 읽기 어렵다 — 식을 보여 줄 때는 `{ item: "paper", label: "$…$" }`가 낫다.
 - 말풍선은 숫자+단위, 짧은 따옴표, 식+붙은 낱말만 자동으로 붙여 둔다. "두 변의", "작은 밭"처럼 갈라지면 어색한 말은 사이에 줄바꿈 없는 빈칸(U+00A0)을 넣는다.
+- 글(설명·한 장 정리 줄·질문)에서도 짧은 식과 빈칸 없이 붙은 말("$a$의", "$2\pi$마다")은 `Md`가 한 덩어리로 묶는다 — 따로 손대지 않아도 된다. 긴 식(한글 8글자 너비 넘게)에 붙은 말은 묶지 않으니, 긴 식은 문장 끝보다 `$$…$$` 블록이나 앞쪽에 둔다.
 
 **한 장 정리 카드** `@/components/cards/SummaryCard` — `{ concept, summary, collected, variant?: "full" | "mini" }`, 못 모은 카드 `LockedCard { concept, showTitle? }`(도감은 개념 이름을 보여 준다).
 도감 `/cards`(`DexView`)는 모은 카드를 미니 카드로, 누르면 `CardDialog`(전체 카드 · ← → 로 넘기기 · Esc로 닫기)로 보여 준다. 레슨의 익힘 화면은 `/cards/#<개념 id>`로 그 카드에 바로 간다.
@@ -147,7 +148,7 @@ summary: {
 ```bash
 npm run validate -- --strict=e6-ratio,m2-*     # 적은 레슨만 엄격하게(만화·마무리·그림·정리가 다 있어야)
 npm test                                        # 모든 그림 장면을 장면마다 그려 본다(scenes.test.ts)
-npm run sheet -- E6RatioSameTaste [--phone]     # 그림 하나: 장면마다 처음·가운데·멈춘 그림
+npm run sheet -- E6RatioSameTaste [--phone] [--at 2.5,7]   # 그림 하나: 장면마다 처음·가운데·멈춘 그림(+ 지정 시각)
 npm run sheet:lesson -- e6-ratio [--phone] [--out <폴더>]
 #   레슨 하나: 도입 만화(.hook.png) · 그림마다 표지와 장면별 멈춘 그림(.anim-N.png) · 마무리 컷과 카드(.wrap.png)
 #   실제 앱 부품과 앱 CSS로 그린다. 가로 넘침·그려지지 않은 $·없는 그림을 ⚠로 알려 준다.

@@ -25,6 +25,7 @@
 # 2) 장면 한 장씩 그려 보기 — 레지스트리를 만들고, 장면마다 처음·가운데·멈춘 그림을 PNG로
 npm run sheet -- M1IntegerAddition            # → /tmp/anim-sheet/M1IntegerAddition.png (.html도)
 npm run sheet -- M1IntegerAddition --phone    # 휴대폰 폭(326px)으로 — 글자가 읽히는지
+npm run sheet -- M1IntegerAddition --at 2.5,7  # 그 시각도 함께 찍는다 — 장면 사이 움직임을 볼 때
 # 3) PNG를 열어 보고 고친다. ⚠ 줄이 나오면 반드시 고친다.
 # 4) 레슨에 블록을 넣고 검사
 npm run validate
@@ -302,7 +303,8 @@ const angle = (Math.PI / 3) * seg(t, 0.8, 2.6) + (5 * Math.PI / 3) * seg(t, 3.3,
 | `opacity` | | |
 
 `MathLabel`: `tex`(달러 없이), `x`, `y`, `size`(기본 24, 18 이상 — 첨자는 0.75배), `color`, `anchor`, `valign`(기본 `"axis"` = 수식 축, `=`와 분수 막대 높이 · `"middle"` · `"top"` · `"bottom"` · `"baseline"`), `halo`, `opacity`.
-쓸 수 있는 명령은 8장 **수식 글자**. 자리를 맞추려면 `measureTex(tex, size)` → `{ width, height, depth }`.
+쓸 수 있는 명령은 8장 **수식 글자**. 자리를 맞추려면 `measureTex(tex, size)` → `{ width, height, depth }`(분수는 height·depth가 크다 — 가운데 맞춘 절반 높이는 `(height + depth) / 2`).
+보통 글 `Label`의 너비는 `labelWidth(text, size)`로 어림한다(한글 0.95·라틴 글자와 숫자 0.58·빈칸 0.28배 — 실제 글꼴과 조금 다르니 여유를 둔다). 두 색 글을 이어 놓을 때 쓴다.
 
 ### 6.2 선 — `Line`, `Arrow`, `Brace`, `Dim`
 
@@ -318,7 +320,7 @@ const angle = (Math.PI / 3) * seg(t, 0.8, 2.6) + (5 * Math.PI / 3) * seg(t, 3.3,
 | `Line` | `from`, `to`, `color`(ink), `width`(2.5), `dashed`, `progress`(1 — from에서 자란다), `opacity` |
 | `Arrow` | `from`, `to`, `color`(ink), `width`(3), `head`(`"end"` · `"start"` · `"both"` · `"none"`), `headSize`(굵기×3.4+2), `bend`(0 — +면 from→to 방향의 **오른쪽**으로 볼록, 0.2 안팎), `dashed`, `progress`, `halo`, `opacity` |
 | `Brace` | `from`, `to`, `depth`(12), `color`(inkSoft), `width`(2.5), `label` 또는 `tex`, `labelSize`(20), `labelColor`, `gap`(6), `opacity`. 뾰족한 끝은 from→to의 **오른쪽**: 왼→오 = 아래, 오→왼 = 위, 위→아래 = 왼쪽, 아래→위 = 오른쪽 |
-| `Dim` | `from`, `to`, `offset`(0 — +면 오른쪽으로 띄우고 보조선), `label` 또는 `tex`, `size`(20), `color`(inkSoft), `width`(1.8), `ends`(`"arrow"` · `"tick"`), `opacity`. 글은 선 가운데에 |
+| `Dim` | `from`, `to`, `offset`(0 — +면 오른쪽으로 띄우고 보조선), `label` 또는 `tex`, `size`(20), `color`(inkSoft), `width`(1.8), `ends`(`"arrow"` · `"tick"`), `opacity`. 글은 선 가운데에 두고 글 자리만큼 선을 비운다(선이 글보다 짧으면 글을 선 위에 얹는다) |
 
 ### 6.3 점·표시·판 — `Dot`, `RightAngle`, `Panel`
 
@@ -410,6 +412,7 @@ const L = numberLine({ min: -5, max: 5, x0: 40, x1: 440, y: 200 });
 - 분수 `\frac{a}{b}`(`\dfrac`·`\tfrac`도 같은 크기) · 제곱근 `\sqrt{2}` · 윗줄 `\overline{AB}`(`\bar`) · 괄호 늘이기 `\left( … \right)`(`( ) [ ] | \{ \} \|`, 빈 쪽은 `.`)
 - 연산·관계: `\times \div \cdot \pm \circ \cup \cap \land \lor \le \leq \ge \geq \ne \neq \approx \equiv \sim \propto \to \rightarrow \leftarrow \leftrightarrow \Rightarrow \Leftrightarrow \in \subset \subseteq \supset \supseteq \perp \parallel \mid`
 - 기타: `\infty \angle \triangle \degree \prime \partial \nabla \forall \exists \vert \| \cdots \ldots \dots \int \colon \{ \} \lbrace \rbrace \% \& \# \_`
+- 빈칸·도형·비스듬한 화살표: `\square`(□, `\Box`도) `\bigcirc`(○) `\nearrow \searrow \nwarrow \swarrow` — 한글만큼 넓게 잰다(`\;`로 띄우지 않아도 된다)
 - 그리스 문자: `\alpha`~`\omega`(`\varepsilon \vartheta \varpi \varrho \varsigma \varphi` 포함), `\Gamma \Delta \Theta \Lambda \Xi \Pi \Sigma \Upsilon \Phi \Psi \Omega`
 - 함수 이름: `\sin \cos \tan \cot \sec \csc \log \ln \exp \lim \max \min \det \arcsin \arccos \arctan`, 그 밖은 `\operatorname{이름}`
 - 보통 글: `\text{…}`(`\textrm`·`\mathrm`·`\textup`) — 안에 한글 가능, **명령은 못 쓴다**(수식 부분은 `\text` 밖에)

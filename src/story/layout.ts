@@ -8,6 +8,7 @@
 import type { ActorId, ComicActor, ComicLine, ComicPanel, Mood, Pose } from "@/content/types";
 import { figureMetrics, type Look } from "./cast";
 import { arrangeItems, type ItemSpot } from "./props-data";
+import { mathWidth, textWidth } from "@/lib/textWidth";
 
 export const ART_W = 400;
 export const ART_H = 300;
@@ -17,95 +18,9 @@ export const cq = (u: number) => `${Math.round(u * (100 / ART_W) * 1000) / 1000}
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-/* ───────── 글 너비 어림(한글 한 글자 = 1) ───────── */
+/* ───────── 글 너비 어림(한글 한 글자 = 1) — src/lib/textWidth.ts ───────── */
 
-// KaTeX 글자는 둘레 글자의 1.21배 크기로 그려진다 — 아래 수는 그것까지 셈한 둘레 글자 기준 너비
-const OPS = new Set(["+", "-", "=", "<", ">", "\u2212", "\u00d7", "\u00f7", "\u2260", "\u2264", "\u2265"]);
-const OP_CMDS = /^\\(neq|ne|le|leq|ge|geq|lt|gt|times|div|pm|mp|cdot|approx|equiv|sim|to|rightarrow|Rightarrow|leftarrow|iff|in|notin|subset|subseteq|cup|cap)$/;
-const SPACE_CMDS: Record<string, number> = { "\\,": 0.17, "\\:": 0.22, "\\;": 0.28, "\\ ": 0.3, "\\quad": 1, "\\qquad": 2, "\\!": 0 };
-const FUNC_CMDS = /^\\(sin|cos|tan|log|ln|lim|max|min|exp|det|sec|csc|cot)$/;
-
-/** 글자 하나의 너비 */
-const charWidth = (ch: string) =>
-  /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3\u4e00-\u9fff]/.test(ch) ? 1 : ch === " " ? 0.3 : /[A-Za-z0-9]/.test(ch) ? 0.58 : /[.,!?·:;'"()[\]~\-]/.test(ch) ? 0.35 : 0.8;
-
-/** { … } 묶음 하나를 읽는다(괄호가 없으면 한 글자/명령) → [내용, 다음 위치] */
-function group(tex: string, i: number): [string, number] {
-  while (tex[i] === " ") i++;
-  if (tex[i] === "{") {
-    let depth = 0;
-    for (let j = i; j < tex.length; j++) {
-      if (tex[j] === "{") depth++;
-      else if (tex[j] === "}" && --depth === 0) return [tex.slice(i + 1, j), j + 1];
-    }
-    return [tex.slice(i + 1), tex.length];
-  }
-  if (tex[i] === "\\") {
-    const m = /^\\([a-zA-Z]+|.)/.exec(tex.slice(i));
-    return [m ? m[0] : "\\", i + (m ? m[0].length : 1)];
-  }
-  return [tex[i] ?? "", i + 1];
-}
-
-/** 수식이 차지할 너비(한글 한 글자 = 1, 아주 대강). 분수는 위·아래 중 긴 쪽, 첨자는 작게 */
-export function mathWidth(tex: string): number {
-  let w = 0;
-  let i = 0;
-  while (i < tex.length) {
-    const ch = tex[i];
-    if (ch === "^" || ch === "_") {
-      const [g, j] = group(tex, i + 1);
-      w += mathWidth(g) * 0.7;
-      i = j;
-    } else if (ch === "{") {
-      const [g, j] = group(tex, i);
-      w += mathWidth(g);
-      i = j;
-    } else if (ch === "}" || ch === "&") {
-      i++;
-    } else if (ch === "\\") {
-      const [cmd, j] = group(tex, i);
-      i = j;
-      if (/^\\[dt]?frac$/.test(cmd)) {
-        const [a, k] = group(tex, i);
-        const [b, l] = group(tex, k);
-        w += Math.max(mathWidth(a), mathWidth(b)) * 0.75 + 0.2;
-        i = l;
-      } else if (cmd === "\\sqrt") {
-        const [a, k] = group(tex, i);
-        w += mathWidth(a) + 0.7;
-        i = k;
-      } else if (/^\\(text|mathrm|textbf|mathbf|operatorname)$/.test(cmd)) {
-        const [a, k] = group(tex, i);
-        for (const c of a) w += charWidth(c);
-        i = k;
-      } else if (/^\\(left|right|displaystyle|bigl|bigr|Bigl|Bigr)$/.test(cmd)) {
-        // 크기·괄호 짝 명령은 다음 기호에 맡긴다
-      } else if (cmd in SPACE_CMDS) w += SPACE_CMDS[cmd];
-      else if (OP_CMDS.test(cmd)) w += 1.5;
-      else if (FUNC_CMDS.test(cmd)) w += (cmd.length - 1) * 0.55 + 0.2;
-      else w += 0.65;
-    } else if (ch === " ") {
-      i++;
-    } else {
-      // 맨 앞·여는 괄호·연산 기호 뒤의 -는 부호(양옆 여백 없음)
-      const unary = (ch === "-" || ch === "\u2212") && /^$|[-+=<>(,[{\u2212]$/.test(tex.slice(0, i).trimEnd().slice(-1));
-      w += unary ? 0.95 : OPS.has(ch) ? 1.5 : ch === "," ? 0.5 : /[()[\]|]/.test(ch) ? 0.45 : 0.62;
-      i++;
-    }
-  }
-  return w;
-}
-
-/** 말풍선 글의 너비 어림(한글 한 글자 = 1). 수식은 그려질 너비로, 라틴 글자·숫자·빈칸은 좁게 센다 */
-export function textWidth(text: string): number {
-  let w = 0;
-  for (const part of text.split(/(\$[^$]*\$)/)) {
-    if (part.length > 2 && part.startsWith("$") && part.endsWith("$")) w += mathWidth(part.slice(1, -1));
-    else for (const ch of part.replace(/\*/g, "")) w += ch === "\n" ? 0 : charWidth(ch);
-  }
-  return w;
-}
+export { mathWidth, textWidth };
 
 /** 말풍선 둘을 나란히 놓아도 되는 글 너비(한글 글자 수) — 넘으면 계단으로 */
 export const SIDE_BY_SIDE_MAX = 15.5;
@@ -222,11 +137,13 @@ export function placeActors(panel: ComicPanel, look: Look): { actors: ActorSlot[
   const R = peekSide === "right" ? 288 : 364;
   const W = R - L;
   const hasProp = !!panel.prop;
+  const hasAnim = !!panel.prop && "anim" in panel.prop;
   const at = (f: number) => L + f * W;
 
   let fr: number[];
   if (n === 1) fr = hasProp ? [0.27] : [0.5];
-  else if (n === 2) fr = hasProp ? [0.16, 0.84] : [0.24, 0.76];
+  // 움직이는 그림을 사이에 둘 때는 둘이 양쪽으로 더 비켜 선다(그림을 크게)
+  else if (n === 2) fr = hasAnim ? [0.1, 0.9] : hasProp ? [0.16, 0.84] : [0.24, 0.76];
   else fr = [0.13, 0.5, 0.87].slice(0, n);
 
   const crowd = n >= 3 ? 0.86 : 1;
@@ -274,7 +191,39 @@ export function placeActors(panel: ComicPanel, look: Look): { actors: ActorSlot[
     const g = arrangeItems(p.item, p.count ?? 1, area);
     return { actors: slots, prop: { ...area, spots: g.spots, box: g.box } };
   }
-  return { actors: slots, prop: { ...area, spots: [], box: { l: area.cx - area.w / 2, r: area.cx + area.w / 2, t: area.bottom - area.h, b: area.bottom } } };
+  return { actors: slots, prop: { ...area, spots: [], box: animBox(area, slots, look) } };
+}
+
+/** 움직이는 그림 한 장면의 가로:세로(기본 크기 480×300 — 크기가 다른 그림은 상자 안에 여백이 생긴다) */
+export const ANIM_PROP_ASPECT = 480 / 300;
+/** 사람들 사이 빈 폭이 이보다 좁으면(손을 뻗은 사람 둘 사이 등) 소품 자리 그대로 — 사람과 겹칠 수 있다 */
+const MIN_ANIM_GAP = 64;
+
+/**
+ * 움직이는 그림 소품의 상자. 그림과 같은 가로:세로로, 옆 사람들(손 뻗은 폭까지) 사이에 비어 있는 폭을
+ * 다 쓴다 — 높이는 소품 자리의 높이까지라 말풍선 자리는 줄지 않는다. 사람들 앞에 놓이는 자리(셋 이상)는
+ * 자리 높이에 맞춘다. 빈 폭이 너무 좁으면(MIN_ANIM_GAP) 원래 자리 안에서 맞춘다.
+ */
+function animBox(area: { cx: number; bottom: number; w: number; h: number; front: boolean }, slots: ActorSlot[], look: Look) {
+  const A = ANIM_PROP_ASPECT;
+  let lo = area.cx - area.w / 2;
+  let hi = area.cx + area.w / 2;
+  if (!area.front) {
+    let l = 10;
+    let r = ART_W - 10;
+    for (const s of slots) {
+      const m = figureMetrics(s.who, look, s.pose);
+      const left = s.x - (s.dir === 1 ? m.far : m.near) * s.scale;
+      const right = s.x + (s.dir === 1 ? m.near : m.far) * s.scale;
+      if (s.x <= area.cx) l = Math.max(l, right + 8);
+      else r = Math.min(r, left - 8);
+    }
+    if (r - l >= MIN_ANIM_GAP) [lo, hi] = [l, r];
+  }
+  const w = Math.min(hi - lo, area.h * A);
+  const h = w / A;
+  const cx = Math.min(hi - w / 2, Math.max(lo + w / 2, area.cx));
+  return { l: cx - w / 2, r: cx + w / 2, t: area.bottom - h, b: area.bottom };
 }
 
 /* ───────── 말풍선 ───────── */

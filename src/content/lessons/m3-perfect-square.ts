@@ -16,9 +16,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "정사각형 텃밭",
-    md: `한 변이 $x$ m인 정사각형 텃밭 옆에, 폭이 1 m이고 길이가 $x$ m인 긴 밭 6개를 붙이려고 해요. 넓이를 모두 더하면 $x^{2} + 6x$예요.
-
-긴 밭을 잘 붙이고 한 변이 1 m인 작은 밭을 몇 개 더하면, 전체를 다시 **정사각형** 모양으로 만들 수 있을까요? 작은 밭은 몇 개 필요할까요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "주말 농장",
+        actors: [{ who: "grandparent", name: "할머니", mood: "happy" }, { who: "doyun", mood: "thinking" }],
+        lines: [
+          { who: "grandparent", text: "한 변이 $x$ m인 정사각형 텃밭 옆에 긴 밭 6개를 붙이려고 해." },
+          { who: "doyun", text: "긴 밭은 폭 1 m, 길이 $x$ m니까 넓이를 다 더하면 $x^2 + 6x$예요." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "paper", label: "$x^2 + 6x + 36$" },
+        lines: [
+          { who: "junho", text: "긴 밭이 6개니까 1\u00a0m짜리 작은\u00a0밭은 $6 \\times 6 = 36$개면 되겠다!" },
+          { who: "minseo", text: "한 변이 $x + 6$이 되려면 긴 밭이 아래에도 6개 있어야 하지 않아?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "긴 밭은 6개뿐인데 어떻게 붙여야 정사각형이 되지?" },
+          { who: "pago", text: "작은 밭을 몇 개 더하면 전체가 정사각형이 될까요?" },
+        ],
+      },
+    ],
+    md: "긴 밭은 $x$ 막대, 작은 밭은 1\u00a0타일이에요. 아래에서 막대를 옮기고 모서리를 채워 정사각형을 만들어 보세요.",
     widget: { widget: "PerfectSquareCompleter", params: { b: 6, c: 0 } },
   },
 
@@ -78,6 +104,11 @@ const lesson: Lesson = {
           caption: "막대를 몇 개씩 나누면 전체가 정사각형이 되나요? 그때 모서리는 몇 칸인가요?",
         },
         {
+          type: "anim",
+          anim: "M3SquareCornerFill",
+          caption: "막대 6개를 어떻게 붙여야 정사각형이 되는지, 모서리에 1\u00a0타일이 몇 개 필요한지 보세요.",
+        },
+        {
           type: "text",
           md: `막대를 3개씩 똑같이 나누면 모서리는 $3 \\times 3 = 9$칸이에요. 그래서 $x^{2} + 6x + 9 = (x + 3)^{2}$이에요.
 
@@ -89,6 +120,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "fill-corner.4",
           question: {
             kind: "numeric",
             prompt: "$x^{2} + 10x + \\square$가 완전제곱식이 되도록 $\\square$ 안에 알맞은 수를 구해 보세요.",
@@ -392,6 +424,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "grandparent", name: "할머니", mood: "happy" }],
+      prop: { item: "paper", label: "$(x + 3)^2$" },
+      lines: [
+        { who: "doyun", text: "긴 밭을 3개씩 나눠 붙이고, 모서리에 작은\u00a0밭 9개만 더하면 돼요." },
+        { who: "grandparent", text: "한 변이 $(x + 3)$ m인 정사각형 밭이 되는구나." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "36이 아니라 6의 절반 3을 제곱한 9였네!" },
+        { who: "pago", text: "$x$의 계수의 절반을 제곱해 더하면 완전제곱식이 돼요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3SquareCornerFill" },
+    tex: "\\begin{gathered} x^{2} + bx + \\left(\\frac{b}{2}\\right)^{2} \\\\ = \\left(x + \\frac{b}{2}\\right)^{2} \\end{gathered}",
+    line: "완전제곱식은 정사각형 하나로 모이는 식이에요. 막대를 반씩 나눠 붙이고 빈 모서리를 채워요.",
+  },
 };
 
 export default lesson;

@@ -21,9 +21,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "종이 한 장으로 가장 큰 상자를",
-    md: `한 변이 12 cm인 정사각형 종이의 네 귀퉁이에서 똑같은 정사각형을 잘라 내고, 남은 부분을 접어 뚜껑 없는 상자를 만들어요.
-
-조금 잘라 내면 상자가 납작하고, 많이 잘라 내면 밑면이 좁아져요. 몇 cm씩 잘라 내야 상자에 가장 많이 담길까요? 슬라이더를 움직여 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "workshop",
+        narration: "동아리 바자회 준비",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$12\\text{ cm} \\times 12\\text{ cm}$" },
+        lines: [
+          { who: "doyun", text: "이 $12\\text{ cm}$ 정사각형 종이로 뚜껑 없는 사탕 상자를 접자!" },
+          { who: "minseo", text: "귀퉁이를 조금 자르면 납작하고, 많이 자르면 바닥이 좁아져." },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "자를 수 있는 건 $6\\text{ cm}$ 미만이니까, 딱 중간인 $3\\text{ cm}$가 제일 크겠지!" },
+          { who: "harin", text: "왜 중간이 제일 커? 높이와 바닥이 똑같은 빠르기로 변해?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "몇 cm씩 잘라\u00a0내야 상자에 가장 많이 담길까요?" }],
+      },
+    ],
+    md: "슬라이더로 잘라 내는 길이(빨강)를 바꾸며 부피를 견주어 보세요. 정말 중간인 $3$ cm일 때 가장 클까요?",
     widget: { widget: "H2DerivUseBoxFold", params: { L: 12, x: 0.5, slope: false } },
   },
 
@@ -78,6 +101,11 @@ const lesson: Lesson = {
           params: { L: 12, x: 1 },
           caption: "보라 자의 기울기 V′(x)가 0이 되는 x는 몇인가요? 그때 부피는요?",
         },
+        {
+          type: "anim",
+          anim: "H2DerivAppBoxFold",
+          caption: "자르는 길이에 따라 상자와 부피 그래프가 함께 변해요. 곡선에 댄 보라 자가 평평해지는 곳은 어디인가요?",
+        },
         { type: "math", tex: "V(x) = x(12 - 2x)^2" },
         {
           type: "text",
@@ -91,6 +119,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "box.5",
           question: {
             kind: "numeric",
             prompt: "한 변이 12 cm인 종이로 만든 위 상자의 부피의 최댓값은 몇 cm³일까요?",
@@ -412,6 +441,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "중간인 $3\\text{ cm}$는 $108$이고, $2\\text{ cm}$일 때 $128$로 제일 컸어!" },
+        { who: "harin", text: "부피 곡선에 댄 자가 평평한 꼭대기가 $x = 2$였어." },
+      ],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그럼 $2\\text{ cm}$씩 잘라서 $8 \\times 8 \\times 2$ 상자를 접자!" },
+        { who: "pago", text: "부피를 식으로 세우고 $V'(x) = 0$인 곳을 찾으면 꼭대기가 보여요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2DerivAppBoxFold" },
+    tex: "V'(2) = 0,\\quad V(2) = 128",
+    line: "가장 큰 값은 범위의 양 끝이나 ${f'(x) = 0}$인 평평한 곳에서 나와요. 상자는 $2\\text{ cm}$씩 자를 때 가장 커요.",
+  },
 };
 
 export default lesson;
