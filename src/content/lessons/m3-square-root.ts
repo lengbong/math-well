@@ -34,7 +34,7 @@ const lesson: Lesson = {
         scene: "classroom",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [
-          { who: "harin", text: "1이면 넓이가 1, 2면 넓이가 4… 그 사이 어디쯤이지?" },
+          { who: "harin", text: "1이면 넓이가\u00a01, 2면 넓이가\u00a04… 그\u00a0사이 어디쯤이지?" },
           { who: "pago", text: "제곱해서 꼭 2가 되는 수가 있을까요?" },
         ],
       },
@@ -484,7 +484,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "M3SquareRootFold" },
-    tex: "x^2 = a \\;\\Rightarrow\\; x = \\pm\\sqrt{a}",
+    tex: "\\begin{gathered} x^2 = a \\;\\Rightarrow\\; x = \\pm\\sqrt{a} \\\\ (a > 0) \\end{gathered}",
     line: "제곱해서 a가 되는 수가 a의 제곱근이에요. 양수 a의 제곱근은 양수·음수 두 개예요.",
   },
 };

@@ -26,7 +26,7 @@ const lesson: Lesson = {
         narration: "타일 퍼즐 2탄",
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "worried" }],
         lines: [
-          { who: "doyun", text: "이번엔 $x^2$ 1장, $x$\u00a0막대\u00a07개, 1\u00a0타일 12개로 직사각형 만들기야." },
+          { who: "doyun", text: "이번엔 $x^2$ 1장, $x$\u00a0막대\u00a07개, 1\u00a0타일\u00a012개로 직사각형 만들기야." },
           { who: "minseo", text: "두 변을 하나씩 다 바꿔 보면 한참 걸리겠는데…" },
         ],
       },

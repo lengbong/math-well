@@ -78,7 +78,7 @@ export default function M3SquareRootFold({ t }: AnimProps) {
   const dashes = seg(t, T.fold + 0.3, T.fold + 0.9);
   const folds = FLAPS.map((_, i) => stagger(t, T.fold + 1.0, 0.45, 1.0, i));
   // 3. 넓이의 절반
-  const ghost = seg(t, T.half + 0.1, T.half + 0.6);
+  const ghost = seg(t, T.fold + 3.45, T.fold + 3.95); // 다 접은 뒤 — 접기 장면의 멈춘 그림에도 원래 색종이 자리와 한 변 2가 보이게
   const innerGlow = pulse(t, T.half + 0.2, 1.0);
   const areaIn = seg(t, T.half + 0.7, T.half + 1.2, ease.out);
   const eqHalf = seg(t, T.half + 1.0, T.half + 1.5, ease.out);

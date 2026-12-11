@@ -432,7 +432,7 @@ const lesson: Lesson = {
       prop: { item: "paper", label: "$(x + 3)^2$" },
       lines: [
         { who: "doyun", text: "긴 밭을 3개씩 나눠 붙이고, 모서리에 작은\u00a0밭 9개만 더하면 돼요." },
-        { who: "grandparent", text: "한 변이 $x + 3$ m인 정사각형 밭이 되는구나." },
+        { who: "grandparent", text: "한 변이 $(x + 3)$ m인 정사각형 밭이 되는구나." },
       ],
     },
     {

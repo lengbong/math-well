@@ -94,7 +94,7 @@ export default function M3RootSumTriangle({ t }: AnimProps) {
   const eq3 = seg(t, T.hyp + 3.6, T.hyp + 4.0, ease.out);
   // 4. 같은 빠르기로
   const runners = seg(t, T.race, T.race + 0.25) * (1 - seg(t, T.result + 0.1, T.result + 0.4));
-  const run = Math.max(0, t - RACE0) * SPEED;
+  const run = Math.min(Math.max(0, t - RACE0) * SPEED, L5); // 빗변의 점이 닿는 순간 멈춘다 — 꺾인 길의 점은 √3 막대 중간에 남는다
   const first = seg(t, RACE0 + L5 / SPEED, RACE0 + L5 / SPEED + 0.3) * (1 - seg(t, T.result + 0.1, T.result + 0.4));
   const arrive = pulse(t, RACE0 + L5 / SPEED, 0.7);
   // 5. 결론

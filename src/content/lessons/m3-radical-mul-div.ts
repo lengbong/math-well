@@ -429,7 +429,7 @@ const lesson: Lesson = {
       scene: "classroom",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "$\\sqrt{8}$은 넓이 2인 정사각형 네 개라서 $2\\sqrt{2}$고!" },
+        { who: "harin", text: "$\\sqrt{8}$은 넓이 2인 정사각형 한 변의 두 배라서 $2\\sqrt{2}$고!" },
         { who: "pago", text: "근호끼리 곱하면 근호 안끼리 곱하고, 짝지은 인수는 밖으로 꺼내요." },
       ],
     },
