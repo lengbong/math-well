@@ -15,9 +15,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "각도기 없이 직각 확인하기",
-    md: `도시를 설계하는 사람이 도면 위에 두 도로를 그렸어요. 두 도로가 **정확히 직각**으로 만나는지, 각도기 없이 좌표만으로 확인할 수 있을까요?
-
-아래 두 직선에는 각각 **계단 손잡이(◆)**가 달려 있어요. 손잡이를 끌면 '가로 몇 칸, 세로 몇 칸'이 바뀌면서 직선이 기울어져요. 두 직선이 나란해지거나 직각이 될 때 두 계단은 어떤 모양인지 살펴보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "도시 설계 동아리 시간",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        prop: { item: "map", label: "큰길: 가로 3칸, 세로 2칸" },
+        lines: [
+          { who: "doyun", text: "큰길은 오른쪽으로 3칸 갈 때마다 위로 2칸 올라가." },
+          { who: "minseo", text: "새 도로는 이 큰길과 꼭 직각으로 만나야 해." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "가로·세로를 바꿔서 가로 2칸, 세로 3칸으로 그리면 직각이지!" },
+          { who: "harin", text: "그렇게 그리니까 직각보다 훨씬 좁게 만나는데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "가로·세로를 바꾸는 것만으로는 모자란가 봐." },
+          { who: "pago", text: "직각으로 만나는 도로의 계단은 어떤 모양일까요?" },
+        ],
+      },
+    ],
+    md: "아래 파란 직선 l₁이 큰길이에요. 분홍 l₂의 손잡이(◆)를 끌어 준호의 계단(가로 2, 세로 3)도 만들어 보고, 직각으로 만나는 계단을 찾아보세요.",
     widget: { widget: "CoordLineSlopePair", params: { product: false } },
   },
 
@@ -74,6 +100,11 @@ const lesson: Lesson = {
             hints: ["점선으로 그린 '돌린 계단'의 끝(빈 동그라미)에 손잡이를 올려 보세요.", "가로 $-2$·세로 $3$, 또는 가로 $2$·세로 $-3$이면 돼요."],
             explain: "l₁의 계단 (가로 3, 세로 2)를 90° 돌리면 (가로 $-2$, 세로 3)이에요. 그래서 l₂의 기울기는 $\\frac{3}{-2} = -\\frac{3}{2}$이고, $\\frac{2}{3} \\times \\left(-\\frac{3}{2}\\right) = -1$이에요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "H1PerpTurnStairs",
+          caption: "계단을 통째로 90° 돌릴 때 가로와 세로가 어떻게 바뀌는지, 가로·세로만 바꾼 계단과 견주어 보세요.",
         },
         {
           type: "text",
@@ -371,6 +402,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "map", label: "새 도로: 왼쪽 2칸, 위로 3칸" },
+      lines: [
+        { who: "junho", text: "계단을 돌리면 가로·세로가 바뀌고, 한쪽이 뒤집히는구나!" },
+        { who: "minseo", text: "그래서 새 도로는 왼쪽으로 2칸, 위로 3칸이야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "기울기 $\\frac{2}{3}$와 $-\\frac{3}{2}$을 곱하면 $-1$이네!" },
+        { who: "pago", text: "두 직선은 기울기의 곱이 $-1$이면 수직이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1PerpTurnStairs" },
+    tex: "m \\times m' = -1",
+    line: "계단 모양이 같으면 평행, 90° 돌린 모양이면 수직이에요.",
+  },
 };
 
 export default lesson;
