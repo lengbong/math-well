@@ -32,7 +32,7 @@ const lesson: Lesson = {
         scene: "home",
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "길이를 더하면 $4+3+2=9$, $3+3+3=9$. 둘이 똑같아!" },
+          { who: "junho", text: "길이를 더하면 ${4+3+2=9}$, ${3+3+3=9}$. 둘이 똑같아!" },
           { who: "harin", text: "더한 값이 같으면 들어가는 쌓기나무 수도 같을까?" },
         ],
       },
