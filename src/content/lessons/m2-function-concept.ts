@@ -14,9 +14,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "믿을 수 있는 자판기",
-    md: `자판기에서 3번 버튼을 누르면 늘 같은 음료가 나와요. 그런데 같은 3번을 눌렀는데 어떤 날은 물이, 어떤 날은 주스가 나온다면 그 자판기를 믿고 쓸 수 있을까요?
-
-아래에 수를 넣으면 수가 나오는 기계가 두 대 있어요. $x$를 바꿔 넣어 보세요. 두 기계는 무엇이 다를까요?`,
+    comic: [
+      {
+        scene: "street",
+        narration: "학교 앞 자판기",
+        actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "harin", mood: "surprised" }],
+        prop: { item: "bottle" },
+        lines: [
+          { who: "doyun", text: "어제는 3번을 누르니 물이 나왔는데, 오늘은 주스가 나왔어." },
+          { who: "harin", text: "같은 버튼인데 나오는 게 달라?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "3번이랑 4번이 둘 다 물인 것도 고장이야. 버튼마다 달라야지!" },
+          { who: "minseo", text: "그 둘이 정말 같은 문제일까?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "어떤 게 진짜 고장인지 헷갈려." },
+          { who: "pago", text: "어떤 자판기라야 믿을 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "자판기 대신 수를 넣으면 수가 나오는 기계가 두 대 있어요. $x$를 바꿔 넣으며 두 기계가 무엇이 다른지 보세요.",
     widget: { widget: "FunctionMachineTester", params: { rules: [{ kind: "linear", a: 2, b: 0 }, { kind: "divisors" }], x: 1 } },
   },
 
@@ -78,6 +104,11 @@ const lesson: Lesson = {
             hints: ["$x = 4$를 넣었을 때 $y$가 몇 개인지 하나씩 따져 봐요."],
             explain: "4보다 작은 자연수는 1, 2, 3으로 3개예요. $y$가 하나로 정해지지 않으니 함수가 아니에요. 나머지 셋은 $x$를 정하면 $y$가 하나씩 정해져요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2FunctionArrows",
+          caption: "세 기계에 1, 2, 3, 4를 넣고 나오는 수로 화살표를 그려요. $x$에서 나가는 화살표를 세어 보세요.",
         },
         {
           type: "callout",
@@ -325,6 +356,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      prop: { item: "bottle", count: 2 },
+      lines: [
+        { who: "junho", text: "3번, 4번이 둘 다 물이어도 괜찮구나. 누를 때마다 물 하나니까!" },
+        { who: "doyun", text: "곤란한 건 한 버튼에서 나오는 게 그때그때 달라지는 거야." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "버튼 하나에 음료가 하나로 정해져야 믿을 수 있구나." },
+        { who: "pago", text: "$x$ 하나에 $y$가 하나씩 정해지면 $y$는 $x$의 함수예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2FunctionArrows" },
+    tex: "y = f(x)",
+    line: "$x$마다 $y$가 딱 하나씩 정해지면 함수예요. 다른 $x$가 같은 $y$로 가도 괜찮아요.",
+  },
 };
 
 export default lesson;
