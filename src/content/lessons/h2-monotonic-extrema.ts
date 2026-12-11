@@ -467,7 +467,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "H2ExtremaRulerSigns" },
-    tex: "f' > 0 \\Rightarrow \\nearrow,\\quad f' < 0 \\Rightarrow \\searrow",
+    tex: "f' > 0 \\Rightarrow \\mathord{\\nearrow},\\quad f' < 0 \\Rightarrow \\mathord{\\searrow}",
     line: "평평한 곳 앞뒤에서 기울기 부호가 ${+ \\to -}$면 극대, ${- \\to +}$면 극소예요. 안 바뀌면 극값이 아니에요.",
   },
 };
