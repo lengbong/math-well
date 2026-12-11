@@ -10,12 +10,20 @@ import { Md } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
 import { closeEnough, parseNumeric } from "./answer";
 import { sfx } from "@/lib/sound";
+import { Pago } from "@/story";
 
 const NUDGES = [
   "아깝지만 아직이에요. 한 번 더 생각해 볼까요?",
   "괜찮아요, 틀리면서 알게 돼요. 힌트를 열어 봐도 좋아요.",
   "조금만 더요! 무엇을 무엇으로 나누는지 다시 살펴봐요.",
 ];
+
+/**
+ * 파고의 말풍선. 격려는 보통 말(SAY), 힌트는 파고의 헤드램프 빛 색(HINT).
+ * 파고 쪽 아래 모서리(마지막 풍선)는 따로 덜 둥글게 한다.
+ */
+const SAY = "max-w-full rounded-2xl border border-line bg-paper px-3 py-2 text-sm text-ink";
+const HINT = "max-w-full rounded-2xl border border-gold/35 bg-gold-soft px-3 py-2 text-sm text-ink";
 
 /** 퍼즐 목표가 이만큼(ms) 유지되면 성공으로 본다(슬라이더가 스쳐 지나가는 것은 세지 않는다) */
 const PUZZLE_HOLD = 600;
@@ -44,6 +52,7 @@ export function QuestionCard({
   const [feedback, setFeedback] = useState<string | null>(null);
   const hints = question.hints ?? [];
   const fbId = useId();
+  const pagoSize = compact ? 32 : 36;
   // 맞힌 순간의 틀린 수·힌트 수를 기록하려고 최신 값을 따로 들고 있는다(퍼즐 타이머가 옛 콜백을 부를 수 있어서)
   const tally = useRef({ wrong: 0, hints: 0, solved: false });
   const attemptRef = useRef(onAttempt);
@@ -99,22 +108,44 @@ export function QuestionCard({
       </div>
 
       <div id={fbId} aria-live="polite">
-        {feedback && !solved && <p className="mt-3 rounded-xl bg-gold-soft px-3 py-2 text-sm text-ink">{feedback}</p>}
+        {feedback && !solved && (
+          <div className="mw-say mt-3 flex items-end gap-2">
+            <span className="flex shrink-0" aria-hidden>
+              {/* "수로 읽을 수 없어요"(형식 안내)는 틀린 게 아니라서 걱정하지 않는다 */}
+              <Pago size={pagoSize} mood={NUDGES.includes(feedback) ? "worried" : "thinking"} />
+            </span>
+            <p className={`${SAY} mb-1 rounded-bl-md`}>{feedback}</p>
+          </div>
+        )}
       </div>
 
       {!solved && hints.length > 0 && (
         <div className="mt-3">
-          {hints.slice(0, hintsShown).map((h, i) => (
-            <div key={i} className="mb-2 rounded-xl border border-dashed border-line px-3 py-2 text-sm">
-              <span className="mr-1 text-xs font-semibold text-brand-deep">힌트 {i + 1}</span>
-              <Md className="inline-block align-top">{h}</Md>
-            </div>
-          ))}
+          {/* 힌트는 파고가 말풍선으로 하나씩 건넨다. 새 힌트는 화면 낭독기가 읽는다 */}
+          <div aria-live="polite" className={hintsShown > 0 ? "mb-2 flex items-end gap-2" : ""}>
+            {hintsShown > 0 && (
+              <span className="flex shrink-0" aria-hidden>
+                <Pago size={pagoSize} mood="happy" pose="point" />
+              </span>
+            )}
+            {hintsShown > 0 && (
+              <div className="mb-1 flex min-w-0 flex-1 flex-col items-start gap-1.5">
+                {hints.slice(0, hintsShown).map((h, i) => (
+                  <div key={i} className={`mw-say ${HINT} ${i === hintsShown - 1 ? "rounded-bl-md" : ""}`}>
+                    <span className="mb-0.5 block text-xs font-semibold text-[color-mix(in_oklab,var(--color-gold)_65%,var(--color-ink))]">
+                      힌트 {i + 1}/{hints.length}
+                    </span>
+                    <Md>{h}</Md>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
           {hintsShown < hints.length && (
             <button
               type="button"
               onClick={openHint}
-              className={`rounded-full px-3 py-1.5 text-sm transition focus-visible:outline-2 focus-visible:outline-brand ${
+              className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-brand ${
                 wrong > 0 ? "bg-brand-soft font-medium text-brand-deep" : "text-ink-soft hover:bg-sunken"
               }`}
             >

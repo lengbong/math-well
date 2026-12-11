@@ -12,6 +12,7 @@ import { useLesson } from "./LessonContext";
 import { digHref } from "./strand";
 import { MdInline } from "@/components/common/Md";
 import { sfx } from "@/lib/sound";
+import { Pago } from "@/story";
 
 /** 깊이별 우물 벽 색(1=얕음 → 3+=깊음) */
 const WALL = ["border-brand-soft", "border-brand", "border-brand-deep"];
@@ -34,11 +35,17 @@ export function WhyTree({
   const deepest = maxDepth(whys, seen);
   return (
     <div>
-      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">
-        <span>
-          열어 본 질문 <b className="tabular-nums text-ink">{seenCount}</b>/{total}
+      <div className="mb-3 flex items-center gap-3">
+        {/* 우물 입구에서 헤드램프를 비추는 파고 — 깊이 팔수록 즐거워한다 */}
+        <span className="flex shrink-0" aria-hidden>
+          <Pago size={44} mood={deepest >= 3 ? "proud" : deepest > 0 ? "happy" : "thinking"} pose="point" />
         </span>
-        <WellGauge depth={deepest} />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">
+          <span>
+            열어 본 질문 <b className="tabular-nums text-ink">{seenCount}</b>/{total}
+          </span>
+          <WellGauge depth={deepest} />
+        </div>
       </div>
       <ul className="space-y-2">
         {whys.map((w) => (

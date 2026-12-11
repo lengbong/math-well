@@ -253,7 +253,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                 <StepFlow steps={lesson.steps} current={current} done={stepsDone} onNext={onNext} teacher={teacherBoard} />
               </section>
 
-              {current >= lesson.steps.length && <LessonWrap concept={concept} lesson={lesson} mastered={mastered} />}
+              {current >= lesson.steps.length && <LessonWrap concept={concept} lesson={lesson} mastered={mastered} justMastered={celebrate} />}
 
               {lesson.whys.length > 0 && (
                 <section aria-labelledby="whys-title" className="mb-10">
@@ -280,7 +280,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                 </section>
               )}
 
-              {mastered && <Mastery celebrate={celebrate} nexts={nextOf(id)} />}
+              {mastered && <Mastery celebrate={celebrate} nexts={nextOf(id)} concept={concept} summary={lesson.summary} />}
             </>
           )}
           {/* 아래에 붙은 선생님 화상이 레슨 끝을 가리지 않게 */}
