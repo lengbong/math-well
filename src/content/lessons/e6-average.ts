@@ -4,6 +4,8 @@
  * 한 가지 그림을 끝까지 쓴다: 평균 = 분홍 칸(자료)을 옮겨 막대를 평평하게 고른 높이(주황 점선).
  * '더해서 나누기'는 칸을 한 줄로 모았다가(합계) 막대마다 한 칸씩 나누어 주는 그림(E6BasicNumPoolShare)으로 보인다.
  * 위젯: AverageLeveler, E6BasicNumPoolShare
+ * 움직이는 그림: E6BooksPerPerson(도입의 두 모둠 — 우리 4명 8·4·5·7권, 옆 5명 7·3·6·4·5권의 책을 한 줄로 모으면 24권 < 25권,
+ * 한 사람에 한 권씩 나누면 6권 > 5권. 합계와 평균의 크기가 뒤바뀌는 것을 본다). 만화·위젯·그림이 같은 수를 쓴다.
  */
 import type { Lesson } from "@/content/types";
 import type { AverageLevelerState } from "@/widgets/AverageLeveler";
@@ -19,11 +21,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "어느 모둠이 책을 더 많이 읽었을까?",
-    md: `우리 모둠 4명은 지난달에 책을 모두 **24권** 읽었어요. 옆 모둠 5명은 모두 **25권** 읽었고요.
-옆 모둠 친구가 "우리가 더 많이 읽었지!" 하고 말해요. 정말 그럴까요?
-
-사람 수가 다르면 그냥 합계로 견주기가 어딘가 이상해요. 먼저 우리 모둠의 막대를 만져 보세요.
-높은 막대의 칸을 낮은 막대로 옮겨서 **모두 같은 높이**로 만들 수 있을까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "한 달 독서 기록을 세는 날",
+        actors: [{ who: "minseo", mood: "proud" }, { who: "kid", name: "태오", mood: "proud", pose: "point" }],
+        prop: { item: "book", count: 3 },
+        lines: [
+          { who: "minseo", text: "우리 모둠 4명은 지난달에 책을 모두 24권 읽었어." },
+          { who: "kid", text: "우리 모둠 5명은 25권! 우리가 더 많이 읽었지!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "25가 24보다 크잖아. 태오네 모둠이 이겼네!" },
+          { who: "harin", text: "그런데 태오네는 한 명 더 많잖아. 그래도 이긴 거야?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "사람 수가 다른 두 모둠, 누가 더 많이 읽었다고 해야 할까요?" }],
+      },
+    ],
+    md: "먼저 민서네 모둠의 막대를 만져 보세요. 높은 막대의 칸을 낮은 막대로 옮겨서 **모두 같은 높이**로 만들 수 있을까요?",
     widget: {
       widget: "AverageLeveler",
       params: { values: [8, 4, 5, 7], names: FRIENDS, unit: "권", axisLabel: "읽은 책(권)", showLine: false, showMean: false },
@@ -126,6 +149,11 @@ const lesson: Lesson = {
             hints: ["두 모둠의 평균을 각각 구해 보세요.", "우리 모둠은 $24 \\div 4$, 옆 모둠은 $25 \\div 5$예요."],
             explain: "우리 모둠의 평균은 $24 \\div 4 = 6$(권), 옆 모둠의 평균은 $25 \\div 5 = 5$(권)이에요. 합계는 옆 모둠이 많지만, 한 사람당으로 보면 우리 모둠이 더 많이 읽었어요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "E6BooksPerPerson",
+          caption: "두 모둠의 책을 한 줄로 모았다가 한 사람에 한 권씩 나눠요. 어느 쪽 막대가 더 높아지나요?",
         },
         {
           type: "callout",
@@ -416,6 +444,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "kid", name: "태오", mood: "worried" }],
+      lines: [
+        { who: "junho", text: "고르게 나누면 민서네는 한 사람당 6권, 태오네는 5권이네!" },
+        { who: "kid", text: "합계는 우리가 많은데, 한 사람당은 1권 적구나." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "사람 수가 다르니까 합계로 견주면 안 됐던 거야." },
+        { who: "pago", text: "평균은 한 사람당 몇 권꼴인지 알려 줘요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6BooksPerPerson" },
+    tex: "\\begin{gathered} (\\text{평균}) \\\\ = (\\text{합계}) \\div (\\text{자료의 수}) \\end{gathered}",
+    line: "평균은 자료를 고르게 맞춘 값이에요. 사람 수가 다르면 합계 대신 평균으로 견줘요.",
+  },
 };
 
 export default lesson;
