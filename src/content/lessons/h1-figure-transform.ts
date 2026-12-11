@@ -16,9 +16,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "투명 종이에 그린 깃발",
-    md: `투명한 종이에 작은 깃발을 그리고 좌표평면 위에 올려놓았어요. 종이를 **밀** 수도 있고, 축에 대고 **뒤집을** 수도 있어요. 깃대 밑동 P의 좌표는 어떻게 바뀔까요?
-
-아래에서 이동을 하나씩 골라 보세요. 특히 **y = x 대칭**을 고르면 P(2, 1)이 어디로 가는지, 주황(x좌표)과 보라(y좌표) 숫자에 무슨 일이 생기는지 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "투명 종이에 깃발을 그렸어요",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        prop: { item: "paper", label: "투명 종이 깃발" },
+        lines: [
+          { who: "doyun", text: "종이를 밀거나 축에 대고 뒤집으면 깃발이 옮겨 가." },
+          { who: "minseo", text: "깃대 밑동 P는 지금 $(2, 1)$에 있어." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "paper", label: "거울 y = x" },
+        lines: [
+          { who: "junho", text: "$y = x$에 대고 뒤집으면 부호가 바뀌니까 $(-2, -1)$이지!" },
+          { who: "harin", text: "거울이 비스듬한데, 왜 부호가 바뀌어?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "$(-2, -1)$은 원점 건너편이잖아. 거울 건너편이 맞을까?" },
+          { who: "pago", text: "$y = x$에 뒤집으면 P$(2, 1)$은 어디로 갈까요?" },
+        ],
+      },
+    ],
+    md: `아래에서 이동을 하나씩 골라 보세요. 특히 $y = x$ 대칭을 고르면 P$(2, 1)$이 어디로 가는지, 주황 $x$좌표와 보라 $y$좌표를 지켜보세요.`,
     widget: { widget: "FigureMoveMirror", params: { mode: "point", P: [2, 1], move: "yx" } },
   },
 
@@ -138,6 +165,11 @@ const lesson: Lesson = {
           caption: "점 Q를 움직여 보세요. 초록 화살표는 Q를 거꾸로 밀어 되돌린 길이에요. 되돌린 점은 언제나 어디에 떨어지나요? '넣으면'과 '정리한 새 식'도 비교해 보세요.",
         },
         {
+          type: "anim",
+          anim: "H1ParabolaShiftBack",
+          caption: "새 포물선 위의 점 Q를 거꾸로 되돌리면 어디에 떨어지는지, 그래서 식에 무엇이 들어가는지 보세요.",
+        },
+        {
           type: "text",
           md: `포물선 $y = x^2$을 오른쪽으로 2, 위로 1 밀었어요. 새 포물선 위의 점 Q$(x, y)$를 **거꾸로** 왼쪽으로 2, 아래로 1 되돌리면 $(x - 2, y - 1)$이고, 이 점은 원래 포물선 위에 떨어져요.
 
@@ -150,6 +182,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "slide-figure.4",
           question: {
             kind: "choice",
             prompt: "원 $(x - 1)^2 + (y + 2)^2 = 4$를 $x$축의 방향으로 $-3$만큼, $y$축의 방향으로 5만큼 평행이동한 원의 방정식은 무엇일까요?",
@@ -384,6 +417,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "P(2, 1) → P′(1, 2)" },
+      lines: [
+        { who: "junho", text: "$y = x$에 뒤집으니 부호는 그대로, 두 수가 자리를 바꿨어!" },
+        { who: "harin", text: "그래서 P$(2, 1)$이 거울 건너편 $(1, 2)$로 갔구나." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "포물선을 오른쪽으로 2 밀면 식에는 거꾸로 $x - 2$가 들어가!" },
+        { who: "pago", text: "새 점을 되돌려야 원래 식에 맞기 때문이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1ParabolaShiftBack" },
+    tex: "f(x - m, y - n) = 0",
+    line: "도형을 밀면 식에는 거꾸로 되돌린 좌표를 넣어요. 뒤집기는 점의 규칙 그대로 넣어요.",
+  },
 };
 
 export default lesson;
