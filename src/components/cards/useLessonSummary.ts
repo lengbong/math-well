@@ -10,13 +10,8 @@ const cache = new Map<string, LessonSummary | null>();
 export function useLessonSummary(conceptId: string): LessonSummary | null | undefined {
   const [, bump] = useState(0);
   useEffect(() => {
-    if (cache.has(conceptId)) return;
     const load = lessonLoaders[conceptId];
-    if (!load) {
-      cache.set(conceptId, null);
-      bump((n) => n + 1);
-      return;
-    }
+    if (cache.has(conceptId) || !load) return;
     let alive = true;
     load()
       .then((m) => cache.set(conceptId, m.default.summary ?? null))
