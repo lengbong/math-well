@@ -26,11 +26,15 @@ const READY = new Set(READY_IDS);
 const links = (from?: string): Links | undefined => (from ? { from, seen: new Set() } : undefined);
 
 /**
- * 수식과 빈칸 없이 붙은 말(조사·단위·괄호 — "$a$의", "$-1$과", "$\frac{2}{3}$을")은 한 덩어리로 묶는다.
- * 그대로 두면 브라우저가 수식 바로 뒤에서 줄을 바꿔 "a / 의"처럼 조사만 다음 줄로 넘어간다.
+ * 짧은 식과, 식에 빈칸 없이 붙은 말(조사·단위·괄호 — "$a$의", "$-1$과", "$\frac{2}{3}$을")은 한 덩어리로 묶는다.
+ * 그대로 두면 브라우저가 식 바로 뒤나 식 속 연산 기호 뒤에서 줄을 바꿔 "a / 의", "a + / b"처럼 갈라진다.
  * 이보다 넓은 덩어리(긴 식)는 묶지 않는다 — 한글 글자 수 어림으로, 가장 좁은 글 칸에도 한 줄로 들어가는 너비.
  */
 const KEEP_MATH_WORD = 8;
+
+/** 줄이 바뀌면 어색한 빈칸을 줄바꿈 없는 빈칸으로: 수와 단위("5 m", "$5$ cm", "20 °C", "3 %") */
+const UNIT_AFTER_SPACE = /^ (?=[A-Za-z°%℃])/;
+const glueUnits = (t: string) => t.replace(/(\d) (?=[A-Za-z°%℃])/g, "$1\u00a0");
 
 /** 글 조각: 표시(수식·굵게…)와 그 앞뒤에 빈칸 없이 붙은 말은 붙은 조각(attached), 나머지는 떨어진 조각 */
 type Piece = { text: string; token: boolean; attached: boolean };
@@ -38,14 +42,16 @@ type Piece = { text: string; token: boolean; attached: boolean };
 function pieces(text: string): Piece[] {
   const parts = text.split(TOKEN);
   const out: Piece[] = [];
-  parts.forEach((part, i) => {
-    if (i % 2 === 1) return void out.push({ text: part, token: true, attached: true });
-    if (!part) return;
+  parts.forEach((raw, i) => {
+    if (i % 2 === 1) return void out.push({ text: raw, token: true, attached: true });
+    if (!raw) return;
     const prevToken = i > 0;
     const nextToken = i < parts.length - 1;
-    if (!/\s/.test(part)) return void out.push({ text: part, token: false, attached: prevToken || nextToken });
-    const lead = prevToken ? /^\S*/.exec(part)![0] : "";
-    const trail = nextToken ? /\S*$/.exec(part)![0] : "";
+    // 식 바로 뒤의 " cm"도 식에 붙인다. 줄바꿈 없는 빈칸(U+00A0)은 낱말 속 글자로 센다
+    const part = glueUnits(prevToken && parts[i - 1].startsWith("$") ? raw.replace(UNIT_AFTER_SPACE, "\u00a0") : raw);
+    if (!/[ \t]/.test(part)) return void out.push({ text: part, token: false, attached: prevToken || nextToken });
+    const lead = prevToken ? /^[^ \t]*/.exec(part)![0] : "";
+    const trail = nextToken ? /[^ \t]*$/.exec(part)![0] : "";
     if (lead) out.push({ text: lead, token: false, attached: true });
     out.push({ text: part.slice(lead.length, part.length - trail.length), token: false, attached: false });
     if (trail) out.push({ text: trail, token: false, attached: true });
@@ -58,8 +64,7 @@ function inline(text: string, ln?: Links, glue = true): ReactNode[] {
   let word: Piece[] = [];
   const flush = () => {
     if (!word.length) return;
-    const keep =
-      glue && word.length > 1 && word.some((w) => w.token && w.text.includes("$")) && textWidth(word.map((w) => w.text).join("")) <= KEEP_MATH_WORD;
+    const keep = glue && word.some((w) => w.token && w.text.includes("$")) && textWidth(word.map((w) => w.text).join("")) <= KEEP_MATH_WORD;
     const rendered = word.map((w, j) => piece(w, j, ln, glue));
     nodes.push(
       keep ? (

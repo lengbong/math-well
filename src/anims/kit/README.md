@@ -318,7 +318,7 @@ const angle = (Math.PI / 3) * seg(t, 0.8, 2.6) + (5 * Math.PI / 3) * seg(t, 3.3,
 | `Line` | `from`, `to`, `color`(ink), `width`(2.5), `dashed`, `progress`(1 — from에서 자란다), `opacity` |
 | `Arrow` | `from`, `to`, `color`(ink), `width`(3), `head`(`"end"` · `"start"` · `"both"` · `"none"`), `headSize`(굵기×3.4+2), `bend`(0 — +면 from→to 방향의 **오른쪽**으로 볼록, 0.2 안팎), `dashed`, `progress`, `halo`, `opacity` |
 | `Brace` | `from`, `to`, `depth`(12), `color`(inkSoft), `width`(2.5), `label` 또는 `tex`, `labelSize`(20), `labelColor`, `gap`(6), `opacity`. 뾰족한 끝은 from→to의 **오른쪽**: 왼→오 = 아래, 오→왼 = 위, 위→아래 = 왼쪽, 아래→위 = 오른쪽 |
-| `Dim` | `from`, `to`, `offset`(0 — +면 오른쪽으로 띄우고 보조선), `label` 또는 `tex`, `size`(20), `color`(inkSoft), `width`(1.8), `ends`(`"arrow"` · `"tick"`), `opacity`. 글은 선 가운데에 |
+| `Dim` | `from`, `to`, `offset`(0 — +면 오른쪽으로 띄우고 보조선), `label` 또는 `tex`, `size`(20), `color`(inkSoft), `width`(1.8), `ends`(`"arrow"` · `"tick"`), `opacity`. 글은 선 가운데에 두고 글 자리만큼 선을 비운다(선이 글보다 짧으면 글을 선 위에 얹는다) |
 
 ### 6.3 점·표시·판 — `Dot`, `RightAngle`, `Panel`
 
