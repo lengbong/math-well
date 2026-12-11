@@ -26,9 +26,45 @@ const lesson: Lesson = {
 
   hook: {
     title: "양초는 처음에 얼마나 길었을까",
-    md: `일정한 빠르기로 타는 양초가 있어요. 불을 붙이고 **4분 뒤**에 재니 22 cm, **10분 뒤**에 재니 10 cm였어요. 처음 길이는 재지 못했어요.
-
-두 번 잰 값만으로 처음 길이를 알아낼 수 있을까요? 점 P에서 $y$축(0분) 쪽으로 한 걸음씩 걸어가 보세요.`,
+    comic: [
+      {
+        scene: "lab",
+        narration: "과학 시간, 양초 실험",
+        actors: [
+          { who: "minseo", pose: "point" },
+          { who: "doyun", mood: "worried" },
+        ],
+        lines: [
+          { who: "minseo", text: "불을 붙이고 4분 뒤엔 22 cm, 10분 뒤엔 10 cm였어." },
+          { who: "doyun", text: "앗, 처음 길이를 안 재고 불부터 붙였네." },
+        ],
+        prop: { item: "clock" },
+      },
+      {
+        scene: "lab",
+        actors: [
+          { who: "junho", mood: "proud", pose: "point" },
+          { who: "minseo", mood: "thinking" },
+        ],
+        lines: [
+          { who: "junho", text: "6분에 12 cm 탔으니까 22에 12를 더하면 처음 길이야!" },
+          { who: "minseo", text: "22 cm를 잰 건 불을 붙이고 4분 뒤였는데?" },
+        ],
+        prop: { item: "paper", label: "$22 + 12 = 34$" },
+      },
+      {
+        scene: "lab",
+        actors: [
+          { who: "harin", mood: "thinking", pose: "think" },
+          { who: "pago", pose: "peek" },
+        ],
+        lines: [
+          { who: "harin", text: "안 잰 길이를 정말 알아낼 수 있을까?" },
+          { who: "pago", text: "불을 붙인 0분에는 몇 cm였을까요?" },
+        ],
+      },
+    ],
+    md: "그래프의 두 점이 두 번 잰 길이예요. 점 P에서 $y$축(0분) 쪽으로 한 걸음씩 걸어가 보세요.",
     widget: { widget: "LineEquationWalker", params: CANDLE },
   },
 
@@ -115,6 +151,11 @@ $4 = 2 \\times 3 + b$, $b = -2$
           caption: "두 점을 정하면 직선이 몇 개 그려지나요?",
         },
         {
+          type: "anim",
+          anim: "M2CandleLine",
+          caption: "도입의 양초예요. 두 번 잰 길이로 기울기와 처음 길이를 어떤 순서로 구하나요?",
+        },
+        {
           type: "callout",
           tone: "idea",
           md: `서로 다른 두 점을 지나는 직선을 그래프로 하는 일차함수의 식은 두 단계로 구해요.
@@ -124,6 +165,7 @@ $4 = 2 \\times 3 + b$, $b = -2$
         },
         {
           type: "check",
+          key: "two-points.3",
           question: {
             kind: "numeric",
             prompt: "두 점 $(1, 2)$, $(3, 8)$을 지나는 직선을 그래프로 하는 일차함수의 식에서 $y$절편은 얼마일까요?",
@@ -359,6 +401,38 @@ $4 = 2 \\times 3 + b$, $b = -2$
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "lab",
+      actors: [
+        { who: "junho", mood: "surprised", pose: "point" },
+        { who: "doyun", mood: "happy" },
+      ],
+      lines: [
+        { who: "junho", text: "22 cm는 4분 뒤였지! 6분이 아니라 4분만 거슬러 가면 돼." },
+        { who: "doyun", text: "1분에 2 cm씩 타니까 4분이면 8 cm, 처음엔 30 cm야." },
+      ],
+      prop: { item: "paper", label: "$22 + 2 \\times 4 = 30$" },
+    },
+    {
+      scene: "lab",
+      actors: [
+        { who: "harin", mood: "happy" },
+        { who: "pago", mood: "proud" },
+      ],
+      lines: [
+        { who: "harin", text: "두 점으로 기울기를 구하고, 한 점에서 거슬러 가면 식이 나오는구나." },
+        { who: "pago", text: "두 점만 알아도 일차함수의 식을 구할 수 있어요." },
+      ],
+      prop: { item: "paper", label: "$y = -2x + 30$" },
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M2CandleLine" },
+    line: "두 점으로 기울기 $a$를 구하고, 한 점의 좌표를 넣어 $y$절편 $b$를 구해요.",
+  },
 };
 
 export default lesson;
