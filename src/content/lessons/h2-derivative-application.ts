@@ -43,7 +43,7 @@ const lesson: Lesson = {
       {
         scene: "workshop",
         actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "몇 cm씩 잘라 내야 상자에 가장 많이 담길까요?" }],
+        lines: [{ who: "pago", text: "몇 cm씩 잘라\u00a0내야 상자에 가장 많이 담길까요?" }],
       },
     ],
     md: "슬라이더로 잘라 내는 길이(빨강)를 바꾸며 부피를 견주어 보세요. 정말 중간인 $3$ cm일 때 가장 클까요?",

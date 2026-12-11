@@ -421,7 +421,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H2DerivPowerSlabs" },
     tex: "(x^n)' = nx^{n-1}",
-    line: "기울기를 모아 만든 함수가 도함수예요. 붙는 조각 수만큼 지수가 앞으로 내려와요.",
+    line: "기울기를 모아 만든 함수가 도함수예요. 조각이 지수만큼 붙어서 그 수가 앞으로 내려와요.",
   },
 };
 

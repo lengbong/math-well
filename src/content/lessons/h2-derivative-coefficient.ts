@@ -23,7 +23,7 @@ const lesson: Lesson = {
         actors: [{ who: "minseo", mood: "neutral" }, { who: "doyun", mood: "happy", pose: "point" }],
         prop: { item: "ball" },
         lines: [
-          { who: "minseo", text: "1초에서 3초까지 평균 속력은 초속 $20\\text{ m}$였어." },
+          { who: "minseo", text: "1초에서 3초까지 평균\u00a0속력은 초속 $20\\text{ m}$였어." },
           { who: "doyun", text: "자동차 속도계는 '바로 지금' 속력을 보여 주잖아. 공은?" },
         ],
       },
@@ -32,8 +32,8 @@ const lesson: Lesson = {
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "거리 $0$ ÷ 시간 $0$" },
         lines: [
-          { who: "junho", text: "한 순간엔 시간이 안 흘러. 움직인 거리도 $0$이니까 속력은 $0$이야!" },
-          { who: "harin", text: "왜 $0$이야? 공은 그 순간에도 떨어지고 있잖아." },
+          { who: "junho", text: "한 순간엔 시간이 안\u00a0흘러. 움직인 거리도 $0$이니까 속력은 $0$이야!" },
+          { who: "harin", text: "왜 $0$이야? 공은 그\u00a0순간에도 떨어지고 있잖아." },
         ],
       },
       {
@@ -395,7 +395,7 @@ const lesson: Lesson = {
       actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
         { who: "junho", text: "시간도 거리도 $0$에 가까워지는데, 나눈 값은 $20$으로 모이네!" },
-        { who: "harin", text: "확대해 보면 삼각형 모양이 그대로라서 그렇구나." },
+        { who: "harin", text: "확대해 보면 삼각형 모양이 거의 그대로라서 그렇구나." },
       ],
     },
     {

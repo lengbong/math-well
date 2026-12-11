@@ -24,7 +24,7 @@ const lesson: Lesson = {
         prop: { item: "ball", label: "1초 $5$ m · 3초 $45$ m" },
         lines: [
           { who: "doyun", text: "공을 떨어뜨리면 1초 동안 $5\\text{ m}$, 3초 동안 $45\\text{ m}$를 떨어진대." },
-          { who: "minseo", text: "그럼 1초에서 3초까지는 1초에 몇 m씩 떨어진 거지?" },
+          { who: "minseo", text: "그럼 1초에서 3초까지는 1초에 몇\u00a0m씩 떨어진 거지?" },
         ],
       },
       {
@@ -39,7 +39,7 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "1초에서 3초까지, 공은 1초에 평균 몇 m씩 떨어졌을까요?" }],
+        lines: [{ who: "pago", text: "1초에서 3초까지, 공은 1초에 평균 몇\u00a0m씩 떨어졌을까요?" }],
       },
     ],
     md: "두 점 A, B를 끌어 보며 초록 막대(걸린 시간)와 보라 막대(떨어진 거리)를 비교해 보세요.",

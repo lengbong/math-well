@@ -138,7 +138,7 @@ export default function H2ExtremaRulerSigns({ t }: AnimProps) {
         return (
           <g key={k.x}>
             <Ruler win={G} x={k.x} y={f(k.x)} m={df(k.x)} half={34} width={3.5} opacity={0.65 * o} />
-            <Dot at={G.P(k.x, f(k.x))} r={3.5} color={C.algebra} ring={false} opacity={0.7 * o} />
+            <Dot at={G.P(k.x, f(k.x))} r={5} color={C.algebra} opacity={o} />
             <MathLabel tex={k.sign} x={G.X(k.x)} y={ROW_Y} size={24} color={C.algebra} opacity={o} />
           </g>
         );
@@ -189,7 +189,7 @@ export default function H2ExtremaRulerSigns({ t }: AnimProps) {
             return (
               <g key={k.x}>
                 <Ruler win={H} x={k.x} y={g(k.x)} m={dg(k.x)} half={26} width={3.5} opacity={0.65 * o} />
-                <Dot at={H.P(k.x, g(k.x))} r={3.5} color={C.algebra} ring={false} opacity={0.7 * o} />
+                <Dot at={H.P(k.x, g(k.x))} r={5} color={C.algebra} opacity={o} />
                 <MathLabel tex={k.sign} x={H.X(k.x)} y={ROW_Y} size={24} color={C.algebra} opacity={o} />
               </g>
             );

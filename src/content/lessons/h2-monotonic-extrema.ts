@@ -37,7 +37,7 @@ const lesson: Lesson = {
         actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
           { who: "junho", text: "쉽지! 기울기가 $0$인 곳은 무조건 꼭대기야!" },
-          { who: "harin", text: "왜 꼭대기야? 골짜기 바닥도 평평하잖아." },
+          { who: "harin", text: "왜 꼭대기야? 골짜기\u00a0바닥도 평평하잖아." },
         ],
       },
       {

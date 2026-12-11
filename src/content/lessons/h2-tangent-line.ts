@@ -24,8 +24,8 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         prop: { item: "car" },
         lines: [
-          { who: "doyun", text: "어제 이 빙판 커브에서 차가 미끄러져 길 밖으로 나갔대." },
-          { who: "minseo", text: "길을 따라 계속 돌지 못했구나. 어느 쪽으로 나갔을까?" },
+          { who: "doyun", text: "어제 이 빙판 커브에서 차가 미끄러져 길\u00a0밖으로 나갔대." },
+          { who: "minseo", text: "길을 따라 계속 돌지 못했구나. 어느\u00a0쪽으로 나갔을까?" },
         ],
       },
       {
@@ -520,7 +520,7 @@ const lesson: Lesson = {
     {
       scene: "street",
       actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "접선의 기울기는 $f'(a)$예요. 점 하나와 기울기 하나로 식을 세워요." }],
+      lines: [{ who: "pago", text: "접선의 기울기는 $f'(a)$예요. 점\u00a0하나와 기울기 하나로 식을 세워요." }],
     },
   ],
   summary: {

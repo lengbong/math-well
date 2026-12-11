@@ -26,7 +26,7 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral" }],
         prop: { item: "thermometer", label: "9시 10℃ → 2시 20℃" },
         lines: [
-          { who: "doyun", text: "아침 9시엔 $10$℃였는데 낮 2시엔 $20$℃까지 올랐어." },
+          { who: "doyun", text: "아침 9시엔 $10$℃였는데 낮\u00a02시엔 $20$℃까지 올랐어." },
           { who: "minseo", text: "한 시간마다 적어 둔 기록도 있어." },
         ],
       },
@@ -427,7 +427,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H2ContinuityTemperature" },
     tex: "\\lim_{x \\to a} f(x) = f(a)",
-    line: "극한값과 함숫값이 같으면 연속이에요. 이어진 그래프는 사이의 모든 값을 지나요.",
+    line: "극한값과 함숫값이 같으면 연속이에요. 이어진 그래프는 양 끝 높이 사이의 모든 높이를 지나요.",
   },
 };
 

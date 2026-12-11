@@ -122,7 +122,7 @@ export default function H2AverageRateGhostBall({ t }: AnimProps) {
       ))}
 
       {/* ── 오른쪽: 그래프 ── */}
-      <Axes win={G} xLabel="t(초)" yLabel="s(m)" xTicks={[1, 2, 3]} yTicks={[5, 45]} />
+      <Axes win={G} xLabel="t(초)" yLabel="s(\text{m})" xTicks={[1, 2, 3]} yTicks={[5, 45]} />
       <Line from={[G.left, B[1]]} to={B} color={C.inkFaint} width={1.5} dashed />
       <Line from={A} to={[A[0], G.bottom]} color={C.inkFaint} width={1.5} dashed />
       <Line from={B} to={[B[0], G.bottom]} color={C.inkFaint} width={1.5} dashed />

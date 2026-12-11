@@ -133,7 +133,7 @@ export default function H2DerivCoefShrinkZoom({ t }: AnimProps) {
     <g>
       {/* ── 그래프 ── */}
       <Fade show={axes}>
-        <Axes win={G0} xLabel="t(초)" yLabel="s(m)" xTicks={[1, 2, 3]} yTicks={[20, 40]} />
+        <Axes win={G0} xLabel="t(초)" yLabel="s(\text{m})" xTicks={[1, 2, 3]} yTicks={[20, 40]} />
         <Line from={[P0[0], G0.Y(0)]} to={P0} color={C.inkFaint} width={1.5} dashed />
         <Line from={[G0.X(0), P0[1]]} to={P0} color={C.inkFaint} width={1.5} dashed />
       </Fade>

@@ -443,7 +443,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H2LimitNumberLines" },
     tex: "\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1} = 2",
-    line: "$x$가 $a$에 한없이 다가갈 때 $f(x)$가 모이는 값이 극한값이에요. $x = a$의 값과는 상관없어요.",
+    line: "$x$가 $a$에 한없이 다가갈 때 $f(x)$가 모이는 값이 극한값이에요. $x = a$에서의 함숫값과는 상관없어요.",
   },
 };
 
