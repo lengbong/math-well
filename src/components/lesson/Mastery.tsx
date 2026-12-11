@@ -10,7 +10,7 @@ import { STRAND_STYLE } from "./strand";
 
 /**
  * 익힘 달성 표시. celebrate(이번 방문에서 방금 익힘)면 파고가 두 손을 들고 물결이 몇 번 퍼진다(CSS만).
- * 레슨에 한 장 정리(summary)가 있으면 그 카드가 도감에 모였다고 알리고 도감(/cards/)으로 잇는다.
+ * 레슨에 한 장 정리(summary)가 있으면 그 카드가 도감에 모였다고 알리고 도감의 그 카드 자리(/cards/#<개념 id>)로 잇는다.
  */
 export function Mastery({
   celebrate,
@@ -56,7 +56,7 @@ export function Mastery({
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
           <p className="text-sm text-ink">{celebrate ? "한 장 정리 카드가 도감에 모였어요." : "한 장 정리 카드는 도감에 있어요."}</p>
           <Link
-            href="/cards/"
+            href={`/cards/#${card.id}`}
             className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm font-medium text-ink transition hover:border-brand hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-brand"
           >
             <CardGlyph line={CARD_STRAND[card.strand].line} />

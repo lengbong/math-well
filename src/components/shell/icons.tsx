@@ -67,6 +67,15 @@ export const CloseIcon = ({ className = "h-5 w-5" }: P) => (
 );
 
 /** 복습: 한 바퀴 돌아오는 화살표 */
+/** 도감: 겹친 카드 두 장(한 장 정리 카드) */
+export const CardsIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <rect x="8.5" y="3" width="12" height="15.5" rx="2" />
+    <path d="M5.5 6.5V18.5a2 2 0 0 0 2 2h9" />
+    <path d="M11.5 7.5h6M11.5 10.5h4" />
+  </svg>
+);
+
 export const ReviewIcon = ({ className = "h-5 w-5" }: P) => (
   <svg {...base} className={className}>
     <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" />

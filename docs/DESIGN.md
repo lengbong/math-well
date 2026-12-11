@@ -20,9 +20,10 @@
 | `/concept/[id]` | 레슨 | 도입 이야기 → 단계별 탐구 → 왜? 파고들기 → 도전 과제. 옆에 AI 튜터. 대본이 있는 개념은 [선생님과 함께] — 3D 선생님이 말로 진행(docs/TEACHER.md) |
 | `/review` | 오늘의 복습 | 익힌 개념을 1·3·7·21·60일 뒤 다시 묻는 짧은 세트. `/review/notes` = 오답 노트 |
 | `/lab` | 실험실 | 모든 위젯을 목적 없이 자유롭게 만져 보는 곳 |
-| `/me` | 내 기록 | 레벨, 배지, 학습 달력, 갈래별 성장, 기록 내보내기/가져오기 |
+| `/me` | 내 기록 | 레벨, 최근 모은 한 장 정리 카드, 배지(메달), 학습 달력, 갈래별 성장, 기록 내보내기/가져오기 |
+| `/cards` | 한 장 정리 도감 | 212개념의 한 장 정리 카드를 학년별로(갈래로 거르기). 모은 카드는 눌러 크게 보고, 빈자리는 그 레슨으로 간다. `/me`와 넓은 화면의 위쪽 내비에서 들어간다 |
 
-공통 셸: 위쪽 얇은 내비게이션(로고, 지도, 실험실, 내 기록, 레벨·연속일 칩). 모바일은 아래 탭바.
+공통 셸: 위쪽 얇은 내비게이션(로고, 지도, 복습, 실험실, 내 기록, 넓은 화면에서만 도감, 레벨·연속일 칩). 모바일은 아래 탭바(다섯 칸이 다 차 있어 도감은 내 기록 안에서 들어간다).
 
 ## 3. 콘텐츠 모델
 
@@ -93,20 +94,24 @@
 - XP: 단계 5, 확인 문제 5, 왜? 열기 2, 도전 10/20/30, 익힘 50.
 - 레벨, 연속 학습일은 기록에서 계산한다(`levelOf`, `streakOf`).
 - 배지는 저장하지 않고 기록에서 계산한다(`src/lib/badges.ts`). 예: 첫 우물, 7일 연속, 깊이 파는 사람(왜? 30개), 갈래별 탐험가.
+- `/me`는 배지를 메달로 그린다(`src/components/me/Medal.tsx`): 얻으면 리본과 금빛 메달, 아직이면 점선 테두리와 진행(지금/목표). 새 배지·점수·화폐는 만들지 않는다.
+- 한 장 정리 카드도 저장하지 않는다 — 익힌 개념(`mastered`)이 곧 모은 카드다. 도감(`/cards`)의 요약은 화면 가까이 온 카드만 레슨 모듈에서 불러온다.
+- 레벨 업: `SoundBridge`가 알아채면 소리와 함께 파고가 잠깐 축하한다(`src/lib/celebrate.ts` → `LevelUpCelebration`). 몇 초 뒤 저절로 사라지고 입력을 막지 않는다(`aria-live="polite"`, 움직임 줄이기 설정을 따른다). 기록 가져오기처럼 한 번에 크게 뛰면(`MAX_GAIN`) 소리도 축하도 없다.
 - 지도에서 익힌 개념은 갈래 색으로 채워지고, 배우는 중은 테두리, 준비 중은 흐리게.
 
 ## 8. 폴더
 
 ```
-src/app/                  라우트(셸, 홈, 지도, 레슨, 실험실, 내 기록). 모두 정적으로 내보낸다
+src/app/                  라우트(셸, 홈, 지도, 레슨, 실험실, 내 기록, 도감). 모두 정적으로 내보낸다
 src/components/shell/     내비게이션 등 공통 틀
 src/components/map/       개념 지도
+src/components/cards/     한 장 정리 카드와 도감(목록·크게 보기)
 src/components/lesson/    블록 렌더러, 문제 엔진, 왜? 나무, 도전 과제, 위젯 로더
 src/components/tutor/     튜터 패널
 src/components/teacher/   선생님과 함께(수업 진행·목소리·화상 패널), teacher3d/ = 3D 교실·선생님
 src/content/              types, curriculum, graph, concepts/, lessons/, teacher/(선생님 대본)
 src/widgets/              위젯(파일 1개 = 위젯 1개), kit/ = 공용 도구
-src/lib/                  progress/, badges, teacher/(수업 계획·진행·읽을 말 — 순수 함수) 등
+src/lib/                  progress/, badges, celebrate(레벨 업 축하), teacher/(수업 계획·진행·읽을 말 — 순수 함수) 등
 public/teacher3d/         3D 선생님 에셋(Rocketbox MIT · Poly Haven CC0)
 scripts/                  gen-registry, validate-content
 ```

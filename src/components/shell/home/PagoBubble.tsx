@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Pago } from "@/story";
+import { Pago, pagoViewBox } from "@/story";
 import type { Mood, Pose } from "@/content/types";
 import { GROUND_Y, PAGO_X, WELL_VIEW, type WellModel } from "./well";
 import { WellSection } from "./WellSection";
@@ -29,6 +29,10 @@ export function PagoHero({
 }) {
   const left = `${(PAGO_X / WELL_VIEW.w) * 100}%`;
   const top = `${(GROUND_Y / WELL_VIEW.h) * 100}%`;
+  // 파고 그림의 기준점(발 아래 가운데)이 땅 위 (PAGO_X, GROUND_Y)에 오게 옮긴다.
+  // svg 네모의 아래 가장자리는 발보다 조금 아래라서(그림자 자리) 그냥 -100%로 올리면 발이 떠 보인다.
+  const [vx, vy, vs] = pagoViewBox(pose).split(" ").map(Number);
+  const anchor = `translate(${((vx / vs) * 100).toFixed(2)}%, ${((vy / vs) * 100).toFixed(2)}%)`;
   return (
     <section className="grid items-start gap-x-6 gap-y-3 pt-1 sm:grid-cols-[minmax(0,1fr)_17rem] sm:pt-4 lg:grid-cols-[minmax(0,1fr)_22rem]" aria-label="길잡이 파고의 인사">
       <div className="relative rounded-card border border-line bg-surface p-5 shadow-card sm:p-7">
@@ -43,7 +47,7 @@ export function PagoHero({
       <figure className="mx-auto w-full max-w-[20rem] sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:max-w-none">
         <div className="relative">
           <WellSection model={model} />
-          <div className="pointer-events-none absolute -translate-x-1/2 -translate-y-full" style={{ left, top }} aria-hidden>
+          <div className="pointer-events-none absolute" style={{ left, top, transform: anchor }} aria-hidden>
             <Pago size={52} mood={mood} pose={pose} className="block sm:hidden" />
             <Pago size={46} mood={mood} pose={pose} className="hidden sm:block lg:hidden" />
             <Pago size={60} mood={mood} pose={pose} className="hidden lg:block" />
