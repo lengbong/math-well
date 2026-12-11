@@ -33,6 +33,7 @@ const lesson: Lesson = {
         prop: { item: "map", label: "(4, 2)" },
       },
       {
+        scene: "park",
         actors: [
           { who: "junho", mood: "proud", pose: "cheer" },
           { who: "harin", mood: "thinking", pose: "think" },
@@ -43,6 +44,7 @@ const lesson: Lesson = {
         ],
       },
       {
+        scene: "park",
         actors: [
           { who: "junho", mood: "worried" },
           { who: "pago", mood: "happy", pose: "peek" },

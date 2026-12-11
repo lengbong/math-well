@@ -113,6 +113,10 @@ export default function M1WalkDistanceGraph({ t }: AnimProps) {
             </Label>
           </g>
         ))}
+        {/* 길 눈금의 단위 — 그래프 축처럼 끝에 */}
+        <Label x={dX(285) + 6} y={GROUND + 21} size={18} color={C.inkSoft} anchor="start">
+          (m)
+        </Label>
       </g>
 
       {/* ── 아래: 시간–거리 그래프 ── */}

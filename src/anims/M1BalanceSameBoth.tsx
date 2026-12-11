@@ -1,8 +1,9 @@
 /**
  * 중1 방정식과 등식의 성질 — 양쪽에 똑같이(balance, same on both sides).
  * 왼쪽 접시에 상자 x 2개와 1 g 추 3개, 오른쪽 접시에 1 g 추 9개: 2x + 3 = 9.
- * 한쪽에서만 추를 내리면 저울이 기울고(2x ≠ 9), 양쪽에서 똑같이 3개씩 내리면 균형 그대로(2x = 6),
+ * 한쪽에서만 추를 내리면 저울이 기울고(2x ≠ 9), 오른쪽에서도 똑같이 3개를 내리면 다시 균형(2x = 6),
  * 양쪽을 똑같이 둘로 나눠 한 몫씩만 남겨도 균형 그대로(x = 3). 받침점 위 막대 끝에 기둥으로 접시를 올린 저울이다.
+ * 2장의 쉬는 그림(동작 줄이기)에 기운 저울이 그대로 보이도록, 기운 채로 3장에 넘어가 오른쪽 추를 내리며 수평이 된다.
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
 import { C, Fade, Label, Line, MathLabel, lerp, mix, pulse, r2, seg, type Pt } from "@/anims/kit";
@@ -17,7 +18,7 @@ export const meta: AnimMeta = {
   chapters: [
     { at: T.balance, caption: "왼쪽에 상자 $x$ 2개와 1 g 추 3개, 오른쪽에 추 9개. 균형이니 $2x + 3 = 9$예요." },
     { at: T.oneSide, caption: "왼쪽에서만 추 3개를 내리면 저울이 기울어요. 한쪽만 바꾸면 등식이 깨져요." },
-    { at: T.both, caption: "양쪽에서 똑같이 추 3개씩 내리면 균형은 그대로예요. $2x = 6$이 돼요." },
+    { at: T.both, caption: "오른쪽에서도 똑같이 추 3개를 내리면 다시 균형이에요. $2x = 6$이 돼요." },
     { at: T.divide, caption: "양쪽을 똑같이 둘로 나눠 한 몫씩만 남겨도 균형이에요. $x = 3$이에요." },
     { at: T.sum, caption: "양쪽에 똑같이 빼거나 나누면 균형이 그대로예요. 상자 하나는 3 g이에요." },
   ],
@@ -94,16 +95,16 @@ const EQ = {
 };
 
 export default function M1BalanceSameBoth({ t }: AnimProps) {
-  // 2. 한쪽에서만
-  const liftOne = seg(t, 3.2, 3.8) - seg(t, 5.0, 5.6);
-  const tilt = seg(t, 3.6, 4.4) - seg(t, 5.6, 6.4);
-  const eqTilt = seg(t, 3.8, 4.2) - seg(t, 5.9, 6.3);
-  // 3. 양쪽에서 똑같이 3개씩
-  const liftBoth = seg(t, 7.2, 7.8);
-  const goneBoth = seg(t, 8.2, 8.7);
-  const slideL = seg(t, 8.8, 9.4);
-  const eqMinus = seg(t, 7.3, 7.7) - seg(t, 9.4, 9.9);
-  const eqTwoX = seg(t, 9.4, 9.9) - seg(t, 11.4, 11.8);
+  // 2. 한쪽에서만 — 왼쪽 추 3개를 들어 올린 채 저울이 기운다(3장까지 그대로)
+  const liftOne = seg(t, 3.2, 3.8);
+  const eqTilt = seg(t, 3.8, 4.2) - seg(t, 7.2, 7.5);
+  // 3. 오른쪽에서도 똑같이 3개 — 저울이 다시 수평이 된다
+  const liftRight = seg(t, 7.2, 7.8);
+  const tilt = seg(t, 3.6, 4.4) - seg(t, 7.6, 8.4);
+  const goneBoth = seg(t, 8.7, 9.2);
+  const slideL = seg(t, 9.3, 9.9);
+  const eqMinus = seg(t, 7.4, 7.8) - seg(t, 9.9, 10.3);
+  const eqTwoX = seg(t, 9.9, 10.3) - seg(t, 11.4, 11.8);
   // 4. 양쪽을 똑같이 둘로
   const divider = seg(t, 11.2, 11.6) - seg(t, 12.6, 13.0);
   const eqHalf = seg(t, 11.4, 11.8) - seg(t, 13.6, 14.1);
@@ -113,7 +114,7 @@ export default function M1BalanceSameBoth({ t }: AnimProps) {
   // 5. 정리
   const shine = pulse(t, 15.4, 0.8);
   const motto = seg(t, 15.6, 16.1);
-  const eqStart = 1 - Math.max(eqTilt, seg(t, 7.3, 7.7));
+  const eqStart = 1 - seg(t, 3.8, 4.2);
 
   const th = TILT * tilt;
   const lEnd: Pt = [PIVOT[0] - ARM * Math.cos(th), PIVOT[1] - ARM * Math.sin(th)];
@@ -129,10 +130,10 @@ export default function M1BalanceSameBoth({ t }: AnimProps) {
     let show = 1;
     let glow = 0;
     if (it.kind === "1") {
-      const lift = Math.max(liftOne, liftBoth);
-      y = lerp(y, levelTop - it.row * ROW - 36, lift);
+      // 기울면 왼쪽 접시가 올라오므로(약 22) 오른쪽보다 높이 든다 — 접시에서 떨어진 것이 보이게
+      y = lerp(y, levelTop - it.row * ROW - 56, liftOne);
       show = 1 - goneBoth;
-      glow = lift;
+      glow = liftOne;
     } else {
       dx = lerp(it.dx, i === 0 ? -23 : 23, slideL);
       if (i === 0) dx = lerp(dx, 0, slideHalf);
@@ -145,11 +146,12 @@ export default function M1BalanceSameBoth({ t }: AnimProps) {
     return { kind: it.kind, at: [lEnd[0] + dx, y] as Pt, show, glow };
   });
 
-  // 오른쪽: 맨 위 줄은 양쪽에서 3개씩 뺄 때, 가운데 줄은 둘로 나눌 때 내린다
+  // 오른쪽: 맨 위 줄은 3장에서(왼쪽과 똑같이 3개), 가운데 줄은 둘로 나눌 때 내린다. 들어 올린 추는 손에 있어 저울과 함께 움직이지 않는다
   const rightItems = RIGHT.map((it) => {
-    const lift = it.row === 2 ? liftBoth : it.row === 1 ? liftHalf : 0;
+    const lift = it.row === 2 ? liftRight : it.row === 1 ? liftHalf : 0;
     const gone = it.row === 2 ? goneBoth : it.row === 1 ? liftHalf : 0;
-    return { kind: it.kind, at: [rEnd[0] + it.dx, rowY(rEnd, it.row) - 36 * lift] as Pt, show: 1 - gone, glow: lift };
+    const y = lerp(rowY(rEnd, it.row), levelTop - it.row * ROW - 36, lift);
+    return { kind: it.kind, at: [rEnd[0] + it.dx, y] as Pt, show: 1 - gone, glow: lift };
   });
 
   const pan = (e: Pt) => (
@@ -162,8 +164,8 @@ export default function M1BalanceSameBoth({ t }: AnimProps) {
   return (
     <g>
       {/* 받침 */}
-      <polygon points={`${PIVOT[0]},${PIVOT[1]} ${PIVOT[0] - 28},${PIVOT[1] + 44} ${PIVOT[0] + 28},${PIVOT[1] + 44}`} style={{ fill: C.sunken, stroke: C.inkSoft, strokeWidth: 2 }} />
-      <rect x={PIVOT[0] - 62} y={PIVOT[1] + 44} width={124} height={8} rx={3} style={{ fill: C.sunken, stroke: C.inkSoft, strokeWidth: 2 }} />
+      <polygon points={`${PIVOT[0]},${PIVOT[1]} ${PIVOT[0] - 26},${PIVOT[1] + 36} ${PIVOT[0] + 26},${PIVOT[1] + 36}`} style={{ fill: C.sunken, stroke: C.inkSoft, strokeWidth: 2 }} />
+      <rect x={PIVOT[0] - 62} y={PIVOT[1] + 36} width={124} height={8} rx={3} style={{ fill: C.sunken, stroke: C.inkSoft, strokeWidth: 2 }} />
 
       {/* 막대와 접시 */}
       <Line from={lEnd} to={rEnd} color={C.ink} width={6} />
@@ -204,7 +206,7 @@ export default function M1BalanceSameBoth({ t }: AnimProps) {
       </Fade>
 
       <Fade show={motto}>
-        <Label x={240} y={286} size={20} color={C.inkSoft}>
+        <Label x={240} y={276} size={20} color={C.inkSoft}>
           양쪽에 똑같이 하면 균형은 그대로
         </Label>
       </Fade>

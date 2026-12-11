@@ -29,6 +29,7 @@ const lesson: Lesson = {
         prop: { item: "ruler", label: "리본 30 cm" },
       },
       {
+        scene: "home",
         actors: [
           { who: "junho", mood: "proud", pose: "cheer" },
           { who: "minseo", mood: "thinking", pose: "think" },
@@ -39,6 +40,7 @@ const lesson: Lesson = {
         ],
       },
       {
+        scene: "home",
         actors: [
           { who: "doyun", mood: "worried" },
           { who: "pago", mood: "happy", pose: "peek" },

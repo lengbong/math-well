@@ -484,7 +484,7 @@ const lesson: Lesson = {
 
   summary: {
     picture: { anim: "M1WalkDistanceGraph" },
-    line: "그래프가 올라가면 늘고, 평평하면 그대로, 내려가면 줄어요. 먼저 두 축이 무엇인지 읽어요.",
+    line: "그래프가 올라가면 양이 늘고, 평평하면 그대로, 내려가면 줄어요. 먼저 두 축이 무엇인지 읽어요.",
   },
 };
 

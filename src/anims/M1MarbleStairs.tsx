@@ -32,8 +32,8 @@ const gx = (n: number) => X0 + n * UX;
 const gy = (g: number) => Y0 - g * UY;
 
 /** 오른쪽 표: 구슬 수·무게 칸의 가운데, 줄 높이 */
-const CX = 350;
-const CY = 420;
+const CX = 338;
+const CY = 406;
 const ROWS = [92, 142, 192];
 const PAIRS: [number, number][] = [
   [2, 6],
@@ -206,10 +206,10 @@ export default function M1MarbleStairs({ t }: AnimProps) {
           </Label>
           {i > 0 && (
             <>
-              <Label x={CX - 30} y={ROWS[i]} size={20} anchor="end" color={C.gold} weight="bold">
+              <Label x={CX - 28} y={ROWS[i]} size={20} anchor="end" color={C.gold} weight="bold">
                 {`×${i + 1}`}
               </Label>
-              <Label x={CY + 34} y={ROWS[i]} size={20} anchor="start" color={C.function} weight="bold">
+              <Label x={CY + 32} y={ROWS[i]} size={20} anchor="start" color={C.function} weight="bold">
                 {`×${i + 1}`}
               </Label>
             </>
@@ -218,7 +218,7 @@ export default function M1MarbleStairs({ t }: AnimProps) {
       ))}
       {tagGlow > 0 && (
         <g opacity={tagGlow}>
-          <rect x={CX - 64} y={ROWS[2] - 16} width={CY - CX + 128} height={32} rx={8} style={{ fill: "none", stroke: C.brand, strokeWidth: 2.5 }} />
+          <rect x={CX - 61} y={ROWS[2] - 16} width={CY - CX + 126} height={32} rx={8} style={{ fill: "none", stroke: C.brand, strokeWidth: 2.5 }} />
         </g>
       )}
     </g>

@@ -29,6 +29,7 @@ const lesson: Lesson = {
         prop: { item: "paper", label: "$2x + 3 = 9$" },
       },
       {
+        scene: "classroom",
         actors: [
           { who: "junho", mood: "proud", pose: "cheer" },
           { who: "minseo", mood: "thinking", pose: "think" },
@@ -39,6 +40,7 @@ const lesson: Lesson = {
         ],
       },
       {
+        scene: "classroom",
         actors: [
           { who: "harin", mood: "thinking", pose: "think" },
           { who: "pago", mood: "happy", pose: "peek" },

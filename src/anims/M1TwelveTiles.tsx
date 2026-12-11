@@ -18,7 +18,7 @@ export const meta: AnimMeta = {
   chapters: [
     { at: T.build, caption: "넓이 12 m²인 텃밭을 1 m² 칸 12개로 나타냈어요. 가로 2 m, 세로 6 m예요." },
     { at: T.half, caption: "세로를 반으로 잘라 위 도막을 옆에 붙여요. 가로는 2배인 4 m, 세로는 $\\frac{1}{2}$배인 3 m예요." },
-    { at: T.third, caption: "처음 모양을 세 도막으로 잘라 늘어놓아요. 가로는 3배인 6 m, 세로는 $\\frac{1}{3}$배인 2 m예요." },
+    { at: T.third, caption: "처음 모양으로 되돌려 세 도막으로 잘라 늘어놓아요. 가로는 3배인 6 m, 세로는 $\\frac{1}{3}$배인 2 m예요." },
     { at: T.sum, caption: "칸 12개로 모양만 바꿨어요. 가로가 2배, 3배가 되면 세로는 $\\frac{1}{2}$배, $\\frac{1}{3}$배가 돼요." },
   ],
   still: T.end,

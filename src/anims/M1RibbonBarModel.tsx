@@ -31,8 +31,8 @@ export const meta: AnimMeta = {
 const U = 11;
 const X0 = 110;
 const xAt = (cm: number) => X0 + cm * U;
-const TOP = 66;
-const BOT = 128;
+const TOP = 71;
+const BOT = 133;
 const BH = 34;
 /** 1장에서 긴 도막이 비켜나는 거리 */
 const SPLIT = 18;
@@ -43,8 +43,8 @@ const AWAY = 26;
 
 const ES = 30;
 const EQ1 = 192;
-const EQ2 = 236;
-const FOOT = 280;
+const EQ2 = 234;
+const FOOT = 274;
 const REL = ES * 0.28;
 const W_EQ = measureTex("=", ES).width;
 const LHS1 = "\\textcolor{algebra}{x} + (\\textcolor{algebra}{x} + \\textcolor{number}{4})";

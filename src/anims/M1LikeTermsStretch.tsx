@@ -120,6 +120,14 @@ export default function M1LikeTermsStretch({ t }: AnimProps) {
         </Fade>
       ))}
 
+      {/* 지금 x의 값 — 멈춘 그림(정리 카드)만 봐도 10·14가 어디서 나왔는지 보이게 */}
+      <Fade show={at2}>
+        <MathLabel tex="x = 2" x={450} y={46} size={26} anchor="end" color={C.algebra} />
+      </Fade>
+      <Fade show={at1}>
+        <MathLabel tex="x = 1" x={450} y={46} size={26} anchor="end" color={C.algebra} />
+      </Fade>
+
       {/* 길이 견주기 */}
       <Fade show={at2}>
         <Line from={[topEnd, TOP_Y - 26]} to={[topEnd, BOT_Y + 26]} color={C.bad} width={2} dashed />
