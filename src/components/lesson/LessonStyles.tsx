@@ -4,10 +4,15 @@ const CSS = `
 @keyframes mw-sheet-up { from { transform: translateY(100%) } to { transform: translateY(0) } }
 @keyframes mw-ripple { from { transform: scale(.2); opacity: .7 } to { transform: scale(1.6); opacity: 0 } }
 @keyframes mw-rise { from { transform: translateY(8px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes mw-hop { 0%, 100% { transform: none } 30% { transform: translateY(-9px) } 52% { transform: none } 68% { transform: translateY(-3px) } 82% { transform: none } }
 .mw-fade { animation: mw-fade-in .2s ease-out both }
 .mw-sheet { animation: mw-sheet-up .28s cubic-bezier(.2,.8,.2,1) both }
 .mw-rise { animation: mw-rise .45s ease-out both }
 .mw-ripple { animation: mw-ripple 1.8s ease-out 3 both }
+/* 파고가 기뻐서 두 번 뛴다(익힘 축하) */
+.mw-hop { animation: mw-hop 1.1s ease-out .25s 2 both }
+/* 파고의 말풍선이 살짝 떠오른다(힌트·격려) */
+.mw-say { animation: mw-rise .3s ease-out both }
 /* 선생님과 함께: 칠판에 새로 꺼낸 블록, 선생님이 가리키는 블록 */
 .mw-reveal { animation: mw-rise .45s ease-out both }
 .mw-teacher-point { outline: 3px solid var(--color-gold); outline-offset: 6px; border-radius: 0.75rem }

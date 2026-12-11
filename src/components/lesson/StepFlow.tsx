@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import type { LessonStep } from "@/content/types";
 import { Blocks } from "./Blocks";
 import { sfx } from "@/lib/sound";
+import { Pago } from "@/story";
 
 /** 선생님과 함께 수업 중일 때 선생님이 어디까지 칠판에 꺼냈는지 */
 export interface TeacherBoard {
@@ -125,9 +126,14 @@ export function StepFlow({
         })}
       </ol>
       {allDone && (
-        <p className="mt-4 rounded-card bg-good-soft px-4 py-3 text-sm text-ink" role="status">
-          단계를 모두 마쳤어요. 궁금한 게 남았다면 아래 <b>왜?</b>로 파고들고, <b>도전 과제</b>로 확인해 봐요.
-        </p>
+        <div className="mt-4 flex items-center gap-3 rounded-card bg-good-soft px-4 py-3">
+          <span className="flex shrink-0" aria-hidden>
+            <Pago size={48} mood="happy" pose="cheer" />
+          </span>
+          <p className="text-sm text-ink" role="status">
+            단계를 모두 마쳤어요. 궁금한 게 남았다면 아래 <b>왜?</b>로 파고들고, <b>도전 과제</b>로 확인해 봐요.
+          </p>
+        </div>
       )}
     </div>
   );
