@@ -18,10 +18,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "말 없이 들려주는 이야기",
-    md: `민지가 일요일 아침 산책을 다녀왔어요. 집에 와서 무엇을 했는지 묻자, 말 대신 그래프 하나를 보여 줬어요.
-
-가로는 **집을 나선 뒤 흐른 시간**, 세로는 **집에서 떨어진 거리**예요.
-시간이 흐르면 그래프 위의 점이 **왼쪽에서 오른쪽으로 걸어가며 발자국(선)을 남겨요.** 이 발자국만 보고 민지가 언제 걷고, 언제 쉬고, 언제 서둘렀는지 알아낼 수 있을까요? ▶를 누르거나 시간 막대를 움직여 확인해 보세요.`,
+    comic: [
+      {
+        scene: "home",
+        narration: "일요일 아침",
+        actors: [{ who: "harin" }, { who: "kid", name: "민지", mood: "happy" }],
+        prop: { item: "graph", label: "7분 산책" },
+        lines: [
+          { who: "harin", text: "민지야, 아침 산책은 어땠어?" },
+          { who: "kid", text: "말 대신 이 그래프로 들려줄게!" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "쭉 올라갔다가 내려왔네? 언덕을 넘어갔다 온 거구나!" },
+          { who: "minseo", text: "그런데 세로축에 '집에서 떨어진 거리'라고 쓰여 있어." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "그럼 평평한 곳은 뭐야? 두 군데나 있는데." },
+          { who: "pago", text: "그래프만 보고 민지가 언제 걷고, 쉬고, 서둘렀는지 알 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "가로는 **집을 나선 뒤 흐른 시간**, 세로는 **집에서 떨어진 거리**예요. ▶를 누르거나 시간 막대를 움직여, 점이 오른쪽으로 걸어가며 남기는 발자국(선)을 따라가 보세요.",
     widget: { widget: "StoryGraphBuilder", params: { scene: "walk", segments: [1, 1, 0, 2, 0, -2, -2], lock: true } },
   },
 
@@ -75,6 +100,11 @@ const lesson: Lesson = {
           caption: "집으로 돌아오는 동안 그래프는 어느 쪽으로 기울어지나요?",
         },
         {
+          type: "anim",
+          anim: "M1WalkDistanceGraph",
+          caption: "민지가 공원에 다녀와요. 평평한 길과 그래프를 나란히 놓고, 멀어질 때·쉴 때·돌아올 때 점이 어디로 가는지 보세요.",
+        },
+        {
           type: "callout",
           tone: "idea",
           md: `시간에 따라 변하는 양의 그래프에서 점이 한 칸 오른쪽으로 갈 때
@@ -90,6 +120,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "up-flat-down.4",
           question: {
             kind: "choice",
             prompt: "산책 그래프에서 오른쪽 아래로 내려가는 부분은 무엇을 뜻할까요?",
@@ -424,6 +455,37 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [
+        { who: "junho", mood: "surprised" },
+        { who: "kid", name: "민지", mood: "happy" },
+      ],
+      lines: [
+        { who: "junho", text: "언덕이 아니었어! 올라가면 멀어지고, 내려가면 집으로 오는 거구나." },
+        { who: "kid", text: "평평한 두 곳에서는 쉬었어. 가파른 곳은 뛰었을 때고!" },
+      ],
+      prop: { item: "graph", label: "7분 산책" },
+    },
+    {
+      scene: "home",
+      actors: [
+        { who: "minseo", mood: "happy" },
+        { who: "pago", mood: "proud", pose: "point" },
+      ],
+      lines: [
+        { who: "minseo", text: "걷고, 쉬고, 뛰고, 쉬고, 뛰어서 돌아왔네. 7분 이야기가 다 보여." },
+        { who: "pago", text: "축이 무엇인지 먼저 읽으면, 그래프가 이야기를 들려줘요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M1WalkDistanceGraph" },
+    line: "그래프가 올라가면 늘고, 평평하면 그대로, 내려가면 줄어요. 먼저 두 축이 무엇인지 읽어요.",
+  },
 };
 
 export default lesson;
