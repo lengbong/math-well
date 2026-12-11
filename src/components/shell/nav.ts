@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import { ReviewNavIcon } from "@/components/review/ReviewNavIcon";
-import { FlaskIcon, HomeIcon, MapIcon, RecordIcon } from "./icons";
+import { CardsIcon, FlaskIcon, HomeIcon, MapIcon, RecordIcon } from "./icons";
 
 export interface NavItem {
   href: string;
@@ -17,8 +17,15 @@ export const NAV: NavItem[] = [
   // 아이콘에 오늘 복습할 개념 수가 붙는다
   { href: "/review", label: "복습", Icon: ReviewNavIcon, match: ["/review"] },
   { href: "/lab", label: "실험실", Icon: FlaskIcon, match: ["/lab"] },
-  { href: "/me", label: "내 기록", Icon: RecordIcon, match: ["/me"] },
+  // 도감(/cards)은 내 기록에서 들어가는 곳이라 좁은 화면에서는 내 기록을 켠다
+  { href: "/me", label: "내 기록", Icon: RecordIcon, match: ["/me", "/cards"] },
 ];
+
+/**
+ * 위쪽 내비에만, 넓은 창(lg 이상)에서만 더 보이는 메뉴. 아래 탭바는 다섯 칸이 꽉 차서 넣지 않는다 —
+ * 좁은 화면에서는 내 기록 안의 "한 장 정리 도감"으로 간다.
+ */
+export const WIDE_NAV: NavItem[] = [{ href: "/cards", label: "도감", Icon: CardsIcon, match: ["/cards"] }];
 
 export function isActive(item: NavItem, pathname: string) {
   if (item.href === "/") return pathname === "/";

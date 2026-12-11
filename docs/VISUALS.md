@@ -138,7 +138,8 @@ summary: {
 - 말풍선은 머리 위에만 놓이고, 짧은 두 말풍선만 나란히 선다. 말풍선 속 수식은 짧게(6~7글자 넘는 식은 +, = 에서 줄이 바뀔 수 있다).
 - 소품에는 색 구분이 없다 — 두 가지를 구별해야 하면 `label`로 적는다(예: "원액 2 · 물 3").
 
-**한 장 정리 카드** `@/components/cards/SummaryCard` — `{ concept, summary, collected, variant?: "full" | "mini" }`, 못 모은 카드 `LockedCard { concept }`.
+**한 장 정리 카드** `@/components/cards/SummaryCard` — `{ concept, summary, collected, variant?: "full" | "mini" }`, 못 모은 카드 `LockedCard { concept, showTitle? }`(도감은 개념 이름을 보여 준다).
+도감 `/cards`(`DexView`)는 모은 카드를 미니 카드로, 누르면 `CardDialog`(전체 카드 · ← → 로 넘기기 · Esc로 닫기)로 보여 준다. 레슨의 익힘 화면은 `/cards/#<개념 id>`로 그 카드에 바로 간다.
 
 **점검 명령**
 ```bash

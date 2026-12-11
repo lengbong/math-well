@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV, isActive } from "./nav";
+import { NAV, WIDE_NAV, isActive, type NavItem } from "./nav";
 import { ProfileSwitcher } from "@/components/profile/ProfileSwitcher";
 import { ProgressChips } from "./ProgressChips";
 import { SoundToggle } from "./SoundToggle";
@@ -19,26 +19,12 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="주 메뉴" className="hidden sm:block">
           <ul className="flex items-center gap-1">
-            {NAV.filter((n) => n.href !== "/").map((item) => {
-              const active = isActive(item, pathname);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    aria-label={item.label}
-                    title={item.label}
-                    className={`flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition-colors lg:px-3 ${
-                      active ? "bg-brand-soft text-brand-deep" : "text-ink-soft hover:bg-sunken hover:text-ink"
-                    }`}
-                  >
-                    <item.Icon className="h-4 w-4" />
-                    {/* 좁은 PC 창(640~1024px)에서는 아이콘만 */}
-                    <span className="hidden lg:inline">{item.label}</span>
-                  </Link>
-                </li>
-              );
-            })}
+            {NAV.filter((n) => n.href !== "/").map((item) => (
+              <HeaderLink key={item.href} item={item} pathname={pathname} />
+            ))}
+            {WIDE_NAV.map((item) => (
+              <HeaderLink key={item.href} item={item} pathname={pathname} wideOnly />
+            ))}
           </ul>
         </nav>
         <div className="ml-auto flex items-center gap-2">
@@ -48,5 +34,36 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
+  );
+}
+
+const ON = "bg-brand-soft text-brand-deep";
+const OFF = "text-ink-soft hover:bg-sunken hover:text-ink";
+
+/**
+ * 위쪽 내비의 한 칸. 넓은 창에만 있는 메뉴(WIDE_NAV)의 화면이면, 그 메뉴가 보이는 lg 이상에서는 그 칸이 켜지고
+ * 좁은 창에서는 그 화면을 품은 칸(내 기록)이 켜진다.
+ */
+function HeaderLink({ item, pathname, wideOnly = false }: { item: NavItem; pathname: string; wideOnly?: boolean }) {
+  const active = isActive(item, pathname);
+  const wideHere = WIDE_NAV.some((w) => isActive(w, pathname));
+  // 넓은 창에서는 넓은 메뉴가 켜지므로 품은 칸은 좁은 창에서만 켠다
+  const narrowOnly = active && !wideOnly && wideHere;
+  return (
+    <li className={wideOnly ? "hidden lg:block" : undefined}>
+      <Link
+        href={item.href}
+        aria-current={active && !narrowOnly ? "page" : undefined}
+        aria-label={item.label}
+        title={item.label}
+        className={`flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition-colors lg:px-3 ${
+          narrowOnly ? `${ON} lg:bg-transparent lg:text-ink-soft lg:hover:bg-sunken lg:hover:text-ink` : active ? ON : OFF
+        }`}
+      >
+        <item.Icon className="h-4 w-4" />
+        {/* 좁은 PC 창(640~1024px)에서는 아이콘만 */}
+        <span className="hidden lg:inline">{item.label}</span>
+      </Link>
+    </li>
   );
 }

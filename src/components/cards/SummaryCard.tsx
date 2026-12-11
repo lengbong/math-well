@@ -166,15 +166,19 @@ function MiniCard({ concept, summary, collected }: { concept: Concept; summary: 
 
 /* ───────── 아직 모으지 못한 자리 ───────── */
 
-/** 아직 모으지 못한 카드 자리: 번호와 갈래 색만, 그림 대신 물음표 */
-export function LockedCard({ concept }: { concept: Concept }) {
+/**
+ * 아직 모으지 못한 카드 자리: 번호와 갈래 색만, 그림 대신 물음표.
+ * showTitle이면(도감) 물음표 자리에 개념 이름을 적는다 — 어떤 카드가 비었는지 보고 그 레슨으로 갈 수 있게.
+ */
+export function LockedCard({ concept, showTitle = false }: { concept: Concept; showTitle?: boolean }) {
   const s = CARD_STRAND[concept.strand];
   const label = cardLabel(concept.id);
   const grade = gradeOf(concept.grade).short;
   return (
     <div data-locked-card={concept.id} className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-dashed border-line bg-surface">
       <span className="sr-only">
-        {label} · {grade} {strandOf(concept.strand).label} · 아직 모으지 않은 카드
+        {label} · {showTitle ? `${concept.title} · ` : ""}
+        {grade} {strandOf(concept.strand).label} · 아직 모으지 않은 카드
       </span>
       <div aria-hidden className={`${s.soft} p-2 opacity-60`}>
         <div className={`grid aspect-[16/10] place-items-center rounded-lg border-2 border-dashed border-current/35 ${s.mark}`}>
@@ -193,7 +197,11 @@ export function LockedCard({ concept }: { concept: Concept }) {
       </div>
       <div aria-hidden className={`h-1 ${s.line} opacity-25`} />
       <div aria-hidden className="flex flex-1 flex-col px-2.5 pt-2 pb-2">
-        <p className="flex-1 text-sm leading-snug font-semibold text-ink-faint">?</p>
+        {showTitle ? (
+          <p className="line-clamp-2 flex-1 text-sm leading-snug font-semibold text-ink-soft">{concept.title}</p>
+        ) : (
+          <p className="flex-1 text-sm leading-snug font-semibold text-ink-faint">?</p>
+        )}
         <p className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-ink-soft">
           <span className="tabular-nums">{label}</span>
           <span>{grade}</span>

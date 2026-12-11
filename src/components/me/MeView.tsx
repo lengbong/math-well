@@ -8,12 +8,13 @@ import { CONCEPTS } from "@/content/concepts";
 import { STRANDS } from "@/content/curriculum";
 import { computeBadges, longestStreak } from "@/lib/badges";
 import { levelOf, streakOf, useProgress, useProgressReady } from "@/lib/progress/store";
-import { BadgeGlyph } from "./BadgeGlyph";
 import { DataTools } from "./DataTools";
+import { DexShelf } from "./DexShelf";
 import { ProfileManager } from "@/components/profile/ProfileManager";
 import { TutorSettingsPanel } from "@/components/tutor/TutorSettings";
 import { useActiveProfile } from "@/lib/progress/profiles";
 import { Heatmap } from "./Heatmap";
+import { Medal } from "./Medal";
 import { SoundSettingsPanel } from "./SoundSettings";
 
 const card = "rounded-card border border-line bg-surface p-5";
@@ -90,6 +91,8 @@ export function MeView() {
         </div>
       </section>
 
+      <DexShelf concepts={concepts} className={card} />
+
       <div className="grid gap-4 lg:grid-cols-2">
         <section className={card} aria-labelledby="cal-h">
           <h2 id="cal-h" className="font-bold text-ink">학습 달력</h2>
@@ -141,33 +144,31 @@ export function MeView() {
             {badges.length}개 중 {earned}개 얻었어요
           </span>
         </div>
-        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
           {badges.map((b) => (
             <li
               key={b.id}
-              className={`flex gap-3 rounded-xl border p-3 ${b.earned ? "border-gold-soft bg-gold-soft/60" : "border-line bg-paper"}`}
+              className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 lg:flex-col lg:items-stretch lg:gap-2 lg:px-3 lg:pt-3 lg:pb-3.5 lg:text-center ${
+                b.earned ? "border-gold-soft bg-gold-soft/45" : "border-line bg-paper"
+              }`}
             >
-              <span
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
-                  b.earned ? "bg-gold text-white" : "border border-dashed border-line bg-surface text-ink-faint"
-                }`}
-              >
-                <BadgeGlyph icon={b.icon} className="h-5 w-5" />
-              </span>
+              <Medal icon={b.icon} earned={b.earned} progress={b.now / b.goal} className="h-16 w-[3.2rem] lg:mx-auto lg:h-20 lg:w-16" />
               <span className="min-w-0 flex-1">
                 <span className={`block text-sm font-semibold ${b.earned ? "text-ink" : "text-ink-soft"}`}>
                   {b.title}
                   <span className="sr-only">{b.earned ? " (얻음)" : " (아직)"}</span>
                 </span>
                 <span className="mt-0.5 block text-xs leading-snug text-ink-soft">{b.rule}</span>
-                {!b.earned && (
-                  <span className="mt-1.5 flex items-center gap-1.5">
-                    <span className="h-1 flex-1 overflow-hidden rounded-full bg-sunken" aria-hidden>
-                      <span className="block h-full rounded-full bg-gold" style={{ width: `${(b.now / b.goal) * 100}%` }} />
-                    </span>
-                    <span className="text-[0.65rem] text-ink-faint">
-                      {b.id === "grade-complete" ? `${b.now}%` : `${b.now}/${b.goal}`}
-                    </span>
+                {b.earned ? (
+                  <span className="mt-1.5 inline-flex items-center gap-1 text-[0.7rem] font-semibold text-[color-mix(in_oklab,var(--color-gold)_55%,var(--color-ink))]">
+                    <svg viewBox="0 0 16 16" className="size-3" aria-hidden>
+                      <path d="M3.5 8.4 6.6 11.4 12.5 4.8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    얻었어요
+                  </span>
+                ) : (
+                  <span className="mt-1.5 block text-[0.7rem] font-medium text-ink-soft tabular-nums">
+                    {b.id === "grade-complete" ? `${b.now}%` : `${b.now}/${b.goal}`}
                   </span>
                 )}
               </span>

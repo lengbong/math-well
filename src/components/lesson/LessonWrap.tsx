@@ -46,7 +46,7 @@ export function LessonWrap({
               <p>{note.text}</p>
               {note.toDex && (
                 <Link
-                  href="/cards/"
+                  href={`/cards/#${concept.id}`}
                   className="-mx-1 mt-0.5 inline-flex min-h-11 items-center gap-1 rounded-full px-1 font-semibold text-brand-deep underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-brand"
                 >
                   도감에서 보기 <span aria-hidden>→</span>

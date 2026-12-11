@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ProfileGate } from "@/components/profile/ProfileGate";
+import { LevelUpCelebration } from "@/components/shell/LevelUpCelebration";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SoundBridge } from "@/components/shell/SoundBridge";
 import { TabBar, TabBarSpacer } from "@/components/shell/TabBar";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SiteHeader />
         <SoundBridge />
+        <LevelUpCelebration />
         <div id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
           <ProfileGate>{children}</ProfileGate>
         </div>
