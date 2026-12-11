@@ -21,11 +21,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "설탕 한 통은 몇 kg일까요?",
-    md: `설탕을 통에 부었더니 $\\frac{3}{4}$ kg이 통의 $\\frac{2}{5}$를 채웠어요. 이 통을 **가득** 채우면 설탕은 몇 kg일까요?
-
-통 하나를 1이라고 하면, 구하는 것은 '$\\frac{2}{5}$만큼에 $\\frac{3}{4}$ kg이면 1만큼에는 얼마?'예요. 이것이 바로 $\\frac{3}{4} \\div \\frac{2}{5}$예요.
-
-아래 통에서 **주황 칸**이 설탕을 채운 부분이에요. 단계를 하나씩 눌러 보세요. 통분하지 않고도 답을 구할 수 있어요.`,
+    comic: [
+      {
+        scene: "kitchen",
+        narration: "쿠키 굽는 날",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "scale", count: 1, label: "설탕 $\\frac{3}{4}$ kg" },
+        lines: [{ who: "doyun", text: "설탕 $\\frac{3}{4}$ kg을 통에 부었더니 $\\frac{2}{5}$만 찼어." }],
+      },
+      {
+        scene: "kitchen",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        lines: [
+          { who: "junho", text: "통의 $\\frac{2}{5}$니까 곱하기! $\\frac{3}{4} \\times \\frac{2}{5} = \\frac{3}{10}$ kg이야." },
+          { who: "minseo", text: "가득 채운 통이 지금보다 가볍다고?" },
+        ],
+      },
+      {
+        scene: "kitchen",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "그럼 $\\frac{2}{5}$로 나눠야 하나? 분수로는 어떻게 나눠?" },
+          { who: "pago", text: "통을 가득 채우면 설탕은 몇 kg일까요?" },
+        ],
+      },
+    ],
+    md: "아래 통의 **주황 칸**이 지금 부은 설탕이에요. 단계를 하나씩 눌러 한 칸, 그다음 통 가득을 구해 보세요.",
     widget: { widget: "ReciprocalBars", params: { a: 3, b: 4, c: 2, d: 5, lock: ["a", "b", "c", "d"] } },
   },
 
@@ -55,6 +76,11 @@ const lesson: Lesson = {
             hints: ["먼저 병의 $\\frac{1}{7}$, 곧 한 칸에 든 물을 구해요: $\\frac{2}{3} \\div 4$", "한 칸의 7배가 병 가득이에요."],
             explain: "한 칸은 $\\frac{2}{3} \\div 4 = \\frac{2}{12} = \\frac{1}{6}$ L이고, 7칸이면 $\\frac{1}{6} \\times 7 = \\frac{7}{6} = 1\\frac{1}{6}$ L예요. 식으로는 $\\frac{2}{3} \\div \\frac{4}{7} = \\frac{2}{3} \\times \\frac{7}{4} = \\frac{14}{12} = \\frac{7}{6}$이에요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "E6SugarTinFlip",
+          caption: "통의 한 칸을 구하고 다섯 칸을 채우는 동안, 식의 2와 5가 어디로 가는지 보세요.",
         },
         {
           type: "callout",
@@ -426,6 +452,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "kitchen",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { anim: "E6SugarTinFlip" },
+      lines: [
+        { who: "harin", text: "한 칸이 $\\frac{3}{8}$ kg이니 다섯 칸이면 $\\frac{15}{8}$ kg이야." },
+        { who: "junho", text: "$\\frac{3}{10}$이 아니라 $1\\frac{7}{8}$ kg! 가득 채우니 더 무겁네." },
+      ],
+    },
+    {
+      scene: "kitchen",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "$\\div \\frac{2}{5}$는 $\\times \\frac{5}{2}$. 나누는 분수를 뒤집어 곱했어요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "E6SugarTinFlip" },
+    tex: "\\frac{\\blacktriangle}{\\blacksquare} \\div \\frac{\\bullet}{\\bigstar} = \\frac{\\blacktriangle}{\\blacksquare} \\times \\frac{\\bigstar}{\\bullet}",
+    line: "분수로 나누기는 나누는 수의 역수 곱하기. 나누는 수만 뒤집어요.",
+  },
 };
 
 export default lesson;
