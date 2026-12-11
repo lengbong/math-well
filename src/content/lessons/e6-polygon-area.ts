@@ -31,7 +31,7 @@ const lesson: Lesson = {
         scene: "park",
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "넓이는 두 변을 곱하잖아. $6 \\times 5 = 30$, 비스듬한 게 더 넓어!" },
+          { who: "junho", text: "넓이는 두 변을 곱하잖아. $6 \\times 5 = 30$, 비스듬한\u00a0게 더 넓어!" },
           { who: "harin", text: "직사각형은 $6 \\times 4$인데, 왜 이건 옆변을 곱해?" },
         ],
       },
@@ -41,7 +41,7 @@ const lesson: Lesson = {
         lines: [{ who: "pago", text: "두 꽃밭 중 꽃을 더 많이 심을 수 있는 곳은 어디일까요?" }],
       },
     ],
-    md: "아래는 비스듬한 꽃밭을 1 m를 1 cm로 줄여 그린 그림이에요. 위쪽 꼭짓점을 옆으로 끌어 보고 버튼을 눌러 잘라 옮기며, 넓이가 바뀌는지 짐작해 보세요.",
+    md: "아래 그림은 비스듬한 꽃밭의 1 m를 1 cm로 줄여 그린 거예요. 위쪽 꼭짓점을 옆으로 끌어 보고 버튼을 눌러 잘라 옮기며, 넓이가 바뀌는지 짐작해 보세요.",
     widget: { widget: "AreaRearranger", params: { shape: "parallelogram", base: 6, height: 4, offset: 3, showFormula: false, lock: ["base", "height"] } },
   },
 
@@ -518,7 +518,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "E6SlantedBed" },
     tex: "\\begin{gathered} (\\text{평행사변형의 넓이}) \\\\ = (\\text{밑변}) \\times (\\text{높이}) \\end{gathered}",
-    line: "비스듬해도 밑변과 높이가 같으면 넓이는 같아요. 삼각형·사다리꼴은 두 개 붙여 그 절반이에요.",
+    line: "비스듬해도 밑변과 높이가 같으면 넓이는 같아요. 삼각형·사다리꼴은 두 개 붙인 평행사변형의 절반이에요.",
   },
 };
 

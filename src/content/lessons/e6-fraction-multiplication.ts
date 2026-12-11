@@ -40,7 +40,7 @@ const lesson: Lesson = {
       {
         scene: "kitchen",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "가족이 먹는 건 한 판의 얼마일까요? $\\frac{2}{3}$보다 많을까요, 적을까요?" }],
+        lines: [{ who: "pago", text: "가족이 먹는 건 한\u00a0판의 얼마일까요? $\\frac{2}{3}$보다 많을까요, 적을까요?" }],
       },
     ],
     md: "아래 정사각형이 케이크 한 판, **주황**이 남은 $\\frac{3}{4}$이에요. ②를 눌러 주황만 다시 3층으로 잘라 2층(**보라**)을 먹으면, 보라는 한 판의 얼마쯤일까요?",
@@ -126,10 +126,10 @@ const lesson: Lesson = {
           params: { a: 2, b: 3, c: 3, d: 4, stage: 1 },
           caption: "③에서 가로 선을 판 전체로 늘리면 한 판은 몇 칸이 되나요? 보라는 몇 칸인가요? 조각 수를 바꿔 보세요.",
         },
-        { type: "anim", anim: "E6CakeCutTwice", caption: "도입의 케이크예요. 가로 선을 판 전체로 늘리면 몇 칸이 되는지 보세요." },
+        { type: "anim", anim: "E6CakeCutTwice", caption: "도입의 케이크(남은 $\\frac{3}{4}$의 $\\frac{2}{3}$)예요. 가로 선을 판 전체로 늘리면 몇 칸이 되는지 보세요." },
         {
           type: "text",
-          md: "한 판이 세로로 3조각, 가로로 4층이라 $3 \\times 4 = 12$칸이에요. 보라는 주황 2조각 안의 3층이라 $2 \\times 3 = 6$칸이에요. 그래서 먹은 것은 한 판의 $\\frac{6}{12}$이에요.",
+          md: "위젯의 케이크도 같은 방법으로 세어 봐요. 한 판이 세로로 3조각, 가로로 4층이라 $3 \\times 4 = 12$칸이에요. 보라는 주황 2조각 안의 3층이라 $2 \\times 3 = 6$칸이에요. 도입의 케이크와 자르는 순서가 반대여도 먹은 것은 똑같이 한 판의 $\\frac{6}{12}$이에요.",
         },
         { type: "math", tex: "\\frac{2}{3} \\times \\frac{3}{4} = \\frac{2 \\times 3}{3 \\times 4} = \\frac{6}{12} = \\frac{1}{2}" },
         {
@@ -400,7 +400,7 @@ const lesson: Lesson = {
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
         { who: "harin", text: "분모끼리, 분자끼리 곱한 거랑 똑같아." },
-        { who: "pago", text: "'~의'는 곱셈이에요. 남은 것의 일부라서 작아졌어요." },
+        { who: "pago", text: "'~의'는 곱셈이에요. 남은\u00a0것의 일부라서 작아졌어요." },
       ],
     },
   ],

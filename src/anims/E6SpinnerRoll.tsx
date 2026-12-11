@@ -220,7 +220,7 @@ export default function E6SpinnerRoll({ t }: AnimProps) {
         <MathLabel x={(xAt(1 / 4) + X1) / 2} y={BRACE_Y - 18} valign="bottom" size={20} tex="\textcolor{geometry}{\text{쉬기} \; \frac{3}{4}}" />
       </Appear>
       <Fade show={law}>
-        <MathLabel x={240} y={40} size={24} tex="\textcolor{function}{1\text{칸}} \div 4\text{칸} = \textcolor{function}{\frac{1}{4}}" />
+        <MathLabel x={240} y={40} size={24} tex="4\text{칸 중 } \textcolor{function}{1\text{칸}} = \textcolor{function}{\frac{1}{4}}" />
       </Fade>
     </g>
   );

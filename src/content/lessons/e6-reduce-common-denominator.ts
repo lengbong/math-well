@@ -4,6 +4,7 @@
  * 약분·통분 = 칠한 양은 그대로 두고 막대를 다시 자르기. 칠한 경계가 조각 가운데를 지나면 빨간 점선 조각.
  * 위젯: FractionRefiner(칠한 양은 그대로, 조각 수만 바꾸기)
  * 움직이는 그림: E6CommonCuts(도입의 두 초콜릿을 조각마다 똑같이 잘라 12조각으로 맞추기 — 통분)
+ * 만화 소품: E6TwoChocolates(글자 없는 정지 그림 — 만화 칸 안에서는 작게 보여서 E6CommonCuts의 이름표가 읽히지 않는다)
  * 도입의 두 아이(하린 2/3, 도윤 3/4)는 만화·위젯·그림이 같은 수를 쓴다.
  */
 import type { Lesson } from "@/content/types";
@@ -22,7 +23,7 @@ const lesson: Lesson = {
         scene: "home",
         narration: "똑같은 막대 초콜릿 두 개",
         actors: [{ who: "harin", mood: "happy" }, { who: "doyun", mood: "happy" }],
-        prop: { anim: "E6CommonCuts", t: 0 },
+        prop: { anim: "E6TwoChocolates" },
         lines: [
           { who: "harin", text: "나는 3조각으로 잘라서 2조각 먹었어." },
           { who: "doyun", text: "난 4조각으로 잘라서 3조각 먹었지!" },
@@ -450,7 +451,7 @@ const lesson: Lesson = {
       actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
         { who: "minseo", text: "3과 4의 공배수 12로 조각 수를 맞췄어." },
-        { who: "pago", text: "조각 크기를 같게 맞추는 것, 그게 통분이에요." },
+        { who: "pago", text: "조각 크기를 같게 맞추는\u00a0것, 그게 통분이에요." },
       ],
     },
   ],
@@ -458,7 +459,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "E6CommonCuts" },
     tex: "\\frac{2}{3} = \\frac{8}{12} < \\frac{9}{12} = \\frac{3}{4}",
-    line: "분모와 분자에 같은 수를 곱해도 크기는 같아요. 통분하면 바로 견줄 수 있어요.",
+    line: "분모와 분자에 0이 아닌 같은 수를 곱해도 크기는 같아요. 통분하면 바로 견줄 수 있어요.",
   },
 };
 

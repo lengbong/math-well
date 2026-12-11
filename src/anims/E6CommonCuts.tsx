@@ -2,7 +2,8 @@
  * 초6 기초 다지기 약분과 통분 — 통분은 두 막대를 같은 크기 조각으로 다시 자르는 일이다(common-denominator).
  * 도입의 초콜릿: 하린이는 3조각 중 2조각(주황), 도윤이는 4조각 중 3조각(파랑)을 먹었다. 칠한 부분 = 먹은 만큼.
  * 하린이 막대의 조각을 하나하나 4개로, 도윤이 막대의 조각을 하나하나 3개로 자르면 둘 다 12조각이 되고
- * 자른 선이 위아래로 딱 맞는다(초록 점선). 칠한 조각 8과 9를 견주면 도윤이가 한 조각(금색) 더 먹었다.
+ * 자른 선이 위아래로 딱 맞는다(초록 점선). 칠한 조각 8과 9를 견주면 도윤이가 한 조각 더 먹었다(그 조각을 검은 테두리로 —
+ * 금색은 하린이의 주황과 같은 색이라 도윤이 막대에 칠하면 하린이 조각처럼 보인다).
  * 마지막 장면: 위는 4조각씩 3묶음, 아래는 3조각씩 4묶음 — 12는 3과 4의 공배수다.
  * 길이는 실제 비율이다: 막대 264 = 12 × 22, 처음 조각 88(3조각)·66(4조각). 칠한 길이 176 = 264 × 2/3, 198 = 264 × 3/4.
  * 처음 자른 선은 굵게, 새로 자른 선은 가늘게 그려 묶음이 보이게 한다.
@@ -124,10 +125,10 @@ export default function E6CommonCuts({ t }: AnimProps) {
           );
         })}
 
-      {/* 한 조각 차이: 아래는 칠했고 위는 비었다 */}
+      {/* 한 조각 차이: 아래는 칠했고(파랑 그대로) 위는 비었다 — 테두리만 둘러 가리킨다 */}
       <Fade show={extra}>
-        <rect x={EXTRA_X} y={TOP.y + 2} width={SLICE} height={BH - 4} strokeDasharray="4 3" style={{ fill: "none", stroke: C.gold, strokeWidth: 2.5 }} />
-        <rect x={EXTRA_X} y={BOT.y + 1.5} width={SLICE} height={BH - 3} style={{ fill: C.gold, stroke: C.gold, strokeWidth: 3 }} />
+        <rect x={EXTRA_X + 1} y={TOP.y + 2} width={SLICE - 2} height={BH - 4} strokeDasharray="4 3" style={{ fill: "none", stroke: C.ink, strokeWidth: 2.5 }} />
+        <rect x={EXTRA_X + 1.5} y={BOT.y + 1.5} width={SLICE - 3} height={BH - 3} style={{ fill: "none", stroke: C.ink, strokeWidth: 3 }} />
       </Fade>
 
       {/* 위는 4조각씩 3묶음, 아래는 3조각씩 4묶음 */}

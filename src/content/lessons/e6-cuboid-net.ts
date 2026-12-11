@@ -545,7 +545,7 @@ const lesson: Lesson = {
 
   summary: {
     picture: { anim: "E6BoxCutUnfold" },
-    line: "직육면체는 면 6개, 모서리 12개, 꼭짓점 8개. 모서리 7개를 잘라 펼치면 전개도예요.",
+    line: "직육면체는 면 6개, 모서리 12개, 꼭짓점 8개예요. 모서리 7개를 잘라 펼치면 전개도가 돼요.",
   },
 };
 

@@ -43,7 +43,7 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "사람 수가 다른 두 모둠, 누가 더 많이 읽었다고 해야 할까요?" }],
+        lines: [{ who: "pago", text: "사람 수가 다른 두\u00a0모둠, 누가 더 많이 읽었다고 해야 할까요?" }],
       },
     ],
     md: "먼저 민서네 모둠의 막대를 만져 보세요. 높은 막대의 칸을 낮은 막대로 옮겨서 **모두 같은 높이**로 만들 수 있을까요?",
@@ -450,7 +450,7 @@ const lesson: Lesson = {
       scene: "classroom",
       actors: [{ who: "junho", mood: "surprised" }, { who: "kid", name: "태오", mood: "worried" }],
       lines: [
-        { who: "junho", text: "고르게 나누면 민서네는 한 사람당 6권, 태오네는 5권이네!" },
+        { who: "junho", text: "고르게 나누면 민서네는 한\u00a0사람당 6권, 태오네는 5권이네!" },
         { who: "kid", text: "합계는 우리가 많은데, 한 사람당은 1권 적구나." },
       ],
     },
@@ -459,7 +459,7 @@ const lesson: Lesson = {
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
         { who: "harin", text: "사람 수가 다르니까 합계로 견주면 안 됐던 거야." },
-        { who: "pago", text: "평균은 한 사람당 몇 권꼴인지 알려 줘요." },
+        { who: "pago", text: "평균은 한\u00a0사람당 몇\u00a0권꼴인지 알려 줘요." },
       ],
     },
   ],

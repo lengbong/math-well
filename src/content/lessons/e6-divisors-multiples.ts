@@ -24,7 +24,7 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "happy" }],
         prop: { item: "box", label: "사탕 12개" },
         lines: [
-          { who: "doyun", text: "사탕 12개, 하나도 안 남게 똑같이 나눠 먹자!" },
+          { who: "doyun", text: "사탕 12개, 하나도 안\u00a0남게 똑같이 나눠 먹자!" },
           { who: "harin", text: "2명이면 6개씩, 3명이면 4개씩이네." },
         ],
       },
@@ -32,14 +32,14 @@ const lesson: Lesson = {
         scene: "classroom",
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "12는 짝수니까 짝수 명이면 다 돼. 8명도!" },
-          { who: "minseo", text: "8명이면 몇 개씩 받는데?" },
+          { who: "junho", text: "12는 짝수니까 짝수\u00a0명이면 다 돼. 8명도!" },
+          { who: "minseo", text: "8명이면 몇\u00a0개씩 받는데?" },
         ],
       },
       {
         scene: "classroom",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "남김없이 나눌 수 있는 사람 수는 모두 몇 가지일까요?" }],
+        lines: [{ who: "pago", text: "남김없이 나눌 수 있는 사람\u00a0수는 모두 몇 가지일까요?" }],
       },
     ],
     md: "아래는 준호 말대로 8명에게 나눈 모습이에요. 한 줄이 한 명이 받은 **주황 사탕**, 오른쪽 **빨간 사탕**은 남은 사탕이에요. 사람 수를 바꿔 보며 먼저 짐작해 보세요.",
@@ -469,7 +469,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "E6DivisorPairs" },
     tex: "3 \\times 8 = 24",
-    line: "3과 8은 24의 약수, 24는 3과 8의 배수예요. 약수는 늘 짝으로 나와요.",
+    line: "3과 8은 24의 약수, 24는 3과 8의 배수예요. 약수는 짝을 지어 나와요.",
   },
 };
 

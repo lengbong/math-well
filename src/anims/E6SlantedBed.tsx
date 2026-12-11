@@ -18,11 +18,11 @@ export const meta: AnimMeta = {
   strand: "geometry",
   duration: T.end,
   chapters: [
-    { at: T.start, caption: "직사각형 꽃밭이에요. 1 m² 칸이 한 줄에 6칸씩 4줄, 모두 24칸이에요." },
+    { at: T.start, caption: "직사각형 꽃밭이에요. 1\u00a0m² 칸이 한 줄에 6칸씩 4줄, 모두 24칸이에요." },
     { at: T.slide, caption: "줄마다 옆으로 밀어요. 위로 갈수록 더 많이 밀어도 한 줄은 그대로 6칸이에요." },
     { at: T.thin, caption: "줄을 반으로, 또 반으로 나눠 밀면 계단이 사라지고 평행사변형 꽃밭이 돼요." },
-    { at: T.measure, caption: "어느 높이에서 가로로 재도 6 m, 높이는 4 m예요. 옆변 5 m는 넓이에 쓰지 않아요." },
-    { at: T.more, caption: "더 비스듬히 밀어도 가로 6 m, 높이 4 m는 그대로예요. 넓이는 늘 24 m²예요." },
+    { at: T.measure, caption: "어느 높이에서 가로로 재도 6\u00a0m, 높이는 4\u00a0m예요. 옆변 5\u00a0m는 넓이에 쓰지 않아요." },
+    { at: T.more, caption: "더 비스듬히 밀어도 가로 6\u00a0m, 높이 4\u00a0m는 그대로예요. 넓이는 늘 24\u00a0m²예요." },
   ],
   still: T.more - 0.05,
 };
