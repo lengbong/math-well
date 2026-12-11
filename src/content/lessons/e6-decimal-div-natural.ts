@@ -15,12 +15,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "리본 2.4 m를 세 사람이",
-    md: `하린이네 모둠 세 사람이 리본 **2.4 m**를 똑같이 나누어 가지려고 해요.
-
-그런데 2 m를 3명에게 나누는 것부터 막혀요. 1 m짜리를 한 사람에 하나씩 줄 수도 없잖아요.
-그렇다고 포기할 필요는 없어요. **1 m를 더 작은 조각으로 쪼개면** 되니까요.
-
-아래 판에서 **주황 큰 정사각형**이 1 m, **파란 막대**가 0.1 m예요. '똑같이 나눠 주기'와 '남은 것 쪼개기'를 눌러 한 사람이 몇 m를 받는지 먼저 알아보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "만들기 시간",
+        actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "neutral" }],
+        prop: { anim: "E6RibbonTenths", t: 0 },
+        lines: [{ who: "harin", text: "모둠 리본 2.4 m, 셋이 똑같이 나눠 갖자!" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        lines: [
+          { who: "junho", text: "$24 \\div 3 = 8$이니까 한 사람에 8 m씩!" },
+          { who: "minseo", text: "2.4 m를 나눴는데 한 사람이 8 m를 갖는다고?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "그 8은 대체 무엇이 8개라는 거야?" },
+          { who: "pago", text: "한 사람은 리본을 몇 m 받게 될까요?" },
+        ],
+      },
+    ],
+    md: "아래 판에서 **주황 큰 정사각형**이 1 m, **파란 막대**가 0.1 m예요. '똑같이 나눠 주기'와 '남은 것 쪼개기'를 눌러 보세요.",
     widget: { widget: "DecimalShareBoard", params: { dividend: 2.4, divisor: 3, unit: "m", lock: ["dividend", "divisor"] } },
   },
 
@@ -77,12 +97,18 @@ const lesson: Lesson = {
           caption: "쪼갠 뒤에는 0.1이 모두 몇 개가 되나요?",
         },
         {
+          type: "anim",
+          anim: "E6RibbonTenths",
+          caption: "리본을 0.1 m 조각으로 잘라 나누어 주어요. 한 사람이 받은 8은 무엇이 8개일까요?",
+        },
+        {
           type: "text",
           md: `주황 1 하나를 쪼개면 파란 0.1 막대 10개가 돼요. 2개를 쪼개면 20개, 원래 있던 4개와 합해 **파란 막대 24개**예요. 3명에게 8개씩 주면 한 사람은 **0.8 m**예요.
 주황 1은 하나도 못 받았으니 일의 자리에 0을 쓰고 $0.8$이라고 써요.`,
         },
         {
           type: "check",
+          key: "break-down.3",
           question: {
             kind: "numeric",
             prompt: "$1.35 \\div 5$의 몫을 구해 보세요.",
@@ -425,6 +451,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { anim: "E6RibbonTenths" },
+      lines: [
+        { who: "harin", text: "0.1 m 조각 24개를 8개씩, 한 사람에 0.8 m야." },
+        { who: "junho", text: "8 m가 아니라 0.1 m가 8개였구나!" },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "모자라면 한 자리 아래 단위로 쪼개서 계속 나눠요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "E6RibbonTenths" },
+    tex: "24 \\div 3 = 8 \\;\\Longrightarrow\\; 2.4 \\div 3 = 0.8",
+    line: "소수는 0.1이 몇 개인지로 나누고, 모자라면 한 자리 아래로 쪼개요.",
+  },
 };
 
 export default lesson;
