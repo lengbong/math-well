@@ -190,6 +190,11 @@ const lesson: Lesson = {
           },
         },
         {
+          type: "anim",
+          anim: "E6RatioSameTaste",
+          caption: "같은 수를 곱한 짝과 더한 짝, 색을 견주어 보세요.",
+        },
+        {
           type: "callout",
           tone: "idea",
           md: "비의 두 수에 0이 아닌 **같은 수를 곱하거나** **같은 수로 나누어도** 비율은 같아요. 이 성질은 다음 개념인 비례식에서 다시 만나요.",
@@ -510,6 +515,11 @@ const lesson: Lesson = {
       lines: [{ who: "pago", text: "맛을 정하는 건 '얼마나 더'가 아니라 **몇 배**인지예요." }],
     },
   ],
+  summary: {
+    picture: { anim: "E6RatioSameTaste" },
+    tex: "(\\text{비율}) = \\frac{(\\text{비교하는 양})}{(\\text{기준량})}",
+    line: "맛(진하기)을 정하는 건 '얼마나 더'가 아니라 '몇 배'예요.",
+  },
 };
 
 export default lesson;

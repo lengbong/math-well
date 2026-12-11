@@ -70,6 +70,11 @@ const lesson: Lesson = {
           },
         },
         {
+          type: "anim",
+          anim: "M2PythagoreanSquares",
+          caption: "작은 두 정사각형이 큰 정사각형을 꼭 채우는지 보세요.",
+        },
+        {
           type: "callout",
           tone: "idea",
           title: "피타고라스 정리",
@@ -444,6 +449,11 @@ const lesson: Lesson = {
       lines: [{ who: "pago", text: "세 변이 $a^2 + b^2 = c^2$을 만족하면 직각삼각형이에요." }],
     },
   ],
+  summary: {
+    picture: { anim: "M2PythagoreanSquares" },
+    tex: "a^2 + b^2 = c^2",
+    line: "직각을 낀 두 변 위 정사각형의 넓이를 합하면 빗변 위 정사각형의 넓이예요.",
+  },
 };
 
 export default lesson;

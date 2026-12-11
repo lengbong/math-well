@@ -95,6 +95,11 @@ const lesson: Lesson = {
           caption: "두 바퀴째를 돌려 보세요. 그래프의 둘째 마디는 첫째 마디와 어떻게 다른가요?",
         },
         {
+          type: "anim",
+          anim: "H2TrigWheel",
+          caption: "관람차가 두 바퀴 도는 동안 그래프가 어떻게 되풀이되는지 보세요.",
+        },
+        {
           type: "text",
           md: `한 바퀴($2\\pi$)를 돌면 칸은 처음 자리로 돌아와요. 그래서 그 뒤의 높이는 처음과 똑같이 되풀이돼요. 식으로 쓰면 $\\sin(x + 2\\pi) = \\sin x$예요.
 
@@ -102,6 +107,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "period.2",
           question: {
             kind: "choice",
             prompt: "$\\sin\\frac{13}{6}\\pi$의 값은 무엇일까요?",
@@ -459,6 +465,11 @@ $b$를 바꿔도 초록 점선(최댓값·최솟값)은 그대로예요. $b$는 
       lines: [{ who: "pago", text: "높이는 $-1$과 $1$ 사이를 오가고, 주기는 $2\\pi$예요." }],
     },
   ],
+  summary: {
+    picture: { anim: "H2TrigWheel" },
+    tex: "\\sin(x + 2\\pi) = \\sin x",
+    line: "사인 곡선은 $-1$과 $1$ 사이를 오가며 $2\\pi$마다 같은 모양을 되풀이해요.",
+  },
 };
 
 export default lesson;
