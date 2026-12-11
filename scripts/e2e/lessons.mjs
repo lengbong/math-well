@@ -1,7 +1,7 @@
 // 모든 레슨 자동 점검: `npm run e2e` (먼저 `NEXT_PUBLIC_BASE_PATH=/math-well npm run build`)
 //
 // out/ 을 /math-well/ 아래에 띄우고 레슨마다
-//   (a) 단계를 끝까지 넘기고(단계 안의 "더 알아보기"도 펼침)
+//   (a) 단계를 끝까지 넘기고(단계 안의 "더 알아보기"도 펼치고, 움직이는 그림은 [다음 장면]으로 끝까지 넘김)
 //   (b) 왜? 나무를 모두 펼치고
 //   (c) 도전 과제를 하나씩 모두 연다.
 // 매 순간 콘솔 오류·페이지 오류·KaTeX 오류·렌더링 안 된 $·가로 넘침·없는 위젯을 잡는다.
@@ -42,7 +42,7 @@ for (const id of ids) {
       problems.push(`[${where}] ${p}`);
     }
   };
-  const counts = { steps: 0, whys: 0, challenges: 0, reveals: 0 };
+  const counts = { steps: 0, whys: 0, challenges: 0, reveals: 0, scenes: 0 };
   try {
     await page.goto(`${origin}${BASE}/concept/${id}/`, { waitUntil: "load" });
     await page.waitForSelector("#steps-title", { timeout: 20000 });
@@ -65,6 +65,21 @@ for (const id of ids) {
         counts.reveals++;
         await settle(page);
       }
+      // 단계 안의 움직이는 그림: [다음 장면]이 꺼질 때까지 눌러 장면(자막)을 모두 넘겨 본다
+      const players = card.locator("[data-anim-player]");
+      const playerCount = await players.count();
+      for (let p = 0; p < playerCount; p++) {
+        const nextScene = players.nth(p).getByRole("button", { name: "다음 장면", exact: true });
+        if (!(await nextScene.count())) continue; // 정지 그림·없는 그림
+        for (let k = 0; k < 12; k++) {
+          if ((await nextScene.getAttribute("aria-disabled")) === "true") break;
+          await nextScene.click();
+          counts.scenes++;
+          await page.waitForTimeout(60);
+        }
+        if ((await nextScene.getAttribute("aria-disabled")) !== "true") problems.push(`[단계 ${guard + 1} ${title}] 그림의 마지막 장면까지 가지 못함`);
+      }
+      if (playerCount) await settle(page);
       note(`단계 ${guard + 1} ${title}`, await inspect(page));
       if (shotsDir) await card.screenshot({ path: join(shotsDir, `${id}-${width}-s${guard + 1}.png`) });
       await next.first().click();
@@ -106,7 +121,9 @@ for (const id of ids) {
   const uniq = [...new Set(problems)];
   report.push({ id, problems: uniq, counts });
   const mark = uniq.length ? "✗" : "✓";
-  console.log(`${mark} ${id}  단계 ${counts.steps} · 왜? ${counts.whys} · 도전 ${counts.challenges}${counts.reveals ? ` · 펼침 ${counts.reveals}` : ""}`);
+  console.log(
+    `${mark} ${id}  단계 ${counts.steps} · 왜? ${counts.whys} · 도전 ${counts.challenges}${counts.reveals ? ` · 펼침 ${counts.reveals}` : ""}${counts.scenes ? ` · 그림 장면 ${counts.scenes}` : ""}`,
+  );
   for (const p of uniq) console.log(`    ${p}`);
   await page.close();
 }
