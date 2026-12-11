@@ -16,9 +16,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "계산기가 '오류'라고 하는 자리",
-    md: `$f(x) = \\frac{x^2 - 1}{x - 1}$에 $x = 1$을 넣으면 분모가 0이 되어 계산기는 '오류'를 띄워요. 그래프에도 그 자리에 **구멍**(빈 동그라미)이 뚫려 있어요.
-
-그런데 1 바로 옆의 수, 0.999나 1.001을 넣으면 값이 잘 나와요. 그 값들은 어디로 모일까요? '다가가기'를 오른쪽으로 옮겨 두 점을 구멍 쪽으로 보내 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "$f(x) = \\frac{x^2 - 1}{x - 1}$의 값 구하기",
+        actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "neutral" }],
+        prop: { item: "calculator", label: "$x = 1$ → 오류" },
+        lines: [
+          { who: "minseo", text: "$x = 1$을 넣었더니 계산기가 '오류'래." },
+          { who: "doyun", text: "분모가 $1 - 1 = 0$이 돼서 그래." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "$\\frac{0}{0}$은 같은 수끼리 나눈 거니까 $1$이지!" },
+          { who: "harin", text: "그럼 $1$ 바로 옆의 수를 넣어 보면 어때?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "$0.999$는 $1.999$, $1.001$은 $2.001$이 나와." },
+          { who: "pago", text: "$1$에 한없이 다가가면, 값은 어디로 모일까요?" },
+        ],
+      },
+    ],
+    md: "그래프의 구멍(빈 동그라미)이 $x = 1$이에요. '다가가기'를 오른쪽으로 옮겨 두 점을 구멍 쪽으로 보내 보세요.",
     widget: { widget: "H2LimitApproach", params: { fn: "hole", showLimit: false } },
   },
 
@@ -38,6 +64,11 @@ const lesson: Lesson = {
           md: "초록 점은 1보다 작은 쪽(0.9, 0.99, 0.999)에서, 보라 점은 1보다 큰 쪽(1.1, 1.01, 1.001)에서 다가가요. 높이는 1.9, 1.99, 1.999와 2.1, 2.01, 2.001로 **둘 다 2에 한없이 가까워져요.**\n\n확대해서 보아도 똑같아요. 아무리 크게 확대해도 두 점은 주황 점선 $y = 2$를 향해 가요. 정작 $x = 1$에서는 값이 없는데도요.",
         },
         {
+          type: "anim",
+          anim: "H2LimitNumberLines",
+          caption: "넣는 수와 나오는 값을 두 수직선에 놓고, 10배씩 확대하며 화살표 끝을 보세요.",
+        },
+        {
           type: "callout",
           tone: "idea",
           title: "함수의 극한",
@@ -46,6 +77,7 @@ const lesson: Lesson = {
         { type: "math", tex: "\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1} = 2" },
         {
           type: "check",
+          key: "hole.4",
           question: {
             kind: "numeric",
             prompt: "$f(x) = \\frac{x^2 - 4}{x - 2}$에서 $f(1.99)$의 값은 얼마일까요? (계산기를 써도 좋아요)",
@@ -392,6 +424,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "$1$이 아니라 $2$로 모이네! $x = 1$에선 값이 없는데도." },
+        { who: "minseo", text: "아무리 확대해도 똑같이 $2$를 향해 가." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "다가갈 때 모이는 값 $2$, 그게 극한값이에요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2LimitNumberLines" },
+    tex: "\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1} = 2",
+    line: "$x$가 $a$에 한없이 다가갈 때 $f(x)$가 모이는 값이 극한값이에요. $x = a$의 값과는 상관없어요.",
+  },
 };
 
 export default lesson;
