@@ -19,11 +19,29 @@ const lesson: Lesson = {
 
   hook: {
     title: "주스를 작은 컵에 나누어 담으면",
-    md: `주스가 $\\frac{3}{4}$ L 있어요. 이것을 $\\frac{1}{8}$ L짜리 작은 컵에 가득가득 나누어 담으면 **몇 컵**이 될까요?
-
-이번 나눗셈은 '몇 명이 나누나'가 아니라 **'몇 번 들어가나'**를 묻고 있어요. $\\frac{3}{4} \\div \\frac{1}{8}$의 몫은 $\\frac{3}{4}$보다 클까요, 작을까요?
-
-아래 **주황 막대**가 주스, 위의 **파란 칸** 하나가 컵 하나예요. 덜어 낸 횟수를 하나씩 늘려 보세요.`,
+    comic: [
+      {
+        scene: "kitchen",
+        narration: "소풍 가기 전 부엌",
+        actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "bottle", count: 1, label: "$\\frac{3}{4}$ L" },
+        lines: [{ who: "harin", text: "주스 $\\frac{3}{4}$ L를 $\\frac{1}{8}$ L짜리 작은 컵에 가득가득 담자." }],
+      },
+      {
+        scene: "kitchen",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "나누면 작아지지! 몫은 $\\frac{3}{4}$보다 작을 거야." },
+          { who: "minseo", text: "이번엔 컵 수를 세는 건데?" },
+        ],
+      },
+      {
+        scene: "kitchen",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "$\\frac{1}{8}$ L 컵으로 몇 번 덜어 낼 수 있을까요?" }],
+      },
+    ],
+    md: "아래 **주황 막대**가 주스, 위의 **파란 칸** 하나가 컵 하나예요. 덜어 낸 횟수를 하나씩 늘려 보세요.",
     widget: { widget: "FractionMeasurer", params: { a: 3, b: 4, c: 1, d: 8, name: "주스", lock: ["a", "b", "c", "d"] } },
   },
 
@@ -120,6 +138,11 @@ const lesson: Lesson = {
             hints: ["6과 9의 최소공배수로 통분해요.", "$\\frac{15}{18} \\div \\frac{4}{18}$이에요."],
             explain: "18로 통분하면 $\\frac{15}{18} \\div \\frac{4}{18} = 15 \\div 4 = \\frac{15}{4} = 3\\frac{3}{4}$이에요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "E6JuicePourCups",
+          caption: "주스 통의 눈금을 잘게 나눈 뒤 한 컵씩 따르며 몇 컵이 되는지 세어 보세요.",
         },
         {
           type: "callout",
@@ -397,6 +420,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "kitchen",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "cup", count: 6, label: "6컵" },
+      lines: [
+        { who: "harin", text: "$\\frac{3}{4} = \\frac{6}{8}$이라 $\\frac{1}{8}$ L씩 6번, 6컵이야!" },
+        { who: "junho", text: "몫이 $\\frac{3}{4}$보다 훨씬 크잖아!" },
+      ],
+    },
+    {
+      scene: "kitchen",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "작은 컵일수록 더 많이 덜어 내요. 통분하면 분자끼리 나누면 돼요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "E6JuicePourCups" },
+    tex: "\\frac{\\blacktriangle}{\\blacksquare} \\div \\frac{\\bullet}{\\blacksquare} = \\blacktriangle \\div \\bullet",
+    line: "(분수)÷(분수)는 몇 번 들어가는지 세는 것. 통분해서 분자끼리 나눠요.",
+  },
 };
 
 export default lesson;
