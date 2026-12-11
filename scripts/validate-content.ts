@@ -12,7 +12,12 @@ import { lessonIds, lostIds, readBaseline } from "./keys-baseline";
 import { checkLessonVisuals, loadAnims } from "./validate-visuals";
 
 // --strict: 모든 레슨에 도입 만화·마무리 컷·움직이는 그림·한 장 정리가 있어야 한다
-const STRICT = process.argv.includes("--strict");
+// --strict=e6-ratio,m2-*: 적은 레슨만 엄격하게(작가가 맡은 묶음만 확인할 때). *는 앞부분이 같은 모든 id.
+const strictArg = process.argv.find((a) => a === "--strict" || a.startsWith("--strict="));
+const strictPatterns = strictArg?.startsWith("--strict=") ? strictArg.slice("--strict=".length).split(",").filter(Boolean) : null;
+const STRICT = Boolean(strictArg);
+const isStrict = (id: string) =>
+  STRICT && (!strictPatterns || strictPatterns.some((p) => (p.endsWith("*") ? id.startsWith(p.slice(0, -1)) : id === p)));
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
@@ -137,7 +142,7 @@ async function main() {
       if (q.question.kind === "numeric") checkNumericTypable(`${id}/${q.key}`, q.question);
     }
     checkFractionJosa(id, JSON.stringify(lesson));
-    checkLessonVisuals(id, lesson, err, STRICT);
+    checkLessonVisuals(id, lesson, err, isStrict(id));
     // 아이들 기록이 붙은 id(단계·왜?·문제 키)가 사라지면 기록이 끊긴다 — 블록을 넣었으면 확인 문제에 key로 옛 자리를
     if (baseline[id]) for (const lost of lostIds(baseline[id], lessonIds(lesson))) err(`${id}: 기록이 붙은 ${lost}이(가) 사라짐(docs/VISUALS.md "기록 키")`);
   }
@@ -153,7 +158,7 @@ async function main() {
     for (const m of checkTeacherScript((await loadLesson()).default, script)) err(`선생님 대본 ${id}: ${m}`);
   }
   console.log(
-    `개념 ${CONCEPTS.length}개, 레슨 ${Object.keys(lessonLoaders).length}개, 위젯 ${widgetNames.size}개, 움직이는 그림 ${anims.size}개, 선생님 대본 ${Object.keys(teacherLoaders).length}개${STRICT ? " (엄격)" : ""}`,
+    `개념 ${CONCEPTS.length}개, 레슨 ${Object.keys(lessonLoaders).length}개, 위젯 ${widgetNames.size}개, 움직이는 그림 ${anims.size}개, 선생님 대본 ${Object.keys(teacherLoaders).length}개${STRICT ? (strictPatterns ? ` (엄격: ${strictPatterns.join(",")})` : " (엄격)") : ""}`,
   );
   if (errors.length) {
     console.error(errors.map((e) => "✗ " + e).join("\n"));
