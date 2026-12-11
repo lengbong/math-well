@@ -16,9 +16,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "언제 8마리가 될까?",
-    md: `세균 한 마리가 1시간마다 2배로 늘어요. **몇 시간 뒤에 8마리가 될까요?** 식으로 쓰면 $2^x = 8$이에요.
-
-아래 파란 곡선은 $y = 2^x$, 주황 가로선은 $y = 8$이에요. 둘이 만나는 초록 점의 $x$좌표가 답이에요. 그러면 "8마리**보다 많아지는** 것은 언제부터일까요?"`,
+    comic: [
+      {
+        scene: "lab",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "clock", label: "1시간마다 2배" },
+        lines: [
+          { who: "doyun", text: "세균 한 마리가 1시간마다 2배로 늘어나." },
+          { who: "minseo", text: "그럼 몇 시간 뒤에 8마리가 될까?" },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "식은 $2^{x} = 8$, 그러니까 $8 \\div 2 = 4$시간이지!" },
+          { who: "harin", text: "4시간이면 $2^{4} = 16$마리인데?" },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "8마리가 되는 때, 그리고 8마리보다 많아지는 때는 언제일까요?" }],
+      },
+    ],
+    md: `아래 파란 곡선은 $y = 2^x$, 주황 가로선은 $y = 8$이에요. 둘이 만나는 초록 점과, 곡선이 가로선보다 위인 곳을 찾아보세요.`,
     widget: { widget: "H2ExpFnCrossing", params: { a: 2, k: 8, view: [-2, 5, -1, 12] } },
   },
 
@@ -98,6 +120,11 @@ const lesson: Lesson = {
           caption: "초록 띠는 곡선이 가로선보다 위에 있는 x예요. 밑을 2에서 1/2로 바꾸면 띠는 어느 쪽으로 가나요?",
         },
         {
+          type: "anim",
+          anim: "H2ExpIneqFlip",
+          caption: "곡선 $y = 2^{x}$를 $y$축 거울에 뒤집으면 $y = \\left(\\frac{1}{2}\\right)^{x}$예요. 가로선보다 위인 곳은 어디로 갈까요?",
+        },
+        {
           type: "text",
           md: "$2^x > 4$는 '파란 곡선이 높이 4보다 위'인 $x$를 찾는 문제예요. 오르막이라 만나는 점 $x = 2$보다 **오른쪽**, 곧 $x > 2$예요. 식으로는 $2^x > 2^2$에서 지수를 비교해 $x > 2$예요.\n\n$\\left(\\frac{1}{2}\\right)^x > 4$는 내리막 곡선이라 위에 있는 곳이 만나는 점 $x = -2$보다 **왼쪽**이에요. 그래서 $x < -2$, 부등호 방향이 뒤집혀요.",
         },
@@ -109,6 +136,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "exp-inequality.3",
           question: {
             kind: "choice",
             prompt: "부등식 $\\left(\\frac{1}{3}\\right)^x < 9$의 해는 무엇일까요?",
@@ -398,6 +426,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "lab",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "$8 = 2^{3}$이니까 $x = 3$, 4시간이 아니라 3시간이었어!" },
+        { who: "minseo", text: "3시간이 지나면 그때부터 8마리보다 많아져." },
+      ],
+    },
+    {
+      scene: "lab",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "곡선이 가로선보다 위인\u00a0곳, $x > 3$이 답이구나." },
+        { who: "pago", text: "만나는 점은 방정식, 위인\u00a0곳은 부등식의 해예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2ExpIneqFlip" },
+    tex: "a^{p} = a^{q} \\iff p = q",
+    line: "밑을 같게 맞춰 지수끼리 비교해요. 밑이 1보다 작으면 부등호 방향이 바뀌고, 로그는 진수 조건부터 봐요.",
+  },
 };
 
 export default lesson;
