@@ -267,8 +267,8 @@ function texHalfHeight(tex: string, size: number) {
   return (b.h + b.d) / 2;
 }
 
-/** 보통 글(Label)의 너비 어림 — 한글 0.95, 라틴 글자·숫자 0.58, 빈칸 0.28(글자 크기 배) */
-function labelWidth(text: string, size: number) {
+/** 보통 글(Label)의 너비 어림 — 한글 0.95, 라틴 글자·숫자 0.58, 빈칸 0.28(글자 크기 배). 두 글을 이어 놓을 자리를 셀 때 */
+export function labelWidth(text: string, size: number) {
   let w = 0;
   for (const ch of text) w += /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]/.test(ch) ? 0.95 : ch === " " ? 0.28 : /[A-Za-z0-9]/.test(ch) ? 0.58 : 0.6;
   return w * size;

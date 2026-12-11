@@ -303,7 +303,8 @@ const angle = (Math.PI / 3) * seg(t, 0.8, 2.6) + (5 * Math.PI / 3) * seg(t, 3.3,
 | `opacity` | | |
 
 `MathLabel`: `tex`(달러 없이), `x`, `y`, `size`(기본 24, 18 이상 — 첨자는 0.75배), `color`, `anchor`, `valign`(기본 `"axis"` = 수식 축, `=`와 분수 막대 높이 · `"middle"` · `"top"` · `"bottom"` · `"baseline"`), `halo`, `opacity`.
-쓸 수 있는 명령은 8장 **수식 글자**. 자리를 맞추려면 `measureTex(tex, size)` → `{ width, height, depth }`.
+쓸 수 있는 명령은 8장 **수식 글자**. 자리를 맞추려면 `measureTex(tex, size)` → `{ width, height, depth }`(분수는 height·depth가 크다 — 가운데 맞춘 절반 높이는 `(height + depth) / 2`).
+보통 글 `Label`의 너비는 `labelWidth(text, size)`로 어림한다(한글 0.95·라틴 글자와 숫자 0.58·빈칸 0.28배 — 실제 글꼴과 조금 다르니 여유를 둔다). 두 색 글을 이어 놓을 때 쓴다.
 
 ### 6.2 선 — `Line`, `Arrow`, `Brace`, `Dim`
 
