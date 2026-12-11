@@ -14,9 +14,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "점 하나와 걸음 하나",
-    md: `에스컬레이터는 처음부터 끝까지 **같은 기울기**로 올라가요. 그래서 타는 곳 한 군데와 '앞으로 한 칸 갈 때 몇 칸 올라가는지'만 알면 길 전체가 정해져요.
-
-아래 파란 직선은 점 A를 지나요. 청록 점 Q를 직선을 따라 끌어 보세요. A에서 Q까지의 계단(주황 가로, 보라 세로)은 크기가 바뀌는데, **바뀌지 않는 것**이 하나 있어요. 무엇일까요?`,
+    comic: [
+      {
+        scene: "shop",
+        narration: "쇼핑몰의 긴 에스컬레이터",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        lines: [
+          { who: "doyun", text: "에스컬레이터는 처음부터 끝까지 같은 기울기로 올라가." },
+          { who: "minseo", text: "그럼 타는 곳이랑 기울기만 알면 길 전체가 정해지겠네." },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "surprised" }],
+        lines: [
+          { who: "junho", text: "멀리 갈수록 올라간 높이가 커지니까 점점 가팔라지는 거야!" },
+          { who: "harin", text: "정말? 똑같은 경사로 보이는데?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "높이도 커지지만 앞으로 간 거리도 같이 커지잖아." },
+          { who: "pago", text: "계단이 커져도 바뀌지 않는 것은 무엇일까요?" },
+        ],
+      },
+    ],
+    md: "아래 파란 직선은 점 A를 지나요. 청록 점 Q를 직선을 따라 끌어 보며 A에서 Q까지의 계단(주황 가로, 보라 세로)이 어떻게 바뀌는지 보세요.",
     widget: { widget: "CoordLineBuilder", params: { A: [-1, 0], m: 0.5, lock: ["m"], equation: false } },
   },
 
@@ -68,6 +93,11 @@ const lesson: Lesson = {
           caption: "Q를 직선 위 여기저기로 끌어 보세요. '세로 ÷ 가로'는 늘 얼마인가요?",
         },
         {
+          type: "anim",
+          anim: "H1LinePointSlope",
+          caption: "직선 위의 점과 직선 밖의 점에서 계단의 세로와 가로를 견주어 보세요.",
+        },
+        {
           type: "text",
           md: `직선 위의 **아무 점**이나 $(x, y)$라고 불러요. 지나는 점 A를 $(x_1, y_1)$이라 하면 A에서 $(x, y)$까지의 계단은
 
@@ -79,6 +109,7 @@ const lesson: Lesson = {
         { type: "math", tex: "y - y_1 = m(x - x_1)" },
         {
           type: "check",
+          key: "point-slope.3",
           question: {
             kind: "numeric",
             prompt: "점 $(2, 1)$을 지나고 기울기가 $3$인 직선을 $y = 3x + n$ 꼴로 쓸 때, $n$의 값은 얼마일까요?",
@@ -383,6 +414,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "세로 ÷ 가로 = 기울기" },
+      lines: [
+        { who: "harin", text: "계단이 커져도 세로 ÷ 가로는 늘 같은 기울기야!" },
+        { who: "junho", text: "높이만 보고 가팔라진다고 했구나." },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "세로 = 기울기 × 가로라는 거구나!" },
+        { who: "pago", text: "$y - y_1 = m(x - x_1)$, 그 관계를 그대로 쓴 식이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1LinePointSlope" },
+    tex: "y - y_1 = m(x - x_1)",
+    line: "직선 위의 점까지 그린 계단은 늘 세로 = 기울기 × 가로예요.",
+  },
 };
 
 export default lesson;
