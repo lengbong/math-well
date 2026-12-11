@@ -122,3 +122,31 @@ summary: {
 - 펼치기(`reveal`) 안의 확인 문제도 경로(`s2.4.1`)가 바깥 자리를 따른다 — 펼치기 블록이 밀리면 안쪽 문제에 `key`를 적는다.
 - ✔ `npm run validate`가 `scripts/keys-baseline.json`과 비교해 사라진 id를 알려 준다.
 - 선생님 대본(`src/content/teacher/*.ts`)은 블록 번호로 말을 짝짓는다 — 대본이 있는 레슨에 블록을 넣으면 대본 번호도 고친다.
+
+## 6. 도구 · 본보기 · 점검
+
+**본보기 레슨**(세 장치가 모두 들어간 레슨): `e6-ratio`(비와 비율) · `m2-pythagorean`(피타고라스 정리) · `h2-trig-graph`(삼각함수의 그래프).
+새 레슨을 쓰기 전에 이 셋의 `hook.comic` · `outro` · `summary`와 그림 장면 파일을 먼저 읽는다.
+
+**움직이는 그림 kit** `@/anims/kit` — 장면 짜는 법은 `src/anims/kit/README.md`(빠른 시작 · 꼭 지킬 것 · 시간 도구 · 그리기 부품 · 좌표 · 예시 둘).
+- 플레이어 `AnimBlock`(본문 블록이 자동으로 쓴다), 정지 그림 `AnimStill { anim, t?, params? }`.
+- 시간 `seg` `ease` `lerp` `stagger` `restTime` …, 색 `C` `mix` `alpha`, 기하 `polar` `rotate` `polygonArea` …,
+  부품 `Label` `MathLabel` `Arrow` `Line` `Brace` `Dim` `Dot` `RightAngle` `Panel` `Fade` `Appear`, 좌표 `coordWindow` `Axes` `Plot` `NumberLine`.
+
+**이야기 kit** `@/story` — 레슨 데이터만 쓰면 `ComicStrip`이 그린다. 다른 화면에서 쓸 때:
+- `ComicStrip { panels, grade, label? }` · `Pago { mood?, pose?, size?, label? }` · `Actor { who, look?, mood?, pose?, name? }` · `Prop { item, count? }`.
+- 말풍선은 머리 위에만 놓이고, 짧은 두 말풍선만 나란히 선다. 말풍선 속 수식은 짧게(6~7글자 넘는 식은 +, = 에서 줄이 바뀔 수 있다).
+- 소품에는 색 구분이 없다 — 두 가지를 구별해야 하면 `label`로 적는다(예: "원액 2 · 물 3").
+
+**한 장 정리 카드** `@/components/cards/SummaryCard` — `{ concept, summary, collected, variant?: "full" | "mini" }`, 못 모은 카드 `LockedCard { concept }`.
+
+**점검 명령**
+```bash
+npm run validate -- --strict=e6-ratio,m2-*     # 적은 레슨만 엄격하게(만화·마무리·그림·정리가 다 있어야)
+npm test                                        # 모든 그림 장면을 장면마다 그려 본다(scenes.test.ts)
+npm run sheet -- E6RatioSameTaste [--phone]     # 그림 하나: 장면마다 처음·가운데·멈춘 그림
+npm run sheet:lesson -- e6-ratio [--phone] [--out <폴더>]
+#   레슨 하나: 도입 만화(.hook.png) · 그림마다 표지와 장면별 멈춘 그림(.anim-N.png) · 마무리 컷과 카드(.wrap.png)
+#   실제 앱 부품과 앱 CSS로 그린다. 가로 넘침·그려지지 않은 $·없는 그림을 ⚠로 알려 준다.
+npm run e2e -- --only=e6-ratio                 # (빌드 뒤) 레슨을 끝까지 넘기며 그림의 모든 장면도 눌러 본다
+```
