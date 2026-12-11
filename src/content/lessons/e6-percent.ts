@@ -20,7 +20,7 @@ const lesson: Lesson = {
         narration: "축제 투표 결과",
         actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral" }],
         prop: { item: "paper", label: "찬성 투표" },
-        lines: [{ who: "doyun", text: "체육복 사진 찬성이 1반은 20명 중 13명, 2반은 25명 중 16명이래." }],
+        lines: [{ who: "doyun", text: "체육복 사진 찬성이 1반은\u00a020명\u00a0중\u00a013명, 2반은\u00a025명\u00a0중\u00a016명이래." }],
       },
       {
         scene: "classroom",
@@ -369,7 +369,7 @@ const lesson: Lesson = {
     {
       scene: "classroom",
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
-      prop: { anim: "E6VoteHundredGrid" },
+      prop: { item: "paper", label: "1반 65% · 2반 64%" },
       lines: [
         { who: "minseo", text: "둘 다 100칸으로 맞추니 1반 65칸, 2반 64칸이야." },
         { who: "junho", text: "찬성한 사람은 2반이 많아도, 찬성하는 비율은 1반이 더 높구나!" },

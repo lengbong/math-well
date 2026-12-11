@@ -39,7 +39,7 @@ const lesson: Lesson = {
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [
           { who: "harin", text: "피자는 자를 수 있잖아." },
-          { who: "pago", text: "그럼 한 사람은 몇 판을 먹게 될까요?" },
+          { who: "pago", text: "그럼 한\u00a0사람은 몇\u00a0판을 먹게 될까요?" },
         ],
       },
     ],
@@ -431,7 +431,7 @@ const lesson: Lesson = {
       actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       prop: { item: "pizza", count: 3, label: "한 판에 4조각" },
       lines: [
-        { who: "harin", text: "판마다 4조각으로 잘라 한 조각씩 받으면 3조각씩이야." },
+        { who: "harin", text: "판마다 4조각으로 잘라 한\u00a0조각씩 받으면 3조각씩이야." },
         { who: "junho", text: "0판이 아니라 $\\frac{3}{4}$판이었구나!" },
       ],
     },
@@ -444,7 +444,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "E6PizzaShare" },
     tex: "\\frac{\\blacktriangle}{\\blacksquare} \\div \\bullet = \\frac{\\blacktriangle}{\\blacksquare \\times \\bullet}",
-    line: "나누어떨어지지 않아도 몫은 분수로 써요. (분수)÷●는 분모에 ●를 곱해요.",
+    line: "나누어떨어지지 않아도 몫은 분수로 써요. 분수를 자연수로 나누면 분모에 그 자연수를 곱해요.",
   },
 };
 

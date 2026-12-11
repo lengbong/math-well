@@ -20,7 +20,7 @@ const lesson: Lesson = {
         scene: "classroom",
         narration: "만들기 시간",
         actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "neutral" }],
-        prop: { anim: "E6RibbonTenths", t: 0 },
+        prop: { item: "ruler", label: "리본 2.4 m" },
         lines: [{ who: "harin", text: "모둠 리본 2.4 m, 셋이 똑같이 나눠 갖자!" }],
       },
       {
@@ -28,7 +28,7 @@ const lesson: Lesson = {
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "surprised" }],
         lines: [
           { who: "junho", text: "$24 \\div 3 = 8$이니까 한 사람에 8 m씩!" },
-          { who: "minseo", text: "2.4 m를 나눴는데 한 사람이 8 m를 갖는다고?" },
+          { who: "minseo", text: "2.4 m를 나눴는데 한\u00a0사람이 8 m를 갖는다고?" },
         ],
       },
       {
@@ -456,7 +456,7 @@ const lesson: Lesson = {
     {
       scene: "classroom",
       actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
-      prop: { anim: "E6RibbonTenths" },
+      prop: { item: "paper", label: "$2.4 \\div 3 = 0.8$" },
       lines: [
         { who: "harin", text: "0.1 m 조각 24개를 8개씩, 한 사람에 0.8 m야." },
         { who: "junho", text: "8 m가 아니라 0.1 m가 8개였구나!" },

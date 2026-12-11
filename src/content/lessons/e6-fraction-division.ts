@@ -25,7 +25,7 @@ const lesson: Lesson = {
         narration: "소풍 가기 전 부엌",
         actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "neutral" }],
         prop: { item: "bottle", count: 1, label: "$\\frac{3}{4}$ L" },
-        lines: [{ who: "harin", text: "주스 $\\frac{3}{4}$ L를 $\\frac{1}{8}$ L짜리 작은 컵에 가득가득 담자." }],
+        lines: [{ who: "harin", text: "주스 $\\frac{3}{4}$ L를 $\\frac{1}{8}$ L짜리 작은\u00a0컵에 가득가득 담자." }],
       },
       {
         scene: "kitchen",
@@ -434,13 +434,13 @@ const lesson: Lesson = {
     {
       scene: "kitchen",
       actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "작은 컵일수록 더 많이 덜어 내요. 통분하면 분자끼리 나누면 돼요." }],
+      lines: [{ who: "pago", text: "작은 컵일수록 더 많이 덜어 내요. 통분한 뒤 분자끼리 나누면 돼요." }],
     },
   ],
   summary: {
     picture: { anim: "E6JuicePourCups" },
     tex: "\\frac{\\blacktriangle}{\\blacksquare} \\div \\frac{\\bullet}{\\blacksquare} = \\blacktriangle \\div \\bullet",
-    line: "(분수)÷(분수)는 몇 번 들어가는지 세는 것. 통분해서 분자끼리 나눠요.",
+    line: "(분수)÷(분수)는 몇 번 들어가는지 세는 거예요. 통분해서 분자끼리 나눠요.",
   },
 };
 

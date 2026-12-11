@@ -10,7 +10,7 @@ import type { AnimMeta, AnimProps } from "@/content/types";
 import { Appear, C, Fade, Label, Line, MathLabel, alpha, arcPath, ease, lerpPoint, measureTex, mix, seg, stagger, type Color, type Pt } from "@/anims/kit";
 
 /** 장면 시각(초) */
-const T = { start: 0, cut: 3.4, give: 6.0, gather: 10.4, rule: 13.4, end: 16.4 };
+const T = { start: 0, cut: 3.4, give: 6.6, gather: 11.0, rule: 14.0, end: 17.0 };
 
 export const meta: AnimMeta = {
   title: "피자 3판을 4명이 나누면 한 사람 몫은 4분의 3판",
@@ -20,7 +20,7 @@ export const meta: AnimMeta = {
     { at: T.start, caption: "피자 3판을 4명이 똑같이 나누어요. 한 판씩 주면 한 명이 못 먹어요." },
     { at: T.cut, caption: "한 판을 4조각으로 잘라요. 한 조각은 $\\frac{1}{4}$판이에요." },
     { at: T.give, caption: "판마다 네 사람에게 한 조각씩 나누어 주어요." },
-    { at: T.gather, caption: "한 사람 몫은 $\\frac{1}{4}$판 3조각. 모으면 한 판의 $\\frac{3}{4}$이에요." },
+    { at: T.gather, caption: "한 사람 몫은 $\\frac{1}{4}$판 3조각, 모으면 한 판의 $\\frac{3}{4}$이에요." },
     { at: T.rule, caption: "$3 \\div 4 = \\frac{3}{4}$: 나누어지는 수 3이 분자, 나누는 수 4가 분모예요." },
   ],
   still: T.end,
@@ -88,16 +88,16 @@ function WholePizza({ c }: { c: Pt }) {
 }
 
 export default function E6PizzaShare({ t }: AnimProps) {
-  // 1장: 한 판씩 주어 보기(갔다가 돌아온다)
-  const tryGo = (i: number) => seg(t, 0.5 + 0.12 * i, 1.4 + 0.12 * i) * (1 - seg(t, 2.3, 3.0));
-  const missing = seg(t, 1.5, 1.8) * (1 - seg(t, 2.3, 2.6));
+  // 1장: 한 판씩 주어 보기 — 한 명(?)이 못 먹는 모습을 1장의 멈춘 그림에 남기고, 2장 처음에 되돌린다
+  const tryGo = (i: number) => seg(t, 0.5 + 0.12 * i, 1.4 + 0.12 * i) * (1 - seg(t, T.cut + 0.1, T.cut + 0.7));
+  const missing = seg(t, 1.5, 1.8) * (1 - seg(t, T.cut + 0.1, T.cut + 0.4));
 
-  // 2장: 자르기·색칠
-  const cutH = seg(t, T.cut + 0.2, T.cut + 0.9);
-  const cutV = seg(t, T.cut + 0.4, T.cut + 1.1);
-  const cutDone = t >= T.cut + 1.1;
-  const tint = seg(t, T.cut + 1.2, T.cut + 1.8);
-  const pieceLabel = seg(t, T.cut + 1.5, T.cut + 2.0) * (1 - seg(t, T.give, T.give + 0.25));
+  // 2장: 자르기·색칠(피자가 제자리로 돌아온 뒤)
+  const cutH = seg(t, T.cut + 0.9, T.cut + 1.6);
+  const cutV = seg(t, T.cut + 1.1, T.cut + 1.8);
+  const cutDone = t >= T.cut + 1.8;
+  const tint = seg(t, T.cut + 1.9, T.cut + 2.5);
+  const pieceLabel = seg(t, T.cut + 2.2, T.cut + 2.7) * (1 - seg(t, T.give, T.give + 0.25));
 
   // 4장: 모으기
   const gap = seg(t, T.gather + 0.2, T.gather + 0.6);

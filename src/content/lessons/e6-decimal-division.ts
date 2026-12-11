@@ -21,7 +21,7 @@ const lesson: Lesson = {
         narration: "생일 파티 준비",
         actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "neutral" }],
         prop: { item: "bottle", label: "주스 1.5 L" },
-        lines: [{ who: "doyun", text: "주스 1.5 L를 0.3 L 컵에 가득가득 따르자!" }],
+        lines: [{ who: "doyun", text: "주스 1.5 L를 0.3 L\u00a0컵에 가득가득 따르자!" }],
       },
       {
         scene: "kitchen",
@@ -388,7 +388,7 @@ const lesson: Lesson = {
     {
       scene: "kitchen",
       actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
-      prop: { anim: "E6JuiceUnitChange" },
+      prop: { item: "cup", count: 5, label: "5컵" },
       lines: [
         { who: "doyun", text: "0.3 L씩 다섯 번 따르니 딱 5컵이야." },
         { who: "junho", text: "$1.5 \\div 0.3$은 $15 \\div 3$과 몫이 같구나. 0.5가 아니라 5컵!" },

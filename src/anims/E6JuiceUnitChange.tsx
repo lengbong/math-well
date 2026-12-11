@@ -28,7 +28,7 @@ export const meta: AnimMeta = {
 
 /* ───── 계량컵 ───── */
 
-const JX0 = 96;
+const JX0 = 102;
 const JW = 80;
 const JX1 = JX0 + JW;
 const BOTTOM = 250;
@@ -53,7 +53,7 @@ const CHIP_X = 222; // 단위 칩 가운데
 const DIVIDEND_X = 318; // 나누어지는 수의 오른쪽 끝
 const DIV_X = 334;
 const DIVISOR_X = 350; // 나누는 수의 왼쪽 끝
-const EQ_X = 420;
+const EQ_X = 426;
 
 /** 재는 단위마다: 칩 글자, 두 수, 계량컵 눈금 글자, 컵 글자 */
 const UNITS = [

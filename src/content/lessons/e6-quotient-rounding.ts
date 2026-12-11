@@ -31,8 +31,8 @@ const lesson: Lesson = {
         scene: "sports",
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
         lines: [
-          { who: "junho", text: "$10 \\div 3$은 3이니까 한 컵에 0.3 L씩이면 끝!" },
-          { who: "minseo", text: "0.3 L씩 세 컵이면 0.9 L야. 0.1 L가 남잖아." },
+          { who: "junho", text: "$10 \\div 3$은 3이니까 한\u00a0컵에 0.3 L씩이면 끝!" },
+          { who: "minseo", text: "0.3 L씩 세\u00a0컵이면 0.9 L야. 0.1 L가 남잖아." },
         ],
       },
       {
@@ -399,7 +399,7 @@ const lesson: Lesson = {
     {
       scene: "sports",
       actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
-      prop: { anim: "E6WaterThirdsZoom" },
+      prop: { item: "cup", count: 3, label: "$0.333\\cdots$ L씩" },
       lines: [
         { who: "minseo", text: "쪼개서 나눠 줘도 또 1개가 남아. 계속 그래." },
         { who: "junho", text: "0.3이 아니라 $0.333\\cdots$, 3이 끝없이 이어지는구나!" },

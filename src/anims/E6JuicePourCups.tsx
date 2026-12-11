@@ -20,7 +20,7 @@ export const meta: AnimMeta = {
     { at: T.recut, caption: "통의 눈금을 $\\frac{1}{8}$ L씩 잘게 나누면 주스는 $\\frac{6}{8}$ L, 6칸이에요." },
     { at: T.pour, caption: "한 컵에 $\\frac{1}{8}$ L씩 따르면 주스가 한 칸씩 줄어요." },
     { at: T.count, caption: "모두 6컵! 같은 크기 조각으로 세면 $6 \\div 1 = 6$이에요." },
-    { at: T.group, caption: "컵이 $\\frac{3}{8}$ L라면 3칸씩 묶어 $6 \\div 3 = 2$컵. 통분하면 분자끼리 나눠요." },
+    { at: T.group, caption: "컵이 $\\frac{3}{8}$ L라면 3칸씩 묶어 $6 \\div 3 = 2$컵이에요. 통분하면 분자끼리 나눠요." },
   ],
   still: T.end,
 };
@@ -149,7 +149,7 @@ export default function E6JuicePourCups({ t }: AnimProps) {
         <rect x={CUP_X[0] - 8} y={CUP_TOP - 10} width={CUP_X[5] + CUP_W - CUP_X[0] + 16} height={CUP_H + 44} rx={10} strokeDasharray="5 4" style={{ fill: "none", stroke: C.gold, strokeWidth: 2 }} />
       </Fade>
       <Appear p={eq1} dy={-8}>
-        <MathLabel tex={EQ1} x={262} y={48} size={24} />
+        <MathLabel tex={EQ1} x={322} y={48} size={24} />
       </Appear>
 
       {/* 3/8 L 컵이라면: 세 컵씩 한 묶음 */}
@@ -159,7 +159,7 @@ export default function E6JuicePourCups({ t }: AnimProps) {
         ))}
       </Fade>
       <Appear p={eq2} dy={-8}>
-        <MathLabel tex={EQ2} x={330} y={110} size={24} />
+        <MathLabel tex={EQ2} x={369.5} y={110} size={24} />
       </Appear>
     </g>
   );

@@ -51,14 +51,15 @@ const CLASSES: Klass[] = [
 
 /* ───── 자리 ───── */
 
-const TITLE_Y = 15;
-const DOT = { y0: 40, dx: 14, dy: 14, r: 5.5 };
-const CS = 12; // 모눈 한 칸
+const TITLE_Y = 21;
+const DOT = { y0: 45, dx: 14, dy: 14, r: 5.5 };
+const CS = 11; // 모눈 한 칸
 const GW = CS * 10;
-const GY = 86; // 모눈 위
+const GY = 91; // 모눈 위
 const NOTE_Y = GY + GW + 20;
-const SUM_Y = NOTE_Y + 28;
-const PCT_Y = SUM_Y + 31;
+const SUM_Y = NOTE_Y + 26;
+const PCT_Y = SUM_Y + 29;
+const PCT_SIZE = 28;
 const MID = 240;
 const EXTRA = 64; // 65번째 칸(0부터 세어 64) — 1반은 찬성, 2반은 반대
 
@@ -206,7 +207,7 @@ export default function E6VoteHundredGrid({ t }: AnimProps) {
               valign="middle"
               opacity={sum}
             />
-            <MathLabel tex={`${k.yes * per}\\%`} x={k.x} y={PCT_Y} size={30} color={C.data} valign="middle" opacity={pct} />
+            <MathLabel tex={`${k.yes * per}\\%`} x={k.x} y={PCT_Y} size={PCT_SIZE} color={C.data} valign="middle" opacity={pct} />
 
             {/* 칠한 칸 전체의 테두리 */}
             <Fade show={outline}>
@@ -248,7 +249,7 @@ export default function E6VoteHundredGrid({ t }: AnimProps) {
       </Fade>
 
       {/* 65% > 64% */}
-      <MathLabel tex=">" x={MID} y={PCT_Y} size={30} color={C.gold} valign="middle" opacity={more} />
+      <MathLabel tex=">" x={MID} y={PCT_Y} size={PCT_SIZE} color={C.gold} valign="middle" opacity={more} />
 
       {/* 학생이 자기 몫의 칸으로 간다 */}
       {CLASSES.map((k) =>

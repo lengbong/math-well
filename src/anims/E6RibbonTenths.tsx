@@ -9,7 +9,7 @@ import type { AnimMeta, AnimProps } from "@/content/types";
 import { C, Fade, Label, Line, MathLabel, alpha, lerpPoint, mix, pulse, seg, stagger, type Pt } from "@/anims/kit";
 
 /** 장면 시각(초) */
-const T = { start: 0, cut: 3.2, deal: 6.4, count: 10.6, insight: 13.8, end: 17.4 };
+const T = { start: 0, cut: 3.2, deal: 7.0, count: 11.2, insight: 14.4, end: 18.0 };
 
 export const meta: AnimMeta = {
   title: "0.1 m로 쪼개면 자연수처럼 나눠요",
@@ -20,7 +20,7 @@ export const meta: AnimMeta = {
     { at: T.cut, caption: "1 m를 0.1 m씩 10조각으로 잘라요. 리본은 0.1 m 조각 24개가 돼요." },
     { at: T.deal, caption: "24조각을 세 사람에게 한 조각씩 돌아가며 나누어 주어요." },
     { at: T.count, caption: "한 사람에 8조각, $24 \\div 3 = 8$이에요. 8 m라면 리본 전체보다 훨씬 길어요." },
-    { at: T.insight, caption: "8은 0.1 m가 8개라는 뜻. 한 사람 몫은 0.8 m, $2.4 \\div 3 = 0.8$이에요." },
+    { at: T.insight, caption: "8은 0.1 m가 8개라는 뜻이에요. 한 사람 몫은 0.8 m, $2.4 \\div 3 = 0.8$이에요." },
   ],
   still: T.end,
 };
@@ -64,20 +64,20 @@ function Equation({ left, right, y, show }: { left: string; right: string; y: nu
 }
 
 export default function E6RibbonTenths({ t }: AnimProps) {
-  // ① 1 m 조각을 나눠 주려다 되돌린다
-  const back = seg(t, T.start + 2.1, T.start + 2.85);
+  // ① 1 m 조각을 나눠 주려다 — 한 명(?)이 못 받는 모습을 1장의 멈춘 그림에 남기고, 2장 처음에 되돌린다
+  const back = seg(t, T.cut + 0.1, T.cut + 0.7);
   const out = (j: number) => stagger(t, T.start + 0.5, 0.25, 0.7, j) * (1 - back);
-  const nobody = seg(t, T.start + 1.4, T.start + 1.7) * (1 - seg(t, T.start + 2.1, T.start + 2.5));
+  const nobody = seg(t, T.start + 1.4, T.start + 1.7) * (1 - seg(t, T.cut + 0.1, T.cut + 0.4));
   const segOffset = (j: number): Pt => {
     const p = out(j);
     return [(ROWX - (RX0 + j * M)) * p, (rowTop(j) - RY) * p];
   };
-  // ② 자르기
-  const cut = (n: number) => stagger(t, T.cut + 0.4, 0.07, 0.25, n);
-  const recolor = seg(t, T.cut + 1.9, T.cut + 2.3);
-  const sep = seg(t, T.cut + 2.2, T.cut + 2.6);
-  const firstLabels = 1 - seg(t, T.cut + 0.1, T.cut + 0.4);
-  const countLabel = seg(t, T.cut + 2.3, T.cut + 2.7) * (1 - seg(t, T.count + 0.1, T.count + 0.4));
+  // ② 자르기(1 m 도막이 제자리로 돌아온 뒤)
+  const cut = (n: number) => stagger(t, T.cut + 0.9, 0.07, 0.25, n);
+  const recolor = seg(t, T.cut + 2.4, T.cut + 2.8);
+  const sep = seg(t, T.cut + 2.7, T.cut + 3.1);
+  const firstLabels = 1 - seg(t, T.cut + 0.7, T.cut + 1.0);
+  const countLabel = seg(t, T.cut + 2.8, T.cut + 3.2) * (1 - seg(t, T.count + 0.1, T.count + 0.4));
   // ③ 나눠 주기
   const ruler = 1 - seg(t, T.deal, T.deal + 0.4);
   const deal = (i: number) => stagger(t, T.deal + 0.3, 0.13, 0.5, i);

@@ -195,7 +195,7 @@ export default function E6WaterThirdsZoom({ t }: AnimProps) {
       ))}
 
       {cupTex.map((tex, k) => (
-        <MathLabel key={k} tex={tex} x={CX[1]} y={CB + 22} size={18} valign="middle" opacity={cupShow[k]} />
+        <MathLabel key={k} tex={tex} x={CX[1]} y={CB + 17} size={18} valign="middle" opacity={cupShow[k]} />
       ))}
 
       {/* 날아가는 조각 */}

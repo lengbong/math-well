@@ -457,22 +457,22 @@ const lesson: Lesson = {
     {
       scene: "kitchen",
       actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
-      prop: { anim: "E6SugarTinFlip" },
+      prop: { item: "paper", label: "$\\frac{3}{4} \\div \\frac{2}{5} = \\frac{15}{8}$" },
       lines: [
-        { who: "harin", text: "한 칸이 $\\frac{3}{8}$ kg이니 다섯 칸이면 $\\frac{15}{8}$ kg이야." },
+        { who: "harin", text: "한 칸이 $\\frac{3}{8}$ kg이니 다섯\u00a0칸이면 $\\frac{15}{8}$ kg이야." },
         { who: "junho", text: "$\\frac{3}{10}$이 아니라 $1\\frac{7}{8}$ kg! 가득 채우니 더 무겁네." },
       ],
     },
     {
       scene: "kitchen",
       actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "$\\div \\frac{2}{5}$는 $\\times \\frac{5}{2}$. 나누는 분수를 뒤집어 곱했어요." }],
+      lines: [{ who: "pago", text: "$\\div \\frac{2}{5}$는 $\\times \\frac{5}{2}$와 같아요. 나누는\u00a0분수를 뒤집어 곱했어요." }],
     },
   ],
   summary: {
     picture: { anim: "E6SugarTinFlip" },
     tex: "\\frac{\\blacktriangle}{\\blacksquare} \\div \\frac{\\bullet}{\\bigstar} = \\frac{\\blacktriangle}{\\blacksquare} \\times \\frac{\\bigstar}{\\bullet}",
-    line: "분수로 나누기는 나누는 수의 역수 곱하기. 나누는 수만 뒤집어요.",
+    line: "분수로 나누기는 나누는 수의 역수를 곱하는 것과 같아요. 나누는 수만 뒤집어요.",
   },
 };
 

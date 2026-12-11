@@ -20,7 +20,7 @@ export const meta: AnimMeta = {
     { at: T.start, caption: "설탕 $\\frac{3}{4}$ kg이 통 5칸 중 2칸을 채웠어요. 통의 $\\frac{2}{5}$예요." },
     { at: T.half, caption: "2칸에 $\\frac{3}{4}$ kg이니 한 칸은 $\\frac{3}{4} \\div 2 = \\frac{3}{8}$ kg이에요." },
     { at: T.whole, caption: "한 칸의 5배가 통 가득: $\\frac{3}{8} \\times 5 = \\frac{15}{8}$ kg이에요." },
-    { at: T.rewrite, caption: "$\\div 2 \\times 5$를 한 번에 쓰면 $\\times \\frac{5}{2}$. 2는 아래로, 5는 위로 가요." },
+    { at: T.rewrite, caption: "$\\div 2 \\times 5$를 한 번에 쓰면 $\\times \\frac{5}{2}$예요. 2는 분모로, 5는 분자로 가요." },
     { at: T.flip, caption: "$\\div \\frac{2}{5}$는 $\\times \\frac{5}{2}$와 같아요. 나누는 분수를 뒤집어 곱해요." },
   ],
   still: T.end,
