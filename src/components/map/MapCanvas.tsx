@@ -1,10 +1,15 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { Pago } from "@/story";
 import { gradeIndex, gradeOf, strandOf } from "@/content/curriculum";
 import type { Concept } from "@/content/types";
 import { NODE_STATE_LABEL, type NodeState } from "@/lib/recommend";
+import { Gem } from "./Gem";
 import { edgePath, type MapLayout } from "./layout";
-import { DEPTH_BG, STRAND_CLASS, nodeClass } from "./strandStyle";
+import type { ScrollReq } from "./MapList";
+import { StoneWall } from "./StoneWall";
+import { STRAND_CLASS, nodeClass } from "./strandStyle";
+import { LAMP_GLOW, WELL_PALETTE, stratumColor } from "./wellPalette";
 
 interface Props {
   layout: MapLayout;
@@ -20,9 +25,17 @@ interface Props {
   onSelect: (id: string) => void;
   onClear: () => void;
   /** 바뀔 때마다 해당 노드가 보이도록 지도 상자 안에서 스크롤한다(n은 같은 id를 다시 요청할 때 쓰는 번호) */
-  scrollReq: { id: string; n: number; center: boolean } | null;
+  scrollReq: ScrollReq | null;
   /** 지도 상자 오른쪽을 덮고 있는 패널의 폭(px). 그만큼 오른쪽에 여유 공간을 둔다 */
   occludeRight: number;
+  /** 파고가 서 있는 개념(오늘 파 볼 곳) */
+  pagoId: string | null;
+}
+
+/** 우물 바닥 물결(한 물결 28px) */
+function footWave(w: number) {
+  const n = Math.ceil(w / 28) + 1;
+  return `M0 7${" q7 -2.6 14 0 t14 0".repeat(n)}V40H0Z`;
 }
 
 type EdgeKind = "root" | "next" | "hover" | "normal";
@@ -41,6 +54,7 @@ export function MapCanvas({
   onClear,
   scrollReq,
   occludeRight,
+  pagoId,
 }: Props) {
   const refs = useRef(new Map<string, HTMLButtonElement>());
   const rootRef = useRef<HTMLDivElement>(null);
@@ -96,7 +110,9 @@ export function MapCanvas({
       if (box.y - layout.header < top) top = box.y - layout.header - 12;
       else if (box.y + box.h > top + visH) top = box.y + box.h - visH + 12;
     }
-    sc.scrollTo({ left: Math.max(0, left), top: Math.max(0, top), behavior: "smooth" });
+    // 처음 열 때(n = 0)와 움직임 줄이기를 켠 때는 바로, 그 밖에는 부드럽게
+    const smooth = scrollReq.n > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sc.scrollTo({ left: Math.max(0, left), top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
     // occludeRight가 바뀌어도(패널이 열려도) 같은 요청이면 다시 맞춘다
   }, [scrollReq, layout, occludeRight]);
 
@@ -139,23 +155,43 @@ export function MapCanvas({
     return false;
   };
 
-  const { width: W, height: H, gutter, header } = layout;
+  const { width: W, height: H, gutter, header, wall, foot } = layout;
 
   return (
     <div ref={rootRef} className="relative" style={{ width: W + occludeRight, height: H }}>
-      {/* 학년 띠: 아래로 갈수록 물빛이 짙어진다 */}
+      {/* 지층(학년 띠): 아래로 갈수록 물빛이 짙어진다 */}
       {layout.bands.map((b) => (
         <div
           key={b.grade}
-          className={`absolute left-0 border-t border-line/70 ${DEPTH_BG[gradeIndex(b.grade)]}`}
-          style={{ top: b.y, height: b.h, width: W }}
+          className="absolute left-0 border-t border-brand-deep/10"
+          style={{ top: b.y, height: b.h, width: W, background: stratumColor(gradeIndex(b.grade)) }}
           aria-hidden
         />
       ))}
       {/* 갈래 사이 세로선 */}
       {layout.lanes.slice(1).map((l) => (
-        <div key={l.strand} className="absolute border-l border-dashed border-line/80" style={{ left: l.x, top: header, height: H - header }} aria-hidden />
+        <div
+          key={l.strand}
+          className="absolute border-l border-dashed border-ink-faint/30"
+          style={{ left: l.x, top: header, height: H - header - foot }}
+          aria-hidden
+        />
       ))}
+      {/* 우물 바닥: 고인 물 */}
+      <svg className="absolute left-0" style={{ top: H - foot }} width={W} height={foot} aria-hidden>
+        <defs>
+          <linearGradient id="mw-map-foot" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style={{ stopColor: WELL_PALETTE.waterTop }} />
+            <stop offset="1" style={{ stopColor: WELL_PALETTE.waterDeep }} />
+          </linearGradient>
+        </defs>
+        <rect width={W} height={foot} style={{ fill: stratumColor(6) }} />
+        <path d={footWave(W)} fill="url(#mw-map-foot)" />
+      </svg>
+      {/* 오른쪽 돌벽 */}
+      <div className="absolute border-l border-ink-faint/40" style={{ left: W - wall, top: header, width: wall, height: H - header }} aria-hidden>
+        <StoneWall className="block" />
+      </div>
 
       <svg className="pointer-events-none absolute top-0 left-0" width={W} height={H} aria-hidden>
         {edgeMode === "all" && (
@@ -181,9 +217,14 @@ export function MapCanvas({
         </g>
       </svg>
 
-      {/* 갈래 머리(위에 붙어 있음) */}
-      <div className="sticky top-0 z-20 flex border-b border-line bg-paper/95 backdrop-blur" style={{ height: header, width: W }}>
-        <div className="sticky left-0 z-10 shrink-0 bg-paper/95" style={{ width: gutter }} />
+      {/* 갈래 머리(위에 붙어 있음) = 우물 입구의 테두리 */}
+      <div
+        className="sticky top-0 z-20 flex bg-paper/95 backdrop-blur"
+        style={{ height: header, width: W, borderBottom: `5px solid ${WELL_PALETTE.stone}` }}
+      >
+        <div className="sticky left-0 z-10 shrink-0 overflow-hidden" style={{ width: gutter }} aria-hidden>
+          <StoneWall className="block" />
+        </div>
         {layout.lanes.map((l) => {
           const s = strandOf(l.strand);
           return (
@@ -195,18 +236,19 @@ export function MapCanvas({
         })}
       </div>
 
-      {/* 학년 이름(왼쪽에 붙어 있음) */}
-      <div className="sticky left-0 z-[15]" style={{ width: gutter, height: H - header }} aria-hidden>
+      {/* 왼쪽 돌벽과 학년 이름(왼쪽에 붙어 있음) */}
+      <div className="sticky left-0 z-[15] border-r border-ink-faint/40" style={{ width: gutter, height: H - header }} aria-hidden>
+        <StoneWall className="absolute inset-0 block" />
         {layout.bands.map((b) => {
           const g = gradeOf(b.grade);
           return (
-            <div
-              key={b.grade}
-              className="absolute left-0 flex flex-col items-center justify-center border-r border-line/70 bg-paper/80 backdrop-blur-sm"
-              style={{ top: b.y - header, height: b.h, width: gutter }}
-            >
-              <span className={`font-bold text-ink ${compact ? "text-xs" : "text-sm"}`}>{g.short}</span>
-              {!compact && <span className="text-[0.65rem] text-ink-faint">{g.school}</span>}
+            <div key={b.grade} className="absolute left-0 flex items-center justify-center" style={{ top: b.y - header, height: b.h, width: gutter }}>
+              <span
+                className={`flex flex-col items-center rounded-md bg-surface/95 leading-tight shadow-sm ${compact ? "px-1 py-0.5" : "px-1.5 py-1"}`}
+              >
+                <span className={`font-bold text-ink ${compact ? "text-xs" : "text-sm"}`}>{g.short}</span>
+                {!compact && <span className="text-[0.65rem] text-ink-soft">{g.school}</span>}
+              </span>
             </div>
           );
         })}
@@ -219,6 +261,7 @@ export function MapCanvas({
         const state = states.get(c.id) ?? "soon";
         const isSel = c.id === selected;
         const dim = dimmed(c.id);
+        const isPago = c.id === pagoId;
         return (
           <button
             key={c.id}
@@ -229,7 +272,9 @@ export function MapCanvas({
             type="button"
             tabIndex={c.id === tabId ? 0 : -1}
             aria-pressed={isSel}
-            aria-label={`${gradeOf(c.grade).short} ${strandOf(c.strand).label}: ${c.title}, ${NODE_STATE_LABEL[state]}`}
+            aria-label={`${gradeOf(c.grade).short} ${strandOf(c.strand).label}: ${c.title}, ${NODE_STATE_LABEL[state]}${
+              isPago ? ", 파고가 고른 오늘의 개념" : ""
+            }`}
             title={c.title}
             onClick={() => {
               setFocusId(c.id);
@@ -239,15 +284,28 @@ export function MapCanvas({
             onMouseEnter={() => setHoverId(c.id)}
             onMouseLeave={() => setHoverId((h) => (h === c.id ? null : h))}
             onKeyDown={(e) => move(c.id, e)}
-            className={`mw-node absolute z-10 flex items-center justify-center rounded-lg px-1.5 text-center text-[0.72rem] leading-[1.2] transition-shadow duration-150 ${nodeClass(
+            className={`mw-node absolute z-10 flex items-center justify-center gap-1 rounded-lg px-1.5 text-center text-[0.72rem] leading-[1.2] transition-shadow duration-150 ${nodeClass(
               c.strand,
               state,
             )} ${isSel ? `z-[11] shadow-card ring-2 ring-offset-2 ring-offset-paper ${STRAND_CLASS[c.strand].ring}` : ""} ${
               matchIds?.has(c.id) ? "shadow-card" : ""
-            }`}
-            style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
+            } ${isPago ? (compact ? "pr-6" : "pr-7") : ""}`}
+            style={{
+              left: box.x,
+              top: box.y,
+              width: box.w,
+              height: box.h,
+              // 파고의 헤드램프가 비추는 칸
+              ...(isPago && !isSel && !dim ? { boxShadow: LAMP_GLOW } : null),
+            }}
           >
-            <span className="line-clamp-2 break-keep">{c.title}</span>
+            <Gem strand={c.strand} state={state} size={compact ? 10 : 12} />
+            <span className="line-clamp-2 min-w-0 break-keep">{c.title}</span>
+            {isPago && (
+              <span className="pointer-events-none absolute top-1/2 right-0.5 -translate-y-1/2" aria-hidden>
+                <Pago size={compact ? 22 : 26} mood="happy" pose="point" />
+              </span>
+            )}
             {/* 흐리게: 투명도 대신 덮개를 씌워 뒤의 선이 비치지 않게 한다 */}
             {dim && <span className="pointer-events-none absolute -inset-px rounded-lg bg-paper/75" aria-hidden />}
           </button>

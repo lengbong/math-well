@@ -1,18 +1,23 @@
 "use client";
 import Link from "next/link";
 import { Md } from "@/components/common/Md";
+import { Pago } from "@/story";
 import { ArrowRightIcon, CloseIcon } from "@/components/shell/icons";
 import { GRADES, gradeIndex, gradeOf, strandOf } from "@/content/curriculum";
 import { nextOf, prereqsOf, rootsOf } from "@/content/graph";
 import type { Concept } from "@/content/types";
 import type { ConceptProgress } from "@/lib/progress/store";
 import { NODE_STATE_LABEL, type NodeState } from "@/lib/recommend";
+import { CardPreview, DEX_HREF } from "./CardPreview";
+import { Gem } from "./Gem";
 import { STRAND_CLASS, nodeClass } from "./strandStyle";
 
 interface Props {
   concept: Concept;
   states: Map<string, NodeState>;
   progress?: ConceptProgress;
+  /** 파고가 고른 오늘의 개념이면 그 까닭(홈의 말풍선과 같은 문장) */
+  pagoReason?: string;
   onSelect: (id: string) => void;
   onClose: () => void;
 }
@@ -23,18 +28,19 @@ function ConceptChip({ c, state, onSelect }: { c: Concept; state: NodeState; onS
       <button
         type="button"
         onClick={() => onSelect(c.id)}
-        className={`flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[0.8rem] leading-snug ${nodeClass(c.strand, state)}`}
+        className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[0.8rem] leading-snug ${nodeClass(c.strand, state)}`}
         aria-label={`${gradeOf(c.grade).short} ${c.title}, ${NODE_STATE_LABEL[state]}. 지도에서 보기`}
       >
-        <span className="shrink-0 text-[0.68rem] opacity-75">{gradeOf(c.grade).short}</span>
+        <span className="w-6 shrink-0 text-[0.68rem] text-ink-soft">{gradeOf(c.grade).short}</span>
         <span className="min-w-0 flex-1">{c.title}</span>
+        <Gem strand={c.strand} state={state} size={11} />
       </button>
     </li>
   );
 }
 
 /** 지도에서 고른 개념의 자세한 정보. 넓은 화면에서는 옆, 좁은 화면에서는 아래에서 올라온다. */
-export function ConceptPanel({ concept: c, states, progress, onSelect, onClose }: Props) {
+export function ConceptPanel({ concept: c, states, progress, pagoReason, onSelect, onClose }: Props) {
   const state = states.get(c.id) ?? "soon";
   const strand = strandOf(c.strand);
   const sc = STRAND_CLASS[c.strand];
@@ -68,12 +74,12 @@ export function ConceptPanel({ concept: c, states, progress, onSelect, onClose }
           <h2 id="concept-panel-title" className="mt-1 text-lg font-bold leading-snug text-ink">
             {c.title}
           </h2>
-          <p className="mt-0.5 text-xs text-ink-faint">단원: {c.unit}</p>
+          <p className="mt-0.5 text-xs text-ink-soft">단원: {c.unit}</p>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="-mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ink-faint hover:bg-sunken hover:text-ink"
+          className="-mt-1.5 -mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-faint hover:bg-sunken hover:text-ink"
           aria-label="닫기"
         >
           <CloseIcon />
@@ -81,11 +87,43 @@ export function ConceptPanel({ concept: c, states, progress, onSelect, onClose }
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className={`rounded-full px-2.5 py-0.5 text-xs ${nodeClass(c.strand, state)}`}>{NODE_STATE_LABEL[state]}</span>
+        <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs ${nodeClass(c.strand, state)}`}>
+          <Gem strand={c.strand} state={state} size={11} />
+          {NODE_STATE_LABEL[state]}
+        </span>
         {progress && !progress.mastered && progress.stepsDone.length > 0 && (
           <span className="text-xs text-ink-soft">단계 {progress.stepsDone.length}개 마쳤어요</span>
         )}
       </div>
+
+      {pagoReason && (
+        <div className="flex items-center gap-3 rounded-xl border border-gold/40 bg-gold-soft/50 py-2 pr-3 pl-2">
+          <Pago size={40} mood="happy" pose="point" className="shrink-0" />
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-ink">파고가 고른 오늘의 개념이에요.</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">{pagoReason}</p>
+          </div>
+        </div>
+      )}
+
+      {state === "mastered" && (
+        <div className="flex items-center gap-4">
+          <div className="w-32 shrink-0 sm:w-40">
+            <CardPreview concept={c} collected />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-ink">모은 카드</p>
+            <p className="mt-1 text-xs leading-relaxed text-ink-soft">익힌 개념의 한 장 정리예요. 도감에서 모두 모아 볼 수 있어요.</p>
+            <Link
+              href={DEX_HREF}
+              className="-ml-1 mt-1 inline-flex min-h-11 items-center gap-1 rounded-lg px-1 text-xs font-semibold text-brand-deep hover:underline"
+            >
+              도감 보기
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      )}
 
       <Md className="text-[0.92rem] text-ink">{c.summary}</Md>
 
@@ -116,7 +154,7 @@ export function ConceptPanel({ concept: c, states, progress, onSelect, onClose }
 
       <section aria-labelledby="roots-h">
         <h3 id="roots-h" className="text-sm font-semibold text-ink">
-          뿌리 개념 <span className="font-normal text-ink-faint">— 먼저 알면 좋아요</span>
+          뿌리 개념 <span className="font-normal text-ink-soft">— 먼저 알면 좋아요</span>
         </h3>
         {prereqs.length ? (
           <ul className="mt-2 grid gap-1.5">
@@ -129,14 +167,14 @@ export function ConceptPanel({ concept: c, states, progress, onSelect, onClose }
         )}
         {deeperByGrade.length > 0 && (
           <details className="group mt-2">
-            <summary className="cursor-pointer list-none rounded-lg py-1 text-xs font-medium text-brand-deep hover:underline">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-lg text-xs font-medium text-brand-deep hover:underline">
               <span className="group-open:hidden">더 깊은 뿌리 {deeper.length}개 보기</span>
               <span className="hidden group-open:inline">더 깊은 뿌리 접기</span>
             </summary>
             <div className="mt-1.5 flex flex-col gap-2">
               {deeperByGrade.map(({ g, list }) => (
                 <div key={g.id}>
-                  <p className="mb-1 text-[0.7rem] font-semibold text-ink-faint">{g.label}</p>
+                  <p className="mb-1 text-[0.7rem] font-semibold text-ink-soft">{g.label}</p>
                   <ul className="grid gap-1.5">
                     {list.map((p) => (
                       <ConceptChip key={p.id} c={p} state={st(p.id)} onSelect={onSelect} />
@@ -151,7 +189,7 @@ export function ConceptPanel({ concept: c, states, progress, onSelect, onClose }
 
       <section aria-labelledby="next-h">
         <h3 id="next-h" className="text-sm font-semibold text-ink">
-          다음 개념 <span className="font-normal text-ink-faint">— 이걸 딛고 가요</span>
+          다음 개념 <span className="font-normal text-ink-soft">— 이걸 딛고 가요</span>
         </h3>
         {next.length ? (
           <ul className="mt-2 grid gap-1.5">
