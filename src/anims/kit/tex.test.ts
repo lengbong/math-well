@@ -32,6 +32,25 @@ describe("layoutTex", () => {
     const tight = measureTex("한주기2\\pi", 20).width;
     expect(spaced).toBeGreaterThan(tight);
   });
+  it("거듭제곱근: 지수는 작게 근호 왼쪽 위, 근호와 본체보다 왼쪽", () => {
+    const box = layoutTex("\\sqrt[3]{64}", 24);
+    const g = glyphs(box.items);
+    const idx = g.find((i) => i.ch === "3")!;
+    const six = g.find((i) => i.ch === "6")!;
+    expect(idx.size).toBeLessThan(24);
+    expect(idx.x).toBeLessThan(six.x);
+    expect(idx.y).toBeLessThan(six.y); // 위
+    const poly = box.items.find((i) => i.k === "poly");
+    expect(poly && poly.k === "poly" && idx.x).toBeGreaterThan(0);
+    expect(finite(box.items)).toBe(true);
+    // 지수가 넓으면 근호가 오른쪽으로 밀려 더 넓다
+    expect(measureTex("\\sqrt[10]{2}", 24).width).toBeGreaterThan(measureTex("\\sqrt{2}", 24).width);
+    expect(measureTex("\\sqrt[3]{2}", 24).height).toBeGreaterThanOrEqual(measureTex("\\sqrt{2}", 24).height);
+  });
+  it("\\iff · \\implies 는 겹화살표", () => {
+    expect(glyphs(layoutTex("a \\iff b", 24).items).map((i) => i.ch)).toContain("⇔");
+    expect(glyphs(layoutTex("a \\implies b", 24).items).map((i) => i.ch)).toContain("⇒");
+  });
   it("복잡한 식도 좌표가 모두 수", () => {
     const box = layoutTex("\\left( \\frac{a_{1}^{2}}{\\sqrt{b}} \\right) \\ne \\overline{AB} + \\textcolor{geometry}{\\sin \\theta} \\le 2\\pi", 24);
     expect(finite(box.items)).toBe(true);
@@ -62,7 +81,7 @@ describe("잘못 쓴 수식은 개발 중에 오류", () => {
     ["x^^2", "첨자"],
     ["\\frac{1}{2", "}"],
     ["\\textcolor{purple}{x}", "팔레트"],
-    ["\\sqrt[3]{x}", "거듭제곱근"],
+    ["\\sqrt[3{x}", "]"],
   ])("%s", (src, msg) => {
     expect(() => layoutTex(src, 24)).toThrow(msg);
   });
