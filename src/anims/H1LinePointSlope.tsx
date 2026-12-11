@@ -13,7 +13,7 @@ const T = { step: 0, grow: 4, off: 8.5, name: 12.5, rule: 16, end: 20 };
 
 export const meta: AnimMeta = {
   title: "직선 위의 점까지 그린 계단은 늘 '세로 = 기울기 × 가로'라서, 그 관계가 직선의 방정식이 돼요",
-  strand: "function",
+  strand: "geometry",
   duration: T.end,
   chapters: [
     { at: T.step, caption: "A$(2, 1)$을 지나고 기울기가 $2$인 직선이에요. 오른쪽 1칸마다 위로 2칸이에요." },
