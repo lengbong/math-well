@@ -410,6 +410,7 @@ const L = numberLine({ min: -5, max: 5, x0: 40, x1: 440, y: 200 });
 - 분수 `\frac{a}{b}`(`\dfrac`·`\tfrac`도 같은 크기) · 제곱근 `\sqrt{2}` · 윗줄 `\overline{AB}`(`\bar`) · 괄호 늘이기 `\left( … \right)`(`( ) [ ] | \{ \} \|`, 빈 쪽은 `.`)
 - 연산·관계: `\times \div \cdot \pm \circ \cup \cap \land \lor \le \leq \ge \geq \ne \neq \approx \equiv \sim \propto \to \rightarrow \leftarrow \leftrightarrow \Rightarrow \Leftrightarrow \in \subset \subseteq \supset \supseteq \perp \parallel \mid`
 - 기타: `\infty \angle \triangle \degree \prime \partial \nabla \forall \exists \vert \| \cdots \ldots \dots \int \colon \{ \} \lbrace \rbrace \% \& \# \_`
+- 빈칸·도형·비스듬한 화살표: `\square`(□, `\Box`도) `\bigcirc`(○) `\nearrow \searrow \nwarrow \swarrow` — 한글만큼 넓게 잰다(`\;`로 띄우지 않아도 된다)
 - 그리스 문자: `\alpha`~`\omega`(`\varepsilon \vartheta \varpi \varrho \varsigma \varphi` 포함), `\Gamma \Delta \Theta \Lambda \Xi \Pi \Sigma \Upsilon \Phi \Psi \Omega`
 - 함수 이름: `\sin \cos \tan \cot \sec \csc \log \ln \exp \lim \max \min \det \arcsin \arccos \arctan`, 그 밖은 `\operatorname{이름}`
 - 보통 글: `\text{…}`(`\textrm`·`\mathrm`·`\textup`) — 안에 한글 가능, **명령은 못 쓴다**(수식 부분은 `\text` 밖에)
