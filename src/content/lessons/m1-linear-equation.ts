@@ -14,9 +14,42 @@ const lesson: Lesson = {
 
   hook: {
     title: "건너가면 부호가 바뀐다?",
-    md: `선배들이 이렇게 말하는 걸 들어 본 적 있나요? "항을 등호 건너편으로 넘기면 부호를 바꿔 줘." 그런데 **왜** 바뀌는 걸까요? 그냥 외워야 하는 규칙일까요?
-
-아래 판에서 $+3$을 눌러 건너편으로 보내 보세요. 아래에 나타나는 식에서 $+3$은 어디로 사라지고, 오른쪽의 $-3$은 어디서 왔을까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "쉬는 시간",
+        actors: [
+          { who: "junho", mood: "happy", pose: "point" },
+          { who: "minseo", mood: "neutral" },
+        ],
+        lines: [
+          { who: "junho", text: "선배가 알려 줬어. 항을 등호 건너편으로 넘기면 된대!" },
+          { who: "minseo", text: "그럼 $2x + 3 = 9$로 해 보자." },
+        ],
+        prop: { item: "paper", label: "$2x + 3 = 9$" },
+      },
+      {
+        actors: [
+          { who: "junho", mood: "proud", pose: "cheer" },
+          { who: "minseo", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "junho", text: "3을 넘기면 $2x = 9 + 3$, 그러니까 $x = 6$!" },
+          { who: "minseo", text: "$x = 6$이면 좌변은 15야. 9가 아닌데?" },
+        ],
+      },
+      {
+        actors: [
+          { who: "harin", mood: "thinking", pose: "think" },
+          { who: "pago", mood: "happy", pose: "peek" },
+        ],
+        lines: [
+          { who: "harin", text: "선배는 부호도 바꾸랬어. 그런데 왜 바꿔야 해?" },
+          { who: "pago", text: "건너간 $+3$은 왜 $-3$이 될까요?" },
+        ],
+      },
+    ],
+    md: "아래 판에서 $+3$을 눌러 건너편으로 보내 보세요. 사라진 $+3$과 새로 생긴 $-3$은 어떤 사이일까요?",
     widget: { widget: "TransposeFlipBoard", params: { equation: "2x + 3 = 9" } },
   },
 
@@ -46,11 +79,17 @@ const lesson: Lesson = {
           caption: "+3을 누른 다음 짝을 지워 보세요. 남은 모습을 처음 식과 견주면 +3은 결국 어떻게 된 셈인가요?",
         },
         {
+          type: "anim",
+          anim: "M1TransposeJump",
+          caption: "양변에서 3을 뺀 식을 처음 식과 견주며, +3이 어디로 가서 무엇이 되는지 보세요.",
+        },
+        {
           type: "math",
           tex: "\\begin{aligned} 2x + 3 &= 9 \\\\ 2x + \\underbrace{3 - 3}_{0} &= 9 - 3 \\\\ 2x &= 9 - 3 \\end{aligned}",
         },
         {
           type: "check",
+          key: "transpose-why.5",
           question: {
             kind: "choice",
             prompt: "$x - 4 = 7$에서 $-4$를 이항한 식은 무엇일까요?",
@@ -434,6 +473,38 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [
+        { who: "junho", mood: "surprised" },
+        { who: "minseo", mood: "happy" },
+      ],
+      lines: [
+        { who: "junho", text: "양변에서 3을 빼면 왼쪽 $+3$은 사라지고, 오른쪽에 $-3$이 생기네!" },
+        { who: "minseo", text: "그래서 $2x = 6$, $x = 3$이야. 넣어 보면 9로 딱 맞아." },
+      ],
+      prop: { item: "paper", label: "$2x + 3 - 3 = 9 - 3$" },
+    },
+    {
+      scene: "classroom",
+      actors: [
+        { who: "pago", mood: "proud", pose: "point" },
+        { who: "junho", mood: "happy", pose: "cheer" },
+      ],
+      lines: [
+        { who: "pago", text: "맞아요. 이항은 양변에서 같은 수를 빼는 일을 줄여 쓴 거예요." },
+        { who: "junho", text: "이유를 아니까 이제 외울 필요가 없겠다!" },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M1TransposeJump" },
+    tex: "x + a = b \\;\\to\\; x = b - a",
+    line: "이항은 양변에 같은 수를 더하거나 빼는 일을 줄여 쓴 거라서, 건너가면 부호가 바뀌어요.",
+  },
 };
 
 export default lesson;
