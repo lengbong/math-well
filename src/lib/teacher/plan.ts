@@ -83,6 +83,8 @@ function autoSay(b: Block, n: number): Line[] {
       return [line(`식으로 쓰면 이래요. $${b.tex}$`, `식으로 쓰면 이래요. ${texToSpeech(b.tex)}.`)];
     case "widget":
       return [line(b.caption ?? "그림을 직접 움직여 보세요.")];
+    case "anim":
+      return [line(b.caption ?? "▶를 눌러 그림이 움직이는 것을 보세요.")];
     case "callout": {
       const lead = b.tone === "idea" ? "정리해 볼게요." : b.tone === "warn" ? "여기서 조심할 점이 있어요." : b.tone === "history" ? "옛날 이야기 하나 할게요." : "";
       const title = b.title ? `**${b.title}**. ` : "";
@@ -95,7 +97,7 @@ function autoSay(b: Block, n: number): Line[] {
   }
 }
 
-const waitOf = (b: Block): Wait => (b.type === "widget" ? "touch" : b.type === "check" ? "solve" : "speech");
+const waitOf = (b: Block): Wait => (b.type === "widget" || b.type === "anim" ? "touch" : b.type === "check" ? "solve" : "speech");
 
 function questionCue(q: Question, extra?: { onSolve?: Line[]; onMiss?: Line[] }): QuestionCue {
   return {
@@ -137,7 +139,7 @@ export function buildClassPlan(lesson: Lesson, script: TeacherScript): ClassPlan
       const bc = cue.blocks?.[i] ?? {};
       const at = `${step.id}.${i}`;
       const beat: Beat = { block: i, at, lines: toLines(bc.say) ?? autoSay(b, checks), wait: waitOf(b) };
-      if (b.type === "widget") beat.onTouch = toLines(bc.onTouch) ?? [line(DEFAULT_TOUCH[touchN++ % DEFAULT_TOUCH.length])];
+      if (b.type === "widget" || b.type === "anim") beat.onTouch = toLines(bc.onTouch) ?? [line(DEFAULT_TOUCH[touchN++ % DEFAULT_TOUCH.length])];
       if (b.type === "check") {
         checks++;
         const qc = questionCue(b.question, { onSolve: toLines(bc.onSolve), onMiss: toLines(bc.onMiss) });
@@ -200,7 +202,7 @@ export function checkTeacherScript(lesson: Lesson, script: TeacherScript): strin
         errors.push(`${id}: 없는 블록 번호 ${k}`);
         continue;
       }
-      if (bc.onTouch && b.type !== "widget") errors.push(`${id}.${i}: 위젯이 아닌데 onTouch가 있어요(${b.type})`);
+      if (bc.onTouch && b.type !== "widget" && b.type !== "anim") errors.push(`${id}.${i}: 위젯·움직이는 그림이 아닌데 onTouch가 있어요(${b.type})`);
       if ((bc.onSolve || bc.onMiss) && b.type !== "check") errors.push(`${id}.${i}: 문제가 아닌데 onSolve/onMiss가 있어요(${b.type})`);
       if (bc.say && !bc.say.length) errors.push(`${id}.${i}: say가 비었어요`);
     }

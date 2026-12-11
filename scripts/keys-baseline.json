@@ -1,0 +1,7063 @@
+{
+ "e6-average": {
+  "steps": [
+   "level-out",
+   "add-and-divide",
+   "compare-groups",
+   "work-backwards",
+   "one-value-moves"
+  ],
+  "whys": [
+   "why-add-divide",
+   "why-moving-same",
+   "why-not-divisible",
+   "why-not-in-data",
+   "why-between",
+   "why-whole-mean",
+   "why-zero-counts",
+   "why-missing",
+   "why-not-total",
+   "why-same-size",
+   "why-use-average",
+   "why-average-not-enough"
+  ],
+  "keys": [
+   "c:pages-mean",
+   "c:level-puzzle",
+   "c:allowance-week4",
+   "c:friday-game",
+   "c:new-friend",
+   "k:level-out.2",
+   "k:add-and-divide.4",
+   "k:compare-groups.2",
+   "k:work-backwards.1",
+   "k:one-value-moves.2"
+  ]
+ },
+ "e6-band-graph": {
+  "steps": [
+   "to-percent",
+   "drag-boundary",
+   "total-changes",
+   "compare-bands",
+   "how-to-draw"
+  ],
+  "whys": [
+   "why-hundred",
+   "why-percent-base",
+   "why-not-bar",
+   "why-count-from-band",
+   "why-same-percent",
+   "why-different-count-same-percent",
+   "why-band-length",
+   "why-compare-same-length"
+  ],
+  "keys": [
+   "c:fifty-percent",
+   "c:read-band",
+   "c:drag-to-target",
+   "c:band-cm",
+   "c:two-classes-soccer",
+   "c:make-forty",
+   "k:to-percent.3",
+   "k:drag-boundary.2",
+   "k:total-changes.2",
+   "k:compare-bands.2",
+   "k:how-to-draw.2"
+  ]
+ },
+ "e6-circle-area": {
+  "steps": [
+   "bounds",
+   "grid",
+   "slice",
+   "formula",
+   "use-formula"
+  ],
+  "whys": [
+   "why-use-area",
+   "why-use-later",
+   "why-r-twice",
+   "why-area-4x",
+   "why-really-rectangle",
+   "why-onion",
+   "why-half-circumference",
+   "why-circ-formula",
+   "why-exact",
+   "why-pi-3"
+  ],
+  "keys": [
+   "c:area-r3",
+   "c:area-d8",
+   "c:make-rect-1256",
+   "c:r-from-area",
+   "c:square-minus-circle",
+   "c:pizza",
+   "k:bounds.3",
+   "k:grid.2",
+   "k:slice.2",
+   "k:formula.4",
+   "k:use-formula.2",
+   "k:use-formula.4"
+  ]
+ },
+ "e6-circumference": {
+  "steps": [
+   "what-is-circumference",
+   "between-3-and-4",
+   "pi-ratio",
+   "archimedes",
+   "use-pi"
+  ],
+  "whys": [
+   "why-same-ratio",
+   "why-square-ratio",
+   "why-ratio-root",
+   "why-endless",
+   "why-which-approx",
+   "why-endless-division",
+   "why-diameter",
+   "why-measure-diameter",
+   "why-roll-distance",
+   "why-slip"
+  ],
+  "keys": [
+   "c:c-from-d",
+   "c:c-from-r",
+   "c:find-wheel",
+   "c:d-from-c",
+   "c:bike",
+   "c:double-d",
+   "k:what-is-circumference.2",
+   "k:between-3-and-4.3",
+   "k:pi-ratio.4",
+   "k:archimedes.2",
+   "k:use-pi.3",
+   "k:use-pi.4"
+  ]
+ },
+ "e6-cone-sphere": {
+  "steps": [
+   "spin",
+   "cone-parts",
+   "many-generators",
+   "sphere",
+   "compare"
+  ],
+  "whys": [
+   "why-slant-longer",
+   "why-slant-change",
+   "why-cone-not-pyramid",
+   "why-many-sided-pyramid",
+   "why-sphere-no-base",
+   "why-sphere-cut",
+   "why-use",
+   "why-use-lathe",
+   "why-semicircle-sphere",
+   "why-rect-cylinder"
+  ],
+  "keys": [
+   "c:cone-bases",
+   "c:sphere-diameter",
+   "c:make-cone-5",
+   "c:spin-triangle",
+   "c:same-view",
+   "c:sphere-in-cylinder",
+   "k:spin.2",
+   "k:cone-parts.3",
+   "k:compare.3",
+   "k:many-generators.2",
+   "k:sphere.3",
+   "k:compare.2"
+  ]
+ },
+ "e6-correspondence": {
+  "steps": [
+   "change-together",
+   "rule-as-formula",
+   "age-rule",
+   "joined-tables",
+   "rule-machine"
+  ],
+  "whys": [
+   "why-symbols",
+   "why-reverse",
+   "why-multiple",
+   "why-check-many",
+   "why-how-many",
+   "why-joined",
+   "why-plus-two",
+   "why-not-always",
+   "why-later"
+  ],
+  "keys": [
+   "c:tricycle",
+   "c:read-table",
+   "c:duck-legs",
+   "c:stick-squares",
+   "c:thirty-friends",
+   "k:change-together.2",
+   "k:rule-as-formula.1",
+   "k:age-rule.2",
+   "k:joined-tables.2",
+   "k:rule-machine.1"
+  ]
+ },
+ "e6-cuboid-net": {
+  "steps": [
+   "faces-edges-vertices",
+   "sketch",
+   "parallel-perpendicular",
+   "net-edges",
+   "net-lengths",
+   "cube-nets"
+  ],
+  "whys": [
+   "why-12-edges",
+   "why-another-count",
+   "why-8-vertices",
+   "why-many-nets",
+   "why-seven-cuts",
+   "why-eleven",
+   "why-parallel",
+   "why-perp-faces",
+   "why-no-2x2",
+   "why-five-row",
+   "why-where-net",
+   "why-box-shape"
+  ],
+  "keys": [
+   "c:cube-vertices",
+   "c:parallel-count",
+   "c:find-opposite",
+   "c:net-height",
+   "c:build-no-four",
+   "c:edge-sum",
+   "k:faces-edges-vertices.2",
+   "k:faces-edges-vertices.3",
+   "k:sketch.2",
+   "k:sketch.3",
+   "k:parallel-perpendicular.3",
+   "k:net-edges.2",
+   "k:net-lengths.2",
+   "k:cube-nets.2"
+  ]
+ },
+ "e6-cuboid-surface-area": {
+  "steps": [
+   "six-faces",
+   "pairs",
+   "net-view",
+   "cube"
+  ],
+  "whys": [
+   "why-use-surface",
+   "why-use-vs-volume",
+   "why-times-two",
+   "why-opposite-congruent",
+   "why-cm2",
+   "why-grid-count",
+   "why-same-volume-diff-surface",
+   "why-cube-small"
+  ],
+  "keys": [
+   "c:cube-3",
+   "c:cuboid-432",
+   "c:make-62",
+   "c:cube-from-surface",
+   "c:least-wrap",
+   "k:six-faces.2",
+   "k:pairs.3",
+   "k:net-view.4",
+   "k:cube.3"
+  ]
+ },
+ "e6-cuboid-volume": {
+  "steps": [
+   "compare-volume",
+   "unit-cm3",
+   "layers",
+   "formula",
+   "big-unit"
+  ],
+  "whys": [
+   "why-multiply",
+   "why-same-as-area",
+   "why-order",
+   "why-same-volume-shapes",
+   "why-million",
+   "why-small-3",
+   "why-water"
+  ],
+  "keys": [
+   "c:vol-432",
+   "c:vol-cube5",
+   "c:fit-height",
+   "c:missing-length",
+   "c:mixed-units",
+   "k:compare-volume.2",
+   "k:unit-cm3.2",
+   "k:layers.2",
+   "k:formula.3",
+   "k:big-unit.3"
+  ]
+ },
+ "e6-cylinder": {
+  "steps": [
+   "parts",
+   "vs-prism",
+   "net",
+   "label-fit",
+   "side-width"
+  ],
+  "whys": [
+   "why-rectangle",
+   "why-parallelogram",
+   "why-same-area",
+   "why-width-circumference",
+   "why-label-overlap",
+   "why-not-prism",
+   "why-many-sides",
+   "why-use",
+   "why-use-area",
+   "why-no-edge"
+  ],
+  "keys": [
+   "c:base-shape",
+   "c:width-r2",
+   "c:make-1884",
+   "c:r-from-width",
+   "c:can-label",
+   "c:side-area",
+   "k:parts.3",
+   "k:vs-prism.3",
+   "k:net.2",
+   "k:label-fit.3",
+   "k:side-width.3"
+  ]
+ },
+ "e6-decimal-div-natural": {
+  "steps": [
+   "natural-division-inside",
+   "break-down",
+   "as-fraction",
+   "bring-down-zero",
+   "zero-in-quotient"
+  ],
+  "whys": [
+   "why-where-used",
+   "why-average-link",
+   "why-count-tenths",
+   "why-point-place",
+   "why-tenth-means",
+   "why-break-allowed",
+   "why-remainder-before",
+   "why-never-ends",
+   "why-fraction-same",
+   "why-numerator-not-divisible",
+   "why-zero-needed",
+   "why-trailing-zero"
+  ],
+  "keys": [
+   "c:milk-share",
+   "c:estimate",
+   "c:ribbon-people",
+   "c:flour-bags",
+   "c:wrong-operation",
+   "k:natural-division-inside.4",
+   "k:break-down.3",
+   "k:as-fraction.3",
+   "k:bring-down-zero.3",
+   "k:zero-in-quotient.4"
+  ]
+ },
+ "e6-decimal-division": {
+  "steps": [
+   "how-many-times",
+   "change-unit",
+   "move-point",
+   "smaller-divisor"
+  ],
+  "whys": [
+   "why-where-used",
+   "why-unit-price",
+   "why-same-quotient",
+   "why-one-side",
+   "why-fraction-view",
+   "why-bigger",
+   "why-divide-by-one",
+   "why-fraction-divide-bigger",
+   "why-natural-divisor",
+   "why-only-ten"
+  ],
+  "keys": [
+   "c:ribbon-pieces",
+   "c:same-quotient",
+   "c:eight-cups",
+   "c:natural-by-decimal",
+   "c:garden-width",
+   "k:how-many-times.2",
+   "k:change-unit.3",
+   "k:move-point.5",
+   "k:smaller-divisor.3"
+  ]
+ },
+ "e6-divisors-multiples": {
+  "steps": [
+   "divisor",
+   "divisor-pairs",
+   "multiple",
+   "common-divisor",
+   "common-multiple"
+  ],
+  "whys": [
+   "why-one-divisor",
+   "why-zero-divisor",
+   "why-zero-multiple",
+   "why-pairs",
+   "why-no-pair",
+   "why-two-divisors",
+   "why-no-greatest-multiple",
+   "why-no-least-divisor",
+   "why-use-gcd-lcm",
+   "why-tiles"
+  ],
+  "keys": [
+   "c:count-24",
+   "c:near-50",
+   "c:all-36",
+   "c:pencils",
+   "c:bus-24",
+   "c:odd-divisors",
+   "k:divisor.3",
+   "k:divisor-pairs.3",
+   "k:multiple.2",
+   "k:common-divisor.3",
+   "k:common-multiple.3"
+  ]
+ },
+ "e6-fraction-div-natural": {
+  "steps": [
+   "natural-quotient",
+   "numerator-divisible",
+   "cut-finer",
+   "as-multiplication",
+   "mixed"
+  ],
+  "whys": [
+   "why-multiply-den",
+   "why-or-numerator",
+   "why-div-is-times",
+   "why-not-divisible-answer",
+   "why-remainder-still",
+   "why-order",
+   "why-which-numerator",
+   "why-always-smaller",
+   "why-divide-by-fraction",
+   "why-where-use",
+   "why-not-decimal"
+  ],
+  "keys": [
+   "c:eight-ninths",
+   "c:seven-by-three",
+   "c:four-fifths-three",
+   "c:rope",
+   "c:wrong-multiply",
+   "k:natural-quotient.3",
+   "k:numerator-divisible.3",
+   "k:cut-finer.4",
+   "k:as-multiplication.3",
+   "k:mixed.3"
+  ]
+ },
+ "e6-fraction-division": {
+  "steps": [
+   "same-denominator",
+   "fraction-quotient",
+   "different-denominator",
+   "natural-by-fraction",
+   "mixed"
+  ],
+  "whys": [
+   "why-bigger",
+   "why-when-smaller",
+   "why-less-than-one",
+   "why-common-then-divide",
+   "why-without-common",
+   "why-remainder",
+   "why-half-cup",
+   "why-use",
+   "why-share-or-measure"
+  ],
+  "keys": [
+   "c:nine-tenths",
+   "c:four-by-two-thirds",
+   "c:pour-twelfths",
+   "c:ribbon",
+   "c:cup-size",
+   "c:largest-quotient",
+   "k:same-denominator.3",
+   "k:fraction-quotient.4",
+   "k:different-denominator.3",
+   "k:natural-by-fraction.3",
+   "k:mixed.3"
+  ]
+ },
+ "e6-fraction-multiplication": {
+  "steps": [
+   "times-natural",
+   "natural-times",
+   "frac-times-frac",
+   "mixed"
+  ],
+  "whys": [
+   "why-multiply-dens",
+   "why-add-common",
+   "why-smaller",
+   "why-when-bigger",
+   "why-times-one",
+   "why-cancel-first",
+   "why-cancel-after",
+   "why-of-is-times",
+   "why-one-third-share",
+   "why-use-fraction-times",
+   "why-of-of"
+  ],
+  "keys": [
+   "c:five-sixths-3",
+   "c:quarter-two-sevenths",
+   "c:make-half",
+   "c:string",
+   "c:largest-box",
+   "k:times-natural.3",
+   "k:natural-times.3",
+   "k:frac-times-frac.4",
+   "k:mixed.4"
+  ]
+ },
+ "e6-layer-views": {
+  "steps": [
+   "slice-layers",
+   "build-from-layers",
+   "numbers",
+   "why-layers"
+  ],
+  "whys": [
+   "why-use-layers",
+   "why-inside-layer1",
+   "why-check-layers",
+   "why-exact",
+   "why-views-from-layers",
+   "why-many-ways",
+   "why-numbers-same"
+  ],
+  "keys": [
+   "c:sum-layers",
+   "c:layer2-rule",
+   "c:build-twelve",
+   "c:draw-layer2",
+   "c:views-and-layer2",
+   "k:slice-layers.2",
+   "k:build-from-layers.1",
+   "k:numbers.2",
+   "k:why-layers.2"
+  ]
+ },
+ "e6-percent": {
+  "steps": [
+   "into-hundred",
+   "rate-to-percent",
+   "amount-from-percent",
+   "find-rate"
+  ],
+  "whys": [
+   "why-times-100",
+   "why-fraction-hundred",
+   "why-back-to-rate",
+   "why-double-discount",
+   "why-base-changes",
+   "why-same-percent",
+   "why-more-people-lower"
+  ],
+  "keys": [
+   "c:fraction-to-percent",
+   "c:glasses-students",
+   "c:bike-percent",
+   "c:discount-rate",
+   "c:which-store",
+   "c:double-discount",
+   "k:into-hundred.3",
+   "k:rate-to-percent.3",
+   "k:amount-from-percent.4",
+   "k:find-rate.1"
+  ]
+ },
+ "e6-pie-graph": {
+  "steps": [
+   "band-to-circle",
+   "circle-ticks",
+   "change-data",
+   "choose-graph",
+   "judge-graph"
+  ],
+  "whys": [
+   "why-circle",
+   "why-when-band",
+   "why-start-top",
+   "why-big-first",
+   "why-angle",
+   "why-3-6",
+   "why-half-180",
+   "why-no-total",
+   "why-what-written"
+  ],
+  "keys": [
+   "c:quarter",
+   "c:widest",
+   "c:pie-target",
+   "c:savings",
+   "c:same-shape-40",
+   "c:wrong-choice",
+   "k:band-to-circle.2",
+   "k:circle-ticks.2",
+   "k:change-data.2",
+   "k:choose-graph.3",
+   "k:judge-graph.2"
+  ]
+ },
+ "e6-polygon-area": {
+  "steps": [
+   "unit-square",
+   "parallelogram",
+   "triangle",
+   "trapezoid",
+   "rhombus"
+  ],
+  "whys": [
+   "why-square-unit",
+   "why-square-shape",
+   "why-m2-cm2",
+   "why-not-slant",
+   "why-perimeter-area",
+   "why-same-perimeter",
+   "why-half",
+   "why-any-triangle",
+   "why-right-triangle",
+   "why-trapezoid-add",
+   "why-trapezoid-other",
+   "why-where-area",
+   "why-odd-shape"
+  ],
+  "keys": [
+   "c:pg-area",
+   "c:tri-area",
+   "c:make-triangle-15",
+   "c:trap-area",
+   "c:rhombus-diag",
+   "c:make-trapezoid-20",
+   "k:unit-square.3",
+   "k:parallelogram.3",
+   "k:triangle.3",
+   "k:trapezoid.3",
+   "k:rhombus.3"
+  ]
+ },
+ "e6-possibility": {
+  "steps": [
+   "words",
+   "numbers",
+   "experiment",
+   "bag",
+   "design"
+  ],
+  "whys": [
+   "why-not-exact",
+   "why-many-times",
+   "why-ratio",
+   "why-no-memory",
+   "why-evens-out",
+   "why-zero-to-one",
+   "why-quarter",
+   "why-same-fraction",
+   "why-size",
+   "why-bag-size",
+   "why-where-chance",
+   "why-fair-game"
+  ],
+  "keys": [
+   "c:dice-certain",
+   "c:white-stones",
+   "c:which-spinner",
+   "c:sure-blue",
+   "c:three-words",
+   "c:coin-streak",
+   "k:words.2",
+   "k:numbers.2",
+   "k:experiment.2",
+   "k:bag.2",
+   "k:design.1"
+  ]
+ },
+ "e6-prism": {
+  "steps": [
+   "what-is-prism",
+   "name-by-base",
+   "parts-and-height",
+   "count-parts",
+   "net"
+  ],
+  "whys": [
+   "why-use-prism",
+   "why-side-rectangle",
+   "why-slanted",
+   "why-cuboid-prism",
+   "why-cylinder-not",
+   "why-edges-three-times",
+   "why-vertices-twice",
+   "why-euler",
+   "why-many-nets",
+   "why-net-check"
+  ],
+  "keys": [
+   "c:name-octagon",
+   "c:faces-heptagon",
+   "c:mark-hexagon-edges",
+   "c:edges-to-vertices",
+   "c:edge-length-sum",
+   "k:what-is-prism.3",
+   "k:name-by-base.2",
+   "k:parts-and-height.2",
+   "k:count-parts.3",
+   "k:net.3"
+  ]
+ },
+ "e6-proportion": {
+  "steps": [
+   "what-is-proportion",
+   "cross-products",
+   "find-unknown",
+   "real-life"
+  ],
+  "whys": [
+   "why-where-used",
+   "why-just-times",
+   "why-cross-equal",
+   "why-converse",
+   "why-not-whole-multiple",
+   "why-equal-sign",
+   "why-swap-order",
+   "why-two-methods",
+   "why-check-answer",
+   "why-map",
+   "why-scale-meaning"
+  ],
+  "keys": [
+   "c:find-inner",
+   "c:fill-24",
+   "c:balance-15",
+   "c:cookie-sugar",
+   "c:map-scale",
+   "k:what-is-proportion.4",
+   "k:cross-products.3",
+   "k:find-unknown.4",
+   "k:real-life.1"
+  ]
+ },
+ "e6-proportional-distribution": {
+  "steps": [
+   "drag-divider",
+   "count-parts",
+   "share-money",
+   "simplify-first"
+  ],
+  "whys": [
+   "why-where-used",
+   "why-cut-rope",
+   "why-sum",
+   "why-times-fraction",
+   "why-fair",
+   "why-half-unfair",
+   "why-proportion-way",
+   "why-part-to-whole",
+   "why-not-divisible",
+   "why-check-before"
+  ],
+  "keys": [
+   "c:candy-1-2",
+   "c:check-sum",
+   "c:split-42",
+   "c:rectangle-perimeter",
+   "c:balls-money",
+   "c:marble-difference",
+   "k:drag-divider.3",
+   "k:count-parts.4",
+   "k:share-money.1",
+   "k:simplify-first.1",
+   "k:simplify-first.2"
+  ]
+ },
+ "e6-pyramid": {
+  "steps": [
+   "what-is-pyramid",
+   "name-pyramid",
+   "apex-height",
+   "count-pyramid",
+   "compare-prism"
+  ],
+  "whys": [
+   "why-triangle-sides",
+   "why-not-rectangle",
+   "why-one-base",
+   "why-apex-name",
+   "why-plus-one",
+   "why-edges-double",
+   "why-pyramid-stable"
+  ],
+  "keys": [
+   "c:name-pentagon-pyramid",
+   "c:faces-pentagon-pyramid",
+   "c:make-seven-vertices",
+   "c:edges-to-faces",
+   "c:prism-vs-pyramid",
+   "k:what-is-pyramid.3",
+   "k:name-pyramid.2",
+   "k:apex-height.2",
+   "k:count-pyramid.3",
+   "k:compare-prism.2"
+  ]
+ },
+ "e6-quotient-rounding": {
+  "steps": [
+   "endless-quotient",
+   "round-quotient",
+   "one-more-digit",
+   "leftover"
+  ],
+  "whys": [
+   "why-where-used",
+   "why-money-split",
+   "why-repeat",
+   "why-few-remainders",
+   "why-five-up",
+   "why-exact-middle",
+   "why-not-cut",
+   "why-round-up-boat",
+   "why-leftover-point",
+   "why-check-leftover"
+  ],
+  "keys": [
+   "c:round-8-3",
+   "c:juice-left",
+   "c:rice-amount",
+   "c:which-digit",
+   "c:round-difference",
+   "k:endless-quotient.3",
+   "k:round-quotient.3",
+   "k:one-more-digit.1",
+   "k:leftover.3"
+  ]
+ },
+ "e6-ratio": {
+  "steps": [
+   "compare-two-ways",
+   "ratio-notation",
+   "ratio-value",
+   "same-ratio",
+   "percent"
+  ],
+  "whys": [
+   "why-not-subtract",
+   "why-when-subtract",
+   "why-division-times",
+   "why-not-divisible",
+   "why-base-right",
+   "why-find-base",
+   "why-whole-base",
+   "why-multiply-same",
+   "why-not-add",
+   "why-equal-fraction",
+   "why-hundred",
+   "why-over-100",
+   "why-under-1"
+  ],
+  "keys": [
+   "c:find-base",
+   "c:puppy-rate",
+   "c:big-jug",
+   "c:discount",
+   "c:which-stronger",
+   "k:compare-two-ways.2",
+   "k:ratio-notation.5",
+   "k:ratio-value.4",
+   "k:same-ratio.2",
+   "k:percent.4"
+  ]
+ },
+ "e6-ratio-properties": {
+  "steps": [
+   "multiply-both",
+   "divide-both",
+   "decimal-ratio",
+   "fraction-ratio"
+  ],
+  "whys": [
+   "why-where-used",
+   "why-tv-16-9",
+   "why-rate-same",
+   "why-equal-fraction-root",
+   "why-not-zero",
+   "why-simplest",
+   "why-gcd",
+   "why-lcm",
+   "why-any-common-multiple",
+   "why-add-breaks",
+   "why-add-same-ok"
+  ],
+  "keys": [
+   "c:same-rate",
+   "c:simplest-18-27",
+   "c:fraction-puzzle",
+   "c:mixed-ratio",
+   "c:rectangle-side",
+   "k:multiply-both.3",
+   "k:divide-both.3",
+   "k:decimal-ratio.1",
+   "k:fraction-ratio.3"
+  ]
+ },
+ "e6-reciprocal-division": {
+  "steps": [
+   "one-part-then-whole",
+   "reciprocal",
+   "multiply-by-reciprocal",
+   "same-as-common",
+   "naturals-and-mixed"
+  ],
+  "whys": [
+   "why-flip",
+   "why-find-one",
+   "why-same-as-common",
+   "why-product-one",
+   "why-zero-reciprocal",
+   "why-not-first",
+   "why-order-matters",
+   "why-natural-too",
+   "why-unit-fraction",
+   "why-where-use",
+   "why-not-always-common"
+  ],
+  "keys": [
+   "c:reciprocal-mixed",
+   "c:seven-eighths",
+   "c:find-divisor",
+   "c:paint",
+   "c:wrong-divide",
+   "c:bigger-quotient",
+   "k:one-part-then-whole.3",
+   "k:reciprocal.5",
+   "k:multiply-by-reciprocal.3",
+   "k:same-as-common.5",
+   "k:naturals-and-mixed.3"
+  ]
+ },
+ "e6-reduce-common-denominator": {
+  "steps": [
+   "equivalent",
+   "reduce",
+   "common-denominator",
+   "compare"
+  ],
+  "whys": [
+   "why-same-size",
+   "why-not-add",
+   "why-divide-common",
+   "why-gcd-reduce",
+   "why-is-lowest",
+   "why-common-to-compare",
+   "why-same-numerator",
+   "why-any-common",
+   "why-multiply-dens",
+   "why-product-is-lcm",
+   "why-use-reduce-common",
+   "why-must-lowest"
+  ],
+  "keys": [
+   "c:lowest-18-24",
+   "c:den-35",
+   "c:simplest-12-18",
+   "c:lcd-4-6",
+   "c:lcd-6-9",
+   "c:largest-of-three",
+   "k:equivalent.4",
+   "k:reduce.3",
+   "k:common-denominator.3",
+   "k:compare.2"
+  ]
+ },
+ "e6-solid-views": {
+  "steps": [
+   "hidden",
+   "three-views",
+   "tallest-hides",
+   "draw-view",
+   "build-from-views",
+   "min-max"
+  ],
+  "whys": [
+   "why-three-views",
+   "why-back-view",
+   "why-not-unique",
+   "why-how-sure",
+   "why-top-count",
+   "why-max-height"
+  ],
+  "keys": [
+   "c:match-front-top",
+   "c:top-five",
+   "c:draw-side",
+   "c:max-count",
+   "c:fewest",
+   "k:hidden.2",
+   "k:three-views.3",
+   "k:tallest-hides.2",
+   "k:tallest-hides.3",
+   "k:draw-view.1",
+   "k:build-from-views.1",
+   "k:min-max.2"
+  ]
+ },
+ "h1-circle-equation": {
+  "steps": [
+   "taut-rope",
+   "stairs",
+   "move-stake",
+   "read-equation",
+   "unfold"
+  ],
+  "whys": [
+   "why-no-root",
+   "why-square-safe",
+   "why-pythagoras",
+   "why-opposite-sign",
+   "why-minus-negative",
+   "why-always-circle",
+   "why-complete-square",
+   "why-use",
+   "why-circles-meet"
+  ],
+  "keys": [
+   "c:center-radius",
+   "c:through-point",
+   "c:unfold-radius",
+   "c:build-general",
+   "c:center-on-axis",
+   "c:touch-both-axes",
+   "k:taut-rope.0",
+   "k:stairs.4",
+   "k:move-stake.3",
+   "k:read-equation.0",
+   "k:read-equation.1",
+   "k:unfold.7"
+  ]
+ },
+ "h1-circle-line": {
+  "steps": [
+   "count-by-gap",
+   "slanted-gap",
+   "substitute",
+   "tangent-slope",
+   "tangent-point"
+  ],
+  "whys": [
+   "why-two-methods",
+   "why-which-method",
+   "why-distance-formula",
+   "why-perpendicular",
+   "why-product-minus-one",
+   "why-tangent-m3",
+   "why-vertical-tangent",
+   "why-vertical-no-slope",
+   "why-use",
+   "why-use-wall"
+  ],
+  "keys": [
+   "c:count-high-line",
+   "c:tangent-at-point",
+   "c:slope-three-quarters",
+   "c:integer-k",
+   "c:chord-length",
+   "c:outside-point",
+   "k:count-by-gap.2",
+   "k:slanted-gap.4",
+   "k:substitute.5",
+   "k:tangent-slope.0",
+   "k:tangent-slope.3",
+   "k:tangent-point.3"
+  ]
+ },
+ "h1-combination": {
+  "steps": [
+   "all-bundles",
+   "erase-order",
+   "choose-is-leave",
+   "two-baskets",
+   "shapes"
+  ],
+  "whys": [
+   "why-divide-r-factorial",
+   "why-same-size-bundle",
+   "why-perm-or-comb",
+   "why-roles",
+   "why-complement",
+   "why-nc0",
+   "why-learn",
+   "why-lotto-hard",
+   "why-shapes",
+   "why-collinear"
+  ],
+  "keys": [
+   "c:clean-duty",
+   "c:value-7c3",
+   "c:triangle-hunt",
+   "c:at-least-one-girl",
+   "c:decagon-diagonals",
+   "c:solve-nc2",
+   "k:all-bundles.0",
+   "k:erase-order.4",
+   "k:choose-is-leave.2",
+   "k:two-baskets.2",
+   "k:shapes.2"
+  ]
+ },
+ "h1-complex-number": {
+  "steps": [
+   "half-turn",
+   "powers-of-i",
+   "complex-point",
+   "add-sub",
+   "multiply",
+   "conjugate-division"
+  ],
+  "whys": [
+   "why-real",
+   "why-neg-flip",
+   "why-use",
+   "why-rotate-any",
+   "why-two-roots",
+   "why-sqrt-mult",
+   "why-sqrt-two",
+   "why-conjugate",
+   "why-conj-real",
+   "why-rationalize",
+   "why-no-order",
+   "why-ineq-flip"
+  ],
+  "keys": [
+   "c:i-sum",
+   "c:read-parts",
+   "c:reach-minus-i",
+   "c:equal-complex",
+   "c:divide-boss",
+   "c:power-boss",
+   "k:half-turn.4",
+   "k:powers-of-i.4",
+   "k:complex-point.3",
+   "k:add-sub.5",
+   "k:multiply.4",
+   "k:conjugate-division.5"
+  ]
+ },
+ "h1-composite-function": {
+  "steps": [
+   "two-machines",
+   "arrows-twice",
+   "order-matters",
+   "by-formula",
+   "three-machines"
+  ],
+  "whys": [
+   "why-use",
+   "why-not-one-by-one",
+   "why-right-first",
+   "why-whole-expression",
+   "why-order",
+   "why-order-same",
+   "why-domain-fit",
+   "why-divide-zero"
+  ],
+  "keys": [
+   "c:warm-value",
+   "c:read-table",
+   "c:make-thirteen",
+   "c:difference",
+   "c:boss-commute",
+   "k:two-machines.3",
+   "k:arrows-twice.5",
+   "k:order-matters.3",
+   "k:by-formula.4",
+   "k:three-machines.3"
+  ]
+ },
+ "h1-discriminant": {
+  "steps": [
+   "count-crossings",
+   "formula-gap",
+   "three-cases",
+   "letter-coefficient",
+   "half-d"
+  ],
+  "whys": [
+   "why-where-from",
+   "why-perfect-square",
+   "why-formula-again",
+   "why-use",
+   "why-ball-20",
+   "why-double",
+   "why-ab-zero",
+   "why-no-root",
+   "why-conj-pair"
+  ],
+  "keys": [
+   "c:judge-1",
+   "c:compute-d",
+   "c:make-double",
+   "c:imaginary-min",
+   "c:real-root-boss",
+   "c:double-sum-boss",
+   "k:count-crossings.2",
+   "k:formula-gap.6",
+   "k:three-cases.4",
+   "k:letter-coefficient.1",
+   "k:letter-coefficient.3",
+   "k:half-d.4"
+  ]
+ },
+ "h1-distance-points": {
+  "steps": [
+   "same-row",
+   "stairs",
+   "formula",
+   "equidistant",
+   "triangle-shape"
+  ],
+  "whys": [
+   "why-not-add",
+   "why-squares",
+   "why-no-abs",
+   "why-neg-times-neg",
+   "why-order",
+   "why-number-line-gap",
+   "why-learn",
+   "why-coords-not-ruler"
+  ],
+  "keys": [
+   "c:warmup-345",
+   "c:from-origin",
+   "c:make-five",
+   "c:axis-equal",
+   "c:boss-right-angle",
+   "k:same-row.2",
+   "k:stairs.2",
+   "k:formula.4",
+   "k:equidistant.0",
+   "k:triangle-shape.1"
+  ]
+ },
+ "h1-factor-higher": {
+  "steps": [
+   "factor-theorem",
+   "candidates",
+   "synthetic-division",
+   "factor-all",
+   "patterns"
+  ],
+  "whys": [
+   "why-factor-theorem",
+   "why-remainder-recall",
+   "why-divisors",
+   "why-divisor-meaning",
+   "why-synthetic-works",
+   "why-long-division-recall",
+   "why-use",
+   "why-product-zero",
+   "why-middle-school",
+   "why-cube-formula"
+  ],
+  "keys": [
+   "c:find-a-divisible",
+   "c:which-factor",
+   "c:synthetic-chain",
+   "c:square-sum",
+   "c:leading-two",
+   "k:factor-theorem.3",
+   "k:candidates.3",
+   "k:synthetic-division.3",
+   "k:factor-all.1",
+   "k:patterns.7"
+  ]
+ },
+ "h1-figure-transform": {
+  "steps": [
+   "slide-point",
+   "flip-point",
+   "flag-chain",
+   "slide-figure",
+   "flip-figure"
+  ],
+  "whys": [
+   "why-minus-m",
+   "why-parabola-shift",
+   "why-swap",
+   "why-swap-check",
+   "why-two-flips",
+   "why-quadrant",
+   "why-use",
+   "why-use-hyperbola"
+  ],
+  "keys": [
+   "c:flip-x",
+   "c:slide-point-sum",
+   "c:move-circle",
+   "c:slide-line",
+   "c:triangle-area",
+   "c:parabola-shift",
+   "k:slide-point.2",
+   "k:flip-point.2",
+   "k:flag-chain.0",
+   "k:slide-figure.4",
+   "k:flip-figure.4"
+  ]
+ },
+ "h1-function": {
+  "steps": [
+   "one-arrow-each",
+   "domain-codomain-range",
+   "vertical-line",
+   "one-to-one",
+   "bijection",
+   "identity-constant"
+  ],
+  "whys": [
+   "why-learn",
+   "why-same-as-middle",
+   "why-codomain",
+   "why-range-subset",
+   "why-vertical",
+   "why-graph-points",
+   "why-same-count",
+   "why-same-count-converse",
+   "why-same-function",
+   "why-domain-matters"
+  ],
+  "keys": [
+   "c:read-range",
+   "c:range-five-six",
+   "c:bijection-values",
+   "c:fill-the-box",
+   "c:boss-parabola-bijection",
+   "k:one-arrow-each.3",
+   "k:domain-codomain-range.3",
+   "k:vertical-line.3",
+   "k:one-to-one.4",
+   "k:bijection.4",
+   "k:identity-constant.3"
+  ]
+ },
+ "h1-higher-degree-equation": {
+  "steps": [
+   "cubic-roots",
+   "imaginary-roots",
+   "substitution",
+   "system-substitute",
+   "system-factor"
+  ],
+  "whys": [
+   "why-factor-solves",
+   "why-zero-product",
+   "why-three-roots",
+   "why-root-factor",
+   "why-imaginary-where",
+   "why-no-touch",
+   "why-imaginary-what",
+   "why-eliminate",
+   "why-substitution-recall",
+   "why-use",
+   "why-gps"
+  ],
+  "keys": [
+   "c:count-roots",
+   "c:line-parabola",
+   "c:quartic-real",
+   "c:system-product",
+   "c:third-root",
+   "c:chunk-quartic",
+   "k:cubic-roots.3",
+   "k:imaginary-roots.3",
+   "k:substitution.3",
+   "k:system-substitute.5",
+   "k:system-factor.1"
+  ]
+ },
+ "h1-inverse-function": {
+  "steps": [
+   "flip-arrows",
+   "cannot-flip",
+   "undo-machine",
+   "mirror",
+   "find-formula"
+  ],
+  "whys": [
+   "why-use",
+   "why-celsius",
+   "why-not-reciprocal",
+   "why-minus-one-name",
+   "why-swap",
+   "why-swap-mirror",
+   "why-bijection-only",
+   "why-restrict-domain",
+   "why-reverse-order",
+   "why-reverse-check"
+  ],
+  "keys": [
+   "c:warm-inverse-value",
+   "c:mirror-meet",
+   "c:fix-one-arrow",
+   "c:two-conditions",
+   "c:boss-meet-off-mirror",
+   "k:flip-arrows.4",
+   "k:cannot-flip.3",
+   "k:undo-machine.0",
+   "k:mirror.3",
+   "k:find-formula.5"
+  ]
+ },
+ "h1-irrational-function": {
+  "steps": [
+   "mirror-of-square",
+   "inside-root",
+   "shift",
+   "four-directions",
+   "rationalize"
+  ],
+  "whys": [
+   "why-use",
+   "why-slow",
+   "why-nonnegative",
+   "why-square-nonnegative",
+   "why-half",
+   "why-sqrt4",
+   "why-minus-inside",
+   "why-reflect-rule",
+   "why-rationalize",
+   "why-rationalize-numbers"
+  ],
+  "keys": [
+   "c:warm-value",
+   "c:move-start",
+   "c:left-down",
+   "c:inverse-value",
+   "c:boss-find-abc",
+   "k:mirror-of-square.3",
+   "k:inside-root.3",
+   "k:shift.3",
+   "k:four-directions.3",
+   "k:rationalize.5"
+  ]
+ },
+ "h1-line-equation": {
+  "steps": [
+   "slope-step",
+   "point-slope",
+   "two-points",
+   "vertical",
+   "general"
+  ],
+  "whys": [
+   "why-any-point",
+   "why-equation-graph",
+   "why-same-slope",
+   "why-similar",
+   "why-vertical",
+   "why-divide-zero",
+   "why-not-function",
+   "why-learn",
+   "why-linear-function-recall"
+  ],
+  "keys": [
+   "c:warmup-point-slope",
+   "c:warmup-two-points",
+   "c:two-stars",
+   "c:x-intercept",
+   "c:boss-collinear",
+   "k:slope-step.2",
+   "k:point-slope.3",
+   "k:two-points.2",
+   "k:vertical.2",
+   "k:general.4"
+  ]
+ },
+ "h1-linear-inequality-system": {
+  "steps": [
+   "both-lights",
+   "solve-each",
+   "special-cases",
+   "abc-form",
+   "abs-ineq",
+   "abs-cases"
+  ],
+  "whys": [
+   "why-and",
+   "why-or",
+   "why-number-line",
+   "why-use",
+   "why-tolerance",
+   "why-abc",
+   "why-flip",
+   "why-abs-cases",
+   "why-abs-meaning"
+  ],
+  "keys": [
+   "c:count-ints",
+   "c:no-overlap",
+   "c:three-integers",
+   "c:abs-sum",
+   "c:param-boss",
+   "c:two-abs-boss",
+   "k:both-lights.3",
+   "k:solve-each.5",
+   "k:special-cases.3",
+   "k:abc-form.5",
+   "k:abs-ineq.4",
+   "k:abs-cases.3"
+  ]
+ },
+ "h1-matrix": {
+  "steps": [
+   "table-to-matrix",
+   "add-sub",
+   "scalar",
+   "matrix-equation"
+  ],
+  "whys": [
+   "why-matrix-at-all",
+   "why-simultaneous",
+   "why-same-place",
+   "why-like-terms",
+   "why-row-first",
+   "why-order-promise",
+   "why-learn",
+   "why-photo-matrix",
+   "why-negative",
+   "why-sub-as-add"
+  ],
+  "keys": [
+   "c:read-shape",
+   "c:add-entry",
+   "c:find-x-sub",
+   "c:equal-matrices",
+   "c:sum-and-difference",
+   "c:solve-2x",
+   "k:table-to-matrix.3",
+   "k:add-sub.2",
+   "k:scalar.2",
+   "k:matrix-equation.0",
+   "k:matrix-equation.2"
+  ]
+ },
+ "h1-matrix-multiplication": {
+  "steps": [
+   "row-times-column",
+   "matrix-times-matrix",
+   "shape-rule",
+   "order-matters",
+   "identity-power"
+  ],
+  "whys": [
+   "why-not-same-place",
+   "why-multiply-then-add",
+   "why-ab-ne-ba",
+   "why-sometimes-equal",
+   "why-shape",
+   "why-result-shape",
+   "why-learn",
+   "why-ai",
+   "why-square",
+   "why-square-formula"
+  ],
+  "keys": [
+   "c:stationery-bill",
+   "c:product-shape",
+   "c:fill-2x3",
+   "c:ab-minus-ba",
+   "c:commute-hunt",
+   "c:power-pattern",
+   "k:row-times-column.3",
+   "k:matrix-times-matrix.3",
+   "k:shape-rule.2",
+   "k:order-matters.2",
+   "k:identity-power.2"
+  ]
+ },
+ "h1-necessary-sufficient": {
+  "steps": [
+   "converse",
+   "contrapositive",
+   "sufficient-necessary",
+   "iff",
+   "reading"
+  ],
+  "whys": [
+   "why-wet",
+   "why-dry",
+   "why-contrapositive",
+   "why-same-counter",
+   "why-double-not",
+   "why-names",
+   "why-memorize",
+   "why-use",
+   "why-range"
+  ],
+  "keys": [
+   "c:converse-of",
+   "c:contrapositive-of",
+   "c:make-necessary",
+   "c:max-a",
+   "c:abs-range",
+   "k:converse.2",
+   "k:contrapositive.2",
+   "k:sufficient-necessary.3",
+   "k:iff.2",
+   "k:reading.2"
+  ]
+ },
+ "h1-parallel-perpendicular": {
+  "steps": [
+   "parallel",
+   "rotate",
+   "product",
+   "build",
+   "shape-check"
+  ],
+  "whys": [
+   "why-minus-one",
+   "why-rotate-swap",
+   "why-parallel-never-meet",
+   "why-corresponding-angles",
+   "why-vertical-line",
+   "why-vertical-equation",
+   "why-learn",
+   "why-tangent-perp"
+  ],
+  "keys": [
+   "c:warmup-perp-choice",
+   "c:warmup-parallel-a",
+   "c:parallel-star",
+   "c:perp-general",
+   "c:boss-bisector",
+   "c:boss-param",
+   "k:parallel.2",
+   "k:rotate.0",
+   "k:product.3",
+   "k:build.2",
+   "k:shape-check.1"
+  ]
+ },
+ "h1-permutation": {
+  "steps": [
+   "all-lines",
+   "npr",
+   "factorial",
+   "npr-by-factorial",
+   "glue"
+  ],
+  "whys": [
+   "why-one-less",
+   "why-multiply-not-add",
+   "why-zero-factorial",
+   "why-empty-product",
+   "why-order-matters",
+   "why-named-seats",
+   "why-learn",
+   "why-repeat-digits",
+   "why-glue",
+   "why-glue-inside"
+  ],
+  "keys": [
+   "c:relay-order",
+   "c:president-vice",
+   "c:find-all-twelve",
+   "c:even-three-digit",
+   "c:odd-with-zero",
+   "c:girls-apart",
+   "k:all-lines.0",
+   "k:npr.3",
+   "k:factorial.2",
+   "k:npr-by-factorial.3",
+   "k:glue.2"
+  ]
+ },
+ "h1-point-line-distance": {
+  "steps": [
+   "shortest",
+   "easy-lines",
+   "bands",
+   "why-root",
+   "formula",
+   "parallel-lines"
+  ],
+  "whys": [
+   "why-perp-shortest",
+   "why-foot-coords",
+   "why-abs",
+   "why-abs-meaning",
+   "why-divide-root",
+   "why-root-is-distance",
+   "why-learn",
+   "why-triangle-area"
+  ],
+  "keys": [
+   "c:warmup-horizontal",
+   "c:warmup-origin",
+   "c:band-three",
+   "c:slope-form",
+   "c:boss-find-k",
+   "c:boss-area",
+   "k:shortest.2",
+   "k:easy-lines.2",
+   "k:bands.0",
+   "k:formula.4",
+   "k:parallel-lines.2"
+  ]
+ },
+ "h1-polynomial-operations": {
+  "steps": [
+   "tiles-and-order",
+   "add-subtract",
+   "multiply-area",
+   "multiply-grid",
+   "divide-tiles",
+   "long-division"
+  ],
+  "whys": [
+   "why-x-length",
+   "why-x2-x-differ",
+   "why-letter-number",
+   "why-square-not",
+   "why-formula-memorize",
+   "why-remainder-small",
+   "why-number-remainder",
+   "why-use",
+   "why-error-check",
+   "why-flip-sign",
+   "why-minus-times"
+  ],
+  "keys": [
+   "c:degree-leading",
+   "c:tile-floor",
+   "c:subtract-coef",
+   "c:grid-divide",
+   "c:unknown-coefs",
+   "k:tiles-and-order.3",
+   "k:add-subtract.3",
+   "k:multiply-area.4",
+   "k:multiply-grid.3",
+   "k:divide-tiles.3",
+   "k:long-division.3"
+  ]
+ },
+ "h1-proof": {
+  "steps": [
+   "words",
+   "odd-square",
+   "contrapositive",
+   "contradiction",
+   "am-gm",
+   "fence"
+  ],
+  "whys": [
+   "why-not-enough",
+   "why-computer",
+   "why-contradiction-works",
+   "why-what-contradiction",
+   "why-coprime",
+   "why-square-even",
+   "why-2k1",
+   "why-use",
+   "why-growth",
+   "why-irrational",
+   "why-close-fractions"
+  ],
+  "keys": [
+   "c:assume-first",
+   "c:two-means",
+   "c:hole-four",
+   "c:min-sum",
+   "c:max-product",
+   "k:words.3",
+   "k:odd-square.5",
+   "k:contrapositive.2",
+   "k:contradiction.5",
+   "k:am-gm.6",
+   "k:fence.2"
+  ]
+ },
+ "h1-proposition": {
+  "steps": [
+   "proposition",
+   "truth-set",
+   "implication",
+   "real-line",
+   "quantifiers"
+  ],
+  "whys": [
+   "why-false-proposition",
+   "why-not-proposition",
+   "why-subset",
+   "why-one-counter",
+   "why-how-true",
+   "why-negate-all",
+   "why-negate-some",
+   "why-use",
+   "why-inequality-truth"
+  ],
+  "keys": [
+   "c:pick-proposition",
+   "c:make-true",
+   "c:counter-sum",
+   "c:fit-bar",
+   "c:always-positive",
+   "k:proposition.2",
+   "k:truth-set.2",
+   "k:implication.2",
+   "k:real-line.3",
+   "k:quantifiers.2"
+  ]
+ },
+ "h1-quadratic-eq-function": {
+  "steps": [
+   "x-axis-roots",
+   "count-meet",
+   "line-meet",
+   "diff-parabola",
+   "tangent-line"
+  ],
+  "whys": [
+   "why-axis-root",
+   "why-y-zero",
+   "why-graph-point",
+   "why-d-negative",
+   "why-imaginary-invisible",
+   "why-equal-heights",
+   "why-two-lines",
+   "why-tangent",
+   "why-double-root",
+   "why-use",
+   "why-ball-parabola"
+  ],
+  "keys": [
+   "c:dist-two-roots",
+   "c:count-touch",
+   "c:rotate-touch",
+   "c:no-meet-max-k",
+   "c:tangent-point-sum",
+   "c:meet-x-axis-a",
+   "k:x-axis-roots.6",
+   "k:count-meet.4",
+   "k:line-meet.5",
+   "k:diff-parabola.5",
+   "k:tangent-line.1"
+  ]
+ },
+ "h1-quadratic-inequality": {
+  "steps": [
+   "above-below",
+   "read-shadow",
+   "make-shadow",
+   "no-touch",
+   "system"
+  ],
+  "whys": [
+   "why-graph",
+   "why-linear-ineq",
+   "why-x2-lt-4",
+   "why-negative-square",
+   "why-flip",
+   "why-negative-flip",
+   "why-equal-dot",
+   "why-system-ends",
+   "why-use",
+   "why-above-height"
+  ],
+  "keys": [
+   "c:int-count",
+   "c:outside",
+   "c:build-outside",
+   "c:all-real-k",
+   "c:system-count",
+   "c:coef-from-sol",
+   "k:above-below.4",
+   "k:read-shadow.5",
+   "k:make-shadow.1",
+   "k:make-shadow.3",
+   "k:no-touch.3",
+   "k:no-touch.4",
+   "k:system.5"
+  ]
+ },
+ "h1-quadratic-max-min": {
+  "steps": [
+   "no-range",
+   "vertex-inside",
+   "vertex-outside",
+   "general-form",
+   "fence"
+  ],
+  "whys": [
+   "why-candidates",
+   "why-one-direction",
+   "why-no-max",
+   "why-square-nonneg",
+   "why-complete-square",
+   "why-half-square",
+   "why-use",
+   "why-real-range"
+  ],
+  "keys": [
+   "c:max-plain",
+   "c:range-max",
+   "c:window-4-1",
+   "c:max-plus-min",
+   "c:fence-20",
+   "c:find-k-min",
+   "k:no-range.4",
+   "k:vertex-inside.4",
+   "k:vertex-outside.4",
+   "k:general-form.6",
+   "k:fence.6"
+  ]
+ },
+ "h1-rational-function": {
+  "steps": [
+   "asymptote",
+   "rational-expression",
+   "shift",
+   "k-sign",
+   "standard-form"
+  ],
+  "whys": [
+   "why-use",
+   "why-vs-inverse-proportion",
+   "why-never-touch",
+   "why-no-zero-denominator",
+   "why-minus-p",
+   "why-same-as-parabola",
+   "why-common-denominator",
+   "why-common-denominator-numbers",
+   "why-divide",
+   "why-poly-division"
+  ],
+  "keys": [
+   "c:read-asymptotes",
+   "c:value-on-curve",
+   "c:pass-the-ring",
+   "c:telescope",
+   "c:boss-find-abc",
+   "k:asymptote.3",
+   "k:rational-expression.6",
+   "k:shift.3",
+   "k:k-sign.3",
+   "k:standard-form.4"
+  ]
+ },
+ "h1-remainder-theorem": {
+  "steps": [
+   "identity-vs-equation",
+   "match-coefficients",
+   "division-is-identity",
+   "remainder-theorem",
+   "linear-divisor"
+  ],
+  "whys": [
+   "why-plug-a",
+   "why-identity-always",
+   "why-q-unknown",
+   "why-identity-equation",
+   "why-solution-meaning",
+   "why-minus-sign",
+   "why-linear-zero",
+   "why-constant-remainder",
+   "why-quadratic-divisor",
+   "why-use",
+   "why-fewer-mult"
+  ],
+  "keys": [
+   "c:simple-remainder",
+   "c:height-two",
+   "c:identity-sum",
+   "c:identity-shift",
+   "c:find-k",
+   "c:quadratic-remainder",
+   "k:identity-vs-equation.4",
+   "k:match-coefficients.3",
+   "k:division-is-identity.3",
+   "k:remainder-theorem.3",
+   "k:linear-divisor.2"
+  ]
+ },
+ "h1-roots-coefficients": {
+  "steps": [
+   "expand-roots",
+   "see-sum-product",
+   "general-a",
+   "values-without-roots",
+   "make-equation"
+  ],
+  "whys": [
+   "why-minus-sign",
+   "why-neg-neg",
+   "why-expand",
+   "why-use",
+   "why-clean",
+   "why-imaginary",
+   "why-imag-graph",
+   "why-diff",
+   "why-diff-d"
+  ],
+  "keys": [
+   "c:sum-1",
+   "c:product-1",
+   "c:build-equation",
+   "c:reciprocal-sum",
+   "c:cube-boss",
+   "c:ratio-boss",
+   "k:expand-roots.4",
+   "k:see-sum-product.2",
+   "k:general-a.4",
+   "k:values-without-roots.4",
+   "k:make-equation.1",
+   "k:make-equation.3"
+  ]
+ },
+ "h1-section-point": {
+  "steps": [
+   "midpoint",
+   "ratio",
+   "shadow",
+   "formula",
+   "centroid"
+  ],
+  "whys": [
+   "why-cross",
+   "why-weighted",
+   "why-shadow",
+   "why-parallel-ratio",
+   "why-total",
+   "why-distribution",
+   "why-learn",
+   "why-real-balance"
+  ],
+  "keys": [
+   "c:warmup-mid",
+   "c:warmup-shadow",
+   "c:hit-star",
+   "c:centroid-sum",
+   "c:boss-reverse",
+   "k:midpoint.2",
+   "k:ratio.2",
+   "k:shadow.2",
+   "k:formula.5",
+   "k:centroid.3"
+  ]
+ },
+ "h1-set": {
+  "steps": [
+   "bag",
+   "symbols",
+   "count-empty",
+   "subset",
+   "equal",
+   "subset-count"
+  ],
+  "whys": [
+   "why-clear",
+   "why-clear-how",
+   "why-empty-subset",
+   "why-self-subset",
+   "why-power-two",
+   "why-multiply",
+   "why-use",
+   "why-gcd"
+  ],
+  "keys": [
+   "c:prime-bag",
+   "c:list-form",
+   "c:count-30",
+   "c:proper-subset",
+   "c:with-one-without-two",
+   "k:bag.2",
+   "k:symbols.4",
+   "k:count-empty.2",
+   "k:subset.2",
+   "k:equal.3",
+   "k:subset-count.3"
+  ]
+ },
+ "h1-set-operations": {
+  "steps": [
+   "union",
+   "intersection",
+   "complement",
+   "difference",
+   "de-morgan",
+   "count"
+  ],
+  "whys": [
+   "why-subtract",
+   "why-disjoint-add",
+   "why-universe",
+   "why-difference-no-u",
+   "why-de-morgan",
+   "why-swap",
+   "why-use",
+   "why-probability",
+   "why-gcd",
+   "why-lcm"
+  ],
+  "keys": [
+   "c:paint-intersection",
+   "c:complement-odd",
+   "c:neither",
+   "c:paint-expression",
+   "c:find-intersection",
+   "k:union.3",
+   "k:intersection.4",
+   "k:complement.3",
+   "k:difference.3",
+   "k:de-morgan.4",
+   "k:count.3"
+  ]
+ },
+ "h1-sum-product-rule": {
+  "steps": [
+   "or-line",
+   "and-table",
+   "three-and-tree",
+   "hidden-product",
+   "mix"
+  ],
+  "whys": [
+   "why-add-vs-multiply",
+   "why-rectangle-multiply",
+   "why-not-overlap",
+   "why-overlap-subtract",
+   "why-each",
+   "why-each-uneven",
+   "why-learn",
+   "why-longer-password",
+   "why-divisor-plus-one",
+   "why-zero-times"
+  ],
+  "keys": [
+   "c:bread-or-drink",
+   "c:hat-and-shoes",
+   "c:seven-and-twelve",
+   "c:dice-sum-multiple-3",
+   "c:divisors-360",
+   "c:coins-pay",
+   "k:or-line.2",
+   "k:and-table.2",
+   "k:three-and-tree.3",
+   "k:hidden-product.2",
+   "k:mix.3"
+  ]
+ },
+ "h2-antiderivative": {
+  "steps": [
+   "reverse",
+   "plus-c",
+   "power",
+   "sum",
+   "through-point"
+  ],
+  "whys": [
+   "why-plus-c",
+   "why-const-zero",
+   "why-only-c",
+   "why-power-rule",
+   "why-derivative-rule",
+   "why-symbol",
+   "why-sum-letter",
+   "why-order",
+   "why-use",
+   "why-velocity"
+  ],
+  "keys": [
+   "c:build-cube",
+   "c:integrate-4x3",
+   "c:find-f2",
+   "c:shift-through",
+   "c:curve-two-points",
+   "c:diff-then-int",
+   "k:reverse.4",
+   "k:plus-c.6",
+   "k:power.4",
+   "k:sum.5",
+   "k:through-point.1"
+  ]
+ },
+ "h2-arithmetic-sequence": {
+  "steps": [
+   "sequence",
+   "common-difference",
+   "general-term",
+   "gauss-pair",
+   "sum-formula"
+  ],
+  "whys": [
+   "why-n-minus-one",
+   "why-gaps",
+   "why-function",
+   "why-line-dots",
+   "why-flip",
+   "why-plus-minus",
+   "why-odd-count",
+   "why-negative-d",
+   "why-sum-shrinks",
+   "why-learn",
+   "why-savings"
+  ],
+  "keys": [
+   "c:tenth-term",
+   "c:going-down",
+   "c:sum-hundred",
+   "c:two-terms",
+   "c:max-sum",
+   "c:remainder-one",
+   "k:sequence.2",
+   "k:common-difference.0",
+   "k:general-term.3",
+   "k:gauss-pair.3",
+   "k:sum-formula.3"
+  ]
+ },
+ "h2-average-rate": {
+  "steps": [
+   "average-speed",
+   "increments",
+   "rate-is-slope",
+   "line-vs-curve",
+   "negative-rate",
+   "with-h"
+  ],
+  "whys": [
+   "why-use",
+   "why-speed-formula",
+   "why-slope",
+   "why-slope-def",
+   "why-later-minus-earlier",
+   "why-negative-sub",
+   "why-average",
+   "why-mean-like"
+  ],
+  "keys": [
+   "c:warmup-rate",
+   "c:same-height",
+   "c:move-b",
+   "c:one-second",
+   "c:boss-shrink-h",
+   "c:boss-flat-chord",
+   "k:average-speed.3",
+   "k:increments.4",
+   "k:rate-is-slope.4",
+   "k:line-vs-curve.3",
+   "k:negative-rate.3",
+   "k:with-h.5"
+  ]
+ },
+ "h2-binomial-distribution": {
+  "steps": [
+   "one-line",
+   "collect-lines",
+   "shape",
+   "mean-np",
+   "at-least-one"
+  ],
+  "whys": [
+   "why-ncr",
+   "why-ncr-comb",
+   "why-multiply",
+   "why-not-independent",
+   "why-np",
+   "why-npq",
+   "why-sum-one",
+   "why-learn",
+   "why-big-n"
+  ],
+  "keys": [
+   "c:four-coins",
+   "c:which-binomial",
+   "c:sd-of-b",
+   "c:find-n-p",
+   "c:boss-guess",
+   "k:one-line.2",
+   "k:collect-lines.1",
+   "k:shape.2",
+   "k:mean-np.1",
+   "k:mean-np.4",
+   "k:at-least-one.2"
+  ]
+ },
+ "h2-binomial-theorem": {
+  "steps": [
+   "pick-all",
+   "coef-is-comb",
+   "theorem",
+   "pascal",
+   "sum-of-coef"
+  ],
+  "whys": [
+   "why-comb",
+   "why-ab-ba",
+   "why-pascal",
+   "why-pascal-count",
+   "why-symmetric",
+   "why-symmetric-ex",
+   "why-learn",
+   "why-compound"
+  ],
+  "keys": [
+   "c:coef-a3b",
+   "c:find-a2b2",
+   "c:x-plus-2",
+   "c:two-x-minus-1",
+   "c:constant-term",
+   "c:sum-ten",
+   "k:pick-all.0",
+   "k:coef-is-comb.2",
+   "k:theorem.5",
+   "k:pascal.3",
+   "k:sum-of-coef.3"
+  ]
+ },
+ "h2-conditional-probability": {
+  "steps": [
+   "keep-one-row",
+   "prob-form",
+   "multiplication-rule",
+   "independence",
+   "independent-trials"
+  ],
+  "whys": [
+   "why-new-whole",
+   "why-ab-ba",
+   "why-multiply",
+   "why-count-form",
+   "why-indep-exclusive",
+   "why-indep-example",
+   "why-replace",
+   "why-replace-table",
+   "why-learn",
+   "why-surprise"
+  ],
+  "keys": [
+   "c:boys-glasses",
+   "c:formula-direct",
+   "c:make-independent",
+   "c:second-red",
+   "c:free-throw",
+   "c:test-positive",
+   "k:keep-one-row.3",
+   "k:prob-form.3",
+   "k:multiplication-rule.3",
+   "k:independence.0",
+   "k:independent-trials.3"
+  ]
+ },
+ "h2-continuity": {
+  "steps": [
+   "pen",
+   "three-conditions",
+   "on-interval",
+   "ivt",
+   "halving"
+  ],
+  "whys": [
+   "why-use",
+   "why-cubic-hard",
+   "why-three",
+   "why-limit-again",
+   "why-ivt-obvious",
+   "why-jump-skip",
+   "why-polynomial-continuous",
+   "why-poly-build"
+  ],
+  "keys": [
+   "c:find-k",
+   "c:ivt-true",
+   "c:join-slope",
+   "c:trap-root",
+   "c:boss-count-roots",
+   "c:boss-fill-hole",
+   "k:pen.3",
+   "k:three-conditions.3",
+   "k:on-interval.4",
+   "k:ivt.3",
+   "k:halving.3"
+  ]
+ },
+ "h2-definite-integral": {
+  "steps": [
+   "strips",
+   "name",
+   "accumulate",
+   "ftc",
+   "signed"
+  ],
+  "whys": [
+   "why-c-cancels",
+   "why-which-F",
+   "why-area-derivative",
+   "why-limit",
+   "why-negative",
+   "why-reverse-limits",
+   "why-infinite-strips",
+   "why-use",
+   "why-water"
+  ],
+  "keys": [
+   "c:triangle-b",
+   "c:trapezoid",
+   "c:poly-0-2",
+   "c:cancel-out",
+   "c:constant-inside",
+   "c:area-function-eq",
+   "k:strips.3",
+   "k:name.5",
+   "k:accumulate.5",
+   "k:ftc.6",
+   "k:signed.1"
+  ]
+ },
+ "h2-derivative": {
+  "steps": [
+   "collect-slopes",
+   "power-rule",
+   "sum-rule",
+   "product-rule",
+   "read-derivative"
+  ],
+  "whys": [
+   "why-use",
+   "why-coef-vs-func",
+   "why-power-down",
+   "why-expand-cube",
+   "why-constant-zero",
+   "why-horizontal",
+   "why-product-not",
+   "why-corner-vanish"
+  ],
+  "keys": [
+   "c:cube-at-2",
+   "c:differentiate-quad",
+   "c:fit-derivative",
+   "c:product-value",
+   "c:boss-find-coefficients",
+   "c:boss-limit-as-derivative",
+   "k:collect-slopes.5",
+   "k:power-rule.3",
+   "k:sum-rule.3",
+   "k:product-rule.4",
+   "k:read-derivative.3"
+  ]
+ },
+ "h2-derivative-application": {
+  "steps": [
+   "closed-max-min",
+   "box",
+   "root-count",
+   "inequality",
+   "velocity"
+  ],
+  "whys": [
+   "why-candidates",
+   "why-quadratic-same",
+   "why-horizontal-line",
+   "why-f-equals-g",
+   "why-inequality-min",
+   "why-quadratic-ineq",
+   "why-velocity-sign",
+   "why-accel-negative",
+   "why-use",
+   "why-real-range"
+  ],
+  "keys": [
+   "c:two-roots",
+   "c:interval-max",
+   "c:second-turn",
+   "c:first-stop-position",
+   "c:rect-box",
+   "c:three-roots-k",
+   "k:closed-max-min.4",
+   "k:box.5",
+   "k:root-count.4",
+   "k:inequality.4",
+   "k:velocity.6"
+  ]
+ },
+ "h2-derivative-coefficient": {
+  "steps": [
+   "q-to-p",
+   "zoom-straight",
+   "definition",
+   "tangent-slope",
+   "corner"
+  ],
+  "whys": [
+   "why-use",
+   "why-speedometer",
+   "why-not-zero",
+   "why-zero-over-zero",
+   "why-tangent-meaning",
+   "why-circle-tangent",
+   "why-corner",
+   "why-diff-implies-cont"
+  ],
+  "keys": [
+   "c:read-secants",
+   "c:sign-of-slope",
+   "c:match-ruler",
+   "c:by-definition",
+   "c:boss-two-h",
+   "k:q-to-p.3",
+   "k:zoom-straight.3",
+   "k:definition.7",
+   "k:tangent-slope.3",
+   "k:corner.3"
+  ]
+ },
+ "h2-exp-log-equation": {
+  "steps": [
+   "same-base",
+   "use-log",
+   "exp-inequality",
+   "log-equation",
+   "log-inequality"
+  ],
+  "whys": [
+   "why-use",
+   "why-rule-72",
+   "why-flip",
+   "why-flip-like-negative",
+   "why-compare-exponent",
+   "why-one-to-one",
+   "why-check-domain",
+   "why-log-product",
+   "why-substitute",
+   "why-t-positive"
+  ],
+  "keys": [
+   "c:warm-same-base",
+   "c:paint-above-eight",
+   "c:paint-half-power",
+   "c:log-fake-root",
+   "c:boss-substitute",
+   "c:boss-double-money",
+   "k:same-base.3",
+   "k:use-log.3",
+   "k:exp-inequality.3",
+   "k:log-equation.3",
+   "k:log-inequality.0",
+   "k:log-inequality.3"
+  ]
+ },
+ "h2-exponential-function": {
+  "steps": [
+   "double-each-step",
+   "fill-between",
+   "base-a",
+   "reflect",
+   "translate"
+  ],
+  "whys": [
+   "why-use",
+   "why-half-life",
+   "why-base-condition",
+   "why-negative-base",
+   "why-never-zero",
+   "why-asymptote-name",
+   "why-through-01",
+   "why-zero-exponent",
+   "why-y-axis-mirror",
+   "why-reflect-rule"
+  ],
+  "keys": [
+   "c:warm-read-value",
+   "c:hit-nine",
+   "c:order-powers",
+   "c:move-to-rings",
+   "c:boss-max-min",
+   "k:double-each-step.3",
+   "k:fill-between.3",
+   "k:base-a.3",
+   "k:reflect.3",
+   "k:translate.3"
+  ]
+ },
+ "h2-function-limit": {
+  "steps": [
+   "hole",
+   "value-vs-limit",
+   "one-side",
+   "blow-up",
+   "to-infinity",
+   "zero-over-zero"
+  ],
+  "whys": [
+   "why-use",
+   "why-not-just-plug",
+   "why-never-reach",
+   "why-how-close",
+   "why-cancel",
+   "why-factor",
+   "why-both-sides",
+   "why-infinity-not-number"
+  ],
+  "keys": [
+   "c:read-table",
+   "c:right-limit",
+   "c:plug-the-hole",
+   "c:cancel-limit",
+   "c:boss-find-ab",
+   "k:hole.4",
+   "k:value-vs-limit.3",
+   "k:one-side.5",
+   "k:blow-up.4",
+   "k:to-infinity.5",
+   "k:zero-over-zero.5"
+  ]
+ },
+ "h2-geometric-sequence": {
+  "steps": [
+   "common-ratio",
+   "general-term",
+   "small-ratio",
+   "shift-subtract",
+   "sum-formula"
+  ],
+  "whys": [
+   "why-fast",
+   "why-power",
+   "why-shift",
+   "why-not-flip",
+   "why-ratio-one",
+   "why-no-zero-divide",
+   "why-learn",
+   "why-compound"
+  ],
+  "keys": [
+   "c:fifth-term",
+   "c:half-each",
+   "c:third-and-fifth",
+   "c:middle-term",
+   "c:over-thousand",
+   "c:two-blocks",
+   "k:common-ratio.2",
+   "k:general-term.0",
+   "k:general-term.3",
+   "k:small-ratio.2",
+   "k:shift-subtract.2",
+   "k:sum-formula.3"
+  ]
+ },
+ "h2-induction": {
+  "steps": [
+   "machine",
+   "forms",
+   "domino",
+   "induction-steps",
+   "proof-example",
+   "start-elsewhere"
+  ],
+  "whys": [
+   "why-not-circular",
+   "why-chain",
+   "why-not-check-many",
+   "why-counterexample",
+   "why-need-first",
+   "why-need-step",
+   "why-recursive",
+   "why-to-general",
+   "why-learn",
+   "why-hanoi"
+  ],
+  "keys": [
+   "c:add-four",
+   "c:fib-seven",
+   "c:find-first",
+   "c:stop-at-five",
+   "c:square-step",
+   "c:add-two-n",
+   "k:machine.3",
+   "k:forms.2",
+   "k:domino.0",
+   "k:induction-steps.2",
+   "k:proof-example.4",
+   "k:start-elsewhere.0"
+  ]
+ },
+ "h2-integral-application": {
+  "steps": [
+   "below-axis",
+   "two-curves",
+   "speed-area",
+   "back-and-forth"
+  ],
+  "whys": [
+   "why-abs",
+   "why-split",
+   "why-top-minus-bottom",
+   "why-shift-same",
+   "why-speed-area",
+   "why-velocity-derivative",
+   "why-negative-velocity",
+   "why-use",
+   "why-volume"
+  ],
+  "keys": [
+   "c:speed-trapezoid",
+   "c:snap-to-meets",
+   "c:cubic-line",
+   "c:distance-five",
+   "c:boss-distance",
+   "c:boss-k",
+   "k:below-axis.6",
+   "k:two-curves.6",
+   "k:speed-area.5",
+   "k:back-and-forth.4"
+  ]
+ },
+ "h2-log-function": {
+  "steps": [
+   "ask-backwards",
+   "fold",
+   "base-a",
+   "translate"
+  ],
+  "whys": [
+   "why-use",
+   "why-earthquake",
+   "why-positive-domain",
+   "why-log-zero",
+   "why-mirror",
+   "why-inverse-swap",
+   "why-slow",
+   "why-double-plus-one",
+   "why-x-axis-mirror",
+   "why-x-axis-example"
+  ],
+  "keys": [
+   "c:warm-pass-point",
+   "c:mirror-eight",
+   "c:not-true",
+   "c:shift-to-rings",
+   "c:inverse-formula",
+   "c:boss-max",
+   "k:ask-backwards.3",
+   "k:fold.3",
+   "k:base-a.3",
+   "k:translate.3"
+  ]
+ },
+ "h2-logarithm": {
+  "steps": [
+   "count",
+   "below-one",
+   "product",
+   "between",
+   "change-base",
+   "common-log"
+  ],
+  "whys": [
+   "why-invent",
+   "why-mult-add",
+   "why-base-condition",
+   "why-neg-base-exp",
+   "why-base-fraction",
+   "why-positive-antilog",
+   "why-never-zero",
+   "why-use",
+   "why-log-scale"
+  ],
+  "keys": [
+   "c:log2-16",
+   "c:log3-ninth",
+   "c:two-tiles-81",
+   "c:log6-sum",
+   "c:change-base-chain",
+   "c:digits-2-50",
+   "k:count.3",
+   "k:below-one.2",
+   "k:product.4",
+   "k:between.2",
+   "k:change-base.3",
+   "k:common-log.2"
+  ]
+ },
+ "h2-mean-estimation": {
+  "steps": [
+   "population-sample",
+   "exact",
+   "bigger-scoop",
+   "ring-toss",
+   "ring-length"
+  ],
+  "whys": [
+   "why-shrink",
+   "why-sqrt-n",
+   "why-196",
+   "why-258",
+   "why-95-meaning",
+   "why-one-ring",
+   "why-random",
+   "why-learn",
+   "why-not-census"
+  ],
+  "keys": [
+   "c:which-changes",
+   "c:sd-xbar",
+   "c:xbar-prob",
+   "c:half-spread",
+   "c:ci-upper",
+   "c:boss-min-n",
+   "k:exact.2",
+   "k:bigger-scoop.2",
+   "k:ring-toss.4",
+   "k:ring-length.1"
+  ]
+ },
+ "h2-monotonic-extrema": {
+  "steps": [
+   "uphill",
+   "slope-graph",
+   "peak-valley",
+   "flat-not-peak",
+   "sign-table"
+  ],
+  "whys": [
+   "why-positive-increase",
+   "why-mvt-recall",
+   "why-converse",
+   "why-zero-not-extremum",
+   "why-sign-change-how",
+   "why-local-max",
+   "why-find-max",
+   "why-derivative-shape",
+   "why-derivative-rule",
+   "why-use",
+   "why-graph-sketch"
+  ],
+  "keys": [
+   "c:stand-in-valley",
+   "c:decrease-range",
+   "c:extrema-sum",
+   "c:table-negative-cubic",
+   "c:always-increasing",
+   "c:find-max-from-min",
+   "k:uphill.4",
+   "k:slope-graph.4",
+   "k:peak-valley.4",
+   "k:flat-not-peak.4",
+   "k:sign-table.1"
+  ]
+ },
+ "h2-normal-distribution": {
+  "steps": [
+   "galton",
+   "area",
+   "m-and-sigma",
+   "sigma-steps",
+   "standardize"
+  ],
+  "whys": [
+   "why-bell",
+   "why-paths",
+   "why-zero",
+   "why-hist",
+   "why-standardize",
+   "why-z-meaning",
+   "why-real",
+   "why-sum-small",
+   "why-learn"
+  ],
+  "keys": [
+   "c:read-n",
+   "c:half",
+   "c:score-range",
+   "c:find-left-end",
+   "c:boss-top",
+   "k:galton.2",
+   "k:area.3",
+   "k:m-and-sigma.1",
+   "k:sigma-steps.1",
+   "k:standardize.4",
+   "k:standardize.5"
+  ]
+ },
+ "h2-nth-root": {
+  "steps": [
+   "split-groups",
+   "curve",
+   "how-many",
+   "symbol",
+   "product-rule",
+   "nested"
+  ],
+  "whys": [
+   "why-vs-square-root",
+   "why-square-root-two",
+   "why-tiles-work",
+   "why-even-negative",
+   "why-neg-times-neg",
+   "why-complex-root",
+   "why-condition",
+   "why-sqrt-mult",
+   "why-use",
+   "why-growth"
+  ],
+  "keys": [
+   "c:cube-root-125",
+   "c:sixth-root-64",
+   "c:meet-at-minus-two",
+   "c:mixed-roots",
+   "c:count-real-roots",
+   "c:nested-boss",
+   "k:split-groups.3",
+   "k:curve.2",
+   "k:how-many.2",
+   "k:symbol.2",
+   "k:product-rule.3"
+  ]
+ },
+ "h2-probability-def": {
+  "steps": [
+   "sample-space",
+   "math-prob",
+   "stat-prob",
+   "addition-rule",
+   "complement"
+  ],
+  "whys": [
+   "why-not-eleven",
+   "why-order-cells",
+   "why-subtract",
+   "why-exclusive",
+   "why-at-least",
+   "why-sum-one",
+   "why-not-exact",
+   "why-relative-frequency",
+   "why-learn",
+   "why-rain"
+  ],
+  "keys": [
+   "c:sum-le-4",
+   "c:complement-03",
+   "c:paint-diff-2",
+   "c:intersection-from-union",
+   "c:multiples-2-or-3",
+   "c:at-least-one-girl",
+   "k:sample-space.0",
+   "k:math-prob.3",
+   "k:stat-prob.2",
+   "k:addition-rule.3",
+   "k:complement.3"
+  ]
+ },
+ "h2-proportion-estimation": {
+  "steps": [
+   "sample-proportion",
+   "mean-variance",
+   "bell",
+   "ring-proportion",
+   "margin"
+  ],
+  "whys": [
+   "why-pq-n",
+   "why-binom-again",
+   "why-phat-in",
+   "why-small-n",
+   "why-1000",
+   "why-no-N",
+   "why-quarter",
+   "why-learn"
+  ],
+  "keys": [
+   "c:phat",
+   "c:bigger-n",
+   "c:sd-phat",
+   "c:pick-scoop",
+   "c:ci-lower",
+   "c:boss-margin",
+   "k:sample-proportion.2",
+   "k:mean-variance.3",
+   "k:bell.2",
+   "k:ring-proportion.3",
+   "k:margin.1"
+  ]
+ },
+ "h2-radian": {
+  "steps": [
+   "one-string",
+   "half-turn",
+   "convert",
+   "general-angle",
+   "arc-area"
+  ],
+  "whys": [
+   "why-radian",
+   "why-radian-number",
+   "why-pi-180",
+   "why-circumference",
+   "why-negative",
+   "why-sign-direction",
+   "why-sector-area",
+   "why-circle-area",
+   "why-use",
+   "why-wheel-distance"
+  ],
+  "keys": [
+   "c:right-angle-rad",
+   "c:full-turn",
+   "c:arc-to-angle",
+   "c:between-turns",
+   "c:same-terminal",
+   "c:max-sector",
+   "k:one-string.1",
+   "k:half-turn.0",
+   "k:convert.3",
+   "k:general-angle.2",
+   "k:general-angle.5",
+   "k:arc-area.4"
+  ]
+ },
+ "h2-random-variable": {
+  "steps": [
+   "attach-number",
+   "sum-is-one",
+   "balance-point",
+   "spread",
+   "transform"
+  ],
+  "whys": [
+   "why-weighted",
+   "why-balance-mean",
+   "why-not-possible",
+   "why-many-times",
+   "why-square",
+   "why-sqrt",
+   "why-sum-one",
+   "why-sum-not-one",
+   "why-learn",
+   "why-same-mean"
+  ],
+  "keys": [
+   "c:three-coins",
+   "c:missing-prob",
+   "c:variance-coins",
+   "c:fixed-fulcrum",
+   "c:boss-transform",
+   "k:attach-number.1",
+   "k:sum-is-one.1",
+   "k:balance-point.1",
+   "k:balance-point.4",
+   "k:spread.4",
+   "k:transform.4"
+  ]
+ },
+ "h2-rational-exponent": {
+  "steps": [
+   "zero",
+   "negative",
+   "integer-laws",
+   "fraction",
+   "real"
+  ],
+  "whys": [
+   "why-zero-one",
+   "why-div-law",
+   "why-positive-base",
+   "why-even-root-neg",
+   "why-not-half",
+   "why-sqrt2",
+   "why-irrational-exponent",
+   "why-irrational",
+   "why-use",
+   "why-half-life"
+  ],
+  "keys": [
+   "c:zero-and-negative",
+   "c:half-power",
+   "c:make-32",
+   "c:mixed-exponents",
+   "c:square-trick",
+   "c:real-exponent-boss",
+   "k:zero.2",
+   "k:negative.3",
+   "k:integer-laws.3",
+   "k:fraction.4",
+   "k:real.2"
+  ]
+ },
+ "h2-repeated-combination": {
+  "steps": [
+   "all-ways",
+   "candy-bars",
+   "n-h-r",
+   "at-least-one",
+   "equation-solutions"
+  ],
+  "whys": [
+   "why-bars-count",
+   "why-bars-together",
+   "why-not-power",
+   "why-distinct-candy",
+   "why-r-big",
+   "why-c-not",
+   "why-learn",
+   "why-poly-terms"
+  ],
+  "keys": [
+   "c:marbles-two",
+   "c:balls-two-boxes",
+   "c:at-least-one-find",
+   "c:trinomial-terms",
+   "c:flowers-each",
+   "c:equation-shift",
+   "k:all-ways.0",
+   "k:candy-bars.2",
+   "k:n-h-r.3",
+   "k:at-least-one.2",
+   "k:equation-solutions.2"
+  ]
+ },
+ "h2-repeated-permutation": {
+  "steps": [
+   "dial-all",
+   "n-pi-r",
+   "same-letters",
+   "name-tags"
+  ],
+  "whys": [
+   "why-no-shrink",
+   "why-r-bigger",
+   "why-divide",
+   "why-factorial-divide",
+   "why-which-is-n",
+   "why-each-chooses",
+   "why-learn",
+   "why-power"
+  ],
+  "keys": [
+   "c:coin-five",
+   "c:three-digit-repeat",
+   "c:aabb-all",
+   "c:grid-path",
+   "c:even-with-zero",
+   "c:odd-from-cards",
+   "k:dial-all.0",
+   "k:n-pi-r.3",
+   "k:same-letters.0",
+   "k:name-tags.3"
+  ]
+ },
+ "h2-sigma": {
+  "steps": [
+   "sigma-meaning",
+   "sum-k",
+   "sum-odd",
+   "sigma-properties",
+   "sum-squares",
+   "telescope"
+  ],
+  "whys": [
+   "why-letter-k",
+   "why-k-vs-n",
+   "why-no-product",
+   "why-sum-split-ok",
+   "why-six",
+   "why-cube-trick",
+   "why-split-fraction",
+   "why-check-split",
+   "why-learn",
+   "why-integral-s"
+  ],
+  "keys": [
+   "c:three-k",
+   "c:cans",
+   "c:make-forty",
+   "c:k-times-next",
+   "c:from-five",
+   "c:odd-pieces",
+   "k:sigma-meaning.3",
+   "k:sum-k.0",
+   "k:sum-odd.3",
+   "k:sigma-properties.3",
+   "k:sum-squares.3",
+   "k:telescope.0",
+   "k:telescope.3"
+  ]
+ },
+ "h2-sine-cosine-law": {
+  "steps": [
+   "circle-around",
+   "diameter",
+   "sine-use",
+   "cosine-law",
+   "find-angle"
+  ],
+  "whys": [
+   "why-circle",
+   "why-circumcircle-exists",
+   "why-inscribed-same",
+   "why-minus",
+   "why-right-angle",
+   "why-supplement",
+   "why-area",
+   "why-height-sin",
+   "why-use",
+   "why-survey"
+  ],
+  "keys": [
+   "c:cos-law-basic",
+   "c:sine-law-basic",
+   "c:largest-angle",
+   "c:make-seven",
+   "c:product-bc",
+   "c:circumcircle-area",
+   "k:circle-around.2",
+   "k:diameter.5",
+   "k:sine-use.0",
+   "k:sine-use.1",
+   "k:cosine-law.5",
+   "k:find-angle.3"
+  ]
+ },
+ "h2-tangent-line": {
+  "steps": [
+   "ruler",
+   "equation",
+   "given-slope",
+   "outside-point",
+   "rolle",
+   "mean-value"
+  ],
+  "whys": [
+   "why-meet-once",
+   "why-meet-again-check",
+   "why-circle-tangent",
+   "why-slope-derivative",
+   "why-average-rate",
+   "why-point-slope",
+   "why-line-recall",
+   "why-conditions",
+   "why-polynomial-ok",
+   "why-use",
+   "why-mvt-next"
+  ],
+  "keys": [
+   "c:slope-at-point",
+   "c:tangent-eq-choice",
+   "c:through-p",
+   "c:slope-given-intercept",
+   "c:two-tangents-product",
+   "c:mvt-bound",
+   "k:ruler.4",
+   "k:equation.6",
+   "k:given-slope.1",
+   "k:outside-point.7",
+   "k:rolle.5",
+   "k:mean-value.1",
+   "k:mean-value.5"
+  ]
+ },
+ "h2-trig-function": {
+  "steps": [
+   "height-width",
+   "all-angles",
+   "any-radius",
+   "tangent",
+   "identity"
+  ],
+  "whys": [
+   "why-no-triangle",
+   "why-same-as-m3",
+   "why-identity",
+   "why-circle-eq",
+   "why-pythagoras",
+   "why-tan-undefined",
+   "why-vertical-slope",
+   "why-sign",
+   "why-quadrant",
+   "why-use",
+   "why-rcos"
+  ],
+  "keys": [
+   "c:sin-120",
+   "c:which-quadrant",
+   "c:third-quadrant-sin",
+   "c:tan-minus-root3",
+   "c:sin-plus-cos",
+   "c:tan-two",
+   "k:height-width.2",
+   "k:all-angles.2",
+   "k:any-radius.3",
+   "k:tangent.3",
+   "k:identity.4"
+  ]
+ },
+ "h2-trig-graph": {
+  "steps": [
+   "sin-wave",
+   "period",
+   "cos-wave",
+   "stretch",
+   "tan-graph",
+   "solve"
+  ],
+  "whys": [
+   "why-curve-shape",
+   "why-height-def",
+   "why-radian-axis",
+   "why-radian-again",
+   "why-b-shorter",
+   "why-d-up",
+   "why-two-solutions",
+   "why-mirror",
+   "why-use",
+   "why-60hz"
+  ],
+  "keys": [
+   "c:sin-max-period",
+   "c:min-value",
+   "c:find-abd",
+   "c:build-wave",
+   "c:count-solutions",
+   "c:cos-inequality",
+   "k:sin-wave.2",
+   "k:period.2",
+   "k:cos-wave.2",
+   "k:stretch.0",
+   "k:tan-graph.2",
+   "k:solve.2"
+  ]
+ },
+ "h3-by-parts": {
+  "steps": [
+   "rectangle",
+   "choose-f",
+   "trig",
+   "ln",
+   "definite"
+  ],
+  "whys": [
+   "why-use",
+   "why-use-center",
+   "why-formula",
+   "why-product-rule",
+   "why-choose",
+   "why-choose-ln",
+   "why-not-subst",
+   "why-not-subst-both",
+   "why-no-c",
+   "why-no-c-check"
+  ],
+  "keys": [
+   "c:green-one",
+   "c:leftover",
+   "c:double-exp",
+   "c:ln-pick",
+   "c:twice",
+   "c:rect-minus-blue",
+   "k:rectangle.4",
+   "k:choose-f.5",
+   "k:trig.4",
+   "k:ln.4",
+   "k:definite.4"
+  ]
+ },
+ "h3-conic-tangent": {
+  "steps": [
+   "touch",
+   "not-every-one",
+   "slope-formula",
+   "at-point"
+  ],
+  "whys": [
+   "why-one-point",
+   "why-double-root",
+   "why-substitute-half",
+   "why-circle-tangent",
+   "why-reflect",
+   "why-bisector",
+   "why-use"
+  ],
+  "keys": [
+   "c:parabola-point",
+   "c:too-far",
+   "c:hyperbola-slope-two",
+   "c:x-intercept",
+   "c:from-directrix",
+   "c:integer-k",
+   "k:touch.0",
+   "k:not-every-one.2",
+   "k:slope-formula.8",
+   "k:at-point.5"
+  ]
+ },
+ "h3-dot-product": {
+  "steps": [
+   "shadow",
+   "sign",
+   "components",
+   "angle",
+   "perpendicular"
+  ],
+  "whys": [
+   "why-shadow",
+   "why-shadow-cos",
+   "why-negative",
+   "why-negative-cos",
+   "why-components",
+   "why-components-expand",
+   "why-learn",
+   "why-learn-similar"
+  ],
+  "keys": [
+   "c:warmup-def",
+   "c:warmup-comp",
+   "c:minus-six",
+   "c:find-k",
+   "c:boss-length",
+   "c:boss-space-angle",
+   "k:shadow.3",
+   "k:sign.2",
+   "k:components.4",
+   "k:angle.3",
+   "k:perpendicular.2"
+  ]
+ },
+ "h3-ellipse": {
+  "steps": [
+   "draw-with-string",
+   "pins-and-length",
+   "equation",
+   "squash-circle",
+   "tall-ellipse"
+  ],
+  "whys": [
+   "why-2a",
+   "why-vertex-sum",
+   "why-pythagoras",
+   "why-hypotenuse",
+   "why-circle-ellipse",
+   "why-use",
+   "why-kepler"
+  ],
+  "keys": [
+   "c:other-string",
+   "c:major-axis",
+   "c:set-pins",
+   "c:tall-b2",
+   "c:right-angle-area",
+   "k:draw-with-string.0",
+   "k:pins-and-length.2",
+   "k:equation.6",
+   "k:squash-circle.2",
+   "k:tall-ellipse.2"
+  ]
+ },
+ "h3-exp-log-derivative": {
+  "steps": [
+   "meet-e",
+   "slope-height",
+   "slope-equals-height",
+   "natural-log",
+   "log-derivative"
+  ],
+  "whys": [
+   "why-use",
+   "why-use-growth",
+   "why-not-infinite",
+   "why-one-power",
+   "why-e",
+   "why-e-history",
+   "why-ln-name",
+   "why-not-power-rule",
+   "why-power-rule-root",
+   "why-one-over-x",
+   "why-mirror-reciprocal"
+  ],
+  "keys": [
+   "c:warm-exp-at-zero",
+   "c:find-e",
+   "c:tangent-through-origin",
+   "c:x-ln-x",
+   "c:boss-two-limits",
+   "k:meet-e.4",
+   "k:slope-height.5",
+   "k:slope-equals-height.5",
+   "k:natural-log.4",
+   "k:log-derivative.6"
+  ]
+ },
+ "h3-geometric-sequence-limit": {
+  "steps": [
+   "shrink",
+   "grow",
+   "negative",
+   "summary",
+   "divide-biggest"
+  ],
+  "whys": [
+   "why-use",
+   "why-never-zero",
+   "why-proof-zero",
+   "why-bernoulli",
+   "why-minus-one",
+   "why-minus-half",
+   "why-biggest-base",
+   "why-smaller-base"
+  ],
+  "keys": [
+   "c:zigzag-zero",
+   "c:warm-limit",
+   "c:largest-x",
+   "c:divide-three",
+   "c:boss-piecewise",
+   "k:shrink.3",
+   "k:grow.3",
+   "k:summary.3",
+   "k:divide-biggest.5"
+  ]
+ },
+ "h3-graph-application": {
+  "steps": [
+   "four-pieces",
+   "with-exponential",
+   "max-min",
+   "plane-motion"
+  ],
+  "whys": [
+   "why-use",
+   "why-not-computer",
+   "why-drop-exp",
+   "why-exp-positive",
+   "why-goes-zero",
+   "why-limit-meaning",
+   "why-max-not-local",
+   "why-max-exists",
+   "why-speed-velocity",
+   "why-pythagoras"
+  ],
+  "keys": [
+   "c:warm-piece",
+   "c:warm-speed",
+   "c:build-lnx",
+   "c:max-plus-min",
+   "c:count-roots",
+   "c:boss-cycloid",
+   "k:four-pieces.3",
+   "k:with-exponential.6",
+   "k:max-min.4",
+   "k:plane-motion.4"
+  ]
+ },
+ "h3-hyperbola": {
+  "steps": [
+   "difference",
+   "vertex",
+   "equation",
+   "asymptote",
+   "minus-one"
+  ],
+  "whys": [
+   "why-absolute",
+   "why-one-branch",
+   "why-plus",
+   "why-box-diagonal",
+   "why-never-touch",
+   "why-gap-formula",
+   "why-inverse",
+   "why-use",
+   "why-time-distance"
+  ],
+  "keys": [
+   "c:shorter-string",
+   "c:transverse-axis",
+   "c:make-asymptotes",
+   "c:find-a2",
+   "c:right-angle-area",
+   "k:difference.0",
+   "k:vertex.2",
+   "k:equation.5",
+   "k:asymptote.3",
+   "k:minus-one.2"
+  ]
+ },
+ "h3-implicit-parametric": {
+  "steps": [
+   "curve-by-time",
+   "rise-over-run",
+   "not-a-function",
+   "mirror-slope"
+  ],
+  "whys": [
+   "why-use",
+   "why-not-solve-y",
+   "why-2y",
+   "why-chain-again",
+   "why-no-slope",
+   "why-both-zero",
+   "why-reciprocal",
+   "why-mirror-swap"
+  ],
+  "keys": [
+   "c:warm-arrows",
+   "c:warm-circle",
+   "c:find-three-quarters",
+   "c:mirror-quarter",
+   "c:param-slope",
+   "c:boss-folium",
+   "k:curve-by-time.3",
+   "k:rise-over-run.5",
+   "k:not-a-function.5",
+   "k:mirror-slope.5"
+  ]
+ },
+ "h3-integral-application": {
+  "steps": [
+   "between-curves",
+   "stack-plates",
+   "cone-third",
+   "sphere-volume",
+   "plane-motion",
+   "curve-length"
+  ],
+  "whys": [
+   "why-below-axis",
+   "why-negative-integral",
+   "why-plate",
+   "why-prism",
+   "why-one-third",
+   "why-square-ratio",
+   "why-root",
+   "why-speed",
+   "why-use",
+   "why-line-motion"
+  ],
+  "keys": [
+   "c:knife-quarter",
+   "c:area-expression",
+   "c:area-nine-half",
+   "c:sphere-16pi",
+   "c:motion-distance",
+   "c:sine-square-solid",
+   "k:between-curves.5",
+   "k:stack-plates.5",
+   "k:cone-third.5",
+   "k:sphere-volume.6",
+   "k:plane-motion.6",
+   "k:curve-length.5"
+  ]
+ },
+ "h3-integration-techniques": {
+  "steps": [
+   "read-map",
+   "plus-c",
+   "trig",
+   "recip",
+   "exp-a"
+  ],
+  "whys": [
+   "why-use",
+   "why-use-speed",
+   "why-plus-c",
+   "why-plus-c-only",
+   "why-abs",
+   "why-abs-check",
+   "why-minus-cos",
+   "why-cos-derivative",
+   "why-alpha",
+   "why-alpha-log"
+  ],
+  "keys": [
+   "c:pass-ring",
+   "c:cos-back",
+   "c:sin-path",
+   "c:ln-value",
+   "c:left-side",
+   "c:boss-max",
+   "k:read-map.3",
+   "k:plus-c.4",
+   "k:trig.6",
+   "k:recip.6",
+   "k:exp-a.5"
+  ]
+ },
+ "h3-orthogonal-projection": {
+  "steps": [
+   "what-is",
+   "length",
+   "area",
+   "any-shape",
+   "reverse"
+  ],
+  "whys": [
+   "why-cos",
+   "why-trig-ratio",
+   "why-90",
+   "why-special-angles",
+   "why-same-ratio",
+   "why-strip-area",
+   "why-evening",
+   "why-learn"
+  ],
+  "keys": [
+   "c:warmup-length",
+   "c:warmup-area",
+   "c:half-shadow",
+   "c:find-angle",
+   "c:boss-cube-section",
+   "k:what-is.2",
+   "k:length.3",
+   "k:area.2",
+   "k:any-shape.3",
+   "k:reverse.2"
+  ]
+ },
+ "h3-parabola": {
+  "steps": [
+   "stamp",
+   "equation",
+   "four-ways",
+   "shift"
+  ],
+  "whys": [
+   "why-perpendicular",
+   "why-shortest",
+   "why-same-as-quadratic",
+   "why-shifted-quadratic",
+   "why-square",
+   "why-square-negative",
+   "why-use",
+   "why-reflect"
+  ],
+  "keys": [
+   "c:pf-from-ruler",
+   "c:directrix",
+   "c:focus-below",
+   "c:point-at-ten",
+   "c:move-vertex",
+   "c:shortest-trip",
+   "k:stamp.0",
+   "k:stamp.2",
+   "k:equation.6",
+   "k:four-ways.2",
+   "k:shift.4"
+  ]
+ },
+ "h3-quotient-chain-rule": {
+  "steps": [
+   "stretch-factor",
+   "two-machines",
+   "outer-times-inner",
+   "area-rectangle",
+   "one-over-g"
+  ],
+  "whys": [
+   "why-use",
+   "why-backprop",
+   "why-multiply",
+   "why-factor-is-derivative",
+   "why-not-divide",
+   "why-product-rule",
+   "why-inner",
+   "why-u-name"
+  ],
+  "keys": [
+   "c:warm-bars",
+   "c:warm-chain",
+   "c:find-32",
+   "c:still-height",
+   "c:tan-derivative",
+   "c:boss-both",
+   "k:stretch-factor.3",
+   "k:two-machines.4",
+   "k:outer-times-inner.5",
+   "k:area-rectangle.6",
+   "k:one-over-g.6"
+  ]
+ },
+ "h3-riemann-sum": {
+  "steps": [
+   "rough-bars",
+   "thin-bars",
+   "sigma-limit",
+   "riemann-definite",
+   "read-series"
+  ],
+  "whys": [
+   "why-rectangles",
+   "why-any-height",
+   "why-infinity",
+   "why-infinite-sum",
+   "why-sigma-formula",
+   "why-antiderivative",
+   "why-derivative-area",
+   "why-use",
+   "why-computer"
+  ],
+  "keys": [
+   "c:line-bars",
+   "c:bar-width",
+   "c:gap-under-001",
+   "c:read-sqrt",
+   "c:series-value",
+   "c:harmonic-ln2",
+   "k:rough-bars.4",
+   "k:thin-bars.4",
+   "k:sigma-limit.7",
+   "k:riemann-definite.5",
+   "k:read-series.1"
+  ]
+ },
+ "h3-second-derivative": {
+  "steps": [
+   "cup-and-lid",
+   "turning-tangent",
+   "second-derivative",
+   "inflection",
+   "max-min-test"
+  ],
+  "whys": [
+   "why-use",
+   "why-acceleration",
+   "why-name",
+   "why-tangent-below",
+   "why-sign-change",
+   "why-candidate",
+   "why-positive-cup",
+   "why-derivative-increase"
+  ],
+  "keys": [
+   "c:warm-cup",
+   "c:warm-second",
+   "c:find-inflection",
+   "c:find-a",
+   "c:boss-two-inflections",
+   "k:cup-and-lid.3",
+   "k:turning-tangent.3",
+   "k:second-derivative.4",
+   "k:inflection.4",
+   "k:max-min-test.3"
+  ]
+ },
+ "h3-sequence-limit": {
+  "steps": [
+   "approach",
+   "band",
+   "diverge",
+   "inf-over-inf",
+   "inf-minus-inf",
+   "squeeze"
+  ],
+  "whys": [
+   "why-use",
+   "why-nines-one",
+   "why-never-reach",
+   "why-close-means",
+   "why-inf-not-number",
+   "why-inf-minus-inf",
+   "why-divide-top-degree",
+   "why-degree-compare",
+   "why-sequence-vs-function",
+   "why-sequence-is-function"
+  ],
+  "keys": [
+   "c:warm-plus-one-over-n",
+   "c:warm-which-kind",
+   "c:gate-ratio",
+   "c:inf-ratio",
+   "c:boss-root-constant",
+   "c:boss-squeeze",
+   "k:approach.5",
+   "k:band.2",
+   "k:diverge.3",
+   "k:inf-over-inf.5",
+   "k:inf-minus-inf.5",
+   "k:squeeze.3"
+  ]
+ },
+ "h3-series": {
+  "steps": [
+   "half-cup",
+   "partial-sum",
+   "geometric-series",
+   "terms-to-zero",
+   "repeating-decimal"
+  ],
+  "whys": [
+   "why-use",
+   "why-achilles",
+   "why-infinite-finite",
+   "why-shrink-enough",
+   "why-formula",
+   "why-r-big",
+   "why-nines",
+   "why-between",
+   "why-sigma-inf",
+   "why-sigma-split"
+  ],
+  "keys": [
+   "c:cup-099",
+   "c:warm-third",
+   "c:sum-three",
+   "c:two-geo",
+   "c:achilles",
+   "c:boss-series-to-limit",
+   "k:half-cup.3",
+   "k:partial-sum.4",
+   "k:geometric-series.5",
+   "k:terms-to-zero.3",
+   "k:repeating-decimal.5"
+  ]
+ },
+ "h3-space-coordinates": {
+  "steps": [
+   "axes",
+   "distance",
+   "section",
+   "sphere",
+   "touch"
+  ],
+  "whys": [
+   "why-three",
+   "why-plane-coords",
+   "why-two-pythagoras",
+   "why-plane-distance",
+   "why-each-coord",
+   "why-section-plane",
+   "why-sphere-like-circle",
+   "why-learn"
+  ],
+  "keys": [
+   "c:warmup-origin",
+   "c:warmup-midpoint",
+   "c:complete-square",
+   "c:three-walls",
+   "c:boss-radius-sum",
+   "k:axes.2",
+   "k:distance.4",
+   "k:section.0",
+   "k:section.4",
+   "k:sphere.3",
+   "k:touch.2"
+  ]
+ },
+ "h3-space-lines-planes": {
+  "steps": [
+   "plane-decide",
+   "skew",
+   "skew-angle",
+   "perp-plane",
+   "dihedral"
+  ],
+  "whys": [
+   "why-two-lines",
+   "why-meeting-lines",
+   "why-skew-only-space",
+   "why-parallel-plane",
+   "why-perp-to-edge",
+   "why-angle-same-everywhere",
+   "why-learn",
+   "why-point-line-plane"
+  ],
+  "keys": [
+   "c:count-skew",
+   "c:plane-from-what",
+   "c:skew-45",
+   "c:af-bd",
+   "c:boss-dihedral",
+   "k:plane-decide.2",
+   "k:skew.1",
+   "k:skew-angle.2",
+   "k:perp-plane.2",
+   "k:dihedral.2"
+  ]
+ },
+ "h3-substitution": {
+  "steps": [
+   "stretch",
+   "curved",
+   "find-inner",
+   "log-form",
+   "definite"
+  ],
+  "whys": [
+   "why-use",
+   "why-use-normal",
+   "why-dx",
+   "why-chain",
+   "why-which",
+   "why-which-constant",
+   "why-limits",
+   "why-limits-back"
+  ],
+  "keys": [
+   "c:pick-cos",
+   "c:stretch-width",
+   "c:half-factor",
+   "c:sin-square",
+   "c:log-over-x",
+   "c:unknown-f",
+   "k:stretch.4",
+   "k:curved.5",
+   "k:find-inner.0",
+   "k:find-inner.4",
+   "k:log-form.4",
+   "k:definite.6"
+  ]
+ },
+ "h3-three-perpendiculars": {
+  "steps": [
+   "right-at-O",
+   "theorem",
+   "why-works",
+   "converse",
+   "distance"
+  ],
+  "whys": [
+   "why-name",
+   "why-foot",
+   "why-perp-follows",
+   "why-two-lines-again",
+   "why-shortest",
+   "why-pythagoras",
+   "why-learn"
+  ],
+  "keys": [
+   "c:warmup-13",
+   "c:find-foot",
+   "c:rope-five",
+   "c:cube-e-bd",
+   "c:boss-triangle-area",
+   "k:right-at-O.2",
+   "k:theorem.0",
+   "k:why-works.2",
+   "k:converse.2",
+   "k:distance.2"
+  ]
+ },
+ "h3-trig-addition": {
+  "steps": [
+   "tangent-segments",
+   "pythagoras",
+   "sin-addition",
+   "cos-addition",
+   "tan-addition"
+  ],
+  "whys": [
+   "why-use",
+   "why-use-rotation",
+   "why-not-sum",
+   "why-not-sum-check",
+   "why-names",
+   "why-names-meaning",
+   "why-minus",
+   "why-all-angles"
+  ],
+  "keys": [
+   "c:warm-reciprocals",
+   "c:cancel-width",
+   "c:sec-squared-four",
+   "c:sin-sum-fractions",
+   "c:boss-two-lines",
+   "k:tangent-segments.3",
+   "k:pythagoras.5",
+   "k:sin-addition.3",
+   "k:cos-addition.4",
+   "k:tan-addition.5"
+  ]
+ },
+ "h3-trig-derivative": {
+  "steps": [
+   "small-angle",
+   "squeeze",
+   "sin-slope",
+   "cos-slope"
+  ],
+  "whys": [
+   "why-use",
+   "why-use-swing",
+   "why-radian",
+   "why-radian-def",
+   "why-zero-over-zero",
+   "why-limit-is-slope",
+   "why-squeeze",
+   "why-squeeze-rule",
+   "why-cos-minus",
+   "why-cos-minus-shift"
+  ],
+  "keys": [
+   "c:flat-tangent",
+   "c:warm-sum",
+   "c:cos-steepest",
+   "c:sin-ratio",
+   "c:boss-one-minus-cos",
+   "k:small-angle.3",
+   "k:squeeze.5",
+   "k:sin-slope.4",
+   "k:cos-slope.4"
+  ]
+ },
+ "h3-vector": {
+  "steps": [
+   "arrow",
+   "add",
+   "scale",
+   "sub",
+   "combo"
+  ],
+  "whys": [
+   "why-same",
+   "why-same-parallelogram",
+   "why-length",
+   "why-length-equal",
+   "why-minus",
+   "why-minus-number",
+   "why-learn",
+   "why-learn-force"
+  ],
+  "keys": [
+   "c:warmup-chain",
+   "c:warmup-star",
+   "c:right-angle",
+   "c:combo-star",
+   "c:boss-midpoint",
+   "c:boss-angle",
+   "k:arrow.2",
+   "k:add.3",
+   "k:scale.2",
+   "k:sub.3",
+   "k:combo.2"
+  ]
+ },
+ "h3-vector-components": {
+  "steps": [
+   "position",
+   "length",
+   "between",
+   "operations",
+   "section",
+   "space"
+  ],
+  "whys": [
+   "why-minus-order",
+   "why-minus-reverse",
+   "why-same-comp",
+   "why-same-comp-point",
+   "why-space-length",
+   "why-space-height",
+   "why-learn",
+   "why-learn-section"
+  ],
+  "keys": [
+   "c:warmup-length",
+   "c:warmup-ab",
+   "c:make-five",
+   "c:combo-length",
+   "c:boss-space-ab",
+   "c:boss-space-three",
+   "k:position.2",
+   "k:length.3",
+   "k:between.3",
+   "k:operations.4",
+   "k:section.3",
+   "k:space.3"
+  ]
+ },
+ "h3-vector-line": {
+  "steps": [
+   "walk",
+   "trail",
+   "equation",
+   "normal",
+   "space"
+  ],
+  "whys": [
+   "why-t",
+   "why-t-negative",
+   "why-slope",
+   "why-slope-vertical",
+   "why-normal",
+   "why-normal-dot",
+   "why-space-normal",
+   "why-space-normal-plane",
+   "why-learn"
+  ],
+  "keys": [
+   "c:warmup-point",
+   "c:warmup-walk",
+   "c:aim-star",
+   "c:normal-eq",
+   "c:boss-two-stars",
+   "c:boss-space-perp",
+   "k:walk.3",
+   "k:trail.2",
+   "k:equation.3",
+   "k:normal.3",
+   "k:space.3"
+  ]
+ },
+ "h3-vector-plane-sphere": {
+  "steps": [
+   "plane",
+   "equation",
+   "sphere",
+   "read-sphere",
+   "tangent"
+  ],
+  "whys": [
+   "why-one-normal",
+   "why-one-normal-perp",
+   "why-coeff",
+   "why-coeff-line",
+   "why-square",
+   "why-square-distance",
+   "why-tangent",
+   "why-tangent-circle",
+   "why-learn"
+  ],
+  "keys": [
+   "c:warmup-normal",
+   "c:warmup-radius",
+   "c:tilt-plane",
+   "c:sphere-star",
+   "c:boss-plane-k",
+   "c:boss-sphere-k",
+   "k:plane.3",
+   "k:equation.3",
+   "k:sphere.4",
+   "k:read-sphere.2",
+   "k:tangent.2"
+  ]
+ },
+ "m1-absolute-value": {
+  "steps": [
+   "distance",
+   "same-abs",
+   "compare",
+   "inequality"
+  ],
+  "whys": [
+   "why-neg-smaller",
+   "why-not-by-abs",
+   "why-right-bigger",
+   "why-abs-positive",
+   "why-abs-remove-sign",
+   "why-abs-zero",
+   "why-bars",
+   "why-abs-use"
+  ],
+  "keys": [
+   "c:abs-sum",
+   "c:largest-negative",
+   "c:mirror-six",
+   "c:abs-at-most-3",
+   "c:third-smallest",
+   "c:midpoint",
+   "k:distance.4",
+   "k:same-abs.2",
+   "k:compare.2",
+   "k:inequality.2",
+   "k:inequality.4"
+  ]
+ },
+ "m1-construction": {
+  "steps": [
+   "tools",
+   "copy-segment",
+   "copy-angle",
+   "parallel-construction",
+   "triangle-sides",
+   "triangle-construction"
+  ],
+  "whys": [
+   "why-no-marks",
+   "why-compass-exact",
+   "why-equilateral",
+   "why-two-intersections",
+   "why-triangle-inequality",
+   "why-equal-flat",
+   "why-angle-copy",
+   "why-three-sides-fix"
+  ],
+  "keys": [
+   "c:compass-role",
+   "c:which-triangle",
+   "c:puzzle-segment",
+   "c:puzzle-angle",
+   "c:puzzle-parallel",
+   "c:count-third-side",
+   "k:tools.2",
+   "k:copy-segment.2",
+   "k:copy-angle.2",
+   "k:parallel-construction.2",
+   "k:triangle-sides.2",
+   "k:triangle-construction.1"
+  ]
+ },
+ "m1-coordinate-plane": {
+  "steps": [
+   "number-line-coordinate",
+   "ordered-pair",
+   "negative-coordinates",
+   "quadrants",
+   "dot-art"
+  ],
+  "whys": [
+   "why-where-used",
+   "why-x-first",
+   "why-other-orders",
+   "why-two-numbers",
+   "why-axis-no-quadrant",
+   "why-sign-zero",
+   "why-zero-sign",
+   "why-counterclockwise",
+   "why-negatives-needed",
+   "why-number-line-negative",
+   "why-who-invented"
+  ],
+  "keys": [
+   "c:which-quadrant",
+   "c:on-x-axis",
+   "c:tricky-clue",
+   "c:triangle-area",
+   "c:hidden-treasure",
+   "c:draw-house",
+   "k:number-line-coordinate.3",
+   "k:ordered-pair.2",
+   "k:negative-coordinates.4",
+   "k:quadrants.4",
+   "k:dot-art.3"
+  ]
+ },
+ "m1-direct-proportion": {
+  "steps": [
+   "double-triple",
+   "not-proportional",
+   "y-equals-ax",
+   "points-in-a-line",
+   "sign-and-size-of-a"
+  ],
+  "whys": [
+   "why-where-used",
+   "why-through-origin",
+   "why-plus-misses-origin",
+   "why-plus-not",
+   "why-ratio-view",
+   "why-negative-a",
+   "why-minus-times",
+   "why-ratio-constant",
+   "why-letter-a",
+   "why-steeper"
+  ],
+  "keys": [
+   "c:pick-proportional",
+   "c:find-y",
+   "c:through-negative-point",
+   "c:faucet-time",
+   "c:point-on-graph",
+   "c:find-x",
+   "k:double-triple.2",
+   "k:not-proportional.2",
+   "k:y-equals-ax.3",
+   "k:points-in-a-line.5",
+   "k:sign-and-size-of-a.3"
+  ]
+ },
+ "m1-equation-and-solution": {
+  "steps": [
+   "equality-and-equation",
+   "identity",
+   "balance-properties",
+   "solve-with-properties"
+  ],
+  "whys": [
+   "why-equation-use",
+   "why-guess-enough",
+   "why-same-both",
+   "why-multiply-scale",
+   "why-not-divide-zero",
+   "why-equation-vs-equality",
+   "why-false-equality",
+   "why-no-solution",
+   "why-equal-sign",
+   "why-equal-meaning",
+   "why-check-solution",
+   "why-original-equation"
+  ],
+  "keys": [
+   "c:which-equation",
+   "c:find-solution",
+   "c:property-blank",
+   "c:balance-puzzle",
+   "c:not-always",
+   "c:identity-ab",
+   "k:equality-and-equation.3",
+   "k:identity.3",
+   "k:balance-properties.4",
+   "k:solve-with-properties.1",
+   "k:solve-with-properties.4"
+  ]
+ },
+ "m1-gcd-lcm": {
+  "steps": [
+   "common-divisor",
+   "gcd-by-primes",
+   "coprime",
+   "common-multiple",
+   "lcm-by-primes"
+  ],
+  "whys": [
+   "why-min-exponent",
+   "why-max-exponent",
+   "why-divisor-of-gcd",
+   "why-not-product",
+   "why-coprime-product",
+   "why-gcd-times-lcm",
+   "why-coprime-prime",
+   "why-neighbors-coprime",
+   "why-use",
+   "why-gears"
+  ],
+  "keys": [
+   "c:gcd-24-40",
+   "c:lcm-6-15",
+   "c:biggest-tile",
+   "c:paper-squares",
+   "c:find-b",
+   "c:count-common-divisors",
+   "k:common-divisor.3",
+   "k:gcd-by-primes.3",
+   "k:coprime.2",
+   "k:common-multiple.3",
+   "k:lcm-by-primes.3"
+  ]
+ },
+ "m1-graph-reading": {
+  "steps": [
+   "variables-and-graph",
+   "up-flat-down",
+   "steepness",
+   "reading-a-story",
+   "curved-graphs"
+  ],
+  "whys": [
+   "why-where-used",
+   "why-flat-means-still",
+   "why-axis-first",
+   "why-steep-fast",
+   "why-speed-number",
+   "why-time-horizontal",
+   "why-correspondence",
+   "why-no-backwards",
+   "why-one-point",
+   "why-dots-or-lines"
+  ],
+  "keys": [
+   "c:draining-shape",
+   "c:read-speed",
+   "c:build-tank-story",
+   "c:narrow-top",
+   "c:which-vessel",
+   "c:story-to-graph",
+   "k:variables-and-graph.2",
+   "k:up-flat-down.4",
+   "k:steepness.3",
+   "k:reading-a-story.2",
+   "k:reading-a-story.3",
+   "k:curved-graphs.2"
+  ]
+ },
+ "m1-histogram": {
+  "steps": [
+   "draw-histogram",
+   "bin-width",
+   "polygon",
+   "same-area",
+   "compare-two"
+  ],
+  "whys": [
+   "why-where-use",
+   "why-not-bar",
+   "why-no-gap",
+   "why-zero-ends",
+   "why-area-equal",
+   "why-width-choice",
+   "why-trick",
+   "why-polygon-use",
+   "why-different-size"
+  ],
+  "keys": [
+   "c:what-height",
+   "c:count-points",
+   "c:find-valley",
+   "c:polygon-area",
+   "c:area-double",
+   "c:symmetric",
+   "k:draw-histogram.1",
+   "k:bin-width.2",
+   "k:polygon.2",
+   "k:same-area.2",
+   "k:compare-two.2"
+  ]
+ },
+ "m1-integer-add-sub": {
+  "steps": [
+   "add-on-line",
+   "chips",
+   "laws",
+   "subtract-negative",
+   "subtract-on-line",
+   "mixed"
+  ],
+  "whys": [
+   "why-use-add-sub",
+   "why-difference-subtract",
+   "why-minus-negative",
+   "why-zero-pair",
+   "why-subtraction-reverse",
+   "why-five-minus-three",
+   "why-bigger-sign",
+   "why-difference",
+   "why-add-smaller",
+   "why-subtract-bigger",
+   "why-no-commute-sub",
+   "why-carry-sign"
+  ],
+  "keys": [
+   "c:add-1",
+   "c:sub-1",
+   "c:reach-five",
+   "c:take-four",
+   "c:fractions",
+   "c:wrong-add",
+   "k:add-on-line.2",
+   "k:chips.2",
+   "k:laws.3",
+   "k:subtract-negative.1",
+   "k:subtract-on-line.2",
+   "k:mixed.2"
+  ]
+ },
+ "m1-integer-mul-div": {
+  "steps": [
+   "times-positive",
+   "times-negative",
+   "neg-times-neg",
+   "many-factors",
+   "division",
+   "reciprocal-mixed"
+  ],
+  "whys": [
+   "why-neg-neg",
+   "why-not-just-pattern",
+   "why-opposite-zero",
+   "why-real-life",
+   "why-flip",
+   "why-flip-twice",
+   "why-divide-zero",
+   "why-zero-div-zero",
+   "why-reciprocal-sign",
+   "why-zero-reciprocal",
+   "why-reciprocal-divide"
+  ],
+  "keys": [
+   "c:mul-1",
+   "c:div-1",
+   "c:make-twelve",
+   "c:power-div",
+   "c:mixed-boss",
+   "c:minus-one-powers",
+   "k:times-positive.3",
+   "k:times-negative.3",
+   "k:neg-times-neg.2",
+   "k:many-factors.3",
+   "k:division.1",
+   "k:division.3",
+   "k:reciprocal-mixed.4"
+  ]
+ },
+ "m1-integers": {
+  "steps": [
+   "signs",
+   "integers",
+   "number-line",
+   "rational"
+  ],
+  "whys": [
+   "why-use-negative",
+   "why-negative-calc-later",
+   "why-less-than-zero",
+   "why-zero-neither",
+   "why-which-plus",
+   "why-minus-sign",
+   "why-plus-three",
+   "why-rational-name",
+   "why-many-fractions",
+   "why-not-rational",
+   "why-denominator-zero",
+   "why-zero-numerator"
+  ],
+  "keys": [
+   "c:negative-integer",
+   "c:below-zero",
+   "c:plot-fraction",
+   "c:count-between",
+   "c:between-thirds",
+   "k:signs.3",
+   "k:integers.2",
+   "k:number-line.1",
+   "k:rational.3",
+   "k:rational.5"
+  ]
+ },
+ "m1-inverse-proportion": {
+  "steps": [
+   "double-half",
+   "product-constant",
+   "sum-constant",
+   "inverse-graph",
+   "sign-and-size-of-a"
+  ],
+  "whys": [
+   "why-where-used",
+   "why-no-zero",
+   "why-divide-by-zero",
+   "why-never-touch",
+   "why-curve-not-line",
+   "why-line-equal-steps",
+   "why-two-pieces",
+   "why-negative-quotient",
+   "why-minus-x-not"
+  ],
+  "keys": [
+   "c:pick-inverse",
+   "c:find-y",
+   "c:three-times-taller",
+   "c:through-second-quadrant",
+   "c:sum-seven",
+   "c:lattice-points",
+   "k:double-half.2",
+   "k:product-constant.3",
+   "k:product-constant.4",
+   "k:sum-constant.2",
+   "k:sign-and-size-of-a.3"
+  ]
+ },
+ "m1-linear-equation": {
+  "steps": [
+   "transpose-why",
+   "transpose-solve",
+   "what-is-linear",
+   "messy-coefficients"
+  ],
+  "whys": [
+   "why-linear-use",
+   "why-balance-same",
+   "why-sign-flips",
+   "why-must-transpose",
+   "why-coef-not-transpose",
+   "why-linear-name",
+   "why-x2-cancel",
+   "why-degree",
+   "why-lcm",
+   "why-any-multiple",
+   "why-lcm-find",
+   "why-fraction-answer",
+   "why-no-or-all"
+  ],
+  "keys": [
+   "c:simple-solve",
+   "c:transpose-right",
+   "c:parentheses",
+   "c:board-puzzle",
+   "c:fraction-equation",
+   "c:find-a",
+   "k:transpose-why.5",
+   "k:transpose-solve.2",
+   "k:what-is-linear.3",
+   "k:messy-coefficients.3"
+  ]
+ },
+ "m1-linear-equation-application": {
+  "steps": [
+   "sentence-to-picture",
+   "consecutive",
+   "surplus-shortage",
+   "speed-table",
+   "check-answer"
+  ],
+  "whys": [
+   "why-application-use",
+   "why-bar-picture",
+   "why-choose-x",
+   "why-different-x-same",
+   "why-two-unknowns",
+   "why-check-again",
+   "why-negative-ok",
+   "why-negative-meaning",
+   "why-table",
+   "why-time-formula",
+   "why-same-quantity",
+   "why-equal-sign-means"
+  ],
+  "keys": [
+   "c:some-number",
+   "c:even-pair",
+   "c:candy-puzzle",
+   "c:age-times",
+   "c:library-walk",
+   "c:diophantus",
+   "k:sentence-to-picture.3",
+   "k:consecutive.2",
+   "k:surplus-shortage.2",
+   "k:speed-table.3",
+   "k:check-answer.3"
+  ]
+ },
+ "m1-linear-expression": {
+  "steps": [
+   "parts-of-expression",
+   "like-terms",
+   "distribute",
+   "add-subtract"
+  ],
+  "whys": [
+   "why-simplify-use",
+   "why-simplify-same-value",
+   "why-not-5x",
+   "why-x1-same",
+   "why-same-expression",
+   "why-minus-flip",
+   "why-neg-times-neg",
+   "why-3x-minus-x",
+   "why-coefficient-add",
+   "why-distributive",
+   "why-x2-not-like",
+   "why-power"
+  ],
+  "keys": [
+   "c:coef-const",
+   "c:simplify-sum",
+   "c:tiles-boss",
+   "c:fraction-coef",
+   "c:wrong-add",
+   "k:parts-of-expression.3",
+   "k:like-terms.2",
+   "k:distribute.4",
+   "k:add-subtract.3"
+  ]
+ },
+ "m1-parallel-lines": {
+  "steps": [
+   "corresponding-alternate",
+   "parallel-property",
+   "parallel-test",
+   "why-alternate",
+   "triangle-sum"
+  ],
+  "whys": [
+   "why-corresponding-equal",
+   "why-what-is-parallel",
+   "why-non-parallel-diff",
+   "why-converse",
+   "why-alt-via-vertical",
+   "why-triangle-always",
+   "why-globe",
+   "why-straight-angle-again",
+   "why-use-parallel",
+   "why-polygon-next"
+  ],
+  "keys": [
+   "c:alt-angle-value",
+   "c:name-the-pair",
+   "c:make-parallel",
+   "c:alt-fifty",
+   "c:zigzag",
+   "c:ratio-triangle",
+   "k:corresponding-alternate.2",
+   "k:parallel-property.2",
+   "k:parallel-test.2",
+   "k:why-alternate.3",
+   "k:triangle-sum.2"
+  ]
+ },
+ "m1-points-lines-angles": {
+  "steps": [
+   "point-line-plane",
+   "line-ray-segment",
+   "distance-midpoint",
+   "angles",
+   "vertical-angles",
+   "perpendicular"
+  ],
+  "whys": [
+   "why-vertical-equal",
+   "why-straight-180",
+   "why-360",
+   "why-ray-order",
+   "why-ray-same-start",
+   "why-line-unique",
+   "why-dot-size",
+   "why-solid-points",
+   "why-perp-shortest",
+   "why-circle-same",
+   "why-learn-names",
+   "why-angle-use"
+  ],
+  "keys": [
+   "c:prism-count",
+   "c:neighbor-angle",
+   "c:double-angle",
+   "c:ray-not-segment",
+   "c:find-foot",
+   "c:three-angles",
+   "k:point-line-plane.2",
+   "k:line-ray-segment.2",
+   "k:distance-midpoint.2",
+   "k:angles.2",
+   "k:vertical-angles.2",
+   "k:perpendicular.2"
+  ]
+ },
+ "m1-polygon-angles": {
+  "steps": [
+   "interior-exterior",
+   "triangle-exterior",
+   "diagonals",
+   "interior-sum",
+   "exterior-sum",
+   "regular-polygon"
+  ],
+  "whys": [
+   "why-use-angles",
+   "why-turtle-108",
+   "why-exterior-360",
+   "why-exterior-calc",
+   "why-turn-360",
+   "why-n-minus-2",
+   "why-inner-point",
+   "why-triangle-180-again",
+   "why-triangle-exterior",
+   "why-ext-parallel",
+   "why-honeycomb",
+   "why-not-pentagon",
+   "why-heptagon-up"
+  ],
+  "keys": [
+   "c:nonagon-sum",
+   "c:octagon-exterior",
+   "c:turtle-forty",
+   "c:exterior-ab",
+   "c:diagonals-from-sum",
+   "c:four-times",
+   "k:interior-exterior.2",
+   "k:triangle-exterior.2",
+   "k:diagonals.2",
+   "k:interior-sum.2",
+   "k:exterior-sum.2",
+   "k:regular-polygon.3"
+  ]
+ },
+ "m1-polyhedron": {
+  "steps": [
+   "what-polyhedron",
+   "frustum",
+   "count",
+   "regular",
+   "only-five"
+  ],
+  "whys": [
+   "why-use-polyhedron",
+   "why-soccer-ball",
+   "why-only-five",
+   "why-three-faces",
+   "why-hexagon",
+   "why-cylinder-not",
+   "why-cylinder-name",
+   "why-trapezoid",
+   "why-pyramid-recall",
+   "why-euler",
+   "why-euler-use"
+  ],
+  "keys": [
+   "c:octagonal-prism",
+   "c:dodeca-face",
+   "c:find-7-15",
+   "c:pyramid-12-vertices",
+   "c:find-all-five",
+   "c:icosa-edges",
+   "k:what-polyhedron.2",
+   "k:frustum.2",
+   "k:count.3",
+   "k:regular.2",
+   "k:only-five.2"
+  ]
+ },
+ "m1-positional-relations": {
+  "steps": [
+   "point-and-line",
+   "two-lines-plane",
+   "skew-lines",
+   "line-and-plane",
+   "two-planes"
+  ],
+  "whys": [
+   "why-skew-exists",
+   "why-skew-in-plane",
+   "why-drawing-solid",
+   "why-three-legs",
+   "why-plane-other-ways",
+   "why-two-points-line",
+   "why-pillar-perp",
+   "why-one-direction",
+   "why-point-plane-distance"
+  ],
+  "keys": [
+   "c:not-plane-relation",
+   "c:parallel-to-ae",
+   "c:find-all-skew",
+   "c:make-coincide",
+   "c:prism-skew",
+   "c:space-statements",
+   "k:point-and-line.2",
+   "k:two-lines-plane.2",
+   "k:skew-lines.2",
+   "k:line-and-plane.2",
+   "k:two-planes.2"
+  ]
+ },
+ "m1-prime-composite": {
+  "steps": [
+   "one-rectangle",
+   "define",
+   "sieve",
+   "pattern"
+  ],
+  "whys": [
+   "why-one-not-prime",
+   "why-one-define",
+   "why-one-only",
+   "why-two-even",
+   "why-odd-prime",
+   "why-check-odd",
+   "why-smallest-left",
+   "why-stop-at-7",
+   "why-endless",
+   "why-new-prime",
+   "why-biggest-prime",
+   "why-learn-primes",
+   "why-cicada"
+  ],
+  "keys": [
+   "c:which-prime",
+   "c:count-20-40",
+   "c:sieve-50",
+   "c:true-statement",
+   "c:square-three-ways",
+   "k:one-rectangle.3",
+   "k:define.3",
+   "k:sieve.2",
+   "k:pattern.2"
+  ]
+ },
+ "m1-prime-factorization": {
+  "steps": [
+   "tree",
+   "powers",
+   "unique",
+   "ladder",
+   "divisors",
+   "squares"
+  ],
+  "whys": [
+   "why-same-leaves",
+   "why-prime-property",
+   "why-powers",
+   "why-power-vs-product",
+   "why-exponent-one",
+   "why-divisor-count",
+   "why-plus-one",
+   "why-use",
+   "why-hard-backwards"
+  ],
+  "keys": [
+   "c:factor-48",
+   "c:prime-factors-84",
+   "c:tree-360",
+   "c:divisors-200",
+   "c:twelve-divisors",
+   "c:square-180",
+   "k:tree.4",
+   "k:powers.4",
+   "k:unique.3",
+   "k:ladder.4",
+   "k:divisors.2",
+   "k:squares.2"
+  ]
+ },
+ "m1-prism-cylinder-measure": {
+  "steps": [
+   "surface-net",
+   "lateral",
+   "cylinder-surface",
+   "prism-volume",
+   "cylinder-volume"
+  ],
+  "whys": [
+   "why-use",
+   "why-use-both",
+   "why-volume-sh",
+   "why-circle-cubes",
+   "why-cuboid-recall",
+   "why-rectangle",
+   "why-2pir",
+   "why-units",
+   "why-double-all",
+   "why-tilted"
+  ],
+  "keys": [
+   "c:prism-volume-60",
+   "c:cylinder-volume-48",
+   "c:surface-94",
+   "c:cylinder-surface-150",
+   "c:cylinder-36pi",
+   "c:stone-in-tank",
+   "k:surface-net.2",
+   "k:lateral.3",
+   "k:cylinder-surface.3",
+   "k:prism-volume.2",
+   "k:cylinder-volume.3"
+  ]
+ },
+ "m1-pyramid-cone-sphere-measure": {
+  "steps": [
+   "pyramid-surface",
+   "cone-surface",
+   "cone-area",
+   "pyramid-volume",
+   "sphere-volume",
+   "sphere-surface"
+  ],
+  "whys": [
+   "why-use",
+   "why-use-sphere-tank",
+   "why-one-third",
+   "why-all-pyramids",
+   "why-not-half",
+   "why-pirl",
+   "why-arc-equals",
+   "why-archimedes",
+   "why-third-remains",
+   "why-surface-two-thirds",
+   "why-height-slant",
+   "why-find-height"
+  ],
+  "keys": [
+   "c:pyramid-volume-70",
+   "c:sphere-surface-144",
+   "c:one-pour",
+   "c:cone-surface-96",
+   "c:third-left",
+   "c:ice-cream",
+   "k:pyramid-surface.2",
+   "k:cone-surface.2",
+   "k:cone-surface.3",
+   "k:pyramid-volume.2",
+   "k:pyramid-volume.4",
+   "k:sphere-volume.3",
+   "k:sphere-surface.3"
+  ]
+ },
+ "m1-relative-frequency": {
+  "steps": [
+   "count-unfair",
+   "relative",
+   "sum-one",
+   "graph",
+   "same-shape"
+  ],
+  "whys": [
+   "why-where-use",
+   "why-not-count",
+   "why-ratio-again",
+   "why-sum-one",
+   "why-percent-100",
+   "why-same-rel",
+   "why-back-to-count",
+   "why-same-shape",
+   "why-area-rel"
+  ],
+  "keys": [
+   "c:rel-basic",
+   "c:rel-sum",
+   "c:count-from-rel",
+   "c:total-from-rel",
+   "c:which-higher",
+   "c:match-school",
+   "k:count-unfair.2",
+   "k:relative.3",
+   "k:sum-one.2",
+   "k:graph.2",
+   "k:graph.3",
+   "k:same-shape.1"
+  ]
+ },
+ "m1-representative-values": {
+  "steps": [
+   "mean",
+   "median",
+   "mode",
+   "extreme",
+   "choose"
+  ],
+  "whys": [
+   "why-three",
+   "why-mean-first",
+   "why-mean-recall",
+   "why-mean-pulled",
+   "why-balance",
+   "why-median-never",
+   "why-sort",
+   "why-even-average",
+   "why-no-mode",
+   "why-mode-useless",
+   "why-where-use",
+   "why-income-median"
+  ],
+  "keys": [
+   "c:mean-basic",
+   "c:median-even",
+   "c:shoe-size",
+   "c:add-one",
+   "c:build-three",
+   "k:mean.4",
+   "k:median.2",
+   "k:median.4",
+   "k:mode.2",
+   "k:extreme.2",
+   "k:extreme.3",
+   "k:choose.1",
+   "k:choose.2"
+  ]
+ },
+ "m1-sector": {
+  "steps": [
+   "names",
+   "proportional",
+   "arc-length",
+   "area",
+   "half-rl"
+  ],
+  "whys": [
+   "why-use-sector",
+   "why-pie-chart",
+   "why-proportional",
+   "why-chord-not",
+   "why-what-proportion",
+   "why-keep-pi",
+   "why-what-pi",
+   "why-half-rl",
+   "why-circle-same",
+   "why-semicircle",
+   "why-bigger-180"
+  ],
+  "keys": [
+   "c:arc-120",
+   "c:area-72",
+   "c:make-arc-5pi",
+   "c:clock-hand",
+   "c:arc-and-area",
+   "c:perimeter-to-area",
+   "k:names.2",
+   "k:proportional.2",
+   "k:arc-length.3",
+   "k:area.3",
+   "k:half-rl.3"
+  ]
+ },
+ "m1-solid-of-revolution": {
+  "steps": [
+   "what-revolution",
+   "frustum-sphere",
+   "reshape",
+   "perp-section",
+   "axial-section"
+  ],
+  "whys": [
+   "why-use-revolution",
+   "why-half-profile",
+   "why-circle-section",
+   "why-ring",
+   "why-symmetric",
+   "why-section-size",
+   "why-sphere-axis",
+   "why-sphere-any-cut",
+   "why-generatrix",
+   "why-cone-parts"
+  ],
+  "keys": [
+   "c:not-revolution",
+   "c:cylinder-axial",
+   "c:make-cylinder-2-3",
+   "c:axial-area",
+   "c:make-frustum-1-3",
+   "c:cone-axial-area",
+   "k:what-revolution.2",
+   "k:frustum-sphere.2",
+   "k:reshape.2",
+   "k:perp-section.2",
+   "k:axial-section.2"
+  ]
+ },
+ "m1-stem-leaf-frequency": {
+  "steps": [
+   "stem-leaf",
+   "read-stem-leaf",
+   "frequency-table",
+   "class-width"
+  ],
+  "whys": [
+   "why-where-use",
+   "why-stem-tens",
+   "why-leaf-sorted",
+   "why-above-below",
+   "why-how-many-classes",
+   "why-lose-values",
+   "why-ratio-table",
+   "why-looks-like-graph",
+   "why-leaf-width"
+  ],
+  "keys": [
+   "c:read-leaves",
+   "c:class-size",
+   "c:missing-frequency",
+   "c:fill-table",
+   "c:fifth-from-top",
+   "c:percent-classes",
+   "k:stem-leaf.2",
+   "k:read-stem-leaf.3",
+   "k:read-stem-leaf.4",
+   "k:frequency-table.2",
+   "k:class-width.2",
+   "k:class-width.3"
+  ]
+ },
+ "m1-triangle-congruence": {
+  "steps": [
+   "congruence",
+   "sss",
+   "sas",
+   "asa",
+   "not-enough"
+  ],
+  "whys": [
+   "why-triangle-rigid",
+   "why-sss-from-construction",
+   "why-ssa-fails",
+   "why-ssa-sometimes",
+   "why-rhs",
+   "why-aaa-fails",
+   "why-two-angles-enough",
+   "why-included",
+   "why-included-construction"
+  ],
+  "keys": [
+   "c:corresponding-side",
+   "c:corresponding-angle",
+   "c:ssa-unique",
+   "c:which-condition",
+   "c:bisecting-segments",
+   "c:aas",
+   "k:congruence.2",
+   "k:congruence.6",
+   "k:sss.2",
+   "k:sas.2",
+   "k:asa.2",
+   "k:not-enough.1"
+  ]
+ },
+ "m1-variables": {
+  "steps": [
+   "letter-as-box",
+   "rule-with-letters",
+   "omit-times",
+   "substitute"
+  ],
+  "whys": [
+   "why-use-letters",
+   "why-box-before",
+   "why-x",
+   "why-different-letters",
+   "why-same-letter",
+   "why-omit",
+   "why-number-first",
+   "why-commutative",
+   "why-parentheses",
+   "why-square-negative",
+   "why-fraction-division",
+   "why-divide-reciprocal"
+  ],
+  "keys": [
+   "c:omit-xy3",
+   "c:value-3x7",
+   "c:change-money",
+   "c:biggest-value",
+   "c:value-fraction",
+   "c:new-rectangle",
+   "k:letter-as-box.2",
+   "k:rule-with-letters.2",
+   "k:omit-times.3",
+   "k:substitute.3"
+  ]
+ },
+ "m2-circumcenter-incenter": {
+  "steps": [
+   "circumcenter",
+   "circumcenter-position",
+   "incenter",
+   "circumcenter-angles",
+   "incenter-angles-area"
+  ],
+  "whys": [
+   "why-three-meet",
+   "why-perp-bisector-equal",
+   "why-equal-then-on-bisector",
+   "why-right-midpoint",
+   "why-two-angles-isosceles",
+   "why-incenter-inside",
+   "why-three-bisectors-meet",
+   "why-same-point",
+   "why-isosceles-axis"
+  ],
+  "keys": [
+   "c:circumcenter-property",
+   "c:right-circumradius",
+   "c:xyz-ninety",
+   "c:circumcenter-outside",
+   "c:incenter-angle",
+   "c:inradius",
+   "k:circumcenter.2",
+   "k:circumcenter-position.1",
+   "k:circumcenter-position.2",
+   "k:incenter.1",
+   "k:circumcenter-angles.3",
+   "k:incenter-angles-area.5"
+  ]
+ },
+ "m2-counting": {
+  "steps": [
+   "event",
+   "sum-rule",
+   "tree",
+   "coins-dice",
+   "arrange"
+  ],
+  "whys": [
+   "why-add-or-multiply",
+   "why-simultaneous-word",
+   "why-product-is-branches",
+   "why-draw-tree",
+   "why-uneven-tree",
+   "why-ordered-pair",
+   "why-identical-dice",
+   "why-overlap",
+   "why-overlap-fix",
+   "why-zero-first",
+   "why-zero-second"
+  ],
+  "keys": [
+   "c:snack-menu",
+   "c:tshirt-pants",
+   "c:library-routes",
+   "c:icecream-24",
+   "c:odd-product",
+   "c:three-digit-with-zero",
+   "k:event.2",
+   "k:sum-rule.1",
+   "k:sum-rule.3",
+   "k:tree.2",
+   "k:coins-dice.2",
+   "k:arrange.2"
+  ]
+ },
+ "m2-exponent-laws": {
+  "steps": [
+   "mul",
+   "pow",
+   "div",
+   "prod",
+   "big-numbers"
+  ],
+  "whys": [
+   "why-add",
+   "why-not-sum",
+   "why-same-base",
+   "why-pow-vs-mul",
+   "why-swap",
+   "why-one",
+   "why-fraction",
+   "why-zero-exponent",
+   "why-powers",
+   "why-1024"
+  ],
+  "keys": [
+   "c:three-product",
+   "c:true-one",
+   "c:rows-twelve",
+   "c:mixed-ops",
+   "c:leftover-below",
+   "c:digit-count",
+   "k:mul.3",
+   "k:pow.3",
+   "k:div.3",
+   "k:prod.4",
+   "k:big-numbers.3"
+  ]
+ },
+ "m2-function-concept": {
+  "steps": [
+   "one-output",
+   "function-or-not",
+   "proportions-are-functions",
+   "function-value"
+  ],
+  "whys": [
+   "why-exactly-one",
+   "why-same-y-ok",
+   "why-f-notation",
+   "why-not-f-times-x",
+   "why-inverse-is-function",
+   "why-x-zero",
+   "why-no-formula"
+  ],
+  "keys": [
+   "c:pick-function",
+   "c:value-basic",
+   "c:find-input",
+   "c:mystery-machine",
+   "c:inverse-values",
+   "c:find-a-then-value",
+   "k:one-output.2",
+   "k:function-or-not.2",
+   "k:proportions-are-functions.2",
+   "k:function-value.3"
+  ]
+ },
+ "m2-graph-simultaneous": {
+  "steps": [
+   "both-true",
+   "move-the-line",
+   "parallel-and-same",
+   "count-from-equations"
+  ],
+  "whys": [
+   "why-intersection-is-solution",
+   "why-not-two-intersections",
+   "why-no-solution",
+   "why-infinitely-many",
+   "why-also-calculate"
+  ],
+  "keys": [
+   "c:read-solution",
+   "c:intersection-x",
+   "c:hunt-solution",
+   "c:make-no-solution",
+   "c:find-a-b",
+   "c:infinitely-many",
+   "k:both-true.2",
+   "k:move-the-line.2",
+   "k:parallel-and-same.3",
+   "k:count-from-equations.3"
+  ]
+ },
+ "m2-inequality": {
+  "steps": [
+   "inequality-signs",
+   "solution-of-inequality",
+   "add-subtract",
+   "multiply-divide",
+   "use-properties"
+  ],
+  "whys": [
+   "why-negative-flips",
+   "why-mirror",
+   "why-negative-order",
+   "why-equation-different",
+   "why-times-zero",
+   "why-le-true",
+   "why-not-greater",
+   "why-many-solutions",
+   "why-how-to-answer"
+  ],
+  "keys": [
+   "c:write-inequality",
+   "c:property-check",
+   "c:flip-puzzle",
+   "c:count-solutions",
+   "c:reverse-reasoning",
+   "c:range-of-expression",
+   "k:inequality-signs.2",
+   "k:solution-of-inequality.2",
+   "k:add-subtract.2",
+   "k:multiply-divide.2",
+   "k:use-properties.3"
+  ]
+ },
+ "m2-isosceles-triangle": {
+  "steps": [
+   "terms",
+   "base-angles",
+   "bisector",
+   "converse"
+  ],
+  "whys": [
+   "why-prove",
+   "why-congruence-tool",
+   "why-bisector-line",
+   "why-midpoint-line",
+   "why-perpendicular-line",
+   "why-equilateral",
+   "why-angle-sum",
+   "why-converse",
+   "why-converse-asa"
+  ],
+  "keys": [
+   "c:base-angle",
+   "c:apex-angle",
+   "c:make-base-55",
+   "c:exterior-angle",
+   "c:right-isosceles",
+   "c:three-equal-segments",
+   "k:terms.2",
+   "k:base-angles.0",
+   "k:base-angles.2",
+   "k:bisector.3",
+   "k:converse.1"
+  ]
+ },
+ "m2-linear-function-equation": {
+  "steps": [
+   "solutions-make-line",
+   "solve-for-y",
+   "vertical-horizontal",
+   "graph-from-equation"
+  ],
+  "whys": [
+   "why-line",
+   "why-not-always-line",
+   "why-x-equals-p-line",
+   "why-x-equals-p-not-function",
+   "why-two-views",
+   "why-a-or-b-nonzero",
+   "why-b-zero-cannot-solve"
+  ],
+  "keys": [
+   "c:point-on-graph",
+   "c:slope-from-equation",
+   "c:find-four-solutions",
+   "c:draw-general-form",
+   "c:vertical-through-points",
+   "c:find-a-then-intercept",
+   "k:solutions-make-line.2",
+   "k:solve-for-y.3",
+   "k:solve-for-y.4",
+   "k:vertical-horizontal.3",
+   "k:graph-from-equation.1"
+  ]
+ },
+ "m2-linear-function-expression": {
+  "steps": [
+   "slope-and-intercept",
+   "slope-and-point",
+   "two-points",
+   "two-intercepts",
+   "predict"
+  ],
+  "whys": [
+   "why-determined",
+   "why-two-points-one-line",
+   "why-substitute-point",
+   "why-b-is-equation",
+   "why-either-point",
+   "why-real-candle",
+   "why-constant-rate-line"
+  ],
+  "keys": [
+   "c:slope-intercept-form",
+   "c:point-slope-b",
+   "c:walk-to-five",
+   "c:two-points-value",
+   "c:heating-water",
+   "c:spring",
+   "k:slope-and-intercept.2",
+   "k:slope-and-point.3",
+   "k:two-points.3",
+   "k:two-intercepts.2",
+   "k:predict.2"
+  ]
+ },
+ "m2-linear-function-graph": {
+  "steps": [
+   "what-is-linear",
+   "shift-up-down",
+   "intercepts",
+   "draw-with-intercepts"
+  ],
+  "whys": [
+   "why-shift-whole",
+   "why-negative-b-down",
+   "why-y-intercept-is-b",
+   "why-x-intercept-equation",
+   "why-a-not-zero",
+   "why-direct-proportion-related",
+   "why-shift-sideways"
+  ],
+  "keys": [
+   "c:intercept-sum",
+   "c:shift-expression",
+   "c:shift-through-point",
+   "c:find-b-from-x-intercept",
+   "c:shift-then-point",
+   "c:triangle-area",
+   "k:what-is-linear.3",
+   "k:shift-up-down.3",
+   "k:intercepts.3",
+   "k:draw-with-intercepts.2"
+  ]
+ },
+ "m2-linear-inequality": {
+  "steps": [
+   "transpose",
+   "divide-negative",
+   "number-line",
+   "messy",
+   "application"
+  ],
+  "whys": [
+   "why-transpose-keeps",
+   "why-negative-transpose",
+   "why-what-transpose",
+   "why-minus-x",
+   "why-without-dividing",
+   "why-one-answer",
+   "why-not-round",
+   "why-open-closed",
+   "why-boundary-sign"
+  ],
+  "keys": [
+   "c:basic-solve",
+   "c:negative-coefficient",
+   "c:solver-puzzle",
+   "c:mark-puzzle",
+   "c:bread-and-milk",
+   "c:find-coefficient",
+   "k:transpose.3",
+   "k:divide-negative.2",
+   "k:number-line.2",
+   "k:messy.3",
+   "k:application.2"
+  ]
+ },
+ "m2-midpoint-centroid": {
+  "steps": [
+   "midsegment",
+   "why-half",
+   "medial",
+   "median",
+   "balance"
+  ],
+  "whys": [
+   "why-half-length",
+   "why-also-parallel",
+   "why-concurrent",
+   "why-two-to-one",
+   "why-balance",
+   "why-strip-midpoints",
+   "why-area-bisect",
+   "why-different-centers",
+   "why-centroid-inside"
+  ],
+  "keys": [
+   "c:mn-length",
+   "c:gd-length",
+   "c:find-balance",
+   "c:make-mn",
+   "c:medial-perimeter",
+   "c:parallel-through-g",
+   "k:midsegment.2",
+   "k:why-half.1",
+   "k:medial.2",
+   "k:median.2",
+   "k:balance.2"
+  ]
+ },
+ "m2-monomial-operations": {
+  "steps": [
+   "area",
+   "same-letter",
+   "division",
+   "reciprocal",
+   "mixed"
+  ],
+  "whys": [
+   "why-regroup",
+   "why-not-division",
+   "why-cancel",
+   "why-nonzero",
+   "why-reduce-root",
+   "why-reciprocal",
+   "why-flip",
+   "why-paren-power",
+   "why-odd-negative"
+  ],
+  "keys": [
+   "c:simple-product",
+   "c:simple-quotient",
+   "c:area-twelve",
+   "c:cube-coefficient",
+   "c:cancel-all",
+   "c:missing-box",
+   "k:area.3",
+   "k:same-letter.4",
+   "k:division.3",
+   "k:reciprocal.3",
+   "k:mixed.3"
+  ]
+ },
+ "m2-parallel-line-ratio": {
+  "steps": [
+   "triangle",
+   "why-similar",
+   "converse",
+   "three-lines"
+  ],
+  "whys": [
+   "why-parallel-gives-ratio",
+   "why-rest-ratio",
+   "why-corresponding-angles",
+   "why-not-de-bc",
+   "why-corresponding-sides",
+   "why-converse",
+   "why-equal-angles-parallel",
+   "why-three-lines",
+   "why-slide-keeps-length"
+  ],
+  "keys": [
+   "c:find-ec",
+   "c:three-lines-x",
+   "c:set-one-to-three",
+   "c:find-de",
+   "c:trap-db",
+   "c:trapezoid",
+   "k:triangle.2",
+   "k:why-similar.2",
+   "k:converse.1",
+   "k:converse.3",
+   "k:three-lines.2"
+  ]
+ },
+ "m2-parallelogram": {
+  "steps": [
+   "sides-angles",
+   "diagonals",
+   "conditions",
+   "not-enough"
+  ],
+  "whys": [
+   "why-diagonal",
+   "why-alternate-angles",
+   "why-equal-sides-parallel",
+   "why-alternate-then-parallel",
+   "why-same-pair",
+   "why-ssa-again",
+   "why-stays-parallel",
+   "why-quadrilateral-wobbles"
+  ],
+  "keys": [
+   "c:neighbor-angle",
+   "c:perimeter",
+   "c:diagonal-triangle",
+   "c:fourth-vertex",
+   "c:not-a-condition",
+   "c:angle-bisector",
+   "k:sides-angles.3",
+   "k:diagonals.3",
+   "k:conditions.1",
+   "k:not-enough.1",
+   "k:not-enough.2"
+  ]
+ },
+ "m2-polynomial-operations": {
+  "steps": [
+   "add",
+   "sub",
+   "quadratic",
+   "distribute",
+   "divide"
+  ],
+  "whys": [
+   "why-like-terms",
+   "why-square-not-like",
+   "why-coef-add",
+   "why-minus-flip",
+   "why-minus-one",
+   "why-every-term",
+   "why-distributive-numbers",
+   "why-divide-each",
+   "why-not-reverse"
+  ],
+  "keys": [
+   "c:add-basic",
+   "c:sub-quadratic",
+   "c:vanishing-x",
+   "c:find-monomial",
+   "c:area-height",
+   "c:mixed-boss",
+   "k:add.3",
+   "k:sub.3",
+   "k:quadratic.3",
+   "k:distribute.5",
+   "k:divide.7"
+  ]
+ },
+ "m2-probability": {
+  "steps": [
+   "frequency",
+   "counting",
+   "equally-likely",
+   "zero-one",
+   "use"
+  ],
+  "whys": [
+   "why-not-guaranteed",
+   "why-useful",
+   "why-relative-frequency",
+   "why-equally-likely",
+   "why-how-know",
+   "why-at-most-one",
+   "why-percent",
+   "why-ordered",
+   "why-count-first"
+  ],
+  "keys": [
+   "c:multiple-of-three",
+   "c:no-red-ball",
+   "c:sum-at-most-five",
+   "c:product-twelve",
+   "c:three-coins",
+   "c:sum-multiple-of-four",
+   "k:frequency.2",
+   "k:counting.3",
+   "k:equally-likely.2",
+   "k:zero-one.2",
+   "k:zero-one.3",
+   "k:use.1",
+   "k:use.2"
+  ]
+ },
+ "m2-probability-rules": {
+  "steps": [
+   "complement",
+   "addition",
+   "overlap",
+   "multiplication",
+   "at-least",
+   "without-replacement"
+  ],
+  "whys": [
+   "why-multiply",
+   "why-fraction-product-smaller",
+   "why-independent",
+   "why-add-condition",
+   "why-over-one",
+   "why-at-least",
+   "why-one-minus",
+   "why-draw-order",
+   "why-draw-order-feel"
+  ],
+  "keys": [
+   "c:no-rain",
+   "c:small-or-large-card",
+   "c:coin-and-die",
+   "c:design-quarter",
+   "c:design-at-least",
+   "c:same-color",
+   "k:complement.2",
+   "k:addition.1",
+   "k:addition.3",
+   "k:overlap.2",
+   "k:multiplication.2",
+   "k:at-least.2",
+   "k:without-replacement.2"
+  ]
+ },
+ "m2-pythagorean": {
+  "steps": [
+   "squares",
+   "proof",
+   "length",
+   "converse",
+   "use"
+  ],
+  "whys": [
+   "why-squares-not-lengths",
+   "why-shortcut-shorter",
+   "why-tilted-area",
+   "why-moving-proves",
+   "why-inner-square",
+   "why-only-right",
+   "why-converse-true",
+   "why-natural-triples",
+   "why-multiples"
+  ],
+  "keys": [
+   "c:hypotenuse",
+   "c:square-areas",
+   "c:make-thirteen",
+   "c:ladder",
+   "c:right-angle-hinge",
+   "c:rhombus",
+   "k:squares.2",
+   "k:proof.1",
+   "k:length.1",
+   "k:converse.2",
+   "k:use.1",
+   "k:use.2"
+  ]
+ },
+ "m2-repeating-decimal": {
+  "steps": [
+   "finite-infinite",
+   "repetend",
+   "why-repeat",
+   "finite-condition",
+   "reduce-first",
+   "rational"
+  ],
+  "whys": [
+   "why-same-remainder",
+   "why-remainder-small",
+   "why-longest",
+   "why-two-five",
+   "why-three-never",
+   "why-reduce",
+   "why-non-repeating",
+   "why-pi",
+   "why-sevenths"
+  ],
+  "keys": [
+   "c:dot-notation",
+   "c:pick-finite",
+   "c:period-six",
+   "c:fiftieth-digit",
+   "c:make-thousand",
+   "c:smallest-x",
+   "k:finite-infinite.3",
+   "k:repetend.4",
+   "k:why-repeat.3",
+   "k:finite-condition.3",
+   "k:reduce-first.3",
+   "k:rational.3"
+  ]
+ },
+ "m2-repeating-decimal-to-fraction": {
+  "steps": [
+   "tail",
+   "two-digit",
+   "mixed",
+   "point-nine",
+   "always-fraction"
+  ],
+  "whys": [
+   "why-nine-is-one",
+   "why-not-approaching",
+   "why-two-names",
+   "why-allowed",
+   "why-tails-cancel",
+   "why-nines",
+   "why-reduce-after",
+   "why-calc",
+   "why-not-directly"
+  ],
+  "keys": [
+   "c:single-digit",
+   "c:which-equation",
+   "c:align-416",
+   "c:not-rational",
+   "c:mixed-fraction",
+   "c:round-trip",
+   "k:tail.3",
+   "k:two-digit.3",
+   "k:mixed.3",
+   "k:point-nine.3",
+   "k:always-fraction.4"
+  ]
+ },
+ "m2-right-triangle-congruence": {
+  "steps": [
+   "hypotenuse",
+   "rha",
+   "rhs",
+   "angle-bisector"
+  ],
+  "whys": [
+   "why-only-two",
+   "why-rha-is-asa",
+   "why-rhs-works",
+   "why-rhs-proof",
+   "why-hypotenuse-longest",
+   "why-perpendicular-shortest",
+   "why-bisector-distance",
+   "why-distance-perpendicular"
+  ],
+  "keys": [
+   "c:which-rha",
+   "c:rhs-angle",
+   "c:no-triangle",
+   "c:distance-three",
+   "c:bisector-area",
+   "c:two-perpendiculars",
+   "k:hypotenuse.1",
+   "k:hypotenuse.2",
+   "k:rha.0",
+   "k:rhs.3",
+   "k:angle-bisector.1"
+  ]
+ },
+ "m2-similarity": {
+  "steps": [
+   "same-shape",
+   "properties",
+   "ratio",
+   "always-similar",
+   "solids-and-maps"
+  ],
+  "whys": [
+   "why-same-scale",
+   "why-rect-not-similar",
+   "why-ratio-equal",
+   "why-vs-congruence",
+   "why-order-matters",
+   "why-simplest-ratio",
+   "why-ratio-simplify",
+   "why-circles-similar",
+   "why-regular-polygons"
+  ],
+  "keys": [
+   "c:corresponding",
+   "c:find-side",
+   "c:make-similar",
+   "c:map-scale",
+   "c:always-similar-set",
+   "c:perimeter",
+   "k:same-shape.2",
+   "k:properties.3",
+   "k:ratio.2",
+   "k:always-similar.2",
+   "k:solids-and-maps.1"
+  ]
+ },
+ "m2-simultaneous-application": {
+  "steps": [
+   "swap",
+   "two-equations",
+   "price-and-count",
+   "distance",
+   "check-answer"
+  ],
+  "whys": [
+   "why-two-unknowns",
+   "why-one-unknown-before",
+   "why-two-equations",
+   "why-find-equations",
+   "why-swap-two",
+   "why-swap-is-elimination",
+   "why-time-formula",
+   "why-minutes-to-hours"
+  ],
+  "keys": [
+   "c:set-up",
+   "c:sum-and-difference",
+   "c:bikes-puzzle",
+   "c:ages",
+   "c:digits",
+   "c:lake",
+   "k:swap.3",
+   "k:two-equations.4",
+   "k:price-and-count.2",
+   "k:distance.2",
+   "k:check-answer.2"
+  ]
+ },
+ "m2-simultaneous-equations": {
+  "steps": [
+   "system-and-solution",
+   "elimination-basic",
+   "elimination-scale",
+   "substitution",
+   "messy-systems"
+  ],
+  "whys": [
+   "why-add-equations",
+   "why-multiply-equation",
+   "why-equality-properties",
+   "why-which-method",
+   "why-eliminate",
+   "why-check-both",
+   "why-one-eq-many",
+   "why-both-vanish",
+   "why-same-equation"
+  ],
+  "keys": [
+   "c:add-directly",
+   "c:substitute-form",
+   "c:bench-puzzle",
+   "c:slot-puzzle",
+   "c:messy-system",
+   "c:find-constants",
+   "k:system-and-solution.3",
+   "k:elimination-basic.2",
+   "k:elimination-scale.2",
+   "k:substitution.2",
+   "k:messy-systems.3"
+  ]
+ },
+ "m2-slope": {
+  "steps": [
+   "same-ratio",
+   "sign-and-size",
+   "from-two-points",
+   "parallel",
+   "draw-with-slope"
+  ],
+  "whys": [
+   "why-constant",
+   "why-constant-algebra",
+   "why-y-over-x",
+   "why-ratio-meaning",
+   "why-same-slope-parallel",
+   "why-parallel-angle",
+   "why-vertical-no-slope",
+   "why-vertical-not-function",
+   "why-road-percent"
+  ],
+  "keys": [
+   "c:y-increase",
+   "c:slope-two-points",
+   "c:make-slope",
+   "c:find-k",
+   "c:pick-parallel",
+   "c:collinear",
+   "k:same-ratio.2",
+   "k:sign-and-size.3",
+   "k:from-two-points.3",
+   "k:parallel.3",
+   "k:draw-with-slope.1"
+  ]
+ },
+ "m2-special-quadrilaterals": {
+  "steps": [
+   "rectangle",
+   "rhombus",
+   "square",
+   "isosceles-trapezoid",
+   "family"
+  ],
+  "whys": [
+   "why-square-is-rectangle",
+   "why-inherit",
+   "why-rhombus-perpendicular",
+   "why-perpendicular-not-enough",
+   "why-doorframe",
+   "why-neighbor-180",
+   "why-called-equal-sides",
+   "why-two-angles-two-sides"
+  ],
+  "keys": [
+   "c:rectangle-diagonal",
+   "c:rhombus-angle",
+   "c:make-rhombus",
+   "c:rectangle-condition",
+   "c:tilted-square",
+   "c:square-with-triangle",
+   "k:rectangle.1",
+   "k:rhombus.1",
+   "k:square.2",
+   "k:isosceles-trapezoid.1",
+   "k:isosceles-trapezoid.2",
+   "k:family.2"
+  ]
+ },
+ "m2-triangle-similarity": {
+  "steps": [
+   "sss",
+   "sas",
+   "aa",
+   "one-angle",
+   "shadow"
+  ],
+  "whys": [
+   "why-aa-enough",
+   "why-aa-gives-ratio",
+   "why-not-one-angle",
+   "why-triangle-rigid-shape",
+   "why-included-angle",
+   "why-ssa-two",
+   "why-shadow-similar",
+   "why-sun-angle-equal"
+  ],
+  "keys": [
+   "c:which-condition",
+   "c:aa-side",
+   "c:shrink-sss",
+   "c:not-similar",
+   "c:building-shadow",
+   "c:altitude-in-right-triangle",
+   "k:sss.2",
+   "k:sas.2",
+   "k:aa.2",
+   "k:one-angle.1",
+   "k:shadow.2"
+  ]
+ },
+ "m2-two-variable-equation": {
+  "steps": [
+   "definition",
+   "solution-pair",
+   "table",
+   "range-matters",
+   "given-solution"
+  ],
+  "whys": [
+   "why-many",
+   "why-pin-down",
+   "why-one-unknown-one",
+   "why-ordered-pair",
+   "why-pair-before",
+   "why-xy-not-linear",
+   "why-degree-again",
+   "why-range",
+   "why-range-not-given"
+  ],
+  "keys": [
+   "c:pick-solution",
+   "c:find-y",
+   "c:all-pairs-puzzle",
+   "c:coins",
+   "c:two-pairs-constants",
+   "c:count-natural",
+   "k:definition.3",
+   "k:solution-pair.2",
+   "k:table.4",
+   "k:range-matters.3",
+   "k:given-solution.2"
+  ]
+ },
+ "m3-box-plot": {
+  "steps": [
+   "quartile-odd",
+   "quartile-even",
+   "draw",
+   "read",
+   "compare"
+  ],
+  "whys": [
+   "why-name",
+   "why-exact-quarter",
+   "why-exclude",
+   "why-median-again",
+   "why-long",
+   "why-hist-dense",
+   "why-no-mean",
+   "why-box-vs-hist"
+  ],
+  "keys": [
+   "c:q2-odd",
+   "c:q1-odd",
+   "c:box-length",
+   "c:read-two",
+   "c:build-box",
+   "k:quartile-odd.3",
+   "k:quartile-even.2",
+   "k:quartile-even.3",
+   "k:draw.2",
+   "k:read.2",
+   "k:read.3",
+   "k:compare.2"
+  ]
+ },
+ "m3-chord-properties": {
+  "steps": [
+   "chord-arc",
+   "perpendicular-bisects",
+   "why-bisect",
+   "find-center",
+   "equal-distance"
+  ],
+  "whys": [
+   "why-foot-midpoint",
+   "why-rhs-again",
+   "why-isosceles-view",
+   "why-longer-closer",
+   "why-pythagoras-chord",
+   "why-diameter-longest",
+   "why-two-chords",
+   "why-unique-circle",
+   "why-equal-length-equal-distance",
+   "why-chord-central-angle"
+  ],
+  "keys": [
+   "c:chord-from-radius",
+   "c:always-true",
+   "c:radius-from-chord",
+   "c:match-chords",
+   "c:isosceles-from-chords",
+   "c:arch-radius",
+   "k:chord-arc.2",
+   "k:perpendicular-bisects.2",
+   "k:why-bisect.3",
+   "k:find-center.1",
+   "k:equal-distance.2"
+  ]
+ },
+ "m3-dispersion": {
+  "steps": [
+   "spread",
+   "deviation",
+   "variance",
+   "sd",
+   "compare"
+  ],
+  "whys": [
+   "why-sum-zero",
+   "why-sum-zero-proof",
+   "why-square",
+   "why-square-positive",
+   "why-square-far",
+   "why-sd",
+   "why-sd-root",
+   "why-sd-zero",
+   "why-shift"
+  ],
+  "keys": [
+   "c:dev-one",
+   "c:dev-missing",
+   "c:sd-eight",
+   "c:shift-five",
+   "c:build-sd",
+   "k:spread.3",
+   "k:deviation.3",
+   "k:variance.4",
+   "k:variance.5",
+   "k:sd.3",
+   "k:compare.2"
+  ]
+ },
+ "m3-factorization": {
+  "steps": [
+   "reverse",
+   "factors",
+   "common-factor",
+   "poly-common"
+  ],
+  "whys": [
+   "why-factor-use",
+   "why-prime-factorization",
+   "why-greatest",
+   "why-find-gcf",
+   "why-not-all",
+   "why-check-by-expand",
+   "why-order",
+   "why-sign-swap"
+  ],
+  "keys": [
+   "c:common-warmup",
+   "c:number-common",
+   "c:area-common",
+   "c:tile-common",
+   "c:sign-chunk",
+   "k:reverse.4",
+   "k:factors.3",
+   "k:common-factor.5",
+   "k:poly-common.2"
+  ]
+ },
+ "m3-factorization-formulas": {
+  "steps": [
+   "diff-squares",
+   "square-pattern",
+   "sum-product",
+   "signs",
+   "ac-case",
+   "common-first"
+  ],
+  "whys": [
+   "why-sum-product",
+   "why-not-sum-ac",
+   "why-x2-plus-9",
+   "why-square-nonneg",
+   "why-find-fast",
+   "why-divisor-pairs",
+   "why-check",
+   "why-expand-sure"
+  ],
+  "keys": [
+   "c:diff-warmup",
+   "c:sum-product-warmup",
+   "c:tile-signs",
+   "c:tile-ac",
+   "c:number-diff",
+   "c:count-k",
+   "k:diff-squares.4",
+   "k:square-pattern.4",
+   "k:sum-product.4",
+   "k:signs.4",
+   "k:ac-case.5",
+   "k:common-first.5"
+  ]
+ },
+ "m3-inscribed-angle": {
+  "steps": [
+   "terms",
+   "proof",
+   "same-arc",
+   "diameter"
+  ],
+  "whys": [
+   "why-half",
+   "why-exterior-angle",
+   "why-base-angles",
+   "why-same-arc",
+   "why-arc-central",
+   "why-diameter",
+   "why-right-triangle-circumcenter",
+   "why-other-arc",
+   "why-cyclic-quad",
+   "why-tangent-chord",
+   "why-outside-inside",
+   "why-exterior-bigger"
+  ],
+  "keys": [
+   "c:half-of-central",
+   "c:diameter-angle",
+   "c:isosceles-obc",
+   "c:make-30",
+   "c:diameter-same-arc",
+   "k:terms.2",
+   "k:proof.5",
+   "k:same-arc.2",
+   "k:diameter.1",
+   "k:diameter.2"
+  ]
+ },
+ "m3-irrational-real": {
+  "steps": [
+   "digits",
+   "not-fraction",
+   "number-line",
+   "real",
+   "compare"
+  ],
+  "whys": [
+   "why-never-repeat",
+   "why-calculator",
+   "why-proof",
+   "why-unique",
+   "why-other-roots",
+   "why-pi",
+   "why-pi-measure",
+   "why-gaps",
+   "why-between",
+   "why-all-roots",
+   "why-sum-irrational"
+  ],
+  "keys": [
+   "c:pick-irrational",
+   "c:count-irrational",
+   "c:plot-two-minus-root5",
+   "c:true-inequality",
+   "c:root7-digits",
+   "c:count-to-50",
+   "k:digits.3",
+   "k:not-fraction.3",
+   "k:number-line.2",
+   "k:real.3",
+   "k:compare.4"
+  ]
+ },
+ "m3-perfect-square": {
+  "steps": [
+   "meaning",
+   "fill-corner",
+   "find-middle",
+   "leading-coef",
+   "almost-square"
+  ],
+  "whys": [
+   "why-half",
+   "why-split-even",
+   "why-two-answers",
+   "why-neg-square",
+   "why-constant-multiple",
+   "why-common-first-square",
+   "why-useful",
+   "why-square-nonneg"
+  ],
+  "keys": [
+   "c:constant-warmup",
+   "c:spot-not-square",
+   "c:complete-25",
+   "c:middle-9x2",
+   "c:product-plus-k",
+   "c:coef-2",
+   "k:meaning.4",
+   "k:fill-corner.4",
+   "k:find-middle.3",
+   "k:leading-coef.3",
+   "k:almost-square.4"
+  ]
+ },
+ "m3-polynomial-multiplication": {
+  "steps": [
+   "poly-times-poly",
+   "square-formula",
+   "sum-diff",
+   "x-plus-a",
+   "ax-plus-b",
+   "mental-math"
+  ],
+  "whys": [
+   "why-square-not-sum",
+   "why-square-power",
+   "why-middle-vanish",
+   "why-cancel",
+   "why-memorize",
+   "why-three-terms",
+   "why-negative-tile",
+   "why-neg-neg"
+  ],
+  "keys": [
+   "c:expand-warmup",
+   "c:square-warmup",
+   "c:vanishing-bars",
+   "c:sum-of-squares",
+   "c:big-product",
+   "c:four-factors",
+   "k:poly-times-poly.6",
+   "k:square-formula.4",
+   "k:sum-diff.5",
+   "k:x-plus-a.4",
+   "k:ax-plus-b.3",
+   "k:mental-math.4"
+  ]
+ },
+ "m3-quadratic-application": {
+  "steps": [
+   "two-moments",
+   "top-and-beyond",
+   "garden-path",
+   "numbers",
+   "frame-and-formula"
+  ],
+  "whys": [
+   "why-discard",
+   "why-discarded-meaning",
+   "why-check-solution",
+   "why-twice",
+   "why-top-once",
+   "why-push-path",
+   "why-overlap",
+   "why-set-up",
+   "why-linear-same"
+  ],
+  "keys": [
+   "c:consecutive-even",
+   "c:bigger-square",
+   "c:ball-first-time",
+   "c:garden-puzzle",
+   "c:diagonals",
+   "c:irrational-side",
+   "k:two-moments.4",
+   "k:two-moments.5",
+   "k:top-and-beyond.3",
+   "k:garden-path.5",
+   "k:numbers.3",
+   "k:frame-and-formula.4"
+  ]
+ },
+ "m3-quadratic-equation": {
+  "steps": [
+   "what-is-quadratic",
+   "zero-product",
+   "solve-by-factoring",
+   "double-root"
+  ],
+  "whys": [
+   "why-ab-zero",
+   "why-both-zero",
+   "why-nonzero-product",
+   "why-right-zero",
+   "why-how-factor",
+   "why-two-roots",
+   "why-three-roots",
+   "why-equation-solution",
+   "why-not-divide",
+   "why-divide-zero",
+   "why-root-name",
+   "why-root-sqrt"
+  ],
+  "keys": [
+   "c:factored-roots",
+   "c:bigger-root",
+   "c:other-root",
+   "c:find-both-puzzle",
+   "c:double-root-k",
+   "c:no-dividing",
+   "k:what-is-quadratic.3",
+   "k:what-is-quadratic.4",
+   "k:zero-product.4",
+   "k:solve-by-factoring.5",
+   "k:double-root.3"
+  ]
+ },
+ "m3-quadratic-formula": {
+  "steps": [
+   "square-root-solve",
+   "complete-square",
+   "not-factorable",
+   "derive-formula",
+   "inside-the-root"
+  ],
+  "whys": [
+   "why-plus-minus",
+   "why-sqrt9",
+   "why-half-squared",
+   "why-split-even",
+   "why-perfect-square-recall",
+   "why-negative-inside",
+   "why-square-nonneg",
+   "why-really-none",
+   "why-formula-on-factorable",
+   "why-still-factor",
+   "why-2a",
+   "why-sqrt-a2"
+  ],
+  "keys": [
+   "c:square-root-warmup",
+   "c:fill-corner",
+   "c:formula-simplify",
+   "c:complete-puzzle",
+   "c:one-root-puzzle",
+   "c:formula-p-q",
+   "k:square-root-solve.3",
+   "k:complete-square.4",
+   "k:not-factorable.4",
+   "k:derive-formula.5",
+   "k:inside-the-root.2"
+  ]
+ },
+ "m3-quadratic-function": {
+  "steps": [
+   "what-is-quadratic",
+   "parabola",
+   "symmetry",
+   "sign-and-size",
+   "opposite"
+  ],
+  "whys": [
+   "why-curved",
+   "why-odd-increments",
+   "why-y-axis-symmetric",
+   "why-negative-squared",
+   "why-round-vertex",
+   "why-not-broken-line",
+   "why-a-size-width",
+   "why-proportional-to-square",
+   "why-a-not-zero"
+  ],
+  "keys": [
+   "c:find-a-from-point",
+   "c:false-statement",
+   "c:puzzle-through-point",
+   "c:symmetric-about-x-axis",
+   "c:two-symmetric-points",
+   "c:triangle-area",
+   "k:what-is-quadratic.3",
+   "k:parabola.3",
+   "k:symmetry.3",
+   "k:sign-and-size.3",
+   "k:opposite.3"
+  ]
+ },
+ "m3-quadratic-general-form": {
+  "steps": [
+   "unfold",
+   "complete-square",
+   "axis-from-pair",
+   "draw",
+   "read-signs"
+  ],
+  "whys": [
+   "why-complete-square",
+   "why-add-and-subtract",
+   "why-c-is-y-intercept",
+   "why-axis-formula",
+   "why-x-ax-b",
+   "why-midpoint",
+   "why-b-alone"
+  ],
+  "keys": [
+   "c:vertex-y",
+   "c:axis-k",
+   "c:puzzle-vertex-1-2",
+   "c:b-plus-c",
+   "c:signs-second-quadrant",
+   "c:vertex-on-x-axis",
+   "k:unfold.4",
+   "k:complete-square.5",
+   "k:axis-from-pair.4",
+   "k:draw.1",
+   "k:read-signs.3"
+  ]
+ },
+ "m3-quadratic-translation": {
+  "steps": [
+   "shift-y",
+   "shift-x",
+   "shift-both",
+   "shape-stays"
+  ],
+  "whys": [
+   "why-minus-p",
+   "why-q-plus",
+   "why-shape-same",
+   "why-cannot-change-a",
+   "why-axis-x-p",
+   "why-axis-equation-x",
+   "why-vertex-enough"
+  ],
+  "keys": [
+   "c:read-vertex",
+   "c:p-plus-q",
+   "c:puzzle-two-marks",
+   "c:find-q",
+   "c:y-axis-meet",
+   "c:vertex-to-vertex",
+   "k:shift-y.4",
+   "k:shift-x.3",
+   "k:shift-both.3",
+   "k:shape-stays.2"
+  ]
+ },
+ "m3-radical-add-sub": {
+  "steps": [
+   "like-terms",
+   "not-merge",
+   "simplify-first",
+   "subtract",
+   "mixed"
+  ],
+  "whys": [
+   "why-not-root5",
+   "why-leave-it",
+   "why-like-letter",
+   "why-root-times-root",
+   "why-simplify-first",
+   "why-hidden-check",
+   "why-rational-irrational-sum",
+   "why-rational-plus-irrational"
+  ],
+  "keys": [
+   "c:like-sum",
+   "c:root2-root8",
+   "c:three-rods-50",
+   "c:three-terms",
+   "c:with-rationalize",
+   "c:a-plus-b",
+   "k:like-terms.3",
+   "k:not-merge.3",
+   "k:simplify-first.3",
+   "k:subtract.3",
+   "k:mixed.3"
+  ]
+ },
+ "m3-radical-mul-div": {
+  "steps": [
+   "multiply",
+   "take-out",
+   "put-in",
+   "divide",
+   "rationalize"
+  ],
+  "whys": [
+   "why-mul",
+   "why-positive-only",
+   "why-not-add",
+   "why-not-add-picture",
+   "why-simplify",
+   "why-find-square-factor",
+   "why-rationalize",
+   "why-same-value"
+  ],
+  "keys": [
+   "c:mul-to-integer",
+   "c:root-75",
+   "c:simplify-180",
+   "c:rationalize-10",
+   "c:smallest-multiplier",
+   "c:approx-small",
+   "k:multiply.3",
+   "k:take-out.2",
+   "k:put-in.2",
+   "k:divide.3",
+   "k:rationalize.4"
+  ]
+ },
+ "m3-scatter-correlation": {
+  "steps": [
+   "make",
+   "positive",
+   "negative",
+   "none",
+   "causation"
+  ],
+  "whys": [
+   "why-causation",
+   "why-find-cause",
+   "why-coincidence",
+   "why-not-line",
+   "why-proportion",
+   "why-strength",
+   "why-ordered-pair",
+   "why-not-histogram"
+  ],
+  "keys": [
+   "c:read-shape",
+   "c:pick-none",
+   "c:count-both",
+   "c:ice-cream",
+   "c:flip",
+   "k:make.1",
+   "k:positive.2",
+   "k:negative.2",
+   "k:none.2",
+   "k:causation.1"
+  ]
+ },
+ "m3-square-root": {
+  "steps": [
+   "two-roots",
+   "radical",
+   "properties",
+   "compare",
+   "not-on-ticks"
+  ],
+  "whys": [
+   "why-two",
+   "why-negative-square",
+   "why-no-negative",
+   "why-forever",
+   "why-abs",
+   "why-cases",
+   "why-pythagoras",
+   "why-tilted-area",
+   "why-symbol",
+   "why-root-name"
+  ],
+  "keys": [
+   "c:roots-of-64",
+   "c:square-of-roots",
+   "c:area-ten",
+   "c:largest",
+   "c:make-natural",
+   "c:sum-of-x",
+   "k:two-roots.3",
+   "k:radical.4",
+   "k:properties.4",
+   "k:properties.5",
+   "k:compare.3",
+   "k:compare.4",
+   "k:not-on-ticks.2"
+  ]
+ },
+ "m3-tangent-line": {
+  "steps": [
+   "position",
+   "perpendicular",
+   "two-tangents",
+   "why-equal",
+   "incircle"
+  ],
+  "whys": [
+   "why-perpendicular",
+   "why-t-prime-on-circle",
+   "why-perpendicular-shortest",
+   "why-two-tangents",
+   "why-no-tangent-inside",
+   "why-sum-180",
+   "why-quad-360",
+   "why-incircle-pairs",
+   "why-incenter-tangent"
+  ],
+  "keys": [
+   "c:tangent-length",
+   "c:angle-aob",
+   "c:make-length-4",
+   "c:incircle-piece",
+   "c:circumscribed-quad",
+   "c:third-tangent-perimeter",
+   "k:position.3",
+   "k:perpendicular.1",
+   "k:perpendicular.2",
+   "k:two-tangents.2",
+   "k:why-equal.4",
+   "k:incircle.2"
+  ]
+ },
+ "m3-trig-application": {
+  "steps": [
+   "right-sides",
+   "elevation",
+   "side",
+   "area"
+  ],
+  "whys": [
+   "why-sin-in-area",
+   "why-height-perpendicular",
+   "why-obtuse",
+   "why-exterior-height",
+   "why-need-distance",
+   "why-angle-shape-only",
+   "why-approx-answer",
+   "why-table-rounded"
+  ],
+  "keys": [
+   "c:ramp",
+   "c:area-30",
+   "c:area-six",
+   "c:lighthouse",
+   "c:aim-from-20",
+   "c:two-angles",
+   "k:right-sides.3",
+   "k:elevation.1",
+   "k:elevation.2",
+   "k:side.3",
+   "k:area.3"
+  ]
+ },
+ "m3-trig-ratio": {
+  "steps": [
+   "same-angle",
+   "names",
+   "which-angle",
+   "find-sides"
+  ],
+  "whys": [
+   "why-size-free",
+   "why-similar-ratio",
+   "why-right-triangle",
+   "why-one-angle-not-enough",
+   "why-less-than-one",
+   "why-hypotenuse-longest",
+   "why-names",
+   "why-tangent-name"
+  ],
+  "keys": [
+   "c:read-sin",
+   "c:cos-from-sides",
+   "c:make-sin",
+   "c:side-from-sin",
+   "c:tan-to-cos",
+   "c:altitude-angle",
+   "k:same-angle.2",
+   "k:names.4",
+   "k:which-angle.2",
+   "k:find-sides.4"
+  ]
+ },
+ "m3-trig-special-angles": {
+  "steps": [
+   "deg45",
+   "deg30-60",
+   "table",
+   "use"
+  ],
+  "whys": [
+   "why-only-these",
+   "why-altitude-bisects",
+   "why-rationalize",
+   "why-root-times-root",
+   "why-same-value-any-size",
+   "why-angle-fixes-ratio",
+   "why-shortest-side",
+   "why-root3-side"
+  ],
+  "keys": [
+   "c:calc-1",
+   "c:cos45",
+   "c:show-tan60",
+   "c:hyp-from-cos60",
+   "c:tan-product",
+   "c:two-triangles",
+   "k:deg45.2",
+   "k:deg30-60.2",
+   "k:table.3",
+   "k:use.3"
+  ]
+ },
+ "m3-trig-table": {
+  "steps": [
+   "unit-radius",
+   "tangent",
+   "zero-ninety",
+   "read-table",
+   "use-table"
+  ],
+  "whys": [
+   "why-radius-one",
+   "why-radius-two",
+   "why-tan90",
+   "why-divide-zero",
+   "why-table-made",
+   "why-approx",
+   "why-sin-cos-bounded",
+   "why-hyp-longest"
+  ],
+  "keys": [
+   "c:zero-values",
+   "c:read-cos20",
+   "c:tan-over-1-5",
+   "c:radius-ten",
+   "c:order-50",
+   "c:ladder",
+   "k:unit-radius.3",
+   "k:tangent.3",
+   "k:zero-ninety.3",
+   "k:read-table.2",
+   "k:read-table.3",
+   "k:use-table.3"
+  ]
+ }
+}

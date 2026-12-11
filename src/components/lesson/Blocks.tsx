@@ -3,6 +3,7 @@ import { useContext, useState, type ReactNode } from "react";
 import type { Block } from "@/content/types";
 import { Md, Tex } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
+import { AnimBlock } from "@/anims/kit";
 import { Callout } from "./Callout";
 import { QuestionCard } from "./QuestionCard";
 import { LessonContext, useLesson } from "./LessonContext";
@@ -76,6 +77,12 @@ function BlockView({ block, path }: { block: Block; path: string }) {
             </figcaption>
           )}
         </figure>
+      );
+    case "anim":
+      return (
+        <TeacherTouch at={path}>
+          <AnimBlock anim={block.anim} params={block.params} caption={block.caption} />
+        </TeacherTouch>
       );
     case "callout":
       return <Callout tone={block.tone} title={block.title} md={block.md} linkFrom={linkFrom} />;

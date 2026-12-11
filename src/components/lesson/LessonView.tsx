@@ -26,6 +26,8 @@ import { StepFlow } from "./StepFlow";
 import { TutorAside, TutorOpenButton, TutorSheet, useIsDesktop } from "./TutorDock";
 import { useTrail } from "./useTrail";
 import { WhyTree } from "./WhyTree";
+import { LessonWrap } from "./LessonWrap";
+import { ComicStrip } from "@/story";
 
 const EMPTY: string[] = [];
 
@@ -215,6 +217,11 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                         </button>
                       )}
                     </div>
+                    {lesson.hook.comic?.length ? (
+                      <div className="mt-3">
+                        <ComicStrip panels={lesson.hook.comic} grade={concept.grade} label="도입 만화" />
+                      </div>
+                    ) : null}
                     <Md className="mt-3 text-[1.02rem] text-ink" linkFrom={id}>{lesson.hook.md}</Md>
                     {lesson.hook.widget && (
                       <div data-teacher-at="hook" className={`mt-4 rounded-card ${teacherAt === "hook" ? "mw-teacher-point" : ""}`}>
@@ -245,6 +252,8 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                 </h2>
                 <StepFlow steps={lesson.steps} current={current} done={stepsDone} onNext={onNext} teacher={teacherBoard} />
               </section>
+
+              {current >= lesson.steps.length && <LessonWrap concept={concept} lesson={lesson} mastered={mastered} />}
 
               {lesson.whys.length > 0 && (
                 <section aria-labelledby="whys-title" className="mb-10">

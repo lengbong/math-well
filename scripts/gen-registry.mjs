@@ -1,4 +1,4 @@
-// src/widgets/*.tsx, src/content/lessons/*.ts, src/content/teacher/*.ts 를 훑어 레지스트리를 만든다.
+// src/widgets/*.tsx, src/anims/*.tsx, src/content/lessons/*.ts, src/content/teacher/*.ts 를 훑어 레지스트리를 만든다.
 // 파일만 추가하면 등록되므로 여러 사람이 동시에 작업해도 충돌하지 않는다.
 import { readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -22,6 +22,16 @@ writeFileSync(
     `};\n`,
 );
 
+// 움직이는 그림(레슨 본문의 ▶ 시범·만화 소품·한 장 정리 그림): src/anims/<이름>.tsx — kit/ 폴더는 제외(파일만 훑는다)
+const anims = names("src/anims", ".tsx");
+writeFileSync(
+  join(root, "src/anims/registry.gen.ts"),
+  `${head}import type { AnimModule } from "@/content/types";\n\n` +
+    `export const animLoaders: Record<string, () => Promise<AnimModule>> = {\n` +
+    anims.map((n) => `  ${JSON.stringify(n)}: () => import("./${n}"),\n`).join("") +
+    `};\n`,
+);
+
 const lessons = names("src/content/lessons", ".ts");
 writeFileSync(
   join(root, "src/content/lessons/registry.gen.ts"),
@@ -41,4 +51,4 @@ writeFileSync(
     `};\n\n/** 선생님 대본이 있는 개념 id */\nexport const TEACHER_IDS: string[] = ${JSON.stringify(teachers)};\n`,
 );
 
-console.log(`registry: widgets ${widgets.length}, lessons ${lessons.length}, teachers ${teachers.length}`);
+console.log(`registry: widgets ${widgets.length}, anims ${anims.length}, lessons ${lessons.length}, teachers ${teachers.length}`);

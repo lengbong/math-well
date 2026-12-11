@@ -105,7 +105,7 @@ describe("checkTeacherScript", () => {
         "greeting이 비었어요",
         "없는 단계 id: nope",
         "ratio-notation: 없는 블록 번호 9",
-        expect.stringContaining("ratio-notation.1: 위젯이 아닌데 onTouch"),
+        expect.stringContaining("ratio-notation.1: 위젯·움직이는 그림이 아닌데 onTouch"),
         expect.stringContaining("ratio-notation.0: 문제가 아닌데 onSolve"),
         expect.stringContaining("수식 $가 닫히지 않았어요"),
       ]),

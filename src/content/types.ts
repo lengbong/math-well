@@ -62,7 +62,15 @@ export type Block =
        */
       key?: string;
     }
-  | { type: "reveal"; label: string; blocks: Block[] };
+  | { type: "reveal"; label: string; blocks: Block[] }
+  | {
+      /** 움직이는 그림 시범: ▶로 재생하는 짧은 애니메이션. 공식보다 먼저 원리를 보여 준다(docs/VISUALS.md) */
+      type: "anim";
+      /** src/anims/<이름>.tsx 의 파일 이름 */
+      anim: string;
+      params?: Record<string, unknown>;
+      caption?: string;
+    };
 
 export interface LessonStep {
   id: string;
@@ -122,12 +130,130 @@ export interface Challenge {
 
 export interface Lesson {
   conceptId: string;
-  /** 실생활·이야기로 여는 도입 */
-  hook: { title: string; md: string; widget?: { widget: string; params?: Record<string, unknown> } };
+  /**
+   * 실생활·이야기로 여는 도입. comic이 있으면 만화가 이야기를 맡고, md는 만화 아래·위젯 위에 붙는
+   * 한두 문장의 안내가 된다(이야기를 되풀이하지 않는다).
+   */
+  hook: { title: string; md: string; widget?: { widget: string; params?: Record<string, unknown> }; comic?: ComicPanel[] };
   /** 3~6단계. 각 단계는 "만져 보기 → 알아채기 → 말로 정리" 흐름을 권장 */
   steps: LessonStep[];
   whys: WhyNode[];
   challenges: Challenge[];
+  /** 마무리 컷(1~2컷): 단계를 모두 마치면 도입 만화의 질문이 풀린다 */
+  outro?: ComicPanel[];
+  /** 한 장 정리 카드: 단계를 마치면 보이고, 익히면 도감에 모인다 */
+  summary?: LessonSummary;
+}
+
+/** 한 장 정리 카드 */
+export interface LessonSummary {
+  /** 핵심 그림 = 움직이는 그림의 한 장면(t가 없으면 그 그림의 meta.still) */
+  picture: { anim: string; t?: number; params?: Record<string, unknown> };
+  /** 핵심 식(TeX, 선택) */
+  tex?: string;
+  /** 한 줄 정리(md, 40자 안팎) */
+  line: string;
+}
+
+/* ───────── 이야기(만화) ───────── */
+
+/**
+ * 고정 친구 넷. 학년에 따라 모습이 자란다(초6 → 중학생 → 고등학생) — 모습은 레슨 학년으로 정해진다.
+ * 민서(차분·꼼꼼), 준호(성급·장난 — 그럴듯한 틀린 생각을 자주 말한다), 하린(호기심·질문), 도윤(운동·생활 속 수학).
+ */
+export const FRIEND_IDS = ["minseo", "junho", "harin", "doyun"] as const;
+export type FriendId = (typeof FRIEND_IDS)[number];
+/** 잠깐 나오는 사람들. 누구인지는 ComicActor.name 이름표로 적는다(예: "아르키메데스", "가게 주인") */
+export const GUEST_IDS = ["teacher", "parent", "grandparent", "kid", "clerk", "chef", "worker", "athlete", "scientist", "scholar", "seonbi"] as const;
+export type GuestId = (typeof GUEST_IDS)[number];
+/** pago = 길잡이 두더지 '파고' */
+export type ActorId = FriendId | GuestId | "pago";
+export const MOODS = ["neutral", "happy", "surprised", "thinking", "worried", "proud"] as const;
+export type Mood = (typeof MOODS)[number];
+/** peek은 파고만(칸 아래 가장자리에서 빼꼼) */
+export const POSES = ["stand", "point", "think", "cheer", "peek"] as const;
+export type Pose = (typeof POSES)[number];
+export const SCENE_IDS = ["plain", "home", "kitchen", "classroom", "street", "shop", "park", "sports", "outdoors", "night", "lab", "workshop"] as const;
+export type SceneId = (typeof SCENE_IDS)[number];
+/** 만화 소품. 레슨에만 필요한 그림은 소품 대신 움직이는 그림의 한 장면({ anim })을 쓴다 */
+export const PROP_IDS = [
+  "cup", "bottle", "pizza", "cake", "apple", "coin", "bill", "phone", "calculator", "ruler", "protractor", "compass",
+  "map", "clock", "calendar", "dice", "cards", "ball", "bicycle", "car", "bus", "building", "tree", "ladder", "box",
+  "book", "barChart", "pieChart", "graph", "scale", "thermometer", "trophy", "flag", "paper", "pencil",
+] as const;
+export type PropId = (typeof PROP_IDS)[number];
+
+export interface ComicActor {
+  who: ActorId;
+  mood?: Mood;
+  pose?: Pose;
+  /** 손님 이름표 */
+  name?: string;
+}
+
+export interface ComicLine {
+  who: ActorId;
+  /** 말 한마디(md 한 줄 — **굵게**, $수식$). 45자 안팎 */
+  text: string;
+  /** say=말(기본), think=생각 풍선, shout=외침 */
+  kind?: "say" | "think" | "shout";
+}
+
+export type ComicProp =
+  | {
+      item: PropId;
+      /** 같은 물건 여러 개(1~12) */
+      count?: number;
+      /** 물건 옆 작은 글(예: "2컵") */
+      label?: string;
+    }
+  /** 움직이는 그림의 한 장면(t가 없으면 meta.still) */
+  | { anim: string; t?: number; params?: Record<string, unknown> };
+
+/** 만화 한 칸. 사람은 1~3명(왼쪽부터), 말풍선은 0~2개(읽는 순서) */
+export interface ComicPanel {
+  scene?: SceneId;
+  actors: ComicActor[];
+  lines?: ComicLine[];
+  prop?: ComicProp;
+  /** 해설 상자(예: "다음 날,"), 20자 안팎 */
+  narration?: string;
+}
+
+/* ───────── 움직이는 그림 ───────── */
+
+export interface AnimChapter {
+  /** 이 장면이 시작하는 시각(초). 첫 장면은 0 */
+  at: number;
+  /** 장면 자막(md 한 줄, $수식$ 가능) */
+  caption: string;
+}
+
+export interface AnimMeta {
+  /** 무엇을 보여 주는지 한 줄(화면 낭독기·목록) */
+  title: string;
+  strand: StrandId;
+  /** 전체 길이(초). 0이면 정지 그림(만화 소품·정리 카드 전용, 본문 블록에는 못 쓴다) */
+  duration: number;
+  /** 장면들(at 오름차순). 정지 그림이면 [] */
+  chapters: AnimChapter[];
+  /** 정리 카드·만화 소품에 쓰는 정지 시각(기본 duration) */
+  still?: number;
+  /** 논리 크기 [가로, 세로](SVG viewBox). 기본 [480, 300] */
+  size?: [number, number];
+}
+
+/** 장면은 시각 t(초)만으로 그리는 순수 함수다 — 상태·effect·무작위를 쓰지 않는다 */
+export interface AnimProps<P = Record<string, unknown>> {
+  t: number;
+  params?: P;
+}
+
+/** src/anims/<이름>.tsx 는 default로 장면 컴포넌트(SVG 조각)를, named로 meta를 내보낸다 */
+export interface AnimModule {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  default: ComponentType<AnimProps<any>>;
+  meta: AnimMeta;
 }
 
 /* ───────── 위젯 ───────── */
@@ -163,9 +289,9 @@ export type TeacherLine = string | { md: string; say?: string };
 
 /** 단계 안 블록 하나에 대한 선생님의 말. 없는 칸은 블록 내용으로 자동으로 채운다(lib/teacher/plan.ts) */
 export interface TeacherBlockCue {
-  /** 이 블록을 칠판에 꺼내며 하는 말. 없으면: 글·강조 상자·수식은 그대로 읽고, 위젯은 caption, 문제는 prompt */
+  /** 이 블록을 칠판에 꺼내며 하는 말. 없으면: 글·강조 상자·수식은 그대로 읽고, 위젯·움직이는 그림은 caption, 문제는 prompt */
   say?: TeacherLine[];
-  /** (위젯) 아이가 직접 만진 뒤 */
+  /** (위젯·움직이는 그림) 아이가 직접 만지거나 ▶를 누른 뒤 */
   onTouch?: TeacherLine[];
   /** (문제) 맞혔을 때. 없으면 "맞았어요" + 풀이 */
   onSolve?: TeacherLine[];
