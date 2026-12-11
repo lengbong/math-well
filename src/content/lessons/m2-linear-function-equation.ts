@@ -19,9 +19,44 @@ const lesson: Lesson = {
 
   hook: {
     title: "합이 4인 두 수",
-    md: `"두 수 $x$, $y$를 더하면 4예요." 이 말을 만족하는 $x$, $y$는 한 쌍뿐일까요? $(1, 3)$도 되고 $(4, 0)$도 되고, $(6, -2)$도 돼요.
-
-이런 쌍을 좌표평면에 점으로 찍으면 어떤 모양이 될까요? 금색 점을 끌어 방정식 $x + y = 4$가 참이 되는 자리를 찾아보세요. 찾은 자리에는 초록 점이 남아요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "쉬는 시간, 수수께끼",
+        actors: [
+          { who: "doyun", mood: "happy", pose: "point" },
+          { who: "junho", mood: "happy" },
+        ],
+        lines: [
+          { who: "doyun", text: "두 수 $x$, $y$를 더하면 4야. 어떤 수일까?" },
+          { who: "junho", text: "1이랑 3! 2랑 2도 돼." },
+        ],
+        prop: { item: "paper", label: "$x + y = 4$" },
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "junho", mood: "proud", pose: "point" },
+          { who: "minseo", mood: "thinking" },
+        ],
+        lines: [
+          { who: "junho", text: "0과 4, 4와 0까지 다섯 쌍이 끝이야!" },
+          { who: "minseo", text: "6이랑 $-2$도 더하면 4인데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "harin", mood: "thinking", pose: "think" },
+          { who: "pago", pose: "peek" },
+        ],
+        lines: [
+          { who: "harin", text: "왜 다섯 쌍뿐이야? 0.5와 3.5도 되잖아." },
+          { who: "pago", text: "이런 쌍을 모두 점으로 찍으면 어떤 모양이 될까요?" },
+        ],
+      },
+    ],
+    md: "금색 점을 끌어 방정식 $x + y = 4$가 참이 되는 자리를 찾아보세요. 찾은 자리에는 초록 점이 남아요.",
     widget: { widget: "EquationSolutionDots", params: { equations: [[1, 1, -4]], rhs: true, start: [0, 0] } },
   },
 
@@ -49,6 +84,11 @@ const lesson: Lesson = {
             hints: ["$x = 3$을 넣으면 $y$에 대한 일차방정식이 돼요."],
             explain: "$2 \\times 3 + y = 4$에서 $y = 4 - 6 = -2$예요. 점 $(3, -2)$도 같은 줄 위에 있어요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2SolutionDotsLine",
+          caption: "도입의 $x + y = 4$예요. 해를 점점 촘촘히 찍어 가면 점들은 어떤 모양이 되나요?",
         },
         {
           type: "callout",
@@ -342,6 +382,37 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [
+        { who: "junho", mood: "surprised", pose: "point" },
+        { who: "minseo", mood: "happy" },
+      ],
+      lines: [
+        { who: "junho", text: "다섯 쌍이 끝이 아니었네! 점과 점 사이에도 해가 있어." },
+        { who: "minseo", text: "한 수가 1 커지면 다른 수는 1 작아지니까 모두 한 줄 위에 있어." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [
+        { who: "harin", mood: "happy" },
+        { who: "pago", mood: "proud" },
+      ],
+      lines: [
+        { who: "harin", text: "해를 모두 찍으면 빈틈없는 직선이 되는구나." },
+        { who: "pago", text: "그 직선이 일차방정식 $x + y = 4$의 그래프예요." },
+      ],
+      prop: { item: "paper", label: "$x + y = 4$" },
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M2SolutionDotsLine" },
+    line: "일차방정식의 해를 모두 좌표평면에 찍으면 직선이에요. $y$에 대하여 풀면 일차함수의 그래프와 같아요.",
+  },
 };
 
 export default lesson;
