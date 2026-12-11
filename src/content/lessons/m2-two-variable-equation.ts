@@ -15,9 +15,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "9점을 넣는 방법",
-    md: `농구 경기에서 민지는 2점 슛과 1점짜리 자유투만 넣어서 모두 9점을 올렸어요. 2점 슛과 자유투를 각각 적어도 하나씩은 넣었대요. 각각 몇 개씩 넣었을까요?
-
-2점 슛을 $x$개, 자유투를 $y$개라 하면 $2x + y = 9$예요. 아래에서 $x$와 $y$를 바꿔 두 막대의 끝을 맞춰 보세요. 답은 하나로 정해질까요?`,
+    comic: [
+      {
+        scene: "sports",
+        narration: "방과 후 농구 시합",
+        actors: [{ who: "doyun", mood: "proud", pose: "cheer" }, { who: "minseo", mood: "happy" }],
+        prop: { item: "ball" },
+        lines: [
+          { who: "doyun", text: "나 오늘 9점 넣었어! 2점 슛이랑 자유투로만!" },
+          { who: "minseo", text: "2점 슛은 몇 개 넣었는데?" },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "doyun", mood: "worried", pose: "think" }, { who: "junho", mood: "proud", pose: "point" }],
+        prop: { item: "paper", label: "$2 \\times 4 + 1 = 9$" },
+        lines: [
+          { who: "doyun", text: "둘 다 하나씩은 넣었는데, 몇 개인지는 기억이 안 나." },
+          { who: "junho", text: "2점 슛 4개, 자유투 1개! 답은 그것뿐이야." },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "surprised" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "2점 슛 3개, 자유투 3개도 9점인데?" },
+          { who: "pago", text: "도윤이가 넣은 개수, 하나로 정할 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "2점 슛을 $x$개, 자유투를 $y$개라 하면 $2x + y = 9$예요. 아래에서 $x$와 $y$를 바꿔 두 막대의 끝을 맞춰 보세요.",
     widget: { widget: "TwoUnknownPairFinder", params: { a: 2, b: 1, c: 9, min: 1, xName: "2점 슛", yName: "자유투" } },
   },
 
@@ -107,6 +134,11 @@ const lesson: Lesson = {
           tex: "\\begin{array}{c|ccccc} x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 7 & 5 & 3 & 1 & -1 \\end{array}",
         },
         {
+          type: "anim",
+          anim: "M2TwoVariableTrade",
+          caption: "자유투 두 개를 2점 슛 하나로 바꾸면 표의 다음 칸이 돼요.",
+        },
+        {
           type: "text",
           md: "$x$가 1씩 늘 때마다 $y$는 2씩 줄어요. $x = 5$부터는 $y$가 자연수가 아니니, 자연수인 해는 4쌍이에요. 다음 방정식은 어떨까요?",
         },
@@ -118,6 +150,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "table.4",
           question: {
             kind: "numeric",
             prompt: "$x$, $y$가 자연수일 때, 방정식 $3x + y = 10$의 해는 모두 몇 쌍일까요?",
@@ -140,7 +173,7 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "지금까지는 $x$, $y$가 자연수일 때만 봤어요. 0도 넣어도 된다면 어떨까요? 민지가 자유투나 2점 슛을 하나도 못 넣었을 수도 있다면요.",
+          md: "지금까지는 $x$, $y$가 자연수일 때만 봤어요. 0도 넣어도 된다면 어떨까요? 도윤이가 자유투나 2점 슛을 하나도 못 넣었을 수도 있다면요.",
         },
         {
           type: "widget",
@@ -391,6 +424,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "sports",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$(1, 7)\\ (2, 5)\\ (3, 3)\\ (4, 1)$" },
+      lines: [
+        { who: "junho", text: "자유투 2개를 2점 슛 1개로 바꿔도 똑같이 9점이네!" },
+        { who: "doyun", text: "그럼 내 기록은 이 네 가지 중 하나야." },
+      ],
+    },
+    {
+      scene: "sports",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "식이 하나뿐이라 답이 하나로 안 정해지는구나." },
+        { who: "pago", text: "미지수가 2개인 일차방정식의 해는 여러 쌍일 수 있어요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2TwoVariableTrade" },
+    tex: "ax + by + c = 0",
+    line: "해는 두 수의 짝(순서쌍)이고, 한 방정식에 해가 여러 쌍일 수 있어요.",
+  },
 };
 
 export default lesson;
