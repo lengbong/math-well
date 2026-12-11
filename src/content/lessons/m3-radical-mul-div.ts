@@ -15,9 +15,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "정확히 4일까?",
-    md: `가로가 $\\sqrt{2}$ cm, 세로가 $\\sqrt{8}$ cm인 직사각형이 있어요. 어림값으로 곱하면 $1.414 \\times 2.828 = 3.998\\cdots$이에요. 거의 $4$인데, 정말 **정확히** $4$일까요? 어림값으로는 끝내 알 수 없어요.
-
-아래에서 두 근호를 하나로 합친 다음, 근호 안의 타일을 짝지어 밖으로 꺼내 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "thinking" }],
+        prop: { item: "calculator", label: "1.414 × 2.828 = 3.998…" },
+        lines: [{ who: "doyun", text: "가로 $\\sqrt{2}$ cm, 세로 $\\sqrt{8}$ cm인 직사각형의 넓이를 어림했어." }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "3.998…이면 4보다 작잖아. 그러니까 4는 아니지!" },
+          { who: "minseo", text: "어림값끼리 곱해서 조금 모자란 걸 수도 있어." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "어림값으로는 끝까지 알 수가 없네." },
+          { who: "pago", text: "넓이가 정확히 4인지 어떻게 알 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "어림값 없이 확인해 봐요. 아래에서 두 근호를 하나로 합친 다음, 근호 안의 타일을 짝지어 밖으로 꺼내 보세요.",
     widget: { widget: "RadicalFactorBoard", params: { mode: "multiply", left: [1, 2], right: [1, 8] } },
   },
 
@@ -62,6 +84,11 @@ const lesson: Lesson = {
       title: "근호 밖으로 꺼내기",
       blocks: [
         {
+          type: "anim",
+          anim: "M3RadicalTakeOut",
+          caption: "넓이가 8인 정사각형을 넷으로 나누면 한 변이 어떻게 보이는지 보세요.",
+        },
+        {
           type: "text",
           md: "$\\sqrt{12} = \\sqrt{2^2 \\times 3} = \\sqrt{2^2} \\times \\sqrt{3} = 2\\sqrt{3}$이에요. 근호 안에 **같은 소인수 두 개**가 있으면 그중 하나를 근호 밖으로 꺼낼 수 있어요. $\\sqrt{72}$의 타일을 짝지어 꺼내 보세요.",
         },
@@ -73,6 +100,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "take-out.2",
           question: {
             kind: "choice",
             prompt: "$\\sqrt{50}$을 $a\\sqrt{b}$ 꼴로 바르게 나타낸 것은 어느 것일까요? ($b$는 가장 작은 자연수)",
@@ -386,6 +414,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$\\sqrt{2} \\times \\sqrt{8} = \\sqrt{16}$" },
+      lines: [
+        { who: "junho", text: "$\\sqrt{16} = 4$, 정확히 4였어!" },
+        { who: "minseo", text: "3.998…은 어림값끼리 곱해서 생긴 차이였구나." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "$\\sqrt{8}$은 넓이 2인 정사각형 네 개라서 $2\\sqrt{2}$고!" },
+        { who: "pago", text: "근호끼리 곱하면 근호 안끼리 곱하고, 짝지은 인수는 밖으로 꺼내요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3RadicalTakeOut" },
+    tex: "\\sqrt{a} \\times \\sqrt{b} = \\sqrt{ab}",
+    line: "근호끼리 곱하면 근호 안끼리 곱해요. 근호 안의 제곱인 인수는 밖으로 꺼낼 수 있어요.",
+  },
 };
 
 export default lesson;
