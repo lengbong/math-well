@@ -14,11 +14,44 @@ const lesson: Lesson = {
 
   hook: {
     title: "리본을 둘로 자르기",
-    md: `길이가 30 cm인 리본을 두 도막으로 잘라, 긴 도막이 짧은 도막보다 **4 cm 길게** 만들고 싶어요. 짧은 도막은 몇 cm로 잘라야 할까요?
-
-말로만 생각하면 헷갈려요. 그림으로 그려 볼까요? 위 막대는 두 도막을 이어 붙인 것, 아래 막대는 처음 리본 30 cm예요.
-
-짧은 도막의 길이 $x$를 바꿔 두 막대의 끝을 맞춰 보세요. 막대 그림을 식으로 쓰면 어떻게 될까요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "선물 포장",
+        actors: [
+          { who: "doyun", mood: "happy", pose: "point" },
+          { who: "junho", mood: "neutral" },
+        ],
+        lines: [
+          { who: "doyun", text: "리본 30 cm를 두 도막으로 자를 거야. 긴 쪽이 4 cm 더 길게!" },
+          { who: "junho", text: "쉽지! 내가 해 볼게." },
+        ],
+        prop: { item: "ruler", label: "리본 30 cm" },
+      },
+      {
+        scene: "home",
+        actors: [
+          { who: "junho", mood: "proud", pose: "cheer" },
+          { who: "minseo", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "junho", text: "반으로 15 cm씩 자르고, 긴 쪽에 4 cm를 더하면 19 cm!" },
+          { who: "minseo", text: "그럼 합이 34 cm야. 리본은 30 cm뿐인데?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [
+          { who: "doyun", mood: "worried" },
+          { who: "pago", mood: "happy", pose: "peek" },
+        ],
+        lines: [
+          { who: "doyun", text: "더 줄 4 cm는 어디서 가져오지?" },
+          { who: "pago", text: "짧은 도막은 몇 cm로 잘라야 할까요?" },
+        ],
+      },
+    ],
+    md: "아래 그림에서 위 막대는 두 도막을 이은 길이, 아래 막대는 처음 리본이에요. 짧은 도막의 길이 $x$를 바꿔 두 막대의 끝을 맞춰 보세요.",
     widget: {
       widget: "WordProblemBarModel",
       params: {
@@ -62,6 +95,11 @@ const lesson: Lesson = {
             hints: ["형의 나이는 $x + 3$이에요. $x$에 구한 값을 넣어요."],
             explain: "동생이 11살이니 형은 $11 + 3 = 14$살이에요. 확인: $11 + 14 = 25$이고, 14는 11보다 3 커요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M1RibbonBarModel",
+          caption: "처음의 리본 문제를 막대로 풀어요. 막대 두 줄이 어떻게 식이 되고 답이 되는지 보세요.",
         },
         {
           type: "callout",
@@ -476,6 +514,37 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [
+        { who: "junho", mood: "surprised" },
+        { who: "doyun", mood: "happy" },
+      ],
+      lines: [
+        { who: "junho", text: "4 cm를 먼저 떼면 26 cm, 반으로 나누면 짧은 도막은 13 cm구나!" },
+        { who: "doyun", text: "긴 도막은 17 cm. 합이 딱 30 cm야." },
+      ],
+      prop: { item: "paper", label: "$x + (x + 4) = 30$" },
+    },
+    {
+      scene: "home",
+      actors: [
+        { who: "minseo", mood: "happy" },
+        { who: "pago", mood: "proud", pose: "point" },
+      ],
+      lines: [
+        { who: "minseo", text: "차도 $17 - 13 = 4$ cm로 맞아." },
+        { who: "pago", text: "같은 양을 막대 두 줄로 그리면 방정식이 보여요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M1RibbonBarModel" },
+    line: "구하려는 것을 $x$로 놓고, 같은 양을 두 가지로 나타내 등호로 이으면 방정식이에요.",
+  },
 };
 
 export default lesson;

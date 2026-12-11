@@ -21,10 +21,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "구슬 주머니의 무게",
-    md: `무게가 똑같은 구슬이 있어요. 구슬 1개의 무게는 3 g이에요.
-
-구슬 수를 **2배**로 늘리면 무게도 2배가 될까요? 그렇다면 구슬 수에 **2를 더하면** 무게도 2 g 늘어날까요?
-아래에서 구슬 수를 ×2, ×3으로 바꿔 보며 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "lab",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo" }],
+        prop: { item: "scale", label: "6 g" },
+        lines: [
+          { who: "doyun", text: "구슬 1개가 3 g이야. 주머니에 2개 넣으니 6 g!" },
+          { who: "minseo", text: "구슬은 모두 무게가 똑같대." },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [{ who: "junho", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        prop: { item: "scale", label: "12 g" },
+        lines: [
+          { who: "junho", text: "2개 더 넣으면 무게도 2 g 늘겠지? 8 g!" },
+          { who: "minseo", text: "어? 저울은 12 g인데? 6 g이나 늘었어." },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "구슬은 2개 늘었는데, 무게는 왜 6 g이나 늘었지?" },
+          { who: "pago", text: "구슬 수가 2배, 3배가 되면 무게는 어떻게 변할까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 구슬 수를 ×2, ×3으로 바꿔 보며 무게가 몇 배가 되는지 짐작해 보세요.",
     widget: { widget: "ProportionScaler", params: { names: MARBLE, x: 1, ratio: false } },
   },
 
@@ -53,6 +78,11 @@ const lesson: Lesson = {
             hints: ["구슬 수가 4배가 되면 무게도 몇 배가 될까요?", "6 g의 4배를 구해요."],
             explain: "구슬 수가 4배가 되면 무게도 4배가 돼요. $6 \\times 4 = 24$이니 24 g이에요. 구슬 하나가 3 g이니 $3 \\times 8 = 24$로 확인할 수도 있어요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M1MarbleStairs",
+          caption: "구슬이 하나 늘 때마다 똑같은 계단이 하나씩 쌓여요. 구슬 수를 2배, 3배로 하면 계단이 어떻게 되는지 보세요.",
         },
         {
           type: "callout",
@@ -408,6 +438,38 @@ $y = ax$ $(a \\neq 0)$
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "lab",
+      actors: [
+        { who: "junho", mood: "surprised" },
+        { who: "harin", mood: "happy" },
+      ],
+      lines: [
+        { who: "junho", text: "구슬 2개를 더 넣으면 3 g짜리가 2개, 6 g이 늘어나는 거였어!" },
+        { who: "harin", text: "구슬이 2배면 무게도 2배, 3배면 무게도 3배구나." },
+      ],
+      prop: { item: "scale", label: "12 g" },
+    },
+    {
+      scene: "lab",
+      actors: [
+        { who: "minseo", mood: "happy" },
+        { who: "pago", mood: "proud", pose: "point" },
+      ],
+      lines: [
+        { who: "minseo", text: "6 g짜리 계단 덩어리를 2번, 3번 이어 붙인 셈이야." },
+        { who: "pago", text: "$x$가 2배, 3배가 될 때 $y$도 2배, 3배가 되면 정비례예요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M1MarbleStairs" },
+    tex: "y = ax \\quad (a \\neq 0)",
+    line: "$x$가 2배, 3배가 될 때 $y$도 2배, 3배가 되는 관계가 정비례예요.",
+  },
 };
 
 export default lesson;
