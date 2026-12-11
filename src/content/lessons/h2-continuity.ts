@@ -19,9 +19,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "10℃에서 20℃로 오른 날",
-    md: `아침 9시에 10℃였던 기온이 낮 2시에 20℃가 되었어요. 그 사이 **딱 15℃였던 순간**이 반드시 있었을까요?
-
-기온은 갑자기 순간 이동하지 않아요. 기온 그래프는 펜을 떼지 않고 그릴 수 있는 선이에요. 아래 그래프를 '펜으로 그리기'로 왼쪽부터 따라 그려 보세요. 펜을 떼지 않고 끝까지 갈 수 있나요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "봄날의 기온 기록",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "thermometer", label: "9시 10℃ → 2시 20℃" },
+        lines: [
+          { who: "doyun", text: "아침 9시엔 $10$℃였는데 낮 2시엔 $20$℃까지 올랐어." },
+          { who: "minseo", text: "한 시간마다 적어 둔 기록도 있어." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "10 · 11 · 13 · 16 · 18 · 20℃" },
+        lines: [
+          { who: "junho", text: "기록에 $15$℃는 없네. $15$℃였던 적은 없었던 거야!" },
+          { who: "harin", text: "기록과 기록 사이엔 어땠는지 모르잖아?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "그 사이에 딱 $15$℃였던 순간이 반드시 있었을까요?" }],
+      },
+    ],
+    md: "아래 그래프를 '펜으로 그리기'로 왼쪽부터 따라 그려 보세요. 펜을 떼지 않고 끝까지 갈 수 있나요?",
     widget: { widget: "H2LimitJoinPieces", params: { pieces: "shift", k: -1, lock: true, checklist: false } },
   },
 
@@ -147,6 +171,11 @@ const lesson: Lesson = {
           md: "$f(x) = x^2 - 2$는 닫힌구간 $[0, 2]$에서 연속이고, $f(0) = -2$, $f(2) = 2$예요. 끊어지지 않은 선이 높이 −2에서 2까지 가려면 그 **사이의 모든 높이를 한 번은 지나야** 해요. 가로선을 어디에 두어도 적어도 한 번은 만나요.\n\n기온 이야기도 똑같아요. 10℃에서 20℃로 이어지게 변했으니 15℃인 순간이 반드시 있어요.",
         },
         {
+          type: "anim",
+          anim: "H2ContinuityTemperature",
+          caption: "기록을 펜으로 이을 때와 펜을 떼고 뛰어넘을 때, 온도계가 15℃를 지나는지 보세요.",
+        },
+        {
           type: "callout",
           tone: "idea",
           title: "사잇값 정리",
@@ -154,6 +183,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "ivt.3",
           question: {
             kind: "choice",
             prompt: "방정식 $x^3 + x - 1 = 0$의 실근이 반드시 있는 구간은 어느 것일까요?",
@@ -378,6 +408,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "기온은 뛰어넘지 않으니까 $15$℃를 꼭 지나는구나!" },
+        { who: "doyun", text: "기록 사이에서 오르내렸어도 마찬가지야." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "끊기지 않은 그래프는 사이의 높이를 모두 지나요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2ContinuityTemperature" },
+    tex: "\\lim_{x \\to a} f(x) = f(a)",
+    line: "극한값과 함숫값이 같으면 연속이에요. 이어진 그래프는 사이의 모든 값을 지나요.",
+  },
 };
 
 export default lesson;
