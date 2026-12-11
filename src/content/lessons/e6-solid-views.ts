@@ -3,6 +3,7 @@
  * 한 가지 그림을 끝까지 쓴다: 앞(옆)에서 보기 = 한 줄로 늘어선 탑들이 겹쳐 보여서 **가장 높은 탑만** 보인다
  * (E6SolidSightLine: 줄마다 색을 맞춰 위에서 본 칸 ↔ 앞에서 본 모양 ↔ 줄을 돌려 본 그림을 잇는다).
  * 쌓기·돌려 보기·그려 보기·목표 맞추기는 StackBlockBuilder.
+ * 사진 한 장(한 방향)으로는 개수를 알 수 없다는 것은 E6SolidSamePhoto: 같은 사진의 두 모양을 돌려 보고 위에서 세면 7개와 8개.
  */
 import type { Lesson } from "@/content/types";
 import type { StackBlockState } from "@/widgets/StackBlockBuilder";
@@ -23,9 +24,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "사진 한 장으로는 모자라요",
-    md: `민준이가 쌓기나무로 모양을 만들고 사진을 찍어 보냈어요. "똑같이 만들어 봐!" 그런데 사진에는 뒤쪽이 가려져 잘 안 보여요.
-
-아래 모양은 쌓기나무 몇 개로 만들었을까요? 먼저 처음 보이는 그대로 세어 본 다음, 끌어서 돌려 보며 다시 세어 보세요. 개수가 달라지나요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "도윤이가 보낸 사진",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }],
+        prop: { item: "phone", label: "쌓기나무 사진" },
+        lines: [{ who: "doyun", text: "쌓기나무로 모양을 만들었어. 사진 보고 똑같이 만들어 봐!" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "사진에 보이는 건 7개야. 7개로 만들면 돼!" },
+          { who: "minseo", text: "3층 탑 뒤쪽은 사진에 안 보이잖아." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "뒤에 숨은 게 있는지 사진만 봐선 모르겠어." },
+          { who: "pago", text: "도윤이의 모양은 쌓기나무 몇\u00a0개일까요?" },
+        ],
+      },
+    ],
+    md: "아래 모양을 처음 보이는 그대로 세어 본 다음, 끌어서 돌려 보며 다시 세어 보세요. 개수가 달라지나요?",
     widget: {
       widget: "StackBlockBuilder",
       params: {
@@ -76,6 +100,11 @@ const lesson: Lesson = {
             explain:
               "자리마다 세면 앞줄 $3 + 2$, 가운데 줄 1, 뒷줄 $1 + 1$이에요. 모두 $5 + 1 + 2 = 8$(개)예요. 앞에서만 보면 가운데 줄의 1개가 3층 탑에 가려 보이지 않아요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "E6SolidSamePhoto",
+          caption: "모양 가와 나는 같은 쪽에서 찍은 사진이 똑같아요. 함께 돌려 보고 위에서 내려다보며 개수를 견주어 보세요.",
         },
         {
           type: "callout",
@@ -454,6 +483,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "cheer" }],
+      lines: [
+        { who: "junho", text: "돌려 보니 3층 탑 뒤에 하나가 숨어 있었어. 8개야!" },
+        { who: "doyun", text: "맞아, 8개로 만들었어." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "사진 한 장으로는 숨은 쌓기나무가 안 보여." },
+        { who: "pago", text: "그래서 위, 앞, 옆에서 본 모양을 함께 봐요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6SolidSamePhoto" },
+    line: "위 모양은 자리를, 앞·옆 모양은 줄마다 가장 높은 층을 알려 줘요. 한 방향만 봐서는 개수를 몰라요.",
+  },
 };
 
 export default lesson;
