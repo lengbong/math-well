@@ -16,9 +16,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "분수로 나타낼 수 없는 길이",
-    md: `고대 그리스의 피타고라스 학파는 세상의 모든 길이를 두 자연수의 비, 곧 분수로 나타낼 수 있다고 믿었다고 전해져요. 그런데 한 변이 $1$인 정사각형의 대각선 $\\sqrt{2}$는 아무리 애써도 분수로 나타낼 수 없다는 것이 밝혀졌어요.
-
-정말 그럴까요? 먼저 $\\sqrt{2}$의 소수를 한 자리씩 직접 찾아봐요. 숫자가 끝날까요, 아니면 순환마디가 나타날까요?`,
+    comic: [
+      {
+        scene: "plain",
+        narration: "아주 먼 옛날, 고대 그리스",
+        actors: [{ who: "scholar", name: "피타고라스 학파", mood: "proud", pose: "point" }],
+        prop: { item: "paper", label: "모든 길이 = 분수" },
+        lines: [{ who: "scholar", text: "세상의 모든 길이는 두 자연수의 비로 나타낼 수 있지!" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "proud", pose: "point" }],
+        prop: { item: "calculator", label: "√2 → 1.414213562" },
+        lines: [
+          { who: "doyun", text: "한 변이 1인 정사각형의 대각선은 $\\sqrt{2}$래." },
+          { who: "junho", text: "계산기에 1.414213562로 끝나잖아. 분수로 쓰면 되겠네!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "화면이 좁아서 잘린 거 아닐까?" },
+          { who: "pago", text: "$\\sqrt{2}$의 소수는 언젠가 끝날까요, 되풀이될까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 $\\sqrt{2}$의 소수를 한 자리씩 직접 찾아봐요. 칸을 좁힐 때마다 숫자가 끝나는지, 같은 토막이 되풀이되는지 살펴보세요.",
     widget: { widget: "RootDigitHunter", params: { n: 2, places: 3 } },
   },
 
@@ -73,6 +97,11 @@ const lesson: Lesson = {
           caption: "144에서 소인수 2는 몇 번 나오나요? 수를 288로 바꾸면요?",
         },
         {
+          type: "anim",
+          anim: "M3RootTwoPairs",
+          caption: "제곱수와, 제곱수에 2를 곱한 수의 소인수를 짝지어 보세요.",
+        },
+        {
           type: "text",
           md: `- $144 = 2^4 \\times 3^2$: 제곱수는 같은 수를 두 번 곱한 것이라 **모든 소인수가 짝수 번** 나와요.
 - $288 = 2^5 \\times 3^2$: 제곱수에 $2$를 한 번 더 곱했으니 **2가 홀수 번** 나와요.
@@ -81,6 +110,7 @@ $p^2$에서는 $2$가 짝수 번, $2q^2$에서는 $2$가 홀수 번 나와요. �
         },
         {
           type: "check",
+          key: "not-fraction.3",
           question: {
             kind: "choice",
             prompt: "$p^2 = 2q^2$을 만족하는 자연수 $p$, $q$가 **없는** 까닭으로 알맞은 것은 어느 것일까요?",
@@ -435,6 +465,30 @@ $p^2$에서는 $2$가 짝수 번, $2q^2$에서는 $2$가 홀수 번 나와요. �
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$p^2 \\ne 2q^2$" },
+      lines: [
+        { who: "junho", text: "$2q^2$에는 짝 없는 2가 남으니 제곱수 $p^2$과 같을 수 없구나!" },
+        { who: "minseo", text: "그래서 $\\sqrt{2}$는 분수도, 순환소수도 아니야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "그래도 수직선 위에는 딱 한 점으로 있어!" },
+        { who: "pago", text: "분수가 되는 유리수와 그렇지 않은 무리수, 둘을 모으면 실수예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3RootTwoPairs" },
+    line: "분수로 나타낼 수 없는 수가 무리수예요. 유리수와 무리수를 모두 모으면 실수예요.",
+  },
 };
 
 export default lesson;
