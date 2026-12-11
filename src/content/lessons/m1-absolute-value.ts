@@ -18,11 +18,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "어느 도시가 더 추울까",
-    md: `어느 겨울 아침, 철원은 **−5 ℃**, 서울은 **−2 ℃**였어요.
-
-준서는 "5가 2보다 크니까 −5가 −2보다 큰 수야"라고 말했어요. 그런데 −5 ℃가 더 추운 날씨인 건 분명해요. 그렇다면 −5와 −2 가운데 어느 쪽이 더 큰 수일까요?
-
-아래 수직선에서 두 점을 끌어 보며 먼저 생각해 보세요.`,
+    comic: [
+      {
+        scene: "street",
+        narration: "어느 겨울 아침",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "phone", label: "철원 $-5$ ℃, 서울 $-2$ ℃" },
+        lines: [
+          { who: "doyun", text: "오늘 아침 철원은 $-5$도래. 서울은 $-2$도고." },
+          { who: "minseo", text: "철원이 서울보다 3도 더 춥네." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "5가 2보다 크니까 $-5$가 $-2$보다 큰 수야!" },
+          { who: "harin", text: "왜? 더 추운 $-5$도가 더 큰 수라고?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "$-5$와 $-2$ 가운데 어느 쪽이 더 큰 수일까요?" }],
+      },
+    ],
+    md: "아래 수직선의 A는 철원, B는 서울이에요. 두 점을 끌어 보며 막대 길이와 점이 놓인 자리를 함께 살펴보세요.",
     widget: { widget: "AbsoluteDistanceLine", params: { mode: "compare", a: -5, b: -2 } },
   },
 
@@ -106,11 +127,17 @@ const lesson: Lesson = {
           caption: "A는 철원(−5 ℃), B는 서울(−2 ℃)이에요. 둘 다 음수일 때, 막대가 긴 쪽은 수직선의 어느 쪽에 있나요?",
         },
         {
+          type: "anim",
+          anim: "M1AbsNegativeOrder",
+          caption: "철원이 1 ℃씩 따뜻해지는 모습과, 두 막대를 0 너머로 뒤집은 모습을 견주어 보세요.",
+        },
+        {
           type: "text",
           md: "온도계를 눕히면 수직선이었죠. 위(더 따뜻한 쪽)가 오른쪽이 되었으니, 수직선에서는 **오른쪽에 있는 수가 더 커요.** 막대 길이(절댓값)가 아니라 **어느 쪽에 있는지**로 대소를 정해요.",
         },
         {
           type: "check",
+          key: "compare.2",
           question: {
             kind: "choice",
             prompt: "$-5$와 $-2$의 대소를 바르게 나타낸 것은 어느 것일까요?",
@@ -131,7 +158,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "warn",
-          md: "준서처럼 부호를 떼고 비교하면 음수에서 거꾸로 돼요. 음수를 비교할 때는 '0에서 왼쪽으로 **더 멀리 간 쪽이 더 작다**'를 떠올려요. 더 추운 −5 ℃가 더 낮은 온도인 것과 같아요.",
+          md: "준호처럼 부호를 떼고 비교하면 음수에서 거꾸로 돼요. 음수를 비교할 때는 '0에서 왼쪽으로 **더 멀리 간 쪽이 더 작다**'를 떠올려요. 더 추운 −5 ℃가 더 낮은 온도인 것과 같아요.",
         },
       ],
     },
@@ -372,6 +399,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      prop: { item: "thermometer", label: "$-5 < -2$" },
+      lines: [
+        { who: "junho", text: "$-5$도에서 3도 올라야 $-2$도니까, $-5$가 더 작은 수구나!" },
+        { who: "harin", text: "음수는 0에서 멀리 갈수록 더 작아지는 거네." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "맞아요. 수직선에서는 오른쪽에 있는 수가 더 커요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1AbsNegativeOrder" },
+    line: "절댓값은 0까지의 거리예요. 음수끼리는 절댓값이 큰 수가 더 작아요.",
+  },
 };
 
 export default lesson;
