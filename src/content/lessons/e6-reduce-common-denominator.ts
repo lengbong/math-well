@@ -3,6 +3,9 @@
  * 한 가지 그림을 끝까지 쓴다: 분수 = 긴 초콜릿 막대에서 칠한 만큼(위 막대 주황, 아래 막대 파랑).
  * 약분·통분 = 칠한 양은 그대로 두고 막대를 다시 자르기. 칠한 경계가 조각 가운데를 지나면 빨간 점선 조각.
  * 위젯: FractionRefiner(칠한 양은 그대로, 조각 수만 바꾸기)
+ * 움직이는 그림: E6CommonCuts(도입의 두 초콜릿을 조각마다 똑같이 잘라 12조각으로 맞추기 — 통분)
+ * 만화 소품: E6TwoChocolates(글자 없는 정지 그림 — 만화 칸 안에서는 작게 보여서 E6CommonCuts의 이름표가 읽히지 않는다)
+ * 도입의 두 아이(하린 2/3, 도윤 3/4)는 만화·위젯·그림이 같은 수를 쓴다.
  */
 import type { Lesson } from "@/content/types";
 import type { FractionRefinerState } from "@/widgets/FractionRefiner";
@@ -15,11 +18,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "누가 초콜릿을 더 많이 먹었을까요?",
-    md: `똑같은 길이의 막대 초콜릿 두 개가 있어요. 하나는 **3조각**으로 잘라 민호가 **2조각**을 먹었고, 다른 하나는 **4조각**으로 잘라 서연이가 **3조각**을 먹었어요.
-
-$\\frac{2}{3}$와 $\\frac{3}{4}$, 누가 더 많이 먹었을까요? 조각 크기가 달라서 조각 수만으로는 견줄 수 없어요.
-
-아래 **주황 막대**가 민호, **파란 막대**가 서연이가 먹은 만큼이에요. **칠한 양은 그대로 두고** 조각 수만 바꿔 볼 수 있어요. 두 막대를 같은 크기 조각으로 만들어 볼까요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "똑같은 막대 초콜릿 두 개",
+        actors: [{ who: "harin", mood: "happy" }, { who: "doyun", mood: "happy" }],
+        prop: { anim: "E6TwoChocolates" },
+        lines: [
+          { who: "harin", text: "나는 3조각으로 잘라서 2조각 먹었어." },
+          { who: "doyun", text: "난 4조각으로 잘라서 3조각 먹었지!" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "둘 다 딱 한 조각씩 남았네. 똑같이 먹은 거야!" },
+          { who: "minseo", text: "남은 조각 크기가 서로 다른데?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "조각 크기가 다르면 개수로는 못 견주잖아." },
+          { who: "pago", text: "그럼 누가 더 많이 먹었을까요?" },
+        ],
+      },
+    ],
+    md: "**주황 막대**가 하린이, **파란 막대**가 도윤이가 먹은 만큼이에요. 칠한 양은 그대로 두고 조각 수만 바꿔서 두 막대를 같은 크기 조각으로 만들어 보세요.",
     widget: { widget: "FractionRefiner", params: { fractions: [[2, 3], [3, 4]] } },
   },
 
@@ -117,12 +144,14 @@ $\\frac{2}{3}$와 $\\frac{3}{4}$, 누가 더 많이 먹었을까요? 조각 크�
           params: { fractions: [[3, 4], [5, 6]] },
           caption: "두 막대가 같은 조각 수로 딱 맞는 경우를 찾아보세요. 하나만 있을까요?",
         },
+        { type: "anim", anim: "E6CommonCuts", caption: "도입의 두 초콜릿이에요. 두 막대의 자른 선이 언제 딱 맞는지 보세요." },
         {
           type: "text",
           md: "분수의 분모를 같게 하는 것을 **통분**한다고 하고, 같게 한 분모를 **공통분모**라고 해요. $\\frac{3}{4} = \\frac{9}{12}$, $\\frac{5}{6} = \\frac{10}{12}$처럼 12로 통분할 수 있고, 24로도 할 수 있어요.",
         },
         {
           type: "check",
+          key: "common-denominator.3",
           question: {
             kind: "choice",
             prompt: "$\\frac{3}{4}$과 $\\frac{5}{6}$를 통분할 때 공통분모가 **될 수 없는** 수는 무엇일까요?",
@@ -407,6 +436,31 @@ $\\frac{2}{3}$와 $\\frac{3}{4}$, 누가 더 많이 먹었을까요? 조각 크�
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "12조각으로 자르니 8조각이랑 9조각! 똑같지 않았네." },
+        { who: "doyun", text: "내가 한 조각 더 먹었어. 남은 조각이 더 작았구나." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "3과 4의 공배수 12로 조각 수를 맞췄어." },
+        { who: "pago", text: "조각 크기를 같게 맞추는\u00a0것, 그게 통분이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6CommonCuts" },
+    tex: "\\frac{2}{3} = \\frac{8}{12} < \\frac{9}{12} = \\frac{3}{4}",
+    line: "분모와 분자에 0이 아닌 같은 수를 곱해도 크기는 같아요. 통분하면 바로 견줄 수 있어요.",
+  },
 };
 
 export default lesson;

@@ -18,13 +18,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "사탕 12개, 몇 명에게 나눌 수 있을까요?",
-    md: `지우는 사탕 **12개**를 친구들에게 똑같이 나누어 주려고 해요. 하나도 남기지 않고요.
-
-2명이면 6개씩, 3명이면 4개씩 나눌 수 있어요. 그럼 5명은요? 7명은요?
-**남김없이 나눌 수 있는 사람 수**는 모두 몇 가지일까요?
-
-아래에서 사람 수를 바꿔 보며 먼저 짐작해 보세요. 한 줄이 친구 한 명이 받은 **주황 사탕**이고, 오른쪽의 **빨간 사탕**은 남은 사탕이에요.`,
-    widget: { widget: "DivisorRectangles", params: { n: 12, people: 5, lock: ["n"] } },
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "happy" }],
+        prop: { item: "box", label: "사탕 12개" },
+        lines: [
+          { who: "doyun", text: "사탕 12개, 하나도 안\u00a0남게 똑같이 나눠 먹자!" },
+          { who: "harin", text: "2명이면 6개씩, 3명이면 4개씩이네." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "12는 짝수니까 짝수\u00a0명이면 다 돼. 8명도!" },
+          { who: "minseo", text: "8명이면 몇\u00a0개씩 받는데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "남김없이 나눌 수 있는 사람\u00a0수는 모두 몇 가지일까요?" }],
+      },
+    ],
+    md: "아래는 준호 말대로 8명에게 나눈 모습이에요. 한 줄이 한 명이 받은 **주황 사탕**, 오른쪽 **빨간 사탕**은 남은 사탕이에요. 사람 수를 바꿔 보며 먼저 짐작해 보세요.",
+    widget: { widget: "DivisorRectangles", params: { n: 12, people: 8, lock: ["n"] } },
   },
 
   steps: [
@@ -76,12 +95,18 @@ const lesson: Lesson = {
           caption: "24의 약수를 모두 찾아보세요. 남김없이 나누어질 때 '찾은 약수'에 수가 몇 개씩 늘어나나요?",
         },
         {
+          type: "anim",
+          anim: "E6DivisorPairs",
+          caption: "직사각형을 돌리면 무엇이 보이나요? 짝이 어디에서 만나는지도 보세요.",
+        },
+        {
           type: "text",
           md: "사탕 24개를 3명에게 나누면 **3줄 × 8개**로 놓여요. 8명이면 **8줄 × 3개**예요. 같은 직사각형을 눕힌 것뿐이라, 3을 찾으면 짝인 8도 함께 찾아져요. 초록 글 '3 × 8 = 24 → 3과 8은 24의 약수'가 바로 그 뜻이에요.",
         },
         { type: "math", tex: "\\begin{aligned} 24 &= 1 \\times 24 = 2 \\times 12 \\\\ &= 3 \\times 8 = 4 \\times 6 \\end{aligned}" },
         {
           type: "check",
+          key: "divisor-pairs.3",
           question: {
             kind: "numeric",
             prompt: "18의 약수는 모두 몇 개일까요?",
@@ -425,6 +450,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "1과 12, 2와 6, 3과 4. 짝으로 찾으니 **6가지**야." },
+        { who: "junho", text: "8명이면 4개가 남네. 짝수라고 다 되진 않구나!" },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "나누어떨어지게 하는 수가 약수예요. 짝을 지어 찾으면 빠짐없어요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "E6DivisorPairs" },
+    tex: "3 \\times 8 = 24",
+    line: "3과 8은 24의 약수, 24는 3과 8의 배수예요. 약수는 짝을 지어 나와요.",
+  },
 };
 
 export default lesson;
