@@ -25,6 +25,7 @@
 # 2) 장면 한 장씩 그려 보기 — 레지스트리를 만들고, 장면마다 처음·가운데·멈춘 그림을 PNG로
 npm run sheet -- M1IntegerAddition            # → /tmp/anim-sheet/M1IntegerAddition.png (.html도)
 npm run sheet -- M1IntegerAddition --phone    # 휴대폰 폭(326px)으로 — 글자가 읽히는지
+npm run sheet -- M1IntegerAddition --at 2.5,7  # 그 시각도 함께 찍는다 — 장면 사이 움직임을 볼 때
 # 3) PNG를 열어 보고 고친다. ⚠ 줄이 나오면 반드시 고친다.
 # 4) 레슨에 블록을 넣고 검사
 npm run validate

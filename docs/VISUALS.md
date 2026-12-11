@@ -148,7 +148,7 @@ summary: {
 ```bash
 npm run validate -- --strict=e6-ratio,m2-*     # 적은 레슨만 엄격하게(만화·마무리·그림·정리가 다 있어야)
 npm test                                        # 모든 그림 장면을 장면마다 그려 본다(scenes.test.ts)
-npm run sheet -- E6RatioSameTaste [--phone]     # 그림 하나: 장면마다 처음·가운데·멈춘 그림
+npm run sheet -- E6RatioSameTaste [--phone] [--at 2.5,7]   # 그림 하나: 장면마다 처음·가운데·멈춘 그림(+ 지정 시각)
 npm run sheet:lesson -- e6-ratio [--phone] [--out <폴더>]
 #   레슨 하나: 도입 만화(.hook.png) · 그림마다 표지와 장면별 멈춘 그림(.anim-N.png) · 마무리 컷과 카드(.wrap.png)
 #   실제 앱 부품과 앱 CSS로 그린다. 가로 넘침·그려지지 않은 $·없는 그림을 ⚠로 알려 준다.
