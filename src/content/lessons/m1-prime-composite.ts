@@ -17,12 +17,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "타일 12장과 타일 13장",
-    md: `수아는 정사각형 타일로 직사각형 모양의 받침을 만들려고 해요. 타일은 **남김없이 모두** 써야 해요.
-
-타일이 12장이면 한 줄로 길게(1 × 12) 놓을 수도 있고, 2줄, 3줄로 놓을 수도 있어요.
-그런데 타일이 하나 더 많은 **13장**이면 어떨까요? 타일이 많아졌으니 방법도 늘어날까요?
-
-아래에서 타일 개수를 바꿔 가며 먼저 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "workshop",
+        narration: "타일로 받침 만들기",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral", pose: "point" }],
+        prop: { item: "box", label: "타일 12장" },
+        lines: [
+          { who: "doyun", text: "정사각형 타일 12장을 남김없이 써서 직사각형을 만들자." },
+          { who: "minseo", text: "$1 \\times 12$, $2 \\times 6$, $3 \\times 4$, 세 가지가 돼." },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "box", label: "타일 13장" },
+        lines: [
+          { who: "junho", text: "13장이면 하나 더 많으니까 모양도 더 많겠지!" },
+          { who: "harin", text: "하나 늘면 모양도 꼭 늘어나?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "13장으로는 직사각형을 몇 가지 만들 수 있을까요?" }],
+      },
+    ],
+    md: "아래에서 타일 개수를 12에서 13으로 바꿔 보며 직사각형이 몇 가지인지 견주어 보세요.",
     widget: { widget: "PrimeTileRectangles", params: { n: 12 } },
   },
 
@@ -42,11 +63,17 @@ const lesson: Lesson = {
           caption: "초록 타일이 나오는 수를 적어 보세요. 2, 3, 5, 7, … 다음은 무엇일까요?",
         },
         {
+          type: "anim",
+          anim: "M1PrimeTileRows",
+          caption: "같은 줄 수로 놓을 때 12장과 13장이 어떻게 다른지, 남는 타일을 보세요.",
+        },
+        {
           type: "text",
           md: "12장을 3줄로 놓으면 한 줄에 4칸이에요. 3과 4는 모두 12를 나누어떨어지게 하는 수, 곧 12의 **약수**예요. 이렇게 직사각형의 줄 수와 칸 수는 언제나 타일 개수의 약수예요.\n\n그래서 13장처럼 한 줄(1 × 13)밖에 안 되는 수는 약수가 **1과 자기 자신, 두 개뿐**이에요.",
         },
         {
           type: "check",
+          key: "one-rectangle.3",
           question: {
             kind: "choice",
             prompt: "타일을 남김없이 써서 직사각형을 **한 가지로밖에** 만들 수 없는 개수는 어느 것일까요?",
@@ -430,6 +457,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "box", label: "타일 13장" },
+      lines: [
+        { who: "minseo", text: "13장은 2줄부터 12줄까지 다\u00a0남아. $1 \\times 13$ 한 가지뿐이야." },
+        { who: "junho", text: "많다고 모양이 많은 게 아니었네!" },
+      ],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "약수가 1과 자기\u00a0자신뿐인\u00a0수를 **소수**라고 해요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1PrimeTileRows" },
+    line: "약수가 1과 자기 자신뿐이면 소수, 3개 이상이면 합성수예요. 1은 둘 다 아니에요.",
+  },
 };
 
 export default lesson;

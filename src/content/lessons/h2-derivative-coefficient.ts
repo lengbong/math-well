@@ -16,9 +16,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "바로 그 순간의 속력",
-    md: `떨어지는 공 $s = 5t^2$의 평균 속력은 구간마다 달랐어요. 그럼 **딱 2초가 되는 순간**의 속력은 얼마일까요?
-
-한 순간은 시간이 0이라 (거리) ÷ (시간)이 $\\frac{0}{0}$이 돼요. 대신 Q를 P(2초)에 점점 가까이 보내며 주황 직선의 기울기(평균 속력)가 어디로 가는지 봐요.`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "떨어지는 공 $s = 5t^2$",
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "doyun", mood: "happy", pose: "point" }],
+        prop: { item: "ball" },
+        lines: [
+          { who: "minseo", text: "1초에서 3초까지 평균\u00a0속력은 초속 $20\\text{ m}$였어." },
+          { who: "doyun", text: "자동차 속도계는 '바로 지금' 속력을 보여 주잖아. 공은?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "거리 $0$ ÷ 시간 $0$" },
+        lines: [
+          { who: "junho", text: "한 순간엔 시간이 안\u00a0흘러. 움직인 거리도 $0$이니까 속력은 $0$이야!" },
+          { who: "harin", text: "왜 $0$이야? 공은 그\u00a0순간에도 떨어지고 있잖아." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "딱 2초가 되는 그 순간, 공은 얼마나 빠를까요?" }],
+      },
+    ],
+    md: "Q를 P(2초)에 점점 가까이 보내며 주황 직선의 기울기(평균 속력)가 어디로 가는지 봐요.",
     widget: { widget: "H2LimitTangentZoom", params: { fn: "fall", a: 2, lock: ["a"], side: "right", step: 0, zoom: false } },
   },
 
@@ -38,12 +62,18 @@ const lesson: Lesson = {
           md: "P는 2초, Q는 $2 + h$초예요. 주황 직선의 기울기는 2초에서 $2 + h$초까지의 평균 속력이에요.\n\n$h = 1$이면 25, $h = 0.5$면 22.5, $h = 0.1$이면 20.5, $h = 0.01$이면 20.05, $h = 0.001$이면 20.005예요. $h$를 줄일수록 **20에 한없이 가까워져요.** 그래서 2초인 순간의 속력은 **초속 20 m**라고 말해요.",
         },
         {
+          type: "anim",
+          anim: "H2DerivCoefShrinkZoom",
+          caption: "Q를 P로 보내며 작아지는 삼각형을 10배씩 확대해요. 오른쪽 표에서 기울기가 어디로 가는지 보세요.",
+        },
+        {
           type: "callout",
           tone: "idea",
           md: "순간 속력 = 평균 속력에서 **시간 간격 $h$를 0에 한없이 가깝게 줄였을 때의 극한값**이에요.",
         },
         {
           type: "check",
+          key: "q-to-p.3",
           question: {
             kind: "numeric",
             prompt: "같은 공에서 2초부터 2.0001초까지의 평균 속력을 계산하면 초속 20.0005 m예요. 그렇다면 $h$가 0에 다가갈 때 평균 속력이 다가가는 값은 얼마일까요?",
@@ -358,6 +388,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "시간도 거리도 $0$에 가까워지는데, 나눈 값은 $20$으로 모이네!" },
+        { who: "harin", text: "확대해 보면 삼각형 모양이 거의 그대로라서 그렇구나." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "평균 속력의 극한값 $20$이 2초에서의 미분계수예요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2DerivCoefShrinkZoom" },
+    tex: "f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}",
+    line: "평균변화율의 극한값이 미분계수예요. 곡선 위 그 점에서의 접선의 기울기예요.",
+  },
 };
 
 export default lesson;

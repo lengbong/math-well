@@ -17,9 +17,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "빙판 커브에서 미끄러진 차는 어디로 갈까?",
-    md: `빙판길 커브를 돌던 자동차가 미끄러지면, 차는 길을 따라 계속 휘지 못하고 **미끄러진 바로 그 순간 향하던 방향**으로 곧게 나가요.
-
-그 방향은 곡선의 어느 쪽일까요? 아래 파란 곡선 위의 주황 점을 끌어 보세요. 점마다 곡선에 살짝 댄 **보라 자**가 바로 "그 순간의 방향"이에요.`,
+    comic: [
+      {
+        scene: "street",
+        narration: "눈 온 다음 날, 빙판 커브길",
+        actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "car" },
+        lines: [
+          { who: "doyun", text: "어제 이 빙판 커브에서 차가 미끄러져 길\u00a0밖으로 나갔대." },
+          { who: "minseo", text: "길을 따라 계속 돌지 못했구나. 어느\u00a0쪽으로 나갔을까?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "당연히 원심력이지! 길과 직각으로, 바깥쪽으로 튕겨 나가!" },
+          { who: "harin", text: "왜 직각이야? 차는 방금까지 길을 따라 앞으로 달렸잖아." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "미끄러지는 그 순간, 차는 어느 방향으로 곧게 나갈까요?" }],
+      },
+    ],
+    md: "파란 곡선을 커브길이라 생각하고 주황 점을 끌어 보세요. 점마다 곡선에 살짝 댄 **보라 자**는 길과 직각인가요, 차가 달리던 방향인가요?",
     widget: { widget: "H2DerivUseTangentRuler", params: { coeffs: [0, 0, 1], a: -1, equation: "none", triangle: false, zoom: false } },
   },
 
@@ -39,8 +62,13 @@ const lesson: Lesson = {
           caption: "16배로 확대하면 곡선과 보라 자를 구별할 수 있나요? 1배로 돌아와 점을 옮기면 보라 계단의 높이는 어떻게 변하나요?",
         },
         {
+          type: "anim",
+          anim: "H2TangentCarSlide",
+          caption: "빙판에서 미끄러진 차가 어느 쪽으로 곧게 나가는지, 오른쪽 기울기 숫자와 함께 보세요.",
+        },
+        {
           type: "text",
-          md: "확대할수록 곡선이 보라 자와 겹쳐 보여요. 이렇게 곡선의 한 점에 딱 맞게 댄 직선을 그 점에서의 **접선**, 그 점을 **접점**이라고 해요.\n\n보라 계단은 \"오른쪽으로 1 갈 때 위로 얼마 가는가\", 즉 접선의 기울기예요. 미분계수 $f'(a)$가 바로 이 값이었어요.",
+          md: "위젯에서 확대할수록 곡선이 보라 자와 겹쳐 보였어요. 이렇게 곡선의 한 점에 딱 맞게 댄 직선을 그 점에서의 **접선**, 그 점을 **접점**이라고 해요. 미끄러진 차가 곧게 나간 길이 바로 접선이에요.\n\n보라 계단은 \"오른쪽으로 1 갈 때 위로 얼마 가는가\", 즉 접선의 기울기예요. 미분계수 $f'(a)$가 바로 이 값이었어요.",
         },
         {
           type: "callout",
@@ -49,6 +77,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "ruler.4",
           question: {
             kind: "numeric",
             prompt: "곡선 $y = x^2$ 위의 점 $(3, 9)$에서의 접선의 기울기는 얼마일까요?",
@@ -478,6 +507,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "직각이 아니었네! 미끄러진 순간 향하던 방향으로 곧게 나가." },
+        { who: "harin", text: "그 방향이 바로 곡선에 살짝 댄 자, 접선이구나." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "접선의 기울기는 $f'(a)$예요. 점\u00a0하나와 기울기 하나로 식을 세워요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2TangentCarSlide" },
+    tex: "y - f(a) = f'(a)(x - a)",
+    line: "곡선에 살짝 댄 자, 접선의 기울기는 $f'(a)$예요. 두 끝을 잇는 직선과 나란한 접선도 꼭 있어요.",
+  },
 };
 
 export default lesson;

@@ -3,6 +3,8 @@
  * 상자를 접었다 폈다 하며 면·모서리·꼭짓점, 평행한 면과 수직인 면, 전개도에서 만나는 모서리를 본다.
  * 위젯: E6BasicShapeBoxCounter(겨냥도에서 모서리·꼭짓점 세기), BoxNetFolder(cuboid = 직육면체 전개도, build = 정육면체 전개도 만들기).
  * 색: 모서리 방향 = 파란 가로, 분홍 세로, 주황 높이. 전개도에서 마주 보는 면 = 같은 색.
+ * 움직이는 그림: E6BoxCutUnfold(도입의 택배 상자(가로 4·세로 3·높이 2)를 모서리 7개만 잘라 펼치면 십자 모양 전개도 —
+ * 자르지 않은 5개는 접는 선, 자른 모서리는 같은 번호의 변 7쌍. 위젯의 십자 전개도와 같은 모양·같은 크기).
  */
 import type { Lesson } from "@/content/types";
 import type { BoxNetFolderState } from "@/widgets/BoxNetFolder";
@@ -18,9 +20,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "택배 상자를 펼치면",
-    md: `택배 상자를 받으면 테이프를 뜯고 납작하게 펼쳐서 내놓죠. 펼친 상자는 몇 조각의 직사각형으로 되어 있을까요? 그리고 그 납작한 종이는 어떻게 다시 상자가 될까요?
-
-아래 상자를 **펼치기** 버튼이나 슬라이더로 펼쳐 보세요. 입체 그림은 좌우로 끌면 돌아가요.`,
+    comic: [
+      {
+        scene: "home",
+        narration: "택배 상자를 내놓는 날",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "box" },
+        lines: [
+          { who: "doyun", text: "상자는 납작하게 펼쳐서 내놓아야 해." },
+          { who: "minseo", text: "모서리를 잘라야겠네. 모서리는 모두 12개야." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "worried" }],
+        lines: [
+          { who: "junho", text: "12개를 전부 자르면 제일 쉽게 펼쳐지지!" },
+          { who: "harin", text: "그러면 상자가 직사각형 6조각으로 흩어지잖아." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "한 장으로 펼치려면 모서리를 몇 개만 자르면 될까요?" }],
+      },
+    ],
+    md: "아래 상자를 **펼치기** 버튼이나 슬라이더로 펼쳐 보고, 펼친 종이가 어떻게 이어져 있는지 보세요. 입체 그림은 좌우로 끌면 돌아가요.",
     widget: { widget: "BoxNetFolder", params: { fold: 1, a: 4, b: 3, c: 2, lock: ["dims"] } },
   },
 
@@ -163,11 +188,17 @@ const lesson: Lesson = {
           caption: "같은 번호가 붙은 두 모서리를 찾고, 접기 슬라이더를 움직여 보세요. 두 모서리는 어떻게 되나요?",
         },
         {
+          type: "anim",
+          anim: "E6BoxCutUnfold",
+          caption: "도입의 택배 상자예요. 어느 모서리를 자르는지, 자른 모서리가 펼친 뒤 어떻게 되는지 보세요.",
+        },
+        {
           type: "text",
           md: "직육면체의 모서리를 잘라 펼친 그림을 **전개도**라고 해요. 접으면 따로 떨어져 있던 같은 번호의 두 모서리가 만나서 한 모서리가 돼요. 전개도 모양(가, 나, 다)을 바꿔도 이런 짝은 늘 같은 수만큼 있어요.",
         },
         {
           type: "check",
+          key: "net-edges.2",
           question: {
             kind: "choice",
             prompt: "전개도에서 접었을 때 만나는 두 모서리에 대해 옳은 것은 무엇일까요?",
@@ -492,6 +523,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "7개만 잘랐는데 흩어지지 않고 펼쳐졌어!" },
+        { who: "minseo", text: "안 자른 5개는 접는 선이 됐네. 합하면 12개야." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "다시 접으면 같은 번호끼리 만나서 상자가 돼." },
+        { who: "pago", text: "자른 모서리 하나가 전개도에서 변 두 개가 돼요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6BoxCutUnfold" },
+    line: "직육면체는 면 6개, 모서리 12개, 꼭짓점 8개예요. 모서리 7개를 잘라 펼치면 전개도가 돼요.",
+  },
 };
 
 export default lesson;

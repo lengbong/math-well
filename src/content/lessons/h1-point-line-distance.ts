@@ -14,9 +14,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "강까지 가장 빨리 가는 길",
-    md: `캠핑장 P에서 곧게 흐르는 강으로 물을 뜨러 가요. 강가의 어느 지점 Q로 가야 가장 적게 걸을까요?
-
-아래 그림에서 강가의 점 Q를 옮겨 보세요. PQ의 길이와, PQ가 강과 이루는 각을 함께 보세요. 가장 짧아지는 순간 각은 몇 도일까요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "캠핑장에서",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        prop: { item: "bottle", label: "물통" },
+        lines: [
+          { who: "doyun", text: "저기 곧게 흐르는 강에서 물을 떠 오자!" },
+          { who: "minseo", text: "물통이 무거우니까 되도록 조금만 걷고 싶어." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "map", label: "캠핑장과 강" },
+        lines: [
+          { who: "junho", text: "지도에서 강이 아래쪽이니까 똑바로 아래로 가면 제일 가까워!" },
+          { who: "harin", text: "강이 비스듬히 흐르는데도 똑바로 아래가 제일 가까울까?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "강가 어디로 가느냐에 따라 걷는 길이가 달라지겠네." },
+          { who: "pago", text: "가장 짧은 길은 강과 어떤 각을 이룰까요?" },
+        ],
+      },
+    ],
+    md: "아래 그림에서 P가 캠핑장, 직선 $l$이 강이에요. 강가의 점 Q를 옮기며 PQ의 길이와, PQ가 강과 이루는 각을 함께 보세요.",
     widget: { widget: "PerpendicularFoot", params: { P: [1, 2.5], q: -3, tilt: 12 } },
   },
 
@@ -131,6 +158,11 @@ P를 띠마다 올려 놓고 'P를 넣은 값'을 재 보면 규칙이 있어요
           widget: "CoordLineFootGap",
           params: { a: 3, b: 4, c: -12, P: [4, 0], bands: true, trail: true },
           caption: "P는 지금 직선 위 (4, 0)에 있어요. P를 오른쪽으로 3칸, 위로 4칸 옮겨 (7, 4)로 가 보세요(점선 계단). 값과 거리는 얼마씩 늘었나요?",
+        },
+        {
+          type: "anim",
+          anim: "H1LineDistanceBands",
+          caption: "값이 한 칸마다 얼마씩 늘어나는지 세어 보고, 계단의 빗변이 거리 띠를 몇 칸 건너는지 보세요.",
         },
         {
           type: "text",
@@ -395,6 +427,31 @@ $3x + 4y + 8 = 0$ 위의 점 $(0, -2)$에서 $3x + 4y - 12 = 0$까지: $\\frac{|
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "bottle", label: "물통" },
+      lines: [
+        { who: "junho", text: "똑바로 아래가 아니라 강과 직각으로 가는 길이 가장 짧구나!" },
+        { who: "minseo", text: "그 수선의 길이가 캠핑장과 강 사이의 거리야." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "캠핑장을 강의 식에 넣은 값의 크기 ÷ 띠 한 칸의 값이 거리구나!" },
+        { who: "pago", text: "띠를 한 칸 건널 때마다 값이 똑같이 커지니까요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1LineDistanceBands" },
+    tex: "d = \\frac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}}",
+    line: "점과 직선 사이의 거리는 수선의 길이, 곧 점을 식에 넣은 값의 크기 ÷ 띠 한 칸의 값이에요.",
+  },
 };
 
 export default lesson;

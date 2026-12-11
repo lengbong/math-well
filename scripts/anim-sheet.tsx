@@ -2,10 +2,11 @@
  * 움직이는 그림 사진첩: 장면마다 시작·가운데·끝(멈춘 그림)과 정지 그림(still) 시각을 한 장에 모아 PNG로 찍는다.
  * 개발 서버 없이 react-dom/server로 그리고, 전역 Playwright(Chromium)로 찍는다.
  *
- *   npm run sheet -- E6RatioSameTaste [이름…] [--out <폴더>] [--phone]
+ *   npm run sheet -- E6RatioSameTaste [이름…] [--out <폴더>] [--phone] [--at 1.5,3.2]
  *   npm run sheet                      # 이름을 안 주면 모든 그림
  *
  * --phone: 칸 너비 326px(휴대폰 레슨 화면의 그림 너비) — 글자가 읽히는지 볼 때.
+ * --at: 이 시각(초, 쉼표로 여럿)도 함께 찍는다 — 장면 사이 움직임을 볼 때.
  * 함께 알려 주는 것: 그리다 난 오류, NaN·Infinity, 같은 시각을 두 번 그렸는데 다른 그림(순수하지 않음),
  * 멈춘 그림 직전까지 움직이는 장면(동작 줄이기를 켠 사람은 덜 끝난 그림을 본다).
  */
@@ -29,13 +30,24 @@ const argv = process.argv.slice(2);
 const names: string[] = [];
 let outDir = join(tmpdir(), "anim-sheet");
 let phone = false;
+let extraTimes: number[] = [];
+const parseTimes = (v: string | undefined) => {
+  const ts = (v ?? "").split(",").map(Number);
+  if (!ts.length || ts.some((t) => !Number.isFinite(t) || t < 0)) {
+    console.error(`--at 시각을 읽지 못했어요: "${v ?? ""}" — 예: --at 1.5,3.2`);
+    process.exit(2);
+  }
+  return ts;
+};
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a === "--phone") phone = true;
   else if (a === "--out") outDir = resolve(argv[++i] ?? outDir);
   else if (a.startsWith("--out=")) outDir = resolve(a.slice(6));
+  else if (a === "--at") extraTimes = parseTimes(argv[++i]);
+  else if (a.startsWith("--at=")) extraTimes = parseTimes(a.slice(5));
   else if (a.startsWith("--")) {
-    console.error(`모르는 옵션 ${a} — 쓸 수 있는 것: --out <폴더>, --phone`);
+    console.error(`모르는 옵션 ${a} — 쓸 수 있는 것: --out <폴더>, --phone, --at <초,초…>`);
     process.exit(2);
   } else names.push(a);
 }
@@ -62,6 +74,7 @@ function framesOf(meta: AnimMeta): Frame[] {
     add(restTime(meta, i), "멈춘 그림");
   });
   add(meta.still ?? meta.duration, "정지 그림(still)");
+  for (const t of extraTimes) if (t <= meta.duration) add(t, "지정 시각");
   return list.sort((a, b) => a.t - b.t);
 }
 
