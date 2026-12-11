@@ -14,9 +14,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "머리는 열, 다리는 스물여덟",
-    md: `닭과 토끼가 한 우리에 있어요. 머리를 세어 보니 모두 10개, 다리를 세어 보니 모두 28개예요. 닭은 몇 마리이고 토끼는 몇 마리일까요?
-
-천 년도 더 전부터 전해 오는 문제예요. 식을 세우기 전에 먼저 손으로 풀어 봐요. 처음에는 10마리가 모두 닭이에요. 토끼의 수를 하나씩 늘리면 다리 수는 어떻게 변하나요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "체험 농장에서",
+        actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+        lines: [
+          { who: "harin", text: "닭이랑 토끼가 한 우리에 있어. 머리가 모두 10개야." },
+          { who: "doyun", text: "다리를 세어 보니 모두 28개야." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$2 \\times 5 + 4 \\times 5 = 30$" },
+        lines: [
+          { who: "junho", text: "그럼 반반이지! 닭 5마리, 토끼 5마리." },
+          { who: "minseo", text: "그러면 다리가 30개야. 28개보다 2개 많아." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "어림해서 맞히지 말고 딱 알아내는 방법은 없을까?" },
+          { who: "pago", text: "그럼 닭과 토끼는 각각 몇 마리일까요?" },
+        ],
+      },
+    ],
+    md: "천 년도 넘게 전해 오는 문제예요. 10마리가 모두 닭인 데서 시작해 토끼를 한 마리씩 늘리면 다리 수가 어떻게 변하는지 보세요.",
     widget: { widget: "TwoConditionCage", params: { mode: "swap", total: 10, sum: 28, b: 0 } },
   },
 
@@ -83,7 +109,13 @@ const lesson: Lesson = {
           caption: "같은 연립방정식을 가감법으로 풀어 보세요. ①에 2를 곱한 식은 닭·토끼 이야기로 무슨 뜻일까요?",
         },
         {
+          type: "anim",
+          anim: "M2ChickenRabbitLegs",
+          caption: "모든 동물의 다리를 2개씩만 세면 몇 개일까요? 남는 다리는 누구의 것일까요?",
+        },
+        {
           type: "check",
+          key: "two-equations.4",
           question: {
             kind: "choice",
             prompt: "어른 $x$명과 어린이 $y$명이 합해서 7명 입장했어요. 입장료는 어른 3000원, 어린이 1000원이고 모두 13000원을 냈어요. 알맞은 연립방정식은 무엇일까요?",
@@ -439,6 +471,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      prop: { item: "paper", label: "$2 \\times 6 + 4 \\times 4 = 28$" },
+      lines: [
+        { who: "junho", text: "반반이 아니었네! 2개씩만 세면 20개, 남은 8개는 토끼 다리야." },
+        { who: "doyun", text: "토끼마다 2개씩 더 있으니까 토끼 4마리, 닭 6마리!" },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "머리 조건도 다리 조건도 맞는 건 이것 하나뿐이구나." },
+        { who: "pago", text: "머리 수로 식 하나, 다리 수로 식 하나. 조건마다 식이 하나예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2ChickenRabbitLegs" },
+    line: "같은 종류의 양끼리 묶어 조건 두 개를 식 두 개로 세우고, 풀고, 확인해요.",
+  },
 };
 
 export default lesson;
