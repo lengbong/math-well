@@ -30,7 +30,7 @@ describe("buildClassPlan (e6-ratio)", () => {
         if (b.block === null) return;
         const type = step.blocks[b.block].type;
         expect(b.at).toBe(`${step.id}.${b.block}`);
-        expect(b.wait).toBe(type === "widget" ? "touch" : type === "check" ? "solve" : "speech");
+        expect(b.wait).toBe(type === "widget" || type === "anim" ? "touch" : type === "check" ? "solve" : "speech");
         expect(b.lines.length).toBeGreaterThan(0);
       });
     });
