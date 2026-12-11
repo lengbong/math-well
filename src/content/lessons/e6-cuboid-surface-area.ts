@@ -2,6 +2,7 @@
  * 직육면체의 겉넓이(초6). 레슨 내내 한 그림: "겉넓이 = 상자 겉면을 포장지로 빠짐없이 칠한 넓이".
  * 위젯: CuboidSurfacePainter(면 칠하기, 마주 보는 면 짝, 전개도로 펼치기).
  * 색: 앞·뒤 = 초록(가로 × 높이), 위·아래 = 파랑(가로 × 세로), 오른쪽·왼쪽 = 주황(세로 × 높이).
+ * 움직이는 그림 E6CuboidSurfacePairs(pairs): 보이는 세 면과 숨은 세 면을 떼어 펼쳐 같은 면끼리 세 쌍임을 보인다.
  */
 import type { Lesson } from "@/content/types";
 import type { CuboidSurfaceState } from "@/widgets/CuboidSurfacePainter";
@@ -13,9 +14,29 @@ const lesson: Lesson = {
 
   hook: {
     title: "포장지는 얼마나 필요할까?",
-    md: `친구 생일 선물을 상자에 담았어요. 이제 상자의 겉을 빈틈없이 포장지로 싸려고 해요. 포장지는 얼마나 있어야 할까요?
-
-상자의 겉은 여러 개의 면으로 되어 있어요. 아래 상자를 돌려 보며 면을 하나씩 눌러 칠해 보세요. 면은 모두 몇 개이고, 칠한 넓이는 어떻게 늘어나나요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "친구 생일 선물을 싸는 날",
+        actors: [{ who: "harin", mood: "happy", pose: "point" }],
+        prop: { item: "box", label: "선물 상자" },
+        lines: [{ who: "harin", text: "상자는 가로 4, 세로 3, 높이 2\u00a0cm야. 포장지를 얼마나 자를까?" }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "보이는 면은 세 개뿐이야. ${12+8+6=26}$, 26\u00a0cm²면 돼!" },
+          { who: "minseo", text: "상자를 뒤집으면 안 보이던 면도 나오잖아." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [{ who: "pago", text: "상자의 겉을 빈틈없이 싸려면 포장지가 몇\u00a0cm² 있어야 할까요?" }],
+      },
+    ],
+    md: "아래 상자를 끌어 돌려 가며 면을 하나씩 눌러 칠해 보세요. 면은 모두 몇 개이고, 칠한 넓이는 어떻게 늘어나나요?",
     widget: { widget: "CuboidSurfacePainter", params: { a: 4, b: 3, c: 2, lock: true, unfold: false, allButton: false } },
   },
 
@@ -67,6 +88,11 @@ const lesson: Lesson = {
           caption: "상자를 돌려 뒤쪽 면의 넓이도 보세요. 같은 색끼리 넓이가 같나요? 크기를 바꿔도 그런가요?",
         },
         {
+          type: "anim",
+          anim: "E6CuboidSurfacePairs",
+          caption: "도입의 선물 상자예요. 보이는 세 면과 숨은 세 면을 떼어 펼쳐서 넓이를 견주어 보세요.",
+        },
+        {
           type: "text",
           md: "마주 보는 두 면은 같은 색으로 칠해져 있고, 넓이도 같아요. 모양과 크기가 같은 **합동**이기 때문이에요. 그래서 여섯 면은 **세 쌍**이에요.\n\n- **파란 면**(위·아래): 가로 × 세로\n- **초록 면**(앞·뒤): 가로 × 높이\n- **주황 면**(오른쪽·왼쪽): 세로 × 높이",
         },
@@ -76,6 +102,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "pairs.3",
           question: {
             kind: "numeric",
             prompt: "가로 5 cm, 세로 3 cm, 높이 2 cm인 직육면체의 겉넓이는 몇 cm²일까요?",
@@ -346,6 +373,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "숨은 면까지 여섯 면이야. 26의 두 배, 52\u00a0cm²가 필요해!" },
+        { who: "harin", text: "마주 보는 면끼리 넓이가 같아서 두 배구나." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "보이는 세 면을 더해 2배. 선물\u00a0상자의 겉넓이는 52\u00a0cm²예요." }],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6CuboidSurfacePairs" },
+    tex: "\\begin{gathered} (\\text{겉넓이}) \\\\ = (\\text{가로} \\times \\text{세로} + \\text{가로} \\times \\text{높이} \\\\ + \\text{세로} \\times \\text{높이}) \\times 2 \\end{gathered}",
+    line: "겉넓이는 여섯 면의 넓이의 합이에요. 마주 보는 면끼리 같아서 세 면의 넓이를 더해 2배 해요.",
+  },
 };
 
 export default lesson;
