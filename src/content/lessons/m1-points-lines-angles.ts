@@ -19,9 +19,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "가위를 벌리면",
-    md: `가위의 두 날은 가운데 나사에서 엇갈려요. 가위를 벌리면 날 사이에 각이 생기고, 손잡이 쪽에도 각이 생겨요.
-
-가위를 더 크게 벌리면 날 쪽 각과 손잡이 쪽 각 중 어느 쪽이 더 커질까요? 아래 두 직선을 가위의 날이라고 생각하고, 끝점을 끌어 돌려 보세요. 각의 크기는 숨겨 두었으니 먼저 눈으로 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "미술 시간",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "paper" },
+        lines: [
+          { who: "doyun", text: "가위를 벌리면 날\u00a0사이에도, 손잡이\u00a0사이에도 각이 생겨." },
+          { who: "minseo", text: "두 날이 가운데 나사에서 엇갈려\u00a0있어서 그래." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "날이 손잡이보다 기니까 크게 벌리면 날\u00a0쪽\u00a0각이 더 커져!" },
+          { who: "harin", text: "왜? 날 끝이 더\u00a0멀리 벌어져서?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "가위를 벌리면 날\u00a0쪽\u00a0각과 손잡이\u00a0쪽\u00a0각, 어느\u00a0쪽이 더\u00a0커질까요?" }],
+      },
+    ],
+    md: "아래 두 직선을 가위의 두 날이라고 생각하고 끝점을 끌어 돌려 보세요. 각의 크기는 숨겨 두었으니 먼저 눈으로 짐작해 보세요.",
     widget: { widget: "AngleCrossing", params: { mode: "vertical", a: 15, b: 60, showValues: false } },
   },
 
@@ -208,6 +231,11 @@ const lesson: Lesson = {
             hints: ["$\\angle c$는 $\\angle a$와 크기가 같아요.", "$\\angle a$와 $\\angle b$는 합쳐서 평각을 이뤄요."],
             explain: "$\\angle c = \\angle a = 38°$이고 $\\angle b = 180° - 38° = 142°$예요. 그래서 $\\angle c + \\angle b = 38° + 142° = 180°$예요. 사실 $\\angle b$와 $\\angle c$도 합쳐서 평각을 이루니 계산하지 않아도 180°예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M1VerticalAnglesScissors",
+          caption: "$\\angle a$와 $\\angle c$를 각각 $\\angle b$와 합쳐 보는 모습을 보세요. 가위를 더 벌리면 두 각은 어떻게 되나요?",
         },
         {
           type: "callout",
@@ -494,6 +522,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$\\angle a = \\angle c$" },
+      lines: [
+        { who: "junho", text: "두 각 다 $180°$에서 같은\u00a0각을\u00a0뺀\u00a0거라서 똑같이 커지는구나!" },
+        { who: "minseo", text: "날이 길면 끝\u00a0사이만 멀어지지, 각은 똑같아." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "맞아요. 맞꼭지각은 언제나 크기가 같아요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1VerticalAnglesScissors" },
+    tex: "\\angle a = 180° - \\angle b = \\angle c",
+    line: "두 직선이 만나 생긴 맞꼭지각은 크기가 언제나 같아요.",
+  },
 };
 
 export default lesson;
