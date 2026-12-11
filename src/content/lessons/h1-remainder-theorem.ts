@@ -17,9 +17,30 @@ const lesson: Lesson = {
 
   hook: {
     title: "나누지 않고 나머지 맞히기",
-    md: `$x^{100}$을 $x - 1$로 나눈 나머지는 얼마일까요? 세로셈으로 하면 100줄이 넘어요. 그런데 이 레슨을 마치면 **1초 만에** 답할 수 있어요.
-
-아래는 식 $x^3 - 3x + 1$에 $x$ 대신 여러 수를 넣어 나온 값을 **높이**로 찍어 이은 그래프예요. 이 식에 $f(x)$라는 이름표를 붙이면, $f(2)$는 $x$에 2를 넣은 값, 곧 $x = 2$에서의 높이예요. $x$축 위의 점 $a$를 끌면 주황 막대가 그 자리의 높이 $f(a)$를 보여 줘요. 막대 높이와 아래 '나눗셈' 줄의 주황 수를 비교해 보세요. 무엇을 알 수 있나요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "junho", mood: "neutral" }],
+        prop: { item: "paper", label: "$x^{100} \\div (x - 1)$" },
+        lines: [
+          { who: "minseo", text: "숙제가 $x^{100}$을 $x - 1$로 나눈 나머지래. 세로셈이 100줄이야." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "$x^{100}$은 $x$로 딱 나누어떨어지잖아. 그러니까 나머지는 0!" },
+          { who: "harin", text: "$x$로 나누는 거랑 $x - 1$로 나누는 게 같아?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "세로셈 100줄을 쓰지 않고 나머지만 알아낼 수 있을까요?" }],
+      },
+    ],
+    md: "아래 주황 막대는 $f(x) = x^3 - 3x + 1$에 $x = a$를 넣은 값 $f(a)$, 곧 $x = a$에서의 높이예요. 점 $a$를 끌며 막대 높이와 '나눗셈' 줄의 주황 나머지를 비교해 보세요.",
     widget: { widget: "RemainderHeightGraph", params: { f: [1, -3, 0, 1], a: 0, overlay: false } },
   },
 
@@ -128,6 +149,11 @@ const lesson: Lesson = {
           caption: "점선은 (x − a)Q(x)의 그래프예요. 파란 그래프와의 주황 간격은 어디서나 같나요? x = a에서 점선은 어디를 지나나요?",
         },
         {
+          type: "anim",
+          anim: "H1RemainderFlatten",
+          caption: "같은 나눗셈 등식을 넓이로 그렸어요. $x$에 4, 3, 2를 차례로 넣을 때 무엇이 달라지는지 보세요.",
+        },
+        {
           type: "text",
           md: `점선은 파란 그래프에서 나머지 3을 뺀 $(x - 2)(x^2 + 2x + 1)$이에요. $x = 2$를 넣으면 $(2 - 2) \\times (\\cdots) = 0$이라 점선은 $x = 2$에서 $x$축을 지나요. 파란 그래프는 점선을 어디서나 똑같이 3만큼 올린 것이니, $x = 2$에서 파란 그래프의 높이가 바로 나머지 3이에요.
 
@@ -135,6 +161,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "division-is-identity.3",
           question: {
             kind: "choice",
             prompt: "$f(x)$를 $x - 3$으로 나눈 몫을 $Q(x)$, 나머지를 $R$라 할 때 $f(3)$은 무엇과 같을까요?",
@@ -432,6 +459,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      prop: { item: "paper", label: "$1^{100} = 1$" },
+      lines: [
+        { who: "junho", text: "$x$가 아니라 $x - 1$이니까 $x = 1$을 넣어야지. 나머지는 1이야!" },
+        { who: "minseo", text: "100줄짜리 세로셈이 한 줄로 끝났네." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "몫이 뭐든 0이 곱해지니까 나머지만 남는 거구나." },
+        { who: "pago", text: "맞아요. 나누는 식을 0으로 만드는 수를 넣으면 돼요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1RemainderFlatten" },
+    tex: "f(x) = (x - a)Q(x) + f(a)",
+    line: "나누는 식을 0으로 만드는 수를 넣으면 나머지가 나와요. 몫 부분이 0이 되니까요.",
+  },
 };
 
 export default lesson;
