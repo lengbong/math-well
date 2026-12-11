@@ -137,6 +137,8 @@ summary: {
 - `ComicStrip { panels, grade, label? }` · `Pago { mood?, pose?, size?, label? }` · `Actor { who, look?, mood?, pose?, name? }` · `Prop { item, count? }`.
 - 말풍선은 머리 위에만 놓이고, 짧은 두 말풍선만 나란히 선다. 말풍선 속 수식은 짧게(6~7글자 넘는 식은 +, = 에서 줄이 바뀔 수 있다).
 - 소품에는 색 구분이 없다 — 두 가지를 구별해야 하면 `label`로 적는다(예: "원액 2 · 물 3").
+- 만화 소품으로 넣은 그림 `{ anim }`은 칸 안에서 작게(약 130×115) 그려진다 — 글자가 든 그림은 읽기 어렵다. 식을 보여 줄 때는 `{ item: "paper", label: "$…$" }`가 낫다.
+- 말풍선은 숫자+단위, 짧은 따옴표, 식+붙은 낱말만 자동으로 붙여 둔다. "두 변의", "작은 밭"처럼 갈라지면 어색한 말은 사이에 줄바꿈 없는 빈칸(U+00A0)을 넣는다.
 
 **한 장 정리 카드** `@/components/cards/SummaryCard` — `{ concept, summary, collected, variant?: "full" | "mini" }`, 못 모은 카드 `LockedCard { concept }`.
 
