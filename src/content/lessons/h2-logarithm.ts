@@ -17,9 +17,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "몇 번 곱해야 1024가 될까요?",
-    md: `종이를 반으로 한 번 접으면 두께가 2배, 두 번 접으면 4배, 세 번 접으면 8배가 돼요. 그럼 **몇 번** 접어야 처음 두께의 1024배가 될까요?
-
-지금까지는 '2를 10번 곱하면 얼마?'를 물었어요. 이번에는 거꾸로 '**2를 몇 번 곱해야 1024?**'를 물어요. 아래에서 ×2 타일을 하나씩 늘려 1024를 만들어 보세요. 몇 장이 필요한가요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "2배, 4배, 8배" },
+        lines: [
+          { who: "doyun", text: "종이를 한 번 접으면 두께가 2배, 두 번이면 4배, 세 번이면 8배야." },
+          { who: "minseo", text: "그럼 몇 번 접어야 처음 두께의 1024배가 될까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "2배씩 커지니까 1024를 2로 나눠서 512번 접으면 되지!" },
+          { who: "harin", text: "세 번만 접어도 8배인데, 왜 512번이나 필요해?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "2를 몇 번 곱해야 1024가 될까요?" }],
+      },
+    ],
+    md: `아래에서 **1**에서 출발해 ×2 타일을 한 장씩 놓아 보세요. 몇 장째에 1024가 되나요?`,
     widget: { widget: "H2ExpLogTiles", params: { mode: "log", base: 2, target: 1024, x: 0, xMax: 12 } },
   },
 
@@ -104,11 +126,17 @@ const lesson: Lesson = {
         },
         { type: "math", tex: "\\log_{2}(8 \\times 4) = 3 + 2 = 5" },
         {
+          type: "anim",
+          anim: "H2LogTableMultiply",
+          caption: "곱셈을 하지 않고 2의 거듭제곱 표만으로 $32 \\times 64$를 구해요. 곱셈이 무엇으로 바뀌는지 보세요.",
+        },
+        {
           type: "text",
           md: "곱하면 타일 수가 **더해지고**, 나누면 타일이 한 쌍씩 지워져 **빼져요**. 또 M을 k번 곱한 $M^{k}$은 M의 줄을 k번 이어 붙인 것이라 타일 수가 **k배**예요.",
         },
         {
           type: "check",
+          key: "product.4",
           question: {
             kind: "numeric",
             prompt: "$\\log_{2} 48 - \\log_{2} 3$의 값은?",
@@ -410,6 +438,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "2를 10번 곱하면 1024! 512번이 아니라 10번만 접으면 돼." },
+        { who: "minseo", text: "그래서 $\\log_{2} 1024$가 10이구나." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "거기서 다섯 번 더 접으면 32배\u00a0더! 모두 $10 + 5 = 15$번." },
+        { who: "pago", text: "곱하면 접은 횟수가 더해져요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2LogTableMultiply" },
+    tex: "a^{x} = N \\iff x = \\log_{a} N",
+    line: "로그는 밑을 몇 번 곱했는지 세는 수예요. 곱하면 그 횟수가 더해져요.",
+  },
 };
 
 export default lesson;
