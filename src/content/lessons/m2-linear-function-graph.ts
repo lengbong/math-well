@@ -14,9 +14,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "물이 들어 있던 물통",
-    md: `빈 물통에 1분에 1 L씩 물을 받으면 $x$분 뒤 물의 양은 $y = x$ (L)예요. 그런데 옆 물통에는 처음부터 물이 2 L 들어 있었어요. 같은 빠르기로 물을 받으면 $y = x + 2$가 돼요.
-
-두 물통의 그래프는 어떤 사이일까요? 점선이 빈 물통이에요. $y$축 위의 점을 위로 끌어 물을 미리 채워 보세요.`,
+    comic: [
+      {
+        scene: "park",
+        narration: "학교 텃밭",
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
+        lines: [
+          { who: "harin", text: "물통 두 개에 1분에 1 L씩 물을 받자." },
+          { who: "doyun", text: "이쪽 물통엔 아까 받은 물이 2 L 남아 있어." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "2 L 더 있으니까 그래프도 더 가파르겠지!" },
+          { who: "minseo", text: "물이 들어오는 빠르기는 똑같은데?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        prop: { item: "paper", label: "$y = x \\qquad y = x + 2$" },
+        lines: [
+          { who: "harin", text: "식으로 쓰면 뒤에 2가 붙는 것만 달라." },
+          { who: "pago", text: "두 물통의 그래프는 어떤 사이일까요?" },
+        ],
+      },
+    ],
+    md: "점선은 빈 물통의 그래프예요. $y$축 위의 점을 위로 끌어 물을 미리 채워 보세요.",
     widget: { widget: "LineShiftIntercepts", params: { a: 1, b: 0, lock: ["a"], showIntercepts: false, bRange: [-4, 4, 1] } },
   },
 
@@ -69,6 +95,11 @@ const lesson: Lesson = {
           caption: "b = 3일 때와 b = −3일 때, 직선은 각각 어느 쪽으로 얼마나 옮겨졌나요?",
         },
         {
+          type: "anim",
+          anim: "M2WaterTankShift",
+          caption: "도입의 두 물통이에요. 어느 때든 2 L 차이 나는 두 물통의 그래프는 어떤 사이일까요?",
+        },
+        {
           type: "callout",
           tone: "idea",
           title: "평행이동",
@@ -76,6 +107,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "shift-up-down.3",
           question: {
             kind: "numeric",
             prompt: "$y = 2x$의 그래프를 $y$축의 방향으로 $-3$만큼 평행이동한 그래프의 식을 $y = 2x + b$라 할 때, $b$의 값은 얼마일까요?",
@@ -327,6 +359,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      prop: { item: "paper", label: "$y = x + 2$" },
+      lines: [
+        { who: "junho", text: "더 가파른 게 아니었네! 언제나 2 L 많으니까 통째로 2만큼 위야." },
+        { who: "doyun", text: "그래서 두 직선이 나란하구나." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "물이 미리 있으면 출발하는 높이만 달라지는구나." },
+        { who: "pago", text: "$y$축의 방향으로 $2$만큼 평행이동한 거예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2WaterTankShift" },
+    tex: "y = ax + b",
+    line: "$y = ax + b$의 그래프는 $y = ax$의 그래프를 $y$축의 방향으로 $b$만큼 평행이동한 직선이에요.",
+  },
 };
 
 export default lesson;
