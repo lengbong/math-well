@@ -16,11 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "지하 2층과 영하 2도",
-    md: `엘리베이터 버튼에는 1, 2, 3 말고도 **B1, B2**가 있어요. 일기 예보에서는 "내일 아침은 **영하 2도**"라고 해요.
-
-지상 2층과 지하 2층, 영상 2도와 영하 2도. 둘 다 '2'인데 뜻은 정반대예요. 이런 반대 방향의 양을 수 하나로 나타낼 수는 없을까요?
-
-아래 온도계에서 점을 0 **아래**로 끌어 보세요. 주황이던 쪽이 파랗게 바뀌는 곳이 기준 0이에요. 0 아래의 온도는 수로 어떻게 쓸까요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "아침 일기 예보",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "thermometer", label: "영하 2 ℃" },
+        lines: [
+          { who: "doyun", text: "내일 아침은 영하 2도래. 오늘 아침은 영상 2도였는데." },
+          { who: "minseo", text: "0도를 사이에 두고 위로 2도, 아래로 2도네." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "둘 다 2도잖아. 그냥 2라고 쓰면 되지!" },
+          { who: "harin", text: "왜? 그럼 지하 2층도 그냥 2층이야?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "0도보다 2도 낮은 온도는 수로 어떻게 나타낼까요?" }],
+      },
+    ],
+    md: "아래 온도계에서 점을 0 **아래**로 끌어 보세요. 주황이던 쪽이 파랗게 바뀌는 곳이 기준 0이에요.",
     widget: { widget: "M1IntOppositeScene", params: { scene: "temp", value: 2, lock: ["rotate"] } },
   },
 
@@ -76,6 +97,11 @@ const lesson: Lesson = {
           caption: "‘옆으로 눕히기’를 눌러 보세요. 위에 있던 주황(+) 쪽과 아래 있던 파랑(−) 쪽은 각각 어디로 가나요? 점을 0까지 옮기면 부호는요?",
         },
         {
+          type: "anim",
+          anim: "M1IntGaugesToLine",
+          caption: "세 눈금이 하나로 겹쳐 눕는 모습과, 0의 양쪽에 놓인 눈금을 보세요.",
+        },
+        {
           type: "text",
           md: `온도계를 옆으로 눕히면 **수직선**이 돼요. 위(+)는 **오른쪽**, 아래(−)는 **왼쪽**이에요.
 
@@ -83,6 +109,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "integers.2",
           question: {
             kind: "numeric",
             prompt: "다음 수 가운데 **정수**는 몇 개일까요?\n$-4,\\ \\ 0,\\ \\ +\\frac{1}{2},\\ \\ 7,\\ \\ -2.5,\\ \\ -\\frac{6}{3}$",
@@ -417,6 +444,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "thermometer", label: "$-2$ ℃" },
+      lines: [
+        { who: "junho", text: "영하 2도는 $-2$도, 영상 2도는 $+2$도! 부호로 구분하는구나." },
+        { who: "minseo", text: "그럼 지하 2층은 $-2$층이라고 쓰면 되겠다." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "0을 기준으로 위는 +, 아래는 −예요. 부호가 방향을 알려 줘요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1IntGaugesToLine" },
+    line: "0을 기준으로 반대 방향은 +, −로 나타내요. 분자와 분모가 정수인 분수로 쓸 수 있는 수가 유리수예요.",
+  },
 };
 
 export default lesson;
