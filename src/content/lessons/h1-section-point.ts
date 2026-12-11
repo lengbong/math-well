@@ -15,9 +15,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "케이블카는 어디서 멈출까",
-    md: `산 아래 정류장 A에서 산 위 정류장 B까지 케이블이 곧게 걸려 있어요. 케이블카가 **전체의 3분의 2만큼** 올라간 곳에 전망대를 만들려고 해요.
-
-아래 그림에서 케이블을 똑같은 칸으로 나눠 보세요. A 쪽 칸(주황)과 B 쪽 칸(보라)의 수를 바꾸면 초록 점 P가 움직여요. 3분의 2 지점을 만들려면 칸을 어떻게 나눠야 할까요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "산 아래 정류장에서 산 위 정류장까지",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        prop: { item: "flag", label: "전망대 자리" },
+        lines: [
+          { who: "doyun", text: "케이블카가 3분의 2만큼 올라간 곳에 전망대를 짓는대!" },
+          { who: "minseo", text: "케이블이 곧으니까 그 위에 점 하나만 찍으면 되겠다." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "3분의 2니까 케이블을 2 : 3으로 나누면 되지!" },
+          { who: "minseo", text: "2 : 3이면 전체가 5칸이 되는데?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "A 쪽과 B 쪽을 몇 칸씩으로 나눠야 하지?" },
+          { who: "pago", text: "3분의 2 지점을 찍으려면 칸을 어떻게 나눠야 할까요?" },
+        ],
+      },
+    ],
+    md: "아래 그림에서 케이블을 똑같은 칸으로 나눠 보세요. A 쪽 칸(주황)과 B 쪽 칸(보라)의 수를 바꾸면 초록 점 P가 움직여요.",
     widget: { widget: "CoordLineSection", params: { A: [-2, 1], B: [4, 4], m: 1, n: 1, formula: "steps" } },
   },
 
@@ -101,6 +127,11 @@ const lesson: Lesson = {
           caption: "x축의 그림자도 주황 2칸 : 보라 1칸으로 나뉘나요? y축은요?",
         },
         {
+          type: "anim",
+          anim: "H1SectionStairs",
+          caption: "똑같이 나눈 칸마다 그린 작은 계단이 그림자를 어떻게 나누는지 보세요.",
+        },
+        {
           type: "text",
           md: `줄을 비스듬히 나눠도 **그림자도 같은 비로** 나뉘어요. 그래서 $x$좌표와 $y$좌표를 수직선에서 하나씩 따로 구하면 돼요.
 
@@ -113,6 +144,7 @@ A$(-2, 1)$, B$(4, 4)$, $2 : 1$이면
         },
         {
           type: "check",
+          key: "shadow.2",
           question: {
             kind: "numeric",
             prompt: "두 점 A$(-1, 5)$, B$(5, -1)$에 대하여 선분 AB를 $1 : 2$로 내분하는 점의 $x$좌표는 얼마일까요?",
@@ -367,6 +399,31 @@ G는 A와 BC의 중점 M을 $2 : 1$로 내분하는 점이에요. M의 $x$좌표
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "전체 3칸 중 A 쪽 2칸" },
+      lines: [
+        { who: "minseo", text: "전체 3칸 중 A 쪽이 2칸이니까 2 : 1로 나눠야 해." },
+        { who: "junho", text: "2 : 3은 전체가 5칸이라 5분의 2 지점이었구나." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그림에서 2 : 1로 나누면 전망대는 P$(2, 3)$이야." },
+        { who: "pago", text: "$m : n$으로 나눈 점은 전체의 $\\frac{m}{m + n}$ 지점이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1SectionStairs" },
+    tex: "\\text{P}\\left(\\frac{m x_2 + n x_1}{m + n}, \\frac{m y_2 + n y_1}{m + n}\\right)",
+    line: "선분을 나눈 비는 x축·y축 그림자에서도 같아서, 좌표를 하나씩 구해요.",
+  },
 };
 
 export default lesson;
