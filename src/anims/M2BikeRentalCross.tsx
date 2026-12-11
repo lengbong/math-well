@@ -37,8 +37,8 @@ const MEET = W.P(2, 4);
 const PX = 300;
 const ROW = { eq1: 36, eq2: 70, rule: 94, head: 124, r1: 162, r2: 198, verdict: 244 };
 const CHECK_X = 452;
-/** 동그라미 번호에서 식까지 */
-const GAP = 30;
+/** 동그라미 번호에서 식까지(번호와 식이 붙어 보이지 않게) */
+const GAP = 34;
 
 /** 장면마다 오른쪽 판에 쓰는 것: x의 값, 두 식에 넣은 계산, 견주기 */
 const SETS = [

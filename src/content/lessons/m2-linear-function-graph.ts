@@ -42,7 +42,7 @@ const lesson: Lesson = {
         ],
       },
     ],
-    md: "점선은 빈 물통의 그래프예요. $y$축 위의 점을 위로 끌어 물을 미리 채워 보세요.",
+    md: "$x$분 뒤 물의 양을 $y$ L라고 해요. 점선은 빈 물통의 그래프 $y = x$예요. $y$축 위의 점을 위로 끌어 물을 미리 채워 보세요.",
     widget: { widget: "LineShiftIntercepts", params: { a: 1, b: 0, lock: ["a"], showIntercepts: false, bRange: [-4, 4, 1] } },
   },
 

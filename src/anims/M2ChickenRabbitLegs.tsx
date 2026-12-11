@@ -4,6 +4,7 @@
  * ①에 2를 곱한 2x + 2y = 20은 "모든 동물의 다리를 2개씩만 센 것"이다.
  * 그렇게 세고 남은 다리 28 − 20 = 8개는 토끼마다 2개씩 더 있는 다리라서 2y = 8.
  * 그림은 TwoConditionCage와 같은 모습(닭 = 주황 동그라미와 다리 2개, 토끼 = 파랑 동그라미·귀와 다리 4개).
+ * 2개씩 센 다리와 ①×2는 초록 — 금색은 닭의 주황과 같은 색이라 '닭'으로 읽히므로 쓰지 않는다. 남은 다리는 보라.
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
 import { C, Fade, Line, MathLabel, Label, mix, pulse, r2, seg, stagger, type Color } from "@/anims/kit";
@@ -39,6 +40,8 @@ const LEG_BOTTOM = R * 1.75;
 const ORANGE = C.number;
 const BLUE = C.function;
 const PURPLE = C.algebra;
+/** 다리를 2개씩만 센 것(①×2) */
+const GREEN = C.geometry;
 const EQ_END = 464;
 /** 식 번호(①, ②, ①×2)의 오른쪽 끝 */
 const TAG_END = 328;
@@ -89,7 +92,7 @@ export default function M2ChickenRabbitLegs({ t }: AnimProps) {
   // 2. 다리
   const legPulse = (i: number) => pulse(t, 3.8 + 0.15 * i, 0.6);
   const eqB = seg(t, 5.6, 6.0);
-  // 3. 다리를 2개씩만(금색)
+  // 3. 다리를 2개씩만(초록)
   const two = (i: number) => stagger(t, 7.8, 0.25, 0.35, i);
   const eqC = seg(t, 10.6, 11.0);
   // 4. 남은 다리(보라)
@@ -113,17 +116,17 @@ export default function M2ChickenRabbitLegs({ t }: AnimProps) {
       {/* 닭 */}
       {Array.from({ length: HENS }, (_, i) => {
         const g = two(i);
-        const color = g > 0 ? mix(C.inkSoft, C.gold, g) : mix(C.inkSoft, ORANGE, legPulse(i));
+        const color = g > 0 ? mix(C.inkSoft, GREEN, g) : mix(C.inkSoft, ORANGE, legPulse(i));
         return <Hen key={`h${i}`} cx={COL(i)} cy={HEN_Y} legColor={color} legWidth={2.5 + 1.5 * Math.max(legPulse(i), g)} glow={Math.min(1, headGlow(i) + rowGlowH)} />;
       })}
 
-      {/* 토끼: 바깥 두 다리는 2개씩 셀 때(금색), 안쪽 두 다리는 남은 다리(보라) */}
+      {/* 토끼: 바깥 두 다리는 2개씩 셀 때(초록), 안쪽 두 다리는 남은 다리(보라) */}
       {Array.from({ length: BUNNIES }, (_, i) => {
         const k = HENS + i;
         const g = two(k);
         const p = rest(i);
         const lp = legPulse(k);
-        const outer = g > 0 ? mix(C.inkSoft, C.gold, g) : mix(C.inkSoft, BLUE, lp);
+        const outer = g > 0 ? mix(C.inkSoft, GREEN, g) : mix(C.inkSoft, BLUE, lp);
         const inner = p > 0 ? mix(C.inkSoft, PURPLE, p) : mix(C.inkSoft, BLUE, lp);
         const wOuter = 2.5 + 1.5 * Math.max(lp, g);
         const wInner = 2.5 + 1.5 * Math.max(lp, p);
@@ -158,10 +161,10 @@ export default function M2ChickenRabbitLegs({ t }: AnimProps) {
         <MathLabel tex="2x + 4y = 28" x={EQ_END} y={EQ.b} size={22} anchor="end" />
       </Fade>
       <Fade show={eqC}>
-        <Label x={TAG_END} y={EQ.c} size={20} anchor="end" color={C.gold}>
+        <Label x={TAG_END} y={EQ.c} size={20} anchor="end" color={GREEN}>
           ①×2
         </Label>
-        <MathLabel tex="2x + 2y = 20" x={EQ_END} y={EQ.c} size={22} anchor="end" color={C.gold} />
+        <MathLabel tex="2x + 2y = 20" x={EQ_END} y={EQ.c} size={22} anchor="end" color={GREEN} />
       </Fade>
       <Fade show={sub}>
         <Label x={256} y={EQ.c} size={26} weight="bold">

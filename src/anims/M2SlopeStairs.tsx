@@ -33,7 +33,7 @@ const STEPS = [0, 1, 2];
 
 const PX = 336; // 판의 가운데
 const ROW = { eq: 40, xHead: 96, xVal: 127, yHead: 170, yVal: 201, frac: 254 };
-/** 큰 계단과 첫 계단의 비율 — 분자(y의 값의 증가량)는 초록, 분모(x의 값의 증가량)는 금색 */
+/** 큰 계단과 첫 계단의 비율 — 분자(y의 값의 증가량)는 초록, 분모(x의 값의 증가량)는 금색. 비율 = x의 계수는 보라(금색과 겹치지 않게) */
 const FRAC = "\\frac{\\textcolor{geometry}{6}}{\\textcolor{gold}{3}} = \\frac{\\textcolor{geometry}{2}}{\\textcolor{gold}{1}}";
 
 export default function M2SlopeStairs({ t }: AnimProps) {
@@ -95,7 +95,7 @@ export default function M2SlopeStairs({ t }: AnimProps) {
         <MathLabel tex="y = 2x + 1" x={PX} y={ROW.eq} size={30} color={C.function} />
       </Fade>
       <Fade show={coef}>
-        <MathLabel tex="y = \textcolor{gold}{2}x + 1" x={PX} y={ROW.eq} size={30} color={C.function} />
+        <MathLabel tex="y = \textcolor{algebra}{2}x + 1" x={PX} y={ROW.eq} size={30} color={C.function} />
       </Fade>
 
       <Fade show={seg(run0, 0.7, 1)}>
@@ -122,7 +122,7 @@ export default function M2SlopeStairs({ t }: AnimProps) {
         <MathLabel tex={`${FRAC} = 2`} x={PX} y={ROW.frac} size={30} />
       </Fade>
       <Fade show={frac * coef}>
-        <MathLabel tex={`${FRAC} = \\textcolor{gold}{2}`} x={PX} y={ROW.frac} size={30} />
+        <MathLabel tex={`${FRAC} = \\textcolor{algebra}{2}`} x={PX} y={ROW.frac} size={30} />
       </Fade>
     </g>
   );

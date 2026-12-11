@@ -411,7 +411,7 @@ const lesson: Lesson = {
 
   summary: {
     picture: { anim: "M2SolutionDotsLine" },
-    line: "일차방정식의 해를 모두 좌표평면에 찍으면 직선이에요. $y$에 대하여 풀면 일차함수의 그래프와 같아요.",
+    line: "일차방정식의 해를 모두 좌표평면에 찍으면 직선이에요. 식에 $x$, $y$가 다 있으면 일차함수의 그래프와 같아요.",
   },
 };
 

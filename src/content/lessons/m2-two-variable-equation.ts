@@ -446,7 +446,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "M2TwoVariableTrade" },
-    tex: "ax + by + c = 0",
+    tex: "\\begin{gathered} ax + by + c = 0 \\\\ (a \\ne 0,\\ b \\ne 0) \\end{gathered}",
     line: "해는 두 수의 짝(순서쌍)이고, 한 방정식에 해가 여러 쌍일 수 있어요.",
   },
 };
