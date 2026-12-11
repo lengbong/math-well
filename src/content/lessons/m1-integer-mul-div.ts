@@ -24,7 +24,7 @@ const lesson: Lesson = {
         prop: { item: "clock", label: "1분마다 $-2$ cm" },
         lines: [
           { who: "doyun", text: "물 높이가 1분에 2 cm씩 낮아져. 곧 1분마다 $-2$ cm야." },
-          { who: "minseo", text: "시간은 뒤를 +, 전을 −로 하자. 3분 뒤는 $(-2) \\times 3$, 곧 $-6$이야." },
+          { who: "minseo", text: "시간은 뒤를 +, 전을\u00a0−로 하자. 3분 뒤는 $(-2) \\times 3$, 곧 $-6$이야." },
         ],
       },
       {

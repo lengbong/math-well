@@ -21,7 +21,7 @@ export const meta: AnimMeta = {
     { at: T.start, caption: "물이 1분에 2 cm씩 빠져요. 1분 뒤 −2, 2분 뒤 −4, 3분 뒤 −6 cm예요." },
     { at: T.rewind, caption: "영상을 거꾸로 돌려요. 지금을 지나 1분 전, 2분 전, 3분 전으로 가요." },
     { at: T.before, caption: "3분 전 물은 지금보다 6 cm 높았어요. (−2) × (−3) = +6이에요." },
-    { at: T.pair, caption: "빠지는 것(−2)을 거꾸로(−3) 돌리면 높아져요. 음수 × 음수는 양수예요." },
+    { at: T.pair, caption: "1분 뒤와 1분 전처럼 짝을 지으면 크기는 같고 부호만 반대예요. 음수 × 음수는 양수예요." },
   ],
   still: T.end,
 };

@@ -17,9 +17,9 @@ export const meta: AnimMeta = {
   strand: "number",
   duration: T.end,
   chapters: [
-    { at: T.start, caption: "0분에 두 버스가 함께 떠났어요. 가 버스는 6분마다, 나 버스는 8분마다 떠나요." },
-    { at: T.run, caption: "시간이 흘러요. 가 버스는 6, 12, 18분에, 나 버스는 8, 16분에 떠나요." },
-    { at: T.meet, caption: "24분에 다시 함께 떠나요. 가 버스는 4번, 나 버스는 3번 떠났어요." },
+    { at: T.start, caption: "0분에 두 버스가 함께 떠났어요. 가\u00a0버스는 6분마다, 나\u00a0버스는 8분마다 떠나요." },
+    { at: T.run, caption: "시간이 흘러요. 가\u00a0버스는 6, 12, 18분에, 나\u00a0버스는 8, 16분에 떠나요." },
+    { at: T.meet, caption: "24분에 다시 함께 떠나요. 가\u00a0버스는 4번, 나\u00a0버스는 3번 떠났어요." },
     { at: T.again, caption: "48분에 또 함께 떠나요. $6 \\times 8 = 48$은 두 번째로 만나는 때예요." },
     { at: T.every, caption: "함께 떠나는 때는 24분마다 와요. 24, 48, …은 모두 24의 배수예요." },
   ],

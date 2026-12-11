@@ -464,14 +464,14 @@ const lesson: Lesson = {
       actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
       prop: { item: "box", label: "타일 13장" },
       lines: [
-        { who: "minseo", text: "13장은 2줄, 3줄, 5줄 다 남아. $1 \\times 13$ 한 가지뿐이야." },
+        { who: "minseo", text: "13장은 2줄부터 12줄까지 다\u00a0남아. $1 \\times 13$ 한 가지뿐이야." },
         { who: "junho", text: "많다고 모양이 많은 게 아니었네!" },
       ],
     },
     {
       scene: "workshop",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "약수가 1과 자기 자신뿐인 수, 그런 수를 **소수**라고 해요." }],
+      lines: [{ who: "pago", text: "약수가 1과 자기\u00a0자신뿐인\u00a0수를 **소수**라고 해요." }],
     },
   ],
   summary: {

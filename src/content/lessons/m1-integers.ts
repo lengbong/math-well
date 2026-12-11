@@ -463,7 +463,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "M1IntGaugesToLine" },
-    line: "0을 기준으로 반대 방향은 +, −로 나타내요. 분수로 나타낼 수 있는 수가 유리수예요.",
+    line: "0을 기준으로 반대 방향은 +, −로 나타내요. 분자와 분모가 정수인 분수로 쓸 수 있는 수가 유리수예요.",
   },
 };
 

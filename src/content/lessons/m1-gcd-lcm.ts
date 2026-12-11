@@ -24,7 +24,7 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
         prop: { item: "bus", count: 2, label: "가 버스 · 나 버스" },
         lines: [
-          { who: "doyun", text: "가 버스는 6분마다, 나 버스는 8분마다 떠나." },
+          { who: "doyun", text: "가\u00a0버스는 6분마다, 나\u00a0버스는 8분마다 떠나." },
           { who: "minseo", text: "방금 두 버스가 함께 떠났어." },
         ],
       },
@@ -454,7 +454,7 @@ const lesson: Lesson = {
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       prop: { item: "clock", label: "24분 뒤" },
       lines: [
-        { who: "minseo", text: "24분에 벌써 함께 떠나. 가 버스는 4번, 나 버스는 3번 떠난 뒤야." },
+        { who: "minseo", text: "24분에 벌써 함께 떠나. 6분씩\u00a04번, 8분씩\u00a03번이 다 24분이야." },
         { who: "junho", text: "48분은 두 번째로 만나는 때였구나!" },
       ],
     },

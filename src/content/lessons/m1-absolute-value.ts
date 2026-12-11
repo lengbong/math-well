@@ -23,7 +23,7 @@ const lesson: Lesson = {
         scene: "street",
         narration: "어느 겨울 아침",
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
-        prop: { item: "phone", label: "철원 $-5$ ℃, 서울 $-2$ ℃" },
+        prop: { item: "phone", label: "$-5$ ℃ · $-2$ ℃" },
         lines: [
           { who: "doyun", text: "오늘 아침 철원은 $-5$도래. 서울은 $-2$도고." },
           { who: "minseo", text: "철원이 서울보다 3도 더 춥네." },
