@@ -15,9 +15,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "넓어진 꽃밭",
-    md: `한 변이 $x$ m인 정사각형 꽃밭이 있어요. 가로를 2 m, 세로를 3 m 늘려서 새 꽃밭을 만들었어요. 새 꽃밭의 넓이는 $(x + 2)(x + 3)$ m²예요.
-
-이 넓이를 괄호 없는 식으로 쓸 수 있을까요? 아래 그림에서 늘린 길이를 바꿔 보면서, 꽃밭이 어떤 조각들로 나뉘는지 살펴보세요.`,
+    comic: [
+      {
+        scene: "park",
+        narration: "도윤이네 꽃밭",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }],
+        prop: { item: "ruler", label: "가로 +2 m, 세로 +3 m" },
+        lines: [{ who: "doyun", text: "한 변이 $x$ m인 정사각형 꽃밭을 가로 2 m, 세로 3 m 늘렸어." }],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "넓이는 앞끼리, 뒤끼리 곱해서 $x^2 + 6$이지!" },
+          { who: "minseo", text: "늘어난 곳이 모서리 한 칸뿐일까?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "오른쪽에도, 아래에도 꽃밭이 늘었는데…" },
+          { who: "pago", text: "새 꽃밭은 어떤 조각들로 나뉠까요?" },
+        ],
+      },
+    ],
+    md: "새 꽃밭의 넓이 $(x + 2)(x + 3)$ m²를 괄호 없는 식으로 나타내 봐요. 아래에서 늘린 길이를 바꿔 보며 꽃밭이 어떤 조각들로 나뉘는지 살펴보세요.",
     widget: { widget: "QuadTileRectangle", params: { p: 2, q: 3, minConst: 0, maxConst: 6 } },
   },
 
@@ -35,6 +58,11 @@ const lesson: Lesson = {
           widget: "QuadTileRectangle",
           params: { p: 2, q: 3, minConst: 0, maxConst: 6 },
           caption: "x 막대는 모두 몇 개인가요? 1 타일 수는 두 상수항과 어떤 관계인가요?",
+        },
+        {
+          type: "anim",
+          anim: "M3GardenExpand",
+          caption: "정사각형 꽃밭의 가로와 세로를 늘리면 어떤 조각이 생기는지 보세요.",
         },
         {
           type: "text",
@@ -56,6 +84,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "poly-times-poly.6",
           question: {
             kind: "numeric",
             prompt: "$(2x + 1)(x + 3)$을 전개했을 때 $x$의 계수는 무엇일까요?",
@@ -452,6 +481,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "$x^2 + 6$은 띠 두 개를 빼먹은 넓이였구나!" },
+        { who: "doyun", text: "오른쪽 띠 $2x$, 아래 띠 $3x$까지 네 조각이야." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      prop: { item: "paper", label: "$x^2 + 3x + 2x + 6$" },
+      lines: [
+        { who: "minseo", text: "네 조각을 모두 더하면 $x^2 + 5x + 6$이네." },
+        { who: "pago", text: "한쪽의 각 항을 다른 쪽의 각 항에 모두 곱해요. 곱은 네 개예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3GardenExpand" },
+    tex: "\\begin{gathered} (a + b)(c + d) \\\\ = ac + ad + bc + bd \\end{gathered}",
+    line: "한쪽의 각 항을 다른 쪽의 각 항에 모두 곱해요. 곱셈 공식은 모두 여기서 나와요.",
+  },
 };
 
 export default lesson;
