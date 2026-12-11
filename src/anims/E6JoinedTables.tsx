@@ -246,7 +246,7 @@ export default function E6JoinedTables({ t }: AnimProps) {
 
       {/* 마지막 장면: 식 */}
       <Fade show={law}>
-        <MathLabel x={240} y={30} size={24} tex="\text{○} \; = \textcolor{function}{\text{□} \; \times 2} + \textcolor{gold}{2}" />
+        <MathLabel x={240} y={30} size={24} tex="\text{○} = \textcolor{function}{\text{□} \times 2} + \textcolor{gold}{2}" />
       </Fade>
       <Fade show={nine}>
         <MathLabel x={240} y={62} size={24} tex="\textcolor{function}{9 \times 2} + \textcolor{gold}{2} = 20" />
