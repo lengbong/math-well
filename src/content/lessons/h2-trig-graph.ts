@@ -19,9 +19,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "관람차 높이를 기록하면",
-    md: `관람차를 타고 한 바퀴 도는 동안, 칸이 **축보다 얼마나 높은지**를 조금씩 돌 때마다 공책에 적었어요. 가로에 돈 각, 세로에 높이를 찍으면 어떤 그림이 될까요?
-
-아래에서 관람차를 돌려 보세요. 왼쪽 칸의 파란 높이가 오른쪽 그래프로 그대로 옮겨 적혀요.`,
+    comic: [
+      {
+        scene: "park",
+        narration: "관람차를 한 바퀴 타며",
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "harin", mood: "happy" }],
+        prop: { item: "paper", label: "돈 각 · 높이" },
+        lines: [
+          { who: "minseo", text: "칸이 축보다 얼마나 높은지, 조금 돌 때마다 적었어." },
+          { who: "harin", text: "가로엔 돈 각, 세로엔 높이를 찍어 보자!" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "올라갔다 내려가니까 뾰족한 삼각형 모양이겠지." },
+          { who: "doyun", text: "꼭대기에선 높이가 거의 안 변하던데?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "직접 돌리며 찍어 보면, 어떤 모양이 될까요?" }],
+      },
+    ],
+    md: "아래에서 관람차를 돌려 보세요. 왼쪽 칸의 파란 높이가 오른쪽 그래프로 그대로 옮겨 적혀요.",
     widget: { widget: "H2TrigWaveGraph", params: { mode: "trace", fn: "sin", deg: 0 } },
   },
 
@@ -418,6 +441,22 @@ $b$를 바꿔도 초록 점선(최댓값·최솟값)은 그대로예요. $b$는 
         hints: ["$\\cos x < -\\frac{1}{2}$로 바꿔요.", "코사인 곡선이 가로선 $y = -\\frac{1}{2}$보다 아래인 곳을 찾아요. 만나는 점은 $\\frac{2}{3}\\pi$, $\\frac{4}{3}\\pi$예요."],
         explain: "$\\cos x < -\\frac{1}{2}$이에요. 코사인 곡선은 $\\frac{2}{3}\\pi$와 $\\frac{4}{3}\\pi$에서 $-\\frac{1}{2}$을 지나고, 그 사이($x = \\pi$ 근처, 칸이 왼쪽 끝 가까이)에서 선보다 아래예요.",
       },
+    },
+  ],
+
+  outro: [
+    {
+      scene: "night",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "뾰족한 삼각형이 아니라 부드러운 파도, **사인 곡선**이야." },
+        { who: "junho", text: "한 바퀴 $2\\pi$마다 같은 모양이 되풀이되네!" },
+      ],
+    },
+    {
+      scene: "night",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "높이는 $-1$과 $1$ 사이를 오가고, 주기는 $2\\pi$예요." }],
     },
   ],
 };

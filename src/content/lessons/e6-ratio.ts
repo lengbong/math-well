@@ -15,12 +15,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "똑같은 맛, 더 많이 만들기",
-    md: `지난 토요일, 민서는 레몬 원액 **2컵**에 물 **3컵**을 섞어 레모네이드를 만들었어요. 맛이 딱 좋았죠.
-
-오늘은 친구들이 더 와서 물을 **6컵** 쓰기로 했어요. 원액은 몇 컵 넣어야 지난번과 맛이 같을까요?
-"물을 3컵 더 넣었으니 원액도 3컵 더 넣으면 되겠지?" 정말 그럴까요?
-
-아래 잔은 원액 5컵, 물 6컵이에요. 오른쪽 견본 잔과 맛이 같은지 보고, 직접 바꿔 보며 먼저 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "kitchen",
+        narration: "지난 토요일, 레모네이드 만들기",
+        actors: [{ who: "minseo", mood: "happy" }],
+        prop: { item: "cup", count: 5, label: "원액 2 · 물 3" },
+        lines: [{ who: "minseo", text: "원액 2컵에 물 3컵, 딱 좋은 맛이야!" }],
+      },
+      {
+        scene: "kitchen",
+        narration: "오늘은 친구들이 더 왔어요",
+        actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "doyun", mood: "happy" }],
+        prop: { item: "cup", count: 6, label: "물 6컵" },
+        lines: [{ who: "harin", text: "우리도 마실래! 물은 6컵 쓰자." }],
+      },
+      {
+        scene: "kitchen",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "물을 3컵 더 넣었으니 원액도 3컵 더!" },
+          { who: "pago", text: "정말 그럴까요?" },
+        ],
+      },
+    ],
+    md: "아래 잔은 준호 말대로 원액 5컵, 물 6컵이에요. 오른쪽 견본 잔과 맛이 같은지 보고, 컵 수를 직접 바꿔 보며 먼저 짐작해 보세요.",
     widget: { widget: "RatioMixer", params: { a: 5, b: 6, compare: { a: 2, b: 3 }, show: [] } },
   },
 
@@ -472,6 +491,23 @@ const lesson: Lesson = {
         explain:
           "(가)의 비율은 $\\frac{3}{5} = 0.6$, (나)의 비율은 $\\frac{5}{8} = 0.625$예요. 물 1컵마다 들어 있는 원액이 (나) 쪽이 조금 더 많으니 (나)가 더 진해요. 양이 달라도 비율로 바꾸면 견줄 수 있어요.",
       },
+    },
+  ],
+
+  outro: [
+    {
+      scene: "kitchen",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "cup", count: 10, label: "원액 4 · 물 6" },
+      lines: [
+        { who: "minseo", text: "물이 3컵에서 6컵, **2배**가 됐으니 원액도 2배인 4컵!" },
+        { who: "junho", text: "3컵 더가 아니었구나!" },
+      ],
+    },
+    {
+      scene: "kitchen",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "맛을 정하는 건 '얼마나 더'가 아니라 **몇 배**인지예요." }],
     },
   ],
 };

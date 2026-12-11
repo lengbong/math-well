@@ -13,9 +13,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "목수의 3-4-5",
-    md: `집을 짓는 목수는 벽 모서리가 정확히 직각인지 확인할 때 줄자 하나만 써요. 모서리에서 한쪽으로 3 m, 다른 쪽으로 4 m 되는 곳에 표시하고 두 표시 사이를 재요. **딱 5 m**이면 직각이에요.
-
-3, 4, 5 사이에는 어떤 비밀이 있을까요? 아래 직각삼각형의 세 변 위에 정사각형을 그려 두었어요. 점 A와 B를 끌어 삼각형의 모양을 바꾸면서 세 정사각형의 넓이를 살펴보세요.`,
+    comic: [
+      {
+        scene: "workshop",
+        actors: [{ who: "doyun", mood: "surprised" }, { who: "worker", name: "목수", mood: "happy", pose: "point" }],
+        lines: [
+          { who: "worker", text: "벽 모서리가 직각인지는 줄자 하나로 알 수 있어요." },
+          { who: "doyun", text: "각도기도 없이요?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "worker", name: "목수" }],
+        prop: { item: "ruler", label: "3 m · 4 m · 5 m" },
+        lines: [
+          { who: "worker", text: "한쪽 3 m, 다른 쪽 4 m에 표시하고 둘 사이가 딱 5 m면 직각이에요." },
+          { who: "junho", text: "1씩 커지면 되는구나! 4, 5, 6도 되겠네." },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "왜 하필 3, 4, 5일 때 직각이 될까?" },
+          { who: "pago", text: "세 변 위에 정사각형을 그려 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: "아래 직각삼각형의 세 변 위에 정사각형을 그려 두었어요. 점 A와 B를 끌어 직각을 낀 두 변을 3과 4로 만들고, 세 정사각형의 넓이를 견주어 보세요.",
     widget: { widget: "PythagorasSquares", params: { mode: "squares", a: 3, b: 2, lock: ["enclose"] } },
   },
 
@@ -400,6 +425,23 @@ const lesson: Lesson = {
         hints: ["마름모의 두 대각선은 서로를 수직이등분해요.", "직각을 낀 두 변이 5 cm, 12 cm인 직각삼각형이 네 개 생겨요."],
         explain: "마름모의 두 대각선은 서로를 수직이등분하므로 직각을 낀 두 변이 5 cm, 12 cm인 직각삼각형이 네 개 생기고, 그 빗변이 마름모의 한 변이에요. $5^2 + 12^2 = 169 = 13^2$이므로 한 변은 13 cm, 둘레는 $4 \\times 13 = 52\\text{ (cm)}$예요.",
       },
+    },
+  ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "$9 + 16 = 25$" },
+      lines: [
+        { who: "harin", text: "$3^2 + 4^2 = 5^2$이라서 직각이 되는 거였어!" },
+        { who: "junho", text: "4, 5, 6은 $4^2 + 5^2 \\neq 6^2$이라 안 되네." },
+      ],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "worker", name: "목수", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "세 변이 $a^2 + b^2 = c^2$을 만족하면 직각삼각형이에요." }],
     },
   ],
 };
