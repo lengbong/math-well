@@ -15,9 +15,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "호숫가를 지나는 도로",
-    md: `둥근 호수 옆으로 곧은 도로를 내려고 해요. 도로가 호수를 가로지르면 다리가 필요하고, 호숫가를 **스치듯** 지나면 전망대를 세우기 딱 좋아요.
-
-아래 그림에서 원이 호수, 직선이 도로예요. 슬라이더로 도로를 옮기고 기울여 보세요. 도로와 호숫가가 만나는 점이 **2개 → 1개 → 0개**로 바뀌는 순간, 파란 틈 $d$와 초록 반지름 $r$은 어떤 사이인가요?`,
+    comic: [
+      {
+        scene: "park",
+        narration: "호수 공원 설계도 앞에서",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        prop: { item: "map", label: "호수와 도로" },
+        lines: [
+          { who: "doyun", text: "둥근 호수 옆으로 곧은 도로를 새로 낸대." },
+          { who: "minseo", text: "호수를 가로지르면 다리를, 스치면 전망대를 짓는대." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "paper", label: "위로 5칸, 반지름 3칸" },
+        lines: [
+          { who: "junho", text: "도로는 중심에서 위로 5칸, 반지름은 3칸이니까 2칸이나 떨어졌어!" },
+          { who: "harin", text: "도로가 비스듬한데, 위로 잰 길이가 정말 떨어진 거리야?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "도로를 옮기면 만나는 점이 2개, 1개, 0개로 바뀌겠네." },
+          { who: "pago", text: "개수가 바뀌는 순간, 무엇과 무엇을 비교하면 될까요?" },
+        ],
+      },
+    ],
+    md: `아래 그림에서 원이 호수, 직선이 도로예요. 슬라이더로 도로를 옮기고 기울이며, 만나는 점이 **2개 → 1개 → 0개**로 바뀌는 순간 파란 틈 $d$와 초록 반지름 $r$을 비교해 보세요.`,
     widget: { widget: "CircleMeetGap", params: { mode: "slide", rr: 9, m: 1, k: 5 } },
   },
 
@@ -110,6 +137,11 @@ const lesson: Lesson = {
         { type: "math", tex: "x^2 + (x + 3)^2 = 9" },
         { type: "math", tex: "2x^2 + 6x = 0" },
         {
+          type: "anim",
+          anim: "H1CircleLineValue",
+          caption: "직선 위의 점 Q를 원의 식에 넣은 값을 아래에 찍었어요. 값이 0인 곳과 가장 낮은 곳이 위 그림의 어디인지 보세요.",
+        },
+        {
           type: "text",
           md: `$2x(x + 3) = 0$이니 $x = 0$ 또는 $x = -3$이고, 교점은 $(0, 3)$, $(-3, 0)$이에요. 이 이차방정식의 **실근이 곧 교점의 $x$좌표**예요. 아래 포물선이 $x$축과 만나는 분홍 점이 위 그림의 교점과 같은 세로줄에 있는 까닭이에요.
 
@@ -117,6 +149,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "substitute.5",
           question: {
             kind: "numeric",
             prompt: "원 $x^2 + y^2 = 2$와 직선 $y = x + k$가 접할 때, 양수 $k$의 값은 얼마일까요?",
@@ -421,6 +454,30 @@ T를 지나고 기울기가 $-\\dfrac{x_1}{y_1}$인 직선을 정리하면, 놀�
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      prop: { item: "map", label: "호수와 도로" },
+      lines: [
+        { who: "junho", text: "위로 잰 5칸이 아니라 수직으로 잰 틈이 진짜 거리였구나!" },
+        { who: "harin", text: "그 틈 $d$가 반지름 $r$보다 짧으면 다리, 같으면 전망대 자리야." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "minseo", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "도로의 식을 호수의 식에 넣고 판별식을 봐도 같은 답이야!" },
+        { who: "pago", text: "넣은 값의 꼭짓점 높이가 $d^2 - r^2$이라서 그래요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1CircleLineValue" },
+    line: "중심과 직선 사이의 거리가 반지름보다 짧으면 두 점, 같으면 한 점, 길면 만나지 않아요.",
+  },
 };
 
 export default lesson;
