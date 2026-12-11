@@ -229,9 +229,16 @@ async function main() {
       await document.fonts.ready;
       const out: string[] = [];
       if (document.documentElement.scrollWidth > w + 1) out.push(`가로 넘침 ${document.documentElement.scrollWidth}px > ${w}px`);
+      // 조상이 잘라 내는(overflow가 visible이 아닌) 요소와 수식·그림 속 조각은 넘쳐도 보이지 않으니 빼고 본다
+      // (이 함수는 브라우저에서 돈다 — 안에 이름 붙은 함수를 만들지 않는다: 번들러가 붙이는 __name이 브라우저에 없다)
       for (const el of Array.from(document.querySelectorAll("section *"))) {
+        if (el.closest(".katex") || el.closest("svg")) continue;
         const r = el.getBoundingClientRect();
-        if (r.right > w + 1 && getComputedStyle(el).overflow === "visible") {
+        if (r.right <= w + 1 || getComputedStyle(el).overflow !== "visible") continue;
+        let clipped = false;
+        for (let a = el.parentElement; a && a !== document.body; a = a.parentElement)
+          if (getComputedStyle(a).overflow !== "visible") clipped = true;
+        if (!clipped) {
           out.push(`화면 밖으로 나감: <${el.tagName.toLowerCase()}> ${(el.textContent ?? "").trim().slice(0, 30)}`);
           break;
         }
