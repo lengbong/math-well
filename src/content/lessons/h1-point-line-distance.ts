@@ -442,7 +442,7 @@ $3x + 4y + 8 = 0$ 위의 점 $(0, -2)$에서 $3x + 4y - 12 = 0$까지: $\\frac{|
       scene: "outdoors",
       actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "캠핑장을 강의 식에 넣은 값 ÷ 띠 한 칸의 값이 거리구나!" },
+        { who: "harin", text: "캠핑장을 강의 식에 넣은 값의 크기 ÷ 띠 한 칸의 값이 거리구나!" },
         { who: "pago", text: "띠를 한 칸 건널 때마다 값이 똑같이 커지니까요." },
       ],
     },
@@ -450,7 +450,7 @@ $3x + 4y + 8 = 0$ 위의 점 $(0, -2)$에서 $3x + 4y - 12 = 0$까지: $\\frac{|
   summary: {
     picture: { anim: "H1LineDistanceBands" },
     tex: "d = \\frac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}}",
-    line: "점과 직선 사이의 거리는 수선의 길이, 곧 점을 식에 넣은 값 ÷ 띠 한 칸의 값이에요.",
+    line: "점과 직선 사이의 거리는 수선의 길이, 곧 점을 식에 넣은 값의 크기 ÷ 띠 한 칸의 값이에요.",
   },
 };
 

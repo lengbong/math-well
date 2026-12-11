@@ -79,6 +79,9 @@ export default function H1LineDistanceBands({ t }: AnimProps) {
   // 5. 띠 한 칸마다 값 5
   const panel = seg(t, 18.1, 18.6);
 
+  // P가 떠나면 출발점 이름표는 좌표만 남기고, P라는 이름은 도착한 점이 가져가요
+  const leave = seg(t, 3.55, 3.8);
+
   const done = (p: number) => (p >= 0.999 ? 1 : 0);
   const value = 3 * rs.reduce((n, p) => n + done(p), 0) + 4 * us.reduce((n, p) => n + done(p), 0);
   const px = 4 + rs.reduce((n, p) => n + p, 0);
@@ -149,12 +152,19 @@ export default function H1LineDistanceBands({ t }: AnimProps) {
       {/* 점 P */}
       <Dot at={P0} r={4} color={C.paper} />
       <Dot at={P} r={6} color={C.ink} />
-      <Label x={P0[0] - 10} y={P0[1] + 16} size={18} anchor="end" weight="bold" halo>
-        P(4, 0)
-      </Label>
+      <Fade show={1 - leave}>
+        <Label x={P0[0] - 10} y={P0[1] + 16} size={18} anchor="end" weight="bold" halo>
+          P(4, 0)
+        </Label>
+      </Fade>
+      <Fade show={leave}>
+        <Label x={P0[0] - 10} y={P0[1] + 16} size={18} anchor="end" weight="bold" halo>
+          (4, 0)
+        </Label>
+      </Fade>
       <Fade show={arrived}>
         <Label x={P1[0] + 10} y={P1[1] - 12} size={18} anchor="start" weight="bold" halo>
-          (7, 4)
+          P(7, 4)
         </Label>
       </Fade>
 

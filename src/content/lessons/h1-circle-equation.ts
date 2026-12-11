@@ -480,7 +480,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H1CircleStakeStairs" },
     tex: "(x - a)^2 + (y - b)^2 = r^2",
-    line: "원 위의 점은 말뚝에서 그린 계단의 가로² + 세로²이 늘 줄²과 같아요.",
+    line: "원 위의 점은 말뚝에서 그린 계단의 가로²\u00a0+\u00a0세로²이 늘 줄²과 같아요.",
   },
 };
 

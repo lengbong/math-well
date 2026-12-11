@@ -18,8 +18,8 @@ export const meta: AnimMeta = {
   chapters: [
     { at: T.beads, caption: "A$(-2, 1)$에서 B$(4, 4)$까지 줄을 똑같은 3칸으로 나눠요. A 쪽 2칸 끝이 P예요." },
     { at: T.stairs, caption: "칸마다 작은 계단을 그려요. 세 계단 모두 가로 $2$, 세로 $1$로 똑같아요." },
-    { at: T.xShadow, caption: "가로 조각을 $x$축으로 내려요. $-2$부터 $4$까지가 똑같은 3칸으로 나뉘어요." },
-    { at: T.yShadow, caption: "세로 조각을 $y$축으로 옮겨요. $1$부터 $4$까지도 똑같은 3칸이에요." },
+    { at: T.xShadow, caption: "가로 조각을 $x$축으로 내려요. $-2$부터 $4$까지가 $2$씩 똑같은 세 조각이 돼요." },
+    { at: T.yShadow, caption: "세로 조각을 $y$축으로 옮겨요. $1$부터 $4$까지도 $1$씩 똑같은 세 조각이에요." },
     { at: T.read, caption: "그림자도 $2 : 1$로 나뉘어요. 좌표를 하나씩 구하면 P$(2, 3)$이에요." },
   ],
   still: T.end,

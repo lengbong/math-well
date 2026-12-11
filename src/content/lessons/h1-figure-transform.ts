@@ -45,7 +45,7 @@ const lesson: Lesson = {
         ],
       },
     ],
-    md: `아래에서 이동을 하나씩 골라 보세요. 특히 $y = x$ 대칭을 고르면 P$(2, 1)$이 어디로 가는지, 주황 $x$좌표와 보라 $y$좌표를 지켜보세요.`,
+    md: `아래에서 이동을 하나씩 골라 보세요. 특히 $y = x$에 대한 대칭을 고르면 P$(2, 1)$이 어디로 가는지, 주황 $x$좌표와 보라 $y$좌표를 지켜보세요.`,
     widget: { widget: "FigureMoveMirror", params: { mode: "point", P: [2, 1], move: "yx" } },
   },
 

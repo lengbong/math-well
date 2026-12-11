@@ -21,7 +21,7 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
         lines: [
           { who: "doyun", text: "에스컬레이터는 처음부터 끝까지 같은 기울기로 올라가." },
-          { who: "minseo", text: "그럼 타는 곳이랑 기울기만 알면 길 전체가 정해지겠네." },
+          { who: "minseo", text: "그럼 타는 곳이랑 기울기만 알면 길\u00a0전체가 정해지겠네." },
         ],
       },
       {
@@ -421,7 +421,7 @@ const lesson: Lesson = {
       actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
       prop: { item: "paper", label: "세로 ÷ 가로 = 기울기" },
       lines: [
-        { who: "harin", text: "계단이 커져도 세로 ÷ 가로는 늘 같은 기울기야!" },
+        { who: "harin", text: "계단이 커져도 세로\u00a0÷\u00a0가로는 늘 같은 기울기야!" },
         { who: "junho", text: "높이만 보고 가팔라진다고 했구나." },
       ],
     },
@@ -430,14 +430,14 @@ const lesson: Lesson = {
       actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
       lines: [
         { who: "minseo", text: "세로 = 기울기 × 가로라는 거구나!" },
-        { who: "pago", text: "$y - y_1 = m(x - x_1)$, 그 관계를 그대로 쓴 식이에요." },
+        { who: "pago", text: "$y - y_1 = m(x - x_1)$, 그\u00a0관계를 그대로 쓴 식이에요." },
       ],
     },
   ],
   summary: {
     picture: { anim: "H1LinePointSlope" },
     tex: "y - y_1 = m(x - x_1)",
-    line: "직선 위의 점까지 그린 계단은 늘 세로 = 기울기 × 가로예요.",
+    line: "직선 위의 점까지 그린 계단은 늘 세로\u00a0=\u00a0기울기\u00a0×\u00a0가로예요.",
   },
 };
 

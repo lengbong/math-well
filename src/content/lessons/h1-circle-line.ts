@@ -31,7 +31,7 @@ const lesson: Lesson = {
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
         prop: { item: "paper", label: "위로 5칸, 반지름 3칸" },
         lines: [
-          { who: "junho", text: "도로는 중심에서 위로 5칸, 반지름은 3칸이니까 2칸이나 떨어졌어!" },
+          { who: "junho", text: "도로는 중심에서 위로\u00a05칸, 반지름은 3칸이니까 2칸이나 떨어졌어!" },
           { who: "harin", text: "도로가 비스듬한데, 위로 잰 길이가 정말 떨어진 거리야?" },
         ],
       },
@@ -461,7 +461,7 @@ T를 지나고 기울기가 $-\\dfrac{x_1}{y_1}$인 직선을 정리하면, 놀�
       actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       prop: { item: "map", label: "호수와 도로" },
       lines: [
-        { who: "junho", text: "위로 잰 5칸이 아니라 수직으로 잰 틈이 진짜 거리였구나!" },
+        { who: "junho", text: "위로 잰 5칸이 아니라 도로에 수직으로 잰 틈이 진짜 거리였구나!" },
         { who: "harin", text: "그 틈 $d$가 반지름 $r$보다 짧으면 다리, 같으면 전망대 자리야." },
       ],
     },

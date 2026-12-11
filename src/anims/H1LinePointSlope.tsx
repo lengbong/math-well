@@ -20,7 +20,7 @@ export const meta: AnimMeta = {
     { at: T.grow, caption: "Q를 직선을 따라 더 보내면 계단이 커져요. 작은 계단 2개라서 가로 $2$, 세로 $4$예요." },
     { at: T.off, caption: "직선 밖의 점 R$(4, 3)$은 가로 $2$, 세로 $2$예요. 세로가 가로의 2배가 아니에요." },
     { at: T.name, caption: "Q를 $(x, y)$라 하면 가로는 $x - 2$, 세로는 $y - 1$이에요." },
-    { at: T.rule, caption: "직선 위의 점만 '세로 $= 2 \\times$ 가로'를 만족해요. 그래서 이 식이 곧 직선이에요." },
+    { at: T.rule, caption: "직선 위의 점만 '세로 = 2 × 가로'를 만족해요. 그래서 이 식이 곧 직선이에요." },
   ],
   still: T.end,
 };
