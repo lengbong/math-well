@@ -2,6 +2,7 @@
  * 층별로 나타낸 모양(초6). 위젯: StackBlockBuilder(층마다 색, 층 골라 보기, 층별 모양·수 쓰기).
  * 한 가지 그림을 끝까지 쓴다: 층별 모양 = 건물의 층별 안내도(층마다 잘라 위에서 본 그림).
  * 색: 1층 주황, 2층 파랑, 3층 초록(위젯의 colorByLayer와 같다).
+ * 층마다 떼어 위에서 내려다보면 층별 모양이 되고, 밖에서 안 보이던 쌓기나무도 칸으로 나온다는 것은 E6LayerSlices(도입과 같은 모양: 보이는 것 9개, 모두 11개).
  */
 import type { Lesson } from "@/content/types";
 import type { StackBlockState } from "@/widgets/StackBlockBuilder";
@@ -19,9 +20,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "백화점 층별 안내도",
-    md: `백화점 입구에는 **층별 안내도**가 있어요. 1층은 화장품, 2층은 옷, 3층은 식당… 건물을 층마다 잘라 위에서 본 그림이라서, 밖에서는 안 보이는 안쪽까지 한눈에 알 수 있어요.
-
-쌓기나무 모양도 이렇게 층마다 잘라서 나타낼 수 있어요. 아래에서 층을 하나씩 골라 보세요. 숨어 있던 쌓기나무가 보이나요?`,
+    comic: [
+      {
+        scene: "street",
+        narration: "백화점 입구에서",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "map", label: "층별 안내도" },
+        lines: [
+          { who: "doyun", text: "층별 안내도는 층마다 위에서 본 그림이야. 안쪽 가게까지 다 보여!" },
+          { who: "harin", text: "건물 안은 밖에서 안 보이니까 층마다 그렸구나." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { anim: "E6LayerSlices", t: 0, params: { closeup: true } },
+        lines: [
+          { who: "junho", text: "이 쌓기나무는 보이는\u00a0것만 세면 돼. 9개야!" },
+          { who: "minseo", text: "가운데 탑 밑은 안\u00a0보이잖아. 거기에도 있을걸?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "백화점 안내도처럼 층마다 잘라 보면 어떨까?" },
+          { who: "pago", text: "층마다 잘라 위에서 보면, 쌓기나무는 모두 몇\u00a0개일까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 1층, 2층, 3층을 하나씩 골라 보세요. 숨어 있던 쌓기나무가 보이나요?",
     widget: {
       widget: "StackBlockBuilder",
       params: {
@@ -75,6 +103,11 @@ const lesson: Lesson = {
             hints: ["층별 모양에서 칠해진 칸 하나가 쌓기나무 하나예요.", "주황(1층), 파랑(2층), 초록(3층) 칸 수를 더해요."],
             explain: "1층(주황) 7개, 2층(파랑) 3개, 3층(초록) 1개이니 $7 + 3 + 1 = 11$(개)예요. 층별 모양은 칸을 세기만 하면 되니 숨은 쌓기나무를 놓치지 않아요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "E6LayerSlices",
+          caption: "층마다 떼어 옆으로 옮긴 다음 위에서 내려다봐요. 밖에서 안 보이던 쌓기나무 2개도 1층 모양의 칸이 돼요.",
         },
         {
           type: "callout",
@@ -374,6 +407,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "층마다 세어 보니 ${7+3+1}$, 모두 11개였어!" },
+        { who: "minseo", text: "탑 밑에 숨은 2개도 1층\u00a0모양에 칸으로 나왔어." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "백화점 안내도처럼 안쪽까지 다 보이네." },
+        { who: "pago", text: "층별 모양의 칸을 모두 더하면 쌓기나무의 수예요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6LayerSlices" },
+    line: "층별 모양은 층마다 위에서 본 모양이에요. 칸을 모두 더하면 숨은 것까지 센 쌓기나무의 수예요.",
+  },
 };
 
 export default lesson;

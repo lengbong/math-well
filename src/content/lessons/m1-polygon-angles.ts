@@ -14,9 +14,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "거북이 로봇의 오각형",
-    md: `코딩 시간에 거북이 로봇에게 "앞으로 가기, 왼쪽으로 몇 도 돌기"를 다섯 번 시켜서 오각형을 그리려고 해요. 매번 몇 도씩 돌게 하면 될까요? 정오각형의 한 내각이 108°이니 108°씩 돌면 될까요?
-
-아래에서 ▶를 눌러 거북이가 오각형 둘레를 걷는 모습을 보세요. 꼭짓점마다 돈 각을 모두 모으면 얼마일까요? 꼭짓점을 끌어 모양을 바꿔 다시 걸어 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "코딩 시간",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "doyun", mood: "neutral", pose: "point" }],
+        lines: [
+          { who: "minseo", text: "거북이 로봇이 '앞으로 가기, 왼쪽으로 돌기'를 다섯\u00a0번 해서 정오각형을 그리게 해야 해." },
+          { who: "doyun", text: "꼭짓점마다 몇\u00a0도씩 돌라고 입력하면 될까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "정오각형의 한 내각이 $108^\\circ$니까 $108^\\circ$씩 돌면 되지!" },
+          { who: "harin", text: "거북이가 트는 각이 왜 내각이랑 같아?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "$108^\\circ$씩 다섯\u00a0번 돌면 모두 몇\u00a0도를 돌까요? 그때 거북이는 처음 방향을 보고 있을까요?" }],
+      },
+    ],
+    md: "아래에서 ▶를 눌러 거북이가 꼭짓점마다 실제로 몇 도씩 도는지 보세요. 꼭짓점을 끌어 모양을 바꿔도, 돈 각을 모두 모으면 얼마인가요?",
     widget: { widget: "PolygonAngleWalk", params: { mode: "exterior", n: 5, lock: ["n"] } },
   },
 
@@ -177,6 +199,11 @@ const lesson: Lesson = {
             hints: ["거북이가 한 바퀴 돌아 제자리로 오면 몸이 몇 도 돌았나요?"],
             explain: "어떤 다각형이든 둘레를 한 바퀴 돌면 몸이 꼭 한 바퀴(360°) 돌아요. 그래서 외각의 크기의 합은 변의 수와 상관없이 늘 360°예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M1TurtleTurns",
+          caption: "도입의 거북이가 $108^\\circ$씩 돌 때와 $72^\\circ$씩 돌 때를 견줘 보세요. 꼭짓점마다 돈 각을 모두 모으면 몇 도인가요?",
         },
         {
           type: "callout",
@@ -458,6 +485,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "거북이가 트는 각은 내각이 아니라 외각이었네! $72^\\circ$씩 다섯\u00a0번이면 딱 한\u00a0바퀴야." },
+        { who: "minseo", text: "$108^\\circ$씩 돌면 모두 $540^\\circ$라서 제자리로 못 돌아와." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "꼭짓점이 몇\u00a0개든 튼 각을 다 모으면 한\u00a0바퀴겠네?" },
+        { who: "pago", text: "맞아요. 다각형의 외각의 합은 언제나 $360^\\circ$예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1TurtleTurns" },
+    tex: "\\begin{gathered} (\\text{내각의 합}) = 180° \\times (n - 2) \\\\ (\\text{외각의 합}) = 360° \\end{gathered}",
+    line: "$n$각형은 삼각형 $(n - 2)$개로 나뉘어요. 꼭짓점마다 튼 외각을 모으면 꼭 한 바퀴예요.",
+  },
 };
 
 export default lesson;

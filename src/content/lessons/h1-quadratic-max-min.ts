@@ -19,9 +19,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "울타리 12 m로 가장 넓은 밭은?",
-    md: `길이가 12 m인 울타리로 직사각형 밭을 둘러싸려고 해요. 가로를 길게 하면 세로가 짧아지고, 세로를 길게 하면 가로가 짧아져요.
-
-가로가 몇 m일 때 밭이 가장 넓을까요? 슬라이더를 움직여 초록 타일의 수를 세어 보고, 아래 그래프에 찍히는 점이 어떤 모양으로 늘어서는지 보세요.`,
+    comic: [
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "ruler", label: "울타리 12 m" },
+        lines: [
+          { who: "doyun", text: "할머니 텃밭에 울타리 12 m로 직사각형을 두를 거야." },
+          { who: "minseo", text: "가로를 늘리면 세로가 줄어들겠네." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "둘레가 12 m로 같으니까 넓이도 다 똑같지!" },
+          { who: "harin", text: "가로세로 $1 \\times 5$랑 $2 \\times 4$도 넓이가 같아?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "minseo", mood: "surprised" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "5 m²랑 8 m²야. 둘레가 같아도 넓이가 달라!" },
+          { who: "pago", text: "그럼 가로를 몇 m로 하면 가장 넓을까요?" },
+        ],
+      },
+    ],
+    md: "슬라이더로 가로를 바꾸며 초록 타일의 수를 세어 보고, 아래 그래프에 찍히는 점이 어떤 모양으로 늘어서는지 보세요.",
     widget: { widget: "FenceRectAreaGrower", params: { L: 12, wall: false, x: 1 } },
   },
 
@@ -76,8 +101,13 @@ const lesson: Lesson = {
           caption: "창문 안의 세로 막대(후보)는 몇 개인가요? 가장 긴 막대와 가장 짧은 막대는 어디에 있나요?",
         },
         {
+          type: "anim",
+          anim: "H1WindowCandidates",
+          caption: "점이 창문 안을 걸어요. 가장 높은 곳과 낮은 곳이 왜 세 후보 중에 있는지 보세요.",
+        },
+        {
           type: "text",
-          md: "세로 막대는 많아야 세 개예요. 창문의 **왼쪽 끝**, **오른쪽 끝**, 그리고 창문 안에 들어온 **꼭짓점**. 포물선은 꼭짓점의 한쪽에서는 계속 올라가거나 계속 내려가기만 하니, 가장 높은 곳과 가장 낮은 곳은 이 세 후보 중에 있어요.",
+          md: "후보(세로 막대)는 많아야 세 개예요. 창문의 **왼쪽 끝**, **오른쪽 끝**, 그리고 창문 안에 들어온 **꼭짓점**. 포물선은 꼭짓점의 한쪽에서는 계속 올라가거나 계속 내려가기만 하니, 가장 높은 곳과 가장 낮은 곳은 이 세 후보 중에 있어요.",
         },
         {
           type: "callout",
@@ -86,6 +116,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "vertex-inside.4",
           question: {
             kind: "numeric",
             prompt: "$-2 \\le x \\le 2$에서 이차함수 $y = (x - 1)^2 - 2$의 최댓값은 얼마일까요?",
@@ -394,6 +425,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "$-(x - 3)^{2} + 9$" },
+      lines: [
+        { who: "minseo", text: "넓이 $x(6 - x)$를 완전제곱식으로 고치면 꼭짓점이 $x = 3$이야." },
+        { who: "junho", text: "그럼 3 m × 3 m, 정사각형일 때 9 m²로 제일 넓구나!" },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "할머니께 3 m × 3 m로 만들자고 해야겠다." },
+        { who: "pago", text: "범위 $0 < x < 6$ 안에 꼭짓점이 있으니 가장 넓어요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H1WindowCandidates" },
+    line: "범위가 정해지면 양 끝과 범위 안의 꼭짓점, 세 후보의 값만 비교하면 돼요.",
+  },
 };
 
 export default lesson;
