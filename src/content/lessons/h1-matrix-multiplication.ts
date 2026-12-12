@@ -24,9 +24,44 @@ const lesson: Lesson = {
 
   hook: {
     title: "두 사람이 낼 돈을 한 번에",
-    md: `지민이는 떡볶이 2인분과 김밥 1줄, 서준이는 떡볶이 1인분과 김밥 3줄을 시켰어요. 떡볶이는 3000원, 김밥은 2000원이에요.
-
-주문표(분홍)와 가격표(파랑)로 두 사람이 낼 돈(청록)을 구해 보세요. 결과 칸을 누르면 **어느 줄과 어느 줄을 짝지어** 계산하는지 금색으로 빛나요.`,
+    comic: [
+      {
+        scene: "shop",
+        narration: "이모네 분식집, 따로 내는 두 손님",
+        actors: [
+          { who: "chef", name: "이모", mood: "happy", pose: "stand" },
+          { who: "doyun", mood: "neutral", pose: "stand" },
+        ],
+        lines: [
+          { who: "chef", text: "지민이는 떡볶이\u00a02인분에 김밥\u00a01줄, 서준이는 떡볶이\u00a01인분에 김밥\u00a03줄이야." },
+          { who: "doyun", text: "떡볶이는 3000원, 김밥은 2000원. 표로 정리해 볼게요." },
+        ],
+        prop: { item: "paper", count: 2, label: "주문표 · 가격표" },
+      },
+      {
+        scene: "shop",
+        actors: [
+          { who: "junho", mood: "proud", pose: "point" },
+          { who: "harin", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "junho", text: "주문표는 2×2, 가격표는 2×1. 꼴이\u00a0다르니까 계산 못\u00a0해!" },
+          { who: "harin", text: "계산대에서 매일 하는 계산인데? 왜 표로는 못\u00a0해?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [
+          { who: "minseo", mood: "thinking", pose: "think" },
+          { who: "pago", mood: "thinking", pose: "peek" },
+        ],
+        lines: [
+          { who: "minseo", text: "지민이 몫부터 차근차근 구해 보자. 어떤 수들이 필요하지?" },
+          { who: "pago", text: "지민이가 낼 돈은 두\u00a0표의 어느\u00a0줄과 어느\u00a0줄을 짝지어 구할까요?" },
+        ],
+      },
+    ],
+    md: "주문표(분홍)와 가격표(파랑)로 두 사람이 낼 돈(청록)을 구해 보세요. 결과 칸을 누르면 **어느 줄과 어느 줄을 짝지어** 계산하는지 금색으로 빛나요.",
     widget: { widget: "MatrixOrderReceipt", params: { a: ORDER, b: PRICE, ...NAMES, viewToggle: false } },
   },
 
@@ -42,6 +77,11 @@ const lesson: Lesson = {
           caption: "결과 칸을 하나씩 눌러 보세요. 주문표의 칸을 누르면 주문 개수를 바꿀 수 있어요. 낼 돈은 어떻게 바뀌나요?",
         },
         {
+          type: "anim",
+          anim: "H1MatrixRowColumn",
+          caption: "가격표의 열을 눕혀 주문표 위에 올려 보면, 어떤 수끼리 짝이 되는지 보여요.",
+        },
+        {
           type: "text",
           md: `지민이가 낼 돈은 떡볶이 값과 김밥 값을 더한 거예요. 주문표의 **지민 행**(2, 1)과 가격표의 **가격 열**(3000, 2000)에서 ①번끼리, ②번끼리 곱해 더해요.
 
@@ -53,6 +93,7 @@ $2 \\times 3000 + 1 \\times 2000 = 8000$(원)이에요. 서준이는 서준 행�
         },
         {
           type: "check",
+          key: "row-times-column.3",
           question: {
             kind: "numeric",
             prompt: "하윤이는 떡볶이 3인분과 김밥 2줄을 시켰어요. 같은 가격표로 하윤이가 낼 돈을 구해 보세요.",
@@ -494,6 +535,37 @@ $AB$는 $A$의 행과 $B$의 열을, $BA$는 $B$의 행과 $A$의 열을 짝지�
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [
+        { who: "junho", mood: "surprised", pose: "stand" },
+        { who: "pago", mood: "happy", pose: "peek" },
+      ],
+      lines: [
+        { who: "junho", text: "꼴이 달라도 되네! 지민이는 2\u00a0×\u00a03000 + 1\u00a0×\u00a02000 = 8000원." },
+        { who: "pago", text: "맞아요. 지민\u00a0행과 가격\u00a0열에서 같은 메뉴끼리 곱해 더했어요." },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [
+        { who: "chef", name: "이모", mood: "happy", pose: "cheer" },
+        { who: "doyun", mood: "proud", pose: "point" },
+      ],
+      lines: [
+        { who: "chef", text: "서준이는 1\u00a0×\u00a03000 + 3\u00a0×\u00a02000 = 9000원이구나." },
+        { who: "doyun", text: "주문표의 메뉴도, 가격표의 메뉴도 2개라서 짝이 딱 맞았어요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H1MatrixRowColumn" },
+    tex: "\\begin{aligned} &\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\begin{pmatrix} p & q \\\\ r & s \\end{pmatrix} \\\\ &= \\begin{pmatrix} ap+br & aq+bs \\\\ cp+dr & cq+ds \\end{pmatrix} \\end{aligned}",
+    line: "앞 행렬의 행과 뒤 행렬의 열을 짝지어 곱해 더하면 곱의 한 성분이에요. $AB$와 $BA$는 다를 수 있어요.",
+  },
 };
 
 export default lesson;
