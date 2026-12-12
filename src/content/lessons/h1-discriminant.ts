@@ -13,11 +13,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "땅에 몇 번 닿을까요?",
-    md: `아래 포물선은 $y = x^{2} - 2x + c$의 그래프예요. 굵은 가로줄(x축)을 '땅'이라고 생각해 보세요.
-
-슬라이더로 포물선을 위아래로 옮기면 땅과 만나는 점(초록)이 **2개 → 1개 → 0개**로 바뀌어요.
-
-이 점들이 바로 이차방정식 $x^{2} - 2x + c = 0$의 해예요. 그렇다면 **방정식을 직접 풀지 않고도** 해가 몇 개인지 미리 알 수 있을까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "doyun", mood: "happy", pose: "point" }],
+        prop: { item: "graph", label: "$y = x^{2} - 2x + c$" },
+        lines: [
+          { who: "minseo", text: "$c$를 바꾸면 포물선이 위아래로 움직여." },
+          { who: "doyun", text: "x축을 땅이라 치면 땅에 닿는 횟수가 바뀌네." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "이차방정식은 해가 2개잖아. 그러니까 늘 두 번 닿지!" },
+          { who: "harin", text: "$c = 2$면 땅에서 떠 있던데? 그럼 해 2개는 어디 있어?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "$c$가 바뀔 때마다 방정식을 풀기는 번거로워." },
+          { who: "pago", text: "방정식을 풀지 않고 닿는 횟수를 알 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "아래 슬라이더로 $c$를 바꾸며 초록 점(땅과 만나는 점)이 몇 개인지 세어 보세요.",
     widget: {
       widget: "DiscriminantCrossingCounter",
       params: { a: 1, b: -2, c: -3, lock: ["a", "b"], showD: false, showGap: false, showRoots: false },
@@ -77,12 +100,18 @@ const lesson: Lesson = {
         },
         { type: "math", tex: "x = -\\frac{b}{2a} \\pm \\frac{\\sqrt{b^{2} - 4ac}}{2a}" },
         {
+          type: "anim",
+          anim: "H1DiscriminantGap",
+          caption: "c를 −3에서 2까지 올려요. √ 안의 수가 줄면 금색 거리는 어떻게 되나요?",
+        },
+        {
           type: "text",
           md: "금색 거리를 정하는 것은 √ 안의 수 $b^{2} - 4ac$ 하나뿐이에요. 이 수가 0이면 거리가 0이라 두 점이 하나로 붙어요. 그래서 이 수에 **판별식**(근이 어떤지 '가려서 알아내는 식')이라는 이름을 붙이고 $D$로 써요.",
         },
         { type: "math", tex: "D = b^{2} - 4ac" },
         {
           type: "check",
+          key: "formula-gap.6",
           question: {
             kind: "numeric",
             prompt: "이차방정식 $x^{2} + 3x + 1 = 0$의 판별식 $D$의 값은?",
@@ -415,6 +444,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "√ 안의 수가 음수면 해가 허근이라 땅 위에 없구나." },
+        { who: "harin", text: "√ 안이 0이면 두 점이 붙어서 딱 한 번 닿고." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "풀지 않아도 $b^{2} - 4ac$의 부호만 보면 되네." },
+        { who: "pago", text: "맞아요. 그래서 이 수를 판별식 $D$라고 불러요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1DiscriminantGap" },
+    tex: "D = b^{2} - 4ac",
+    line: "$D > 0$이면 x축과 두 점, $D = 0$이면 한 점에서 만나고, $D < 0$이면 만나지 않아요.",
+  },
 };
 
 export default lesson;

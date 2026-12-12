@@ -12,9 +12,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "자 없이 종이 띠를 삼등분하는 법",
-    md: `종이 띠를 정확히 세 도막으로 나누고 싶은데 길이가 딱 떨어지지 않아요. 이럴 때 줄 공책이 있으면 돼요. 띠를 공책 위에 **비스듬히** 올려 양 끝을 줄에 맞추고, 그 사이의 줄이 지나는 곳에 표시하면 끝이에요.
-
-공책의 줄은 간격이 같은 평행선이에요. 아래에서 평행한 세 직선 사이에 놓인 두 선분을 살펴보세요. 가운데 직선 m을 움직이고 선분을 기울여도 변하지 않는 것이 있나요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "worried" }, { who: "doyun", mood: "happy", pose: "point" }],
+        prop: { item: "paper", label: "종이 띠" },
+        lines: [
+          { who: "minseo", text: "종이 띠를 세 도막으로 나눠야 하는데 길이가 딱 안 떨어져." },
+          { who: "doyun", text: "줄 공책에 띠를 비스듬히 올리고 양 끝을 줄에 맞춰 봐!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "비스듬히 놓으면 도막이 줄 간격보다 길어지잖아. 똑같이 안 나뉘지!" },
+          { who: "minseo", text: "위 도막과 아래 도막이 다르게 길어질까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "비스듬히 놓아도 세 도막의 길이가 정말 같을까?" },
+          { who: "pago", text: "줄과 줄 사이의 간격이 모두 같다는 데서 시작해 볼까요?" },
+        ],
+      },
+    ],
+    md: `공책의 줄처럼 평행한 세 직선 사이에 두 선분이 놓여 있어요. 가운데 직선 m을 움직이고 선분을 기울여도 변하지 않는 것이 있나요?`,
     widget: { widget: "ParallelCutRatio", params: { mode: "lines", t: 1 / 3 } },
   },
 
@@ -151,6 +176,11 @@ const lesson: Lesson = {
             hints: ["$4 : 6 = 6 : x$예요."],
             explain: "평행선 사이의 선분의 길이의 비는 같으므로 $4 : 6 = 6 : x$예요. $4x = 36$에서 $x = 9$예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2NotebookStrip",
+          caption: "공책 줄에 띠를 비스듬히 놓고 첫 도막을 한 칸씩 밀면 줄이 띠를 어떻게 나누는지 보세요.",
         },
         {
           type: "callout",
@@ -348,6 +378,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2NotebookStrip" },
+      lines: [{ who: "harin", text: "첫 도막을 한 칸씩 밀면 다음 줄에 꼭 맞아. 그래서 세 도막이 똑같아!" }],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "길어지긴 해도 세 도막이 똑같이 길어지는 거였네!" },
+        { who: "pago", text: "평행선 사이의 선분의 길이의 비는 늘 같아요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2NotebookStrip" },
+    line: "삼각형의 한 변에 평행한 선은 다른 두 변을 같은 비로 나눠요. 평행선 사이의 선분의 길이의 비도 같아요.",
+  },
 };
 
 export default lesson;
