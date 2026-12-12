@@ -12,9 +12,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "세 마을에서 똑같이 가까운 학교",
-    md: `세 마을 A, B, C가 함께 쓸 학교를 지으려고 해요. 어느 마을 아이도 억울하지 않게 **세 마을에서 같은 거리**에 짓기로 했어요. 그런 자리가 있을까요? 있다면 몇 군데일까요?
-
-점 P가 학교 자리예요. P를 끌어 세 마을까지의 거리 $\\overline{PA}$, $\\overline{PB}$, $\\overline{PC}$가 모두 같아지는 곳을 찾아보세요.`,
+    comic: [
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "map", label: "세 마을" },
+        lines: [
+          { who: "doyun", text: "세 마을 A, B, C가 함께 쓸 학교를 짓는대." },
+          { who: "minseo", text: "어느 마을에서 가도 거리가 같아야 공평하겠다." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "junho", text: "A와 B 딱 한가운데에 지으면 되지!" },
+          { who: "minseo", text: "그럼 C 마을 아이들만 훨씬 멀리 걸어야 해." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "세 마을에서 모두 같은 거리인 곳이 있기는 할까?" },
+          { who: "pago", text: "두 마을에서 같은 거리인 곳부터 모아 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: `점 P가 학교 자리예요. P를 끌어 세 마을까지의 거리 $\\overline{PA}$, $\\overline{PB}$, $\\overline{PC}$가 모두 같아지는 곳을 찾아보세요.`,
     widget: { widget: "TriangleCenterFinder", params: { mode: "circum", find: true, lock: ["A", "B", "C", "lines"] } },
   },
 
@@ -35,8 +60,10 @@ const lesson: Lesson = {
           params: { mode: "circum", find: true, A: [1, 3], B: [-3, -1], C: [3, -1], P: [-2, 2] },
           caption: "세 수직이등분선은 몇 개의 점에서 만나나요? 꼭짓점을 옮겨도 그런가요?",
         },
+        { type: "anim", anim: "M2CircumcenterCircles", caption: "수직이등분선 위의 점을 중심으로 원을 그리면 어느 꼭짓점을 지나는지 보세요." },
         {
           type: "check",
+          key: "circumcenter.2",
           question: {
             kind: "numeric",
             prompt: "점 O가 $\\triangle ABC$의 외심이고 $\\overline{OA} = 5\\text{ cm}$예요. $\\overline{OB} + \\overline{OC}$는 몇 cm일까요?",
@@ -127,6 +154,7 @@ const lesson: Lesson = {
           type: "text",
           md: "원과 직선이 한 점에서만 만날 때 직선이 원에 **접한다**고 하고, 그 직선을 **접선**, 만나는 점을 **접점**이라고 해요. 접선은 접점을 지나는 반지름과 수직이에요.",
         },
+        { type: "anim", anim: "M2IncenterCircles", caption: "각의 이등분선 위의 점을 중심으로 원을 그리면 어느 변에 접하는지 보세요." },
         {
           type: "callout",
           tone: "idea",
@@ -414,6 +442,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2CircumcenterCircles" },
+      lines: [{ who: "harin", text: "두 마을씩 같은 거리인 선을 그으니 딱 한 점에서 만나. 거기가 학교 자리야!" }],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "한가운데가 아니라 수직이등분선이 만나는 점이었네." },
+        { who: "pago", text: "세 변의 수직이등분선이 만나는 그 점이 외심이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2CircumcenterCircles" },
+    line: "외심은 세 꼭짓점에서, 내심은 세 변에서 같은 거리에 있는 점이에요.",
+  },
 };
 
 export default lesson;
