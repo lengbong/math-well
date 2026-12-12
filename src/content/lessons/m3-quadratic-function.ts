@@ -14,9 +14,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "분수대 물줄기의 모양",
-    md: `분수대에서 솟은 물줄기, 비스듬히 던진 농구공은 모두 같은 종류의 곡선을 그려요. 이 곡선은 $x$를 **제곱**하는 함수에서 나와요.
-
-일차함수 $y = ax + b$의 그래프는 직선이었어요. 그럼 $y = x^2$의 그래프는 어떤 모양일까요? 점 $(x, x^2)$을 찍어 보았어요. 아래 버튼으로 점 사이의 간격을 좁혀 보세요. 점들이 무엇을 그리나요?`,
+    comic: [
+      {
+        scene: "park",
+        narration: "분수대 앞에서",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "물줄기가 솟았다가 둥글게 휘어서 떨어져." },
+          { who: "harin", text: "비스듬히 던진 농구공도 저렇게 휘던데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "proud", pose: "point" }],
+        prop: { item: "paper", label: "$y = x^2$" },
+        lines: [
+          { who: "minseo", text: "$y = x^2$ 위의 점 $(0, 0)$, $(1, 1)$, $(2, 4)$를 찍었어." },
+          { who: "junho", text: "자로 쭉 이으면 끝! 맨\u00a0아래가 뾰족한 V자네." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "점과 점 사이도 정말 곧은 선일까?" },
+          { who: "pago", text: "점을 더 촘촘히 찍으면 어떤 모양이 될까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 점 $(x, x^2)$ 사이의 간격을 좁혀 보세요. 맨 아래가 뾰족해지나요, 둥글어지나요?",
     widget: { widget: "ParabolaShapeExplorer", params: { mode: "dots", a: 1, lock: ["a"], spacing: 1, view: [-4, 4, -1, 9.5] } },
   },
 
@@ -141,6 +167,11 @@ const lesson: Lesson = {
           caption: "a = 3과 a = 1/2 중 어느 그래프의 폭이 더 좁은가요? a = −3이면요?",
         },
         {
+          type: "anim",
+          anim: "M3ParabolaStretch",
+          caption: "점마다 높이가 $a$배가 되면 폭과 볼록한 방향은 어떻게 바뀌나요?",
+        },
+        {
           type: "callout",
           tone: "idea",
           title: "y = ax²의 그래프",
@@ -150,6 +181,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "sign-and-size.3",
           question: {
             kind: "choice",
             prompt: "다음 이차함수 중 그래프의 폭이 가장 좁은 것은 무엇일까요?",
@@ -386,6 +418,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "$(1.5)^2 = 2.25$" },
+      lines: [
+        { who: "minseo", text: "$x = 1.5$면 $y = 2.25$야. 자로\u00a0이은\u00a0선은 2.5니까 그보다 아래야." },
+        { who: "junho", text: "촘촘히 찍을수록 뾰족한\u00a0데\u00a0없이 매끄럽게 휘네!" },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "분수 물줄기는 이 곡선을 거꾸로 엎은 모양이네." },
+        { who: "pago", text: "맞아요. $a$가 음수인 포물선처럼 위로 볼록해요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3ParabolaStretch" },
+    line: "$y = ax^2$은 꼭짓점이 원점인 포물선이에요. $a$의 부호가 볼록한 방향을 정하고, $|a|$가 클수록 폭이 좁아요.",
+  },
 };
 
 export default lesson;
