@@ -21,9 +21,30 @@ const lesson: Lesson = {
 
   hook: {
     title: "도미노 천 개를 다 쓰러뜨리려면",
-    md: `도미노 천 개를 한 줄로 세웠어요. 천 개가 **모두** 쓰러진다고 확신하려면 무엇을 확인해야 할까요? 천 개를 하나하나 다 밀어 볼 필요가 있을까요?
-
-아래 도미노에서 첫 도미노를 밀어 보세요. 그리고 사이의 칸을 눌러 간격을 벌린 뒤 다시 해 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "도미노 천 개를 한 줄로 세웠어. 다 쓰러지는지 보자!" },
+          { who: "minseo", text: "중간에 간격이 하나라도 넓으면 거기서 멈출 텐데." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "첫 도미노만 밀면 천 개 다 쓰러지지! 그거면 충분해." },
+          { who: "harin", text: "그럼 천 개를 하나하나 다 확인해 봐야 해?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "천 개가 모두 쓰러진다고 확신하려면 무엇을 확인해야 할까요?" }],
+      },
+    ],
+    md: "아래 도미노에서 첫 도미노를 밀어 보세요. 그리고 사이의 칸을 눌러 간격을 벌린 뒤 다시 해 보세요.",
     widget: { widget: "H2SeqDominoRow", params: { count: 8, labelP: false } },
   },
 
@@ -182,6 +203,11 @@ const lesson: Lesson = {
           caption: "'ㄱ자로 다시 놓기'를 켜고 끝 번호를 3에서 4로 늘려 보세요. 3×3 정사각형에 몇 개짜리 ㄱ자가 붙어 4×4가 되나요?",
         },
         {
+          type: "anim",
+          anim: "H2InductionDominoSquare",
+          caption: "도미노 하나가 쓰러질 때마다 정사각형에 ㄱ자 한 겹이 붙어요. 두 가지만으로 끝까지 가는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: `$P(n)$: $1 + 3 + 5 + \\cdots + (2n - 1) = n^2$을 증명해요.
 
@@ -199,6 +225,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "proof-example.4",
           question: {
             kind: "numeric",
             prompt: "$k = 4$일 때, $4 \\times 4$ 정사각형을 $5 \\times 5$로 만들려면 ㄱ자에 블록이 몇 개 있어야 할까요?",
@@ -452,6 +479,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "첫 도미노만으로는 부족했어. 간격이 하나만 넓어도 멈추잖아." },
+        { who: "minseo", text: "첫 도미노와 모든 이웃 간격, 이 두 가지면 천 개가 다 쓰러져." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "하나하나 밀어 보지 않아도 확신할 수 있구나." },
+        { who: "pago", text: "첫째가 참이고, 앞이 참일 때 다음도 참이면 모두 참이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2InductionDominoSquare" },
+    tex: "\\begin{gathered} (\\text{i})\\ P(1) \\text{이 참} \\\\ (\\text{ii})\\ P(k) \\Rightarrow P(k+1) \\end{gathered}",
+    line: "첫 도미노를 밀고 모든 간격이 가까우면 끝까지 쓰러지듯, 두 단계로 모든 $n$을 증명해요.",
+  },
 };
 
 export default lesson;
