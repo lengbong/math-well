@@ -19,9 +19,30 @@ const lesson: Lesson = {
 
   hook: {
     title: "캔을 계단처럼 쌓으면",
-    md: `마트에서 캔을 계단처럼 쌓았어요. 첫째 줄에 1개, 둘째 줄에 2개, 셋째 줄에 3개, …. 이렇게 20줄을 쌓으면 캔은 모두 몇 개일까요?
-
-$1 + 2 + 3 + \\cdots + 20$처럼 긴 덧셈을 매번 다 쓰기는 힘들어요. 수학에서는 이것을 **기호 하나**로 짧게 써요. 아래 블록을 보며 "몇 번째 칸에 몇 개"인지 읽어 보세요.`,
+    comic: [
+      {
+        scene: "shop",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        lines: [
+          { who: "doyun", text: "마트에서 캔을 계단처럼 쌓았어. 첫째 줄 1개, 둘째 줄 2개, …, 20줄까지." },
+          { who: "minseo", text: "그럼 1부터 20까지 하나하나 다 더해야 하네." },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "가운데쯤이 10개니까 평균 10개 × 20줄 = 200개!" },
+          { who: "harin", text: "1개와 20개의 한가운데가 정말 10이야?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "캔은 모두 몇\u00a0개일까요? 이 긴 덧셈을 짧게 쓸 수는 없을까요?" }],
+      },
+    ],
+    md: "첫째 줄에 1개, 둘째 줄에 2개, …로 캔을 쌓았어요. 아래 블록을 보며 \"몇 번째 칸에 몇 개\"인지 읽어 보세요.",
     widget: { widget: "H2SeqSigmaStack", params: { kind: "k", n: 4, nMax: 8 } },
   },
 
@@ -187,6 +208,11 @@ $1 + 2 + 3 + \\cdots + 20$처럼 긴 덧셈을 매번 다 쓰기는 힘들어요
           widget: "H2SeqSigmaStack",
           params: { kind: "sq", n: 3, nMax: 6, tripleControl: true },
           caption: "칸마다 $k^2$개를 쌓았어요. '세 벌로 직사각형 만들기'를 켜 보세요. 직사각형의 가로와 세로는 몇 칸인가요? 끝 번호를 바꿔도 빈틈없이 채워지나요?",
+        },
+        {
+          type: "anim",
+          anim: "H2SigmaSquaresTriple",
+          caption: "정사각형 탑 세 벌을 하나는 뒤집고, 하나는 ㄱ자로 풀어 모아요. 어떤 직사각형이 되는지 지켜보세요.",
         },
         {
           type: "text",
@@ -463,6 +489,31 @@ $1 + 2 + 3 + \\cdots + 20$처럼 긴 덧셈을 매번 다 쓰기는 힘들어요
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "1과 20의 가운데는 10.5였어. 평균 10.5개 × 20줄 = 210개!" },
+        { who: "minseo", text: "거꾸로 하나 더 쌓으면 $20 \\times 21$의 반이니까 210개 맞아." },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "제곱의 합도 세 벌을 모으니까 직사각형이 됐어." },
+        { who: "pago", text: "긴 덧셈은 Σ로 짧게 쓰고, 블록을 다시 놓으면 공식이 보여요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2SigmaSquaresTriple" },
+    tex: "\\begin{gathered} \\sum_{k=1}^{n} k = \\frac{n(n+1)}{2} \\\\ \\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6} \\end{gathered}",
+    line: "Σ는 블록을 모두 세라는 뜻이에요. 블록을 다시 놓아 직사각형을 만들면 합이 보여요.",
+  },
 };
 
 export default lesson;

@@ -12,9 +12,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "40°의 사인은 어디서 구할까",
-    md: `30°, 45°, 60°의 삼각비는 정삼각형과 정사각형을 잘라 정확히 구했어요. 그런데 40°나 52°는 어떨까요? 이런 각이 생기는 깔끔한 도형은 없어요.
-
-방법이 하나 있어요. 빗변의 길이를 **1**로 정해 두면, 나눗셈을 하지 않아도 삼각비가 그대로 **선분의 길이**가 돼요. 아래 사분원 위의 점 P를 끌어 각 x를 바꿔 보세요. 어느 선분이 길어지고 어느 선분이 짧아지나요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "수학 시간",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "harin", text: "$30^\\circ$, $45^\\circ$, $60^\\circ$는 삼각자로 구했는데, $\\sin 40^\\circ$는 어떻게 구해?" },
+          { who: "minseo", text: "$40^\\circ$가 생기는 깔끔한 도형은 없는데…" },
+        ],
+        prop: { item: "protractor" },
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "그려서 재면 되지! 각이 커지면 sin, cos, tan 다 커질 거야." },
+          { who: "doyun", text: "잴 때마다 빗변으로 나눠야 하잖아. 귀찮겠다." },
+        ],
+        prop: { item: "ruler" },
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "빗변을 $1$로 정해 두면, 삼각비는 어떤 길이가 될까요?" }],
+      },
+    ],
+    md: "아래 사분원은 반지름이 $1$이에요. 점 P를 끌어 각 x를 바꾸면서 어느 선분이 길어지고 어느 선분이 짧아지는지 보세요.",
     widget: { widget: "TrigQuarterCircle", params: { angle: 40, lock: ["table"] } },
   },
 
@@ -28,6 +52,11 @@ const lesson: Lesson = {
           md: "원점 O를 중심으로 하는 반지름 1인 사분원 위에 점 P를 잡고, P에서 x축에 내린 수선의 발을 H라고 해요. $\\angle AOP = x$라 하면 $\\triangle POH$는 빗변 $\\overline{OP} = 1$인 직각삼각형이에요.",
         },
         {
+          type: "anim",
+          anim: "M3TrigUnitQuarter",
+          caption: "빗변을 1로 정하면 sin x와 cos x는 어느 선분의 길이가 되나요?",
+        },
+        {
           type: "math",
           tex: "\\begin{gathered} \\sin x = \\frac{\\overline{PH}}{\\overline{OP}} = \\frac{\\overline{PH}}{1} = \\overline{PH} \\\\ \\cos x = \\frac{\\overline{OH}}{\\overline{OP}} = \\frac{\\overline{OH}}{1} = \\overline{OH} \\end{gathered}",
         },
@@ -39,6 +68,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "unit-radius.3",
           question: {
             kind: "choice",
             prompt: "각 x가 0°에서 90°까지 커질 때 $\\sin x$와 $\\cos x$의 값은 어떻게 바뀔까요?",
@@ -77,11 +107,16 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "반지름이 1인 사분원에서 $x = 45°$일 때 선분 $\\overline{AT}$의 길이는 얼마일까요?",
+            prompt: "반지름이 1인 사분원에서 $x = 45^\\circ$일 때 선분 $\\overline{AT}$의 길이는 얼마일까요?",
             answer: 1,
-            hints: ["$\\overline{AT} = \\tan x$예요. $\\tan 45°$는 얼마였나요?"],
-            explain: "$\\triangle AOT$는 $\\angle A = 90°$, $\\angle AOT = 45°$인 직각이등변삼각형이라 $\\overline{AT} = \\overline{OA} = 1$이에요. 곧 $\\tan 45° = 1$이에요.",
+            hints: ["$\\overline{AT} = \\tan x$예요. $\\tan 45^\\circ$는 얼마였나요?"],
+            explain: "$\\triangle AOT$는 $\\angle A = 90^\\circ$, $\\angle AOT = 45^\\circ$인 직각이등변삼각형이라 $\\overline{AT} = \\overline{OA} = 1$이에요. 곧 $\\tan 45^\\circ = 1$이에요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M3TrigTangentRise",
+          caption: "x를 40°에서 45°, 60°, 80°로 키워요. 선분 AT는 어떻게 되나요?",
         },
         {
           type: "callout",
@@ -106,24 +141,24 @@ const lesson: Lesson = {
         },
         {
           type: "math",
-          tex: "\\begin{gathered} \\sin 0° = 0, \\quad \\cos 0° = 1, \\quad \\tan 0° = 0 \\\\ \\sin 90° = 1, \\quad \\cos 90° = 0 \\end{gathered}",
+          tex: "\\begin{gathered} \\sin 0^\\circ = 0, \\quad \\cos 0^\\circ = 1, \\quad \\tan 0^\\circ = 0 \\\\ \\sin 90^\\circ = 1, \\quad \\cos 90^\\circ = 0 \\end{gathered}",
         },
         {
           type: "check",
           question: {
             kind: "choice",
             prompt: "다음 중 그 값을 **정할 수 없는** 것은 무엇일까요?",
-            choices: ["$\\sin 90°$", "$\\cos 90°$", "$\\tan 0°$", "$\\tan 90°$"],
+            choices: ["$\\sin 90^\\circ$", "$\\cos 90^\\circ$", "$\\tan 0^\\circ$", "$\\tan 90^\\circ$"],
             answer: 3,
             hints: ["x = 90°일 때 반직선 OP와 점 A를 지나는 접선이 어떻게 놓이는지 보세요."],
-            explain: "x = 90°이면 반직선 OP는 y축 위에 놓여 A를 지나는 접선과 평행해요. 두 직선이 만나지 않으니 점 T가 없고, $\\tan 90°$의 값은 정할 수 없어요.",
+            explain: "x = 90°이면 반직선 OP는 y축 위에 놓여 A를 지나는 접선과 평행해요. 두 직선이 만나지 않으니 점 T가 없고, $\\tan 90^\\circ$의 값은 정할 수 없어요.",
           },
         },
         {
           type: "callout",
           tone: "idea",
           title: "0° ≤ x ≤ 90°에서",
-          md: "$0 \\le \\sin x \\le 1$, $0 \\le \\cos x \\le 1$이에요. x가 커지면 $\\sin x$는 0에서 1까지 커지고, $\\cos x$는 1에서 0까지 작아져요. $\\tan x$는 0에서부터 한없이 커지고, $\\tan 90°$의 값은 정할 수 없어요.",
+          md: "$0 \\le \\sin x \\le 1$, $0 \\le \\cos x \\le 1$이에요. x가 커지면 $\\sin x$는 0에서 1까지 커지고, $\\cos x$는 1에서 0까지 작아져요. $\\tan x$는 0에서부터 한없이 커지고, $\\tan 90^\\circ$의 값은 정할 수 없어요.",
         },
       ],
     },
@@ -145,11 +180,11 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "삼각비의 표에서 $\\sin 52°$의 값을 읽어 보세요. (소수 넷째 자리까지)",
+            prompt: "삼각비의 표에서 $\\sin 52^\\circ$의 값을 읽어 보세요. (소수 넷째 자리까지)",
             answer: 0.788,
             tolerance: 0.00005,
             hints: ["각도 52°의 줄에서 사인(sin) 칸을 찾아요."],
-            explain: "표에서 52°의 줄, 사인 칸을 읽으면 $\\sin 52° = 0.7880$이에요.",
+            explain: "표에서 52°의 줄, 사인 칸을 읽으면 $\\sin 52^\\circ = 0.7880$이에요.",
           },
         },
         {
@@ -160,7 +195,7 @@ const lesson: Lesson = {
             answer: 36,
             unit: "°",
             hints: ["코사인 칸에서 0.8090을 찾고, 그 줄의 각도를 읽어요.", "cos의 값은 각이 커질수록 작아져요. 0.8090은 30°의 cos(0.8660)보다 작아요."],
-            explain: "코사인 칸에서 0.8090이 있는 줄은 36°예요. 그래서 $x = 36°$예요.",
+            explain: "코사인 칸에서 0.8090이 있는 줄은 36°예요. 그래서 $x = 36^\\circ$예요.",
           },
         },
         {
@@ -177,11 +212,11 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "$\\angle C = 90°$, $\\angle A = 37°$, $\\overline{AB} = 10$인 직각삼각형에서 $\\overline{BC}$를 구해 봐요. 표에서 $\\sin 37° = 0.6018$이에요.",
+          md: "$\\angle C = 90^\\circ$, $\\angle A = 37^\\circ$, $\\overline{AB} = 10$인 직각삼각형에서 $\\overline{BC}$를 구해 봐요. 표에서 $\\sin 37^\\circ = 0.6018$이에요.",
         },
         {
           type: "math",
-          tex: "\\begin{gathered} \\overline{BC} = 10 \\sin 37° \\\\ \\approx 10 \\times 0.6018 = 6.018 \\end{gathered}",
+          tex: "\\begin{gathered} \\overline{BC} = 10 \\sin 37^\\circ \\\\ \\approx 10 \\times 0.6018 = 6.018 \\end{gathered}",
         },
         {
           type: "widget",
@@ -193,11 +228,11 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "$\\angle C = 90°$, $\\angle A = 37°$, $\\overline{AB} = 10$인 직각삼각형에서 $\\overline{AC}$의 길이를 구해 보세요. ($\\cos 37° = 0.7986$, 소수 셋째 자리까지)",
+            prompt: "$\\angle C = 90^\\circ$, $\\angle A = 37^\\circ$, $\\overline{AB} = 10$인 직각삼각형에서 $\\overline{AC}$의 길이를 구해 보세요. ($\\cos 37^\\circ = 0.7986$, 소수 셋째 자리까지)",
             answer: 7.986,
             tolerance: 0.005,
             hints: ["$\\overline{AC}$는 $\\angle A$를 낀 변이에요. 빗변과 잇는 삼각비는 cos예요."],
-            explain: "$\\overline{AC} = 10 \\cos 37° \\approx 10 \\times 0.7986 = 7.986$이에요.",
+            explain: "$\\overline{AC} = 10 \\cos 37^\\circ \\approx 10 \\times 0.7986 = 7.986$이에요.",
           },
         },
         {
@@ -277,7 +312,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "30°, 45°, 60°처럼 근호로 정확히 쓸 수 있는 값도 소수로는 끝없이 이어져요. 예를 들어 $\\sin 60° = \\dfrac{\\sqrt{3}}{2} = 0.8660\\cdots$이에요. 그래서 표는 소수 넷째 자리까지만 반올림해서 적어요. 0°, 90°의 0이나 1, $\\sin 30° = 0.5$처럼 정확한 값도 있어요.",
+              md: "30°, 45°, 60°처럼 근호로 정확히 쓸 수 있는 값도 소수로는 끝없이 이어져요. 예를 들어 $\\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2} = 0.8660\\cdots$이에요. 그래서 표는 소수 넷째 자리까지만 반올림해서 적어요. 0°, 90°의 0이나 1, $\\sin 30^\\circ = 0.5$처럼 정확한 값도 있어요.",
             },
           ],
           leadsTo: "m3-trig-special-angles",
@@ -316,10 +351,10 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "$\\sin 0° + \\cos 0° + \\tan 45°$의 값을 구해 보세요.",
+        prompt: "$\\sin 0^\\circ + \\cos 0^\\circ + \\tan 45^\\circ$의 값을 구해 보세요.",
         answer: 2,
         hints: ["사분원에서 x = 0°이면 P는 A와 같은 점이에요."],
-        explain: "$\\sin 0° = 0$, $\\cos 0° = 1$, $\\tan 45° = 1$이므로 $0 + 1 + 1 = 2$예요.",
+        explain: "$\\sin 0^\\circ = 0$, $\\cos 0^\\circ = 1$, $\\tan 45^\\circ = 1$이므로 $0 + 1 + 1 = 2$예요.",
       },
     },
     {
@@ -328,11 +363,11 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "choice",
-        prompt: "다음은 삼각비의 표에서 찾은 값들이에요. $\\cos 20°$의 값은 무엇일까요?",
+        prompt: "다음은 삼각비의 표에서 찾은 값들이에요. $\\cos 20^\\circ$의 값은 무엇일까요?",
         choices: ["$0.3420$", "$0.9397$", "$0.3640$", "$2.7475$"],
         answer: 1,
         hints: ["cos의 값은 0과 1 사이이고, 각이 작을수록 1에 가까워요."],
-        explain: "$\\cos 20° = 0.9397$이에요. $0.3420$은 $\\sin 20°$, $0.3640$은 $\\tan 20°$, $2.7475$는 $\\tan 70°$예요.",
+        explain: "$\\cos 20^\\circ = 0.9397$이에요. $0.3420$은 $\\sin 20^\\circ$, $0.3640$은 $\\tan 20^\\circ$, $2.7475$는 $\\tan 70^\\circ$예요.",
       },
     },
     {
@@ -349,7 +384,7 @@ const lesson: Lesson = {
           return !!q && q.angle === 57;
         },
         hints: ["tan x는 x가 커질수록 커져요. 표의 탄젠트 칸을 보며 P를 옮겨요.", "55°쯤부터 1°씩 옮겨 보세요."],
-        explain: "표에서 $\\tan 56° = 1.4826$, $\\tan 57° = 1.5399$예요. 1.5보다 처음으로 커지는 각은 57°예요.",
+        explain: "표에서 $\\tan 56^\\circ = 1.4826$, $\\tan 57^\\circ = 1.5399$예요. 1.5보다 처음으로 커지는 각은 57°예요.",
       },
     },
     {
@@ -358,11 +393,11 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "numeric",
-        prompt: "반지름이 10인 사분원에서 $\\angle AOP = 40°$일 때, P에서 x축에 내린 수선 $\\overline{PH}$의 길이를 구해 보세요. ($\\sin 40° = 0.6428$, $\\cos 40° = 0.7660$, $\\tan 40° = 0.8391$)",
+        prompt: "반지름이 10인 사분원에서 $\\angle AOP = 40^\\circ$일 때, P에서 x축에 내린 수선 $\\overline{PH}$의 길이를 구해 보세요. ($\\sin 40^\\circ = 0.6428$, $\\cos 40^\\circ = 0.7660$, $\\tan 40^\\circ = 0.8391$)",
         answer: 6.428,
         tolerance: 0.005,
         hints: ["빗변 $\\overline{OP}$가 10인 직각삼각형 POH에서 $\\overline{PH}$는 40°와 마주 보는 변이에요."],
-        explain: "$\\overline{PH} = 10 \\sin 40° \\approx 10 \\times 0.6428 = 6.428$이에요.",
+        explain: "$\\overline{PH} = 10 \\sin 40^\\circ \\approx 10 \\times 0.6428 = 6.428$이에요.",
       },
     },
     {
@@ -371,16 +406,16 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "choice",
-        prompt: "$\\sin 50°$, $\\cos 50°$, $\\tan 50°$를 작은 것부터 차례로 나열한 것은 무엇일까요?",
+        prompt: "$\\sin 50^\\circ$, $\\cos 50^\\circ$, $\\tan 50^\\circ$를 작은 것부터 차례로 나열한 것은 무엇일까요?",
         choices: [
-          "$\\sin 50° < \\cos 50° < \\tan 50°$",
-          "$\\cos 50° < \\sin 50° < \\tan 50°$",
-          "$\\tan 50° < \\cos 50° < \\sin 50°$",
-          "$\\cos 50° < \\tan 50° < \\sin 50°$",
+          "$\\sin 50^\\circ < \\cos 50^\\circ < \\tan 50^\\circ$",
+          "$\\cos 50^\\circ < \\sin 50^\\circ < \\tan 50^\\circ$",
+          "$\\tan 50^\\circ < \\cos 50^\\circ < \\sin 50^\\circ$",
+          "$\\cos 50^\\circ < \\tan 50^\\circ < \\sin 50^\\circ$",
         ],
         answer: 1,
         hints: ["45°일 때 sin과 cos이 같아요. 50°는 45°보다 커요.", "45°보다 큰 각의 tan는 1보다 커요."],
-        explain: "45°보다 큰 각에서는 $\\overline{PH} > \\overline{OH}$라서 $\\sin 50° > \\cos 50°$이고, $\\tan 50° > \\tan 45° = 1$이에요. 표로 확인하면 $\\cos 50° = 0.6428$, $\\sin 50° = 0.7660$, $\\tan 50° = 1.1918$이에요.",
+        explain: "45°보다 큰 각에서는 $\\overline{PH} > \\overline{OH}$라서 $\\sin 50^\\circ > \\cos 50^\\circ$이고, $\\tan 50^\\circ > \\tan 45^\\circ = 1$이에요. 표로 확인하면 $\\cos 50^\\circ = 0.6428$, $\\sin 50^\\circ = 0.7660$, $\\tan 50^\\circ = 1.1918$이에요.",
       },
     },
     {
@@ -389,14 +424,38 @@ const lesson: Lesson = {
       level: 3,
       question: {
         kind: "numeric",
-        prompt: "길이가 10 m인 사다리를 벽에 기대었더니 땅과 이루는 각이 72°였어요($\\cos 72° = 0.3090$). 사다리의 아래 끝을 벽에서 1 m 더 멀리 옮기면, 사다리가 땅과 이루는 각은 몇 도에 가장 가까울까요? 아래 표의 값을 쓰세요.\n\n$\\cos 64° = 0.4384$, $\\cos 65° = 0.4226$, $\\cos 66° = 0.4067$, $\\cos 67° = 0.3907$",
+        prompt: "길이가 10 m인 사다리를 벽에 기대었더니 땅과 이루는 각이 72°였어요($\\cos 72^\\circ = 0.3090$). 사다리의 아래 끝을 벽에서 1 m 더 멀리 옮기면, 사다리가 땅과 이루는 각은 몇 도에 가장 가까울까요? 아래 표의 값을 쓰세요.\n\n$\\cos 64^\\circ = 0.4384$, $\\cos 65^\\circ = 0.4226$, $\\cos 66^\\circ = 0.4067$, $\\cos 67^\\circ = 0.3907$",
         answer: 66,
         unit: "°",
-        hints: ["처음 사다리 아래 끝과 벽 사이의 거리는 $10 \\cos 72°$예요.", "옮긴 뒤의 거리를 10으로 나눈 값이 새 각의 cos예요. 표에서 가장 가까운 값을 찾아요."],
-        explain: "처음 거리는 $10 \\times 0.3090 = 3.09$ m이고, 1 m 옮기면 4.09 m예요. 새 각을 x라 하면 $\\cos x = \\dfrac{4.09}{10} = 0.409$예요. 표에서 0.409에 가장 가까운 값은 $\\cos 66° = 0.4067$이므로 약 66°예요.",
+        hints: ["처음 사다리 아래 끝과 벽 사이의 거리는 $10 \\cos 72^\\circ$예요.", "옮긴 뒤의 거리를 10으로 나눈 값이 새 각의 cos예요. 표에서 가장 가까운 값을 찾아요."],
+        explain: "처음 거리는 $10 \\times 0.3090 = 3.09$ m이고, 1 m 옮기면 4.09 m예요. 새 각을 x라 하면 $\\cos x = \\dfrac{4.09}{10} = 0.409$예요. 표에서 0.409에 가장 가까운 값은 $\\cos 66^\\circ = 0.4067$이므로 약 66°예요.",
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "$x$가 커지면 $\\sin x$는 커지는데 $\\cos x$는 작아지네!" },
+        { who: "minseo", text: "빗변이 $1$이라 $\\overline{PH}$의 길이가 곧 $\\sin 40^\\circ$, 약 $0.6428$이야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "$\\tan x$는 접선 위의 $\\overline{AT}$라서 $x$가 $90^\\circ$에 가까워지면 한없이 길어지고." },
+        { who: "pago", text: "맞아요. 이렇게 구한 값을 모은 것이 삼각비의 표예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3TrigTangentRise", t: 7.5 },
+    tex: "\\begin{gathered} \\sin x = \\overline{PH}, \\quad \\cos x = \\overline{OH} \\\\ \\tan x = \\overline{AT} \\end{gathered}",
+    line: "반지름이 1인 사분원에서는 삼각비가 선분의 길이로 보여요.",
+  },
 };
 
 export default lesson;

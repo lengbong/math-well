@@ -20,9 +20,29 @@ const lesson: Lesson = {
 
   hook: {
     title: "대표 두 명은 회장·부회장과 무엇이 다를까?",
-    md: `지민, 서준, 하윤, 도윤 네 명 중에서 학교 축제에 나갈 **대표 2명**을 뽑아요. 회장·부회장을 뽑을 때는 $4 \\times 3 = 12$가지였어요.
-
-그런데 대표는 '지민과 서준'이나 '서준과 지민'이나 같은 두 사람이에요. 그러면 12가지보다 적겠죠? 두 사람을 바구니에 담아 보며 몇 가지인지 세어 보세요. 아래 줄 목록에서 **같은 두 사람의 줄이 몇 개씩** 빛나는지 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "축제 준비 회의",
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun", mood: "neutral" }],
+        prop: { item: "paper", label: "후보 4명 · 대표 2명" },
+        lines: [{ who: "harin", text: "축제에 나갈 대표 2명을 뽑자. 지민, 서준, 하윤, 도윤 중에서!" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "proud", pose: "point" }],
+        lines: [
+          { who: "minseo", text: "회장·부회장을 뽑을 때는 $4 \\times 3 = 12$가지였지?" },
+          { who: "junho", text: "대표 2명도 똑같이 12가지야!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "'지민과 서준'과 '서준과 지민'은 서로 다른 대표일까요?" }],
+      },
+    ],
+    md: "두 사람을 바구니에 담아 보세요. 아래 줄 목록에서 **같은 두 사람의 줄이 몇 개씩** 빛나는지 보세요.",
     widget: {
       widget: "CombinationBundleSorter",
       params: { items: FOUR, r: 2, nControl: false, rControl: false, mergeToggle: false },
@@ -71,6 +91,11 @@ const lesson: Lesson = {
           caption: "바구니 크기를 3으로 했어요. '순서 지우기'를 켜면 순서 있게 늘어놓은 24줄이 같은 묶음끼리 모여요. 한 묶음에 몇 줄씩 있나요?",
         },
         {
+          type: "anim",
+          anim: "H1CombBundleSort",
+          caption: "순서 있게 세운 24줄이 같은 세 사람끼리 모이는 것을 지켜보세요.",
+        },
+        {
           type: "text",
           md: `순서 있게 늘어놓은 줄은 \${}_{4}\\mathrm{P}_{3} = 24$줄(파랑 수)이에요. 한 묶음, 예를 들어 {지민, 서준, 하윤} 안에는 세 사람을 늘어놓는 $3! = 6$줄(분홍 수)이 들어 있어요.
 
@@ -88,6 +113,7 @@ $n$개에서 $r$개를 택하는 조합의 수, 곧 묶음의 수를 기호 \${}
         },
         {
           type: "check",
+          key: "erase-order.4",
           question: {
             kind: "numeric",
             prompt: "5명 중에서 청소 당번 2명을 뽑는 방법의 수 ${}_{5}\\mathrm{C}_{2}$를 구해 보세요.",
@@ -417,6 +443,27 @@ $n$개에서 $r$개를 택하는 조합의 수, 곧 묶음의 수를 기호 \${}
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "대표는 순서가 없으니까 두 줄이 한 묶음이었어!" },
+        { who: "minseo", text: "그래서 $12 \\div 2 = 6$가지야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "순서 있게 센 다음, 한 묶음 안의 순서의 수로 나눠요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1CombBundleSort" },
+    tex: "{}_{n}\\mathrm{C}_{r} = \\dfrac{{}_{n}\\mathrm{P}_{r}}{r!} = \\dfrac{n!}{r!\\,(n-r)!}",
+    line: "순서 있게 늘어놓은 줄의 수를 한 묶음 안의 순서의 수 $r!$로 나누면 묶음의 수예요.",
+  },
 };
 
 export default lesson;

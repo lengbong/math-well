@@ -16,12 +16,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "어느 말이 맞을까요?",
-    md: `두 친구가 다퉈요.
-
-- 민지: "4의 배수는 **언제나** 2의 배수야."
-- 준호: "2의 배수도 **언제나** 4의 배수야."
-
-둘 다 그럴듯해 보이지만, 한 사람은 틀렸어요. 말로 다투는 대신 **그림**으로 확인해 봐요. 아래에서 보라 원은 4의 배수, 파란 원은 2의 배수예요. '역으로 바꾸기'를 누르면 준호의 말이 돼요. 빨간 구슬이 나타나는 쪽은 어느 쪽일까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "proud", pose: "point" }, { who: "junho", mood: "happy", pose: "cheer" }],
+        lines: [
+          { who: "minseo", text: "4의 배수는 언제나 2의 배수야. 4,\u00a08,\u00a012 다 짝수잖아." },
+          { who: "junho", text: "그럼 2의 배수도 언제나 4의 배수겠네!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "proud" }],
+        lines: [
+          { who: "harin", text: "왜? 거꾸로 해도 맞는 거야?" },
+          { who: "junho", text: "말을 뒤집어도 같은 두 낱말이니까 똑같지!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "말로만 하지 말고 하나씩 따져 보자." },
+          { who: "pago", text: "두 친구의 말이 둘 다 언제나 맞을까요?" },
+        ],
+      },
+    ],
+    md: "말로 다투는 대신 **그림**으로 확인해 봐요. 보라 원은 4의 배수, 파란 원은 2의 배수예요. '역으로 바꾸기'를 누르면 준호의 말이 돼요. 빨간 구슬이 나타나는 쪽은 어느 쪽일까요?",
     widget: { widget: "SetLogicIncludeMap", params: { mode: "prop", a: "mul4", b: "mul2", swap: true, lock: true } },
   },
 
@@ -126,6 +147,11 @@ const lesson: Lesson = {
           caption: "p: 4의 배수, q: 2의 배수일 때 보라 원은 어디에 있나요? '역으로 바꾸기'를 누르면 무엇이 빨개지나요?",
         },
         {
+          type: "anim",
+          anim: "H1PropositionSwapCounter",
+          caption: "가정의 구슬이 모두 결론의 원 안에 있나요? 역으로 바꾸면 무엇이 달라지나요?",
+        },
+        {
           type: "text",
           md: `"$p$이면 $q$이다"를 $p \\to q$로 쓰고, $p$를 **가정**, $q$를 **결론**이라고 해요.
 
@@ -134,6 +160,7 @@ $p \\to q$가 참이라는 것은 $p$를 만족하는 수가 **모두** $q$도 �
         },
         {
           type: "check",
+          key: "implication.2",
           question: {
             kind: "choice",
             prompt: "$x$가 자연수일 때, 다음 가운데 **거짓**인 명제는 어느 것일까요?",
@@ -421,6 +448,29 @@ $x > 3$인 수는 모두 $x > 1$이에요. 보라 막대가 파란 그림자 안
       },
     },
   ],
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "역으로 바꾸니 2,\u00a06,\u00a010이 빨갛게 삐져나왔어." },
+        { who: "junho", text: "6은 2의 배수인데 4의 배수가 아니구나!" },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "말을 뒤집으면 참이 거짓이 될 수도 있네." },
+        { who: "pago", text: "맞아요. 반례가 하나만 있어도 '언제나'는 거짓이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1PropositionSwapCounter" },
+    tex: "p \\to q\\text{가 참} \\iff P \\subset Q",
+    line: "조건을 참으로 만드는 모임이 진리집합이에요. '$p$이면 $q$'는 반례가 하나라도 있으면 거짓이에요.",
+  },
 };
 
 export default lesson;

@@ -21,10 +21,56 @@ const lesson: Lesson = {
 
   hook: {
     title: "국 맛은 한 국자로 봐요",
-    md: `국이 짠지 싱거운지 알려고 냄비의 국을 다 마시는 사람은 없어요. 잘 저은 다음 **한 국자**만 떠서 맛을 보죠.
-
-전국 고등학생의 평균 키, 과자 한 봉지의 평균 무게처럼 전체를 다 잴 수 없을 때도 똑같이 해요. 일부만 뽑아서 재고, 그 평균으로 전체의 평균을 짐작해요. 그런데 국자로 뜰 때마다 평균이 달라진다면, 얼마나 믿을 수 있을까요? 아래에서 몇 번 떠 보세요.`,
+    md: "아래 주머니에는 1부터 6까지 카드가 한 장씩 있어요. 한 장 뽑고 다시 넣기를 4번 하는 것이 한 국자예요. 몇 번 떠서 평균이 어떻게 달라지는지 보세요.",
     widget: { widget: "H2StatsSampleScoop", params: { ...DICE, n: 4, lockN: true } },
+
+    comic: [
+      {
+        scene: "kitchen",
+        narration: "할머니의 된장국",
+        actors: [
+          { who: "grandparent", mood: "happy", pose: "point" },
+          { who: "doyun", mood: "surprised" },
+        ],
+        lines: [
+          { who: "grandparent", text: "잘 저어서 한 국자만 맛보면 돼." },
+          { who: "doyun", text: "냄비를 다 안 마셔도 짠지 알 수 있네요!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "harin", mood: "neutral", pose: "point" },
+          { who: "junho", mood: "proud", pose: "cheer" },
+        ],
+        lines: [
+          { who: "harin", text: "1부터 6까지 카드 주머니에서 한\u00a0국자로 4장을 떴어. 평균이 4.25야." },
+          { who: "junho", text: "그럼 주머니의 평균도 딱 4.25야!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "harin", mood: "thinking", pose: "think" },
+          { who: "junho", mood: "worried" },
+        ],
+        lines: [
+          { who: "harin", text: "한 번 더 떴더니 이번엔 2.75가 나왔어." },
+          { who: "junho", text: "어? 뜰 때마다 평균이 다르잖아. 한 국자로는 아무것도 모르겠네." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "minseo", mood: "thinking", pose: "think" },
+          { who: "pago", pose: "peek" },
+        ],
+        lines: [
+          { who: "minseo", text: "그래도 할머니는 한\u00a0국자로 국 맛을 아시는데…" },
+          { who: "pago", text: "한 국자의 평균으로 주머니의 평균을 얼마나 믿고 짐작할\u00a0수 있을까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -135,6 +181,11 @@ const lesson: Lesson = {
           caption: "주황 기둥이 모평균이에요. 고리를 20개씩 여러 번 던져 보세요. 기둥에 걸린 고리는 대략 몇 %인가요?",
         },
         {
+          type: "anim",
+          anim: "H2StatsRingCatch",
+          caption: "점(표본평균)이 어디에 떨어질 때 고리가 기둥에 걸리는지 보세요.",
+        },
+        {
           type: "text",
           md: "표준정규분포표에서 $\\mathrm{P}(-1.96 \\le Z \\le 1.96) = 0.95$예요. 그래서 고리를 $\\overline{x}$에서 양쪽으로 $1.96 \\times \\frac{\\sigma}{\\sqrt{n}}$만큼 만들면, 표본을 뽑을 때마다 고리를 던지는 것 중 약 95%가 기둥에 걸려요. 이 고리를 **신뢰도 95%의 신뢰구간**이라고 해요.",
         },
@@ -144,6 +195,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "ring-toss.4",
           question: {
             kind: "numeric",
             prompt: "표준편차가 5 cm인 모집단에서 크기 25인 표본을 뽑았더니 평균 키가 168 cm였어요. 모평균 $m$의 신뢰도 95%의 신뢰구간의 **오른쪽 끝**은 몇 cm일까요?",
@@ -385,6 +437,37 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [
+        { who: "minseo", mood: "happy", pose: "point" },
+        { who: "junho", mood: "surprised" },
+      ],
+      lines: [
+        { who: "minseo", text: "한 국자의 평균에서 양쪽으로 $1.96 \\times \\frac{\\sigma}{\\sqrt{n}}$씩 고리를 만들면 돼." },
+        { who: "junho", text: "그렇게 던진 고리는 약 95%가 기둥에 걸리니까, 그만큼 믿을 수 있구나!" },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [
+        { who: "harin", mood: "happy", pose: "cheer" },
+        { who: "pago", mood: "proud" },
+      ],
+      lines: [
+        { who: "harin", text: "국자를 4배로 키우면 고리가 반으로 짧아지고." },
+        { who: "pago", text: "맞아요. 그\u00a0고리가 신뢰구간이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2StatsRingCatch" },
+    tex: "\\begin{aligned} \\sigma(\\overline{X}) &= \\frac{\\sigma}{\\sqrt{n}} \\\\ m &\\ge \\overline{x} - 1.96\\frac{\\sigma}{\\sqrt{n}} \\\\ m &\\le \\overline{x} + 1.96\\frac{\\sigma}{\\sqrt{n}} \\end{aligned}",
+    line: "표본평균에서 양쪽으로 $1.96\\frac{\\sigma}{\\sqrt{n}}$씩 고리를 만들면, 그런 고리의 약 95%가 모평균에 걸려요.",
+  },
 };
 
 export default lesson;
