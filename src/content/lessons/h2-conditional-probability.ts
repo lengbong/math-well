@@ -19,10 +19,45 @@ const lesson: Lesson = {
 
   hook: {
     title: "안경 쓴 학생 중에서 뽑으면?",
-    md: `우리 반 30명을 '안경을 썼는지'와 '지각한 적이 있는지'로 나눈 표예요. 아무나 한 명을 뽑으면 지각한 적 있는 학생일 확률은 $\\frac{15}{30} = \\frac{1}{2}$이에요.
-
-그런데 뽑힌 학생이 **안경을 썼다**는 것을 미리 알았다면 확률이 달라질까요? '보는 범위'를 바꿔 보세요.`,
+    md: "민서의 설문을 표로 옮겼어요. 보는 범위를 **안경을 쓴 줄**로 바꾸면 전체가 몇 명이 되는지 세어 보세요.",
     widget: { widget: "H2ProbTableFilter", params: CLASS },
+    comic: [
+      {
+        scene: "classroom",
+        narration: "우리 반 30명 설문",
+        actors: [
+          { who: "minseo", mood: "happy", pose: "point" },
+          { who: "doyun", mood: "neutral" },
+        ],
+        prop: { item: "paper", label: "30명" },
+        lines: [
+          { who: "minseo", text: "30명 중 지각해 본 사람은 15명, 안경 쓴 사람은 10명이야." },
+          { who: "doyun", text: "아무나 한 명 뽑으면 지각해 본 사람일 확률은 $\\frac{1}{2}$이네." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "harin", mood: "thinking", pose: "think" },
+          { who: "junho", mood: "proud", pose: "point" },
+        ],
+        lines: [
+          { who: "harin", text: "그런데 뽑힌 사람이 안경을 썼다는 걸 알면?" },
+          { who: "junho", text: "안경 쓰고 지각해 본 사람은 6명. $\\frac{6}{30}$이니까 확 줄어!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "minseo", mood: "thinking", pose: "think" },
+          { who: "pago", pose: "peek" },
+        ],
+        lines: [
+          { who: "minseo", text: "안경 안 쓴 20명은 이제 뽑혔을 리가 없는데…" },
+          { who: "pago", text: "안경을 썼다는 걸 알면, 몇\u00a0명 중에서 뽑은 셈일까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -104,6 +139,11 @@ const lesson: Lesson = {
           caption: "빨간 공 3개, 흰 공 2개가 든 주머니에서 공을 하나 꺼내고, 다시 넣지 않고 하나 더 꺼내요. 공에 빨1, 빨2, 빨3, 흰1, 흰2처럼 번호를 붙이면 (첫째, 둘째)로 꺼내는 방법은 5 × 4 = 20가지이고, 표의 칸은 이것을 나눈 거예요. 'B인 줄만 남기기'를 눌러 보세요.",
         },
         {
+          type: "anim",
+          anim: "H2CondAreaSquare",
+          caption: "20가지를 칸으로 늘어놓고 첫째가 빨강인 줄만 남겨요. 둘 다 빨강인 주황 칸이 전체의 얼마인지 보세요.",
+        },
+        {
           type: "text",
           md: `첫째가 빨강인 줄은 $6 + 6 = 12$가지라서 $P(B) = \\frac{12}{20} = \\frac{3}{5}$이에요. 그 줄만 남기면 둘째도 빨강인 주황 칸이 6가지라서 $P(A \\mid B) = \\frac{6}{12} = \\frac{1}{2}$이에요. 빨간 공 하나가 빠져서 4개 중 2개가 빨강이니 당연해요.
 
@@ -112,6 +152,7 @@ const lesson: Lesson = {
         { type: "math", tex: "P(A \\cap B) = P(B)\\,P(A \\mid B)" },
         {
           type: "check",
+          key: "multiplication-rule.3",
           question: {
             kind: "numeric",
             prompt: "같은 주머니에서 공을 다시 넣지 않고 두 번 꺼낼 때, **두 번 모두 흰 공**일 확률은?",
@@ -393,6 +434,37 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [
+        { who: "minseo", mood: "happy", pose: "point" },
+        { who: "junho", mood: "surprised" },
+      ],
+      lines: [
+        { who: "minseo", text: "안경 쓴 10명 중에서 뽑은\u00a0거야. 그중 6명이니까 $\\frac{6}{10} = \\frac{3}{5}$!" },
+        { who: "junho", text: "30으로 나누면 안 됐네. 오히려 $\\frac{1}{2}$보다 커졌어." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [
+        { who: "harin", mood: "happy" },
+        { who: "pago", mood: "proud" },
+      ],
+      lines: [
+        { who: "harin", text: "아는 게 생기면 전체가 그 줄로 줄어드는구나." },
+        { who: "pago", text: "조건에 맞는 줄만 남겨 새 전체로 보는 확률, 조건부확률이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2CondAreaSquare" },
+    tex: "\\begin{aligned} P(A \\mid B) &= \\frac{P(A \\cap B)}{P(B)} \\\\ P(A \\cap B) &= P(B)\\,P(A \\mid B) \\end{aligned}",
+    line: "조건에 맞는 줄만 남겨 새 전체로 봐요. 줄을 남겨도 비율이 그대로이면 독립이에요.",
+  },
 };
 
 export default lesson;
