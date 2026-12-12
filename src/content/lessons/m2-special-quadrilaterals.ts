@@ -12,9 +12,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "문틀이 반듯한지 줄자로 아는 법",
-    md: `목수는 문틀을 짠 뒤 직각자를 대지 않고 줄자로 **두 대각선의 길이**를 재요. 두 길이가 같으면 "반듯하다"고 하고, 다르면 틀을 살짝 밀어서 맞춰요. 길이만 쟀는데 어떻게 네 귀퉁이가 직각인지 알 수 있을까요?
-
-아래 평행사변형을 기울였다 세웠다 해 보세요. 점검표의 '한 내각이 직각'과 '두 대각선의 길이가 같음'은 언제 켜지나요?`,
+    comic: [
+      {
+        scene: "workshop",
+        actors: [{ who: "worker", name: "목수", mood: "happy", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        lines: [
+          { who: "worker", text: "문틀이 반듯한지는 줄자로 대각선 두 개만 재 보면 알아요." },
+          { who: "doyun", text: "직각자를 안 대고요?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "길이를 재서 각을 어떻게 알아? 직각은 각도기로 재야지!" },
+          { who: "minseo", text: "기울어진 틀은 한쪽 대각선이 더 길어 보이긴 해." },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "대각선 길이만 재고 어떻게 직각인지 알 수 있을까?" },
+          { who: "pago", text: "대각선으로 나뉜 두 삼각형을 포개어 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: `아래 평행사변형을 기울였다 세웠다 해 보세요. 점검표의 '한 내각이 직각'과 '두 대각선의 길이가 같음'은 언제 켜지나요?`,
     widget: { widget: "ParallelogramQuadExplorer", params: { mode: "para", show: ["family", "diagonals"], lock: ["diagonals"] } },
   },
 
@@ -39,6 +63,7 @@ const lesson: Lesson = {
             explain: "한 내각이 직각이 되는 순간 '두 대각선의 길이가 같음'도 함께 켜져요. 평행사변형에서는 이 두 가지가 늘 같이 다녀요.",
           },
         },
+        { type: "anim", anim: "M2RectangleDiagonals", caption: "삼각형 DCB를 뒤집어 삼각형 ABC와 견주어 보세요. 두 대각선의 길이는 언제 같아지나요?" },
         {
           type: "text",
           md: "직사각형 ABCD에서 $\\triangle ABC$와 $\\triangle DCB$를 보면 $\\overline{AB} = \\overline{DC}$, $\\angle ABC = \\angle DCB = 90°$, $\\overline{BC}$는 공통이에요. SAS 합동이므로 $\\overline{AC} = \\overline{DB}$예요. 평행사변형이니 두 대각선은 서로를 이등분하기도 해요.",
@@ -406,6 +431,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2RectangleDiagonals" },
+      lines: [{ who: "harin", text: "두 대각선은 네 각이 직각일 때만 길이가 같아. 그래서 줄자로 알 수 있구나!" }],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "길이만 재도 직각인지 알 수 있었네!" },
+        { who: "pago", text: "평행사변형에서 두 대각선의 길이가 같으면 직사각형이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2RectangleDiagonals" },
+    line: "직사각형의 대각선은 길이가 같고, 마름모의 대각선은 서로를 수직이등분해요.",
+  },
 };
 
 export default lesson;
