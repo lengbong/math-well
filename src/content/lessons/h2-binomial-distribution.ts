@@ -19,10 +19,45 @@ const lesson: Lesson = {
 
   hook: {
     title: "가위바위보 5판, 몇 판이나 이길까?",
-    md: `친구와 가위바위보를 해요. 한 판에서 **이길 확률은 $\\frac{1}{3}$**이에요(비기거나 지면 '못 이김'). 5판을 하면 몇 판을 이길까요?
-
-0판일 수도, 5판 모두일 수도 있어요. 하지만 그 가능성이 모두 같지는 않아요. 아래 분홍 막대는 이긴 판 수마다의 확률이에요. 어느 막대들이 가장 높고, 주황 받침점은 어디에 있나요?`,
+    md: "아래 분홍 막대는 5판 중 이긴 판 수마다의 확률이에요. 어느 막대들이 가장 높고, 주황 받침점은 어디에 있나요?",
     widget: { widget: "H2StatsBinomialBars", params: { n: 5, p: 1 / 3, lockN: true, lockP: true } },
+
+    comic: [
+      {
+        scene: "classroom",
+        narration: "가위바위보 5판",
+        actors: [
+          { who: "harin", mood: "happy", pose: "point" },
+          { who: "doyun", mood: "happy", pose: "cheer" },
+        ],
+        lines: [
+          { who: "harin", text: "도윤이가 한 판 이길 확률은\u00a0$\\frac{1}{3}$이야. 5판이면 몇 판 이길까?" },
+          { who: "doyun", text: "비기거나 지면 못 이긴 거야." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "junho", mood: "proud", pose: "point" },
+          { who: "minseo", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "junho", text: "$5 \\times \\frac{1}{3}$은 약 1.7이니까 2판이 제일 잘 나와! 난 2판에 걸게." },
+          { who: "minseo", text: "1판만 이길 확률보다 정말 더 클까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "harin", mood: "thinking", pose: "think" },
+          { who: "pago", pose: "peek" },
+        ],
+        lines: [
+          { who: "harin", text: "0판부터 5판까지 하나하나 확률을 구해 봐야겠다." },
+          { who: "pago", text: "이긴 판 수마다 확률을 막대로 세우면, 어느 막대가 가장 높을까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -79,6 +114,11 @@ const lesson: Lesson = {
             hints: ["첫 판이 O인 줄부터 찾아요: OO__, O_O_, O__O.", "첫 판이 X인 줄도 있어요. 나머지 3판 중 2판이 O예요."],
             explain: "OOXX, OXOX, OXXO, XOOX, XOXO, XXOO의 6줄이에요. 4자리 중 O가 들어갈 2자리를 고르는 방법이라 ${}_{4}\\mathrm{C}_{2} = 6$이에요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "H2StatsStringStacks",
+          caption: "4판의 기록 줄 16개를 O의 개수대로 모아 확률만큼 쌓아요. 줄이 가장 많은 칸이 가장 높은지 보세요.",
         },
         {
           type: "text",
@@ -381,6 +421,37 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [
+        { who: "junho", mood: "surprised" },
+        { who: "doyun", mood: "happy", pose: "point" },
+      ],
+      lines: [
+        { who: "junho", text: "어? 1판과 2판 막대가 똑같이 제일 높아!" },
+        { who: "doyun", text: "둘 다 $\\frac{80}{243}$이야. 받침점\u00a0$\\frac{5}{3}$판은 그 사이에 있고." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [
+        { who: "minseo", mood: "happy", pose: "point" },
+        { who: "pago", mood: "proud" },
+      ],
+      lines: [
+        { who: "minseo", text: "2판 이기는 줄이 10줄로 더 많아도, 줄 하나의 확률이 반이라 비긴 거야." },
+        { who: "pago", text: "맞아요. 막대 높이는 줄의 개수 × 줄 하나의 확률이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2StatsStringStacks" },
+    tex: "\\begin{aligned} \\mathrm{P}(X = k) &= {}_{n}\\mathrm{C}_{k}\\, p^k q^{n-k} \\\\ \\mathrm{E}(X) &= np \\\\ \\mathrm{V}(X) &= npq \\end{aligned}",
+    line: "막대 높이는 줄의 개수 × 줄 하나의 확률이에요. 받침점(평균)은 np예요.",
+  },
 };
 
 export default lesson;
