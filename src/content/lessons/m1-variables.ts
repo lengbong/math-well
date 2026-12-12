@@ -13,11 +13,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "열어 보기 전의 과자 상자",
-    md: `민준이가 과자 **상자 3개**와 **낱개 2개**를 샀어요. 상자마다 과자가 똑같이 들어 있대요. 그런데 몇 개씩 들었는지는 상자를 열어 봐야 알아요.
-
-그럼 과자는 모두 몇 개라고 말해야 할까요? "모른다"라고만 하면 될까요?
-
-아래 상자에 과자를 넣어 보세요. 뚜껑을 닫으면 상자에는 **x**라는 이름표만 보여요. 상자 속 수가 바뀌어도 변하지 않는 것은 무엇일까요?`,
+    comic: [
+      {
+        scene: "shop",
+        narration: "과자 상자는 아직 안 열었어요",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }],
+        prop: { item: "box", count: 3, label: "상자 3개 + 낱개 2개" },
+        lines: [{ who: "doyun", text: "과자 상자 3개랑 낱개 2개 샀어. 상자마다 똑같이 들었대!" }],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "상자 3개에 낱개 2개, 합쳐서 과자 5개!", kind: "shout" },
+          { who: "minseo", text: "그건 상자랑 낱개를 센 거잖아. 상자 안에는 몇 개야?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "열어 보기 전엔 모르지…", kind: "think" },
+          { who: "pago", text: "상자를 열지 않고도 과자 수를 말할 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "아래 상자에 과자를 넣고 뚜껑을 닫으면 **x**라는 이름표만 보여요. 상자 속 수를 바꿔도 변하지 않는 것은 무엇일까요?",
     widget: {
       widget: "MysteryBoxExpression",
       params: { left: "3x+2", picture: true, min: 1, max: 10, x: 4, names: { box: "상자", one: "낱개", unit: "개" }, log: false },
@@ -36,6 +57,11 @@ const lesson: Lesson = {
           caption: "보라 상자에 넣는 수를 여러 번 바꾸고 뚜껑을 열어 보세요. 세 상자에는 언제나 같은 수가 들어가나요?",
         },
         {
+          type: "anim",
+          anim: "M1LetterBoxes",
+          caption: "상자를 열 때마다 바뀌는 것과 그대로인 것을 찾아보세요.",
+        },
+        {
           type: "text",
           md: `보라 상자 3개와 주황 낱개 2개를 그대로 식으로 옮기면 "(상자 하나에 든 수) × 3 + 2"예요. 상자 하나에 든 수를 아직 모르니, 그 자리에 상자에 붙은 이름표 $x$를 써요. 이 이름표를 **문자**라고 해요.
 
@@ -43,6 +69,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "letter-as-box.2",
           question: {
             kind: "numeric",
             prompt: "상자를 열어 보니 하나에 과자가 **6개**씩 들어 있었어요. 과자는 모두 몇 개일까요?",
@@ -415,6 +442,27 @@ $x^2$에 $x = -2$를 넣을 때도 $(-2)^2 = 4$예요. $-2^2$은 $-(2 \\times 2)
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      prop: { item: "paper", label: "$3 \\times x + 2$" },
+      lines: [
+        { who: "junho", text: "상자 하나에 $x$개면 과자는 $3 \\times x + 2$개구나!" },
+        { who: "minseo", text: "4개씩이면 14개, 7개씩이면 23개야." },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "모르는 수는 문자로 두고, 알게 되면 그 자리에 넣으면 돼요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1LetterBoxes" },
+    line: "모르는 수 자리에 문자를 쓰면 어떤 수가 와도 통하는 식이 돼요.",
+  },
 };
 
 export default lesson;

@@ -16,9 +16,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "2를 0번 곱하면? 반 번 곱하면?",
-    md: `$2^{3}$은 '2를 세 번 곱하기'예요. 그런데 $2^{0}$은 '0번 곱하기'라서 0일까요? $2^{-1}$은 '−1번 곱하기'? $2^{\\frac{1}{2}}$은 '반 번 곱하기'?
-
-'몇 번 곱하기'라는 뜻만으로는 답할 수 없어요. 그래서 수학에서는 **지수법칙이 깨지지 않도록** 뜻을 새로 정해요. 아래 줄은 **1에서 출발**해 2 타일을 곱해 나가요. 지수를 하나씩 줄여 보세요. 타일이 하나 빠질 때마다 값은 어떻게 되나요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "neutral" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "8, 4, 2, ?" },
+        lines: [
+          { who: "harin", text: "$2^{3} = 8$, $2^{2} = 4$, $2^{1} = 2$. 그다음 $2^{0}$은?" },
+          { who: "minseo", text: "'2를 0번 곱하기'라니, 뜻이 이상한데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "0번 곱했으면 아무것도 없으니까 0이지! $2^{-1}$은 −2고." },
+          { who: "doyun", text: "8, 4, 2 다음에 갑자기 0이 와?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "지수가 하나 줄 때마다 값은 어떻게 변했나요?" }],
+      },
+    ],
+    md: `아래 줄은 **1에서 출발**해 ×2 타일을 붙여 나가요. 지수를 하나씩 줄여 보며, 타일이 빠질 때마다 값이 어떻게 되는지 보세요.`,
     widget: { widget: "H2ExpLogTiles", params: { mode: "exp", base: 2, k: 3, kMin: 0, kMax: 5 } },
   },
 
@@ -34,11 +56,17 @@ const lesson: Lesson = {
           caption: "동그라미 **1**에서 출발해 주황 **×2 타일**을 붙인 줄이에요. 지수 k를 3 → 2 → 1 → 0으로 줄여 보세요. 타일이 하나 빠질 때마다 값은 어떻게 되나요? 타일이 하나도 없으면 무엇이 남나요?",
         },
         {
+          type: "anim",
+          anim: "H2ExpHalvingBars",
+          caption: "지수가 하나 줄 때마다 막대가 어떻게 변하는지, 왼쪽 빈자리에 무엇이 오는지 보세요.",
+        },
+        {
           type: "text",
           md: "$2^{3} = 1 \\times 2 \\times 2 \\times 2$로 보면, 지수는 **1 뒤에 붙인 ×2 타일의 수**예요. 타일이 하나 빠지면 값은 **÷2**가 돼요.\n\n8 → 4 → 2 → **1**. 한 칸마다 반이 되니, $2^{1} = 2$의 반인 $2^{0}$은 1이에요. 타일이 하나도 없으면 출발점 **1**만 남아요.",
         },
         {
           type: "check",
+          key: "zero.2",
           question: {
             kind: "numeric",
             prompt: "$7^{0}$의 값은?",
@@ -390,6 +418,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "한 칸마다 반이니까 $2^{0} = 1$, $2^{-1} = \\frac{1}{2}$이었어!" },
+        { who: "minseo", text: "0도 아니고, 음수도 아니었네." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "반 번 곱하기 $2^{\\frac{1}{2}}$은 두\u00a0번 곱해 2가 되는 $\\sqrt{2}$야." },
+        { who: "pago", text: "규칙이 깨지지 않게 지수의 뜻을 넓힌 거예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2ExpHalvingBars" },
+    tex: "\\begin{gathered} a^{0} = 1,\\quad a^{-n} = \\frac{1}{a^{n}} \\\\ a^{\\frac{m}{n}} = \\sqrt[n]{a^{m}}\\quad (a > 0) \\end{gathered}",
+    line: "지수법칙이 깨지지 않게 지수를 0, 음수, 분수, 실수로 넓혀요. 지수가 1 줄면 값은 $\\div a$예요.",
+  },
 };
 
 export default lesson;
