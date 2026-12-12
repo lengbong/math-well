@@ -530,7 +530,7 @@ $40^2 + 40 + 41 = 1681 = 41 \\times 41$
   ],
   summary: {
     picture: { anim: "H1Root2HalfSquares" },
-    tex: "\\frac{a+b}{2} \\ge \\sqrt{ab} \\;\\; (a > 0,\\ b > 0)",
+    tex: "\\begin{gathered} \\frac{a+b}{2} \\ge \\sqrt{ab} \\;\\; (a > 0,\\ b > 0) \\\\ \\text{등호는 } a = b\\text{일 때} \\end{gathered}",
     line: "결론을 부정해 모순이 나오면 결론이 참이에요(귀류법). 두 양수의 산술평균은 기하평균 이상이에요.",
   },
 };

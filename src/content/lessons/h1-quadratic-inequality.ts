@@ -487,7 +487,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H1FlipSignSameShadow" },
     tex: "\\begin{gathered} (x - \\alpha)(x - \\beta) < 0 \\\\ \\iff \\alpha < x < \\beta \\quad (\\alpha < \\beta) \\end{gathered}",
-    line: "이차부등식의 해는 포물선이 x축보다 위나 아래인 곳이에요. 음수를 곱하면 부등호도 뒤집어요.",
+    line: "이차부등식의 해는 포물선이 $x$축보다 위나 아래인 곳이에요. 음수를 곱하면 부등호도 뒤집어요.",
   },
 };
 

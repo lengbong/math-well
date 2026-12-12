@@ -481,7 +481,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "H1QuarticSubstituteFold" },
-    line: "어려운 방정식도 인수분해·치환·대입으로 차수를 낮추면 이미 아는 방정식이 돼요.",
+    line: "인수를 떼어 내고, 덩어리는 치환하고, 연립은 대입하면 이미 아는 방정식이 돼요.",
   },
 };
 

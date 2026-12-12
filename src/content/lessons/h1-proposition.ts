@@ -35,9 +35,9 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [
-          { who: "minseo", text: "듣고 보니 헷갈려." },
+          { who: "minseo", text: "말로만 하지 말고 하나씩 따져 보자." },
           { who: "pago", text: "두 친구의 말이 둘 다 언제나 맞을까요?" },
         ],
       },
@@ -469,7 +469,7 @@ $x > 3$인 수는 모두 $x > 1$이에요. 보라 막대가 파란 그림자 안
   summary: {
     picture: { anim: "H1PropositionSwapCounter" },
     tex: "p \\to q\\text{가 참} \\iff P \\subset Q",
-    line: "조건을 참으로 만드는 모임이 진리집합이에요. 'p이면 q'는 반례가 하나라도 있으면 거짓이에요.",
+    line: "조건을 참으로 만드는 모임이 진리집합이에요. '$p$이면 $q$'는 반례가 하나라도 있으면 거짓이에요.",
   },
 };
 

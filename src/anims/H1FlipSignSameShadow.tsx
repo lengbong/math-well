@@ -18,7 +18,7 @@ export const meta: AnimMeta = {
   duration: T.end,
   chapters: [
     { at: T.profit, caption: "이익 $-x^2 + 6x - 5$가 0보다 큰 곳은 포물선이 $x$축 위인 $1 < x < 5$예요." },
-    { at: T.flip, caption: "양변에 $-1$을 곱하면 높이마다 부호가 바뀌어요. 그래프가 $x$축을 따라 뒤집혀요." },
+    { at: T.flip, caption: "양변에 $-1$을 곱하면 높이마다 부호가 바뀌어요. 그래프가 $x$축에 대해 위아래로 뒤집혀요." },
     { at: T.sign, caption: "1과 5 사이는 이제 $x$축 아래(빨강)예요. 그래서 빈칸에는 $<$가 들어가요." },
     { at: T.same, caption: "$x$축과 만나는 1과 5는 그대로라, 해는 똑같이 $1 < x < 5$예요." },
     { at: T.insight, caption: "음수를 곱하면 그래프가 뒤집혀요. 부등호도 함께 뒤집어야 같은 해를 가리켜요." },

@@ -444,7 +444,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H1RainWeekContrapositive" },
     tex: "P \\subset Q \\iff p \\Rightarrow q",
-    line: "역은 거짓일 수 있지만, 대우는 명제와 참과 거짓이 늘 같아요. 작은 쪽이 충분, 큰 쪽이 필요조건이에요.",
+    line: "역은 거짓일 수 있지만 대우는 명제와 참·거짓이 같아요. $p \\Rightarrow q$이면 $p$는 충분, $q$는 필요조건이에요.",
   },
 };
 

@@ -39,7 +39,7 @@ const lesson: Lesson = {
         scene: "classroom",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [
-          { who: "harin", text: "왜 한 장이 모자라지?" },
+          { who: "harin", text: "5장도 3장도 맞게 셌는데…" },
           { who: "pago", text: "더하면 8장인데, 왜 카드는 7장뿐일까요?" },
         ],
       },
