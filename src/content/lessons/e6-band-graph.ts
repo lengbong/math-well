@@ -22,10 +22,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "우리 반이 좋아하는 급식 메뉴",
-    md: `급식 메뉴 신청을 앞두고 우리 반 20명에게 가장 좋아하는 메뉴를 물었어요. 떡볶이 8명, 짜장면 5명, 돈가스 4명, 카레 3명이었어요.
-영양 선생님은 "떡볶이를 좋아하는 학생이 **전체의 얼마쯤**인지" 알고 싶대요.
-
-막대그래프로는 사람 수는 잘 보이지만 '전체의 얼마'는 한눈에 안 보여요. 아래처럼 **긴 띠 하나를 나누어** 나타내면 어떨까요? 경계를 끌어 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "급식 메뉴 신청을 앞두고",
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "teacher", name: "영양 선생님", mood: "neutral" }],
+        prop: { item: "barChart", label: "우리 반 20명" },
+        lines: [
+          { who: "minseo", text: "떡볶이 8명, 짜장면 5명, 돈가스 4명, 카레 3명이에요." },
+          { who: "teacher", text: "떡볶이를 좋아하는 학생은 반 **전체의 얼마쯤**일까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "8명이니까 8%요!" },
+          { who: "harin", text: "8%는 100명 중에 8명이라는 뜻 아니야? 우리\u00a0반은 20명인데." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "20명 전체를 긴 띠 하나로 나타내면, 떡볶이는 띠의 얼마를 차지할까요?" }],
+      },
+    ],
+    md: "조사 결과를 **긴 띠 하나**에 나누어 나타냈어요. 경계를 끌어 보며 띠에서 떡볶이 부분이 얼마쯤인지 살펴보세요.",
     widget: { widget: "BandPieGraph", params: { items: LUNCH, title: "가장 좋아하는 급식 메뉴", edit: "drag" } },
   },
 
@@ -41,12 +63,18 @@ const lesson: Lesson = {
           caption: "백분율 레슨의 100칸 모눈이에요. 슬라이더를 끌어 모눈을 한 줄로 쭉 펴 보세요. 떡볶이(분홍)는 몇 칸인가요?",
         },
         {
+          type: "anim",
+          anim: "E6BandLunchLine",
+          caption: "반 20명이 100칸짜리 띠 하나를 똑같이 나누어 가져요. 한 명은 몇 칸일까요?",
+        },
+        {
           type: "text",
           md: "반 20명을 100칸에 놓으면 한 명이 5칸이에요. 떡볶이 8명은 분홍 40칸, 짜장면 5명은 파랑 25칸이에요. 모눈을 한 줄로 펴도 **칸 수는 그대로**라서, 긴 띠에서도 떡볶이는 40칸, 곧 40%를 차지해요. 칸 수는 백분율을 구하는 식으로도 구할 수 있어요.",
         },
         { type: "math", tex: "\\text{떡볶이: } \\frac{8}{20} \\times 100 = 40\\,(\\%)" },
         {
           type: "check",
+          key: "to-percent.3",
           question: {
             kind: "numeric",
             prompt: "짜장면을 좋아하는 학생 5명은 반 전체 20명의 몇 %일까요?",
@@ -404,6 +432,32 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "떡볶이 40칸 = 40%" },
+      lines: [
+        { who: "minseo", text: "100칸 띠를 20명이 나누면 한\u00a0명이 5칸, 떡볶이 8명은 40칸이야." },
+        { who: "junho", text: "8%가 아니라 40%였구나! 띠의 반에 조금 못 미치네." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "teacher", name: "영양 선생님", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "teacher", text: "전체의 40%라니, 떡볶이를 넉넉히 신청해야겠구나." },
+        { who: "pago", text: "전체를 띠 하나로 보고 나눈 그래프, 그게 띠그래프예요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6BandLunchLine" },
+    tex: "\\frac{8}{20} \\times 100 = 40\\,(\\%)",
+    line: "띠그래프는 띠 전체를 100%로 보고, 각 항목을 백분율만큼 나눈 그래프예요.",
+  },
 };
 
 export default lesson;
