@@ -13,9 +13,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "필통 속 삼각자 두 개",
-    md: `필통 속 삼각자 한 쌍을 떠올려 보세요. 하나는 세 각이 45°, 45°, 90°이고, 다른 하나는 30°, 60°, 90°예요. 이 두 삼각자는 사실 **정사각형**과 **정삼각형**을 반으로 자른 모양이에요.
-
-아래 정사각형의 윗변 위의 점 P를 끌어 꼭짓점 B에서 비스듬히 잘라 보세요. 잘린 직각삼각형의 두 변 AB와 AP가 같아지는 곳은 어디인가요? 그때 $\\angle ABP$는 몇 도인가요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "수학 시간",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "삼각자 하나는 $45^\\circ$, $45^\\circ$, $90^\\circ$이고 다른 하나는 $30^\\circ$, $60^\\circ$, $90^\\circ$야." },
+          { who: "harin", text: "각은 딱 떨어지는데, 세 변의 길이는 어떤 비일까?" },
+        ],
+        prop: { anim: "M3TrigHalfEquilateral", t: 0, params: { closeup: true } },
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "각이 $1 : 2 : 3$이니까 변도 $1 : 2 : 3$이겠지!" },
+          { who: "doyun", text: "자로 재 보니 짧은 변이 $5\\text{ cm}$일 때 가운데 변은 $8.7\\text{ cm}$쯤인데?" },
+        ],
+        prop: { item: "ruler" },
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "똑같은 삼각자 두 개를 붙이면 어떤 도형이 될까요?" }],
+      },
+    ],
+    md: "먼저 $45^\\circ$ 삼각자부터 볼까요? 정사각형의 윗변 위의 점 P를 끌어 $\\overline{AB} = \\overline{AP}$가 되는 곳을 찾고, 그때 $\\angle ABP$를 확인해 보세요.",
     widget: { widget: "TrigSpecialTriangles", params: { mode: "square", s: 3, t: 1 } },
   },
 
@@ -46,14 +70,19 @@ const lesson: Lesson = {
           },
         },
         {
+          type: "anim",
+          anim: "M3TrigHalfSquare",
+          caption: "정사각형을 대각선으로 잘라 볼게요. 45°와 세 변의 길이는 어디서 나오나요?",
+        },
+        {
           type: "math",
-          tex: "\\begin{gathered} \\sin 45° = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2} \\\\ \\cos 45° = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2} \\\\ \\tan 45° = \\frac{1}{1} = 1 \\end{gathered}",
+          tex: "\\begin{gathered} \\sin 45^\\circ = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2} \\\\ \\cos 45^\\circ = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2} \\\\ \\tan 45^\\circ = \\frac{1}{1} = 1 \\end{gathered}",
         },
         {
           type: "callout",
           tone: "idea",
           title: "45°의 삼각비",
-          md: "세 변의 길이의 비가 $1 : 1 : \\sqrt{2}$인 직각삼각형에서 $\\sin 45° = \\cos 45° = \\dfrac{\\sqrt{2}}{2}$, $\\tan 45° = 1$이에요.",
+          md: "세 변의 길이의 비가 $1 : 1 : \\sqrt{2}$인 직각삼각형에서 $\\sin 45^\\circ = \\cos 45^\\circ = \\dfrac{\\sqrt{2}}{2}$, $\\tan 45^\\circ = 1$이에요.",
         },
       ],
     },
@@ -78,13 +107,18 @@ const lesson: Lesson = {
             prompt: "한 변의 길이가 2인 정삼각형 ABC에서 꼭짓점 A에서 변 BC의 중점 D까지 그은 선분 $\\overline{AD}$의 길이는 얼마일까요?",
             choices: ["$1$", "$\\sqrt{2}$", "$\\sqrt{3}$", "$2$"],
             answer: 2,
-            hints: ["$\\triangle ABD$는 $\\angle D = 90°$인 직각삼각형이고 $\\overline{AB} = 2$, $\\overline{BD} = 1$이에요."],
+            hints: ["$\\triangle ABD$는 $\\angle D = 90^\\circ$인 직각삼각형이고 $\\overline{AB} = 2$, $\\overline{BD} = 1$이에요."],
             explain: "$\\overline{AD}^2 = 2^2 - 1^2 = 3$이므로 $\\overline{AD} = \\sqrt{3}$이에요. 그래서 세 변의 길이의 비는 $\\overline{BD} : \\overline{AD} : \\overline{AB} = 1 : \\sqrt{3} : 2$예요.",
           },
         },
         {
+          type: "anim",
+          anim: "M3TrigHalfEquilateral",
+          caption: "삼각자 두 개를 붙여 볼게요. 세 변의 비가 각의 비 1 : 2 : 3과 같은가요?",
+        },
+        {
           type: "math",
-          tex: "\\begin{gathered} \\sin 30° = \\frac{1}{2}, \\quad \\sin 60° = \\frac{\\sqrt{3}}{2} \\\\ \\cos 30° = \\frac{\\sqrt{3}}{2}, \\quad \\cos 60° = \\frac{1}{2} \\\\ \\tan 30° = \\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}}{3} \\\\ \\tan 60° = \\sqrt{3} \\end{gathered}",
+          tex: "\\begin{gathered} \\sin 30^\\circ = \\frac{1}{2}, \\quad \\sin 60^\\circ = \\frac{\\sqrt{3}}{2} \\\\ \\cos 30^\\circ = \\frac{\\sqrt{3}}{2}, \\quad \\cos 60^\\circ = \\frac{1}{2} \\\\ \\tan 30^\\circ = \\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}}{3} \\\\ \\tan 60^\\circ = \\sqrt{3} \\end{gathered}",
         },
         {
           type: "callout",
@@ -104,7 +138,7 @@ const lesson: Lesson = {
         },
         {
           type: "math",
-          tex: "\\begin{array}{c|ccc} A & 30° & 45° & 60° \\\\ \\hline \\sin A & \\frac{1}{2} & \\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{2} \\\\[4pt] \\cos A & \\frac{\\sqrt{3}}{2} & \\frac{\\sqrt{2}}{2} & \\frac{1}{2} \\\\[4pt] \\tan A & \\frac{\\sqrt{3}}{3} & 1 & \\sqrt{3} \\end{array}",
+          tex: "\\begin{array}{c|ccc} A & 30^\\circ & 45^\\circ & 60^\\circ \\\\ \\hline \\sin A & \\frac{1}{2} & \\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{2} \\\\[4pt] \\cos A & \\frac{\\sqrt{3}}{2} & \\frac{\\sqrt{2}}{2} & \\frac{1}{2} \\\\[4pt] \\tan A & \\frac{\\sqrt{3}}{3} & 1 & \\sqrt{3} \\end{array}",
         },
         {
           type: "widget",
@@ -116,10 +150,10 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "$\\tan 45° + \\sin 30°$의 값을 구해 보세요.",
+            prompt: "$\\tan 45^\\circ + \\sin 30^\\circ$의 값을 구해 보세요.",
             answer: 3 / 2,
-            hints: ["표에서 $\\tan 45°$와 $\\sin 30°$를 찾아보세요."],
-            explain: "$\\tan 45° = 1$, $\\sin 30° = \\dfrac{1}{2}$이므로 $1 + \\dfrac{1}{2} = \\dfrac{3}{2}$이에요.",
+            hints: ["표에서 $\\tan 45^\\circ$와 $\\sin 30^\\circ$를 찾아보세요."],
+            explain: "$\\tan 45^\\circ = 1$, $\\sin 30^\\circ = \\dfrac{1}{2}$이므로 $1 + \\dfrac{1}{2} = \\dfrac{3}{2}$이에요.",
           },
         },
         {
@@ -135,11 +169,11 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "$\\angle C = 90°$, $\\angle A = 30°$, $\\overline{AB} = 10$인 직각삼각형에서 나머지 두 변은 표의 값만으로 정확히 구할 수 있어요.",
+          md: "$\\angle C = 90^\\circ$, $\\angle A = 30^\\circ$, $\\overline{AB} = 10$인 직각삼각형에서 나머지 두 변은 표의 값만으로 정확히 구할 수 있어요.",
         },
         {
           type: "math",
-          tex: "\\begin{gathered} \\overline{BC} = 10 \\sin 30° = 10 \\times \\frac{1}{2} = 5 \\\\ \\overline{AC} = 10 \\cos 30° = 10 \\times \\frac{\\sqrt{3}}{2} = 5\\sqrt{3} \\end{gathered}",
+          tex: "\\begin{gathered} \\overline{BC} = 10 \\sin 30^\\circ = 10 \\times \\frac{1}{2} = 5 \\\\ \\overline{AC} = 10 \\cos 30^\\circ = 10 \\times \\frac{\\sqrt{3}}{2} = 5\\sqrt{3} \\end{gathered}",
         },
         {
           type: "widget",
@@ -151,11 +185,11 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "choice",
-            prompt: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\sin A = \\dfrac{\\sqrt{3}}{2}$일 때 $\\angle A$의 크기는 얼마일까요?",
-            choices: ["$30°$", "$45°$", "$60°$", "$90°$"],
+            prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\sin A = \\dfrac{\\sqrt{3}}{2}$일 때 $\\angle A$의 크기는 얼마일까요?",
+            choices: ["$30^\\circ$", "$45^\\circ$", "$60^\\circ$", "$90^\\circ$"],
             answer: 2,
             hints: ["표의 sin 줄에서 $\\dfrac{\\sqrt{3}}{2}$를 찾아보세요."],
-            explain: "$\\sin 60° = \\dfrac{\\sqrt{3}}{2}$이고, 예각에서 sin의 값이 같으면 각도 같으므로 $\\angle A = 60°$예요.",
+            explain: "$\\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}$이고, 예각에서 sin의 값이 같으면 각도 같으므로 $\\angle A = 60^\\circ$예요.",
           },
         },
         {
@@ -184,7 +218,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "정삼각형은 이등변삼각형이기도 해요. 이등변삼각형의 꼭지각의 이등분선은 밑변을 수직이등분해요. 그래서 꼭짓점 A에서 내린 수선의 발 D는 BC의 중점이고, $\\angle BAD = 60° \\div 2 = 30°$예요.",
+              md: "정삼각형은 이등변삼각형이기도 해요. 이등변삼각형의 꼭지각의 이등분선은 밑변을 수직이등분해요. 그래서 꼭짓점 A에서 내린 수선의 발 D는 BC의 중점이고, $\\angle BAD = 60^\\circ \\div 2 = 30^\\circ$예요.",
             },
           ],
           leadsTo: "m2-isosceles-triangle",
@@ -270,10 +304,10 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "$\\sin 30° \\times \\tan 45°$의 값을 구해 보세요.",
+        prompt: "$\\sin 30^\\circ \\times \\tan 45^\\circ$의 값을 구해 보세요.",
         answer: 1 / 2,
-        hints: ["$\\tan 45° = 1$이에요."],
-        explain: "$\\sin 30° \\times \\tan 45° = \\dfrac{1}{2} \\times 1 = \\dfrac{1}{2}$이에요.",
+        hints: ["$\\tan 45^\\circ = 1$이에요."],
+        explain: "$\\sin 30^\\circ \\times \\tan 45^\\circ = \\dfrac{1}{2} \\times 1 = \\dfrac{1}{2}$이에요.",
       },
     },
     {
@@ -282,11 +316,11 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "choice",
-        prompt: "$\\cos 45°$의 값은 무엇일까요?",
+        prompt: "$\\cos 45^\\circ$의 값은 무엇일까요?",
         choices: ["$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$", "$1$"],
         answer: 1,
         hints: ["세 변의 길이의 비가 $1 : 1 : \\sqrt{2}$인 직각삼각형을 그려 보세요."],
-        explain: "$\\cos 45° = \\dfrac{1}{\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2}$예요.",
+        explain: "$\\cos 45^\\circ = \\dfrac{1}{\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2}$예요.",
       },
     },
     {
@@ -295,7 +329,7 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "puzzle",
-        prompt: "한 변의 길이가 4인 정삼각형을 잘라 60°가 있는 직각삼각형을 만들고, $\\tan 60°$를 구하는 식이 보이게 해 보세요.",
+        prompt: "한 변의 길이가 4인 정삼각형을 잘라 60°가 있는 직각삼각형을 만들고, $\\tan 60^\\circ$를 구하는 식이 보이게 해 보세요.",
         widget: "TrigSpecialTriangles",
         params: { mode: "equilateral", s: 4, t: 1, focus: 30 },
         goal: (s) => {
@@ -303,7 +337,7 @@ const lesson: Lesson = {
           return !!t && t.mode === "equilateral" && t.special && t.focus === 60;
         },
         hints: ["두 조각이 합동이 되도록 D를 옮겨요.", "직각삼각형이 만들어지면 삼각비를 볼 각을 고를 수 있어요."],
-        explain: "D가 BC의 중점일 때 $\\overline{BD} = 2$, $\\overline{AD} = 2\\sqrt{3}$, $\\overline{AB} = 4$예요. $\\angle ABD = 60°$이므로 $\\tan 60° = \\dfrac{\\overline{AD}}{\\overline{BD}} = \\dfrac{2\\sqrt{3}}{2} = \\sqrt{3}$이에요.",
+        explain: "D가 BC의 중점일 때 $\\overline{BD} = 2$, $\\overline{AD} = 2\\sqrt{3}$, $\\overline{AB} = 4$예요. $\\angle ABD = 60^\\circ$이므로 $\\tan 60^\\circ = \\dfrac{\\overline{AD}}{\\overline{BD}} = \\dfrac{2\\sqrt{3}}{2} = \\sqrt{3}$이에요.",
       },
     },
     {
@@ -312,10 +346,10 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "numeric",
-        prompt: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\angle B = 60°$, $\\overline{BC} = 4$일 때 빗변 $\\overline{AB}$의 길이를 구해 보세요.",
+        prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\angle B = 60^\\circ$, $\\overline{BC} = 4$일 때 빗변 $\\overline{AB}$의 길이를 구해 보세요.",
         answer: 8,
-        hints: ["$\\overline{BC}$는 $\\angle B$를 낀 변이에요. 빗변과 이 변을 잇는 삼각비는 무엇일까요?", "$\\cos 60° = \\dfrac{\\overline{BC}}{\\overline{AB}}$"],
-        explain: "$\\cos 60° = \\dfrac{\\overline{BC}}{\\overline{AB}}$이므로 $\\dfrac{1}{2} = \\dfrac{4}{\\overline{AB}}$, 곧 $\\overline{AB} = 8$이에요.",
+        hints: ["$\\overline{BC}$는 $\\angle B$를 낀 변이에요. 빗변과 이 변을 잇는 삼각비는 무엇일까요?", "$\\cos 60^\\circ = \\dfrac{\\overline{BC}}{\\overline{AB}}$"],
+        explain: "$\\cos 60^\\circ = \\dfrac{\\overline{BC}}{\\overline{AB}}$이므로 $\\dfrac{1}{2} = \\dfrac{4}{\\overline{AB}}$, 곧 $\\overline{AB} = 8$이에요.",
       },
     },
     {
@@ -324,9 +358,9 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "numeric",
-        prompt: "$\\tan 30° \\times \\tan 60°$의 값을 구해 보세요.",
+        prompt: "$\\tan 30^\\circ \\times \\tan 60^\\circ$의 값을 구해 보세요.",
         answer: 1,
-        hints: ["$\\tan 30° = \\dfrac{\\sqrt{3}}{3}$, $\\tan 60° = \\sqrt{3}$이에요."],
+        hints: ["$\\tan 30^\\circ = \\dfrac{\\sqrt{3}}{3}$, $\\tan 60^\\circ = \\sqrt{3}$이에요."],
         explain: "$\\dfrac{\\sqrt{3}}{3} \\times \\sqrt{3} = \\dfrac{3}{3} = 1$이에요.",
       },
     },
@@ -336,14 +370,38 @@ const lesson: Lesson = {
       level: 3,
       question: {
         kind: "choice",
-        prompt: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\angle B = 30°$, $\\overline{AC} = 3$이에요. 변 BC 위의 점 D에 대하여 $\\angle ADC = 45°$일 때 $\\overline{BD}$의 길이는 얼마일까요?",
+        prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\angle B = 30^\\circ$, $\\overline{AC} = 3$이에요. 변 BC 위의 점 D에 대하여 $\\angle ADC = 45^\\circ$일 때 $\\overline{BD}$의 길이는 얼마일까요?",
         choices: ["$3$", "$3\\sqrt{3}$", "$3\\sqrt{3} - 3$", "$3 - \\sqrt{3}$"],
         answer: 2,
-        hints: ["$\\triangle ADC$에서 $\\tan 45° = \\dfrac{\\overline{AC}}{\\overline{DC}}$로 $\\overline{DC}$를 구해요.", "$\\triangle ABC$에서 $\\tan 30° = \\dfrac{\\overline{AC}}{\\overline{BC}}$로 $\\overline{BC}$를 구해요."],
-        explain: "$\\triangle ADC$에서 $\\overline{DC} = \\dfrac{3}{\\tan 45°} = 3$이에요. $\\triangle ABC$에서 $\\overline{BC} = \\dfrac{3}{\\tan 30°} = 3 \\div \\dfrac{\\sqrt{3}}{3} = \\dfrac{9}{\\sqrt{3}} = 3\\sqrt{3}$이에요. 그래서 $\\overline{BD} = \\overline{BC} - \\overline{DC} = 3\\sqrt{3} - 3$이에요.",
+        hints: ["$\\triangle ADC$에서 $\\tan 45^\\circ = \\dfrac{\\overline{AC}}{\\overline{DC}}$로 $\\overline{DC}$를 구해요.", "$\\triangle ABC$에서 $\\tan 30^\\circ = \\dfrac{\\overline{AC}}{\\overline{BC}}$로 $\\overline{BC}$를 구해요."],
+        explain: "$\\triangle ADC$에서 $\\overline{DC} = \\dfrac{3}{\\tan 45^\\circ} = 3$이에요. $\\triangle ABC$에서 $\\overline{BC} = \\dfrac{3}{\\tan 30^\\circ} = 3 \\div \\dfrac{\\sqrt{3}}{3} = \\dfrac{9}{\\sqrt{3}} = 3\\sqrt{3}$이에요. 그래서 $\\overline{BD} = \\overline{BC} - \\overline{DC} = 3\\sqrt{3} - 3$이에요.",
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "두 개를 붙이니 정삼각형이네! 짧은 변이 빗변의 딱 절반이야." },
+        { who: "doyun", text: "가운데 변은 짧은 변의 $\\sqrt{3}$배라서 $5\\text{ cm}$면 $8.7\\text{ cm}$쯤이구나." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "그럼 $1 : \\sqrt{3} : 2$고, $45^\\circ$ 삼각자는 $1 : 1 : \\sqrt{2}$야." },
+        { who: "pago", text: "맞아요. 각이 2배여도 마주 보는 변이 2배가 되지는 않아요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3TrigHalfEquilateral" },
+    tex: "\\begin{gathered} \\sin 30^\\circ = \\frac{1}{2}, \\quad \\sin 60^\\circ = \\frac{\\sqrt{3}}{2} \\\\ \\sin 45^\\circ = \\frac{\\sqrt{2}}{2}, \\quad \\tan 45^\\circ = 1 \\end{gathered}",
+    line: "45° 삼각자는 정사각형의 반, 30°·60° 삼각자는 정삼각형의 반이에요.",
+  },
 };
 
 export default lesson;
