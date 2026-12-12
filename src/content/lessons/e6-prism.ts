@@ -2,7 +2,7 @@
  * 각기둥과 전개도(초6).
  * 한 가지 그림을 끝까지 쓴다: 각기둥 = 같은 다각형 종이를 똑바로 쌓아 올린 탑(E6SolidStackPrism).
  * 색: 밑면 초록, 옆면 파랑. 모서리 세 무리는 초록(아래 밑면 둘레)·보라(위 밑면 둘레)·주황(옆 모서리).
- * 돌려 보기·세어 보기·펼치기는 PrismPyramidViewer.
+ * 돌려 보기·세어 보기·펼치기는 PrismPyramidViewer. 세 무리를 빼내 줄 세워 세는 움직이는 그림은 E6PrismCountRows(count-parts).
  */
 import type { Lesson } from "@/content/types";
 import type { PrismPyramidState } from "@/widgets/PrismPyramidViewer";
@@ -14,9 +14,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "연필은 왜 굴러가다 멈출까?",
-    md: `둥근 연필은 책상에서 데굴데굴 굴러 떨어지지만, 모난 연필은 조금 구르다 멈춰요. 모난 연필을 잘라 보면 자른 면이 **육각형**이에요. 위에서 아래까지 어디를 잘라도 똑같은 육각형이 나오죠.
-
-모난 연필은 **육각형 종이를 똑바로 차곡차곡 쌓아 올린 탑**과 같아요. 아래에서 '쌓은 종이'를 늘려 보세요. 종이 한 장은 납작한 육각형인데, 쌓아 올리면 어떤 모양이 될까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "미술 시간, 살짝 기울어진 책상",
+        actors: [{ who: "doyun", mood: "surprised" }],
+        prop: { item: "pencil", count: 2, label: "둥근 연필 · 모난 연필" },
+        lines: [{ who: "doyun", text: "둥근 연필은 굴러떨어졌는데, 모난 연필은 조금 구르다 멈췄어!" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "point" }],
+        prop: { item: "paper", label: "자른 면: 육각형" },
+        lines: [{ who: "minseo", text: "모난 연필은 어디를 잘라도 똑같은 육각형이 나와." }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "그럼 모난 연필은 육각형이네! 모가 나서 멈춘 거야." },
+          { who: "harin", text: "연필이 종이처럼 납작하지는 않잖아?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "pago", mood: "thinking", pose: "point" }],
+        prop: { item: "paper", count: 3, label: "육각형 종이" },
+        lines: [{ who: "pago", text: "육각형 종이를 똑바로 차곡차곡 쌓아 올리면 어떤 모양이 될까요?" }],
+      },
+    ],
+    md: "아래 육각형 종이는 아직 한 장이에요. '쌓은\u00a0종이'를 늘려 가며 어떤 모양이 되는지 보세요.",
     widget: { widget: "E6SolidStackPrism", params: { n: 6, sheets: 1, lock: ["n"], groupToggle: false } },
   },
 
@@ -161,6 +188,11 @@ const lesson: Lesson = {
             hints: ["위젯에서 밑면 모양을 육각형으로 바꾸고 초록·보라·주황 모서리를 따로 세어 보세요.", "세 색 모두 밑면의 변의 수만큼, 곧 6개씩 있어요."],
             explain: "아래 밑면 둘레(초록) 6개, 위 밑면 둘레(보라) 6개, 두 밑면을 잇는 옆 모서리(주황) 6개. 모두 $6 \\times 3 = 18$(개)예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "E6PrismCountRows",
+          caption: "오각기둥의 모서리를 세 무리로 나눠 줄 세워요. 줄마다 몇 개씩인지 보세요.",
         },
         {
           type: "callout",
@@ -423,6 +455,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "연필은 육각형이 아니라, 육각형을 쌓은 기둥이었어!" },
+        { who: "minseo", text: "옆은 평평한 직사각형 6개야. 그래서 누우면 멈춰." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "똑같은 육각형 밑면이 위아래로 2개, 옆면은 직사각형. 육각기둥이에요." }],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6PrismCountRows" },
+    tex: "\\begin{gathered} (\\text{모서리의 수}) \\\\ = (\\text{한 밑면의 변의 수}) \\times 3 \\end{gathered}",
+    line: "각기둥은 평행하고 합동인 밑면 2개와 직사각형 옆면으로 되어 있어요. 이름은 밑면 모양을 따라요.",
+  },
 };
 
 export default lesson;

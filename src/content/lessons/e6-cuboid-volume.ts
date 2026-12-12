@@ -2,6 +2,7 @@
  * 직육면체의 부피(초6). 레슨 내내 한 그림: "부피 = 상자에 1 cm³ 쌓기나무가 몇 개 들어가나".
  * 위젯: CubeVolumeBuilder(상자에 쌓기나무를 하나·한 줄·한 층씩 채우기),
  * E6VolCircleScaleUp(한 모서리를 k칸으로 나누면 길이 k, 넓이 k×k, 부피 k×k×k).
+ * 움직이는 그림 E6CuboidVolumeCount(formula): 도입의 상자 가를 4개씩 3줄 2층으로 채워 '길이가 곧 개수'를 보인다.
  */
 import type { Lesson } from "@/content/types";
 import type { CubeVolumeState } from "@/widgets/CubeVolumeBuilder";
@@ -13,12 +14,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "어느 상자에 더 많이 들어갈까?",
-    md: `이사하는 날, 상자 두 개가 남았어요.
-
-- 상자 가: 가로 4 cm, 세로 3 cm, 높이 2 cm
-- 상자 나: 가로 3 cm, 세로 3 cm, 높이 3 cm
-
-가는 가로가 더 길고, 나는 높이가 더 높아요. 길이 하나만 봐서는 어느 쪽이 더 큰지 알 수 없어요. 아래 상자의 크기를 바꿔 가며 쌓기나무를 채워 보세요. 어느 상자에 몇 개씩 들어가나요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "이삿짐을 싸는 날",
+        actors: [{ who: "doyun", mood: "thinking" }],
+        prop: { item: "box", count: 2, label: "상자 가 · 상자 나" },
+        lines: [{ who: "doyun", text: "쌓기나무를 한 상자에 다 담고 싶어. 어느 상자에 더 많이 들어갈까?" }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }],
+        prop: { item: "ruler" },
+        lines: [{ who: "minseo", text: "재 보니 가는 가로 4, 세로 3, 높이 2\u00a0cm. 나는 셋 다 3\u00a0cm야." }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "길이를 더하면 ${4+3+2=9}$, ${3+3+3=9}$. 둘이 똑같아!" },
+          { who: "harin", text: "더한 값이 같으면 들어가는 쌓기나무 수도 같을까?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [{ who: "pago", text: "1\u00a0cm 쌓기나무로 한\u00a0줄, 한\u00a0층씩 채우면 상자마다 몇\u00a0개씩 들어갈까요?" }],
+      },
+    ],
+    md: "아래는 상자 가예요. '한\u00a0줄\u00a0넣기', '한\u00a0층\u00a0넣기'로 채워 세어 본 뒤, 가로·세로·높이를 모두 3\u00a0cm로 바꿔 상자 나도 채워 보세요.",
     widget: { widget: "CubeVolumeBuilder", params: { a: 4, b: 3, c: 2, tools: ["row", "layer"] } },
   },
 
@@ -130,12 +154,18 @@ const lesson: Lesson = {
           caption: "가로, 세로, 높이를 바꾸고 '가득 넣기'를 눌러 보세요. 쌓기나무 수가 세 길이의 곱과 늘 같나요?",
         },
         {
+          type: "anim",
+          anim: "E6CuboidVolumeCount",
+          caption: "도입의 상자 가를 1\u00a0cm 쌓기나무로 채워요. 가로, 세로, 높이의 길이와 들어가는 개수를 견주어 보세요.",
+        },
+        {
           type: "text",
           md: "1 cm 쌓기나무는 가로 1 cm마다 한 칸씩 놓여요. 그래서 **가로의 길이 = 한 줄의 개수**, **세로의 길이 = 줄 수**, **높이 = 층 수**예요. 쌓기나무를 하나하나 세지 않고 길이만 곱해도 부피가 나와요. 정육면체는 세 길이가 모두 같으니 (한 모서리) × (한 모서리) × (한 모서리)예요.",
         },
         { type: "math", tex: "\\begin{gathered} (\\text{직육면체의 부피}) \\\\ = (\\text{가로}) \\times (\\text{세로}) \\times (\\text{높이}) \\end{gathered}" },
         {
           type: "check",
+          key: "formula.3",
           question: {
             kind: "puzzle",
             prompt: "**높이가 2 cm**이고 부피가 **24 cm³**인 상자를 만들고, 쌓기나무로 가득 채워 보세요.",
@@ -348,6 +378,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "더하면 둘 다 9였는데, 가에는 24개, 나에는 27개가 들어가!" },
+        { who: "doyun", text: "그럼 쌓기나무는 상자\u00a0나에 담아야겠다." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "길이는 더하지 말고 곱해요. 가로 × 세로 × 높이가 쌓기나무 수, 곧 부피예요." }],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6CuboidVolumeCount" },
+    tex: "\\begin{gathered} (\\text{직육면체의 부피}) \\\\ = (\\text{가로}) \\times (\\text{세로}) \\times (\\text{높이}) \\end{gathered}",
+    line: "부피는 1\u00a0cm³ 쌓기나무가 몇 개 들어가는지예요. 가로·세로·높이를 곱하면 그 개수가 나와요.",
+  },
 };
 
 export default lesson;

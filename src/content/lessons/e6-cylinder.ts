@@ -3,6 +3,7 @@
  * 레슨 내내 한 그림: "옆면 = 캔에 감는 라벨". 파란 선 = 라벨의 윗모서리 = 밑면의 둘레(원주), 주황 눈금 = 지름 하나.
  * 직사각형 종이를 돌려 원기둥을 만들고(ConeSphereSpinner), 각기둥과 견주고(E6RoundPrismMorph),
  * 옆면을 펴 전개도를 만든 뒤(CylinderUnroller), 라벨 길이를 바꿔 감아 보며 가로 = 원주를 손으로 확인한다(E6RoundLabelWrap).
+ * 옆면의 가로가 왜 밑면의 둘레인지는 E6CylinderRollPrint: 물감을 바른 캔을 한 바퀴 굴려 찍은 직사각형에 지름을 대 본다(3개와 조금 더).
  */
 import type { Lesson } from "@/content/types";
 import type { CylinderUnrollerState } from "@/widgets/CylinderUnroller";
@@ -15,9 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "캔에 딱 맞는 라벨",
-    md: `음료수 캔에는 둘레를 한 바퀴 감싸는 라벨이 붙어 있어요. 라벨을 조심스럽게 떼어 펴면 어떤 모양일까요? 그리고 그 종이의 가로는 얼마나 길어야 캔을 꼭 맞게 감쌀까요?
-
-아래 원기둥을 **펼치기** 해 보세요. 파란 선 두 개를 잘 지켜보세요.`,
+    comic: [
+      {
+        scene: "home",
+        narration: "빈 캔으로 연필꽂이 만들기",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }],
+        prop: { item: "ruler", label: "캔의 지름 4 cm" },
+        lines: [{ who: "doyun", text: "캔에 그림 라벨을 새로 한\u00a0바퀴 감을 거야. 종이를 얼마나 길게 자를까?" }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "둘레는 지름의 3배쯤이니까 ${4 \\times 3}$, 12 cm로 자르면 돼!" },
+          { who: "minseo", text: "3배쯤이면 딱 맞을까? 조금 모자랄 수도 있어." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "라벨을 감았다가 펴면 어떤 모양이 될까?" },
+          { who: "pago", text: "캔을 꼭 맞게 감싸려면 라벨의 가로는 몇\u00a0cm여야 할까요?" },
+        ],
+      },
+    ],
+    md: "아래 원기둥을 **펼치기** 해 보세요. 파란 선 두 개를 잘 지켜보세요.",
     widget: { widget: "CylinderUnroller", params: { radius: 2, height: 4, labels: false } },
   },
 
@@ -178,6 +202,11 @@ const lesson: Lesson = {
           caption: "[다시 말기]와 [펼치기]를 번갈아 눌러 보세요. 파란 선 두 개는 같은 선인가요? 반지름과 높이를 바꾸면 옆면의 가로와 세로는 어떻게 바뀌나요?",
         },
         {
+          type: "anim",
+          anim: "E6CylinderRollPrint",
+          caption: "옆면에 물감을 바른 캔을 한 바퀴 굴리면 옆면이 그대로 찍혀요. 찍힌 직사각형의 가로를 지름으로 재어 보세요.",
+        },
+        {
           type: "text",
           md: "펼친 옆면은 바로 앞에서 감았던 **라벨**이에요. 말려 있을 때 옆면의 윗모서리는 밑면의 둘레를 꼭 맞게 한 바퀴 감쌌어요(**파란 선**). 펴도 길이는 그대로니까 옆면의 **가로는 밑면의 둘레, 곧 원주**예요. 세로는 캔의 높이 그대로예요.",
         },
@@ -187,6 +216,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "side-width.3",
           question: {
             kind: "numeric",
             prompt: "밑면의 반지름이 3 cm인 원기둥의 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
@@ -413,6 +443,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "12 cm는 틈이 남았어. 지름\u00a03개와 조금 더가 필요해!" },
+        { who: "minseo", text: "${4 \\times 3.14 = 12.56}$, 12.56 cm로 자르면 딱 맞아." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "라벨을 펴면 직사각형이고, 가로가 캔의 둘레구나." },
+        { who: "pago", text: "옆면의 가로는 밑면의\u00a0둘레, 곧 지름 × 3.14예요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6CylinderRollPrint" },
+    line: "원기둥의 전개도는 원 2개와 직사각형 1개예요. 직사각형의 가로는 밑면의 둘레, 세로는 높이예요.",
+  },
 };
 
 export default lesson;
