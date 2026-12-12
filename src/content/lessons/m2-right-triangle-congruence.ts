@@ -15,9 +15,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "사다리가 닿는 높이는 하나뿐일까?",
-    md: `길이가 5 m인 사다리를 벽에 기대요. 사다리 발을 벽에서 3 m 떨어진 곳에 두면, 사다리 끝이 벽에 닿는 높이는 한 가지로 정해질까요? 벽과 바닥은 직각으로 만나요.
-
-아래에서 선분 AB가 사다리, C가 벽과 바닥이 만나는 모서리예요. 꼭짓점 A를 끌어 빗변 $\\overline{AB} = 5$, $\\overline{BC} = 3$이 되게 해 보세요. 그런 자리가 또 있을까요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "ladder", label: "5 m" },
+        lines: [
+          { who: "doyun", text: "5 m 사다리를 벽에서 3 m 떨어진 곳에 세웠어." },
+          { who: "minseo", text: "그럼 사다리 끝은 벽의 어느 높이에 닿을까?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        lines: [
+          { who: "junho", text: "두 변과 끼이지 않은 각은 합동 조건이 아니잖아. 높이가 두\u00a0가지일 수도 있어!" },
+          { who: "minseo", text: "정말? 그럼 세울\u00a0때마다 높이가 달라져?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "벽과 바닥이 직각이면 이야기가 달라질까?" },
+          { who: "pago", text: "똑같은 직각삼각형 두\u00a0개를 붙여 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: "선분 AB가 사다리, C가 벽과 바닥의 모서리예요. 꼭짓점 A를 끌어 $\\overline{AB} = 5$, $\\overline{BC} = 3$이 되게 하고, 그런 자리가 또 있는지 찾아보세요.",
     widget: { widget: "RightTriangleMatcher", params: { mode: "RHS", c: 5, a: 3, lock: ["mirror"] } },
   },
 
@@ -109,6 +134,11 @@ const lesson: Lesson = {
           caption: "붙여서 생긴 큰 삼각형 ABB′에서 길이가 같은 두 변은 무엇인가요?",
         },
         {
+          type: "anim",
+          anim: "M2RhsGlue",
+          caption: "두 직각삼각형을 길이가 같은 변끼리 맞대면 어떤 삼각형이 되는지 보세요.",
+        },
+        {
           type: "text",
           md: `두 직각삼각형을 길이가 같은 변끼리 맞대어 붙여요. 직각 두 개가 모여 180°가 되니 밑변이 일직선이 되고, 큰 삼각형이 하나 생겨요.
 
@@ -116,6 +146,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "rhs.3",
           question: {
             kind: "choice",
             prompt: "$\\angle C = \\angle F = 90°$인 두 직각삼각형 ABC, DEF가 **RHS 합동**이려면 어떤 조건이 있어야 할까요?",
@@ -381,6 +412,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }],
+      prop: { anim: "M2RhsGlue" },
+      lines: [{ who: "junho", text: "맞대어 붙이니 이등변삼각형이 되네. 직각이 있으면 자리가 하나뿐이구나!" }],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그래서 사다리 끝이 닿는 높이는 한\u00a0가지야." },
+        { who: "pago", text: "빗변과 다른 한 변이 같으면 두 직각삼각형은 합동이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2RhsGlue" },
+    line: "두 직각삼각형은 빗변과 한 예각, 또는 빗변과 다른 한 변이 각각 같으면 합동이에요.",
+  },
 };
 
 export default lesson;
