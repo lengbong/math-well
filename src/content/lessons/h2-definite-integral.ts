@@ -17,9 +17,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "한쪽이 휘어진 꽃밭의 넓이",
-    md: `꽃밭의 세 변은 곧은데, 한 변이 $y = x^2$ 모양으로 휘어 있어요(가로 3 m). 직사각형이나 삼각형이 아니라서 넓이 공식이 없어요.
-
-그래서 꽃밭을 **주황 막대**로 잘게 잘라 막대 넓이를 더해 보기로 했어요. 막대 수를 늘려 보세요. 막대를 아주 많이 자르면 넓이 합은 어떤 수에 가까워질까요?`,
+    comic: [
+      {
+        scene: "park",
+        narration: "학교 꽃밭 가꾸기",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$y = x^2$" },
+        lines: [
+          { who: "doyun", text: "꽃밭에 깔 흙을 사려면 넓이를 알아야 해. 가로는 $3\\text{ m}$야." },
+          { who: "minseo", text: "근데 한 변이 $y = x^2$ 모양으로 휘어 있어서 공식이 없어." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "끝 높이가 $9\\text{ m}$니까 삼각형으로 치면 $3 \\times 9 \\div 2 = 13.5$지!" },
+          { who: "harin", text: "곡선은 빗변보다 안쪽으로 휘었는데, 왜 삼각형이랑 같아?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "꽃밭을 얇은 막대로 잘게 잘라 더하면, 넓이는 어떤 수에 가까워질까요?" }],
+      },
+    ],
+    md: "주황 막대의 수를 늘리며 막대 넓이의 합을 지켜보세요. 정말 삼각형처럼 $13.5$가 될까요?",
     widget: {
       widget: "H2IntegralStripArea",
       params: { f: [0, 0, 1], a: 0, b: 3, lock: ["a", "b"], n: 3, rule: "mid", exact: false },
@@ -148,6 +171,11 @@ const lesson: Lesson = {
         { type: "math", tex: "\\int_0^3 x^2\\,dx = \\Big[\\tfrac{1}{3}x^3\\Big]_0^3" },
         { type: "math", tex: "= \\tfrac{1}{3}\\cdot 27 - 0 = 9" },
         {
+          type: "anim",
+          anim: "H2DefIntAreaRise",
+          caption: "꽃밭 넓이가 쌓이는 모습과 아래 $F$의 그래프를 나란히 보세요. 무엇과 무엇이 같은 수로 자라나요?",
+        },
+        {
           type: "callout",
           tone: "idea",
           md: "왜 이렇게 될까요? 넓이 함수 $S(x)$는 $f(x)$의 부정적분이라 $S(x) = F(x) + C$ 꼴이에요. 시작점에서는 넓이가 0, 곧 $S(a) = 0$이라 $C = -F(a)$이고, $x = b$까지의 넓이는 $S(b) = F(b) - F(a)$예요. 정리하면 $F(x)$가 $f(x)$의 한 부정적분일 때\n\n$\\int_a^b f(x)\\,dx = \\Big[F(x)\\Big]_a^b = F(b) - F(a)$\n\n어떤 부정적분을 골라도 $C$는 빼면서 사라지니 $C = 0$인 것을 쓰면 돼요. 막대를 끝없이 자르지 않고도 넓이가 정확히 나와요.",
@@ -159,6 +187,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "ftc.6",
           question: {
             kind: "numeric",
             prompt: "$\\int_1^2 3x^2\\,dx$의 값은 얼마일까요?",
@@ -396,6 +425,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "막대를 잘게 자를수록 $13.5$가 아니라 $9$에 모였어!" },
+        { who: "minseo", text: "$F(x) = \\frac{1}{3}x^3$으로 $F(3) - F(0)$을 하니까 딱 $9$야." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그럼 흙은 $9$\u00a0㎡를 덮을 만큼 사면 되겠다!" },
+        { who: "pago", text: "넓이는 $f(x)$의 높이로 쌓이니, $F$가 오른 높이로 잴 수 있어요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2DefIntAreaRise" },
+    tex: "\\begin{gathered} \\int_a^b f(x)\\,dx = F(b) - F(a) \\\\ (F'(x) = f(x)) \\end{gathered}",
+    line: "넓이는 높이 $f(x)$로 쌓여서 $F$가 오른 높이 $F(b) - F(a)$와 같아요. $x$축 아래는 빼요.",
+  },
 };
 
 export default lesson;
