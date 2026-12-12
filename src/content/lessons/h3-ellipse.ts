@@ -16,9 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "말뚝 두 개로 그리는 꽃밭",
-    md: `정원사가 갸름한 꽃밭을 만들 때 쓰는 방법이 있어요. 땅에 **말뚝 두 개**를 박고, 두 말뚝에 **줄 한 가닥**의 양 끝을 묶어요. 그다음 막대로 줄을 팽팽하게 당긴 채 한 바퀴 돌면 땅에 곡선이 그려져요.
-
-아래에서 연필 P를 끌어 한 바퀴 돌아보세요. 어떤 모양이 그려지나요? 돌아가는 동안 **파란 줄**과 **주황 줄**의 길이는 계속 바뀌는데, 바뀌지 않는 것은 무엇일까요?`,
+    comic: [
+      {
+        scene: "park",
+        narration: "꽃밭을 만드는 날",
+        actors: [{ who: "worker", name: "정원사", mood: "happy", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        prop: { item: "flag", count: 2, label: "말뚝 8 m 간격" },
+        lines: [
+          { who: "worker", text: "말뚝 두 개를 8 m 떨어뜨려 박고, 10 m 줄의 두 끝을 묶었어요." },
+          { who: "doyun", text: "줄을 막대로 팽팽하게 당긴 채 돌면서 긋는 거예요?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "줄을 묶고 돌리면 당연히 원이지. 반지름 5 m짜리!" },
+          { who: "minseo", text: "말뚝이 두 개인데도 원이 될까?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "도는 동안 두 줄의 길이는 계속 바뀌어요. 그래도 바뀌지 않는 건 무엇일까요?" }],
+      },
+    ],
+    md: "아래에서 연필 P를 끌어 한 바퀴 돌아보세요. 어떤 모양이 그려지나요? **파란 줄**과 **주황 줄**의 길이도 함께 지켜보세요.",
     widget: { widget: "H3ConicEllipsePins", params: { mode: "string", a: 5, c: 4, t: 60 } },
   },
 
@@ -99,6 +122,11 @@ const lesson: Lesson = {
           caption: "P가 (0, b)에 있을 때 두 줄은 각각 몇인가요? 분홍 c, 보라 b, 파란 빗변으로 된 직각삼각형을 보세요.",
         },
         {
+          type: "anim",
+          anim: "H3EllipseStringVertex",
+          caption: "줄 길이 $2a$에서 가로 반지름 $a$와 직각삼각형이 어떻게 나오는지 보세요.",
+        },
+        {
           type: "text",
           md: `초점을 $F(c, 0)$, $F'(-c, 0)$에 두고 줄 길이를 $2a$라 해요. 연필이 오른쪽 끝 $(a, 0)$에 오면 두 줄은 $(a - c)$와 $(a + c)$라서 합이 $2a$예요. 그래서 줄 길이의 절반 $a$가 가로 반지름이에요.
 
@@ -124,6 +152,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "equation.6",
           question: {
             kind: "numeric",
             prompt: "타원 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$의 두 초점은 $(c, 0)$, $(-c, 0)$이에요. 양수 $c$는 얼마일까요?",
@@ -363,6 +392,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "원이 아니라 갸름한 타원이 그려졌어!" },
+        { who: "minseo", text: "두 줄을 더하면 언제나 줄 길이 10 m였거든." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "두 말뚝(초점)까지의 거리의 합이 일정한 점들, 그게 타원이에요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3EllipseStringVertex" },
+    tex: "\\begin{gathered} \\overline{PF} + \\overline{PF'} = 2a \\\\ \\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1, \\quad c^2 = a^2 - b^2 \\end{gathered}",
+    line: "두 초점까지의 거리의 합이 $2a$로 일정한 점들이 타원이에요.",
+  },
 };
 
 export default lesson;
