@@ -126,7 +126,9 @@ function checkPanels(where: string, panels: ComicPanel[], err: Err) {
     }
     if (p.narration && visibleLength(p.narration) > LIMIT.narration) err(`${at}: 해설 상자가 김(${visibleLength(p.narration)}자 > ${LIMIT.narration})`);
     if (p.prop) {
-      if ("item" in p.prop) {
+      // 타입 검사보다 먼저 돌 때도 있어서, 글자 하나만 쓴 소품은 알아볼 수 있게 알린다
+      if (typeof p.prop !== "object") err(`${at}: 소품은 { item: "…" } 이나 { anim: "…" } 모양으로 써요 (받은 값 ${JSON.stringify(p.prop)})`);
+      else if ("item" in p.prop) {
         if (!PROP_SET.has(p.prop.item)) err(`${at}: 없는 소품 ${p.prop.item}`);
         if (p.prop.count != null && !(p.prop.count >= 1 && p.prop.count <= 12)) err(`${at}: 소품 개수는 1~12`);
       } else needAnim(at, p.prop.anim, p.prop.params, err);
