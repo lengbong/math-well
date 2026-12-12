@@ -15,9 +15,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "빛을 한 점에 모으는 거울",
-    md: `위성 안테나나 자동차 전조등의 거울을 옆에서 자르면 같은 모양의 곡선이 나와요. 이 곡선에는 특별한 점이 하나 있어서, 안테나는 멀리서 온 전파를 그 점에 모으고 전조등은 그 점에 둔 전구의 빛을 곧게 내보내요.
-
-이 곡선을 그리는 규칙은 아주 단순해요. **핀 하나(F)와 자 하나(준선)**만 있으면 돼요. 아래에서 점 P를 끌어 보세요. 핀까지의 **파란 줄**과 자까지의 **주황 줄**이 똑같아지는 곳을 모으면 어떤 모양이 될까요?`,
+    comic: [
+      {
+        scene: "street",
+        narration: "옥상의 위성 안테나",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "doyun", mood: "happy", pose: "point" }],
+        prop: { item: "building" },
+        lines: [
+          { who: "harin", text: "안테나 접시는 왜 저렇게 오목하게 휘었을까?" },
+          { who: "doyun", text: "멀리서 온 전파를 한 점에 모으려고. 전조등 거울도 같은 모양이래." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "그럼 원을 잘라서 만들면 되겠네. 원이 제일 둥그니까!" },
+          { who: "minseo", text: "원이 아니래. 핀 하나와 자 하나만 있으면 그린대." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "harin", mood: "surprised" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "핀까지의 거리와 자까지의 거리가 같은 점을 모으면 어떤 모양일까요?" }],
+      },
+    ],
+    md: "아래에서 점 P를 끌어 보세요. 핀 F까지의 **파란 줄**과 자(준선)까지의 **주황 줄**이 똑같아지는 곳을 찾을 수 있나요?",
     widget: { widget: "H3ConicParabolaPin", params: { mode: "trace", P: [2, 1] } },
   },
 
@@ -45,6 +68,11 @@ const lesson: Lesson = {
           },
         },
         {
+          type: "anim",
+          anim: "H3ParabolaCompassStamps",
+          caption: "핀까지의 길이와 자까지의 길이가 같은 곳을 하나씩 찾아 도장을 찍는 모습을 보세요.",
+        },
+        {
           type: "text",
           md: `파란 줄은 P에서 핀 F까지의 거리예요. 주황 줄은 P에서 자(직선)까지의 거리인데, 늘 **자에 수직으로** 재요. 점과 직선 사이의 거리는 수선의 길이니까요(고1).
 
@@ -52,6 +80,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "stamp.2",
           question: {
             kind: "numeric",
             prompt: "핀 F가 $(3, 0)$, 자(준선)가 직선 $x = -3$이에요. 두 줄이 같은 곡선 위의 점 P의 $x$좌표가 5일 때, 파란 줄 PF의 길이는 얼마일까요?",
@@ -363,6 +392,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "원이 아니라 포물선이었어! 핀이 그 특별한 점이고." },
+        { who: "minseo", text: "도장마다 파란 줄과 주황 줄이 똑같았지." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "핀이 초점, 자가 준선이에요. 둘에서 같은 거리인 점들이 포물선을 이뤄요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3ParabolaCompassStamps" },
+    tex: "\\begin{gathered} \\text{초점 } F(p, 0), \\ \\text{준선 } x = -p \\\\ y^2 = 4px \\end{gathered}",
+    line: "초점까지의 거리와 준선까지의 거리가 같은 점들이 포물선이에요.",
+  },
 };
 
 export default lesson;
