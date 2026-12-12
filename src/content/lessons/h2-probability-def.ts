@@ -26,9 +26,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "합이 7과 합이 10 이상, 어느 쪽이 잘 나올까요?",
-    md: `주사위 두 개를 던져 눈의 합을 봐요. 친구는 "합이 10 이상"에, 나는 "합이 7"에 걸었어요. 누가 더 유리할까요?
-
-합은 2부터 12까지 11가지라서 '합이 7'은 $\\frac{1}{11}$일 것 같지만, 아래 판을 보면 생각이 달라져요. 두 사건을 바꿔 가며 **파랗게 칠해지는 칸의 수**를 비교해 보세요.`,
+    comic: [
+      {
+        scene: "home",
+        narration: "주사위 두 개로 내기",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "proud" }],
+        prop: { item: "dice", count: 2 },
+        lines: [
+          { who: "doyun", text: "두 눈의 합이 10\u00a0이상이면 내가 1점이야." },
+          { who: "junho", text: "그럼 난 합이 딱 7일 때 1점!" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "합은 2부터 12까지 11가지. 10 이상은 셋, 7은\u00a0하나니까 내가 불리해!" },
+          { who: "minseo", text: "11가지 합이 다 똑같이 잘 나올까?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "그러고 보니 합 7은 꽤 자주 나오던데…" },
+          { who: "pago", text: "두 주사위의 결과를 빠짐없이 늘어놓으면, 어느 쪽이 더 많을까요?" },
+        ],
+      },
+    ],
+    md: "아래 판은 주사위 두 개의 결과를 빠짐없이 늘어놓은 거예요. 두 사건을 바꿔 가며 **파랗게 칠해지는 칸의 수**를 비교해 보세요.",
     widget: { widget: "H2ProbDiceBoard", params: { a: "sum7", aChoices: ["sum7", "sum10"], showB: false } },
   },
 
@@ -76,12 +102,18 @@ const lesson: Lesson = {
           caption: "사건을 바꿔 보세요. 파란 칸의 수와 P(A)는 어떤 관계인가요? 확률이 1이나 0이 되려면 어떻게 칠해져야 할까요?",
         },
         {
+          type: "anim",
+          anim: "H2ProbSumStacks",
+          caption: "36칸을 합이 같은 칸끼리 쌓아 보면 합 7과 합 10 이상은 각각 몇 칸인지 보세요.",
+        },
+        {
           type: "text",
           md: "처음 내기의 답: '합이 7'도 '합이 10 이상'도 파란 칸이 **6칸**씩이라 둘은 똑같이 유리해요. 주사위가 고르게 만들어졌다면 36칸이 모두 **같은 정도로** 나올 거라고 기대할 수 있어요. 이럴 때 사건 $A$가 일어날 확률은 칠한 칸의 수를 전체 칸의 수로 나눈 값이에요. 이것을 **수학적 확률**이라고 해요.",
         },
         { type: "math", tex: "P(A) = \\frac{n(A)}{n(S)}" },
         {
           type: "check",
+          key: "math-prob.3",
           question: {
             kind: "numeric",
             prompt: "주사위 두 개를 던질 때 **두 눈이 같을** 확률을 구해 보세요.",
@@ -394,6 +426,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }],
+      prop: { anim: "H2ProbSumStacks" },
+      lines: [{ who: "junho", text: "합 7도, 합 10\u00a0이상도 36칸 중 6칸씩! 도윤이랑 나랑 똑같이 유리했네." }],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "같은 정도로 나오는 건 11가지 합이 아니라 36칸이었어." },
+        { who: "pago", text: "그 칸들 중 몇 칸인지 세어 전체 칸 수로 나누면 확률이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2ProbSumStacks" },
+    tex: "\\begin{aligned} P(A) &= \\frac{n(A)}{n(S)} \\\\ P(A \\cup B) &= P(A) + P(B) \\\\ &\\quad - P(A \\cap B) \\end{aligned}",
+    line: "같은 정도로 나오는 결과를 세어 나눠요. 겹친 칸은 한 번만 세요.",
+  },
 };
 
 export default lesson;
