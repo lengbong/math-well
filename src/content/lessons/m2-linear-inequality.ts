@@ -19,11 +19,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "만 원으로 몇 권까지?",
-    md: `만 원을 들고 문구점에 갔어요. 1500원짜리 필통 하나는 꼭 사야 하고, 남은 돈으로 800원짜리 공책을 되도록 많이 사고 싶어요. 공책을 $x$권 산다면 조건은 이래요.
-
-$$800x + 1500 \\le 10000$$
-
-아래에서 $x$에 수를 넣어 보세요. 몇 권까지 살 수 있나요? 수를 하나씩 넣지 않고 한 번에 알아내는 방법은 없을까요?`,
+    comic: [
+      {
+        scene: "shop",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy" }],
+        prop: { item: "bill", label: "$10000$원" },
+        lines: [
+          { who: "doyun", text: "만 원으로 $1500$원짜리 필통 하나는 꼭\u00a0사야\u00a0해." },
+          { who: "minseo", text: "남은 돈으로 $800$원짜리 공책을 최대한\u00a0사자!" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "calculator", label: "$8500 \\div 800 = 10.625$" },
+        lines: [
+          { who: "junho", text: "남는 돈 $8500$원을 $800$으로 나누면 $10.625$. 반올림해서 $11$권!" },
+          { who: "harin", text: "개수도 반올림해도 되는\u00a0걸까?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "그럼 공책은 몇 권까지 살 수\u00a0있지?" },
+          { who: "pago", text: "공책을 한 권씩 늘리면서 모두 얼마가 되는지 볼까요?" },
+        ],
+      },
+    ],
+    md: "공책을 $x$권 산다면 조건은 $800x + 1500 \\le 10000$이에요. 아래에서 $x$에 수를 넣어 몇 권까지 되는지 찾아보세요.",
     widget: { widget: "InequalitySolutionRay", params: { mode: "test", inequality: "800x + 1500 <= 10000", min: 0, max: 14, x: 3 } },
   },
 
@@ -190,6 +214,11 @@ $$800x + 1500 \\le 10000$$
       title: "활용: 최대 몇 개, 적어도 몇 번",
       blocks: [
         {
+          type: "anim",
+          anim: "M2NotebookBudget",
+          caption: "만 원 안에 필통과 공책을 차례로 채우며 공책이 몇 권까지 들어가는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: `처음 문제를 풀어 봐요. $800x + 1500 \\le 10000$에서 $800x \\le 8500$, 그래서 $x \\le 10.625$예요. 공책의 수는 자연수라서 **최대 10권**이에요.
 
@@ -203,6 +232,7 @@ $$800x + 1500 \\le 10000$$
         },
         {
           type: "check",
+          key: "application.2",
           question: {
             kind: "numeric",
             prompt: "위 수영장 문제에서, 한 달에 적어도 몇 번 가야 회원권을 사는 쪽이 이득일까요?",
@@ -425,6 +455,28 @@ $$800x + 1500 \\le 10000$$
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$800 \\times 11 + 1500 = 10300$" },
+      lines: [
+        { who: "junho", text: "$11$권이면 $10300$원이라 만\u00a0원을 넘네!" },
+        { who: "minseo", text: "$x \\le 10.625$인 자연수 중 가장 큰 $10$권까지\u00a0살\u00a0수\u00a0있어." },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "맞아요. 개수를 물을 때는 해의 범위 안에서 알맞은 자연수를 골라요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2NotebookBudget" },
+    tex: "ax > b,\\ a < 0 \\Rightarrow x < \\frac{b}{a}",
+    line: "이항해 정리하고, 음수로 나누면 부등호를 뒤집어요. 개수는 범위 안의 자연수로 답해요.",
+  },
 };
 
 export default lesson;
