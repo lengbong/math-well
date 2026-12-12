@@ -18,9 +18,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "물로켓은 어디서 가장 높을까요?",
-    md: `물로켓을 쏘아 올렸어요. 쏜 지점에서 옆으로 $x$ m 떨어진 곳에서 물로켓의 높이를 $y$ m라 할 때, $y = -x^2 + 4x + 1$이라고 해요.
-
-$y = a(x - p)^2 + q$ 꼴이면 꼭짓점이 바로 보였는데, 이 식에서는 가장 높은 곳이 어디인지 바로 보이지 않아요. $a$, $b$, $c$를 바꿔 보며 꼭짓점이 어떻게 움직이는지 살펴보세요.`,
+    comic: [
+      {
+        scene: "sports",
+        narration: "운동장에서 물로켓 쏘기",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "bottle", label: "물로켓" },
+        lines: [
+          { who: "doyun", text: "물로켓이 날아간 길을 식으로 나타냈대." },
+          { who: "minseo", text: "가장 높이 올라간 곳은 몇\u00a0m일까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$y = -x^2 + 4x + 1$" },
+        lines: [
+          { who: "junho", text: "끝에 더한 수가 꼭대기 높이였잖아. 답은 1\u00a0m!" },
+          { who: "harin", text: "식 모양이 다른데 끝\u00a0수가 꼭대기야? 왜?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "1\u00a0m는 $x = 0$일 때, 쏘는 순간의 높이야." },
+          { who: "pago", text: "높이가 다시 1\u00a0m가 되는 곳을 찾으면 꼭대기가 보일까요?" },
+        ],
+      },
+    ],
+    md: "쏜 곳에서 옆으로 $x$ m 갔을 때 높이가 $y$ m예요. 아래에서 $a$, $b$, $c$를 바꿔 보며 꼭짓점이 어떻게 움직이는지 살펴보세요.",
     widget: { widget: "ParabolaCoeffReader", params: { a: -1, b: 4, c: 1, pair: false, vertexForm: false, view: [-3, 7, -4, 7] } },
   },
 
@@ -132,6 +159,11 @@ $y = a(x - p)^2 + q$ 꼴이면 꼭짓점이 바로 보였는데, 이 식에서�
           caption: "a = 1, b = −4일 때 짝점의 x좌표는 얼마인가요? a = 2로 바꾸면요?",
         },
         {
+          type: "anim",
+          anim: "M3RocketPairAxis",
+          caption: "물로켓이 높이 $1$인 두 점을 지나요. 축은 두 점의 어디를 지나나요?",
+        },
+        {
           type: "math",
           tex: "\\begin{gathered} ax^2 + bx + c = c \\\\ x(ax + b) = 0 \\\\ x = 0 \\ \\text{또는}\\ x = -\\frac{b}{a} \\end{gathered}",
         },
@@ -142,6 +174,7 @@ $y = a(x - p)^2 + q$ 꼴이면 꼭짓점이 바로 보였는데, 이 식에서�
         },
         {
           type: "check",
+          key: "axis-from-pair.4",
           question: {
             kind: "numeric",
             prompt: "이차함수 $y = 2x^2 - 12x + 7$의 그래프의 축의 방정식이 $x = k$일 때, $k$의 값은 얼마일까요?",
@@ -389,6 +422,31 @@ $y = a(x - p)^2 + q$ 꼴이면 꼭짓점이 바로 보였는데, 이 식에서�
       },
     },
   ],
+  outro: [
+    {
+      scene: "sports",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$x(-x + 4) = 0$" },
+      lines: [
+        { who: "junho", text: "끝의 1은 쏘는 높이였구나. 다시 1\u00a0m인 곳은 $x = 4$!" },
+        { who: "minseo", text: "그 한가운데 $x = 2$에서 $y = 5$야. 5\u00a0m까지 올라갔어." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      prop: { item: "paper", label: "$y = -(x - 2)^2 + 5$" },
+      lines: [
+        { who: "junho", text: "완전제곱식으로 고쳐도 꼭짓점이 $(2, 5)$네!" },
+        { who: "pago", text: "맞아요. 높이가 같은 두 점의 한가운데에 축이 있어요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3RocketPairAxis" },
+    tex: "\\begin{gathered} y = ax^2 + bx + c \\\\ \\text{축 } x = -\\frac{b}{2a} \\end{gathered}",
+    line: "$y = ax^2 + bx + c$의 그래프도 $y = ax^2$의 그래프를 옮긴 포물선이에요. 축은 높이가 $c$인 두\u00a0점의 한가운데예요.",
+  },
 };
 
 export default lesson;

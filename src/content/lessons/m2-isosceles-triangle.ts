@@ -12,9 +12,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "지붕의 양쪽 경사는 왜 똑같을까?",
-    md: `뾰족한 지붕을 앞에서 보면 삼각형이에요. 목수는 양쪽 서까래의 **길이**만 같게 자르는데, 지붕을 올리고 나면 양쪽 **기울기**까지 똑같아져요. 각도기를 대지 않았는데도요.
-
-아래 삼각형에서 밑변 BC는 고정되어 있어요. 꼭짓점 A를 끌어서 $\\overline{AB}$와 $\\overline{AC}$의 길이가 같아지게 해 보세요. 그 순간 $\\angle B$와 $\\angle C$는 어떻게 되나요?`,
+    comic: [
+      {
+        scene: "workshop",
+        actors: [{ who: "doyun", mood: "surprised" }, { who: "worker", name: "목수", mood: "happy", pose: "point" }],
+        prop: { item: "ruler", label: "같은 길이" },
+        lines: [
+          { who: "worker", text: "서까래 두 개를 똑같은 길이로 잘라 지붕 꼭대기에서 맞대요." },
+          { who: "doyun", text: "양쪽 기울기는 언제 맞춰요?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "worker", name: "목수" }],
+        lines: [
+          { who: "junho", text: "각도기로 양쪽 각을 하나씩 재서 맞춰야죠!" },
+          { who: "worker", text: "각도기는 안 대요. 그래도 양쪽 기울기가 똑같아져요." },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "길이만 맞췄는데 왜 기울기까지 같아질까?" },
+          { who: "pago", text: "지붕 삼각형을 반으로 접어 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: "아래 삼각형에서 밑변 BC는 고정되어 있어요. 꼭짓점 A를 끌어 $\\overline{AB} = \\overline{AC}$로 만들고, 그 순간 $\\angle B$와 $\\angle C$를 견주어 보세요.",
     widget: { widget: "IsoscelesBaseAngles", params: { mode: "free", A: [1.5, 3], lock: ["bisector"] } },
   },
 
@@ -74,6 +99,11 @@ const lesson: Lesson = {
           },
         },
         {
+          type: "anim",
+          anim: "M2IsoscelesFold",
+          caption: "꼭지각의 이등분선으로 접으면 B가 어디에 닿는지 보세요.",
+        },
+        {
           type: "text",
           md: `몇 번 재 본 것만으로는 '언제나'라고 말할 수 없어요. 그래서 이미 아는 사실만 써서 까닭을 밝히는데, 이것을 **증명**이라고 해요.
 
@@ -87,13 +117,14 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "base-angles.2",
           question: {
             kind: "numeric",
-            prompt: "$\\overline{AB} = \\overline{AC}$인 이등변삼각형 ABC에서 꼭지각 $\\angle A = 40°$예요. $\\angle B$는 몇 도일까요?",
+            prompt: "$\\overline{AB} = \\overline{AC}$인 이등변삼각형 ABC에서 꼭지각 $\\angle A = 40^\\circ$예요. $\\angle B$는 몇 도일까요?",
             answer: 70,
             unit: "°",
-            hints: ["세 내각의 합은 180°예요.", "두 밑각의 크기는 같아요. 남은 각을 똑같이 둘로 나눠요."],
-            explain: "$\\angle B + \\angle C = 180° - 40° = 140°$이고 $\\angle B = \\angle C$이므로 $\\angle B = 140° \\div 2 = 70°$예요.",
+            hints: ["세 내각의 합은 $180^\\circ$예요.", "두 밑각의 크기는 같아요. 남은 각을 똑같이 둘로 나눠요."],
+            explain: "$\\angle B + \\angle C = 180^\\circ - 40^\\circ = 140^\\circ$이고 $\\angle B = \\angle C$이므로 $\\angle B = 140^\\circ \\div 2 = 70^\\circ$예요.",
           },
         },
         {
@@ -122,7 +153,7 @@ const lesson: Lesson = {
           type: "text",
           md: `앞에서 $\\triangle ABD \\equiv \\triangle ACD$임을 보였어요. 그러면 대응변이니 $\\overline{BD} = \\overline{CD}$예요.
 
-또 대응각이니 $\\angle ADB = \\angle ADC$인데, 두 각을 더하면 평각 180°예요. 그래서 둘 다 90°, 곧 $\\overline{AD} \\perp \\overline{BC}$예요.`,
+또 대응각이니 $\\angle ADB = \\angle ADC$인데, 두 각을 더하면 평각 $180^\\circ$예요. 그래서 둘 다 $90^\\circ$, 곧 $\\overline{AD} \\perp \\overline{BC}$예요.`,
         },
         {
           type: "check",
@@ -149,7 +180,7 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "이제 거꾸로 생각해요. 변의 길이는 모르고 **두 내각의 크기가 같다**는 것만 알 때, 그 삼각형은 이등변삼각형일까요? $\\angle B$는 50°로 두고 $\\angle C$를 바꿔 보세요.",
+          md: "이제 거꾸로 생각해요. 변의 길이는 모르고 **두 내각의 크기가 같다**는 것만 알 때, 그 삼각형은 이등변삼각형일까요? $\\angle B$는 $50^\\circ$로 두고 $\\angle C$를 바꿔 보세요.",
         },
         {
           type: "check",
@@ -163,7 +194,7 @@ const lesson: Lesson = {
               return !!t && t.mode === "angles" && t.isosceles && t.angB === 50;
             },
             hints: ["∠C가 커질수록 변 AB의 길이는 어떻게 변하나요?", "∠C를 ∠B와 같게 맞춰 보세요."],
-            explain: "$\\angle C = 50° = \\angle B$가 되는 순간 $\\overline{AB} = \\overline{AC}$가 돼요. 조금이라도 다르면 두 변의 길이도 달라요.",
+            explain: "$\\angle C = 50^\\circ = \\angle B$가 되는 순간 $\\overline{AB} = \\overline{AC}$가 돼요. 조금이라도 다르면 두 변의 길이도 달라요.",
           },
         },
         {
@@ -179,7 +210,7 @@ const lesson: Lesson = {
           type: "callout",
           tone: "warn",
           title: "한 각이 50°인 이등변삼각형?",
-          md: "50°가 **꼭지각**이면 밑각은 65°, 65°예요. 50°가 **밑각**이면 세 각은 50°, 50°, 80°예요. 어느 각인지 정해 주지 않으면 답이 두 가지라는 것을 놓치기 쉬워요.",
+          md: "$50^\\circ$가 **꼭지각**이면 밑각은 $65^\\circ$, $65^\\circ$예요. $50^\\circ$가 **밑각**이면 세 각은 $50^\\circ$, $50^\\circ$, $80^\\circ$예요. 어느 각인지 정해 주지 않으면 답이 두 가지라는 것을 놓치기 쉬워요.",
         },
         {
           type: "callout",
@@ -198,7 +229,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "재 볼 수 있는 삼각형은 몇 개뿐이고, 자와 각도기에는 늘 오차가 있어요. 69.9°와 70°는 눈으로 구별하기 어려워요. 증명은 '두 변이 같다'는 사실 하나에서 출발해 **모든** 이등변삼각형에 통하는 까닭을 보여 줘요. 그래서 한 번 증명하면 다시 재 볼 필요가 없어요.",
+          md: "재 볼 수 있는 삼각형은 몇 개뿐이고, 자와 각도기에는 늘 오차가 있어요. $69.9^\\circ$와 $70^\\circ$는 눈으로 구별하기 어려워요. 증명은 '두 변이 같다'는 사실 하나에서 출발해 **모든** 이등변삼각형에 통하는 까닭을 보여 줘요. 그래서 한 번 증명하면 다시 재 볼 필요가 없어요.",
         },
       ],
       children: [
@@ -242,7 +273,7 @@ const lesson: Lesson = {
               answer: [
                 {
                   type: "text",
-                  md: "이번에는 조금 달라요. 수선의 발을 H라고 하면 $\\overline{AB} = \\overline{AC}$, $\\overline{AH}$는 공통, $\\angle AHB = \\angle AHC = 90°$예요. 그런데 직각이 두 변 사이에 **끼어 있지 않아서** SAS가 아니에요. 중1의 세 조건으로는 안 되고, 바로 다음에 배우는 **직각삼각형의 합동 조건**이 있어야 해요.",
+                  md: "이번에는 조금 달라요. 수선의 발을 H라고 하면 $\\overline{AB} = \\overline{AC}$, $\\overline{AH}$는 공통, $\\angle AHB = \\angle AHC = 90^\\circ$예요. 그런데 직각이 두 변 사이에 **끼어 있지 않아서** SAS가 아니에요. 중1의 세 조건으로는 안 되고, 바로 다음에 배우는 **직각삼각형의 합동 조건**이 있어야 해요.",
                 },
               ],
               leadsTo: "m1-triangle-congruence",
@@ -257,17 +288,17 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "네. 이등변삼각형은 '두 변의 길이가 같은 삼각형'이고, 정삼각형은 세 변이 다 같으니 그 조건을 넉넉히 만족해요. 덕분에 정삼각형의 세 각이 같은 것도 설명돼요. $\\overline{AB} = \\overline{AC}$이니 $\\angle B = \\angle C$, $\\overline{BA} = \\overline{BC}$이니 $\\angle A = \\angle C$예요. 세 각이 모두 같고 합이 180°이니 하나는 60°예요.",
+          md: "네. 이등변삼각형은 '두 변의 길이가 같은 삼각형'이고, 정삼각형은 세 변이 다 같으니 그 조건을 넉넉히 만족해요. 덕분에 정삼각형의 세 각이 같은 것도 설명돼요. $\\overline{AB} = \\overline{AC}$이니 $\\angle B = \\angle C$, $\\overline{BA} = \\overline{BC}$이니 $\\angle A = \\angle C$예요. 세 각이 모두 같고 합이 $180^\\circ$이니 하나는 $60^\\circ$예요.",
         },
       ],
       children: [
         {
           id: "why-angle-sum",
-          question: "세 내각의 합은 왜 180°였죠?",
+          question: "세 내각의 합은 왜 $180^\\circ$였죠?",
           answer: [
             {
               type: "text",
-              md: "한 꼭짓점을 지나고 마주 보는 변에 평행한 직선을 그으면, 엇각의 크기가 같아서 세 내각이 그 직선 위에 나란히 모여요. 일직선이 되니 합이 180°예요.",
+              md: "한 꼭짓점을 지나고 마주 보는 변에 평행한 직선을 그으면, 엇각의 크기가 같아서 세 내각이 그 직선 위에 나란히 모여요. 일직선이 되니 합이 $180^\\circ$예요.",
             },
           ],
           leadsTo: "m1-parallel-lines",
@@ -306,11 +337,11 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "$\\overline{AB} = \\overline{AC}$인 이등변삼각형 ABC에서 $\\angle A = 50°$예요. $\\angle C$는 몇 도일까요?",
+        prompt: "$\\overline{AB} = \\overline{AC}$인 이등변삼각형 ABC에서 $\\angle A = 50^\\circ$예요. $\\angle C$는 몇 도일까요?",
         answer: 65,
         unit: "°",
         hints: ["두 밑각의 크기는 같아요."],
-        explain: "$\\angle B = \\angle C$이고 둘의 합이 $180° - 50° = 130°$이므로 $\\angle C = 65°$예요.",
+        explain: "$\\angle B = \\angle C$이고 둘의 합이 $180^\\circ - 50^\\circ = 130^\\circ$이므로 $\\angle C = 65^\\circ$예요.",
       },
     },
     {
@@ -319,28 +350,28 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "$\\overline{AB} = \\overline{AC}$인 이등변삼각형 ABC에서 $\\angle B = 72°$예요. $\\angle A$는 몇 도일까요?",
+        prompt: "$\\overline{AB} = \\overline{AC}$인 이등변삼각형 ABC에서 $\\angle B = 72^\\circ$예요. $\\angle A$는 몇 도일까요?",
         answer: 36,
         unit: "°",
         hints: ["$\\angle C$의 크기부터 구해 보세요."],
-        explain: "$\\angle C = \\angle B = 72°$이므로 $\\angle A = 180° - 72° \\times 2 = 36°$예요.",
+        explain: "$\\angle C = \\angle B = 72^\\circ$이므로 $\\angle A = 180^\\circ - 72^\\circ \\times 2 = 36^\\circ$예요.",
       },
     },
     {
       id: "make-base-55",
-      title: "밑각을 55°로",
+      title: "밑각을 $55^\\circ$로",
       level: 2,
       question: {
         kind: "puzzle",
-        prompt: "꼭지각을 조절해서 **밑각이 55°**인 이등변삼각형을 만들어 보세요.",
+        prompt: "꼭지각을 조절해서 **밑각이 $55^\\circ$**인 이등변삼각형을 만들어 보세요.",
         widget: "IsoscelesBaseAngles",
         params: { mode: "apex", apex: 40, lock: ["bisector"] },
         goal: (s) => {
           const t = iso(s);
           return !!t && t.mode === "apex" && t.angB === 55;
         },
-        hints: ["밑각 두 개를 더하면 몇 도인가요?", "꼭지각은 180°에서 두 밑각의 합을 뺀 값이에요."],
-        explain: "두 밑각의 합이 $55° \\times 2 = 110°$이므로 꼭지각은 $180° - 110° = 70°$예요.",
+        hints: ["밑각 두 개를 더하면 몇 도인가요?", "꼭지각은 $180^\\circ$에서 두 밑각의 합을 뺀 값이에요."],
+        explain: "두 밑각의 합이 $55^\\circ \\times 2 = 110^\\circ$이므로 꼭지각은 $180^\\circ - 110^\\circ = 70^\\circ$예요.",
       },
     },
     {
@@ -349,11 +380,11 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "numeric",
-        prompt: "$\\overline{AB} = \\overline{AC}$인 이등변삼각형 ABC에서 꼭짓점 C의 외각의 크기가 110°예요. $\\angle A$는 몇 도일까요?",
+        prompt: "$\\overline{AB} = \\overline{AC}$인 이등변삼각형 ABC에서 꼭짓점 C의 외각의 크기가 $110^\\circ$예요. $\\angle A$는 몇 도일까요?",
         answer: 40,
         unit: "°",
-        hints: ["한 꼭짓점에서 내각과 외각의 합은 180°예요.", "$\\angle C$를 구하면 $\\angle B$도 알 수 있어요."],
-        explain: "$\\angle C = 180° - 110° = 70°$이고 $\\angle B = \\angle C = 70°$예요. 그래서 $\\angle A = 180° - 140° = 40°$예요.",
+        hints: ["한 꼭짓점에서 내각과 외각의 합은 $180^\\circ$예요.", "$\\angle C$를 구하면 $\\angle B$도 알 수 있어요."],
+        explain: "$\\angle C = 180^\\circ - 110^\\circ = 70^\\circ$이고 $\\angle B = \\angle C = 70^\\circ$예요. 그래서 $\\angle A = 180^\\circ - 140^\\circ = 40^\\circ$예요.",
       },
     },
     {
@@ -362,15 +393,15 @@ const lesson: Lesson = {
       level: 3,
       question: {
         kind: "puzzle",
-        prompt: "꼭짓점 A를 끌어 $\\overline{AB} = \\overline{AC}$이면서 **꼭지각 $\\angle A$가 90°**인 삼각형을 만들어 보세요. (밑변 BC의 길이는 6이에요.)",
+        prompt: "꼭짓점 A를 끌어 $\\overline{AB} = \\overline{AC}$이면서 **꼭지각 $\\angle A$가 $90^\\circ$**인 삼각형을 만들어 보세요. (밑변 BC의 길이는 6이에요.)",
         widget: "IsoscelesBaseAngles",
         params: { mode: "free", A: [-2, 4], bisector: true },
         goal: (s) => {
           const t = iso(s);
           return !!t && t.mode === "free" && t.isosceles && Math.abs(t.angA - 90) < 1e-3;
         },
-        hints: ["꼭지각이 90°이면 밑각은 몇 도여야 하나요?", "꼭지각의 이등분선 AD를 그으면 △ABD의 세 각은 45°, 45°, 90°예요. 그러면 △ABD도 이등변삼각형이에요."],
-        explain: "밑각은 $(180° - 90°) \\div 2 = 45°$예요. 꼭지각의 이등분선 AD는 밑변을 수직이등분하므로 $\\overline{BD} = 3$이고, $\\triangle ABD$에서 $\\angle B = \\angle BAD = 45°$이니 $\\overline{AD} = \\overline{BD} = 3$이에요. A를 밑변의 한가운데에서 3칸 위에 두면 돼요.",
+        hints: ["꼭지각이 $90^\\circ$이면 밑각은 몇 도여야 하나요?", "꼭지각의 이등분선 AD를 그으면 △ABD의 세 각은 $45^\\circ$, $45^\\circ$, $90^\\circ$예요. 그러면 △ABD도 이등변삼각형이에요."],
+        explain: "밑각은 $(180^\\circ - 90^\\circ) \\div 2 = 45^\\circ$예요. 꼭지각의 이등분선 AD는 밑변을 수직이등분하므로 $\\overline{BD} = 3$이고, $\\triangle ABD$에서 $\\angle B = \\angle BAD = 45^\\circ$이니 $\\overline{AD} = \\overline{BD} = 3$이에요. A를 밑변의 한가운데에서 3칸 위에 두면 돼요.",
       },
     },
     {
@@ -387,10 +418,32 @@ const lesson: Lesson = {
           "$\\angle BDC$는 $\\triangle ABD$의 외각이에요. 그리고 $\\triangle BCD$도 이등변삼각형이에요.",
           "세 내각 $\\angle A$, $\\angle ABC$, $\\angle C$를 모두 $x$로 나타내 더해 보세요.",
         ],
-        explain: "$\\angle A = x$라고 하면 $\\overline{DA} = \\overline{DB}$이므로 $\\angle ABD = x$이고, 외각 $\\angle BDC = x + x = 2x$예요. $\\overline{BD} = \\overline{BC}$이므로 $\\angle C = \\angle BDC = 2x$, 또 $\\overline{AB} = \\overline{AC}$이므로 $\\angle ABC = \\angle C = 2x$예요. 세 내각의 합에서 $x + 2x + 2x = 180°$, $x = 36°$예요.",
+        explain: "$\\angle A = x$라고 하면 $\\overline{DA} = \\overline{DB}$이므로 $\\angle ABD = x$이고, 외각 $\\angle BDC = x + x = 2x$예요. $\\overline{BD} = \\overline{BC}$이므로 $\\angle C = \\angle BDC = 2x$, 또 $\\overline{AB} = \\overline{AC}$이므로 $\\angle ABC = \\angle C = 2x$예요. 세 내각의 합에서 $x + 2x + 2x = 180^\\circ$, $x = 36^\\circ$예요.",
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2IsoscelesFold" },
+      lines: [{ who: "harin", text: "반으로 접으니 B가 C에 꼭\u00a0닿아. 그래서 두 밑각이 같구나!" }],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "길이만 맞추면 기울기는 저절로 같아지는 거였네." },
+        { who: "pago", text: "두 변의 길이가 같으면 두\u00a0밑각의 크기도 같아요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2IsoscelesFold" },
+    tex: "\\angle B = \\angle C",
+    line: "이등변삼각형은 꼭지각의 이등분선으로 접으면 꼭 포개어져요. 그래서 두 밑각의 크기가 같아요.",
+  },
 };
 
 export default lesson;

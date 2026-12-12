@@ -18,9 +18,44 @@ const lesson: Lesson = {
 
   hook: {
     title: "피자를 나눌수록",
-    md: `피자 4판을 $x$명이 똑같이 나눠 먹으면 한 사람의 몫은 $y = \\frac{4}{x}$판이에요. 2명이면 2판, 8명이면 반 판이에요.
-
-사람이 100명, 1000명으로 늘어나면 몫은 어떻게 될까요? 0판이 될까요? 곡선 위의 파란 점을 오른쪽으로 멀리 끌어 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "시험 끝난 날",
+        actors: [
+          { who: "doyun", mood: "happy", pose: "cheer" },
+          { who: "minseo", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "doyun", text: "피자 4판 시켰어! 다\u00a0같이 똑같이 나눠 먹자." },
+          { who: "minseo", text: "2명이면 2판씩, 8명이면 반\u00a0판씩이네." },
+        ],
+        prop: { item: "pizza", count: 4, label: "4판" },
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "junho", mood: "proud", pose: "point" },
+          { who: "harin", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "junho", text: "1000명이 오면 한\u00a0사람\u00a0몫은 결국 0판이겠다!" },
+          { who: "harin", text: "부스러기라도 받잖아. 왜 0판이야?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "doyun", mood: "surprised", pose: "stand" },
+          { who: "pago", mood: "thinking", pose: "peek" },
+        ],
+        lines: [
+          { who: "doyun", text: "0판이면 피자 4판은 어디로 사라지는데?" },
+          { who: "pago", text: "사람이 끝없이 늘어나면 한\u00a0사람의 몫은 0판이 될까요?" },
+        ],
+      },
+    ],
+    md: "곡선 위의 파란 점을 오른쪽으로 멀리 끌어 보세요. 사람 수 $x$가 커질 때 한\u00a0사람의 몫 $y = \\frac{4}{x}$는 어떻게 되나요?",
     widget: { widget: "FuncRationalAsymptote", params: { k: 4, lock: true, walker: true, walkerX: 2, view: [-1, 11, -1, 5] } },
   },
 
@@ -40,6 +75,11 @@ const lesson: Lesson = {
           md: "중학교에서 배운 반비례 $y = \\frac{k}{x}$의 그래프예요. 점이 오른쪽으로 갈수록 주황 막대가 짧아지지만 **0이 되지는 않아요.** 분자가 0이 아닌 2라서, $x$가 아무리 커져도 $\\frac{2}{x}$는 0이 될 수 없거든요.\n\n반대로 $y$축 쪽으로 가면 곡선이 끝없이 위로 솟아요. $x = 0$에서는 값이 아예 없어요.",
         },
         {
+          type: "anim",
+          anim: "H1RationalShareArea",
+          caption: "피자 4판의 몫을 기둥으로 세워 사람 수만큼 붙였어요. 기둥이 낮아질 때 넓이를 지켜보세요.",
+        },
+        {
           type: "callout",
           tone: "idea",
           title: "점근선",
@@ -47,6 +87,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "asymptote.3",
           question: {
             kind: "numeric",
             prompt: "$y = \\frac{6}{x}$에서 $x = 600$일 때 $y$의 값은 얼마일까요?",
@@ -386,6 +427,38 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [
+        { who: "junho", mood: "surprised", pose: "stand" },
+        { who: "pago", mood: "happy", pose: "peek" },
+      ],
+      lines: [
+        { who: "junho", text: "1000명이면 0.004판! 아무리 작아도 0판은 아니네." },
+        { who: "pago", text: "맞아요. 몫은 0에 한없이 가까워질 뿐이에요." },
+      ],
+      prop: { item: "paper", label: "4 ÷ 1000 = 0.004" },
+    },
+    {
+      scene: "classroom",
+      actors: [
+        { who: "doyun", mood: "happy", pose: "point" },
+        { who: "minseo", mood: "proud", pose: "stand" },
+      ],
+      lines: [
+        { who: "doyun", text: "사람 수와 몫을 곱하면 늘\u00a04판이니까 몫이 0일 수는 없구나." },
+        { who: "minseo", text: "그래서 $x$축이 점근선이야. 닿을 듯 닿지 않아." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H1RationalShareArea" },
+    tex: "y = \\frac{k}{x - p} + q \\quad (k \\ne 0)",
+    line: "$y = \\frac{k}{x - p} + q$의 그래프는 두 점근선 $x = p$, $y = q$에 한없이 다가가요.",
+  },
 };
 
 export default lesson;
