@@ -398,7 +398,7 @@ const lesson: Lesson = {
       scene: "street",
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "원이 아니라 포물선이었어! 핀이 그 특별한 점이고." },
+        { who: "junho", text: "원이 아니라 포물선이었어! 전파가 모이는 그 한 점이 핀이고." },
         { who: "minseo", text: "도장마다 파란 줄과 주황 줄이 똑같았지." },
       ],
     },

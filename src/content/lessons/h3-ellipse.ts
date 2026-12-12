@@ -158,7 +158,7 @@ const lesson: Lesson = {
             prompt: "타원 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$의 두 초점은 $(c, 0)$, $(-c, 0)$이에요. 양수 $c$는 얼마일까요?",
             answer: 4,
             hints: ["$a^2 = 25$, $b^2 = 9$예요.", "$c^2 = a^2 - b^2$이에요."],
-            explain: "$c^2 = 25 - 9 = 16$이라 $c = 4$예요. 위 그림의 처음 모습이 이 타원이에요(분홍 4, 보라 3, 파란 5).",
+            explain: "$c^2 = 25 - 9 = 16$이라 $c = 4$예요. 이 단계 맨 위 위젯의 처음 모습이 이 타원이에요(분홍 4, 보라 3, 파란 5).",
           },
         },
         {
@@ -382,7 +382,7 @@ const lesson: Lesson = {
       level: 3,
       question: {
         kind: "numeric",
-        prompt: "타원 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$의 두 초점 F, F′과 타원 위의 점 P에 대해 $\\angle FPF' = 90°$예요. 삼각형 $PFF'$의 넓이는 얼마일까요?",
+        prompt: "타원 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$의 두 초점 F, F′과 타원 위의 점 P에 대해 $\\angle FPF' = 90^\\circ$예요. 삼각형 $PFF'$의 넓이는 얼마일까요?",
         answer: 9,
         hints: [
           "$\\overline{PF} = s$, $\\overline{PF'} = t$로 놓아요. 줄 길이로 $s + t$, 피타고라스 정리로 $s^2 + t^2$을 알 수 있어요.",
@@ -410,7 +410,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "H3EllipseStringVertex" },
-    tex: "\\begin{gathered} \\overline{PF} + \\overline{PF'} = 2a \\\\ \\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1, \\quad c^2 = a^2 - b^2 \\end{gathered}",
+    tex: "\\begin{gathered} \\overline{PF} + \\overline{PF'} = 2a \\\\ \\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1 \\;\\; (a > b > 0) \\\\[4pt] \\text{초점 } (\\pm c, 0), \\ c^2 = a^2 - b^2 \\end{gathered}",
     line: "두 초점까지의 거리의 합이 $2a$로 일정한 점들이 타원이에요.",
   },
 };

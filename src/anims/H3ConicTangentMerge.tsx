@@ -41,7 +41,8 @@ const BLUE = C.function;
 const GREEN = C.geometry;
 const PURPLE = C.algebra;
 const PINK = C.data;
-const GOOD = C.good;
+/** 스치는 순간(만나는 점 1개 · D = 0) 강조 — 맞음/틀림이 아니라 "지금 볼 것"이라 gold */
+const HOT = C.gold;
 
 /** 직선 y = x + k를 넣은 이차식 4x² + 6kx + 3k² − 12 */
 const quad = (k: number) => (x: number) => 4 * x * x + 6 * k * x + 3 * k * k - 12;
@@ -103,7 +104,7 @@ export default function H3ConicTangentMerge({ t }: AnimProps) {
     }),
   );
 
-  const countColor = count === 1 ? GOOD : C.ink;
+  const countColor = count === 1 ? HOT : C.ink;
   const dTex = d4 > 0 ? "D > 0" : d4 === 0 ? "D = 0" : "D < 0";
 
   return (
@@ -167,7 +168,7 @@ export default function H3ConicTangentMerge({ t }: AnimProps) {
         <Label x={H.right - 4} y={H.Y(11)} size={18} anchor="end" color={countColor} weight={count === 1 ? "bold" : undefined}>
           {`근 ${count}개`}
         </Label>
-        <MathLabel tex={dTex} x={H.right - 4} y={H.Y(4)} size={22} anchor="end" color={d4 === 0 ? GOOD : C.ink} />
+        <MathLabel tex={dTex} x={H.right - 4} y={H.Y(4)} size={22} anchor="end" color={d4 === 0 ? HOT : C.ink} />
       </Fade>
     </g>
   );

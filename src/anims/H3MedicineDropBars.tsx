@@ -108,7 +108,8 @@ export default function H3MedicineDropBars({ t }: AnimProps) {
       {STEPS.map((s) => {
         const p = bar(s.i);
         if (p <= 0) return null;
-        const hot = BIG.has(s.i) ? big : 0;
+        // 금색 강조는 4장에서만 — 5장의 뚜껑(주황)과 같은 색이라 뚜껑·컵을 칠할 때 보라로 돌린다
+        const hot = BIG.has(s.i) ? big * (1 - color) : 0;
         const col = mix(BAR, C.gold, hot);
         return (
           <g key={s.i} opacity={barsFade}>
