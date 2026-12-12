@@ -16,9 +16,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "몇 번 접어야 할까?",
-    md: `지수함수에서는 "종이를 3번 접으면 몇 겹?"을 물었어요. 답은 $2^3 = 8$겹이에요.
-
-이번엔 거꾸로 물어요. **"8겹이 되려면 몇 번 접어야 할까?"** 겹 수를 넣으면 접은 횟수가 나오는 함수예요. 아래 파란 점 P를 끌어, 거울에 비친 초록 점 P′이 무엇을 알려 주는지 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "3번 → 8겹" },
+        lines: [
+          { who: "doyun", text: "종이를 3번 접으면 $2^{3} = 8$겹이야." },
+          { who: "minseo", text: "거꾸로, 겹 수를 넣으면 접은 횟수가 나오는 함수는 뭘까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "거꾸로니까 뒤집어서 $y = \\frac{1}{2^{x}}$이지!" },
+          { who: "harin", text: "8을 넣으면 $\\frac{1}{256}$인데, 그게 접은 횟수야?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "겹 수를 넣으면 접은 횟수가 나오는 그래프는 어떻게 생겼을까요?" }],
+      },
+    ],
+    md: `아래 파란 점 P를 끌어 보세요. 거울에 비친 초록 점 P′이 무엇을 알려 주나요?`,
     widget: { widget: "H2ExpFnLogMirror", params: { a: 2, px: 3 } },
   },
 
@@ -34,6 +56,11 @@ const lesson: Lesson = {
           caption: "파란 점 P를 곡선을 따라 끌어 보세요. P(3, 8)일 때 초록 점 P′의 좌표는 무엇이고, 그것은 무슨 뜻일까요?",
         },
         {
+          type: "anim",
+          anim: "H2LogMirrorSwap",
+          caption: "접은 횟수와 겹 수의 표에서 두 칸을 맞바꿔요. 그래프의 점들이 어디로 옮겨 가는지 보세요.",
+        },
+        {
           type: "text",
           md: "P(3, 8)은 '2를 3번 곱하면 8'이라는 뜻이에요. 거울에 비친 P′(8, 3)은 좌표를 맞바꿔 **'8이 되려면 2를 3번 곱한다'**, 곧 $\\log_2 8 = 3$을 알려 줘요.\n\n$y = 2^x$는 오르기만 하는 함수라 높이 하나에 $x$가 딱 하나 있어요(일대일대응). 그래서 거꾸로 되돌리는 함수, 곧 **역함수**가 있어요.",
         },
@@ -45,6 +72,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "ask-backwards.3",
           question: {
             kind: "numeric",
             prompt: "로그함수 $y = \\log_2 x$의 그래프가 점 $(16, k)$를 지나요. $k$의 값은 얼마일까요?",
@@ -357,6 +385,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "뒤집는 게 아니라 거울에 비춘 $y = \\log_{2} x$였어!" },
+        { who: "minseo", text: "8을 넣으면 $\\log_{2} 8 = 3$, 3번 접으면 돼." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "1024겹이면 $\\log_{2} 1024$, 10번이네." },
+        { who: "pago", text: "좌표를 맞바꾸면 역함수, 그게 로그함수예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2LogMirrorSwap" },
+    tex: "y = \\log_{a} x \\iff x = a^{y}",
+    line: "로그함수는 지수함수의 역함수예요. 그래프는 지수함수를 거울 y = x에 비춘 모양이에요.",
+  },
 };
 
 export default lesson;
