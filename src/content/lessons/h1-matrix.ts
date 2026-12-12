@@ -59,7 +59,7 @@ const lesson: Lesson = {
         ],
         lines: [
           { who: "doyun", text: "이모는 김밥이 두\u00a0달 동안 몇\u00a0그릇인지 한\u00a0칸에서 보고 싶대." },
-          { who: "pago", text: "합계 표의 1호점\u00a0김밥 칸에는 몇\u00a0그릇을 적어야 할까요?" },
+          { who: "pago", text: "합계 표의 1호점\u00a0김밥\u00a0칸에는 몇\u00a0그릇을 적어야 할까요?" },
         ],
       },
     ],

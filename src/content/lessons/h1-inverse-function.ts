@@ -42,7 +42,7 @@ const lesson: Lesson = {
           { who: "harin", mood: "thinking", pose: "think" },
         ],
         lines: [
-          { who: "junho", text: "거꾸로 하면 되지! 7을 2로 나누고 1을 빼면 2.5야!" },
+          { who: "junho", text: "거꾸로 하면 되지! 7을 2로\u00a0나누고 1을 빼면 2.5야!" },
           { who: "harin", text: "2.5를 넣으면 정말 7이 나와? 왜 그 순서야?" },
         ],
       },
@@ -441,8 +441,8 @@ const lesson: Lesson = {
         { who: "pago", mood: "happy", pose: "peek" },
       ],
       lines: [
-        { who: "junho", text: "1부터 빼고 2로 나눠야 했네! 7에서 6, 그리고 3!" },
-        { who: "pago", text: "맞아요. 마지막에 한 일부터 거꾸로 되돌려요." },
+        { who: "junho", text: "1부터 빼고 2로 나눠야\u00a0했네! 7에서 6, 그리고 3!" },
+        { who: "pago", text: "맞아요. 마지막에 한\u00a0일부터 거꾸로 되돌려요." },
       ],
       prop: { item: "paper", label: "7 → 6 → 3" },
     },
@@ -462,7 +462,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H1InverseUndoMachine" },
     tex: "y = f(x) \\iff x = f^{-1}(y)",
-    line: "일대일대응 $f$를 거꾸로 되돌리는 함수가 $f^{-1}$예요. 그래프는 $y = x$에 대칭이에요.",
+    line: "일대일대응 $f$를 거꾸로 되돌리는 함수가 $f^{-1}$예요. $f$와 $f^{-1}$의 그래프는 $y = x$에 대칭이에요.",
   },
 };
 

@@ -26,7 +26,7 @@ const lesson: Lesson = {
         prop: { item: "phone", label: "지금 점수 1점" },
         lines: [
           { who: "junho", text: "아이템 두 개 얻었다! 파랑은 3점 더하기, 보라는 점수 2배야." },
-          { who: "doyun", text: "지금 1점이잖아. 어느 것부터 쓸 거야?" },
+          { who: "doyun", text: "지금 1점이잖아. 어느\u00a0것부터 쓸 거야?" },
         ],
       },
       {
