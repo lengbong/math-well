@@ -15,10 +15,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "가로등에서 연석까지 가장 짧은 줄",
-    md: `길가에 가로등이 서 있고, 조금 떨어진 곳에 길게 연석이 놓여 있어요. 가로등 꼭대기 P에서 연석까지 줄을 팽팽하게 매려고 해요. 줄을 연석의 **어느 점**에 묶어야 가장 짧을까요?
-
-아래 그림에서 분홍 줄 PH의 끝 H를 연석(파랑 l)을 따라 옮겨 보세요. 줄이 가장 짧아지는 곳에서 무슨 일이 일어나는지 보세요.`,
+    md: "아래 그림에서 분홍 줄 PH의 끝 H를 연석(파랑 $l$)을 따라 옮겨 보세요. 줄이 가장 짧아지는 곳에서 무슨 일이 일어나는지 보세요.",
     widget: { widget: "H3SpaceThreePerp", params: { t: 3, angles: false } },
+    comic: [
+      {
+        scene: "street",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin" }],
+        lines: [
+          { who: "doyun", text: "축제 전구 줄을 가로등 꼭대기 P에서 연석까지 맬 거야." },
+          { who: "harin", text: "줄이 모자라. 가장 짧게 매야 해." },
+        ],
+        prop: { anim: "H3StreetlampRope", t: 0 },
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "밑동 O에서 가장 가까운 점은 바닥 얘기잖아. 줄은 비스듬하니까 따로 찾아야 해." },
+          { who: "minseo", text: "그럼 연석을 따라 한\u00a0뼘씩 다 재 봐야 할까?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "바닥의 가장 가까운 점이랑 정말 상관없을까?" },
+          { who: "pago", text: "줄을 연석의 어느 점에 묶어야 가장 짧을까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -73,6 +98,11 @@ const lesson: Lesson = {
             hints: ["값 표시줄에서 초록 OH와 $l$이 이루는 각을 보며 $90^\\circ$에 가까워지는 쪽으로 옮겨요.", "O에서 $l$에 가장 가까운 점이 어디인지 생각해 보세요."],
             explain: "H가 O에서 $l$에 내린 수선의 발에 오면 $OH \\perp l$이고, 바로 그때 $PH \\perp l$도 돼요. 이때 PH의 길이도 가장 짧아요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "H3StreetlampRope",
+          caption: "줄이 가장 짧아지는 곳을 찾고, 거기서 줄이 왜 연석과 수직인지 따라가 보세요.",
         },
         {
           type: "text",
@@ -361,6 +391,31 @@ PO와 OH는 O에서 **만나는 두 직선**이고, 둘 다 주황 삼각형이 
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "cheer" }],
+      lines: [
+        { who: "junho", text: "바닥에서 O와 가장 가까운 점이 줄도 가장 짧은 점이었네!" },
+        { who: "doyun", text: "거기서는 줄도 연석이랑 딱 직각이야." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
+      lines: [
+        { who: "harin", text: "그림자 OH가 연석과 수직이면, 줄 PH도 수직이구나." },
+        { who: "pago", text: "맞아요. 그게 삼수선 정리예요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H3StreetlampRope" },
+    tex: "\\begin{gathered} PO \\perp \\alpha,\\ OH \\perp l \\\\ \\implies PH \\perp l \\end{gathered}",
+    line: "가로등이 바닥에 수직이면, 그림자 OH가 $l$과 수직일 때 줄 PH도 $l$과 수직이에요.",
+  },
 };
 
 export default lesson;
