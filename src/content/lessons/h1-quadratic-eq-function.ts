@@ -16,9 +16,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "공과 드론은 몇 번 마주칠까요?",
-    md: `공을 비스듬히 던지면 공의 높이는 포물선을 그려요. 던진 곳에서 옆으로 $x$ m 간 곳에서 공의 높이를 $y = -x^2 + 4x$ (m)라고 해 볼게요.
-
-그 위로 드론이 **같은 높이로** 옆으로 날아가요(보라 선). 드론이 3 m 높이로 날면 공의 길과 몇 번 마주칠까요? 4 m라면요? 5 m라면요? 먼저 짐작한 다음, 보라 점을 위아래로 끌어 확인해 보세요.`,
+    comic: [
+      {
+        scene: "park",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy" }],
+        prop: { item: "graph", label: "$y = -x^{2} + 4x$" },
+        lines: [
+          { who: "doyun", text: "던진 공의 높이는 이렇게 포물선을 그려." },
+          { who: "minseo", text: "내 드론은 같은 높이로 옆으로만 날아가." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "공은 올라갔다 내려오니까 드론이랑 늘 두 번 마주치지!" },
+          { who: "harin", text: "드론이 5 m로 날아도? 공이 거기까지 올라가?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "높이를 바꿀 때마다 그려 보긴 힘들어." },
+          { who: "pago", text: "그리지 않고 식만으로 마주치는 횟수를 알 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "보라 점을 위아래로 끌어 드론의 높이를 3 m, 4 m, 5 m로 바꿔 보세요. 공의 길과 몇 번 마주치나요?",
     widget: {
       widget: "QuadLineMeetLab",
       params: {
@@ -169,6 +194,11 @@ const lesson: Lesson = {
           caption: "보라 점을 끌어 초록 점이 1개가 되게 해 보세요. 그때 금색 점선은 x축에 어떻게 닿나요?",
         },
         {
+          type: "anim",
+          anim: "H1GapBarsToAxis",
+          caption: "직선이 x축에 눕도록 금색 막대를 내려요. 초록 점은 어디로 가나요?",
+        },
+        {
           type: "text",
           md: "위의 경우 차이 포물선은 $(x^2 - 1) - (x + 1)$, 곧 $y = x^2 - x - 2$예요. 그래서 '포물선과 직선이 몇 번 만나나'는 '차이 포물선이 $x$축과 몇 번 만나나'와 같은 질문이 되고, 앞에서 본 판별식으로 답할 수 있어요.\n\n어떤 포물선 $y = ax^2 + bx + c$와 직선 $y = mx + n$이라도 똑같아요. 포물선의 식에서 직선의 식을 빼면 차이 포물선이 되고, 그것이 $x$축과 만나는 곳은 아래 방정식의 해예요.",
         },
@@ -180,6 +210,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "diff-parabola.5",
           question: {
             kind: "choice",
             prompt: "포물선 $y = x^2$과 직선 $y = 2x - 1$은 어떤 관계일까요?",
@@ -438,6 +469,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "$-x^{2} + 4x = 5$로 놓고 정리하면 $D < 0$이야." },
+        { who: "junho", text: "그럼 5 m에서는 아예 안 마주치는구나!" },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "4 m에서는 $D = 0$이라 딱 한 번 스치고." },
+        { who: "pago", text: "맞아요. 두 식을 같다고 놓으면 판별식이 답해 줘요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1GapBarsToAxis" },
+    tex: "ax^{2} + (b - m)x + (c - n) = 0",
+    line: "포물선과 직선이 만나는 점의 개수는 두 식을 같다고 놓은 이차방정식의 판별식으로 알 수 있어요.",
+  },
 };
 
 export default lesson;
