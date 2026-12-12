@@ -18,9 +18,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "줄넘기 대회, 어떤 모양일까?",
-    md: `어느 학교 줄넘기 대회 예선에 30명이 나왔어요. 처음 해 보는 친구도 있고, 줄넘기를 오래 해 온 친구도 있어요. 아래는 1분 기록을 막대로 그린 그림이에요.
-
-막대 밑의 점 하나하나가 친구 한 명의 기록이에요. **계급의 크기**를 바꿔 보세요. 같은 30명인데 그림의 인상이 그대로일까요?`,
+    comic: [
+      {
+        scene: "sports",
+        narration: "줄넘기 대회 예선, 30명",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral" }],
+        lines: [
+          { who: "doyun", text: "처음 해 보는 친구도, 몇 년째 하는 친구도 나왔대!" },
+          { who: "minseo", text: "1분 기록을 20회씩 묶어서 막대로 그려 봤어." },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "60~80회 막대에 6명이니까, 70회쯤 뛴 친구도 꽤 있겠네!" },
+          { who: "minseo", text: "막대만 보고 그렇게 말해도 될까?" },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "10회씩 묶어서 그려도 막대 모양이 똑같을까?" },
+          { who: "pago", text: "같은 30명을 다른 너비의 상자에 담아 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: "막대 밑의 점 하나가 친구 한 명이에요. **계급의 크기**를 바꿔 보며 70회대 막대를 살펴보세요.",
     widget: { widget: "HistogramBinWidth", params: { width: 20, layerToggles: false } },
   },
 
@@ -63,12 +88,14 @@ const lesson: Lesson = {
           params: { width: 20, layerToggles: false },
           caption: "도입의 줄넘기 대회 30명이에요. 가로축 아래 점 하나가 한 명이에요. 계급의 크기를 2로 하면 어떤가요? 10으로 하면 70회대에 무슨 일이 보이나요? 20으로 하면 그 모습이 남아 있나요?",
         },
+        { type: "anim", anim: "M1HistogramRebin" },
         {
           type: "text",
           md: "점(사람)은 하나도 바뀌지 않았어요. 바뀐 건 **상자의 너비**, 곧 계급의 크기뿐이에요. 그런데도 분홍 막대의 모양은 크게 달라져요.",
         },
         {
           type: "check",
+          key: "bin-width.2",
           question: {
             kind: "choice",
             prompt: "계급의 크기가 **10**일 때는 잘 보이는데, **20**일 때는 잘 보이지 않는 특징은 무엇일까요?",
@@ -395,6 +422,29 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "sports",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "10회씩 담으니 70회대는 0명이었어! 20회씩 묶어서 가려졌던 거구나." },
+        { who: "harin", text: "같은 30명인데 상자 너비만 바꿔도 그림이 달라지네." },
+      ],
+    },
+    {
+      scene: "sports",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "막대 하나 안에서 기록이 어디 있는지는 막대만 봐선 모르는구나." },
+        { who: "pago", text: "히스토그램을 볼 때는 계급의 크기부터 확인해요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1HistogramRebin" },
+    line: "막대의 높이는 도수예요. 같은 자료도 계급의 크기에 따라 모양이 달라 보여요.",
+  },
 };
 
 export default lesson;
