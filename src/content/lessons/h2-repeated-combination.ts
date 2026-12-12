@@ -19,9 +19,29 @@ const lesson: Lesson = {
 
   hook: {
     title: "사탕 4개를 세 명에게",
-    md: `똑같이 생긴 사탕 4개를 지우, 민호, 소라에게 나누어 주려고 해요. 한 개도 못 받는 사람이 있어도 괜찮아요.
-
-누가 몇 개를 받느냐만 다르면 다른 방법이에요. 모두 몇 가지일까요? 아래에서 −/+로 나누어 보며, 그 밑에 생기는 **사탕과 검은 칸막이의 줄**을 눈여겨보세요.`,
+    comic: [
+      {
+        scene: "home",
+        narration: "명절, 사촌 동생들과",
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "box", label: "똑같은 사탕 4개" },
+        lines: [
+          { who: "minseo", text: "사탕 4개를 지우, 민호, 소라에게 나눠 주자. 못 받는 사람이 있어도 된대." },
+          { who: "harin", text: "나누는 방법은 몇 가지나 될까?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }],
+        lines: [{ who: "junho", text: "사탕마다 세 명 중 하나를 고르니까 $3^4 = 81$가지지!" }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "사탕이 똑같다면, 누가 **몇 개** 받았는지만 따지면 되지 않을까요?" }],
+      },
+    ],
+    md: "아래에서 −/+로 나누어 보세요. 그 밑에 생기는 **사탕과 검은 칸막이의 줄**을 눈여겨보세요.",
     widget: { widget: "H2ProbCandyDivider", params: { names: KIDS, r: 4, collect: false } },
   },
 
@@ -67,6 +87,11 @@ const lesson: Lesson = {
           caption: "나누는 방법을 바꿀 때마다 아래 줄에서 검은 칸막이의 자리가 어떻게 움직이나요? 줄의 자리는 모두 몇 개인가요?",
         },
         {
+          type: "anim",
+          anim: "H2CandyBars",
+          caption: "나눈 사탕이 한 줄로 늘어서고 칸막이가 자리를 옮기는 것을 지켜보세요.",
+        },
+        {
           type: "text",
           md: `(2, 1, 1)로 나누면 줄은 **●●|●|●**이에요. 첫째 칸막이 왼쪽은 **분홍**(지우)의 몫, 두 칸막이 사이는 **파랑**(민호)의 몫, 오른쪽은 **초록**(소라)의 몫이에요. (0, 4, 0)이면 **|●●●●|**처럼 칸막이가 양 끝으로 가요.
 
@@ -74,6 +99,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "candy-bars.2",
           question: {
             kind: "choice",
             prompt: "사탕 줄 **●|●●●|**은 (지우, 민호, 소라)에게 어떻게 나눈 것일까요?",
@@ -368,6 +394,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "사탕 4개랑 칸막이 2개, 자리 6개 중 사탕 자리만 고르면 되네!" },
+        { who: "minseo", text: "그래서 ${}_{6}\\mathrm{C}_{4} = 15$가지야." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "똑같은 것을 나눌 때는 칸막이를 세워 줄로 세요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2CandyBars" },
+    tex: "{}_{n}\\mathrm{H}_{r} = {}_{n+r-1}\\mathrm{C}_{r}",
+    line: "똑같은 것 $r$개와 칸막이 $n-1$개를 늘어놓고, 그중 $r$자리를 고르면 돼요.",
+  },
 };
 
 export default lesson;
