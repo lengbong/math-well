@@ -87,7 +87,7 @@ export default function M3ZeroProductRects({ t }: AnimProps) {
     return Math.max(up, down);
   };
   const more = seg(t, 7.7, 8.1);
-  const curveOp = 1 - seg(t, 8.55, 8.85) + seg(t, 16.1, 16.5);
+  const curveOp = 1 - seg(t, 8.55, 8.85) + seg(t, 16.5, 16.9);
 
   /* 3. 납작하게: 세로를 0으로, 다시 가로를 0으로 */
   const squashB = seg(t, 8.9, 10.0);
@@ -101,14 +101,15 @@ export default function M3ZeroProductRects({ t }: AnimProps) {
   /* 4. 축 위의 꼭짓점 */
   const band = seg(t, 12.6, 13.0);
   const slide = seg(t, 12.9, 13.9);
-  const lift = seg(t, 14.1, 14.6) - seg(t, 14.9, 15.4);
-  const liftLabel = seg(t, 14.35, 14.6) * (1 - seg(t, 14.9, 15.15));
+  // 조금 뜬 채로 장면 4의 쉬는 그림까지 남았다가, 장면 5가 시작하면 축으로 돌아간다
+  const lift = seg(t, 14.1, 14.6) - seg(t, 16.05, 16.45);
+  const liftLabel = seg(t, 14.35, 14.6) * (1 - seg(t, 16.05, 16.3));
   const generic = seg(t, 12.6, 12.9);
 
   /* 5. 정리 */
-  const sum = seg(t, 16.1, 16.5);
-  const sum2 = seg(t, 16.5, 16.9);
-  const hit = pulse(t, 17.2, 1.2);
+  const sum = seg(t, 16.5, 16.9);
+  const sum2 = seg(t, 16.9, 17.3);
+  const hit = pulse(t, 17.6, 1.2);
 
   // 첫 직사각형: 넓이 24 → 납작(세로 0) → 축 위를 미끄러지기
   const A = lerp(a, 9, slide);

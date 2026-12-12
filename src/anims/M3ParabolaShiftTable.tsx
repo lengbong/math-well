@@ -77,8 +77,9 @@ export default function M3ParabolaShiftTable({ t }: AnimProps) {
   const nx = seg(t, 6.5, 6.9); // 새 x 칸
 
   /* 3. 새 x = 4의 높이는 원래 x = 2에서 */
-  const probe = seg(t, 7.4, 7.7) * (1 - seg(t, 10.3, 10.55));
-  const two = seg(t, 7.9, 8.2) * (1 - seg(t, 10.3, 10.55));
+  // 장면 3의 쉬는 그림까지 짚은 채로 두고, 장면 4가 시작하면 치운다
+  const probe = seg(t, 7.4, 7.7) * (1 - seg(t, 10.85, 11.1));
+  const two = seg(t, 7.9, 8.2) * (1 - seg(t, 10.85, 11.1));
 
   /* 4. 원래 x = x − 2, 그리고 줄마다 짝 짚기 */
   const goldCol = seg(t, 11.0, 11.5);

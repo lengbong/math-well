@@ -106,8 +106,10 @@ export default function M3RootSquaresOnLine({ t }: AnimProps) {
   const double = seg(t, 11.0, 11.3) * (1 - seg(t, 12.3, 12.5));
 
   /* 4. 넓이가 음수인 정사각형은 없다: x를 움직여 보기 */
-  const probeOn = seg(t, 12.6, 12.8) * (1 - seg(t, 15.1, 15.35));
-  const d = 3.2 * seg(t, 12.8, 13.6) - 6.4 * seg(t, 13.7, 14.9) + 3.2 * seg(t, 14.95, 15.3);
+  // x가 −2의 오른쪽 → 왼쪽으로 갔다가 x = −3.5에 멈춘다 — 왼쪽에서도 넓이는 (−1.5)² = 2.25로 양수
+  const probeOn = seg(t, 12.6, 12.8) * (1 - seg(t, 15.85, 16.05));
+  const d = 3.2 * seg(t, 12.8, 13.6) - 6.4 * seg(t, 13.7, 14.9) + 1.7 * seg(t, 14.95, 15.3);
+  const probeArea = seg(t, 15.25, 15.5);
 
   /* 5. 다시 넓이 9, 그리고 문자로 */
   const regrow = seg(t, 16.0, 16.8);
@@ -117,7 +119,7 @@ export default function M3RootSquaresOnLine({ t }: AnimProps) {
   // 정사각형의 한 변(가운데에서 해까지)
   const s = t < T.rule ? s2 : 3 * regrow;
   const squaresOn = t < T.none || t >= T.rule;
-  const rootsOn = t < T.rule ? 1 - seg(t, 12.3, 12.5) : 1;
+  const rootsOn = t < T.rule ? 1 - seg(t, 12.3, 12.5) : seg(t, 16.0, 16.25);
 
   const area9 = 1 - seg(t, 8.7, 8.9);
   const area4 = seg(t, 8.7, 8.9) * (1 - seg(t, 9.9, 10.1));
@@ -153,6 +155,9 @@ export default function M3RootSquaresOnLine({ t }: AnimProps) {
       {probeOn > 0 && (
         <g opacity={probeOn}>
           <Square a={-2} b={-2 + d} />
+          {probeArea > 0 && (
+            <MathLabel tex="2.25" x={NL.X(-2.75)} y={NL.y - 0.75 * U} size={20} color={C.algebra} halo={C.algebraSoft} opacity={probeArea} />
+          )}
         </g>
       )}
 

@@ -77,7 +77,8 @@ export default function M3RocketPairAxis({ t }: AnimProps) {
   const axisOn = seg(t, 8.4, 9.2);
   const axisRow = seg(t, 9.0, 9.3);
   const fold = seg(t, 9.4, 10.6);
-  const foldOn = seg(t, 9.25, 9.4) * (1 - seg(t, 11.0, 11.3));
+  // 접은 사본은 장면 3의 쉬는 그림까지 오른쪽 반에 겹친 채로 두고, 장면 4가 시작하면 치운다
+  const foldOn = seg(t, 9.25, 9.4) * (1 - seg(t, 11.65, 11.9));
 
   /* 4. 꼭짓점 */
   const top = seg(t, 11.9, 12.2);
@@ -118,7 +119,6 @@ export default function M3RocketPairAxis({ t }: AnimProps) {
 
       {/* 접히는 왼쪽 반 */}
       {foldOn > 0.001 && <polyline points={foldPts.join(" ")} fill="none" opacity={foldOn} style={{ stroke: C.gold, strokeWidth: 3, strokeDasharray: "7 5", strokeLinecap: "round" }} />}
-      {foldOn > 0.001 && <circle cx={r2(W.X(fx(0)))} cy={r2(W.Y(1))} r={5} opacity={foldOn} style={{ fill: C.gold }} />}
 
       {/* 0과 2, 2와 4 — 같은 거리 */}
       {halves > 0.001 && (
@@ -139,6 +139,8 @@ export default function M3RocketPairAxis({ t }: AnimProps) {
           <MathLabel tex="(4, 1)" x={W.X(4) - 10} y={W.Y(1) + 17} size={20} color={C.gold} anchor="end" />
         </g>
       )}
+      {/* 접히며 옮겨 가는 (0, 1) — 짝점의 고리 안에 겹쳐 앉는다 */}
+      {foldOn > 0.001 && <circle cx={r2(W.X(fx(0)))} cy={r2(W.Y(1))} r={5} opacity={foldOn} style={{ fill: C.gold }} />}
       {pairHit > 0.001 && <circle cx={r2(W.X(0))} cy={r2(W.Y(1))} r={r2(6 + 8 * pairHit)} style={{ fill: alpha(C.function, 0.25) }} />}
       <circle cx={r2(W.X(0))} cy={r2(W.Y(1))} r={6} style={{ fill: C.function }} />
       <MathLabel tex="(0, 1)" x={W.X(0) + 10} y={W.Y(1) + 17} size={20} color={C.function} anchor="start" />

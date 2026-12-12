@@ -37,7 +37,7 @@ const lesson: Lesson = {
         scene: "classroom",
         actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [
-          { who: "minseo", text: "새 꼭대기는 $x = 2$야. 거기서 높이가\u00a0$0$이 나와야 해." },
+          { who: "minseo", text: "새 꼭대기는 $x = 2$야. 거기서 $y$가\u00a0$0$이 나와야 해." },
           { who: "pago", text: "그럼 괄호\u00a0안은 $x + 2$일까요, $x - 2$일까요?" },
         ],
       },

@@ -261,7 +261,7 @@ export default function M3PathWidthCheck({ t }: AnimProps) {
           ))}
         </g>
       )}
-      {marker > 0.001 && <Line from={[NL.X(x), NL.y - 13]} to={[NL.X(x), NL.y + 13]} color={C.gold} width={4} opacity={marker} />}
+      {marker > 0.001 && <Line from={[NL.X(x), NL.y - 13]} to={[NL.X(x), NL.y + 7]} color={C.gold} width={4} opacity={marker} />}
       {rootsIn > 0.001 && (
         <g opacity={rootsIn}>
           {[

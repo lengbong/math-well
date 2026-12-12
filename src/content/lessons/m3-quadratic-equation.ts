@@ -38,11 +38,11 @@ const lesson: Lesson = {
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [
           { who: "harin", text: "곱해서 24가 되는 두 수는 너무 많아." },
-          { who: "pago", text: "곱이 얼마일 때 두 수 중 하나를 바로 알 수 있을까요?" },
+          { who: "pago", text: "곱이 얼마일 때 두\u00a0수 중 하나를 바로 알\u00a0수 있을까요?" },
         ],
       },
     ],
-    md: "$x(x + 2) = 24$를 정리하면 $x^2 + 2x - 24 = 0$이에요. 아래에서 $x$를 움직여 식의 값이 0이 되는 $x$를 모두 찾아보세요.",
+    md: "$x^2 + 2x - 24 = 0$은 $x(x + 2) = 24$를 정리한 식이에요. 아래에서 $x$를 움직여 식의 값이 0이 되는 $x$를 모두 찾아보세요.",
     widget: { widget: "QuadraticZeroProduct", params: { f1: [1, 6], f2: [1, -4], min: -8, max: 8, x: 0, factored: false } },
   },
 

@@ -513,14 +513,14 @@ const lesson: Lesson = {
       prop: { item: "paper", label: "$(x + 5)^2 = 64$" },
       lines: [
         { who: "harin", text: "귀퉁이 25를 양변에 더하니 $(x + 5)^2 = 64$야." },
-        { who: "junho", text: "$x + 5$가 $-8$이어도 되잖아! $x = -13$도 답이야." },
+        { who: "junho", text: "$x + 5$가 $-8$이어도 되잖아! $x = -13$도 해가 돼." },
       ],
     },
     {
       scene: "classroom",
       actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "junho", text: "제곱해서 64인 수가 두\u00a0개라 답도 두\u00a0개구나." },
+        { who: "junho", text: "한\u00a0변의 길이는 3이지만, 방정식의 해는 두\u00a0개구나." },
         { who: "pago", text: "맞아요. 이 과정을 문자로 하면 근의 공식이 돼요." },
       ],
     },

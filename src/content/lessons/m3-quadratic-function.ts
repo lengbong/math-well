@@ -29,7 +29,7 @@ const lesson: Lesson = {
         actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "proud", pose: "point" }],
         prop: { item: "paper", label: "$y = x^2$" },
         lines: [
-          { who: "minseo", text: "$y = x^2$ 위의 점 $(0, 0)$, $(1, 1)$, $(2, 4)$를 찍었어." },
+          { who: "minseo", text: "$y = x^2$ 위의 점을 $x = -2$부터 $2$까지 찍었어." },
           { who: "junho", text: "자로 쭉 이으면 끝! 맨\u00a0아래가 뾰족한 V자네." },
         ],
       },
@@ -433,7 +433,7 @@ const lesson: Lesson = {
       scene: "park",
       actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "분수 물줄기는 이 곡선을 거꾸로 엎은 모양이네." },
+        { who: "doyun", text: "분수 물줄기는 이런 곡선을 거꾸로 엎은 모양이네." },
         { who: "pago", text: "맞아요. $a$가 음수인 포물선처럼 위로 볼록해요." },
       ],
     },

@@ -6,7 +6,7 @@
  * 좌표는 실제 값 그대로다(가로 1 = 40, 세로 1 ≈ 27.7).
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
-import { Axes, C, Grid, Label, Line, MathLabel, Panel, Plot, alpha, clamp01, coordWindow, ease, mix, pulse, r2, seg } from "@/anims/kit";
+import { Arrow, Axes, C, Grid, Label, Line, MathLabel, Panel, Plot, alpha, clamp01, coordWindow, ease, mix, pulse, r2, seg } from "@/anims/kit";
 
 /** 장면 시각(초) */
 const T = { start: 0, triple: 3.6, half: 7.4, flip: 11.2, rule: 15.0, end: 18.8 };
@@ -164,6 +164,15 @@ export default function M3ParabolaStretch({ t }: AnimProps) {
             <circle cx={r2(W.X(x))} cy={r2(W.Y(y))} r={6.5} style={{ fill: C.function }} />
           </g>
         );
+      })}
+
+      {/* 창 밖으로 나간 점(높이 12, −12): 그쪽을 가리키는 화살표 — 정리 장면에서는 치운다 */}
+      {XS.map((x) => {
+        const y = a * x * x;
+        const op = (1 - dotOp(y)) * (1 - seg(t, 15.2, 15.45));
+        if (op <= 0.001) return null;
+        const [y0, y1] = y > 0 ? [W.top + 2, W.top - 18] : [W.bottom - 2, W.bottom + 18];
+        return <Arrow key={`o${x}`} from={[W.X(x), y0]} to={[W.X(x), y1]} color={C.function} width={2.5} opacity={op} />;
       })}
 
       {/* 오른쪽 판 */}
