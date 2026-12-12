@@ -12,9 +12,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "지붕의 양쪽 경사는 왜 똑같을까?",
-    md: `뾰족한 지붕을 앞에서 보면 삼각형이에요. 목수는 양쪽 서까래의 **길이**만 같게 자르는데, 지붕을 올리고 나면 양쪽 **기울기**까지 똑같아져요. 각도기를 대지 않았는데도요.
-
-아래 삼각형에서 밑변 BC는 고정되어 있어요. 꼭짓점 A를 끌어서 $\\overline{AB}$와 $\\overline{AC}$의 길이가 같아지게 해 보세요. 그 순간 $\\angle B$와 $\\angle C$는 어떻게 되나요?`,
+    comic: [
+      {
+        scene: "workshop",
+        actors: [{ who: "doyun", mood: "surprised" }, { who: "worker", name: "목수", mood: "happy", pose: "point" }],
+        prop: { item: "ruler", label: "같은 길이" },
+        lines: [
+          { who: "worker", text: "서까래 두 개를 똑같은 길이로 잘라 지붕 꼭대기에서 맞대요." },
+          { who: "doyun", text: "양쪽 기울기는 언제 맞춰요?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "worker", name: "목수" }],
+        lines: [
+          { who: "junho", text: "각도기로 양쪽 각을 하나씩 재서 맞춰야죠!" },
+          { who: "worker", text: "각도기는 안 대요. 그래도 양쪽 기울기가 똑같아져요." },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "길이만 맞췄는데 왜 기울기까지 같아질까?" },
+          { who: "pago", text: "지붕 삼각형을 반으로 접어 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: "아래 삼각형에서 밑변 BC는 고정되어 있어요. 꼭짓점 A를 끌어 $\\overline{AB} = \\overline{AC}$로 만들고, 그 순간 $\\angle B$와 $\\angle C$를 견주어 보세요.",
     widget: { widget: "IsoscelesBaseAngles", params: { mode: "free", A: [1.5, 3], lock: ["bisector"] } },
   },
 
@@ -74,6 +99,11 @@ const lesson: Lesson = {
           },
         },
         {
+          type: "anim",
+          anim: "M2IsoscelesFold",
+          caption: "꼭지각의 이등분선으로 접으면 B가 어디에 닿는지 보세요.",
+        },
+        {
           type: "text",
           md: `몇 번 재 본 것만으로는 '언제나'라고 말할 수 없어요. 그래서 이미 아는 사실만 써서 까닭을 밝히는데, 이것을 **증명**이라고 해요.
 
@@ -87,6 +117,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "base-angles.2",
           question: {
             kind: "numeric",
             prompt: "$\\overline{AB} = \\overline{AC}$인 이등변삼각형 ABC에서 꼭지각 $\\angle A = 40°$예요. $\\angle B$는 몇 도일까요?",
@@ -391,6 +422,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2IsoscelesFold" },
+      lines: [{ who: "harin", text: "반으로 접으니 B가 C에 꼭\u00a0닿아. 그래서 두 밑각이 같구나!" }],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "길이만 맞추면 기울기는 저절로 같아지는 거였네." },
+        { who: "pago", text: "두 변의 길이가 같으면 두\u00a0밑각의 크기도 같아요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2IsoscelesFold" },
+    tex: "\\angle B = \\angle C",
+    line: "이등변삼각형은 꼭지각의 이등분선으로 접으면 꼭 포개어져요. 그래서 두 밑각의 크기가 같아요.",
+  },
 };
 
 export default lesson;
