@@ -17,9 +17,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "헤드라이트는 어느 쪽으로 돌까?",
-    md: `밤에 구불구불한 길을 자동차가 왼쪽에서 오른쪽으로 달려요. 헤드라이트 불빛(파란 선)은 늘 차가 가는 방향, 곧 길의 **접선** 방향을 비춰요.
-
-점 P를 왼쪽 끝부터 천천히 옮겨 보세요. 불빛이 오른쪽으로(시계 방향으로) 돌다가 왼쪽으로(시계 반대 방향으로) 돌기 시작하는 곳이 있을까요? 거기는 길의 어떤 자리일까요?`,
+    comic: [
+      {
+        scene: "night",
+        narration: "밤, 구불구불한 길",
+        actors: [{ who: "harin", mood: "happy" }, { who: "doyun", mood: "neutral", pose: "point" }],
+        prop: { item: "car" },
+        lines: [
+          { who: "harin", text: "헤드라이트가 길을 따라 이리저리 돌아가." },
+          { who: "doyun", text: "불빛은 늘 차가 가는 쪽, 길의 접선 방향을 비추지." },
+        ],
+      },
+      {
+        scene: "night",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "내리막에선 불빛이 쭉 한쪽으로만 돌겠지. 내려가니까!" },
+          { who: "minseo", text: "내리막 한가운데서 도는 방향이 바뀌던데?" },
+        ],
+      },
+      {
+        scene: "night",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "불빛이 도는 방향이 바뀌는 곳은 길의 어떤 자리일까요?" }],
+      },
+    ],
+    md: "점 P를 왼쪽 끝부터 천천히 옮기며 파란 접선(불빛)이 어느 쪽으로 도는지 보세요. 도는 방향이 바뀌는 곳이 있나요?",
     widget: { widget: "H3DiffMethodConcavity", params: { fn: "cubic", x: -1, colors: false, slopeGraph: false } },
   },
 
@@ -68,6 +91,11 @@ const lesson: Lesson = {
           caption: "P를 왼쪽에서 오른쪽으로 옮기며 아래 보라 그래프(기울기)를 보세요. 초록 구간에서 보라 그래프는 올라가나요, 내려가나요?",
         },
         {
+          type: "anim",
+          anim: "H3ConcaveHeadlightDial",
+          caption: "차가 달리는 동안 불빛이 어느 쪽으로 도는지, 기울기와 함께 지켜보세요.",
+        },
+        {
           type: "text",
           md: "초록(컵) 구간에서는 파란 접선이 **시계 반대 방향**으로 돌아요. 접선이 점점 더 들려서 기울기가 **커진다**는 뜻이에요. 그래서 아래 보라 그래프 $y = f'(x)$가 올라가요.\n\n주황(뚜껑) 구간에서는 반대로 접선이 시계 방향으로 돌고 기울기가 **작아져요.** 보라 그래프가 내려가요.\n\n접선과 견주면 선분과는 반대예요. 컵 구간에서는 곡선이 접선보다 **위**에, 뚜껑 구간에서는 접선보다 **아래**에 있어요. 그림에서 확인해 보세요.",
         },
@@ -78,6 +106,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "turning-tangent.3",
           question: {
             kind: "choice",
             prompt: "어떤 구간에서 접선의 기울기가 $-3, -1, 0, 2, 5$로 점점 커져요. 이 구간에서 곡선은 어떤 모양일까요?",
@@ -369,6 +398,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "night",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "내리막인데도 $x = 1$에서 도는 방향이 바뀌었어!" },
+        { who: "minseo", text: "기울기가 작아지다가 거기서부터 커졌거든." },
+      ],
+    },
+    {
+      scene: "night",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "뚜껑이 컵으로 바뀌는 그 점이 변곡점이에요. $f''$의 부호가 바뀌어요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3ConcaveHeadlightDial" },
+    tex: "\\begin{gathered} f''(x) > 0 \\implies \\text{아래로 볼록} \\\\ f''(x) < 0 \\implies \\text{위로 볼록} \\end{gathered}",
+    line: "기울기가 커지면 아래로 볼록, 작아지면 위로 볼록이에요. 그 변화를 $f''$의 부호가 알려 줘요.",
+  },
 };
 
 export default lesson;
