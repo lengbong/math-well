@@ -62,7 +62,7 @@ function Candle({ len }: { len: number }) {
       />
       <path
         d={`M${CX} ${r2(top - 18)}Q${CX + 4} ${r2(top - 11)} ${CX} ${r2(top - 7)}Q${CX - 4} ${r2(top - 11)} ${CX} ${r2(top - 18)}Z`}
-        style={{ fill: C.gold }}
+        style={{ fill: C.goldSoft }}
       />
     </g>
   );
