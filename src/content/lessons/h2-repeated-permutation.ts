@@ -22,9 +22,29 @@ const lesson: Lesson = {
 
   hook: {
     title: "자물쇠 번호는 몇 가지일까요?",
-    md: `자전거 자물쇠에 다이얼이 세 칸 있고, 칸마다 0부터 9까지 숫자가 있어요. 번호를 잊어버렸다면 몇 번을 돌려 봐야 할까요?
-
-고1 때 배운 순열에서는 한 번 쓴 것을 다시 쓸 수 없어서(자리에 앉은 사람은 다른 자리에 또 앉을 수 없어서) 칸마다 가짓수가 하나씩 줄었어요. 그런데 자물쇠는 **111**처럼 같은 숫자를 또 써도 돼요. 아래 다이얼을 돌려 보며 **칸 아래의 수**가 줄어드는지 보세요.`,
+    comic: [
+      {
+        scene: "street",
+        narration: "학교 자전거 거치대에서",
+        actors: [{ who: "doyun", mood: "worried" }, { who: "harin", mood: "neutral" }],
+        prop: { item: "bicycle", label: "다이얼 3칸 · 0~9" },
+        lines: [
+          { who: "doyun", text: "자물쇠 번호를 잊어버렸어. 세 칸이고, 칸마다 0부터 9까지야." },
+          { who: "harin", text: "다 돌려 보려면 몇 번이나 해야 해?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }],
+        lines: [{ who: "junho", text: "칸마다 하나씩 줄어드니까 $10 \\times 9 \\times 8 = 720$번이지!" }],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "번호가 **117**처럼 같은 숫자를 또 쓸 수도 있지 않을까요?" }],
+      },
+    ],
+    md: "아래 다이얼을 돌려 보세요. **칸 아래의 수**가 칸마다 줄어드는지 보세요.",
     widget: {
       widget: "H2ProbDialLock",
       params: { symbols: DIGITS, r: 3, nControl: false, rControl: false, collect: false },
@@ -50,6 +70,11 @@ const lesson: Lesson = {
             hints: ["첫째 칸을 1로 두고 둘째 칸을 1, 2, 3으로 돌려 가며 기록해요. 11도 번호예요.", "판의 한 줄(첫째 칸이 같은 번호)에 몇 칸이 있나요? 줄은 몇 개인가요?"],
             explain: "첫째 칸 3가지 각각에 대하여 둘째 칸도 **3가지 그대로**예요. 그래서 $3 \\times 3 = 9$가지예요. 판이 가로 3칸, 세로 3줄로 꽉 차요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "H2DialNoShrink",
+          caption: "첫째 칸을 바꿀 때마다 둘째 칸 다이얼에 숫자가 몇 개 남는지 지켜보세요.",
         },
         {
           type: "text",
@@ -115,6 +140,11 @@ const lesson: Lesson = {
             hints: ["B를 어느 칸에 놓을지만 정하면 나머지 칸은 A예요.", "B가 첫째 칸, 둘째 칸, 셋째 칸에 오는 경우를 하나씩 만들어요."],
             explain: "AAB, ABA, BAA의 **3가지**예요. 카드가 모두 달랐다면 $3! = 6$가지였을 텐데, 두 A를 서로 바꿔도 같은 낱말이라 절반이 겹쳐요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "H2NameTagMerge",
+          caption: "A에 이름표를 붙였다가 떼면 줄들이 어떻게 겹치는지 지켜보세요.",
         },
         {
           type: "text",
@@ -343,6 +373,27 @@ $n$개 중 같은 것이 각각 $p$개, $q$개, …, $r$개씩 있을 때, 이�
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "같은 숫자를 또 써도 되니까 칸마다 10가지 그대로였어!" },
+        { who: "doyun", text: "그럼 $10^3 = 1000$번이네." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "다시 쓸 수 있으면 칸마다 가짓수가 줄지 않아요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2DialNoShrink" },
+    tex: "\\begin{gathered} {}_{n}\\Pi_{r} = n^{r} \\\\ \\dfrac{n!}{p!\\,q!\\,\\cdots\\,r!} \\end{gathered}",
+    line: "다시 쓸 수 있으면 칸마다 $n$가지 그대로 곱하고, 같은 것은 서로 바꾸는 수만큼 나눠요.",
+  },
 };
 
 export default lesson;
