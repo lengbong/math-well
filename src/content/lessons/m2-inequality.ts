@@ -14,9 +14,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "답이 하나가 아닌 문제",
-    md: `놀이공원 롤러코스터 앞에 "키 120 cm 이상만 탈 수 있어요"라고 적혀 있어요. 탈 수 있는 키는 120 cm 하나가 아니에요. 121 cm도, 135.5 cm도, 160 cm도 돼요.
-
-방정식의 답은 '딱 맞는 수'였어요. 이번에는 조건이 **크다, 작다**로 주어져요. 아래에서 $x$에 여러 수를 넣어 $2x + 1 > 7$이 참인지 가려 보세요. 참이 되는 수는 몇 개나 될까요?`,
+    comic: [
+      {
+        scene: "park",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
+        prop: { item: "ruler", label: "키 $120$ cm 이상" },
+        lines: [
+          { who: "doyun", text: "이 롤러코스터는 키 $120$\u00a0cm 이상만 탈\u00a0수\u00a0있대." },
+          { who: "harin", text: "우리 다 재 보자!" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "junho", text: "방정식이랑 같잖아. 답은 딱 $120$\u00a0cm 하나지!" },
+          { who: "minseo", text: "난 $135$\u00a0cm인데, 그럼 나는 못\u00a0타?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "탈 수 있는 키는 몇 개나 되는\u00a0거야?" },
+          { who: "pago", text: "여러 수를 하나씩 넣어 보며 조건에 맞는지 가려 볼까요?" },
+        ],
+      },
+    ],
+    md: "방정식의 답은 딱 맞는 수 하나였어요. 아래에서 $x$에 여러 수를 넣어 $2x + 1 > 7$이 참인지 가려 보세요.",
     widget: { widget: "InequalitySolutionRay", params: { mode: "test", inequality: "2x + 1 > 7", min: -2, max: 9, x: 0 } },
   },
 
@@ -139,7 +164,13 @@ const lesson: Lesson = {
           caption: "계산할 수를 2, 3, −1, −2로 바꿔 보세요. 언제 두 선이 엇갈리나요? 그때 결과의 좌우는 어떻게 되나요?",
         },
         {
+          type: "anim",
+          anim: "M2NumberLineFlip",
+          caption: "$2 < 4$의 양변에 양수 $2$를, 그다음 음수 $-1$을 곱할 때 두 점이 어떻게 움직이는지 지켜보세요.",
+        },
+        {
           type: "check",
+          key: "multiply-divide.2",
           question: {
             kind: "puzzle",
             prompt: "$1 < 3$의 양변에 같은 계산을 해서 $-3 > -9$를 만들어 보세요.",
@@ -407,6 +438,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$x \\ge 120$" },
+      lines: [
+        { who: "junho", text: "$120$\u00a0cm만이 아니라 $121$\u00a0cm도, $135.5$\u00a0cm도 다\u00a0되네." },
+        { who: "harin", text: "탈 수 있는 키는 셀 수 없이 많아. $120$ 이상 전부야!" },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "minseo", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "맞아요. 부등식의 해는 수 하나가 아니라 죽 이어진 범위예요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2NumberLineFlip" },
+    tex: "\\begin{gathered} a < b \\Rightarrow a + c < b + c \\\\ a < b,\\ c < 0 \\Rightarrow ac > bc \\end{gathered}",
+    line: "부등식의 해는 범위예요. 음수를 곱하거나 나눌 때만 부등호 방향이 바뀌어요.",
+  },
 };
 
 export default lesson;
