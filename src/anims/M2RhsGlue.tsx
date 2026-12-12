@@ -17,9 +17,9 @@ export const meta: AnimMeta = {
   strand: "geometry",
   duration: T.end,
   chapters: [
-    { at: T.two, caption: "$\\angle C = \\angle F = 90°$이고 빗변이 $5$, 다른 한 변이 $3$으로 같은 두 직각삼각형이에요." },
+    { at: T.two, caption: "$\\angle C = \\angle F = 90^\\circ$이고 빗변이 $5$, 다른 한 변이 $3$으로 같은 두 직각삼각형이에요." },
     { at: T.glue, caption: "길이가 같은 변 EF를 변 BC에 맞대어, 삼각형 DEF를 반대쪽에 붙여요." },
-    { at: T.line, caption: "두 직각이 모여 $90° + 90° = 180°$라서 A, C, D가 한 직선 위에 놓이고 큰 삼각형 ABD가 생겨요." },
+    { at: T.line, caption: "두 직각이 모여 $90^\\circ + 90^\\circ = 180^\\circ$라서 A, C, D가 한 직선 위에 놓이고 큰 삼각형 ABD가 생겨요." },
     { at: T.iso, caption: "큰 삼각형 ABD는 $\\overline{AB} = \\overline{DE}$인 이등변삼각형이라 두 밑각 $\\angle A = \\angle D$예요." },
     { at: T.rha, caption: "빗변과 한 예각이 각각 같으니 RHA 합동이에요. 그래서 $\\triangle ABC \\equiv \\triangle DEF$예요." },
   ],
