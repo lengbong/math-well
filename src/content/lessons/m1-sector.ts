@@ -16,11 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "피자 한 조각은 얼마나 클까?",
-    md: `반지름이 12 cm인 피자를 똑같이 **8조각**으로 나눴어요. 한 조각은 원의 일부인데, 끝의 둥근 테두리는 몇 cm이고 넓이는 얼마일까요?
-
-조각을 **두 배 크기**로 자르면 테두리와 넓이도 두 배가 될까요? 끝이 뾰족한 이 모양을 **부채꼴**이라고 해요.
-
-아래 점 B를 끌어 조각을 넓혔다 좁혀 보세요. 조각 몇 개로 피자 한 판이 채워지는지도 보여요.`,
+    comic: [
+      {
+        scene: "shop",
+        narration: "피자 가게에서",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "pizza", label: "8조각" },
+        lines: [
+          { who: "doyun", text: "반지름 12 cm 피자를 똑같이 8조각으로 잘랐어. 한 조각의 둥근 테두리는 몇 cm일까?" },
+          { who: "harin", text: "조각을 두\u00a0배 크기로 자르면 테두리랑 넓이도 두\u00a0배가 될까?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "두\u00a0배 크기면 넓이는 네\u00a0배지! 정사각형도 변이 두\u00a0배면 넓이가 네\u00a0배잖아." },
+          { who: "minseo", text: "조각을 넓혀도 반지름은 그대로 12 cm인데?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "두\u00a0배 크기로 자른 조각은 처음 조각을 몇\u00a0개 붙인 것과 같을까요?" }],
+      },
+    ],
+    md: "피자 조각처럼 끝이 뾰족한 이 모양을 **부채꼴**이라고 해요. 아래 점 B를 끌어 조각을 넓혔다 좁혀 보며, 조각 몇 개로 피자 한 판이 채워지는지 보세요.",
     widget: { widget: "SectorArcExplorer", params: { r: 6, rMax: 6, angle: 45, show: ["copies"], lock: ["r"] } },
   },
 
@@ -88,6 +109,11 @@ const lesson: Lesson = {
             hints: ["120°는 40°의 몇 배인가요?", "중심각이 3배이면 넓이도 3배예요."],
             explain: "$120 \\div 40 = 3$이니 중심각이 3배예요. 넓이도 중심각에 정비례하므로 $5 \\times 3 = 15\\,(\\text{cm}^2)$예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M1PizzaSliceCopies",
+          caption: "도입의 피자 조각을 하나씩 돌려 붙여 보세요. 중심각이 2배, 3배가 되면 호와 넓이는 어떻게 되나요?",
         },
         {
           type: "callout",
@@ -180,12 +206,19 @@ const lesson: Lesson = {
           caption: "피자 조각을 가느다란 삼각형으로 잘라 보세요. 조각 수를 늘릴수록 삼각형들의 넓이 합은 부채꼴의 넓이에 어떻게 다가가나요?",
         },
         {
+          type: "anim",
+          anim: "M1SectorToTriangle",
+          caption: "가느다란 조각들을 세워 늘어놓고 꼭짓점을 한 점으로 모아 보세요. 어떤 삼각형이 되나요?",
+        },
+        {
           type: "text",
           md: "잘게 자를수록 삼각형 하나하나의 **높이는 반지름 $r$에 가까워지고**, **밑변들을 이은 꺾은선은 파란 호** $l$에 가까워져요. 그래서 삼각형들의 넓이를 모두 더한 값은 밑변이 $l$, 높이가 $r$인 삼각형 하나의 넓이 $\\frac{1}{2} \\times l \\times r$에 가까워지고, 끝없이 잘게 자르면 부채꼴의 넓이와 같아져요.",
         },
         { type: "math", tex: "S = \\frac{1}{2} \\times r \\times l" },
         {
           type: "check",
+          // 움직이는 그림이 앞에 들어가 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          key: "half-rl.3",
           question: {
             kind: "numeric",
             prompt: "반지름이 8 cm, 호의 길이가 $5\\pi$ cm인 부채꼴의 넓이는 $\\square\\pi\\,\\text{cm}^2$예요. □에 알맞은 수를 쓰세요.",
@@ -435,6 +468,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "두\u00a0배로 자른 조각은 처음 조각 두\u00a0개를 붙인 거네! 넓이도 딱 두\u00a0배야." },
+        { who: "minseo", text: "반지름이 그대로면 중심각이 몇\u00a0배가 되든 호도 넓이도 같은 배가 돼." },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그럼 한 조각의 테두리는 피자 둘레 $24\\pi$ cm의 8분의\u00a01, $3\\pi$ cm야." },
+        { who: "pago", text: "맞아요. 한 원에서 호의 길이와 넓이는 중심각에 정비례해요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1PizzaSliceCopies" },
+    tex: "\\begin{gathered} l = 2\\pi r \\times \\frac{x}{360} \\\\ S = \\pi r^2 \\times \\frac{x}{360} = \\frac{1}{2} r l \\end{gathered}",
+    line: "중심각이 $x°$인 부채꼴은 원의 $\\frac{x}{360}$이라 호의 길이와 넓이도 원의 $\\frac{x}{360}$이에요.",
+  },
 };
 
 export default lesson;
