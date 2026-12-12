@@ -21,9 +21,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "페달 한 바퀴에 몇 m?",
-    md: `자전거 페달을 1바퀴 돌리면 체인이 뒷바퀴를 **3바퀴** 돌려요. 뒷바퀴가 1바퀴 돌면 자전거는 **2 m** 나아가요.
-
-그럼 페달을 1바퀴 돌리면 자전거는 몇 m 갈까요? 아래 막대에서 주황(페달), 파랑(뒷바퀴), 보라(나아간 거리) 막대를 비교해 보세요. 보라 막대에 파란 막대가 몇 개, 주황 막대가 몇 개 들어가나요?`,
+    comic: [
+      {
+        scene: "street",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
+        lines: [
+          { who: "doyun", text: "페달을 1바퀴 돌리면 뒷바퀴는 3바퀴 돌아." },
+          { who: "harin", text: "뒷바퀴가 1바퀴 돌면 자전거는 2\u00a0m 나아간대." },
+        ],
+        prop: { item: "bicycle" },
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "그럼 $3 + 2 = 5$! 페달\u00a01바퀴에 5\u00a0m야." },
+          { who: "minseo", text: "바퀴 수랑 m를 더해도 되는 걸까?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", mood: "happy", pose: "point" }],
+        lines: [{ who: "pago", text: "페달을 1바퀴 돌리면 자전거는 몇\u00a0m 갈까요?" }],
+      },
+    ],
+    md: "아래 막대에서 주황(페달), 파랑(뒷바퀴), 보라(나아간 거리) 막대를 비교해 보세요. 보라 막대에 파란 막대가 몇 개, 주황 막대가 몇 개 들어가나요?",
     widget: { widget: "H3DiffMethodStretchChain", params: { mode: "chain", inner: "3x", outer: "2x", x: 1, xRange: [0, 3, 1], lockH: true } },
   },
 
@@ -70,6 +92,11 @@ const lesson: Lesson = {
           caption: "h를 0.1에서 더 작게(0.001까지) 해 보세요. 파란 막대에 주황 막대가 몇 개, 보라 막대에 파란 막대가 몇 개 들어가나요?",
         },
         {
+          type: "anim",
+          anim: "H3ChainZoomLines",
+          caption: "수직선 세 줄을 같은 축척으로 확대해요. 흔들림이 몇 배로 늘어나는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: "$x$가 속 기계 $g$($u = x^2$)를 지나면 흔들림이 **2배**(파란 막대 = 주황 2개), 그 $u$가 겉 기계 $f$($y = u^3$)를 지나면 다시 **3배**(보라 막대 = 파랑 3개)가 돼요.\n\n그러니 보라 막대에는 주황 막대가 $3 \\times 2 = 6$개 들어가요. 2배로 늘린 것을 다시 3배로 늘리면 처음의 6배예요.",
         },
@@ -85,6 +112,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "two-machines.4",
           question: {
             kind: "numeric",
             prompt: "같은 기계($u = x^2$, $y = u^3$)에서 $x = 2$일 때를 생각해요. 파랑 배율 $\\frac{du}{dx}$는 4이고 $u = 4$예요. 보라 배율 $\\frac{dy}{du} = 3u^2$은 48이에요. 전체 배율 $\\frac{dy}{dx}$는 얼마일까요?",
@@ -389,6 +417,29 @@ const lesson: Lesson = {
       },
     },
   ],
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "더하면 안 되는구나. 뒷바퀴 3바퀴가 각각 2\u00a0m니까 6\u00a0m야." },
+        { who: "doyun", text: "기어를 바꿔 3이 바뀌면, 곱도 그만큼 바뀌겠네." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "$y = x^6$의 배율 6도 $3 \\times 2$였어." },
+        { who: "pago", text: "기계를 이으면 배율을 곱해요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3ChainZoomLines" },
+    tex: "\\begin{gathered} \\{f(g(x))\\}' = f'(g(x))\\,g'(x) \\\\ \\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^{2}} \\end{gathered}",
+    line: "기계를 이으면 배율을 곱해요(겉미분 × 속미분). 분수 꼴은 몫의 미분법으로 미분해요.",
+  },
 };
 
 export default lesson;
