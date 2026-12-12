@@ -17,10 +17,45 @@ const lesson: Lesson = {
 
   hook: {
     title: "구슬이 그리는 종",
-    md: `판에 핀을 삼각형으로 박고, 위에서 구슬을 떨어뜨려요. 구슬은 핀을 만날 때마다 왼쪽이나 오른쪽으로 반반의 확률로 튕겨요. 이런 장치를 **갈톤 보드**라고 해요.
-
-구슬 하나가 어디로 갈지는 아무도 몰라요. 그런데 구슬 수백 개를 떨어뜨리면 바닥에는 늘 비슷한 모양이 생겨요. 어떤 모양일까요?`,
+    md: "이런 장치를 **갈톤 보드**라고 해요. 구슬을 100개씩 떨어뜨려 바닥 9칸에 쌓이는 모양을 보세요.",
     widget: { widget: "H2StatsGaltonBoard", params: { rows: 8, lockRows: true, curveToggle: false } },
+
+    comic: [
+      {
+        scene: "lab",
+        narration: "과학관의 갈톤 보드",
+        actors: [
+          { who: "doyun", mood: "happy", pose: "point" },
+          { who: "harin", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "doyun", text: "핀이 8줄이야. 구슬은 핀을 만날 때마다 왼쪽이나 오른쪽으로 반반씩 튕긴대." },
+          { who: "harin", text: "바닥 칸은 9개네. 구슬은 어느 칸으로 갈까?" },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [
+          { who: "junho", mood: "proud", pose: "point" },
+          { who: "minseo", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "junho", text: "반반이니까 어느 칸이든 똑같이 잘 가겠지. 9칸에 고르게 쌓여서 평평해질 거야!" },
+          { who: "minseo", text: "끝 칸으로 가려면 8번 내리 한쪽으로만 튕겨야 하는데…" },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [
+          { who: "harin", mood: "thinking", pose: "think" },
+          { who: "pago", pose: "peek" },
+        ],
+        lines: [
+          { who: "harin", text: "구슬 하나가 어디로 갈지는 아무도 모르잖아." },
+          { who: "pago", text: "구슬 수백 개를 떨어뜨리면, 바닥에 어떤 모양이 생길까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -176,6 +211,11 @@ const lesson: Lesson = {
           caption: "보라 눈금은 '평균에서 σ 몇 칸인지'예요. 180 cm는 몇 칸인가요? 아래 표에서 그 넓이를 찾아보세요.",
         },
         {
+          type: "anim",
+          anim: "H2StatsStandardize",
+          caption: "눈금에서 평균을 빼고 σ로 나눌 때 무엇이 바뀌고 무엇이 그대로인지 보세요.",
+        },
+        {
           type: "text",
           md: "$x$를 '평균에서 $\\sigma$ 몇 칸 떨어졌는지'로 바꾸는 것을 **표준화**라고 해요. 180 cm는 $\\frac{180 - 170}{5} = 2$칸이에요. 표준화한 $Z$는 평균 0, 표준편차 1인 정규분포 $\\mathrm{N}(0, 1)$을 따르고, 이것을 **표준정규분포**라고 해요.",
         },
@@ -189,6 +229,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "standardize.4",
           question: {
             kind: "numeric",
             prompt: "키 $X$가 $\\mathrm{N}(170, 5^2)$을 따를 때, $\\mathrm{P}(170 \\le X \\le 180)$을 표준정규분포표로 구해 보세요.",
@@ -200,6 +241,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "standardize.5",
           question: {
             kind: "numeric",
             prompt: "같은 분포에서 키가 **180 cm 이상**일 확률 $\\mathrm{P}(X \\ge 180)$을 구해 보세요.",
@@ -395,6 +437,37 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "lab",
+      actors: [
+        { who: "junho", mood: "surprised" },
+        { who: "minseo", mood: "happy", pose: "point" },
+      ],
+      lines: [
+        { who: "junho", text: "평평하긴커녕 가운데 칸이 제일 높아!" },
+        { who: "minseo", text: "끝 칸으로 가는 길은 딱 하나라서 양 끝이 가장 낮아." },
+      ],
+    },
+    {
+      scene: "lab",
+      actors: [
+        { who: "harin", mood: "happy", pose: "cheer" },
+        { who: "pago", mood: "proud" },
+      ],
+      lines: [
+        { who: "harin", text: "가운데가 높고 좌우가 대칭인 종 모양이야. 구슬 하나는 몰라도 모양은 늘 같네." },
+        { who: "pago", text: "맞아요. 그 종 모양 곡선이 정규분포예요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2StatsStandardize" },
+    tex: "Z = \\frac{X - m}{\\sigma}",
+    line: "확률은 종 모양 곡선 아래 넓이예요. 평균에서 σ 몇 칸인지로 읽으면 표 하나로 구해요.",
+  },
 };
 
 export default lesson;
