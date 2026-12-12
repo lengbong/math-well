@@ -24,9 +24,9 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "축제 준비 회의",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun", mood: "neutral" }],
         prop: { item: "paper", label: "후보 4명 · 대표 2명" },
-        lines: [{ who: "doyun", text: "축제에 나갈 대표 2명을 뽑자. 지민, 서준, 하윤, 도윤 중에서!" }],
+        lines: [{ who: "harin", text: "축제에 나갈 대표 2명을 뽑자. 지민, 서준, 하윤, 도윤 중에서!" }],
       },
       {
         scene: "classroom",

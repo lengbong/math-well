@@ -30,7 +30,7 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "괄호 셋에서 하나씩 골라 곱하면, $a^2b$는 몇 번 나올까요?" }],
+        lines: [{ who: "pago", text: "괄호 셋에서 하나씩 골라 곱하면, $a^2b$는 몇\u00a0번 나올까요?" }],
       },
     ],
     md: "아래에서 괄호를 눌러 $a$나 $b$를 바꿔 보세요. 고른 것을 곱한 결과가 어떤 항이 되나요?",
@@ -400,7 +400,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H2BracketPickBins" },
     tex: "\\begin{gathered} (a+b)^n \\text{의 일반항} \\\\ {}_{n}\\mathrm{C}_{r}\\,a^{n-r}b^{r} \\end{gathered}",
-    line: "괄호마다 하나씩 골라 곱하고, $b$를 고를 괄호 $r$개를 정하는 수 ${}_{n}\\mathrm{C}_{r}$가 계수예요.",
+    line: "괄호마다 하나씩 골라 곱하고, $b$를 고를 괄호 $r$개를 정하는 수 ${}_{n}\\mathrm{C}_{r}$이 계수예요.",
   },
 };
 

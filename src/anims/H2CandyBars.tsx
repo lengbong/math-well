@@ -50,7 +50,7 @@ const CANDY_R = 13;
 const SPLITS: { counts: number[]; at: [number, number] }[] = [
   { counts: [2, 1, 1], at: [0, 0] },
   { counts: [0, 4, 0], at: [4.3, 5.5] },
-  { counts: [1, 3, 0], at: [8.4, 9.4] },
+  { counts: [2, 2, 0], at: [8.4, 9.4] }, // (1, 3, 0)은 바로 뒤 확인 문제의 답이라 쓰지 않는다
   { counts: [3, 0, 1], at: [10.0, 11.0] },
 ];
 

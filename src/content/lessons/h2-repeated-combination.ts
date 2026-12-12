@@ -26,7 +26,7 @@ const lesson: Lesson = {
         actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
         prop: { item: "box", label: "똑같은 사탕 4개" },
         lines: [
-          { who: "minseo", text: "사탕 4개를 지우, 민호, 소라에게 나눠 주자. 못 받는 사람이 있어도 된대." },
+          { who: "minseo", text: "사탕 4개를 지우, 민호, 소라에게 나눠 주자. 못\u00a0받는 사람이 있어도 된대." },
           { who: "harin", text: "나누는 방법은 몇 가지나 될까?" },
         ],
       },
@@ -407,7 +407,7 @@ const lesson: Lesson = {
     {
       scene: "home",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "똑같은 것을 나눌 때는 칸막이를 세워 줄로 세요." }],
+      lines: [{ who: "pago", text: "똑같은 것을 나눌 때는 칸막이를 세워 한 줄로 늘어놓고 세어요." }],
     },
   ],
   summary: {

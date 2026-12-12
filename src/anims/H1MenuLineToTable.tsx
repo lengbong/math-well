@@ -51,10 +51,10 @@ const START_RAMEN_Y = 182;
 const ROW_X = 46;
 const HEAD_Y = 52;
 const ROW_Y = [96, 136, 176, 216];
-const CELL_W = 104;
+const CELL_W = 108;
 const CELL_H = 32;
-const CELL_X = [140, 248, 356];
-const TALLY_X = 438;
+const CELL_X = [146, 258, 370];
+const TALLY_X = 446;
 
 /** 짝 칸 안의 두 낱말(분홍 + 파랑)의 가운데 x — 두 낱말을 칸 가운데에 나란히 */
 const PAIR_GAP = 6;

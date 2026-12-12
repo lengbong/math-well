@@ -29,14 +29,14 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "worried" }, { who: "harin", mood: "neutral" }],
         prop: { item: "bicycle", label: "다이얼 3칸 · 0~9" },
         lines: [
-          { who: "doyun", text: "자물쇠 번호를 잊어버렸어. 세 칸이고, 칸마다 0부터 9까지야." },
-          { who: "harin", text: "다 돌려 보려면 몇 번이나 해야 해?" },
+          { who: "doyun", text: "자물쇠 번호를 잊어버렸어. 세\u00a0칸이고, 칸마다 0부터 9까지야." },
+          { who: "harin", text: "다 돌려 보려면 몇\u00a0번이나 해야 해?" },
         ],
       },
       {
         scene: "street",
         actors: [{ who: "junho", mood: "proud", pose: "point" }],
-        lines: [{ who: "junho", text: "칸마다 하나씩 줄어드니까 $10 \\times 9 \\times 8 = 720$번이지!" }],
+        lines: [{ who: "junho", text: "칸마다 하나씩 줄어드니까\n$10 \\times 9 \\times 8 = 720$번이지!" }],
       },
       {
         scene: "street",
@@ -391,7 +391,7 @@ $n$개 중 같은 것이 각각 $p$개, $q$개, …, $r$개씩 있을 때, 이�
   ],
   summary: {
     picture: { anim: "H2DialNoShrink" },
-    tex: "\\begin{gathered} {}_{n}\\Pi_{r} = n^{r} \\\\ \\dfrac{n!}{p!\\,q!\\,\\cdots\\,r!} \\end{gathered}",
+    tex: "\\begin{gathered} {}_{n}\\Pi_{r} = n^{r} \\\\ \\dfrac{n!}{p!\\,q!\\,\\cdots\\,r!} \\;\\; (p + q + \\cdots + r = n) \\end{gathered}",
     line: "다시 쓸 수 있으면 칸마다 $n$가지 그대로 곱하고, 같은 것은 서로 바꾸는 수만큼 나눠요.",
   },
 };

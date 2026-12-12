@@ -56,6 +56,8 @@ const CELL_AT = [
   [4.7, 5.1, 5.5],
   [6.4, 6.8, 7.2],
 ];
+/** 순열 장면(8.2~12.4초)에는 자물쇠가 아무 숫자도 가리키지 않는다 — 판의 지운 칸(33 등)과 엇갈리지 않게 */
+const idle = (t: number) => t >= 8.2 && t < 12.4;
 /** 둘째 칸이 가리키는 숫자: 판의 칸이 채워지는 차례를 따른다 */
 function secondAt(t: number) {
   const row = firstAt(t);
@@ -67,7 +69,7 @@ function secondAt(t: number) {
 
 function Dial({ k, t, show }: { k: number; t: number; show: number }) {
   const [line, soft] = DIAL_COLORS[k];
-  const pick = k === 0 ? firstAt(t) : secondAt(t);
+  const pick = idle(t) ? -1 : k === 0 ? firstAt(t) : secondAt(t);
   return (
     <g opacity={show}>
       <rect
@@ -104,6 +106,8 @@ export default function H2DialNoShrink({ t }: AnimProps) {
   const countSecond = seg(t, 3.2, 3.6);
   const countFirst = seg(t, 7.3, 7.7);
   const cross = seg(t, 8.4, 9.4) * (1 - seg(t, 12.3, 12.7));
+  // 순열 장면에서는 자물쇠의 '3가지'를 흐리게 — 그 장면의 식은 순열의 것이다
+  const lockDim = 1 - 0.75 * seg(t, 8.3, 8.7) * (1 - seg(t, 12.3, 12.7));
   const permFormula = seg(t, 9.6, 10.0) * (1 - seg(t, 12.3, 12.7));
   const keepFormula = seg(t, 12.8, 13.2);
 
@@ -117,12 +121,12 @@ export default function H2DialNoShrink({ t }: AnimProps) {
       ))}
       <Dial k={0} t={t} show={1} />
       <Dial k={1} t={t} show={1} />
-      <Fade show={countFirst}>
+      <Fade show={countFirst * lockDim}>
         <Label x={DIAL_X[0]} y={COUNT_Y} size={20} color={C.data} weight="bold">
           3가지
         </Label>
       </Fade>
-      <Fade show={countSecond}>
+      <Fade show={countSecond * lockDim}>
         <Label x={DIAL_X[1]} y={COUNT_Y} size={20} color={C.function} weight="bold">
           3가지
         </Label>

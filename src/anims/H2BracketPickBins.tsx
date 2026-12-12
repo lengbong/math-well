@@ -2,7 +2,8 @@
  * 고2 이항정리 — 계수는 조합의 수(coef-is-comb).
  * (a+b)⁴의 괄호 4개에서 a나 b를 하나씩 고르는 16가지를, 곱한 결과(b를 고른 횟수)가 같은 것끼리 모으면 1, 4, 6, 4, 1개.
  * a²b²이 되는 6개는 "괄호 4개 중 a를 고를 괄호 2개 정하기" = ₄C₂. 그래서 계수는 ₄C₀, …, ₄C₄.
- * 색은 레슨 위젯(H2ProbBracketPicker)과 같다: a 파랑(function), b 주황(number), 지금 볼 묶음은 금색.
+ * 색은 레슨 위젯(H2ProbBracketPicker)과 같다: a 파랑(function), b 주황(number). 지금 볼 묶음은 진한 테두리 —
+ * 금색은 b의 주황과 같은 색이라 강조에 쓰지 않는다.
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
 import { C, Fade, Label, MathLabel, lerp, mix, seg } from "@/anims/kit";
@@ -92,7 +93,7 @@ export default function H2BracketPickBins({ t }: AnimProps) {
               width={CHIP_W}
               height={CHIP_H}
               rx={6}
-              style={{ fill: C.surface, stroke: inFocus ? mix(C.inkSoft, C.gold, focus) : C.inkSoft, strokeWidth: inFocus ? 1.5 + 1.5 * focus : 1.5 }}
+              style={{ fill: C.surface, stroke: inFocus ? mix(C.inkSoft, C.ink, focus) : C.inkSoft, strokeWidth: inFocus ? 1.5 + 1.5 * focus : 1.5 }}
             />
             {p.map((bit, j) =>
               bit === 0 && inFocus && aMark > 0 ? (

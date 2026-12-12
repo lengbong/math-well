@@ -452,7 +452,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "H1PermSeatTree" },
-    tex: "\\begin{gathered} {}_{n}\\mathrm{P}_{r} = n(n-1)\\cdots(n-r+1) \\\\ = \\dfrac{n!}{(n-r)!} \\end{gathered}",
+    tex: "\\begin{gathered} {}_{n}\\mathrm{P}_{r} = n(n-1)\\cdots(n-r+1) \\\\ = \\dfrac{n!}{(n-r)!} \\;\\; (0 \\le r \\le n) \\end{gathered}",
     line: "칸을 하나 채울 때마다 고를 수 있는 것이 하나씩 줄어, 칸 수만큼 곱해요.",
   },
 };
