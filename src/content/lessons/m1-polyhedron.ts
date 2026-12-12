@@ -17,11 +17,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "정다각형 주사위는 왜 다섯 가지뿐일까?",
-    md: `보드게임 가게에 가면 주사위가 여러 가지예요. 흔한 정육면체 주사위 말고도 면이 4개, 8개, 12개, 20개인 주사위가 있어요. 어느 면이나 나올 가능성이 똑같도록 **모든 면이 똑같은 정다각형**이고, 모든 꼭짓점의 모양이 같게 만든 거예요.
-
-그런데 이렇게 모든 면이 똑같은 정다각형인 '공평한' 모양은 다섯 가지밖에 없다고 해요. 이런 모양 가운데 면이 5개, 7개, 10개인 것은 왜 없을까요?
-
-아래 입체를 돌려 보며 면의 모양과 한 꼭짓점에 모인 면의 수를 살펴보세요.`,
+    comic: [
+      {
+        scene: "shop",
+        narration: "보드게임 가게에서",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo" }],
+        prop: { item: "dice", count: 5, label: "면 4·6·8·12·20" },
+        lines: [
+          { who: "doyun", text: "면이 4, 6, 8, 12, 20개인 주사위야. 면이 모두 똑같은 정다각형이래!" },
+          { who: "minseo", text: "어느 면이나 나올 가능성이 같게 하려고 그런 거야." },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "그럼 정삼각형 10장을 붙여서 면 10개짜리도 만들면 되잖아!" },
+          { who: "minseo", text: "꼭짓점마다 모인 면의 수도 똑같아야 공평한걸?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "그런 모양은 딱 다섯 가지뿐이래. 왜 더는 없을까?" },
+          { who: "pago", text: "한 꼭짓점에 정다각형이 모이려면 어떤 조건이 필요할까요?" },
+        ],
+      },
+    ],
+    md: "아래 입체를 돌려 보며 면의 모양과 한 꼭짓점에 모인 면의 수를 살펴보세요.",
     widget: { widget: "PolyhedronTurntable", params: { kind: "regular", regular: "icosa", kinds: ["regular"] } },
   },
 
@@ -201,6 +225,7 @@ const lesson: Lesson = {
             explain: "정삼각형 5개의 각의 합은 300°라서 60°의 틈이 남고, 접으면 꼭짓점이 돼요. 이렇게 꼭짓점마다 정삼각형 5개가 모이는 것이 **정이십면체**예요.",
           },
         },
+        { type: "anim", anim: "M1RegularCornerGaps" },
         {
           type: "callout",
           tone: "idea",
@@ -441,6 +466,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy" }],
+      prop: { item: "dice", count: 5, label: "딱 다섯 가지" },
+      lines: [
+        { who: "junho", text: "꼭짓점에 모인 각의 합이 $360^\\circ$보다 작아야 하니까 다섯 조합뿐이구나!" },
+        { who: "harin", text: "그래서 공평한 주사위도 다섯 가지였네." },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "틈이 남아야 꼭짓점이 솟아요. 그런 조합이 다섯뿐이지요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1RegularCornerGaps" },
+    tex: "(\\text{한 꼭짓점에 모인 각의 합}) < 360^\\circ",
+    line: "한 꼭짓점에 모인 각의 합이 360°보다 작은 조합은 다섯 가지뿐이에요.",
+  },
 };
 
 export default lesson;
