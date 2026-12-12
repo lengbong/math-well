@@ -12,9 +12,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "기울어도 나란한 틀",
-    md: `주차장 차단기 가운데에는 막대가 두 줄로 된 것이 있어요. 차단기가 올라가며 기울어도 두 막대는 끝까지 나란해요. 접이식 빨래 건조대나 높이를 조절하는 스탠드도 마찬가지예요. 이런 틀은 모두 마주 보는 막대끼리 길이가 같은 사각형이에요.
-
-아래는 **두 쌍의 대변이 각각 평행한 사각형**, 곧 평행사변형이에요. 꼭짓점을 끌어 이리저리 기울여 보세요. 모양이 바뀌어도 변하지 않는 것을 찾아보세요.`,
+    comic: [
+      {
+        scene: "street",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        prop: { item: "car", label: "주차장" },
+        lines: [
+          { who: "doyun", text: "주차장 차단기가 올라가도 두 막대가 끝까지 나란해." },
+          { who: "minseo", text: "막대 네 개로 된 틀이 통째로 기울어지는 거야." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "다 같이 기울어지니까 네 각은 늘 서로 같겠지!" },
+          { who: "minseo", text: "그런데 납작해진 쪽 각이 더 작아 보여." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "이리저리 기울여도 그대로인 건 뭘까?" },
+          { who: "pago", text: "대각선을 하나 긋고 두 삼각형을 비교해 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: `아래는 **두 쌍의 대변이 각각 평행한 사각형**, 곧 평행사변형이에요. 꼭짓점을 끌어 이리저리 기울여 보며, 모양이 바뀌어도 변하지 않는 것을 찾아보세요.`,
     widget: { widget: "ParallelogramQuadExplorer", params: { mode: "para", show: ["sides", "angles"], lock: ["diagonals"] } },
   },
 
@@ -35,6 +60,7 @@ const lesson: Lesson = {
           params: { mode: "para", A: [-1, 2], B: [-3, -2], C: [2, -2], show: ["sides", "angles"], lock: ["diagonals"] },
           caption: "어느 변끼리 길이가 같고, 어느 각끼리 크기가 같나요? 이웃한 두 각을 더하면 얼마인가요?",
         },
+        { type: "anim", anim: "M2ParallelogramHalfTurn", caption: "대각선 AC로 나눈 두 삼각형 가운데 하나를 반 바퀴 돌리면 무엇끼리 포개지는지 보세요." },
         {
           type: "text",
           md: `까닭은 대각선 하나로 설명돼요. 대각선 AC를 그으면 $\\triangle ABC$와 $\\triangle CDA$에서
@@ -47,20 +73,21 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "sides-angles.3",
           question: {
             kind: "numeric",
-            prompt: "평행사변형 ABCD에서 $\\angle A = 110°$예요. $\\angle B$는 몇 도일까요?",
+            prompt: "평행사변형 ABCD에서 $\\angle A = 110^\\circ$예요. $\\angle B$는 몇 도일까요?",
             answer: 70,
             unit: "°",
             hints: ["$\\angle A$와 $\\angle B$는 대각이 아니라 이웃한 각이에요.", "$\\overline{AD} \\parallel \\overline{BC}$일 때 이웃한 두 각을 더하면 얼마였나요?"],
-            explain: "대각의 크기가 같으니 $\\angle A = \\angle C$, $\\angle B = \\angle D$이고 네 각의 합이 360°예요. 그래서 $\\angle A + \\angle B = 180°$, $\\angle B = 180° - 110° = 70°$예요.",
+            explain: "대각의 크기가 같으니 $\\angle A = \\angle C$, $\\angle B = \\angle D$이고 네 각의 합이 $360^\\circ$예요. 그래서 $\\angle A + \\angle B = 180^\\circ$, $\\angle B = 180^\\circ - 110^\\circ = 70^\\circ$예요.",
           },
         },
         {
           type: "callout",
           tone: "idea",
           title: "평행사변형의 성질 ①, ②",
-          md: "평행사변형은 **두 쌍의 대변의 길이가 각각 같고, 두 쌍의 대각의 크기가 각각 같아요.** 이웃한 두 각의 크기의 합은 180°예요.",
+          md: "평행사변형은 **두 쌍의 대변의 길이가 각각 같고, 두 쌍의 대각의 크기가 각각 같아요.** 이웃한 두 각의 크기의 합은 $180^\\circ$예요.",
         },
       ],
     },
@@ -293,11 +320,11 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "평행사변형 ABCD에서 $\\angle A = 65°$예요. $\\angle D$는 몇 도일까요?",
+        prompt: "평행사변형 ABCD에서 $\\angle A = 65^\\circ$예요. $\\angle D$는 몇 도일까요?",
         answer: 115,
         unit: "°",
         hints: ["$\\angle A$와 $\\angle D$는 이웃한 각이에요."],
-        explain: "평행사변형에서 이웃한 두 각의 크기의 합은 180°이므로 $\\angle D = 180° - 65° = 115°$예요.",
+        explain: "평행사변형에서 이웃한 두 각의 크기의 합은 $180^\\circ$이므로 $\\angle D = 180^\\circ - 65^\\circ = 115^\\circ$예요.",
       },
     },
     {
@@ -375,6 +402,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2ParallelogramHalfTurn" },
+      lines: [{ who: "harin", text: "대각선으로 자른 두 삼각형은 반 바퀴 돌리면 꼭 겹쳐!" }],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "네 각이 다 같은 게 아니라 마주 보는 각끼리 같은 거였네." },
+        { who: "pago", text: "기울여도 대변끼리, 대각끼리는 늘 같아요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2ParallelogramHalfTurn" },
+    line: "평행사변형은 대변의 길이, 대각의 크기가 각각 같고 두 대각선은 서로를 이등분해요.",
+  },
 };
 
 export default lesson;

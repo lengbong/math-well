@@ -12,9 +12,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "세 마을에서 똑같이 가까운 학교",
-    md: `세 마을 A, B, C가 함께 쓸 학교를 지으려고 해요. 어느 마을 아이도 억울하지 않게 **세 마을에서 같은 거리**에 짓기로 했어요. 그런 자리가 있을까요? 있다면 몇 군데일까요?
-
-점 P가 학교 자리예요. P를 끌어 세 마을까지의 거리 $\\overline{PA}$, $\\overline{PB}$, $\\overline{PC}$가 모두 같아지는 곳을 찾아보세요.`,
+    comic: [
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "map", label: "세 마을" },
+        lines: [
+          { who: "doyun", text: "세 마을 A, B, C가 함께 쓸 학교를 짓는대." },
+          { who: "minseo", text: "어느 마을에서 가도 거리가 같아야 공평하겠다." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "junho", text: "A와 B 딱 한가운데에 지으면 되지!" },
+          { who: "minseo", text: "그럼 C 마을 아이들만 훨씬 멀리 걸어야 해." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "세 마을에서 모두 같은 거리인 곳이 있기는 할까?" },
+          { who: "pago", text: "두 마을에서 같은 거리인 곳부터 모아 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: `점 P가 학교 자리예요. P를 끌어 세 마을까지의 거리 $\\overline{PA}$, $\\overline{PB}$, $\\overline{PC}$가 모두 같아지는 곳을 찾아보세요.`,
     widget: { widget: "TriangleCenterFinder", params: { mode: "circum", find: true, lock: ["A", "B", "C", "lines"] } },
   },
 
@@ -35,8 +60,10 @@ const lesson: Lesson = {
           params: { mode: "circum", find: true, A: [1, 3], B: [-3, -1], C: [3, -1], P: [-2, 2] },
           caption: "세 수직이등분선은 몇 개의 점에서 만나나요? 꼭짓점을 옮겨도 그런가요?",
         },
+        { type: "anim", anim: "M2CircumcenterCircles", caption: "수직이등분선 위의 점을 중심으로 원을 그리면 어느 꼭짓점을 지나는지 보세요." },
         {
           type: "check",
+          key: "circumcenter.2",
           question: {
             kind: "numeric",
             prompt: "점 O가 $\\triangle ABC$의 외심이고 $\\overline{OA} = 5\\text{ cm}$예요. $\\overline{OB} + \\overline{OC}$는 몇 cm일까요?",
@@ -127,6 +154,7 @@ const lesson: Lesson = {
           type: "text",
           md: "원과 직선이 한 점에서만 만날 때 직선이 원에 **접한다**고 하고, 그 직선을 **접선**, 만나는 점을 **접점**이라고 해요. 접선은 접점을 지나는 반지름과 수직이에요.",
         },
+        { type: "anim", anim: "M2IncenterCircles", caption: "각의 이등분선 위의 점을 중심으로 원을 그리면 어느 변에 접하는지 보세요." },
         {
           type: "callout",
           tone: "idea",
@@ -149,7 +177,7 @@ const lesson: Lesson = {
           type: "text",
           md: `$\\overline{OA} = \\overline{OB} = \\overline{OC}$이므로 $\\triangle OAB$, $\\triangle OBC$, $\\triangle OCA$는 모두 **이등변삼각형**이에요. 밑각끼리 같으니 같은 각이 세 쌍 생겨요. 이 각들을 $x$, $y$, $z$라고 하면 삼각형의 세 내각의 합에서`,
         },
-        { type: "math", tex: "\\begin{gathered} 2x + 2y + 2z = 180° \\\\ x + y + z = 90° \\end{gathered}" },
+        { type: "math", tex: "\\begin{gathered} 2x + 2y + 2z = 180^\\circ \\\\ x + y + z = 90^\\circ \\end{gathered}" },
         {
           type: "widget",
           widget: "TriangleCenterFinder",
@@ -160,11 +188,11 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "점 O가 예각삼각형 ABC의 외심이고 $\\angle A = 50°$예요. $\\angle BOC$는 몇 도일까요?",
+            prompt: "점 O가 예각삼각형 ABC의 외심이고 $\\angle A = 50^\\circ$예요. $\\angle BOC$는 몇 도일까요?",
             answer: 100,
             unit: "°",
             hints: ["위젯에서 ∠BOC는 ∠A의 몇 배였나요?"],
-            explain: "$\\angle BOC = 2\\angle A = 100°$예요. $\\angle OBC = \\angle OCB = y$라고 하면 $\\angle A = x + z = 90° - y$이고, $\\angle BOC = 180° - 2y = 2(90° - y)$이기 때문이에요.",
+            explain: "$\\angle BOC = 2\\angle A = 100^\\circ$예요. $\\angle OBC = \\angle OCB = y$라고 하면 $\\angle A = x + z = 90^\\circ - y$이고, $\\angle BOC = 180^\\circ - 2y = 2(90^\\circ - y)$이기 때문이에요.",
           },
         },
         {
@@ -182,13 +210,13 @@ const lesson: Lesson = {
           type: "widget",
           widget: "TriangleCenterFinder",
           params: { mode: "in", find: false, angles: true, lines: true, A: [-1, 3], B: [-3, -1], C: [3, -1] },
-          caption: "꼭짓점 A를 옮기며 ∠A와 ∠BIC를 비교해 보세요. ∠BIC가 90°보다 작아질 수 있나요?",
+          caption: "꼭짓점 A를 옮기며 ∠A와 ∠BIC를 비교해 보세요. ∠BIC가 $90^\\circ$보다 작아질 수 있나요?",
         },
         {
           type: "text",
           md: `내심 I는 각의 이등분선 위에 있으니 $\\angle IBC = \\frac{1}{2}\\angle B$, $\\angle ICB = \\frac{1}{2}\\angle C$예요. $\\triangle IBC$에서`,
         },
-        { type: "math", tex: "\\begin{aligned} \\angle BIC &= 180° - \\tfrac{1}{2}(\\angle B + \\angle C) \\\\ &= 180° - \\tfrac{1}{2}(180° - \\angle A) \\\\ &= 90° + \\tfrac{1}{2}\\angle A \\end{aligned}" },
+        { type: "math", tex: "\\begin{aligned} \\angle BIC &= 180^\\circ - \\tfrac{1}{2}(\\angle B + \\angle C) \\\\ &= 180^\\circ - \\tfrac{1}{2}(180^\\circ - \\angle A) \\\\ &= 90^\\circ + \\tfrac{1}{2}\\angle A \\end{aligned}" },
         {
           type: "text",
           md: "넓이도 구할 수 있어요. 내심과 세 꼭짓점을 이으면 삼각형이 셋으로 나뉘고, 세 삼각형의 높이는 모두 내접원의 반지름 $r$이에요. 세 변의 길이를 $a$, $b$, $c$라고 하면",
@@ -208,7 +236,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "idea",
-          md: "내심 I에 대하여 $\\angle BIC = 90° + \\frac{1}{2}\\angle A$이고, 삼각형의 넓이는 $\\frac{1}{2} \\times (\\text{내접원의 반지름}) \\times (\\text{세 변의 길이의 합})$이에요.",
+          md: "내심 I에 대하여 $\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A$이고, 삼각형의 넓이는 $\\frac{1}{2} \\times (\\text{내접원의 반지름}) \\times (\\text{세 변의 길이의 합})$이에요.",
         },
       ],
     },
@@ -231,7 +259,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "선분 AB의 중점을 M, 수직이등분선 위의 점을 P라고 해요. $\\triangle PAM$과 $\\triangle PBM$에서 $\\overline{AM} = \\overline{BM}$, $\\angle PMA = \\angle PMB = 90°$, $\\overline{PM}$은 공통이에요. SAS 합동이므로 $\\overline{PA} = \\overline{PB}$예요.",
+              md: "선분 AB의 중점을 M, 수직이등분선 위의 점을 P라고 해요. $\\triangle PAM$과 $\\triangle PBM$에서 $\\overline{AM} = \\overline{BM}$, $\\angle PMA = \\angle PMB = 90^\\circ$, $\\overline{PM}$은 공통이에요. SAS 합동이므로 $\\overline{PA} = \\overline{PB}$예요.",
             },
           ],
           leadsTo: "m1-triangle-congruence",
@@ -255,7 +283,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "$\\angle C = 90°$인 직각삼각형 ABC의 빗변 AB 위에 $\\angle MCA = \\angle A$가 되는 점 M을 잡아요. 두 각이 같으니 $\\triangle MCA$는 이등변삼각형이고 $\\overline{MA} = \\overline{MC}$예요. 한편 $\\angle MCB = 90° - \\angle A = \\angle B$이므로 $\\triangle MBC$도 이등변삼각형이고 $\\overline{MB} = \\overline{MC}$예요. 그래서 $\\overline{MA} = \\overline{MB} = \\overline{MC}$, 곧 M은 빗변의 중점이면서 외심이에요.",
+          md: "$\\angle C = 90^\\circ$인 직각삼각형 ABC의 빗변 AB 위에 $\\angle MCA = \\angle A$가 되는 점 M을 잡아요. 두 각이 같으니 $\\triangle MCA$는 이등변삼각형이고 $\\overline{MA} = \\overline{MC}$예요. 한편 $\\angle MCB = 90^\\circ - \\angle A = \\angle B$이므로 $\\triangle MBC$도 이등변삼각형이고 $\\overline{MB} = \\overline{MC}$예요. 그래서 $\\overline{MA} = \\overline{MB} = \\overline{MC}$, 곧 M은 빗변의 중점이면서 외심이에요.",
         },
         { type: "widget", widget: "TriangleCenterFinder", params: { mode: "circum", find: false, A: [-3, 2], B: [-3, -1], C: [3, -1], lock: ["lines"] }, caption: "꼭짓점 A를 위아래로 움직여 보세요. ∠B가 직각인 동안 외심은 늘 빗변 AC의 중점인가요?" },
       ],
@@ -356,15 +384,15 @@ const lesson: Lesson = {
     },
     {
       id: "xyz-ninety",
-      title: "세 각의 합이 90°",
+      title: "세 각의 합이 $90^\\circ$",
       level: 2,
       question: {
         kind: "numeric",
-        prompt: "점 O가 예각삼각형 ABC의 외심이에요. $\\angle OBC = 30°$, $\\angle OCA = 25°$일 때 $\\angle OAB$는 몇 도일까요?",
+        prompt: "점 O가 예각삼각형 ABC의 외심이에요. $\\angle OBC = 30^\\circ$, $\\angle OCA = 25^\\circ$일 때 $\\angle OAB$는 몇 도일까요?",
         answer: 35,
         unit: "°",
         hints: ["$\\triangle OAB$, $\\triangle OBC$, $\\triangle OCA$는 모두 이등변삼각형이에요.", "$\\angle OAB + \\angle OBC + \\angle OCA$는 몇 도인가요?"],
-        explain: "외심이 만드는 세 이등변삼각형의 밑각을 하나씩 더하면 90°예요. $\\angle OAB = 90° - 30° - 25° = 35°$예요.",
+        explain: "외심이 만드는 세 이등변삼각형의 밑각을 하나씩 더하면 $90^\\circ$예요. $\\angle OAB = 90^\\circ - 30^\\circ - 25^\\circ = 35^\\circ$예요.",
       },
     },
     {
@@ -380,7 +408,7 @@ const lesson: Lesson = {
           const t = tc(s);
           return !!t && t.mode === "circum" && t.where === "outside";
         },
-        hints: ["외심의 위치는 삼각형이 예각·직각·둔각삼각형 중 무엇인지에 따라 달라요.", "한 각이 90°보다 커지도록 삼각형을 납작하게 만들어 보세요."],
+        hints: ["외심의 위치는 삼각형이 예각·직각·둔각삼각형 중 무엇인지에 따라 달라요.", "한 각이 $90^\\circ$보다 커지도록 삼각형을 납작하게 만들어 보세요."],
         explain: "둔각삼각형의 외심은 삼각형의 바깥쪽에 있어요. 예를 들어 A를 변 BC 가까이로 내리면 $\\angle A$가 둔각이 되고, O는 변 BC 아래로 나가요.",
       },
     },
@@ -390,11 +418,11 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "numeric",
-        prompt: "점 I가 $\\triangle ABC$의 내심이고 $\\angle BIC = 125°$예요. $\\angle A$는 몇 도일까요?",
+        prompt: "점 I가 $\\triangle ABC$의 내심이고 $\\angle BIC = 125^\\circ$예요. $\\angle A$는 몇 도일까요?",
         answer: 70,
         unit: "°",
-        hints: ["$\\angle BIC = 90° + \\frac{1}{2}\\angle A$예요.", "$\\triangle IBC$에서 $\\angle IBC + \\angle ICB$를 먼저 구해도 돼요."],
-        explain: "$90° + \\frac{1}{2}\\angle A = 125°$에서 $\\frac{1}{2}\\angle A = 35°$, $\\angle A = 70°$예요. 다르게 풀면 $\\angle IBC + \\angle ICB = 55°$이므로 $\\angle B + \\angle C = 110°$, $\\angle A = 70°$예요.",
+        hints: ["$\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A$예요.", "$\\triangle IBC$에서 $\\angle IBC + \\angle ICB$를 먼저 구해도 돼요."],
+        explain: "$90^\\circ + \\frac{1}{2}\\angle A = 125^\\circ$에서 $\\frac{1}{2}\\angle A = 35^\\circ$, $\\angle A = 70^\\circ$예요. 다르게 풀면 $\\angle IBC + \\angle ICB = 55^\\circ$이므로 $\\angle B + \\angle C = 110^\\circ$, $\\angle A = 70^\\circ$예요.",
       },
     },
     {
@@ -414,6 +442,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2CircumcenterCircles" },
+      lines: [{ who: "harin", text: "두 마을씩 같은 거리인 선을 그으니 딱 한 점에서 만나. 거기가 학교 자리야!" }],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "한가운데가 아니라 수직이등분선이 만나는 점이었네." },
+        { who: "pago", text: "세 변의 수직이등분선이 만나는 그 점이 외심이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2CircumcenterCircles" },
+    line: "외심은 세 꼭짓점에서, 내심은 세 변에서 같은 거리에 있는 점이에요.",
+  },
 };
 
 export default lesson;

@@ -15,9 +15,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "삼각형 판을 손가락 하나로 받치려면",
-    md: `두꺼운 종이를 삼각형으로 오려 연필 끝에 올려 보세요. 아무 데나 받치면 한쪽으로 기울어 떨어지지만, 딱 한 곳에서는 판이 수평을 이루며 가만히 있어요.
-
-아래 삼각형 판에서 받침점 P를 끌어 그 자리를 찾아보세요. 판이 기우는 쪽이 화살표로 보여요. 찾은 자리는 삼각형의 어디쯤인가요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        prop: { item: "paper", label: "삼각형 판" },
+        lines: [
+          { who: "doyun", text: "두꺼운 종이 삼각형을 연필 끝 하나로 받쳤더니 가만히 있어!" },
+          { who: "minseo", text: "아까 아무 데나 받쳤을 땐 한쪽으로 떨어지던데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "쉽지! 높이의 딱 절반 되는 곳을 받치면 되잖아." },
+          { who: "minseo", text: "삼각형은 아래쪽이 더 넓은데, 높이의 절반이면 위아래가 맞을까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "판이 기울지 않는 단 한 점은 어떻게 찾을 수 있을까?" },
+          { who: "pago", text: "판을 가는 띠로 잘라서, 띠 하나하나가 어디서 균형을 잡는지 볼까요?" },
+        ],
+      },
+    ],
+    md: `판이 기우는 쪽을 보여 주는 화살표를 따라 받침점 P를 옮겨, 판이 기울지 않는 자리를 찾아보세요. 그 자리는 삼각형의 어디쯤인가요?`,
     widget: { widget: "TriangleMidCentroid", params: { mode: "balance", lock: ["shape"] } },
   },
 
@@ -46,6 +71,11 @@ const lesson: Lesson = {
             hints: ["위젯에서 MN ÷ BC의 값이 얼마였나요?"],
             explain: "두 변의 중점을 이은 선분의 길이는 나머지 한 변의 길이의 절반이에요. $\\overline{MN} = \\frac{1}{2} \\times 10 = 5\\text{ (cm)}$예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2MidpointDouble",
+          caption: "작은 삼각형 AMN을 A를 중심으로 두 배로 키우고 MN을 그대로 내려 BC에 대면 어떻게 되는지 보세요.",
         },
         {
           type: "callout",
@@ -143,6 +173,11 @@ const lesson: Lesson = {
             hints: ["무게중심은 중선을 꼭짓점 쪽에서부터 2 : 1로 나눠요.", "중선 전체를 3칸으로 보면 AG는 몇 칸인가요?"],
             explain: "$\\overline{AG} : \\overline{GD} = 2 : 1$이므로 $\\overline{AG} = 9 \\times \\frac{2}{3} = 6\\text{ (cm)}$예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2CentroidStrips",
+          caption: "판을 가는 띠로 자르면 띠마다의 균형점이 어디에 모이고, 그 점이 중선을 어떻게 나누는지 보세요.",
         },
         {
           type: "callout",
@@ -396,6 +431,27 @@ $\\triangle GEF$와 $\\triangle GBC$는 엇각이 같아서 AA 닮음이고 닮�
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2CentroidStrips" },
+      lines: [{ who: "harin", text: "띠의 가운데 점들이 모두 중선 위에 있어. 그래서 세 중선이 만나는 점에서 균형이 잡혀!" }],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "높이의 절반이 아니라 아래에서 3분의 1 높이였네!" },
+        { who: "pago", text: "그 점이 무게중심이에요. 세 중선을 $2 : 1$로 나눠요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2CentroidStrips" },
+    line: "중점을 이은 선분은 나머지 변과 평행하고 길이가 절반이에요. 세 중선은 무게중심에서 2 : 1로 나뉘어요.",
+  },
 };
 
 export default lesson;
