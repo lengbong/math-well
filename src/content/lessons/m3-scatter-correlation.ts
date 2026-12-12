@@ -2,6 +2,9 @@
  * 산점도와 상관관계 — 중3 통계(상자그림과 산점도).
  * 위젯: ScatterCorrelationBoard(순서쌍을 점으로 찍고 끌어 옮긴다. 평균선으로 네 칸의 점 개수를 센다).
  * 상관계수·회귀직선은 다루지 않는다(위젯 상태의 r은 퍼즐 판정에만 쓰고 화면에는 보이지 않는다).
+ * 움직이는 그림: M3ScatterHeightWeight(도입 위젯과 같은 10명의 (키, 몸무게)를 점으로 찍고, 거꾸로인 두 명
+ * 151cm 46kg · 154cm 43kg을 짚은 뒤, 키의 평균과 몸무게의 평균에 점선을 그으면 오른쪽 위 5명, 왼쪽 아래 5명.
+ * 끝에는 점들이 오른쪽 위로 향하는 띠에 모인다 — 거꾸로인 두 명이 있어도 '대체로' 오른쪽 위). 만화도 같은 두 명을 쓴다.
  */
 import type { Lesson } from "@/content/types";
 import type { ScatterState } from "@/widgets/ScatterCorrelationBoard";
@@ -82,11 +85,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "키가 크면 몸무게도 많이 나갈까?",
-    md: `"키가 큰 사람이 몸무게도 더 나가요." 그럴듯하지만, 키가 큰데 몸무게가 적은 친구도 있어요. 그럼 이 말은 맞는 말일까요, 틀린 말일까요?
-
-한 사람의 키와 몸무게를 **순서쌍** (키, 몸무게)로 보고 좌표평면에 점으로 찍어 보면 답이 보여요. 아래는 어느 반 10명의 키와 몸무게예요.
-
-점 하나가 학생 한 명이에요. 점들은 전체적으로 어느 쪽을 향하고 있나요? 점 몇 개를 끌어 그 방향을 망가뜨려 볼 수도 있어요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "건강 검사 날, 어느 반 10명의 기록",
+        actors: [{ who: "doyun", mood: "neutral" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "doyun", text: "키가 크면 몸무게도 더 나가는 거 아냐?" },
+          { who: "minseo", text: "10명의 키와 몸무게가 다 여기 있어." },
+        ],
+        prop: { item: "paper", label: "키·몸무게 10명" },
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "151cm는\u00a046kg, 154cm는\u00a043kg이야. 키\u00a0큰 쪽이 더 가볍잖아. 틀린 말이지!" },
+          { who: "harin", text: "두\u00a0명만 보고 정해도 돼?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "두\u00a0명 말고 10명을 한꺼번에 보면, 키가\u00a0클수록 몸무게는 어떻게 될까요?" }],
+      },
+    ],
+    md: "점 하나가 학생 한 명의 (키, 몸무게)예요. 점들이 전체적으로 어느 쪽을 향하는지 보고, 점 몇 개를 끌어 그 방향을 망가뜨려 보세요.",
     widget: { widget: "ScatterCorrelationBoard", params: { meanToggle: false } },
   },
 
@@ -132,6 +156,11 @@ const lesson: Lesson = {
       title: "양의 상관관계",
       blocks: [
         {
+          type: "anim",
+          anim: "M3ScatterHeightWeight",
+          caption: "10명을 점으로 찍고 평균선으로 네 칸을 나눠, 점들이 어느 쪽으로 모이는지 보세요.",
+        },
+        {
           type: "text",
           md: `두 변량 $x$, $y$ 사이에서 한쪽 값이 변할 때 다른 쪽 값도 따라 변하는 경향이 있으면 두 변량 사이에 **상관관계**가 있다고 해요.
 
@@ -147,6 +176,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "positive.2",
           question: {
             kind: "choice",
             prompt: "다음 중 두 변량 사이에 **양의 상관관계**가 있을 것으로 보이는 것은 무엇일까요?",
@@ -449,6 +479,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "평균선을 그으니까 10명 모두 오른쪽 위나 왼쪽 아래 칸이야." },
+        { who: "junho", text: "거꾸로인 두\u00a0명이 있어도 전체는 오른쪽 위로 가는구나!" },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "proud" }, { who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "키가 크면 몸무게도 '대체로' 더 나가는 거네." },
+        { who: "pago", text: "'언제나'가 아니라 '대체로'. 산점도는 전체의 경향을 보여 줘요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M3ScatterHeightWeight" },
+    line: "한쪽이 커질 때 다른 쪽도 대체로 커지면 양의, 대체로 작아지면 음의 상관관계예요.",
+  },
 };
 
 export default lesson;

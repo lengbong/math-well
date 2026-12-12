@@ -2,6 +2,8 @@
  * 경우의 수 — 중2 확률 단원의 첫 개념.
  * 빠짐없이, 겹치지 않게 세기: 사건과 경우의 수 → "또는"(합의 법칙) → 수형도와 "동시에"(곱의 법칙) → 동전·주사위 → 차례로 뽑기.
  * 위젯: CaseTreeBuilder(수형도), SampleSpaceGrid(두 주사위의 36칸 표)
+ * 움직이는 그림: M2CountingOutfits(도입의 상의 3벌·하의 2벌 — 옷은 3 + 2 = 5벌이지만 상의마다 하의가 2가지씩 붙어
+ * 옷차림은 3 × 2 = 6가지). 만화의 6일 캠프, 도입 위젯(상의 3 × 하의 2), 그림이 같은 수를 쓴다.
  */
 import type { Lesson } from "@/content/types";
 import type { CaseTreeState } from "@/widgets/CaseTreeBuilder";
@@ -25,9 +27,29 @@ const lesson: Lesson = {
 
   hook: {
     title: "며칠 동안 다르게 입을 수 있을까?",
-    md: `서윤이의 옷장에는 상의가 3벌(빨강, 파랑, 노랑), 하의가 2벌(청바지, 반바지) 있어요. 서윤이는 "옷이 5벌뿐이니까 다섯 번 입으면 끝이야." 하고 말해요.
-
-정말 그럴까요? 상의 하나와 하의 하나를 짝지어 입는 방법은 몇 가지일까요? 먼저 짐작해 보고, 아래에서 **펼친 단계**를 하나씩 늘려 보세요.`,
+    comic: [
+      {
+        scene: "home",
+        narration: "6일 동안의 캠프, 짐 싸는 날",
+        actors: [{ who: "junho", mood: "happy" }],
+        prop: { item: "calendar", label: "캠프 6일" },
+        lines: [{ who: "junho", text: "상의\u00a03벌, 하의\u00a02벌 챙겼어. 이\u00a0정도면 되겠지?" }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "옷이 모두 5벌이니까 5일은 다르게 입고, 하루만 겹치면 돼!" },
+          { who: "harin", text: "위아래를 하나씩 골라 입는 건데, 옷 수만큼일까?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "상의와 하의를 하나씩 짝지어 입는 방법은 몇\u00a0가지일까요?" }],
+      },
+    ],
+    md: "아래 수형도에서 **펼친 단계**를 하나씩 늘리며, 짝지어 입는 방법을 세어 보세요.",
     widget: { widget: "CaseTreeBuilder", params: { depth: 0 } },
   },
 
@@ -155,6 +177,11 @@ const lesson: Lesson = {
             hints: ["상의 한 벌마다 하의를 몇 가지로 고를 수 있나요?", "위 수형도에서 상의 4가지, 하의 3가지, 펼친 단계 2로 맞춰 확인해 보세요."],
             explain: "상의 4벌 **각각에 대해** 하의를 3가지로 고를 수 있어요. 3개짜리 가지 묶음이 4개이니 $4 \\times 3 = 12$가지예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2CountingOutfits",
+          caption: "상의 한 벌마다 하의가 몇 가지씩 붙는지, 묶음이 몇 개인지 보세요.",
         },
         {
           type: "callout",
@@ -478,6 +505,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "상의 3벌마다 하의가 2가지씩, $3 \\times 2 = 6$가지야." },
+        { who: "junho", text: "6일 내내 다르게 입을 수 있잖아!" },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "한 벌만 고르면 $3 + 2$, 위아래를\u00a0짝지으면 $3 \\times 2$예요." }],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M2CountingOutfits" },
+    tex: "\\begin{gathered} (\\text{A 또는 B}) = m + n \\\\ (\\text{A와 B가 동시에}) = m \\times n \\end{gathered}",
+    line: "겹치지 않는 '또는'은 더하고, 각각에 대해 또 고르는 '동시에'는 곱해요.",
+  },
 };
 
 export default lesson;

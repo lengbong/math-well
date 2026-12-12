@@ -14,9 +14,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "물줄기를 옮기면",
-    md: `분수대의 노즐을 옆으로 옮기거나 받침대를 높이면, 물줄기는 **모양은 그대로인 채** 자리만 바뀌어요.
-
-중2 때 $y = ax + b$의 그래프는 $y = ax$의 그래프를 $y$축의 방향으로 $b$만큼 평행이동한 직선이었어요. 포물선도 그렇게 옮길 수 있을까요? 파란 꼭짓점을 끌어 포물선을 옮겨 보세요. 식은 어떻게 바뀌나요?`,
+    comic: [
+      {
+        scene: "park",
+        narration: "분수대 앞에서",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "노즐을 오른쪽으로 2\u00a0m 옮긴대. 물줄기\u00a0모양은 그대로래." },
+          { who: "minseo", text: "꼭대기를 원점에 두면 지금 물줄기는 $y = -x^2$이야." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$y = -(x + 2)^2$" },
+        lines: [
+          { who: "junho", text: "오른쪽으로 2니까 $x$에 2를 더하면 끝!" },
+          { who: "harin", text: "오른쪽이면 꼭\u00a0더하기야? 왜?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "새 꼭대기는 $x = 2$야. 거기서 $y$가\u00a0$0$이 나와야 해." },
+          { who: "pago", text: "그럼 괄호\u00a0안은 $x + 2$일까요, $x - 2$일까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 파란 꼭짓점을 오른쪽으로 2만큼 끌어 보세요. 식의 괄호 안은 어떻게 바뀌나요?",
     widget: { widget: "ParabolaShifter", params: { a: -1, lock: ["a"], p: 0, q: 0 } },
   },
 
@@ -81,6 +107,11 @@ const lesson: Lesson = {
           caption: "새 그래프의 x = 3에서의 높이는 점선의 x = 몇에서의 높이와 같은가요?",
         },
         {
+          type: "anim",
+          anim: "M3ParabolaShiftTable",
+          caption: "새 그래프의 높이는 원래 그래프의 어느 $x$에서 왔나요? 표의 두 $x$ 칸을 견줘 보세요.",
+        },
+        {
           type: "callout",
           tone: "idea",
           title: "y = a(x − p)²의 그래프",
@@ -88,6 +119,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "shift-x.3",
           question: {
             kind: "choice",
             prompt: "이차함수 $y = 3x^2$의 그래프를 $x$축의 방향으로 $-1$만큼 평행이동한 그래프의 식은 무엇일까요?",
@@ -341,6 +373,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$y = -(x - 2)^2$" },
+      lines: [
+        { who: "junho", text: "내 식에 $x = 2$를 넣으면 $-16$이네. 꼭대기가 아니잖아!" },
+        { who: "minseo", text: "빼야 해. 그래야 $x = 2$에서 괄호 안이 $0$이 돼." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그럼 왼쪽으로 2\u00a0m 옮기면 $y = -(x + 2)^2$이겠네." },
+        { who: "pago", text: "맞아요. 괄호 안이 $0$이 되는 $x$가 꼭짓점의 $x$좌표예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3ParabolaShiftTable" },
+    tex: "\\begin{gathered} y = a(x - p)^2 + q \\\\ \\text{꼭짓점 } (p, q),\\; \\text{축 } x = p \\end{gathered}",
+    line: "$y = a(x - p)^2 + q$의 그래프는 $y = ax^2$의 그래프를 $x$축 방향으로 $p$, $y$축 방향으로 $q$만큼 옮긴 거예요.",
+  },
 };
 
 export default lesson;

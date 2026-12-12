@@ -23,11 +23,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "48명이 8명보다 많은 '편'일까?",
-    md: `어느 학교에서 등교하는 데 걸리는 시간을 조사했어요(가상의 학교예요). 30분 이상 40분 미만 걸리는 학생이 **우리 반에는 8명**, **1학년 전체에는 48명**이에요.
-
-"1학년 전체에 훨씬 많네!"라고 말해도 될까요? 그런데 우리 반은 25명, 1학년 전체는 200명이에요.
-
-아래 그래프는 두 집단을 도수로 겹쳐 그린 거예요. 우리 반(실선)은 어디에 있나요? 아래에서 세로축을 '상대도수'로 바꿔 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "가상의 학교, 등교 시간 조사",
+        actors: [{ who: "doyun", mood: "neutral" }, { who: "minseo", mood: "neutral" }],
+        lines: [
+          { who: "doyun", text: "등교에 30~40분 걸리는 친구가 우리 반에는 8명이래." },
+          { who: "minseo", text: "1학년 전체에서는 48명이야." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "48명이면 8명의 6배잖아! 1학년 전체가 훨씬 오래 걸리는 편이야." },
+          { who: "minseo", text: "근데 우리 반은 25명, 1학년 전체는 200명인걸." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "인원이 이렇게 다른데, 어느\u00a0쪽이 더 많은 '편'일까?" },
+          { who: "pago", text: "두 집단의 전체 크기를 똑같이 맞춰 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: "아래는 두 집단을 사람 수(도수)로 겹쳐 그린 그래프예요. 우리 반(실선)을 찾아본 뒤, 세로축을 '상대도수'로 바꿔 보세요.",
     widget: { widget: "RelativeFrequencyCompare", params: { table: false } },
   },
 
@@ -95,6 +118,7 @@ const lesson: Lesson = {
           },
           caption: "6학년 때 배운 띠그래프예요. 25명도, 200명도 똑같은 길이의 띠 하나로 놓고 계급마다 나눠 칠했어요. '30~40분' 칸은 어느 띠에서 더 긴가요?",
         },
+        { type: "anim", anim: "M1RelativeBands" },
         {
           type: "text",
           md: `띠의 길이를 똑같이 맞추니, 사람 수는 달라도 **전체 가운데 얼마만큼인지**를 견줄 수 있어요. 30~40분 칸은 우리 반이 32%, 1학년 전체가 24%라서 오히려 **우리 반 칸이 더 길어요.**
@@ -104,6 +128,7 @@ const lesson: Lesson = {
         { type: "math", tex: "(\\text{상대도수}) = \\frac{(\\text{그 계급의 도수})}{(\\text{도수의 총합})}" },
         {
           type: "check",
+          key: "relative.3",
           question: {
             kind: "numeric",
             prompt: "우리 반 25명 가운데 등교 시간이 30분 이상 40분 미만인 학생은 8명이에요. 이 계급의 상대도수를 구해 보세요.",
@@ -417,6 +442,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "띠 길이를 맞추니 30~40분 칸은 우리 반이 더 길잖아!" },
+        { who: "doyun", text: "8명은 25명 중 0.32, 48명은 200명 중 0.24였어." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "인원이 달라도 비율로 보면 공평하게 견줄 수 있구나." },
+        { who: "pago", text: "도수를 도수의 총합으로 나눈 그 비율이 상대도수예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1RelativeBands" },
+    tex: "(\\text{상대도수}) = \\frac{(\\text{그 계급의 도수})}{(\\text{도수의 총합})}",
+    line: "상대도수는 전체에서 차지하는 비율이라 인원이 달라도 견줄 수 있고, 합은 1이에요.",
+  },
 };
 
 export default lesson;

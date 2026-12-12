@@ -12,9 +12,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "사진을 늘렸더니 얼굴이 넓적해졌어요",
-    md: `발표 자료에 사진을 넣고 크기를 키우려고 옆쪽 손잡이를 끌었더니, 친구 얼굴이 옆으로 넓적해졌어요. 모서리 손잡이를 끌었을 때는 멀쩡했는데 말이에요.
-
-아래에서 왼쪽 도형을 가로와 세로로 따로 늘이거나 줄여 보세요. 어떻게 해야 **모양은 그대로이고 크기만** 달라질까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "neutral", pose: "point" }],
+        prop: { item: "paper", label: "발표 자료" },
+        lines: [
+          { who: "minseo", text: "발표 자료에 넣은 사진을 키웠더니 얼굴이 옆으로 넓적해졌어!" },
+          { who: "doyun", text: "옆쪽 손잡이만 끌어서 그래. 모서리를 끌면 멀쩡하던데." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "가로를 늘인 만큼 세로에도 똑같이 더하면 되지!" },
+          { who: "minseo", text: "세로는 가로의 절반인데, 똑같이 더해도 괜찮을까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "모양은 그대로 두고 크기만 바꾸려면 어떻게 늘여야 할까?" },
+          { who: "pago", text: "가로와 세로가 각각 몇 배가 되는지 견주어 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: `아래에서 왼쪽 도형을 가로와 세로로 따로 늘이거나 줄여 보세요. 어떻게 해야 **모양은 그대로이고 크기만** 달라질까요?`,
     widget: { widget: "SimilarFigureScaler", params: { sx: 2, sy: 1, link: false, lock: ["link", "shape"] } },
   },
 
@@ -43,6 +68,11 @@ const lesson: Lesson = {
             hints: ["위젯에서 두 배율이 서로 다를 때 각의 크기가 어떻게 되었는지 떠올려 보세요."],
             explain: "가로와 세로를 **같은 배율**로 늘여야 각의 크기가 그대로이고 모든 변이 똑같이 2배가 돼요. 배율이 다르면 도형이 찌그러져요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2SimilarPhoto",
+          caption: "세로에 가로와 같은 칸 수를 더할 때와 같은 수를 곱할 때, 얼굴 모양이 어떻게 다른지 보세요.",
         },
         {
           type: "callout",
@@ -128,7 +158,7 @@ $\\triangle ABC \\backsim \\triangle DEF$이고 $\\overline{AB} = 4$, $\\overlin
       blocks: [
         {
           type: "text",
-          md: "직사각형은 네 각이 모두 90°예요. 그러면 직사각형끼리는 언제나 닮은 도형일까요? 아래 직사각형을 가로로만 늘여 보세요. 각의 크기와 변의 길이의 비를 함께 보세요.",
+          md: "직사각형은 네 각이 모두 $90^\\circ$예요. 그러면 직사각형끼리는 언제나 닮은 도형일까요? 아래 직사각형을 가로로만 늘여 보세요. 각의 크기와 변의 길이의 비를 함께 보세요.",
         },
         {
           type: "widget",
@@ -144,7 +174,7 @@ $\\triangle ABC \\backsim \\triangle DEF$이고 $\\overline{AB} = 4$, $\\overlin
             choices: ["두 직사각형", "두 이등변삼각형", "두 정사각형", "두 마름모"],
             answer: 2,
             hints: ["각의 크기와 변의 길이의 비가 둘 다 정해져 있는 도형을 찾아요."],
-            explain: "정사각형은 네 각이 모두 90°이고 네 변의 길이가 같아서, 어떤 두 정사각형이든 대응변의 길이의 비가 일정해요. 직사각형은 가로와 세로의 비가, 이등변삼각형과 마름모는 각의 크기가 서로 다를 수 있어요.",
+            explain: "정사각형은 네 각이 모두 $90^\\circ$이고 네 변의 길이가 같아서, 어떤 두 정사각형이든 대응변의 길이의 비가 일정해요. 직사각형은 가로와 세로의 비가, 이등변삼각형과 마름모는 각의 크기가 서로 다를 수 있어요.",
           },
         },
         {
@@ -218,7 +248,7 @@ $\\triangle ABC \\backsim \\triangle DEF$이고 $\\overline{AB} = 4$, $\\overlin
       children: [
         {
           id: "why-rect-not-similar",
-          question: "직사각형은 가로만 늘여도 각이 전부 90°인데, 왜 닮음이 아니에요?",
+          question: "직사각형은 가로만 늘여도 각이 전부 $90^\\circ$인데, 왜 닮음이 아니에요?",
           answer: [
             {
               type: "text",
@@ -303,7 +333,7 @@ $\\triangle ABC \\backsim \\triangle DEF$이고 $\\overline{AB} = 4$, $\\overlin
           answer: [
             {
               type: "text",
-              md: "네. 정오각형은 다섯 변의 길이가 모두 같고 한 내각의 크기가 늘 108°예요. 그래서 두 정오각형은 대응각이 모두 같고, 대응변의 길이의 비도 모두 같아요. 다만 정오각형과 정육각형처럼 **변의 개수가 다르면** 닮음이 아니에요.",
+              md: "네. 정오각형은 다섯 변의 길이가 모두 같고 한 내각의 크기가 늘 $108^\\circ$예요. 그래서 두 정오각형은 대응각이 모두 같고, 대응변의 길이의 비도 모두 같아요. 다만 정오각형과 정육각형처럼 **변의 개수가 다르면** 닮음이 아니에요.",
             },
           ],
           leadsTo: "m1-polygon-angles",
@@ -380,7 +410,7 @@ $\\triangle ABC \\backsim \\triangle DEF$이고 $\\overline{AB} = 4$, $\\overlin
 ㄱ. 두 정삼각형  ㄴ. 두 직사각형  ㄷ. 두 원  ㄹ. 두 이등변삼각형  ㅁ. 두 직각이등변삼각형`,
         choices: ["ㄱ, ㄷ", "ㄱ, ㄷ, ㅁ", "ㄱ, ㄴ, ㄷ", "ㄱ, ㄷ, ㄹ, ㅁ"],
         answer: 1,
-        hints: ["모양이 한 가지로 정해지는 도형을 찾아요.", "직각이등변삼각형의 세 각은 늘 45°, 45°, 90°예요."],
+        hints: ["모양이 한 가지로 정해지는 도형을 찾아요.", "직각이등변삼각형의 세 각은 늘 $45^\\circ$, $45^\\circ$, $90^\\circ$예요."],
         explain: "정삼각형, 원, 직각이등변삼각형은 모양이 한 가지뿐이라 항상 닮음이에요. 직사각형은 가로와 세로의 비가, 이등변삼각형은 꼭지각의 크기가 서로 다를 수 있어요.",
       },
     },
@@ -398,6 +428,27 @@ $\\triangle ABC \\backsim \\triangle DEF$이고 $\\overline{AB} = 4$, $\\overlin
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2SimilarPhoto" },
+      lines: [{ who: "harin", text: "세로에 같은 칸을 더하면 찌그러지고, 같은 수를 곱해야 모양이 그대로야!" }],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "모서리 손잡이는 가로와 세로를 똑같은 배율로 늘여 준 거였네!" },
+        { who: "pago", text: "이렇게 일정한 비율로 확대하거나 축소한 도형이 닮은 도형이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2SimilarPhoto" },
+    line: "닮은 도형은 대응변의 길이의 비가 일정하고, 대응각의 크기가 각각 같아요.",
+  },
 };
 
 export default lesson;

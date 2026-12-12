@@ -18,9 +18,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "40 m 높이를 지나는 순간",
-    md: `지면에서 공을 초속 30 m로 똑바로 위로 던지면, $t$초 뒤 공의 높이는 약 $(30t - 5t^2)$ m예요. 공이 높이 40 m인 곳을 지나는 것은 던진 지 몇 초 뒤일까요?
-
-아래에서 시간을 움직여 공을 따라가 보세요. 답은 하나일까요?`,
+    comic: [
+      {
+        scene: "sports",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "ball" },
+        lines: [
+          { who: "doyun", text: "초속 30 m로 위로 던지면 $t$초 뒤 높이가 약 $(30t - 5t^2)$ m래." },
+          { who: "harin", text: "그럼 높이 40 m를 지나는 건 몇 초 뒤야?" },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "proud", pose: "point" }],
+        prop: { item: "paper", label: "$30t - 5t^2 = 40$" },
+        lines: [
+          { who: "minseo", text: "이차방정식이니까 근이 두\u00a0개일 수도 있어." },
+          { who: "junho", text: "공이 지나가는 건 한\u00a0번이니까, 하나는 버리면 돼!" },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "근이 둘인데 왜 하나만 답이야?" },
+          { who: "pago", text: "공이 40 m 높이에 있는 순간은 정말 한 번뿐일까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 시간을 움직여 공을 따라가 보세요. 공이 40 m 높이에 있는 순간을 모두 찾을 수 있나요?",
     widget: { widget: "QuadraticBallFlight", params: { v: 30, H: 40 } },
   },
 
@@ -139,11 +165,17 @@ const lesson: Lesson = {
           tex: "\\begin{aligned} (20 - x)(15 - x) &= 204 \\\\ x^2 - 35x + 96 &= 0 \\\\ (x - 3)(x - 32) &= 0 \\\\ x = 3 \\;\\text{또는}\\; x &= 32 \\end{aligned}",
         },
         {
+          type: "anim",
+          anim: "M3PathWidthCheck",
+          caption: "두 근을 그림에 넣어 확인해 보세요. 폭이 32 m인 길을 이 땅에 낼 수 있나요?",
+        },
+        {
           type: "text",
           md: "길의 폭은 세로 15 m보다 좁아야 하니 $x = 32$는 답이 될 수 없어요. 그래서 길의 폭은 **3 m**예요. 확인: $17 \\times 12 = 204$.",
         },
         {
           type: "check",
+          key: "garden-path.5",
           question: {
             kind: "numeric",
             prompt: "가로 12 m, 세로 10 m인 땅에 폭이 같은 길을 가로·세로로 하나씩 냈더니 남은 땅의 넓이가 $80\\text{ m}^2$였어요. 길의 폭은 몇 m일까요?",
@@ -431,6 +463,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "sports",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
+      prop: { item: "paper", label: "$(t - 2)(t - 4) = 0$" },
+      lines: [
+        { who: "junho", text: "올라가며 2초에 한 번, 내려오며 4초에 또 한 번 지나!" },
+        { who: "harin", text: "그래서 근이 두\u00a0개였구나. 둘 다 답이야." },
+      ],
+    },
+    {
+      scene: "sports",
+      actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "땅에 길을 낼 때는 $x = 32$를 버렸는데." },
+        { who: "pago", text: "근마다 상황에서 무슨 뜻인지 따져 보면 돼요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3PathWidthCheck" },
+    line: "근을 구하면 상황에 맞는지 따져요. 공은 두\u00a0근이 다 답, 땅보다 넓은 길의 근은 버려요.",
+  },
 };
 
 export default lesson;
