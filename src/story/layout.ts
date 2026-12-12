@@ -8,6 +8,7 @@
 import type { ActorId, ComicActor, ComicLine, ComicPanel, Mood, Pose } from "@/content/types";
 import { figureMetrics, type Look } from "./cast";
 import { arrangeItems, type ItemSpot } from "./props-data";
+import { tuckPunct } from "@/lib/mathPunct";
 import { mathWidth, textWidth } from "@/lib/textWidth";
 
 export const ART_W = 400;
@@ -53,10 +54,16 @@ export interface TextChunk {
  * - 수식이 든 낱말("$2\pi$마다")은 한 묶음으로 → 수식과 토씨가 다른 줄로 갈라지지 않는다.
  *   (KaTeX 수식은 inline-block이라 word-break: keep-all로도 붙지 않는다)
  * - 수식 밖의 "5 m", "20 °C", "3 %"(수와 단위)와 짧은 따옴표 말은 빈칸에서 줄을 바꾸지 않는다.
+ * - 언제나 묶이지는 않는 긴 식 바로 뒤의 쉼표·마침표는 식 안으로 옮긴다 → 다음 줄 맨 앞에 혼자 떨어지지 않는다.
  */
 export function bubbleChunks(text: string): TextChunk[] {
   const atoms: string[] = [];
-  for (const part of text.split(MD_TOKEN)) {
+  const tucked = tuckPunct(
+    text,
+    (word) => textWidth(word) > UNBREAKABLE_MATH,
+    (tex) => (mathWidth(tex) <= UNBREAKABLE_MATH ? `{${tex}}` : tex),
+  );
+  for (const part of tucked.split(MD_TOKEN)) {
     if (!part) continue;
     if (isToken(part)) {
       const tex = part.startsWith("$") ? part.slice(1, -1) : null;

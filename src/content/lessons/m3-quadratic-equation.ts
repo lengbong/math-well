@@ -15,9 +15,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "넓이가 24인 꽃밭",
-    md: `가로가 세로보다 2 m 긴 직사각형 꽃밭의 넓이가 $24\\text{ m}^2$예요. 세로를 $x$ m라 하면 가로는 $(x + 2)$ m이니 $x(x + 2) = 24$, 곧 $x^2 + 2x - 24 = 0$이에요.
-
-$x^2$이 있어서 이항만으로는 풀리지 않아요. 아래에서 $x$에 여러 수를 넣어 식의 값이 0이 되는 때를 찾아보세요. 그런 $x$는 몇 개일까요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "할머니 댁 마당",
+        actors: [{ who: "grandparent", name: "할머니", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
+        lines: [
+          { who: "grandparent", text: "가로가 세로보다 2 m 긴 꽃밭을 만들 거야. 넓이는 $24\\text{ m}^2$로." },
+          { who: "doyun", text: "세로를 $x$ m라 하면 $x(x + 2) = 24$예요!" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "곱이 24니까 $x = 24$ 아니면 $x + 2 = 24$야!" },
+          { who: "minseo", text: "$x = 24$면 넓이가 $24 \\times 26$이잖아." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "곱해서 24가 되는 두 수는 너무 많아." },
+          { who: "pago", text: "곱이 얼마일 때 두\u00a0수 중 하나를 바로 알\u00a0수 있을까요?" },
+        ],
+      },
+    ],
+    md: "$x^2 + 2x - 24 = 0$은 $x(x + 2) = 24$를 정리한 식이에요. 아래에서 $x$를 움직여 식의 값이 0이 되는 $x$를 모두 찾아보세요.",
     widget: { widget: "QuadraticZeroProduct", params: { f1: [1, 6], f2: [1, -4], min: -8, max: 8, x: 0, factored: false } },
   },
 
@@ -83,6 +108,11 @@ $x^2$이 있어서 이항만으로는 풀리지 않아요. 아래에서 $x$에 �
           caption: "x를 끌어 곱이 0이 되는 때를 모두 찾아보세요. 그때 직사각형의 가로나 세로는 어떻게 되나요?",
         },
         {
+          type: "anim",
+          anim: "M3ZeroProductRects",
+          caption: "넓이가 24인 직사각형과 넓이가 0인 직사각형을 견주어 보세요. 가로나 세로를 바로 알 수 있는 쪽은 어느 쪽인가요?",
+        },
+        {
           type: "text",
           md: "곱이 0이 되는 순간은 직사각형이 납작한 선분이 될 때, 곧 가로 $x - 2$가 0이거나 세로 $x + 3$이 0일 때뿐이에요. 0이 아닌 두 수를 곱하면 결코 0이 되지 않거든요.",
         },
@@ -92,6 +122,7 @@ $x^2$이 있어서 이항만으로는 풀리지 않아요. 아래에서 $x$에 �
         },
         {
           type: "check",
+          key: "zero-product.4",
           question: {
             kind: "choice",
             prompt: "이차방정식 $(x - 5)(x + 1) = 0$의 해는 무엇일까요?",
@@ -428,6 +459,31 @@ $x^2$이 있어서 이항만으로는 풀리지 않아요. 아래에서 $x$에 �
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      prop: { item: "paper", label: "$(x + 6)(x - 4) = 0$" },
+      lines: [
+        { who: "junho", text: "곱이 0이면 둘 중 하나는\u00a00이야. $x = -6$ 또는 $x = 4$!" },
+        { who: "minseo", text: "세로는 길이니까 4 m, 가로는 6 m구나." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "곱이 24일 땐 막혔는데, 0으로 바꾸니 바로 풀리네." },
+        { who: "pago", text: "우변을 0으로 만들고 인수분해하면 돼요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3ZeroProductRects" },
+    tex: "\\begin{gathered} AB = 0\\text{이면} \\\\ A = 0 \\;\\text{또는}\\; B = 0 \\end{gathered}",
+    line: "곱이 0이면 둘 중 하나는 0이에요. 우변을 0으로 두고 인수분해하면 일차방정식 두 개로 풀려요.",
+  },
 };
 
 export default lesson;
