@@ -449,8 +449,8 @@ const lesson: Lesson = {
 
   summary: {
     picture: { anim: "H2StatsStringStacks" },
-    tex: "\\begin{aligned} \\mathrm{P}(X = k) &= {}_{n}\\mathrm{C}_{k}\\, p^k q^{n-k} \\\\ \\mathrm{E}(X) &= np \\\\ \\mathrm{V}(X) &= npq \\end{aligned}",
-    line: "막대 높이는 줄의 개수 × 줄 하나의 확률이에요. 받침점(평균)은 np예요.",
+    tex: "\\begin{aligned} \\mathrm{P}(X = k) &= {}_{n}\\mathrm{C}_{k}\\, p^k q^{n-k} \\\\ \\mathrm{E}(X) &= np \\\\ \\mathrm{V}(X) &= npq \\quad (q = 1 - p) \\end{aligned}",
+    line: "막대 높이는 줄의 개수 × 줄 하나의 확률이에요. 받침점(평균)은 $np$예요.",
   },
 };
 

@@ -457,8 +457,8 @@ const lesson: Lesson = {
         { who: "pago", mood: "proud" },
       ],
       lines: [
-        { who: "harin", text: "가운데가 높고 좌우가 대칭인 종 모양이야. 구슬 하나는 몰라도 모양은 늘 같네." },
-        { who: "pago", text: "맞아요. 그 종 모양 곡선이 정규분포예요." },
+        { who: "harin", text: "가운데가 높고 좌우가 대칭인 종 모양이야. 구슬 하나는 몰라도 모양은 늘 비슷하네." },
+        { who: "pago", text: "맞아요. 핀의 줄이 늘수록 더미가 가까워지는 그 종 모양 곡선이 정규분포예요." },
       ],
     },
   ],
@@ -466,7 +466,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H2StatsStandardize" },
     tex: "Z = \\frac{X - m}{\\sigma}",
-    line: "확률은 종 모양 곡선 아래 넓이예요. 평균에서 σ 몇 칸인지로 읽으면 표 하나로 구해요.",
+    line: "확률은 종 모양 곡선 아래 넓이예요. 평균에서 $\\sigma$ 몇 칸인지로 읽으면 표 하나로 구해요.",
   },
 };
 

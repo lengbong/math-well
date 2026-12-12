@@ -463,7 +463,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H2CondAreaSquare" },
     tex: "\\begin{aligned} P(A \\mid B) &= \\frac{P(A \\cap B)}{P(B)} \\\\ P(A \\cap B) &= P(B)\\,P(A \\mid B) \\end{aligned}",
-    line: "조건에 맞는 줄만 남겨 새 전체로 봐요. 줄을 남겨도 비율이 그대로이면 독립이에요.",
+    line: "조건에 맞는 줄만 남겨 새 전체로 봐요(단, $P(B) > 0$). 줄을 남겨도 비율이 그대로이면 독립이에요.",
   },
 };
 

@@ -446,7 +446,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H2ProbSumStacks" },
     tex: "\\begin{aligned} P(A) &= \\frac{n(A)}{n(S)} \\\\ P(A \\cup B) &= P(A) + P(B) \\\\ &\\quad - P(A \\cap B) \\end{aligned}",
-    line: "같은 정도로 나오는 결과를 세어 나눠요. 겹친 칸은 한 번만 세요.",
+    line: "같은 정도로 나오는 칸 중 사건의 칸을 세어 전체 칸 수로 나눠요. 겹친 칸은 한 번만 세요.",
   },
 };
 

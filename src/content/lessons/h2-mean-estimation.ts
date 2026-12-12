@@ -21,7 +21,7 @@ const lesson: Lesson = {
 
   hook: {
     title: "국 맛은 한 국자로 봐요",
-    md: "아래 주머니에는 1부터 6까지 카드가 한 장씩 있어요. 한 국자(4장)씩 몇 번 떠서 평균이 어떻게 달라지는지 보세요.",
+    md: "아래 주머니에는 1부터 6까지 카드가 한 장씩 있어요. 한 장 뽑고 다시 넣기를 4번 하는 것이 한 국자예요. 몇 번 떠서 평균이 어떻게 달라지는지 보세요.",
     widget: { widget: "H2StatsSampleScoop", params: { ...DICE, n: 4, lockN: true } },
 
     comic: [
@@ -466,7 +466,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H2StatsRingCatch" },
     tex: "\\begin{aligned} \\sigma(\\overline{X}) &= \\frac{\\sigma}{\\sqrt{n}} \\\\ m &\\ge \\overline{x} - 1.96\\frac{\\sigma}{\\sqrt{n}} \\\\ m &\\le \\overline{x} + 1.96\\frac{\\sigma}{\\sqrt{n}} \\end{aligned}",
-    line: "표본평균에서 양쪽으로 1.96 × σ/√n씩 고리를 만들면, 그런 고리의 약 95%가 모평균에 걸려요.",
+    line: "표본평균에서 양쪽으로 $1.96\\frac{\\sigma}{\\sqrt{n}}$씩 고리를 만들면, 그런 고리의 약 95%가 모평균에 걸려요.",
   },
 };
 

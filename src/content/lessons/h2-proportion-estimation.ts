@@ -18,7 +18,7 @@ const lesson: Lesson = {
 
   hook: {
     title: "1000명에게 물었는데 왜 '오차 ±3.1%p'일까?",
-    md: "아래 항아리에는 빨간 구슬이 40% 들어 있어요. 그 사실을 모른다고 치고, 국자로 50개씩 떠서 빨간 구슬의 비율을 짐작해 보세요.",
+    md: "여론조사는 항아리에서 구슬을 한 국자 떠 보는 것과 같아요. 아래 항아리에는 빨간 구슬이 40% 들어 있어요. 그 사실을 모른다고 치고, 국자로 50개씩 떠서 빨간 구슬의 비율을 짐작해 보세요.",
     widget: { widget: "H2StatsSampleScoop", params: { mode: "prop", p: 0.4, n: 50, lockN: true } },
 
     comic: [
@@ -420,8 +420,9 @@ const lesson: Lesson = {
         { who: "harin", mood: "happy", pose: "point" },
         { who: "junho", mood: "surprised" },
       ],
+      prop: { item: "paper", label: "$1.96\\sqrt{\\frac{0.5 \\times 0.5}{1000}} \\approx 0.031$" },
       lines: [
-        { who: "harin", text: "$1.96\\sqrt{\\frac{0.5 \\times 0.5}{1000}} \\approx 0.031$이니까 ±3.1%p야." },
+        { who: "harin", text: "1000명을 넣어 계산하니 약 0.031, 곧 ±3.1%p야." },
         { who: "junho", text: "식 어디에도 5000만이 없네! 1000명만 들어 있어." },
       ],
     },
@@ -440,8 +441,8 @@ const lesson: Lesson = {
 
   summary: {
     picture: { anim: "H2StatsMarginShrink" },
-    tex: "\\begin{aligned} \\sigma(\\hat{p}) &= \\sqrt{\\frac{pq}{n}} \\\\ p &\\ge \\hat{p} - 1.96\\sqrt{\\frac{\\hat{p}\\hat{q}}{n}} \\\\ p &\\le \\hat{p} + 1.96\\sqrt{\\frac{\\hat{p}\\hat{q}}{n}} \\end{aligned}",
-    line: "오차 범위는 1.96 × √(p̂q̂/n)이에요. 4배로 많이 물으면 반이 되고, 모집단 크기와는 무관해요.",
+    tex: "\\begin{aligned} \\sigma(\\hat{p}) &= \\sqrt{\\frac{pq}{n}} \\quad (q = 1 - p) \\\\ p &\\ge \\hat{p} - 1.96\\sqrt{\\frac{\\hat{p}\\hat{q}}{n}} \\\\ p &\\le \\hat{p} + 1.96\\sqrt{\\frac{\\hat{p}\\hat{q}}{n}} \\end{aligned}",
+    line: "오차 범위 $1.96\\sqrt{\\frac{\\hat{p}\\hat{q}}{n}}$는 $n$을 4배로 하면 반이 돼요. 모집단의 크기는 식에 없어요.",
   },
 };
 
