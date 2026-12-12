@@ -12,9 +12,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "문틀이 반듯한지 줄자로 아는 법",
-    md: `목수는 문틀을 짠 뒤 직각자를 대지 않고 줄자로 **두 대각선의 길이**를 재요. 두 길이가 같으면 "반듯하다"고 하고, 다르면 틀을 살짝 밀어서 맞춰요. 길이만 쟀는데 어떻게 네 귀퉁이가 직각인지 알 수 있을까요?
-
-아래 평행사변형을 기울였다 세웠다 해 보세요. 점검표의 '한 내각이 직각'과 '두 대각선의 길이가 같음'은 언제 켜지나요?`,
+    comic: [
+      {
+        scene: "workshop",
+        actors: [{ who: "worker", name: "목수", mood: "happy", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        lines: [
+          { who: "worker", text: "문틀이 반듯한지는 줄자로 대각선 두 개만 재 보면 알아요." },
+          { who: "doyun", text: "직각자를 안 대고요?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "길이를 재서 각을 어떻게 알아? 직각은 각도기로 재야지!" },
+          { who: "minseo", text: "기울어진 틀은 한쪽 대각선이 더 길어 보이긴 해." },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "대각선 길이만 재고 어떻게 직각인지 알 수 있을까?" },
+          { who: "pago", text: "대각선으로 나뉜 두 삼각형을 포개어 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: `아래 평행사변형을 기울였다 세웠다 해 보세요. 점검표의 '한 내각이 직각'과 '두 대각선의 길이가 같음'은 언제 켜지나요?`,
     widget: { widget: "ParallelogramQuadExplorer", params: { mode: "para", show: ["family", "diagonals"], lock: ["diagonals"] } },
   },
 
@@ -25,7 +49,7 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "**네 내각의 크기가 모두 같은 사각형**이 직사각형이에요. 네 각의 합이 360°이니 한 각은 90°예요. 두 쌍의 대각의 크기가 각각 같으니 직사각형은 평행사변형이기도 해요.",
+          md: "**네 내각의 크기가 모두 같은 사각형**이 직사각형이에요. 네 각의 합이 $360^\\circ$이니 한 각은 $90^\\circ$예요. 두 쌍의 대각의 크기가 각각 같으니 직사각형은 평행사변형이기도 해요.",
         },
         {
           type: "check",
@@ -39,9 +63,10 @@ const lesson: Lesson = {
             explain: "한 내각이 직각이 되는 순간 '두 대각선의 길이가 같음'도 함께 켜져요. 평행사변형에서는 이 두 가지가 늘 같이 다녀요.",
           },
         },
+        { type: "anim", anim: "M2RectangleDiagonals", caption: "삼각형 DCB를 뒤집어 삼각형 ABC와 견주면 두 대각선의 길이가 언제 같아지는지 보세요." },
         {
           type: "text",
-          md: "직사각형 ABCD에서 $\\triangle ABC$와 $\\triangle DCB$를 보면 $\\overline{AB} = \\overline{DC}$, $\\angle ABC = \\angle DCB = 90°$, $\\overline{BC}$는 공통이에요. SAS 합동이므로 $\\overline{AC} = \\overline{DB}$예요. 평행사변형이니 두 대각선은 서로를 이등분하기도 해요.",
+          md: "직사각형 ABCD에서 $\\triangle ABC$와 $\\triangle DCB$를 보면 $\\overline{AB} = \\overline{DC}$, $\\angle ABC = \\angle DCB = 90^\\circ$, $\\overline{BC}$는 공통이에요. SAS 합동이므로 $\\overline{AC} = \\overline{DB}$예요. 평행사변형이니 두 대각선은 서로를 이등분하기도 해요.",
         },
         {
           type: "callout",
@@ -78,7 +103,7 @@ const lesson: Lesson = {
         },
         {
           type: "text",
-          md: "마름모 ABCD의 두 대각선이 만나는 점을 O라고 해요. $\\triangle ABO$와 $\\triangle ADO$에서 $\\overline{AB} = \\overline{AD}$, $\\overline{BO} = \\overline{DO}$(평행사변형의 대각선), $\\overline{AO}$는 공통이에요. SSS 합동이므로 $\\angle AOB = \\angle AOD$이고, 둘의 합이 180°이니 각각 90°예요.",
+          md: "마름모 ABCD의 두 대각선이 만나는 점을 O라고 해요. $\\triangle ABO$와 $\\triangle ADO$에서 $\\overline{AB} = \\overline{AD}$, $\\overline{BO} = \\overline{DO}$(평행사변형의 대각선), $\\overline{AO}$는 공통이에요. SSS 합동이므로 $\\angle AOB = \\angle AOD$이고, 둘의 합이 $180^\\circ$이니 각각 $90^\\circ$예요.",
         },
         {
           type: "callout",
@@ -152,11 +177,11 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "$\\overline{AD} \\parallel \\overline{BC}$인 등변사다리꼴 ABCD에서 $\\angle B = 70°$예요. $\\angle D$는 몇 도일까요?",
+            prompt: "$\\overline{AD} \\parallel \\overline{BC}$인 등변사다리꼴 ABCD에서 $\\angle B = 70^\\circ$예요. $\\angle D$는 몇 도일까요?",
             answer: 110,
             unit: "°",
-            hints: ["밑변 BC의 양 끝 각의 크기가 같으니 $\\angle C$를 알 수 있어요.", "$\\overline{AD} \\parallel \\overline{BC}$이므로 $\\angle C + \\angle D = 180°$예요."],
-            explain: "$\\angle C = \\angle B = 70°$이고, $\\overline{AD} \\parallel \\overline{BC}$이므로 $\\angle C + \\angle D = 180°$예요. 그래서 $\\angle D = 110°$예요.",
+            hints: ["밑변 BC의 양 끝 각의 크기가 같으니 $\\angle C$를 알 수 있어요.", "$\\overline{AD} \\parallel \\overline{BC}$이므로 $\\angle C + \\angle D = 180^\\circ$예요."],
+            explain: "$\\angle C = \\angle B = 70^\\circ$이고, $\\overline{AD} \\parallel \\overline{BC}$이므로 $\\angle C + \\angle D = 180^\\circ$예요. 그래서 $\\angle D = 110^\\circ$예요.",
           },
         },
         {
@@ -272,17 +297,17 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "문틀은 위아래 나무끼리, 양옆 나무끼리 길이가 같아요. 두 쌍의 대변의 길이가 각각 같으니 틀은 이미 평행사변형이에요. 여기에 두 대각선의 길이까지 같으면 직사각형이 돼요. 평행사변형 ABCD에서 $\\overline{AC} = \\overline{DB}$이면 $\\triangle ABC$와 $\\triangle DCB$가 SSS 합동이라 $\\angle B = \\angle C$이고, 이웃한 두 각의 합이 180°이니 둘 다 90°예요.",
+          md: "문틀은 위아래 나무끼리, 양옆 나무끼리 길이가 같아요. 두 쌍의 대변의 길이가 각각 같으니 틀은 이미 평행사변형이에요. 여기에 두 대각선의 길이까지 같으면 직사각형이 돼요. 평행사변형 ABCD에서 $\\overline{AC} = \\overline{DB}$이면 $\\triangle ABC$와 $\\triangle DCB$가 SSS 합동이라 $\\angle B = \\angle C$이고, 이웃한 두 각의 합이 $180^\\circ$이니 둘 다 $90^\\circ$예요.",
         },
       ],
       children: [
         {
           id: "why-neighbor-180",
-          question: "이웃한 두 각의 합은 왜 180°였죠?",
+          question: "이웃한 두 각의 합은 왜 $180^\\circ$였죠?",
           answer: [
             {
               type: "text",
-              md: "평행사변형은 대각의 크기가 같아서 $\\angle A = \\angle C$, $\\angle B = \\angle D$예요. 네 각의 합이 360°이니 $\\angle B + \\angle C = 180°$예요.",
+              md: "평행사변형은 대각의 크기가 같아서 $\\angle A = \\angle C$, $\\angle B = \\angle D$예요. 네 각의 합이 $360^\\circ$이니 $\\angle B + \\angle C = 180^\\circ$예요.",
             },
           ],
           leadsTo: "m2-parallelogram",
@@ -338,11 +363,11 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "마름모 ABCD의 두 대각선이 점 O에서 만나요. $\\angle OAB = 32°$일 때 $\\angle OBA$는 몇 도일까요?",
+        prompt: "마름모 ABCD의 두 대각선이 점 O에서 만나요. $\\angle OAB = 32^\\circ$일 때 $\\angle OBA$는 몇 도일까요?",
         answer: 58,
         unit: "°",
         hints: ["마름모의 두 대각선은 어떤 각으로 만나나요?"],
-        explain: "마름모의 두 대각선은 수직으로 만나므로 $\\angle AOB = 90°$예요. $\\triangle OAB$에서 $\\angle OBA = 90° - 32° = 58°$예요.",
+        explain: "마름모의 두 대각선은 수직으로 만나므로 $\\angle AOB = 90^\\circ$예요. $\\triangle OAB$에서 $\\angle OBA = 90^\\circ - 32^\\circ = 58^\\circ$예요.",
       },
     },
     {
@@ -366,10 +391,10 @@ const lesson: Lesson = {
       question: {
         kind: "choice",
         prompt: "평행사변형 ABCD가 직사각형이 되는 조건이 **아닌** 것은 무엇일까요?",
-        choices: ["$\\angle A = 90°$", "$\\overline{AC} = \\overline{BD}$", "$\\angle A = \\angle B$", "$\\overline{AB} = \\overline{BC}$"],
+        choices: ["$\\angle A = 90^\\circ$", "$\\overline{AC} = \\overline{BD}$", "$\\angle A = \\angle B$", "$\\overline{AB} = \\overline{BC}$"],
         answer: 3,
-        hints: ["평행사변형에서 이웃한 두 각의 크기의 합은 180°예요.", "이웃하는 두 변의 길이가 같은 평행사변형은 무엇인가요?"],
-        explain: "$\\overline{AB} = \\overline{BC}$는 마름모가 되는 조건이에요. $\\angle A = \\angle B$이면 $\\angle A + \\angle B = 180°$에서 둘 다 90°가 되어 직사각형이에요.",
+        hints: ["평행사변형에서 이웃한 두 각의 크기의 합은 $180^\\circ$예요.", "이웃하는 두 변의 길이가 같은 평행사변형은 무엇인가요?"],
+        explain: "$\\overline{AB} = \\overline{BC}$는 마름모가 되는 조건이에요. $\\angle A = \\angle B$이면 $\\angle A + \\angle B = 180^\\circ$에서 둘 다 $90^\\circ$가 되어 직사각형이에요.",
       },
     },
     {
@@ -402,10 +427,31 @@ const lesson: Lesson = {
           "$\\angle ABE$는 정사각형의 한 각에서 정삼각형의 한 각을 뺀 것이에요.",
           "$\\overline{BA}$와 $\\overline{BE}$의 길이를 비교해 보세요. 둘 다 $\\overline{BC}$와 같아요.",
         ],
-        explain: "$\\angle ABE = 90° - 60° = 30°$예요. $\\overline{BA} = \\overline{BC} = \\overline{BE}$이므로 $\\triangle BAE$는 이등변삼각형이고, $\\angle AEB = (180° - 30°) \\div 2 = 75°$예요.",
+        explain: "$\\angle ABE = 90^\\circ - 60^\\circ = 30^\\circ$예요. $\\overline{BA} = \\overline{BC} = \\overline{BE}$이므로 $\\triangle BAE$는 이등변삼각형이고, $\\angle AEB = (180^\\circ - 30^\\circ) \\div 2 = 75^\\circ$예요.",
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2RectangleDiagonals" },
+      lines: [{ who: "harin", text: "두 대각선은 네 각이 직각일 때만 길이가 같아. 그래서 줄자로 알 수 있구나!" }],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "길이만 재도 직각인지 알 수 있었네!" },
+        { who: "pago", text: "평행사변형에서 두 대각선의 길이가 같으면 직사각형이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2RectangleDiagonals" },
+    line: "직사각형의 대각선은 길이가 같고, 마름모의 대각선은 서로를 수직이등분해요.",
+  },
 };
 
 export default lesson;

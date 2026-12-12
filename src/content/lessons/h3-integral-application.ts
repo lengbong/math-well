@@ -20,9 +20,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "식빵의 부피는 한 장씩 더하면 돼요",
-    md: `통식빵을 얇게 썰면 한 장 한 장은 거의 납작한 판이에요. 판 한 장의 부피는 (단면의 넓이) × (두께)이니, 모든 장을 더하면 식빵 전체의 부피가 돼요. 병원의 CT도 몸을 얇은 단면 사진 여러 장으로 찍어서, 단면 넓이와 간격으로 장기의 부피를 어림해요.
-
-아래 사각뿔도 얇은 초록 판으로 쌓았어요. 판의 개수를 늘리면 판들의 부피 합은 같은 밑면·높이의 사각기둥 부피의 몇 배에 다가갈까요?`,
+    comic: [
+      {
+        scene: "kitchen",
+        narration: "아침 식탁",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "box", label: "통식빵" },
+        lines: [
+          { who: "doyun", text: "통식빵을 얇게 썰면 한 장은 거의 납작한 판이야. 병원 CT도 이렇게 찍는대." },
+          { who: "minseo", text: "그럼 한 장의 부피는 단면 넓이 × 두께겠네." },
+        ],
+      },
+      {
+        scene: "kitchen",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { anim: "H3VolPlatesToBars", t: 0 },
+        lines: [
+          { who: "junho", text: "밑면 한 변 $6$, 높이 $6$인 사각뿔은 기둥 $216$의 딱 절반, $108$이지!" },
+          { who: "harin", text: "꼭짓점이 뾰족하면 왜 하필 절반이야?" },
+        ],
+      },
+      {
+        scene: "kitchen",
+        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "판 3장으로 쌓아 더하면 $112$인데, 판이 삐져나와서 진짜보다 커." },
+          { who: "pago", text: "판을 한없이 얇게 쌓으면, 판 부피의 합은 기둥 부피의 몇 배에 다가갈까요?" },
+        ],
+      },
+    ],
+    md: "사각뿔을 쌓은 얇은 초록 판의 개수를 늘리며, 판 부피의 합이 기둥 부피의 몇 배에 다가가는지 보세요.",
     widget: { widget: "H3IntegUseSliceStack", params: { shape: "pyramid", s: 6, h: 6, n: 3, knife: 2, graph: false } },
   },
 
@@ -83,12 +110,18 @@ const lesson: Lesson = {
         },
         { type: "math", tex: "V = \\int_{0}^{6} x^{2}\\,dx = \\frac{6^{3}}{3} = 72" },
         {
+          type: "anim",
+          anim: "H3VolPlatesToBars",
+          caption: "판 한 장이 그래프의 막대 하나가 되는 것을 보세요. 판을 한없이 얇게 하면 부피는 어떤 넓이가 되나요?",
+        },
+        {
           type: "callout",
           tone: "idea",
           md: "위치 $x$에서 자른 단면의 넓이가 $S(x)$인 입체의 부피는 $V = \\int_{a}^{b} S(x)\\,dx$예요. 부피 = 단면 넓이 그래프 아래의 넓이예요.",
         },
         {
           type: "check",
+          key: "stack-plates.5",
           question: {
             kind: "choice",
             prompt: "이 사각뿔의 부피 72는 같은 밑면(넓이 36)과 높이(6)를 가진 사각기둥의 부피의 몇 배일까요?",
@@ -474,6 +507,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "kitchen",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "절반이 아니었네. 판을 늘릴수록 $72$로 다가가." },
+        { who: "minseo", text: "$\\int_0^6 x^2\\,dx = 72$, 기둥 $216$의 $\\frac{1}{3}$이야." },
+      ],
+    },
+    {
+      scene: "kitchen",
+      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "단면 넓이가 $x^2$에 비례해서 $\\frac{1}{3}$이 나오는 거구나." },
+        { who: "pago", text: "부피는 단면 넓이 그래프 아래의 넓이예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3VolPlatesToBars" },
+    tex: "\\begin{gathered}\\text{넓이} = \\int_{a}^{b} \\{f(x) - g(x)\\}\\,dx \\\\ (f(x) \\ge g(x)) \\\\ V = \\int_{a}^{b} S(x)\\,dx \\\\ l = \\int_{a}^{b} \\sqrt{1 + \\{f'(x)\\}^{2}}\\,dx\\end{gathered}",
+    line: "넓이는 막대, 부피는 판, 길이는 짧은 선분으로 잘게 잘라 더한 극한, 곧 정적분이에요.",
+  },
 };
 
 export default lesson;

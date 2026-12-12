@@ -18,11 +18,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "콘과 컵, 어느 쪽이 더 많이 담길까?",
-    md: `아이스크림 가게에서 입구의 크기와 높이가 똑같은 **콘**과 **원기둥 컵**을 팔아요. 콘은 컵 가격의 절반이에요.
-
-콘은 아래로 갈수록 좁아지니 컵보다 적게 담기겠죠. 그런데 얼마나 적을까요? 절반이면 콘이 손해도 이득도 아니고, 절반보다 적다면 컵을 사는 게 이득이에요.
-
-원뿔에 물을 담아 원기둥에 부어 보세요. 몇 번 부어야 가득 찰까요?`,
+    comic: [
+      {
+        scene: "shop",
+        narration: "아이스크림 가게",
+        actors: [{ who: "clerk", name: "가게 주인", mood: "happy" }, { who: "doyun", mood: "surprised" }],
+        lines: [
+          { who: "clerk", text: "입구와 높이가 똑같은 콘과 컵이에요. 콘은 컵 값의 절반이에요." },
+          { who: "doyun", text: "크기가 같은데 콘이 반값이네!" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "콘은 아래가 뾰족하니까 컵의 절반쯤 담기겠지. 그럼 똑같아!" },
+          { who: "minseo", text: "아래로 갈수록 확 좁아지는데, 정말 절반일까?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "콘에는 컵의 몇 분의 몇만큼 담길까?" },
+          { who: "pago", text: "콘으로 컵을 가득 채우려면 몇\u00a0번 부어야 할까요?" },
+        ],
+      },
+    ],
+    md: "원뿔에 물을 담아 원기둥에 부어 보세요. 몇 번 부어야 가득 찰까요?",
     widget: { widget: "ConeWaterPour", params: { shape: "cone", shapes: ["cone"], coneHeight: 6, lockHeight: true } },
   },
 
@@ -163,9 +186,11 @@ const lesson: Lesson = {
             explain: "세 번 부으면 꼭 맞게 가득 차요. 원뿔 세 개의 부피가 원기둥 하나와 같으니 원뿔의 부피는 원기둥의 $\\frac{1}{3}$이에요.",
           },
         },
+        { type: "anim", anim: "M1CubeThreePyramids" },
         { type: "math", tex: "\\begin{aligned} (\\text{뿔의 부피}) &= \\tfrac{1}{3} \\times (\\text{기둥의 부피}) \\\\ &= \\tfrac{1}{3} \\times (\\text{밑넓이}) \\times (\\text{높이}) \\end{aligned}" },
         {
           type: "check",
+          key: "pyramid-volume.4",
           question: {
             kind: "numeric",
             prompt: "밑면의 반지름이 3 cm, 높이가 4 cm인 원뿔의 부피는 $\\square\\pi\\,\\text{cm}^3$예요. □에 알맞은 수를 쓰세요.",
@@ -485,6 +510,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "콘은 컵의 $\\frac{1}{3}$밖에 안 담기네! 반값이면 컵이 이득이구나." },
+        { who: "doyun", text: "세 번 부어야 컵 하나가 차니까!" },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "정육면체도 똑같은 사각뿔 세 개로 나뉘었어." },
+        { who: "pago", text: "밑면과 높이가 같으면 뿔은 언제나 기둥의 $\\frac{1}{3}$이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1CubeThreePyramids" },
+    tex: "\\begin{gathered}V_{\\text{뿔}} = \\frac{1}{3} \\times (\\text{밑넓이}) \\times (\\text{높이}) \\\\ V_{\\text{구}} = \\frac{4}{3}\\pi r^3, \\quad S_{\\text{구}} = 4\\pi r^2\\end{gathered}",
+    line: "뿔은 밑면과 높이가 같은 기둥의 $\\frac{1}{3}$, 구는 꼭 맞는 원기둥의 $\\frac{2}{3}$만큼 담겨요.",
+  },
 };
 
 export default lesson;

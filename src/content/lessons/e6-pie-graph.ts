@@ -31,10 +31,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "우리 반은 어떻게 학교에 올까?",
-    md: `학급 신문에 '우리 반 25명의 등교 방법'을 싣기로 했어요. 걸어서 12명, 자전거 5명, 버스 5명, 자동차 3명이에요.
-신문 한쪽 작은 칸에 넣으려면 긴 띠보다 **동그란 그래프**가 잘 어울릴 것 같아요.
-
-아래 원의 경계를 끌어 보세요. 걸어서 오는 친구는 원의 반보다 많을까요, 적을까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "학급 신문 만들기",
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
+        prop: { item: "paper", label: "등교 방법 25명" },
+        lines: [
+          { who: "minseo", text: "걸어서 12명, 자전거 5명, 버스 5명, 자동차 3명이야." },
+          { who: "doyun", text: "신문 칸이 작으니까 **동그란 그래프**로 넣자!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "걸어서가 제일 많으니까 원의 반은 넘겠지!" },
+          { who: "harin", text: "제일 많으면 꼭 반을 넘어?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "25명 전체가 원 하나라면, 걸어서 12명은 원의 반보다 많을까요, 적을까요?" }],
+      },
+    ],
+    md: "신문에 넣을 원그래프예요. 경계를 끌어 보며 걸어서 오는 친구가 원의 반을 넘는지 짐작해 보세요.",
     widget: { widget: "BandPieGraph", params: { items: SCHOOL_WAY, view: "pie", edit: "drag", title: "우리 반의 등교 방법" } },
   },
 
@@ -50,11 +72,17 @@ const lesson: Lesson = {
           caption: "슬라이더를 끌어 띠를 둥글게 말아 보세요. 띠 위의 눈금 100칸은 어디로 가나요? 0%였던 띠의 왼쪽 끝은 원의 어디에 놓이나요?",
         },
         {
+          type: "anim",
+          anim: "E6PieWalkersHalf",
+          caption: "25명이 둘레 100칸짜리 원을 똑같이 나누어 가져요. 걸어서 오는 12명은 원의 반을 넘을까요?",
+        },
+        {
           type: "text",
           md: "띠그래프의 띠를 둥글게 말아 양 끝을 이어 붙인 뒤 가운데까지 채우면 원이 돼요. 칸은 하나도 늘거나 줄지 않아서 걸어서(분홍)는 띠에서도 원에서도 48칸이에요. 띠 위의 눈금자는 **원 둘레의 눈금**이 되고, 띠의 0% 끝은 원의 **맨 위(12시)**에 와요.",
         },
         {
           type: "check",
+          key: "band-to-circle.2",
           question: {
             kind: "numeric",
             prompt: "25명 가운데 걸어서 오는 12명은 원그래프에서 몇 %를 차지할까요?",
@@ -268,23 +296,23 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "각도기를 쓰면 돼요. 원의 중심을 한 바퀴 도는 각은 $360°$예요. 100%가 $360°$이니 **1%는 $3.6°$**예요. 25%라면 $25 \\times 3.6 = 90°$, 곧 직각만큼 나누면 돼요.",
+          md: "각도기를 쓰면 돼요. 원의 중심을 한 바퀴 도는 각은 $360^\\circ$예요. 100%가 $360^\\circ$이니 **1%는 $3.6^\\circ$**예요. 25%라면 $25 \\times 3.6 = 90^\\circ$, 곧 직각만큼 나누면 돼요.",
         },
       ],
       children: [
         {
           id: "why-3-6",
-          question: "1%가 왜 3.6°예요?",
+          question: "1%가 왜 $3.6^\\circ$예요?",
           answer: [
             {
               type: "text",
-              md: "한 바퀴 $360°$를 100칸으로 똑같이 나누면 한 칸은 $360 \\div 100 = 3.6$(°)이에요. 원 둘레 눈금 100칸 하나하나가 중심에서 보면 $3.6°$씩이에요.",
+              md: "한 바퀴 $360^\\circ$를 100칸으로 똑같이 나누면 한 칸은 $360 \\div 100 = 3.6$(°)이에요. 원 둘레 눈금 100칸 하나하나가 중심에서 보면 $3.6^\\circ$씩이에요.",
             },
           ],
           children: [
             {
               id: "why-half-180",
-              question: "그럼 50%는 180°예요?",
+              question: "그럼 50%는 $180^\\circ$예요?",
               answer: [
                 {
                   type: "text",
@@ -428,6 +456,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "걸어서 48칸 < 반원 50칸" },
+      lines: [
+        { who: "harin", text: "한\u00a0명이 4칸이니까 걸어서 12명은 48칸이야." },
+        { who: "junho", text: "반원은 50칸이니 2칸 모자라! 제일 많아도 반은 못 넘었네." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그래도 반 가까이는 걸어서 오는구나." },
+        { who: "pago", text: "원 전체가 100%라서 '반쯤'이 한눈에 보여요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6PieWalkersHalf" },
+    line: "원그래프는 원 전체를 100%로 보고 백분율만큼 나눈 그래프예요. 반원은 50%, 4분의 1은 25%예요.",
+  },
 };
 
 export default lesson;

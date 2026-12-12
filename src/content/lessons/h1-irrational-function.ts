@@ -16,9 +16,44 @@ const lesson: Lesson = {
 
   hook: {
     title: "넓이가 네 배면 한 변은?",
-    md: `정사각형 모양 텃밭의 넓이가 $x$ m²이면 한 변의 길이는 $y = \\sqrt{x}$ m예요. 넓이 1이면 한 변 1, 넓이 4이면 한 변 2예요.
-
-넓이를 9, 16으로 늘리면 한 변은 얼마나 길어질까요? 곡선 위의 파란 점을 오른쪽으로 끌면서 초록 막대(넓이)와 파란 막대(한 변)를 비교해 보세요.`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "학교 텃밭",
+        actors: [
+          { who: "doyun", mood: "happy", pose: "point" },
+          { who: "minseo", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "doyun", text: "정사각형 텃밭을 4\u00a0m²에서 16\u00a0m²로, 네\u00a0배로 늘린대." },
+          { who: "minseo", text: "지금 한\u00a0변은 2\u00a0m야. 2 × 2 = 4니까." },
+        ],
+        prop: { item: "ruler", label: "한 변 2 m" },
+      },
+      {
+        scene: "outdoors",
+        actors: [
+          { who: "junho", mood: "proud", pose: "point" },
+          { who: "harin", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "junho", text: "넓이가 네\u00a0배면 한\u00a0변도 네\u00a0배, 8\u00a0m지!" },
+          { who: "harin", text: "왜 한\u00a0변도 똑같이 네\u00a0배가 돼?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [
+          { who: "minseo", mood: "worried", pose: "think" },
+          { who: "pago", mood: "thinking", pose: "peek" },
+        ],
+        lines: [
+          { who: "minseo", text: "한\u00a0변이 8\u00a0m면 넓이는 64\u00a0m²인데…" },
+          { who: "pago", text: "넓이가 네\u00a0배가 되면 한\u00a0변은 몇\u00a0배가 될까요?" },
+        ],
+      },
+    ],
+    md: "곡선 위의 파란 점을 오른쪽으로 끌면서 초록 막대(넓이 $x$)와 파란 막대(한 변 $y = \\sqrt{x}$)를 비교해 보세요. 넓이가 1, 4, 9, 16일 때 한 변은 얼마인가요?",
     widget: { widget: "FuncRootCurveShifter", params: { lock: true, probe: true, probeX: 1, bands: false, ghost: false, view: [-1, 17, -1, 5] } },
   },
 
@@ -34,6 +69,11 @@ const lesson: Lesson = {
           caption: "P를 끌고 '접기'를 끝까지 밀어 보세요. 그다음 'x < 0 쪽도 그리기'를 켜고 다시 접어 보세요. 무엇이 달라지나요?",
         },
         {
+          type: "anim",
+          anim: "H1IrrationalGardenSide",
+          caption: "텃밭의 넓이와 한 변을 점으로 찍어 이어 보세요. 넓이가 네 배가 될 때 한 변은 몇 배인지도 보세요.",
+        },
+        {
           type: "text",
           md: "$y = x^2$에서 $x \\ge 0$인 반쪽만 쓰면 일대일대응이라 역함수가 있어요. 거울 $y = x$에 비추면 $P(2, 4)$가 $P'(4, 2)$로 가요. \"제곱해서 4가 되는 양수는 2\", 곧 $\\sqrt{4} = 2$예요.\n\n포물선 전체를 비추면 옆으로 누운 곡선이 되어 세로선과 두 번 만나요. 함수가 아니에요. 그래서 반쪽만 써요.",
         },
@@ -45,6 +85,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "mirror-of-square.3",
           question: {
             kind: "numeric",
             prompt: "$y = x^2$ $(x \\ge 0)$의 그래프가 점 $(3, 9)$를 지나요. $y = \\sqrt{x}$의 그래프 위의 점 $(9, b)$에서 $b$의 값은 얼마일까요?",
@@ -377,6 +418,38 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [
+        { who: "junho", mood: "surprised", pose: "stand" },
+        { who: "pago", mood: "happy", pose: "peek" },
+      ],
+      lines: [
+        { who: "junho", text: "16\u00a0m²면 한\u00a0변은 4\u00a0m! 네\u00a0배가 아니라 두\u00a0배였네." },
+        { who: "pago", text: "맞아요. 넓이가 네\u00a0배면 한\u00a0변은 두\u00a0배예요." },
+      ],
+      prop: { item: "paper", label: "√16 = 4" },
+    },
+    {
+      scene: "outdoors",
+      actors: [
+        { who: "harin", mood: "happy", pose: "point" },
+        { who: "doyun", mood: "proud", pose: "stand" },
+      ],
+      lines: [
+        { who: "harin", text: "4\u00a0m² 텃밭 네\u00a0개를 붙이면 한\u00a0변이 2\u00a0m씩 두\u00a0번이구나." },
+        { who: "doyun", text: "넓이를 늘려도 한\u00a0변은 천천히 길어지는 게 $y = \\sqrt{x}$구나." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H1IrrationalGardenSide" },
+    tex: "y = \\sqrt{x - p} + q",
+    line: "$y = x^2$ $(x \\ge 0)$의 역함수 $y = \\sqrt{x}$를 옮긴 곡선이에요. 시작점은 $(p, q)$예요.",
+  },
 };
 
 export default lesson;

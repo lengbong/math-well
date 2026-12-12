@@ -20,9 +20,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "자로 잴 수 없는 넓이를 막대로",
-    md: `곡선 $y = x^2$ 아래, $x = 0$부터 $x = 1$까지의 파란 땅은 넓이가 얼마일까요? 모서리가 휘어 있어서 가로 × 세로로는 바로 구할 수 없어요.
-
-그래서 땅을 가는 **초록 막대**로 잘라 봐요. 막대는 직사각형이라 넓이를 바로 구할 수 있어요. 막대 개수를 늘려 보세요. 막대 넓이의 합은 점점 어떤 수에 다가갈까요?`,
+    comic: [
+      {
+        scene: "park",
+        narration: "휘어진 잔디밭",
+        actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "minseo", mood: "worried", pose: "think" }],
+        prop: { item: "paper", label: "$y = x^2$" },
+        lines: [
+          { who: "doyun", text: "잔디밭 가장자리가 $y = x^2$ 곡선이야. $0$부터 $1$까지 넓이는?" },
+          { who: "minseo", text: "휘어 있어서 가로 × 세로로는 못 구해." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { anim: "H3RiemannRedTower", t: 0 },
+        lines: [
+          { who: "junho", text: "막대 4개로 잘라 더하면 $0.469$! 이게 넓이야, 끝!" },
+          { who: "harin", text: "곡선 위로 삐져나온 빨간 조각까지 넣어도 돼? 왜?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "왼쪽 끝에서 재면 $0.219$야. 진짜 넓이는 그 사이 어딘가겠지." },
+          { who: "pago", text: "막대를 한없이 가늘게 자르면, 막대 넓이의 합은 어떤 수에 다가갈까요?" },
+        ],
+      },
+    ],
+    md: "곡선 $y = x^2$ 아래 파란 땅을 초록 막대로 잘랐어요. 막대 개수를 늘리며 막대 넓이의 합이 어디로 다가가는지 보세요.",
     widget: { widget: "H3IntegUseStripSum", params: { fn: "x2", a: 0, b: 1, n: 4, nMax: 50, showExact: false, showSigma: false, lock: ["a", "b", "rule"] } },
   },
 
@@ -81,12 +108,18 @@ const lesson: Lesson = {
           md: "쌓은 빨간 기둥은 높이가 늘 $f(1) - f(0) = 1$이고, 폭이 막대 하나의 폭 $\\frac{1}{n}$이에요. 그래서 두 합의 차이는 $1 \\times \\frac{1}{n} = \\frac{1}{n}$이고, $n$이 커질수록 0에 다가가요.\n\n실제 넓이는 늘 두 합 사이에 끼어 있으니, 두 합이 서로 붙으면 둘 다 실제 넓이에 다가갈 수밖에 없어요.",
         },
         {
+          type: "anim",
+          anim: "H3RiemannRedTower",
+          caption: "빨간 기둥의 높이와 폭을 보세요. 막대를 늘리면 수직선의 두 합은 어디로 모이나요?",
+        },
+        {
           type: "callout",
           tone: "idea",
           md: "막대를 한없이 가늘게(막대 개수 $n$을 한없이 크게) 하면, 막대 넓이의 합은 높이를 어디서 쟀든 **실제 넓이**에 다가가요.",
         },
         {
           type: "check",
+          key: "thin-bars.4",
           question: {
             kind: "numeric",
             prompt: "$y = x^2$, $0 \\le x \\le 1$을 막대 10개로 나눌 때, (오른쪽 끝 막대 합) − (왼쪽 끝 막대 합)은 얼마일까요?",
@@ -421,6 +454,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "막대를 늘릴수록 빨간 기둥이 가늘어지네. $0.469$는 넓이가 아니었어." },
+        { who: "minseo", text: "두 합이 모두 $\\frac{1}{3}$로 다가가니까 넓이는 정확히 $\\frac{1}{3}$이야." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "막대 합의 극한이 곧 $\\int_0^1 x^2\\,dx$였구나." },
+        { who: "pago", text: "잘게 잘라 더한 합의 극한이 바로 정적분이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3RiemannRedTower" },
+    tex: "\\begin{gathered}\\lim_{n\\to\\infty}\\sum_{k=1}^{n} f(x_k)\\,\\Delta x \\\\ = \\int_{a}^{b} f(x)\\,dx \\\\ \\left(\\Delta x = \\frac{b - a}{n},\\ x_k = a + k\\Delta x\\right)\\end{gathered}",
+    line: "막대를 한없이 가늘게 하면 막대 넓이의 합이 넓이로 모이고, 그 극한이 정적분이에요.",
+  },
 };
 
 export default lesson;
