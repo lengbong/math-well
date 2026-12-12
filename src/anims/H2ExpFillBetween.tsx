@@ -125,13 +125,13 @@ export default function H2ExpFillBetween({ t }: AnimProps) {
           key={x}
           tex={VALUE_TEX[x]}
           x={W.X(x)}
-          y={W.Y(f(x)) - 4}
+          y={W.Y(f(x)) - 8}
           size={22}
           valign="bottom"
           opacity={x < 0 ? fractionsGone : 1}
         />
       ))}
-      <MathLabel tex="1.41" x={W.X(0.5)} y={W.Y(f(0.5)) - 4} size={22} valign="bottom" color={C.function} opacity={label141} />
+      <MathLabel tex="1.41" x={W.X(0.5) - 4} y={W.Y(f(0.5)) - 9} size={22} valign="bottom" color={C.function} opacity={label141} />
 
       {/* ×배 화살 */}
       {[-2, -1, 1].map((a, i) => (

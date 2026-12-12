@@ -41,7 +41,7 @@ const lesson: Lesson = {
         lines: [{ who: "pago", text: "2를 몇 번 곱해야 1024가 될까요?" }],
       },
     ],
-    md: `아래에서 **1**에서 출발해 ×2 타일을 한 장씩 놓아 보세요. 몇 장째에 1024가 되나요?`,
+    md: `아래에서 **1**부터 ×2 타일을 한 장씩 놓아 보세요. 몇 장째에 1024가 되나요?`,
     widget: { widget: "H2ExpLogTiles", params: { mode: "log", base: 2, target: 1024, x: 0, xMax: 12 } },
   },
 
@@ -452,15 +452,15 @@ const lesson: Lesson = {
       scene: "classroom",
       actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "거기서 다섯 번 더 접으면 32배\u00a0더! 모두 $10 + 5 = 15$번." },
-        { who: "pago", text: "곱하면 접은 횟수가 더해져요." },
+        { who: "doyun", text: "거기서 5번 더 접으면 또 32배, $1024 \\times 32$배야. 접은\u00a0횟수는 $10 + 5 = 15$번!" },
+        { who: "pago", text: "두께의 배수는 곱해지고, 접은 횟수는 더해져요." },
       ],
     },
   ],
   summary: {
     picture: { anim: "H2LogTableMultiply" },
     tex: "a^{x} = N \\iff x = \\log_{a} N",
-    line: "로그는 밑을 몇 번 곱했는지 세는 수예요. 곱하면 그 횟수가 더해져요.",
+    line: "로그는 밑을 몇 번 곱했는지 세는 수예요. 두 수를 곱하면 그 횟수끼리 더해져요.",
   },
 };
 

@@ -107,16 +107,17 @@ export default function H2LogMirrorSwap({ t }: AnimProps) {
       {/* ─── 좌표평면 ─── */}
       <Line from={W.P(-1.2, 0)} to={W.P(8.8, 0)} color={C.inkFaint} width={1.5} />
       <Line from={W.P(0, -1.2)} to={W.P(0, 8.8)} color={C.inkFaint} width={1.5} />
+      {/* 눈금 1은 곡선이 축을 지나는 쪽을 피해 살짝 비킨다 */}
       {TICKS.map((v) => (
         <g key={v}>
-          <MathLabel tex={String(v)} x={W.X(v)} y={O[1] + 14} size={18} valign="middle" color={C.inkSoft} />
-          <MathLabel tex={String(v)} x={O[0] - 9} y={W.Y(v)} size={18} anchor="end" valign="middle" color={C.inkSoft} />
+          <MathLabel tex={String(v)} x={W.X(v) + (v === 1 ? 4 : 0)} y={O[1] + 14} size={18} valign="middle" color={C.inkSoft} />
+          <MathLabel tex={String(v)} x={O[0] - 9} y={W.Y(v) - (v === 1 ? 4 : 0)} size={18} anchor="end" valign="middle" color={C.inkSoft} />
         </g>
       ))}
 
       {/* 거울 y = x */}
       <Line from={W.P(-1.2, -1.2)} to={W.P(8.8, 8.8)} color={C.gold} width={2.5} dashed progress={mirror} />
-      <MathLabel tex="y = x" x={474} y={78} size={22} anchor="end" valign="middle" color={C.gold} opacity={mirrorLabel} />
+      <MathLabel tex="y = x" x={466} y={78} size={22} anchor="end" valign="middle" color={C.gold} opacity={mirrorLabel} />
 
       {/* 지수함수 */}
       <Plot win={W} f={(x) => 2 ** x} from={-1.2} to={Math.log2(8.8)} color={EXP_COLOR} width={3} />
@@ -148,7 +149,7 @@ export default function H2LogMirrorSwap({ t }: AnimProps) {
       <Fade show={pairLabels}>
         <RightAngle at={M} u={P} v={W.P(8.8, 8.8)} size={10} color={C.gold} width={1.5} />
         <MathLabel tex="P(3,\, 8)" x={P[0] + 12} y={P[1]} size={20} anchor="start" valign="middle" color={EXP_COLOR} />
-        <MathLabel tex="P'(8,\, 3)" x={Q[0] - 10} y={Q[1] + 20} size={20} valign="middle" color={LOG_COLOR} />
+        <MathLabel tex="P'(8,\, 3)" x={Q[0] - 14} y={Q[1] + 22} size={20} valign="middle" color={LOG_COLOR} />
       </Fade>
       <MathLabel tex="2^{3} = 8" x={92} y={206} size={24} valign="middle" color={EXP_COLOR} opacity={expFact} />
       <Arrow from={[92, 222]} to={[92, 240]} color={C.inkSoft} width={2} head="both" headSize={7} progress={between} />

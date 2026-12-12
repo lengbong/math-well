@@ -439,7 +439,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "H2ExpHalvingBars" },
-    tex: "a^{0} = 1,\\quad a^{-n} = \\frac{1}{a^{n}},\\quad a^{\\frac{m}{n}} = \\sqrt[n]{a^{m}}",
+    tex: "\\begin{gathered} a^{0} = 1,\\quad a^{-n} = \\frac{1}{a^{n}} \\\\ a^{\\frac{m}{n}} = \\sqrt[n]{a^{m}}\\quad (a > 0) \\end{gathered}",
     line: "지수법칙이 깨지지 않게 지수를 0, 음수, 분수, 실수로 넓혀요. 지수가 1 줄면 값은 ÷a예요.",
   },
 };

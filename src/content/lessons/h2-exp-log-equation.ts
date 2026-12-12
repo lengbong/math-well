@@ -447,7 +447,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "H2ExpIneqFlip" },
-    tex: "a^{p} = a^{q} \\iff p = q",
+    tex: "\\begin{gathered} a^{p} = a^{q} \\iff p = q \\\\ (a > 0,\\ a \\neq 1) \\end{gathered}",
     line: "밑을 같게 맞춰 지수끼리 비교해요. 밑이 1보다 작으면 부등호 방향이 바뀌고, 로그는 진수 조건부터 봐요.",
   },
 };

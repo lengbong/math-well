@@ -23,7 +23,7 @@ export const meta: AnimMeta = {
       at: T.flip,
       caption: "$\\left(\\frac{1}{2}\\right)^{x} = 2^{-x}$라 곡선을 $y$축 거울에 뒤집으면 $y = \\left(\\frac{1}{2}\\right)^{x}$예요. 높이는 그대로, 좌우만 바뀌어요.",
     },
-    { at: T.flipped, caption: "이제 가로선보다 위인 곳은 왼쪽, 곧 $x < -2$예요. 밑이 1보다 작으면 부등호 방향이 바뀌어요." },
+    { at: T.flipped, caption: "이제 가로선보다 위인 곳은 왼쪽, 곧 $x < -2$예요. 밑이 1보다 작은 $\\frac{1}{2}$이라 부등호 방향이 바뀌었어요." },
   ],
   still: T.end,
 };
@@ -107,14 +107,14 @@ function CurveSet({ c, draw, hi, band, meet, drop, hollow }: Copy) {
 }
 
 export default function H2ExpIneqFlip({ t }: AnimProps) {
-  // 1장: 곡선과 가로선이 만나는 점
-  const draw = seg(t, 0.2, 1.4, ease.inOut);
-  const expLabel = seg(t, 1.2, 1.5);
-  const line = seg(t, 1.5, 2.2, ease.inOut);
-  const lineLabel = seg(t, 2.0, 2.3);
-  const meet = seg(t, 2.3, 2.6);
-  const drop = seg(t, 2.5, 2.9);
-  const tick2 = seg(t, 2.8, 3.1);
+  // 1장: 곡선과 가로선이 만나는 점(곡선은 표지부터 있다)
+  const draw = seg(t, -0.6, -0.1);
+  const expLabel = seg(t, -0.6, -0.1);
+  const line = seg(t, 0.3, 1.0, ease.inOut);
+  const lineLabel = seg(t, 0.8, 1.1);
+  const meet = seg(t, 1.2, 1.5);
+  const drop = seg(t, 1.4, 1.8);
+  const tick2 = seg(t, 1.7, 2.0);
 
   // 2장: 가로선보다 위인 곳
   const hi = seg(t, 3.8, 4.6, ease.inOut);
