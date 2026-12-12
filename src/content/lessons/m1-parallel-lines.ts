@@ -18,9 +18,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "선반 두 개를 나란히",
-    md: `벽에 선반 두 개를 위아래로 달려고 해요. 두 선반이 정말 나란한지(평행한지) 확인하고 싶은데, 선반이 너무 길어서 끝까지 재 볼 수가 없어요.
-
-목수는 두 선반을 비스듬히 가로지르는 막대 하나를 대고, 막대가 두 선반과 만드는 **각** 두 개만 비교해요. 어떤 각을 비교하면 될까요? 아래에서 직선 n이 막대예요. 각을 눌러 보고, 직선 m을 돌려 보세요.`,
+    comic: [
+      {
+        scene: "workshop",
+        narration: "선반 달기",
+        actors: [{ who: "worker", name: "목수", mood: "happy", pose: "point" }, { who: "doyun", mood: "neutral" }],
+        prop: { item: "ruler" },
+        lines: [
+          { who: "worker", text: "선반이 길어도 끝까지 잴\u00a0필요 없어. 비스듬한 막대를\u00a0대고 각\u00a0두\u00a0개만 견주면 돼." },
+          { who: "doyun", text: "막대랑 두 선반이 만나는 곳마다 각이 생기네요." },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "그럼 위에서 하나, 아래에서 하나, 아무\u00a0각이나 재서 같으면 평행이지!" },
+          { who: "minseo", text: "각이 여덟 개나 생기는데, 아무거나 괜찮을까?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "여덟 각 가운데 어떤 두\u00a0각을 견줘야 평행인지 알\u00a0수\u00a0있을까요?" }],
+      },
+    ],
+    md: "아래에서 직선 l, m이 두 선반이고 직선 n이 막대예요. 각을 눌러 보고, 직선 m을 돌려 보세요.",
     widget: { widget: "ParallelTransversal", params: { l: 0, m: 15, n: 65, lock: ["l"] } },
   },
 
@@ -149,6 +172,11 @@ const lesson: Lesson = {
           caption: "∠c를 골라 보세요. 동위각 ∠g, 엇각 ∠f가 함께 보여요. 마주 보는 ∠b는 ∠c와 크기가 어떤가요?",
         },
         {
+          type: "anim",
+          anim: "M1AlternateAnglesBridge",
+          caption: "$\\angle c$를 반 바퀴 돌리고, 다시 $n$을 따라 미끄러뜨려 봐요. 어느 각에 차례로 포개지나요?",
+        },
+        {
           type: "text",
           md: `$\\angle c$의 엇각은 $\\angle f$예요. $\\angle c$에서 $\\angle f$로 바로 가는 대신 **징검다리**를 하나 거쳐 볼게요.
 
@@ -158,6 +186,8 @@ const lesson: Lesson = {
         { type: "math", tex: "\\begin{gathered} \\angle c = \\angle b\\ (\\text{맞꼭지각}),\\quad \\angle b = \\angle f\\ (\\text{동위각}) \\\\ \\Longrightarrow\\quad \\angle c = \\angle f\\ (\\text{엇각}) \\end{gathered}" },
         {
           type: "check",
+          // 움직이는 그림이 앞에 들어가 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          key: "why-alternate.3",
           question: {
             kind: "choice",
             prompt: "$l \\parallel m$일 때 $\\angle c = \\angle f$임을 보이는 데 쓰인 두 가지 사실은 무엇일까요?",
@@ -420,6 +450,26 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "아무 각이나가 아니라 같은\u00a0위치의 동위각을 견줘야 하는구나!" },
+        { who: "minseo", text: "Z\u00a0모양의 엇각을 견줘도\u00a0돼. 같으면 평행이야." },
+      ],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "worker", name: "목수", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "맞아요. 동위각이나 엇각이 같으면 두\u00a0선반은 평행해요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1AlternateAnglesBridge" },
+    line: "평행한 두 직선과 다른 한 직선이 만나면 동위각·엇각이 같고, 같으면 평행해요.",
+  },
 };
 
 export default lesson;

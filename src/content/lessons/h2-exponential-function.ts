@@ -15,9 +15,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "종이를 42번 접으면",
-    md: `두께 0.1mm인 종이를 반으로 접으면 두께가 0.2mm, 한 번 더 접으면 0.4mm가 돼요. **접을 때마다 두께가 2배**예요.
-
-이렇게 42번 접을 수 있다면 두께는 약 44만 km로, 지구에서 달까지(약 38만 km)보다 두꺼워져요. 아래 막대는 접은 횟수마다의 두께(처음 두께를 1로)예요. 한 칸 갈 때마다 막대가 어떻게 자라나요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "0.1mm" },
+        lines: [
+          { who: "doyun", text: "두께 0.1mm 종이는 반으로 접을 때마다 두께가 2배가 돼." },
+          { who: "minseo", text: "그럼 42번 접으면 얼마나 두꺼워질까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "2배씩 42번이니까 $42 \\times 2 = 84$배, 겨우 8.4mm지!" },
+          { who: "harin", text: "세 번 접으면 6배가 아니라 8배였는데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "접을 때마다 2배라면, 42번 접은 두께는 처음의 몇 배일까요?" }],
+      },
+    ],
+    md: `아래 막대는 접은 횟수마다의 두께예요(처음 두께를 1로). 한 칸 갈 때마다 막대가 어떻게 자라나요?`,
     widget: { widget: "H2ExpFnGrowthBars", params: { a: 2, bases: [2], curve: false, view: [-0.5, 3.5, -1, 9] } },
   },
 
@@ -65,6 +87,11 @@ const lesson: Lesson = {
           caption: "x 슬라이더로 칸 사이(0.5, 1.5, −0.5 …)를 짚어 보세요. 파란 점은 어디에 놓이나요? x를 왼쪽 끝으로 보내면 높이는 얼마에 가까워지나요?",
         },
         {
+          type: "anim",
+          anim: "H2ExpFillBetween",
+          caption: "반 칸, 반의반 칸에도 '한 칸마다 2배' 규칙이 지켜지게 막대를 채워 가요. 막대 끝이 어떤 모양이 되는지 보세요.",
+        },
+        {
           type: "text",
           md: "$x = 0.5$이면 $2^{0.5} = \\sqrt{2} \\approx 1.41$이에요. '반 칸'만큼 가면 1과 2 사이, 막대 꼭대기를 잇는 곡선 위에 놓여요. 지수가 실수 전체로 넓혀졌으니 **$x$에 어떤 실수를 넣어도** 값이 하나 정해져요.\n\n왼쪽으로 갈수록 높이는 반, 또 반이 되어 0에 끝없이 가까워지지만 **0이 되거나 음수가 되지는 않아요.** 그래서 곡선은 주황 점선인 $x$축에 닿지 않고 다가가기만 해요. 이런 직선을 **점근선**이라고 해요.",
         },
@@ -76,6 +103,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "fill-between.3",
           question: {
             kind: "choice",
             prompt: "$2^{1.5}$의 값에 가장 가까운 것은 무엇일까요? (그림에서 $x = 1.5$를 짚어 보세요.)",
@@ -375,6 +403,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "84배가 아니라 2를 42번 곱한 $2^{42}$배였어!" },
+        { who: "minseo", text: "약 44만 km! 달까지 거리보다 두꺼워." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "접은 횟수가 $x$면 두께는 $2^{x}$배, 이게 지수함수구나." },
+        { who: "pago", text: "한 칸마다 곱해지니 이렇게 빨리 커져요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2ExpFillBetween" },
+    tex: "y = a^{x} \\quad (a > 0,\\ a \\neq 1)",
+    line: "x가 1 커질 때마다 y가 a배가 되는 함수예요. 그래프는 점 (0, 1)을 지나고 x축에 닿지 않아요.",
+  },
 };
 
 export default lesson;

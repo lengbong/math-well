@@ -3,6 +3,7 @@
  * 레슨 내내 한 그림: "종이 한 장을 축에 붙여 한 바퀴 돌리기". 직각삼각형 → 원뿔, 반원 → 구.
  * 색: 주황 선 = 모선(= 돌린 종이의 빗변), 빨간 점선 = 높이(돌리는 축 위), 파란 선 = 반지름.
  * 원뿔의 꼭짓점·모선·높이, 구의 중심·반지름을 찾고(ConeSphereSpinner), 앞·위에서 본 모양으로 원기둥과 견준다(E6RoundViews).
+ * 종이의 세 변이 원뿔의 어디가 되는지, 모선이 왜 높이보다 긴지는 E6ConeSpinSlant: 3·4·5 cm 종이를 돌려 원뿔을 만들고 모선을 똑바로 세워 본다.
  */
 import type { Lesson } from "@/content/types";
 import type { ConeSphereSpinnerState } from "@/widgets/ConeSphereSpinner";
@@ -15,11 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "종이 한 장을 돌리면",
-    md: `아이스크림 콘, 고깔모자, 축구공, 구슬… 둥근 입체는 어떻게 생겨났을까요?
-
-종이를 막대에 붙이고 막대를 손바닥으로 비벼 빙글빙글 돌리면, 빠르게 도는 종이가 입체처럼 보여요. **직사각형**은 원기둥이 되었죠. 그럼 **직각삼각형**과 **반원**은 무엇이 될까요?
-
-아래에서 종이 모양을 바꿔 가며 한 바퀴씩 돌려 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "수학 시간, 막대에 종이 붙이기",
+        actors: [{ who: "doyun", mood: "happy" }],
+        prop: { anim: "E6ConeSpinSlant", t: 0, params: { closeup: true } },
+        lines: [{ who: "doyun", text: "직각삼각형 종이의 4\u00a0cm\u00a0변을 막대에 붙였어. 막대를\u00a0비벼 빙글빙글 돌려 볼게!" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "세모 종이를 돌리니까 삼각뿔이 되겠지! 꼭대기가 뾰족하잖아." },
+          { who: "minseo", text: "삼각뿔이면 밑면이 삼각형이어야\u00a0하는데, 정말 그럴까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "반원 종이를 돌리면 또 뭐가 될까?" },
+          { who: "pago", text: "직각삼각형과 반원이 한\u00a0바퀴 돌며 지나간 자리는 어떤 입체가 될까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 종이 모양을 직각삼각형, 반원으로 바꿔 가며 한 바퀴씩 돌려 보세요.",
     widget: { widget: "ConeSphereSpinner", params: { mode: "cone", modes: ["cylinder", "cone", "sphere"], radius: 3, height: 4, names: false } },
   },
 
@@ -67,6 +89,11 @@ const lesson: Lesson = {
           caption: "주황 선(모선)과 빨간 점선(높이)을 견줘 보세요. 반지름과 높이를 바꿔도 모선이 늘 더 긴가요?",
         },
         {
+          type: "anim",
+          anim: "E6ConeSpinSlant",
+          caption: "종이의 세 변이 원뿔의 어디가 되는지 보고, 모선 하나를 똑바로 세워 꼭짓점의 높이와 견줘 보세요.",
+        },
+        {
           type: "text",
           md: "원뿔에서 평평한 원 모양의 면을 **밑면**, 옆을 둘러싼 굽은 면을 **옆면**, 뾰족한 점을 **원뿔의 꼭짓점**이라고 해요. 원뿔의 꼭짓점과 밑면의 둘레 위 한 점을 이은 선분(**주황 선**)을 **모선**이라고 해요. 모선은 돌린 직각삼각형 종이의 빗변이에요.",
         },
@@ -76,6 +103,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "cone-parts.3",
           question: {
             kind: "choice",
             prompt: "원뿔의 모선과 높이를 비교하면 어느 쪽이 더 길까요?",
@@ -417,6 +445,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "모서리가 하나도 없어! 삼각뿔이 아니라 원뿔이네." },
+        { who: "minseo", text: "바닥 변의 끝이 원을 그려서 밑면이 원이 됐어." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "반원은 돌리니까 공 모양, 구가 됐어!" },
+        { who: "pago", text: "빗변은 원뿔의 모선이 돼요. 모선은 늘 높이보다 길어요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6ConeSpinSlant" },
+    line: "직각삼각형을 돌리면 원뿔, 반원을 돌리면 구예요. 원뿔의 모선은 늘 높이보다 길어요.",
+  },
 };
 
 export default lesson;

@@ -2,7 +2,7 @@
  * 각뿔(초6).
  * 한 가지 그림을 끝까지 쓴다: 각뿔 = 각기둥 종이 탑의 위쪽을 점점 작게 줄여 한 점으로 오므린 것(E6SolidStackPrism).
  * 색: 밑면 초록, 옆면 파랑. 모서리는 초록(밑면 둘레)·보라(위 밑면 둘레 — 각뿔에서는 사라짐)·주황(옆 모서리).
- * 돌려 보기·세어 보기는 PrismPyramidViewer.
+ * 돌려 보기·세어 보기는 PrismPyramidViewer. 높이와 옆 모서리를 꺼내 견주는 움직이는 그림은 E6PyramidHeightSlant(apex-height).
  */
 import type { Lesson } from "@/content/types";
 import type { PrismPyramidState } from "@/widgets/PrismPyramidViewer";
@@ -14,9 +14,29 @@ const lesson: Lesson = {
 
   hook: {
     title: "4500년을 버틴 모양",
-    md: `이집트 기자에 있는 쿠푸 왕의 피라미드는 4500년쯤 전에 지어졌어요. 바닥은 정사각형이고, 네 개의 삼각형 벽이 위로 올라가 **한 점**에서 만나요.
-
-각기둥은 같은 종이를 똑바로 쌓은 탑이었죠. 아래는 정사각형 종이로 쌓은 사각기둥이에요. '위 밑면 오므리기'를 끝까지 밀어 위로 갈수록 종이를 작게 줄여 보세요. 맨 위가 어떻게 되나요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "책에서 찾은 쿠푸 왕의 피라미드",
+        actors: [{ who: "harin", mood: "happy", pose: "point" }],
+        prop: { item: "book", label: "4500년 전 피라미드" },
+        lines: [{ who: "harin", text: "4500년이나 버텼대! 바닥은 정사각형이고 삼각형 벽이 네 개야." }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "바닥이 정사각형이니까 사각기둥이지!" },
+          { who: "minseo", text: "기둥은 위아래가 똑같잖아. 이건 위가 한 점인데?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [{ who: "pago", text: "사각기둥의 위 밑면을 점점 오므려 한 점으로 모으면 어떤 모양이 될까요?" }],
+      },
+    ],
+    md: "아래는 정사각형 종이로 쌓은 사각기둥이에요. '위\u00a0밑면 오므리기'를 끝까지 밀어 맨 위가 어떻게 되는지 보세요.",
     widget: { widget: "E6SolidStackPrism", params: { n: 4, sliders: ["squeeze"], lock: ["n"], groupToggle: false } },
   },
 
@@ -119,6 +139,11 @@ const lesson: Lesson = {
             hints: ["높이는 '얼마나 높이 솟았는지'예요. 비스듬한 길이로 재면 어떻게 될까요?"],
             explain: "높이는 각뿔의 꼭짓점에서 밑면에 **수직**으로 내린 선분의 길이예요. 우리가 보는 각뿔의 옆 모서리는 비스듬히 기울어 있어서 높이보다 길어요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "E6PyramidHeightSlant",
+          caption: "높이(빨간 점선)와 옆 모서리(주황)를 꺼내 나란히 세워 보세요. 어느 쪽이 더 길까요?",
         },
         {
           type: "callout",
@@ -367,6 +392,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "위를 한 점으로 모으니까 기둥이 아니라 피라미드 모양이 됐어!" },
+        { who: "harin", text: "옆면은 전부 삼각형이고, 밑면은 하나뿐이야." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "정사각형 밑면 하나에 삼각형 옆면 넷. 피라미드는 사각뿔이에요." }],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6PyramidHeightSlant" },
+    tex: "\\begin{gathered} (\\text{모서리의 수}) \\\\ = (\\text{밑면의 변의 수}) \\times 2 \\end{gathered}",
+    line: "각뿔은 밑면이 1개, 옆면은 모두 삼각형이에요. 높이는 각뿔의 꼭짓점에서 밑면에 수직으로 재요.",
+  },
 };
 
 export default lesson;
