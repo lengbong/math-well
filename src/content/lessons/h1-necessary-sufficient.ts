@@ -14,11 +14,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "땅이 젖었으면 비가 왔을까요?",
-    md: `"비가 오면 땅이 젖는다." 이 말은 맞아요.
-
-그럼 아침에 나가 보니 땅이 젖어 있다면, **밤새 비가 왔다**고 말해도 될까요? 누군가 물청소를 했을 수도, 스프링클러가 돌았을 수도 있어요.
-
-화살표를 뒤집으면 맞던 말이 틀릴 수 있어요. 아래 그림에서 '역으로 바꾸기'를 눌러 보세요. 빨간 구슬이 생기나요?`,
+    comic: [
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "neutral" }],
+        lines: [
+          { who: "junho", text: "어, 아침인데 길이 다 젖었네?" },
+          { who: "harin", text: "비가 오면 땅이 젖잖아. 그건 맞는 말이고." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "minseo", mood: "thinking", pose: "point" }],
+        lines: [
+          { who: "junho", text: "그럼 거꾸로, 땅이 젖었으니 밤새 비가 온 거야!" },
+          { who: "minseo", text: "저기 가게 앞에서 물청소하는 중인데?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "스프링클러가 돌았을 수도 있겠다." },
+          { who: "pago", text: "'땅이 젖었으면 비가 왔다'도 언제나 맞는 말일까요?" },
+        ],
+      },
+    ],
+    md: "화살표를 뒤집으면 맞던 말이 틀릴 수 있어요. 아래 그림에서 '역으로 바꾸기'를 눌러 보세요. 빨간 구슬이 생기나요?",
     widget: { widget: "SetLogicIncludeMap", params: { mode: "prop", a: "mul4", b: "mul2", swap: true, lock: true } },
   },
 
@@ -68,6 +90,11 @@ const lesson: Lesson = {
           caption: "보라 바탕(p가 아닌 곳)과 파란 빗금(q가 아닌 곳)을 보세요. 빗금 칠한 구슬은 모두 보라 바탕 위에 있나요? 조건을 바꿔도 그런가요?",
         },
         {
+          type: "anim",
+          anim: "H1RainWeekContrapositive",
+          caption: "한 주를 비 온 날과 땅이 젖은 날로 나눠 봐요. 역과 대우는 각각 참일까요?",
+        },
+        {
           type: "text",
           md: `명제 $p \\to q$의 가정과 결론을 **모두 부정하고 자리를 바꾼** $\\mathord{\\sim}q \\to \\mathord{\\sim}p$를 **대우**라고 해요.
 
@@ -76,6 +103,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "contrapositive.2",
           question: {
             kind: "choice",
             prompt: "명제 '$a = 0$이면 $ab = 0$이다'의 **대우**는 어느 것일까요?",
@@ -395,6 +423,29 @@ const lesson: Lesson = {
       },
     },
   ],
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "harin", text: "비 온 날은 모두 젖은 날이지만, 젖은 날이 다 비 온 날은 아니야." },
+        { who: "junho", text: "오늘 아침은 물청소로 젖은 거였구나!" },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "대신 땅이 안 젖었으면 비는 안 온 거야." },
+        { who: "pago", text: "맞아요. 역은 거짓일 수 있지만, 명제가 참이면 대우도 참이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1RainWeekContrapositive" },
+    tex: "P \\subset Q \\iff p \\Rightarrow q",
+    line: "역은 거짓일 수 있지만, 대우는 명제와 참과 거짓이 늘 같아요. 작은 쪽이 충분, 큰 쪽이 필요조건이에요.",
+  },
 };
 
 export default lesson;
