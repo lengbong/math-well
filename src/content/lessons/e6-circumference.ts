@@ -15,11 +15,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "바퀴가 한 바퀴 구르면",
-    md: `운동장에 금을 그을 때 쓰는 바퀴 달린 줄자가 있어요. 손잡이를 밀면 바퀴가 구르면서 지나온 거리를 알려 줘요. 바퀴는 거리를 어떻게 알까요?
-
-바퀴가 **한 바퀴** 구르는 동안 바퀴 둘레의 모든 점이 차례로 땅에 한 번씩 닿아요. 그러니 한 바퀴 구른 거리는 바퀴의 둘레와 같아요.
-
-아래 바퀴를 끌어 굴려 보세요. 파란 둘레가 바닥에 펴져요. 한 바퀴 구른 거리는 지름의 몇 배쯤일까요?`,
+    comic: [
+      {
+        scene: "sports",
+        narration: "운동장 금 긋는 날",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "ruler", label: "바퀴 달린 줄자" },
+        lines: [
+          { who: "doyun", text: "이 줄자는 바퀴를 굴리기만 하면 거리를 알려 줘!" },
+          { who: "minseo", text: "바퀴가 한\u00a0바퀴 구르면 얼마나 가는 걸까?" },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "바퀴 **지름만큼** 가겠지! 바퀴 키가 딱 그만큼이니까." },
+          { who: "harin", text: "한\u00a0바퀴 도는 동안 둘레가 다 땅에 닿는데, 지름만큼일까?" },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "바퀴가 한\u00a0바퀴 구르면 지름의 몇 배만큼 갈까요?" }],
+      },
+    ],
+    md: "아래 바퀴를 끌어 한 바퀴 굴려 보세요. 바퀴 둘레의 파란 선이 바닥에 쭉 펴져요.",
     widget: { widget: "CircleRoller", params: { diameter: 2, showRatio: false } },
   },
 
@@ -97,6 +118,11 @@ const lesson: Lesson = {
       title: "원주율: 늘 같은 비율",
       blocks: [
         {
+          type: "anim",
+          anim: "E6WheelUnroll",
+          caption: "작은 바퀴와 지름이 2배인 바퀴를 한 바퀴씩 굴려, 펴진 원주에 지름을 대어 보세요.",
+        },
+        {
           type: "text",
           md: "이제 지름을 여러 가지로 바꿔 한 바퀴씩 굴려 보세요. 아래 지름 자와 견주어 보면 원주는 늘 **지름 3개보다 조금 더** 길어요. 한 바퀴가 되면 원주 ÷ 지름을 계산해 보여 줘요.",
         },
@@ -113,6 +139,8 @@ const lesson: Lesson = {
         { type: "math", tex: "(\\text{원주율}) = (\\text{원주}) \\div (\\text{지름})" },
         {
           type: "check",
+          // 앞에 움직이는 그림이 들어와 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          key: "pi-ratio.4",
           question: {
             kind: "numeric",
             prompt: "지름이 3 cm인 바퀴를 한 바퀴 굴렸더니 9.42 cm를 갔어요. 원주 ÷ 지름은 얼마일까요?",
@@ -409,6 +437,32 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "sports",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "원주 ÷ 지름 = 약 3.14" },
+      lines: [
+        { who: "harin", text: "펴진 원주에 지름을 대 보니 3개를 놓고도 조금 남았어." },
+        { who: "junho", text: "지름만큼이 아니라 지름의 3배보다 조금 더 가는구나!" },
+      ],
+    },
+    {
+      scene: "sports",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "한\u00a0바퀴에 원주만큼 가니까, 줄자는 몇 바퀴 돌았는지만 세면 되는구나." },
+        { who: "pago", text: "원주 ÷ 지름은 늘 약 3.14, 이 비율이 원주율이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6WheelUnroll" },
+    tex: "\\begin{gathered} (\\text{원주율}) = (\\text{원주}) \\div (\\text{지름}) \\\\ (\\text{원주}) = (\\text{지름}) \\times (\\text{원주율}) \\end{gathered}",
+    line: "원의 크기와 상관없이 원주 ÷ 지름은 늘 약 3.14예요. 이 비율이 원주율이에요.",
+  },
 };
 
 export default lesson;

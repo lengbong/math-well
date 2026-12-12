@@ -15,9 +15,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "사다리가 닿는 높이는 하나뿐일까?",
-    md: `길이가 5 m인 사다리를 벽에 기대요. 사다리 발을 벽에서 3 m 떨어진 곳에 두면, 사다리 끝이 벽에 닿는 높이는 한 가지로 정해질까요? 벽과 바닥은 직각으로 만나요.
-
-아래에서 선분 AB가 사다리, C가 벽과 바닥이 만나는 모서리예요. 꼭짓점 A를 끌어 빗변 $\\overline{AB} = 5$, $\\overline{BC} = 3$이 되게 해 보세요. 그런 자리가 또 있을까요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "ladder", label: "5 m" },
+        lines: [
+          { who: "doyun", text: "5 m 사다리를 벽에서 3 m 떨어진 곳에 세웠어." },
+          { who: "minseo", text: "그럼 사다리 끝은 벽의 어느 높이에 닿을까?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        lines: [
+          { who: "junho", text: "두 변과 끼이지 않은 각은 합동 조건이 아니잖아. 높이가 두\u00a0가지일 수도 있어!" },
+          { who: "minseo", text: "정말? 그럼 세울\u00a0때마다 높이가 달라져?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "벽과 바닥이 직각이면 이야기가 달라질까?" },
+          { who: "pago", text: "똑같은 직각삼각형 두\u00a0개를 붙여 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: "선분 AB가 사다리, C가 벽과 바닥의 모서리예요. 꼭짓점 A를 끌어 $\\overline{AB} = 5$, $\\overline{BC} = 3$이 되게 하고, 그런 자리가 또 있는지 찾아보세요.",
     widget: { widget: "RightTriangleMatcher", params: { mode: "RHS", c: 5, a: 3, lock: ["mirror"] } },
   },
 
@@ -30,13 +55,13 @@ const lesson: Lesson = {
           type: "text",
           md: `한 내각이 직각인 삼각형이 직각삼각형이에요. 직각과 마주 보는 변을 **빗변**이라고 하고, 빗변은 세 변 중 가장 길어요.
 
-직각삼각형은 한 각이 이미 90°로 정해져 있어요. 그래서 나머지 두 예각을 더하면 늘 90°예요. 한 예각을 알면 다른 예각은 저절로 정해져요.`,
+직각삼각형은 한 각이 이미 $90^\\circ$로 정해져 있어요. 그래서 나머지 두 예각을 더하면 늘 $90^\\circ$예요. 한 예각을 알면 다른 예각은 저절로 정해져요.`,
         },
         {
           type: "check",
           question: {
             kind: "choice",
-            prompt: "$\\angle C = 90°$인 직각삼각형 ABC의 빗변은 무엇일까요?",
+            prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC의 빗변은 무엇일까요?",
             choices: ["$\\overline{AB}$", "$\\overline{BC}$", "$\\overline{CA}$", "가장 아래에 놓인 변"],
             answer: 0,
             hints: ["빗변은 직각과 마주 보는 변이에요.", "꼭짓점 C를 지나지 않는 변을 찾아보세요."],
@@ -47,11 +72,11 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "직각삼각형의 한 예각의 크기가 35°예요. 다른 예각은 몇 도일까요?",
+            prompt: "직각삼각형의 한 예각의 크기가 $35^\\circ$예요. 다른 예각은 몇 도일까요?",
             answer: 55,
             unit: "°",
-            hints: ["세 내각의 합 180°에서 직각 90°를 빼면 얼마가 남나요?"],
-            explain: "두 예각의 합은 $180° - 90° = 90°$이므로 다른 예각은 $90° - 35° = 55°$예요.",
+            hints: ["세 내각의 합 $180^\\circ$에서 직각 $90^\\circ$를 빼면 얼마가 남나요?"],
+            explain: "두 예각의 합은 $180^\\circ - 90^\\circ = 90^\\circ$이므로 다른 예각은 $90^\\circ - 35^\\circ = 55^\\circ$예요.",
           },
         },
         {
@@ -69,20 +94,20 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "puzzle",
-            prompt: "빗변의 길이 5 cm와 한 예각 $\\angle B = 35°$가 주어졌어요. 꼭짓점 A를 끌어 조건을 모두 맞춰 보세요. 맞는 자리는 몇 군데인가요?",
+            prompt: "빗변의 길이 5 cm와 한 예각 $\\angle B = 35^\\circ$가 주어졌어요. 꼭짓점 A를 끌어 조건을 모두 맞춰 보세요. 맞는 자리는 몇 군데인가요?",
             widget: "RightTriangleMatcher",
             params: { mode: "RHA", c: 5, B: 35, lock: ["mirror"] },
             goal: (s) => {
               const t = rt(s);
               return !!t && t.mode === "RHA" && t.complete;
             },
-            hints: ["∠B가 35°가 되려면 A는 B에서 뻗은 어떤 반직선 위에 있어야 해요.", "'A가 놓일 수 있는 자리 보기'를 켜면 반직선과 원이 만나는 곳이 보여요."],
-            explain: "A는 '∠B = 35°인 반직선' 위에 있으면서 B에서 5 cm 떨어져 있어야 해요. 그런 점은 하나뿐이라 직각삼각형이 하나로 정해져요.",
+            hints: ["∠B가 $35^\\circ$가 되려면 A는 B에서 뻗은 어떤 반직선 위에 있어야 해요.", "'A가 놓일 수 있는 자리 보기'를 켜면 반직선과 원이 만나는 곳이 보여요."],
+            explain: "A는 '$\\angle B = 35^\\circ$인 반직선' 위에 있으면서 B에서 5 cm 떨어져 있어야 해요. 그런 점은 하나뿐이라 직각삼각형이 하나로 정해져요.",
           },
         },
         {
           type: "text",
-          md: `까닭은 중1의 ASA 합동이에요. 두 직각삼각형에서 한 예각이 같으면 **다른 예각도** 같아요(둘 다 90°에서 뺀 값이니까요).
+          md: `까닭은 중1의 ASA 합동이에요. 두 직각삼각형에서 한 예각이 같으면 **다른 예각도** 같아요(둘 다 $90^\\circ$에서 뺀 값이니까요).
 
 그러면 빗변의 길이가 같고, 빗변의 양 끝각이 각각 같아요. 한 변과 그 양 끝각이 같으니 ASA 합동이에요.`,
         },
@@ -109,16 +134,22 @@ const lesson: Lesson = {
           caption: "붙여서 생긴 큰 삼각형 ABB′에서 길이가 같은 두 변은 무엇인가요?",
         },
         {
+          type: "anim",
+          anim: "M2RhsGlue",
+          caption: "두 직각삼각형을 길이가 같은 변끼리 맞대면 어떤 삼각형이 되는지 보세요.",
+        },
+        {
           type: "text",
-          md: `두 직각삼각형을 길이가 같은 변끼리 맞대어 붙여요. 직각 두 개가 모여 180°가 되니 밑변이 일직선이 되고, 큰 삼각형이 하나 생겨요.
+          md: `두 직각삼각형을 길이가 같은 변끼리 맞대어 붙여요. 직각 두 개가 모여 $180^\\circ$가 되니 밑변이 일직선이 되고, 큰 삼각형이 하나 생겨요.
 
 이 큰 삼각형은 두 빗변의 길이가 같으니 **이등변삼각형**이에요. 그래서 두 밑각의 크기가 같고, 처음의 두 직각삼각형은 빗변과 한 예각이 같아져요. RHA 합동이에요.`,
         },
         {
           type: "check",
+          key: "rhs.3",
           question: {
             kind: "choice",
-            prompt: "$\\angle C = \\angle F = 90°$인 두 직각삼각형 ABC, DEF가 **RHS 합동**이려면 어떤 조건이 있어야 할까요?",
+            prompt: "$\\angle C = \\angle F = 90^\\circ$인 두 직각삼각형 ABC, DEF가 **RHS 합동**이려면 어떤 조건이 있어야 할까요?",
             choices: [
               "$\\overline{AB} = \\overline{DE}$, $\\overline{BC} = \\overline{EF}$",
               "$\\overline{BC} = \\overline{EF}$, $\\overline{CA} = \\overline{FD}$",
@@ -169,7 +200,7 @@ const lesson: Lesson = {
         },
         {
           type: "text",
-          md: `P가 각의 이등분선 위에 있으면 $\\triangle POQ$와 $\\triangle POR$에서 $\\angle PQO = \\angle PRO = 90°$, 빗변 $\\overline{OP}$는 공통, $\\angle POQ = \\angle POR$이에요. **RHA 합동**이니 $\\overline{PQ} = \\overline{PR}$이에요.
+          md: `P가 각의 이등분선 위에 있으면 $\\triangle POQ$와 $\\triangle POR$에서 $\\angle PQO = \\angle PRO = 90^\\circ$, 빗변 $\\overline{OP}$는 공통, $\\angle POQ = \\angle POR$이에요. **RHA 합동**이니 $\\overline{PQ} = \\overline{PR}$이에요.
 
 거꾸로 $\\overline{PQ} = \\overline{PR}$이면 직각, 공통인 빗변 $\\overline{OP}$, 다른 한 변이 같으니 **RHS 합동**이에요. 그래서 $\\angle POQ = \\angle POR$, 곧 P는 이등분선 위에 있어요.`,
         },
@@ -225,7 +256,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "길이가 같은 변끼리 맞대면 그 양쪽에 직각이 하나씩 놓여요. $90° + 90° = 180°$라서 두 밑변이 꺾이지 않고 일직선으로 이어져요. 그래서 도형 전체가 삼각형이 되고, 양쪽 변은 길이가 같은 두 빗변이에요. 두 변의 길이가 같은 삼각형이니 이등변삼각형이고, 두 밑각의 크기가 같아요.",
+              md: "길이가 같은 변끼리 맞대면 그 양쪽에 직각이 하나씩 놓여요. $90^\\circ + 90^\\circ = 180^\\circ$라서 두 밑변이 꺾이지 않고 일직선으로 이어져요. 그래서 도형 전체가 삼각형이 되고, 양쪽 변은 길이가 같은 두 빗변이에요. 두 변의 길이가 같은 삼각형이니 이등변삼각형이고, 두 밑각의 크기가 같아요.",
             },
           ],
           leadsTo: "m2-isosceles-triangle",
@@ -288,7 +319,7 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "choice",
-        prompt: "$\\angle C = \\angle F = 90°$인 두 직각삼각형 ABC, DEF가 **RHA 합동**이 되는 조건은 무엇일까요?",
+        prompt: "$\\angle C = \\angle F = 90^\\circ$인 두 직각삼각형 ABC, DEF가 **RHA 합동**이 되는 조건은 무엇일까요?",
         choices: [
           "$\\overline{BC} = \\overline{EF}$, $\\overline{AC} = \\overline{DF}$",
           "$\\overline{AB} = \\overline{DE}$, $\\angle B = \\angle E$",
@@ -306,11 +337,11 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "$\\triangle ABC$와 $\\triangle DEF$에서 $\\angle C = \\angle F = 90°$, $\\overline{AB} = \\overline{DE}$, $\\overline{BC} = \\overline{EF}$예요. $\\angle A = 25°$일 때 $\\angle E$는 몇 도일까요?",
+        prompt: "$\\triangle ABC$와 $\\triangle DEF$에서 $\\angle C = \\angle F = 90^\\circ$, $\\overline{AB} = \\overline{DE}$, $\\overline{BC} = \\overline{EF}$예요. $\\angle A = 25^\\circ$일 때 $\\angle E$는 몇 도일까요?",
         answer: 65,
         unit: "°",
         hints: ["두 삼각형은 어떤 합동인가요? $\\angle E$의 대응각을 찾아보세요.", "$\\triangle ABC$에서 $\\angle B$를 먼저 구해요."],
-        explain: "빗변과 다른 한 변이 같으니 RHS 합동이고, $\\angle E$의 대응각은 $\\angle B$예요. $\\angle B = 90° - 25° = 65°$이므로 $\\angle E = 65°$예요.",
+        explain: "빗변과 다른 한 변이 같으니 RHS 합동이고, $\\angle E$의 대응각은 $\\angle B$예요. $\\angle B = 90^\\circ - 25^\\circ = 65^\\circ$이므로 $\\angle E = 65^\\circ$예요.",
       },
     },
     {
@@ -353,7 +384,7 @@ const lesson: Lesson = {
       level: 3,
       question: {
         kind: "numeric",
-        prompt: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\angle A$의 이등분선이 변 BC와 만나는 점을 D라고 해요. $\\overline{AB} = 10\\text{ cm}$, $\\overline{CD} = 3\\text{ cm}$일 때 $\\triangle ABD$의 넓이는 몇 $\\text{cm}^2$일까요?",
+        prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\angle A$의 이등분선이 변 BC와 만나는 점을 D라고 해요. $\\overline{AB} = 10\\text{ cm}$, $\\overline{CD} = 3\\text{ cm}$일 때 $\\triangle ABD$의 넓이는 몇 $\\text{cm}^2$일까요?",
         answer: 15,
         unit: "cm²",
         hints: [
@@ -369,18 +400,39 @@ const lesson: Lesson = {
       level: 3,
       question: {
         kind: "numeric",
-        prompt: "$\\angle A = 90°$이고 $\\overline{AB} = \\overline{AC}$인 직각이등변삼각형 ABC가 있어요. 꼭짓점 A를 지나고 변 BC와 만나지 않는 직선 $l$에 B, C에서 내린 수선의 발을 각각 D, E라고 해요. $\\overline{BD} = 5\\text{ cm}$, $\\overline{CE} = 3\\text{ cm}$일 때 $\\overline{DE}$의 길이는 몇 cm일까요?",
+        prompt: "$\\angle A = 90^\\circ$이고 $\\overline{AB} = \\overline{AC}$인 직각이등변삼각형 ABC가 있어요. 꼭짓점 A를 지나고 변 BC와 만나지 않는 직선 $l$에 B, C에서 내린 수선의 발을 각각 D, E라고 해요. $\\overline{BD} = 5\\text{ cm}$, $\\overline{CE} = 3\\text{ cm}$일 때 $\\overline{DE}$의 길이는 몇 cm일까요?",
         answer: 8,
         unit: "cm",
         hints: [
           "$\\triangle ABD$와 $\\triangle CAE$는 둘 다 직각삼각형이고 빗변이 $\\overline{AB}$, $\\overline{CA}$예요.",
-          "$\\angle DAB + \\angle EAC = 90°$이고, $\\triangle ABD$에서 $\\angle DAB + \\angle DBA = 90°$예요.",
+          "$\\angle DAB + \\angle EAC = 90^\\circ$이고, $\\triangle ABD$에서 $\\angle DAB + \\angle DBA = 90^\\circ$예요.",
           "두 삼각형이 합동이면 $\\overline{AD}$와 $\\overline{AE}$의 길이를 알 수 있어요.",
         ],
-        explain: "D, A, E는 한 직선 위에 있고 $\\angle BAC = 90°$이므로 $\\angle DAB + \\angle EAC = 90°$예요. $\\triangle ABD$에서 $\\angle DAB + \\angle DBA = 90°$이니 $\\angle DBA = \\angle EAC$예요. 빗변 $\\overline{AB} = \\overline{CA}$이므로 $\\triangle ABD \\equiv \\triangle CAE$ (RHA 합동)예요. 그래서 $\\overline{AD} = \\overline{CE} = 3$, $\\overline{AE} = \\overline{BD} = 5$이고 $\\overline{DE} = 3 + 5 = 8\\text{ (cm)}$예요.",
+        explain: "D, A, E는 한 직선 위에 있고 $\\angle BAC = 90^\\circ$이므로 $\\angle DAB + \\angle EAC = 90^\\circ$예요. $\\triangle ABD$에서 $\\angle DAB + \\angle DBA = 90^\\circ$이니 $\\angle DBA = \\angle EAC$예요. 빗변 $\\overline{AB} = \\overline{CA}$이므로 $\\triangle ABD \\equiv \\triangle CAE$ (RHA 합동)예요. 그래서 $\\overline{AD} = \\overline{CE} = 3$, $\\overline{AE} = \\overline{BD} = 5$이고 $\\overline{DE} = 3 + 5 = 8\\text{ (cm)}$예요.",
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }],
+      prop: { anim: "M2RhsGlue" },
+      lines: [{ who: "junho", text: "맞대어 붙이니 이등변삼각형이 되네. 직각이 있으면 자리가 하나뿐이구나!" }],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그래서 사다리 끝이 닿는 높이는 한\u00a0가지야." },
+        { who: "pago", text: "빗변과 다른 한 변이 같으면 두 직각삼각형은 합동이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2RhsGlue" },
+    line: "두 직각삼각형은 빗변과 한 예각, 또는 빗변과 다른 한 변이 각각 같으면 합동이에요.",
+  },
 };
 
 export default lesson;
