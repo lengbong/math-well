@@ -45,7 +45,7 @@ const lesson: Lesson = {
         scene: "classroom",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
         lines: [
-          { who: "harin", text: "인원이 이렇게 다른데, 어느 쪽이 더 많은 '편'일까?" },
+          { who: "harin", text: "인원이 이렇게 다른데, 어느\u00a0쪽이 더 많은 '편'일까?" },
           { who: "pago", text: "두 집단의 전체 크기를 똑같이 맞춰 보면 어떨까요?" },
         ],
       },

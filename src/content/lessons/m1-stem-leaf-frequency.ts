@@ -30,7 +30,7 @@ const lesson: Lesson = {
         actors: [{ who: "teacher", name: "체육 선생님" }, { who: "doyun", mood: "worried" }],
         lines: [
           { who: "teacher", text: "20명의 기록이에요. 67, 72, 58, 80, 64, 75, 91…" },
-          { who: "doyun", text: "숫자가 스무 개나 되니 눈이 빙글빙글해." },
+          { who: "doyun", text: "숫자가 스무\u00a0개나 되니 눈이 빙글빙글해." },
         ],
       },
       {
@@ -65,7 +65,6 @@ const lesson: Lesson = {
           params: { data: JUMP, mode: "stem" },
           caption: "맨 앞 카드 67을 고르고, 67의 십의 자리 숫자 6이 적힌 줄을 눌러 보세요. 줄에는 어떤 숫자가 남나요? 몇 개 더 넣어 보고 나면 '나머지 한꺼번에 넣기'를 눌러도 돼요.",
         },
-        { type: "anim", anim: "M1StemLeafSort" },
         {
           type: "text",
           md: `67을 6이 적힌 줄에 넣으니 줄에는 **7**만 남았어요. 6은 왼쪽에 이미 적혀 있으니까요. 왼쪽에 한 번씩만 적힌 십의 자리 숫자를 **줄기**, 오른쪽에 하나씩 쌓이는 일의 자리 숫자를 **잎**이라고 해요.
@@ -74,7 +73,6 @@ const lesson: Lesson = {
         },
         {
           type: "check",
-          key: "stem-leaf.2",
           question: {
             kind: "numeric",
             prompt: "다 넣고 나면, 줄기가 **7**인 줄에는 잎이 몇 개 있나요?",
@@ -84,6 +82,7 @@ const lesson: Lesson = {
             explain: "70, 72, 72, 73, 75, 77, 79로 7개예요. 잎으로 쓰면 0 2 2 3 5 7 9이고, 같은 72가 두 번이니 잎 2도 두 번 써요.",
           },
         },
+        { type: "anim", anim: "M1StemLeafSort" },
         {
           type: "callout",
           tone: "warn",

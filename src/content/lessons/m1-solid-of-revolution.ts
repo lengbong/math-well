@@ -29,7 +29,7 @@ const lesson: Lesson = {
         scene: "workshop",
         actors: [{ who: "teacher", name: "도예 선생님" }, { who: "junho", mood: "proud", pose: "point" }],
         lines: [
-          { who: "teacher", text: "다 빚은 그릇을 실로 세로로 반 갈라 볼게요. 한가운데를 지나게요." },
+          { who: "teacher", text: "다 빚은 그릇을 실로 세로로 반\u00a0갈라 볼게요. 한가운데를 지나게요." },
           { who: "junho", text: "자른 면에는 손으로 잡은 옆모습 하나만 나오겠지!" },
         ],
       },
@@ -38,7 +38,7 @@ const lesson: Lesson = {
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
         lines: [
           { who: "harin", text: "옆모습은 한쪽에만 있었는데, 반대쪽 자른 면은 어떻게 될까?" },
-          { who: "pago", text: "옆모습이 한 바퀴 도는 동안 반대쪽에는 무엇이 지나갔을까요?" },
+          { who: "pago", text: "옆모습이 한\u00a0바퀴 도는 동안 반대쪽에는 무엇이 지나갔을까요?" },
         ],
       },
     ],

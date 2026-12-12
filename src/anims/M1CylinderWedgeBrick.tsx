@@ -16,7 +16,7 @@ import { Brace, C, Dim, Line, MathLabel, alpha, mix, pathOf, r2, seg, type Pt } 
 const T = { cut: 0, arrange: 3.5, finer: 8, dims: 11, volume: 14.5, end: 19 };
 
 export const meta: AnimMeta = {
-  title: "원기둥을 잘게 잘라 엇갈려 늘어놓으면 가로 πr, 세로 r, 높이 h인 직육면체가 되어 부피가 πr²h예요",
+  title: "원기둥을 잘게 잘라 엇갈려 늘어놓으면 가로 πr, 세로 r, 높이 h인 직육면체에 가까워져서 부피가 πr²h예요",
   strand: "geometry",
   duration: T.end,
   chapters: [

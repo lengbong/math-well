@@ -28,7 +28,7 @@ const lesson: Lesson = {
         narration: "모둠 독서 기록장",
         actors: [{ who: "minseo" }, { who: "doyun", mood: "worried" }],
         lines: [
-          { who: "minseo", text: "우리 모둠 6명이 한 달에 평균 7권을 읽었대." },
+          { who: "minseo", text: "우리 모둠 6명이 한\u00a0달에 평균 7권을 읽었대." },
           { who: "doyun", text: "다들 7권이나? 난 3권밖에 못 읽었는데…" },
         ],
       },
@@ -513,7 +513,7 @@ const lesson: Lesson = {
       actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
       lines: [
         { who: "junho", text: "25권 한 명이 평균을 7권까지 끌어올린 거였구나!" },
-        { who: "doyun", text: "줄 세우면 한가운데가 3권과 4권이니까 난 딱 보통이네." },
+        { who: "doyun", text: "줄 세우면 한가운데가 3권과 4권 사이니까, 3권인 나도 보통쯤이네." },
       ],
     },
     {

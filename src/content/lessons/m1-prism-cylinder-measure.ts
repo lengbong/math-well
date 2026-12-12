@@ -433,7 +433,7 @@ const lesson: Lesson = {
       scene: "workshop",
       actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "junho", text: "옆면은 펴면 직사각형, 캔은 잘라 붙이면 직육면체가 되는구나!" },
+        { who: "junho", text: "옆면은 펴면 직사각형, 캔은 잘게 잘라 붙이면 직육면체에 가까워지는구나!" },
         { who: "doyun", text: "그럼 둥근 캔도 상자처럼 곱해서 구하면 되겠네." },
       ],
     },

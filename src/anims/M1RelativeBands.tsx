@@ -1,9 +1,10 @@
 /**
  * 중1 상대도수 — 인원이 다른 두 집단의 띠를 같은 길이로 맞추면(relative, 띠그래프 위젯 다음·'상대도수'를 정의하는 글 바로 앞).
+ * 뒤 확인 문제가 8 ÷ 25를 소수로 구하게 하므로, 그림은 나눗셈 식까지만 보이고 0.32·0.24는 적지 않는다.
  * 도입·위젯(BandPieGraph)의 등교 시간: 우리 반 25명 [3, 6, 8, 5, 3], 1학년 전체 200명 [30, 56, 48, 40, 26].
  * 1) 한 명을 같은 길이(1.9)로 놓은 띠 두 개 — 30~40분 칸은 8명, 48명.  2) 띠 전체가 25명, 200명이라 길이부터 8배 차이.
- * 3) 우리 반 띠를 8배로 늘려 길이를 맞춘다(모든 칸이 똑같이 8배).  4) 띠 전체를 1로 보면 30~40분 칸은 8÷25 = 0.32, 48÷200 = 0.24.
- * 5) 두 칸을 아래로 옮겨 나란히 놓으면 우리 반 칸이 더 길다(0.32 > 0.24).
+ * 3) 우리 반 띠를 8배로 늘려 길이를 맞춘다(모든 칸이 똑같이 8배).  4) 띠 전체를 1로 보면 30~40분 칸의 길이는 8÷25, 48÷200.
+ * 5) 두 칸을 아래로 옮겨 나란히 놓으면 우리 반 칸이 더 길다(8÷25 > 48÷200).
  * 색: 칸마다 위젯 BandPieGraph 와 같은 색(10~20 data, 20~30 function, 30~40 number, 40~50 geometry, 50~60 algebra).
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
@@ -13,14 +14,14 @@ import { Brace, C, Label, Line, alpha, lerp, r2, seg } from "@/anims/kit";
 const T = { counts: 0, totals: 3.5, stretch: 7, one: 11.5, compare: 15, end: 19 };
 
 export const meta: AnimMeta = {
-  title: "인원이 다른 두 집단도 띠의 길이를 1로 맞추면, 30~40분 칸은 우리 반 0.32가 1학년 전체 0.24보다 길어요",
+  title: "인원이 다른 두 집단도 띠 전체를 1로 맞추면, 30~40분 칸은 우리 반(8÷25)이 1학년 전체(48÷200)보다 길어요",
   strand: "data",
   duration: T.end,
   chapters: [
     { at: T.counts, caption: "한 명을 같은 길이로 놓은 띠예요. 30~40분 칸은 우리 반 8명, 1학년 48명이에요." },
     { at: T.totals, caption: "그런데 전체가 25명과 200명이라 띠의 길이부터 8배나 달라요." },
     { at: T.stretch, caption: "우리 반 띠를 1학년 띠와 같은 길이로 늘려요. 칸들도 모두 똑같이 8배가 돼요." },
-    { at: T.one, caption: "띠 전체를 1로 보면 30~40분 칸의 길이는 8÷25 = 0.32, 48÷200 = 0.24예요." },
+    { at: T.one, caption: "띠 전체를 1로 보면 30~40분 칸의 길이는 우리 반이 8÷25, 1학년이 48÷200이에요." },
     { at: T.compare, caption: "두 칸을 나란히 놓으니 우리 반 칸이 더 길어요. 30~40분은 우리 반이 더 많은 편이에요." },
   ],
   still: T.end,
@@ -159,10 +160,10 @@ export default function M1RelativeBands({ t }: AnimProps) {
       {one > 0 && (
         <>
           <Label x={r2(mid1)} y={Y1 - 16} size={18} color={C.ink} weight="bold" opacity={one}>
-            8 ÷ 25 = 0.32
+            8 ÷ 25
           </Label>
           <Label x={r2(mid2)} y={Y2 - 16} size={18} color={C.ink} weight="bold" opacity={one}>
-            48 ÷ 200 = 0.24
+            48 ÷ 200
           </Label>
         </>
       )}
@@ -193,23 +194,16 @@ export default function M1RelativeBands({ t }: AnimProps) {
           <Line from={[X0, YB1 - 6]} to={[X0, YB2 + BAR_H + 6]} color={C.inkSoft} width={1.8} opacity={move} />
         </>
       )}
+      {/* 1학년 칸의 끝 — 우리 반 칸이 그 너머까지 간다 */}
       {values > 0 && (
-        <>
-          <Label x={r2(X0 + s1[1] - s1[0] + 10)} y={YB1 + BAR_H / 2} size={18} color={C.ink} anchor="start" weight="bold" opacity={values}>
-            0.32
-          </Label>
-          <Label x={r2(X0 + s2[1] - s2[0] + 10)} y={YB2 + BAR_H / 2} size={18} color={C.ink} anchor="start" weight="bold" opacity={values}>
-            0.24
-          </Label>
-          <Line
-            from={[X0 + s2[1] - s2[0], YB2]}
-            to={[X0 + s2[1] - s2[0], YB1 - 4]}
-            color={C.inkSoft}
-            width={1.6}
-            dashed
-            opacity={values}
-          />
-        </>
+        <Line
+          from={[X0 + s2[1] - s2[0], YB2]}
+          to={[X0 + s2[1] - s2[0], YB1 - 4]}
+          color={C.inkSoft}
+          width={1.6}
+          dashed
+          opacity={values}
+        />
       )}
     </g>
   );

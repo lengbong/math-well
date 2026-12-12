@@ -32,7 +32,7 @@ const lesson: Lesson = {
         scene: "shop",
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "콘은 아래가 뾰족하니까 딱 절반쯤 담기겠지. 그럼 똑같아!" },
+          { who: "junho", text: "콘은 아래가 뾰족하니까 컵의 절반쯤 담기겠지. 그럼 똑같아!" },
           { who: "minseo", text: "아래로 갈수록 확 좁아지는데, 정말 절반일까?" },
         ],
       },
@@ -41,7 +41,7 @@ const lesson: Lesson = {
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
         lines: [
           { who: "harin", text: "콘에는 컵의 몇 분의 몇만큼 담길까?" },
-          { who: "pago", text: "콘으로 컵을 가득 채우려면 몇 번 부어야 할까요?" },
+          { who: "pago", text: "콘으로 컵을 가득 채우려면 몇\u00a0번 부어야 할까요?" },
         ],
       },
     ],
@@ -532,7 +532,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "M1CubeThreePyramids" },
     tex: "\\begin{gathered}V_{\\text{뿔}} = \\frac{1}{3} \\times (\\text{밑넓이}) \\times (\\text{높이}) \\\\ V_{\\text{구}} = \\frac{4}{3}\\pi r^3, \\quad S_{\\text{구}} = 4\\pi r^2\\end{gathered}",
-    line: "뿔은 밑면과 높이가 같은 기둥의 1/3, 구는 꼭 맞는 원기둥의 2/3만큼 담겨요.",
+    line: "뿔은 밑면과 높이가 같은 기둥의 $\\frac{1}{3}$, 구는 꼭 맞는 원기둥의 $\\frac{2}{3}$만큼 담겨요.",
   },
 };
 

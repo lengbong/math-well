@@ -24,7 +24,7 @@ const lesson: Lesson = {
         narration: "줄넘기 대회 예선, 30명",
         actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral" }],
         lines: [
-          { who: "doyun", text: "처음 해 보는 친구도, 몇 년째 하는 친구도 나왔대!" },
+          { who: "doyun", text: "처음 해 보는 친구도, 몇\u00a0년째 하는 친구도 나왔대!" },
           { who: "minseo", text: "1분 기록을 20회씩 묶어서 막대로 그려 봤어." },
         ],
       },
@@ -88,14 +88,12 @@ const lesson: Lesson = {
           params: { width: 20, layerToggles: false },
           caption: "도입의 줄넘기 대회 30명이에요. 가로축 아래 점 하나가 한 명이에요. 계급의 크기를 2로 하면 어떤가요? 10으로 하면 70회대에 무슨 일이 보이나요? 20으로 하면 그 모습이 남아 있나요?",
         },
-        { type: "anim", anim: "M1HistogramRebin" },
         {
           type: "text",
           md: "점(사람)은 하나도 바뀌지 않았어요. 바뀐 건 **상자의 너비**, 곧 계급의 크기뿐이에요. 그런데도 분홍 막대의 모양은 크게 달라져요.",
         },
         {
           type: "check",
-          key: "bin-width.2",
           question: {
             kind: "choice",
             prompt: "계급의 크기가 **10**일 때는 잘 보이는데, **20**일 때는 잘 보이지 않는 특징은 무엇일까요?",
@@ -111,6 +109,7 @@ const lesson: Lesson = {
               "크기 10이면 70~80 계급이 텅 비어 있어서 기록이 두 무리(70회 미만, 80회 이상)로 나뉜 게 보여요. 크기 20이면 60~80 계급 하나로 합쳐져 6명이 되면서 그 '골짜기'가 사라져요.",
           },
         },
+        { type: "anim", anim: "M1HistogramRebin" },
         {
           type: "callout",
           tone: "idea",
