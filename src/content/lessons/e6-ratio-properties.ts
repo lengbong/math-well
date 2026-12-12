@@ -419,7 +419,7 @@ $2 : 3$처럼 두 항을 **함께 나눌 수 있는 수가 1뿐인** 자연수�
       actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
         { who: "doyun", text: "이제 1컵 계량컵으로도 만들 수 있겠다." },
-        { who: "pago", text: "두 항에 같은 수를 곱하거나 나누어도 비율은 그대로예요." },
+        { who: "pago", text: "두 항에 0이 아닌 같은 수를 곱하거나 나누어도 비율은 그대로예요." },
       ],
     },
   ],

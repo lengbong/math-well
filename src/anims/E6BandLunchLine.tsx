@@ -179,7 +179,11 @@ export default function E6BandLunchLine({ t }: AnimProps) {
       {/* 한 명의 몫 = 5칸 */}
       <Fade show={seg(t, FIRST_DROP + 0.3, FIRST_DROP + 0.7) * (1 - seg(t, T.part + 0.1, T.part + 0.45))}>
         <rect x={X0} y={BAND_Y - 2} width={SLOT} height={BAND_H + 4} rx={2} style={{ fill: "none", stroke: C.ink, strokeWidth: 2.5 }} />
-        <Brace from={[X0, BRACE_Y]} to={[X0 + SLOT, BRACE_Y]} depth={10} color={C.ink} label="한 명에 5칸" labelSize={18} />
+        <Brace from={[X0, BRACE_Y]} to={[X0 + SLOT, BRACE_Y]} depth={10} color={C.ink} />
+        {/* 가운데 맞추면 왼쪽 가장자리에 붙는다 — 왼끝을 띠 왼끝 가까이에 맞춘다 */}
+        <Label x={X0 - 6} y={BRACE_Y + 26} size={18} color={C.ink} anchor="start">
+          한 명에 5칸
+        </Label>
       </Fade>
 
       {/* 떡볶이 8명 = 40칸 */}
