@@ -7,7 +7,7 @@
  * 가로·세로 1의 길이가 같은 창(equal)이라 표지판의 기울기가 그대로 보인다.
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
-import { Arrow, Axes, C, Dot, Label, Line, MathLabel, Plot, coordWindow, pts, r2, seg, stagger, type Pt } from "@/anims/kit";
+import { Arrow, Axes, C, Dot, Label, Line, MathLabel, Plot, coordWindow, labelWidth, measureTex, pts, r2, seg, stagger, type Pt } from "@/anims/kit";
 
 /** 장면 시각(초) */
 const T = { field: 0, right: 3.2, mirror: 7.6, both: 12.4, end: 16.4 };
@@ -32,6 +32,48 @@ const LN_FROM = 0.068;
 const XS = [-3, -2.5, -2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2, 2.5, 3];
 const YS = [-2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5];
 const SIGN = 18;
+
+/** 글자 뒤 바탕 [x, y, w, h] — 표지판이 글자 사이로 지나가 빼기 기호처럼 읽히지 않게 덮는다 */
+type Box = [number, number, number, number];
+const PAD = 5;
+/** MathLabel(valign="axis")의 상자 */
+function texBox(tex: string, size: number, x: number, y: number, anchor: "start" | "end"): Box {
+  const m = measureTex(tex, size);
+  const base = y + 0.25 * size;
+  const x0 = anchor === "start" ? x : x - m.width;
+  return [x0 - PAD, base - m.height - PAD, m.width + 2 * PAD, m.height + m.depth + 2 * PAD];
+}
+/** Label(가운데 맞춤)의 상자 */
+function labelBox(text: string, size: number, x: number, y: number): Box {
+  const w = labelWidth(text, size);
+  return [x - w / 2 - 2 * PAD, y - size * 0.7 - PAD / 2, w + 4 * PAD, size * 1.4 + PAD];
+}
+/** 두 상자를 감싸는 상자 */
+const union = (a: Box, b: Box): Box => {
+  const x0 = Math.min(a[0], b[0]);
+  const y0 = Math.min(a[1], b[1]);
+  return [x0, y0, Math.max(a[0] + a[2], b[0] + b[2]) - x0, Math.max(a[1] + a[3], b[1] + b[3]) - y0];
+};
+
+const SLOPE_TEX = "\\text{기울기} = \\frac{1}{x}";
+const NAME_TEX = "y = \\ln|x|";
+const R_AT = "x = 2\\text{에서}";
+const R_SLOPE = "\\text{기울기 }\\frac{1}{2}";
+const L_AT = "x = -2\\text{에서}";
+const L_SLOPE = "\\text{기울기 }-\\frac{1}{2}";
+const BOX_SLOPE = texBox(SLOPE_TEX, 20, W.X(-3.3), W.Y(1.55), "start");
+const BOX_NAME = texBox(NAME_TEX, 24, W.X(0.9), W.Y(1.5), "start");
+const BOX_R = union(texBox(R_AT, 20, W.X(3.35), W.Y(-1.4), "end"), texBox(R_SLOPE, 20, W.X(3.35), W.Y(-2.05), "end"));
+const BOX_L = union(texBox(L_AT, 20, W.X(-3.35), W.Y(-1.4), "start"), texBox(L_SLOPE, 20, W.X(-3.35), W.Y(-2.05), "start"));
+const BOX_NONE = labelBox("여기엔 길이 없어요", 18, W.X(-1.7), W.Y(0.5));
+const BOX_DOWN = labelBox("내리막", 18, W.X(-2.1), W.Y(-2.1));
+const BOX_UP = labelBox("오르막", 18, W.X(2.1), W.Y(-2.1));
+
+function Plate({ box, opacity = 1 }: { box: Box; opacity?: number }) {
+  if (opacity <= 0.001) return null;
+  const [x, y, w, h] = box;
+  return <rect x={r2(x)} y={r2(y)} width={r2(w)} height={r2(h)} rx={8} opacity={r2(opacity)} style={{ fill: C.paper }} />;
+}
 
 /** (x, y)에 기울기 m인 짧은 선(장면 길이 len) */
 function tick(x: number, y: number, m: number, len: number): [Pt, Pt] {
@@ -87,6 +129,14 @@ export default function H3IntegLnMirror({ t }: AnimProps) {
           }),
         )}
       </g>
+      {/* 글자 뒤 바탕(표지판 위, 길 아래) */}
+      <Plate box={BOX_SLOPE} />
+      <Plate box={BOX_DOWN} opacity={words} />
+      <Plate box={BOX_UP} opacity={words} />
+      <Plate box={BOX_NONE} opacity={none} />
+      <Plate box={BOX_R} opacity={tanR * pair} />
+      <Plate box={BOX_L} opacity={tanL * pair} />
+      <Plate box={BOX_NAME} opacity={name} />
       <g opacity={r2(words)}>
         <Label x={W.X(2.1)} y={W.Y(-2.1)} size={18} color={C.function}>
           오르막
@@ -95,7 +145,7 @@ export default function H3IntegLnMirror({ t }: AnimProps) {
           내리막
         </Label>
       </g>
-      <MathLabel tex="\text{기울기} = \frac{1}{x}" x={W.X(-3.3)} y={W.Y(1.55)} size={20} anchor="start" color={C.function} />
+      <MathLabel tex={SLOPE_TEX} x={W.X(-3.3)} y={W.Y(1.55)} size={20} anchor="start" color={C.function} />
 
       {/* 오른쪽 길 */}
       <Plot win={W} f={Math.log} from={LN_FROM} to={3.3} progress={draw} color={C.geometry} width={3.5} />
@@ -110,16 +160,16 @@ export default function H3IntegLnMirror({ t }: AnimProps) {
         <g opacity={r2(tanR * pair)}>
           <Line from={tick(2, Math.log(2), 0.5, 64)[0]} to={tick(2, Math.log(2), 0.5, 64)[1]} color={C.function} width={4} />
           <Dot at={P2} r={6} color={C.geometry} />
-          <MathLabel tex="x = 2\text{에서}" x={W.X(3.35)} y={W.Y(-1.4)} size={20} anchor="end" color={C.ink} />
-          <MathLabel tex="\text{기울기 }\frac{1}{2}" x={W.X(3.35)} y={W.Y(-2.05)} size={20} anchor="end" color={C.ink} />
+          <MathLabel tex={R_AT} x={W.X(3.35)} y={W.Y(-1.4)} size={20} anchor="end" color={C.ink} />
+          <MathLabel tex={R_SLOPE} x={W.X(3.35)} y={W.Y(-2.05)} size={20} anchor="end" color={C.ink} />
         </g>
       )}
       {tanL > 0.001 && (
         <g opacity={r2(tanL * pair)}>
           <Line from={tick(-2, Math.log(2), -0.5, 64)[0]} to={tick(-2, Math.log(2), -0.5, 64)[1]} color={C.function} width={4} />
           <Dot at={M2} r={6} color={C.geometry} />
-          <MathLabel tex="x = -2\text{에서}" x={W.X(-3.35)} y={W.Y(-1.4)} size={20} anchor="start" color={C.ink} />
-          <MathLabel tex="\text{기울기 }-\frac{1}{2}" x={W.X(-3.35)} y={W.Y(-2.05)} size={20} anchor="start" color={C.ink} />
+          <MathLabel tex={L_AT} x={W.X(-3.35)} y={W.Y(-1.4)} size={20} anchor="start" color={C.ink} />
+          <MathLabel tex={L_SLOPE} x={W.X(-3.35)} y={W.Y(-2.05)} size={20} anchor="start" color={C.ink} />
           <Arrow from={[P2[0] - 14, P2[1] - 22]} to={[M2[0] + 14, M2[1] - 22]} color={C.inkSoft} width={2} bend={-0.18} dashed />
         </g>
       )}
@@ -137,7 +187,7 @@ export default function H3IntegLnMirror({ t }: AnimProps) {
           </g>
         );
       })}
-      <MathLabel tex="y = \ln|x|" x={W.X(0.9)} y={W.Y(1.5)} size={24} anchor="start" color={C.geometry} opacity={r2(name)} />
+      <MathLabel tex={NAME_TEX} x={W.X(0.9)} y={W.Y(1.5)} size={24} anchor="start" color={C.geometry} opacity={r2(name)} />
     </g>
   );
 }

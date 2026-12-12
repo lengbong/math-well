@@ -25,7 +25,7 @@ const lesson: Lesson = {
         scene: "park",
         narration: "휘어진 잔디밭",
         actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "minseo", mood: "worried", pose: "think" }],
-        prop: { item: "graph", label: "$y = x^2$" },
+        prop: { item: "paper", label: "$y = x^2$" },
         lines: [
           { who: "doyun", text: "잔디밭 가장자리가 $y = x^2$ 곡선이야. $0$부터 $1$까지 넓이는?" },
           { who: "minseo", text: "휘어 있어서 가로 × 세로로는 못 구해." },

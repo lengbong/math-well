@@ -4,7 +4,8 @@
  * 밑면 한 변 6, 높이 6인 정사각뿔. 꼭짓점에서 x만큼 내려간 단면은 한 변 x인 정사각형, S(x) = x².
  * 판 k는 깊이 [x_{k-1}, x_k], 단면은 판의 아래쪽 끝 x_k에서 잰다(위젯 H3IntegUseSliceStack과 같다).
  * 1) 판 3장(두께 2). 2) 판의 앞면이 그래프로 날아가 높이 S, 폭 2인 막대가 된다: 4×2 + 16×2 + 36×2 = 112.
- * 3) 판 6장(91), 12장(81.25). 4) 판 24장 → 그래프 아래 넓이 ∫₀⁶ x² dx = 72 = 정육면체 기둥 216의 1/3.
+ * 3) 판 6장(91), 12장(81.25). 4) 판 24장 → 그래프 아래 넓이 ∫₀⁶ x² dx = 72, 점선은 정육면체 기둥 216.
+ *    (1/3이라는 비는 바로 뒤 확인 문제의 답이라 여기서 말하지 않는다)
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
 import { Axes, C, Label, Line, MathLabel, Plot, alpha, coordWindow, lerpPoints, mix, pts, r2, seg, type Pt } from "@/anims/kit";
@@ -13,14 +14,14 @@ import { Axes, C, Label, Line, MathLabel, Plot, alpha, coordWindow, lerpPoints, 
 const T = { plates: 0, bars: 3.2, thinner: 8.6, limit: 13, end: 17.4 };
 
 export const meta: AnimMeta = {
-  title: "판 한 장의 부피 = S(x) 그래프의 막대 하나라서, 사각뿔의 부피 = ∫₀⁶ x² dx = 72 = 기둥의 1/3",
+  title: "판 한 장의 부피 = S(x) 그래프의 막대 하나라서, 사각뿔의 부피 = ∫₀⁶ x² dx = 72",
   strand: "function",
   duration: T.end,
   chapters: [
     { at: T.plates, caption: "높이 $6$, 밑면 한 변 $6$인 사각뿔을 두께 $2$인 판 3장으로 쌓았어요. 주황 윗면이 단면이에요." },
     { at: T.bars, caption: "판 한 장의 부피는 단면 넓이 × 두께예요. 그래프에서는 높이 $S(x) = x^2$, 폭 $2$인 막대예요." },
     { at: T.thinner, caption: "판을 6장, 12장으로 얇게 하면 막대도 가늘어지고, 판 부피의 합은 $91$, $81.25$로 줄어요." },
-    { at: T.limit, caption: "판을 한없이 얇게 하면 부피는 그래프 아래 넓이 $72$, 기둥 $216$의 $\\frac{1}{3}$이에요." },
+    { at: T.limit, caption: "판을 한없이 얇게 하면 부피는 그래프 아래 넓이 $72$예요. 점선은 기둥 $216$이에요." },
   ],
   still: T.end,
 };
@@ -222,7 +223,7 @@ export default function H3VolPlatesToBars({ t }: AnimProps) {
           />
         ) : null;
       })}
-      <MathLabel tex="V = \int_{0}^{6} x^{2}\,dx = 72 = \frac{1}{3} \times 216" x={20} y={276} size={20} color={C.function} anchor="start" valign="middle" opacity={r2(final)} />
+      <MathLabel tex="V = \int_{0}^{6} x^{2}\,dx = 72" x={20} y={276} size={20} color={C.function} anchor="start" valign="middle" opacity={r2(final)} />
     </g>
   );
 }
