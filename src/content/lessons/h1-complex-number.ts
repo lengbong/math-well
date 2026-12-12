@@ -37,7 +37,7 @@ const lesson: Lesson = {
         actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [
           { who: "minseo", text: "2를 제곱해도, $-2$를 제곱해도 4야. 음수가 안 나와." },
-          { who: "pago", text: "반 바퀴 돌기가 $-1$ 곱하기예요. 절반만 돌면 어디에 닿을까요?" },
+          { who: "pago", text: "$-1$을 곱하면 반\u00a0바퀴 돌아요. 절반만 돌면 어디일까요?" },
         ],
       },
     ],

@@ -482,7 +482,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H1RemainderFlatten" },
     tex: "f(x) = (x - a)Q(x) + f(a)",
-    line: "나누는 식을 0으로 만드는 수를 넣으면 나머지가 나와요. 몫 부분이 0이 되니까요.",
+    line: "나누는 식을 0으로 만드는 수를 넣으면 나머지가 나와요. 몫에 0이 곱해지니까요.",
   },
 };
 

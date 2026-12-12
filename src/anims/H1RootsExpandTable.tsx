@@ -2,7 +2,7 @@
  * 고1 근과 계수의 관계의 까닭 — (x − α)(x − β)를 2×2 칸으로 곱해 본다.
  * 두 근이 3, 4이면 칸은 x², −3x, −4x, +12 → 모으면 x² − 7x + 12(7 = 3 + 4, 12 = 3 × 4).
  * 3, 4 대신 α, β를 넣어도 칸의 모양은 같다: x가 붙은 두 칸은 −가 한 번씩이라 −(α + β)x,
- * 구석 칸은 −가 두 번 곱해져 +αβ. 그래서 x의 계수는 −(두 근의 합), 상수항은 두 근의 곱이다.
+ * 오른쪽 아래 칸은 −가 두 번 곱해져 +αβ. 그래서 x의 계수는 −(두 근의 합), 상수항은 두 근의 곱이다.
  * 색은 레슨의 위젯과 같다: α 초록(geometry) · β 분홍(data) · 합 파랑(function) · 곱 보라(algebra).
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
@@ -20,7 +20,7 @@ export const meta: AnimMeta = {
     { at: T.cells, caption: "칸마다 세로와 가로를 곱해요. 오른쪽 아래 칸은 $(-3) \\times (-4) = +12$예요." },
     { at: T.collect, caption: "네 칸을 더하고 $x$가 붙은 두 칸을 모으면 $x^2 - 7x + 12$예요. 7은 합, 12는 곱이에요." },
     { at: T.general, caption: "3과 4 대신 두 근 $\\alpha$, $\\beta$를 넣어도 칸은 똑같이 채워져요." },
-    { at: T.see, caption: "$x$가 붙은 두 칸은 $-$가 한 번씩이라 $-(\\alpha + \\beta)x$, 구석 칸은 $-$가 두 번이라 $+\\alpha\\beta$예요." },
+    { at: T.see, caption: "$x$가 붙은 두 칸은 $-$가 한 번씩이라 $-(\\alpha + \\beta)x$, 오른쪽 아래 칸은 $-$가 두 번이라 $+\\alpha\\beta$예요." },
   ],
   still: T.end,
 };
@@ -59,9 +59,9 @@ const moveOf = (m: number) => ease.inOut(clamp((m - 0.3) / 0.4, 0, 1));
 /* ───── 표 ───── */
 
 const TOP_Y = 28;
-const X0 = 106; // 표 왼쪽
+const X0 = 90; // 표 왼쪽
 const HW = 60; // 이름 칸(세로) 너비
-const CW = 104; // 칸 너비
+const CW = 120; // 칸 너비(오른쪽 위 칸의 사본이 아래 두 칸 사이로 넉넉히 떨어질 만큼)
 const Y0 = 50; // 표 위
 const HH = 36; // 이름 칸(가로) 높이
 const RH = 52; // 칸 높이
@@ -102,14 +102,35 @@ const HEAD_B = { n: head(B_, "n", [COL[1], HEAD_Y]), l: head(B_, "l", [COL[1], H
 
 /**
  * 네 칸의 곱(채우는 차례): x·x, (−3)·x, x·(−4), (−3)·(−4).
- * res = 아래 줄 A에서 이 칸이 닿는 조각들, arc = 아래 줄로 내려갈 때 다른 칸을 피해 왼쪽으로 휘는 정도
+ * res = 아래 줄 A에서 이 칸이 닿는 조각들, arc = 아래 줄로 내려갈 때 다른 칸을 피해 왼쪽으로 휘는 정도,
+ * via = 휘는 대신 지나는 곡선의 두 조절점 — 오른쪽 위 칸(−4x)은 아래 두 칸(−3x, +12) 사이의 틈으로 떨어진다
  */
-const CELLS = [
+type Cell = { r: number; c: number; n: string; l: string; res: number[]; arc: number; via?: [Pt, Pt] };
+const CELLS: Cell[] = [
   { r: 0, c: 0, n: "x^{2}", l: "x^{2}", res: [1], arc: 20 },
   { r: 1, c: 0, n: "-\\textcolor{geometry}{3}x", l: "-\\textcolor{geometry}{\\alpha}x", res: [2, 3], arc: 0 },
-  { r: 0, c: 1, n: "-\\textcolor{data}{4}x", l: "-\\textcolor{data}{\\beta}x", res: [4, 5], arc: 30 },
+  {
+    r: 0,
+    c: 1,
+    n: "-\\textcolor{data}{4}x",
+    l: "-\\textcolor{data}{\\beta}x",
+    res: [4, 5],
+    arc: 0,
+    via: [
+      [X0 + HW + CW - 32, ROW[0] - 4],
+      [X0 + HW + CW + 20, Y1 - 5],
+    ],
+  },
   { r: 1, c: 1, n: "+\\textcolor{algebra}{12}", l: "+\\textcolor{algebra}{\\alpha\\beta}", res: [6, 7], arc: 0 },
 ];
+
+/** 3차 베지에 곡선 위의 점(p: 0 → 1) */
+function bezier(a: Pt, b: Pt, c: Pt, d: Pt, p: number): Pt {
+  const q = 1 - p;
+  const w = [q * q * q, 3 * q * q * p, 3 * q * p * p, p * p * p];
+  return [w[0] * a[0] + w[1] * b[0] + w[2] * c[0] + w[3] * d[0], w[0] * a[1] + w[1] * b[1] + w[2] * c[1] + w[3] * d[1]];
+}
+
 /** 칸에 모여드는 세로·가로 이름의 사본 */
 const ROW_TEX = ["x", "-\\textcolor{geometry}{3}"];
 const COL_TEX = ["x", "-\\textcolor{data}{4}"];
@@ -233,7 +254,9 @@ export default function H1RootsExpandTable({ t }: AnimProps) {
         if (p <= 0 || p >= 1) return null;
         const dst = k.res.map((j) => RES_A[j].cx);
         const end: Pt = [(dst[0] + dst[dst.length - 1]) / 2, RES_Y];
-        const at: Pt = [lerp(COL[k.c], end[0], p) - k.arc * Math.sin(Math.PI * p), lerp(ROW[k.r], end[1], p)];
+        const at: Pt = k.via
+          ? bezier([COL[k.c], ROW[k.r]], k.via[0], k.via[1], end, p)
+          : [lerp(COL[k.c], end[0], p) - k.arc * Math.sin(Math.PI * p), lerp(ROW[k.r], end[1], p)];
         return <MathLabel key={i} tex={k.n} x={at[0]} y={at[1]} size={S} opacity={clamp(p / 0.15, 0, 1) * (1 - seg(p, 0.75, 1))} />;
       })}
 

@@ -20,9 +20,9 @@ const lesson: Lesson = {
       {
         scene: "park",
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy" }],
-        prop: { item: "graph", label: "$y = -x^{2} + 4x$" },
+        prop: { item: "ball", label: "$y = -x^{2} + 4x$" },
         lines: [
-          { who: "doyun", text: "던진 공의 높이는 이렇게 포물선을 그려." },
+          { who: "doyun", text: "던진 공의 높이는 포물선을 그려." },
           { who: "minseo", text: "내 드론은 같은 높이로 옆으로만 날아가." },
         ],
       },

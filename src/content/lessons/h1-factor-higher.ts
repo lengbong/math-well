@@ -20,9 +20,9 @@ const lesson: Lesson = {
         scene: "home",
         narration: "도윤이네 택배 상자",
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
-        prop: { item: "box" },
+        prop: { item: "box", label: "$x^3 + 6x^2 + 11x + 6$" },
         lines: [
-          { who: "doyun", text: "이 상자 부피가 $x^3 + 6x^2 + 11x + 6$이래." },
+          { who: "doyun", text: "이 상자 부피 식이 이거래." },
           { who: "minseo", text: "세 모서리가 $x$에 대한 일차식이면 곱해서 이게 나오겠네." },
         ],
       },
