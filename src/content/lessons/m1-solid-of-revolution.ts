@@ -15,11 +15,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "물레 위의 흙덩이",
-    md: `도자기를 빚는 사람은 흙덩이를 **물레** 위에 올려 빙글빙글 돌리며 손으로 모양을 잡아요. 손이 닿는 옆모습 하나만 정하면, 돌아가는 동안 그 옆모습이 둥근 그릇이 되죠.
-
-팽이, 컵, 전구, 야구 방망이도 '옆모습 하나를 돌린' 모양이에요.
-
-아래에서 직사각형을 회전축 둘레로 돌려 보세요. 어떤 입체가 될까요? 다른 도형도 골라 보세요.`,
+    comic: [
+      {
+        scene: "workshop",
+        narration: "도자기 공방 체험",
+        actors: [{ who: "teacher", name: "도예 선생님", mood: "happy" }, { who: "doyun", mood: "happy" }],
+        lines: [
+          { who: "teacher", text: "물레를 돌리며 옆모습만 손으로 잡으면 둥근 그릇이 돼요." },
+          { who: "doyun", text: "손 모양 하나로 그릇 전체가 생기네!" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "teacher", name: "도예 선생님" }, { who: "junho", mood: "proud", pose: "point" }],
+        lines: [
+          { who: "teacher", text: "다 빚은 그릇을 실로 세로로 반 갈라 볼게요. 한가운데를 지나게요." },
+          { who: "junho", text: "자른 면에는 손으로 잡은 옆모습 하나만 나오겠지!" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "옆모습은 한쪽에만 있었는데, 반대쪽 자른 면은 어떻게 될까?" },
+          { who: "pago", text: "옆모습이 한 바퀴 도는 동안 반대쪽에는 무엇이 지나갔을까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 직사각형을 회전축 둘레로 돌려 보세요. 어떤 입체가 될까요? 다른 도형도 골라 보세요.",
     widget: { widget: "RevolutionSpinner", params: { shape: "rect", shapes: ["rect", "tri", "semi"], editable: false, section: false } },
   },
 
@@ -185,6 +208,7 @@ const lesson: Lesson = {
             explain: "회전축을 품은 평면으로 자르면 처음 직각삼각형과 그것을 축에 대해 뒤집은 직각삼각형이 붙은 모양이 나와요. 두 빗변(모선)의 길이가 같으니 **이등변삼각형**이에요.",
           },
         },
+        { type: "anim", anim: "M1RevolutionMirror" },
         {
           type: "callout",
           tone: "idea",
@@ -402,6 +426,26 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "옆모습이 반 바퀴 돌면 반대쪽에 뒤집혀 오니까, 자른 면은 양쪽이 똑같구나!" },
+        { who: "doyun", text: "가운데 선을 따라 접으면 꼭 겹치겠네." },
+      ],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "축을 품은 단면은 언제나 회전축이 대칭축인 선대칭도형이에요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1RevolutionMirror" },
+    line: "축에 수직으로 자르면 원, 축을 품게 자르면 축이 대칭축인 선대칭도형이에요.",
+  },
 };
 
 export default lesson;
