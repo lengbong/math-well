@@ -13,9 +13,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "막대 하나로 피라미드의 높이를 재다",
-    md: `고대 그리스의 탈레스는 이집트에서 막대 하나와 그림자만으로 피라미드의 높이를 알아냈다고 전해져요. 꼭대기까지 올라가 줄자를 늘어뜨린 것이 아니에요. 그는 **모양이 같은 두 삼각형**을 찾아냈어요.
-
-두 삼각형의 모양이 같다는 것을 확인하려면 변 셋과 각 셋을 모두 재야 할까요? 아래에서 꼭짓점 D를 끌어 **두 각만** $\\triangle ABC$와 같게 맞춰 보세요. 맞추라고 하지 않은 나머지는 어떻게 되나요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        prop: { item: "book", label: "탈레스 이야기" },
+        lines: [
+          { who: "doyun", text: "탈레스는 막대 하나와 그림자로 피라미드의 높이를 쟀대." },
+          { who: "minseo", text: "꼭대기까지 올라가지도 않고?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "junho", text: "두 삼각형 모양이 같은지 보려면 변 셋, 각 셋을 다 재 봐야지!" },
+          { who: "minseo", text: "피라미드의 변은 잴 수도 없잖아." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "몇 가지만 재고도 두 삼각형의 모양이 같다고 할 수 있을까?" },
+          { who: "pago", text: "막대와 피라미드가 만드는 두 삼각형에서 같은 각부터 찾아볼까요?" },
+        ],
+      },
+    ],
+    md: `아래에서 꼭짓점 D를 끌어 **두 각만** $\\triangle ABC$와 같게 맞춰 보세요. 맞추라고 하지 않은 나머지는 어떻게 되나요?`,
     widget: { widget: "SimilarTriangleMaker", params: { mode: "AA", ef: 6 } },
   },
 
@@ -110,6 +135,11 @@ const lesson: Lesson = {
             hints: ["$\\triangle ABC$의 나머지 한 각 $\\angle C$를 구해 보세요.", "크기가 같은 각끼리 대응점이에요."],
             explain: "$\\angle C = 180° - (50° + 60°) = 70°$예요. $\\angle A = \\angle D = 50°$, $\\angle C = \\angle F = 70°$로 두 쌍의 각이 같으니 AA 닮음이에요. A↔D, C↔F이므로 B↔E이고, $\\triangle ABC \\backsim \\triangle DEF$로 써요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2TwoAnglesFit",
+          caption: "두 각만 같은 작은 삼각형을 큰 삼각형의 구석에 넣고 키워 보세요. 어디서 꼭 맞나요?",
         },
         {
           type: "callout",
@@ -373,6 +403,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2TwoAnglesFit" },
+      lines: [{ who: "harin", text: "두 각만 같으면 작은 삼각형을 키워서 큰 삼각형에 꼭 포갤 수 있어!" }],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "변을 다 잴 필요가 없었네. 그래서 막대 하나로 충분했구나!" },
+        { who: "pago", text: "막대와 피라미드는 직각과 햇빛의 각이 같아서 AA 닮음이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2TwoAnglesFit" },
+    line: "세 쌍의 변의 비가 같거나, 두 쌍의 변의 비와 끼인각이 같거나, 두 쌍의 각이 같으면 닮음이에요.",
+  },
 };
 
 export default lesson;
