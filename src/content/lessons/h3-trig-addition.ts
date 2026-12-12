@@ -25,7 +25,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "sin 75°는 얼마일까?",
-    md: "$\\sin 30^\\circ = \\frac{1}{2}$, $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$는 외우고 있어요. 그럼 $75^\\circ = 45^\\circ + 30^\\circ$이니 $\\sin 75^\\circ$는 두 값을 더한 약 1.207일까요?\n\n그런데 사인값은 단위원 위 점의 높이라서 **1보다 클 수 없어요.** 뭔가 잘못됐어요. 아래 그림에서 빨간 '그냥 더한 값'과 진짜 높이를 비교해 보세요.",
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "$\\sin 30^\\circ$와 $\\sin 45^\\circ$는 외웠어. 그럼 $\\sin 75^\\circ$는 얼마일까?" },
+          { who: "harin", text: "$75^\\circ$는 외운 표에 없는데…" },
+        ],
+        prop: { item: "paper", label: "$\\sin 30^\\circ = \\frac{1}{2},\\ \\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$" },
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        lines: [
+          { who: "junho", text: "$75^\\circ = 45^\\circ + 30^\\circ$니까 두\u00a0값을 더하면 돼. 약\u00a0$1.207$!" },
+          { who: "doyun", text: "어? 사인값은 높이라서 반지름 1을 못 넘잖아." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", mood: "happy", pose: "point" }],
+        lines: [{ who: "pago", text: "두 각을 이어서 돌리면, 사인값은 어떻게 계산해야 할까요?" }],
+      },
+    ],
+    md: "아래는 $45^\\circ$만큼 돌리고 다시 $30^\\circ$만큼 돌린 그림이에요. 빨간 '그냥 더한 값'과 점의 진짜 높이를 비교해 보세요.",
     widget: { widget: "H3FuncDerivAngleStack", params: { mode: "sin", alpha: 45, beta: 30 } },
   },
 
@@ -117,6 +141,11 @@ const lesson: Lesson = {
           caption: "α와 β를 바꿔 보세요. 오른쪽 막대에서 P의 높이가 파랑과 초록 두 조각으로 나뉘어요.",
         },
         {
+          type: "anim",
+          anim: "H3TrigRotateTriangle",
+          caption: "빗변 1인 직각삼각형을 통째로 돌리면 높이가 어떻게 두 조각으로 나뉘는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: `O에서 각 α 방향으로 $\\textcolor{${B}}{\\cos\\beta}$만큼 가서 Q, 거기서 직각으로 $\\textcolor{${G}}{\\sin\\beta}$만큼 가면 각 $\\alpha + \\beta$의 점 P에 닿아요(빗변 1인 직각삼각형 OQP).\n\n**파랑 조각의 높이**는 빗변 $\\textcolor{${B}}{\\cos\\beta}$에 $\\sin\\alpha$를 곱한 것이에요. **초록 조각**은 세로선과 각 α를 이루니 높이가 $\\textcolor{${G}}{\\sin\\beta}$에 $\\cos\\alpha$를 곱한 것이에요. 두 높이를 쌓으면 P의 높이예요.`,
         },
@@ -128,6 +157,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "sin-addition.3",
           question: {
             kind: "choice",
             prompt: "$\\sin 75^\\circ = \\sin(45^\\circ + 30^\\circ)$의 값은 무엇일까요?",
@@ -380,6 +410,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "$\\sin 75^\\circ$는 약 $0.966$이었어. 그냥 더한 값이 아니네." },
+        { who: "minseo", text: "높이가 두 조각인데, 조각마다 다른 각의 $\\cos$가 곱해져." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그래서 1을 넘지 않는구나." },
+        { who: "pago", text: "각을 더할 때는 덧셈정리로 계산해요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3TrigRotateTriangle" },
+    tex: "\\begin{gathered} \\sin(\\alpha + \\beta) \\\\ = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta \\end{gathered}",
+    line: "돌린 직각삼각형의 두 조각 높이를 더하면 $\\sin(\\alpha + \\beta)$예요.",
+  },
 };
 
 export default lesson;
