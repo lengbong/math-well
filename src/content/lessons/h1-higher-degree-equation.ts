@@ -14,9 +14,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "부피가 60인 상자",
-    md: `세 모서리의 길이가 $x$, $x + 1$, $x + 2$ (cm)인 직육면체 상자의 부피가 $60\\,\\text{cm}^3$이에요. $x$는 얼마일까요?
-
-식으로 쓰면 $x(x + 1)(x + 2) = 60$, 전개해서 정리하면 $x^3 + 3x^2 + 2x - 60 = 0$이라는 **삼차방정식**이에요. 아래 그래프에서 높이가 0이 되는 곳을 찾아보세요. 손으로 몇 개 넣어 봐도 금방 찾을 수 있을까요?`,
+    comic: [
+      {
+        scene: "workshop",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "box", label: "$x(x + 1)(x + 2) = 60$" },
+        lines: [
+          { who: "doyun", text: "모서리가 $x$, $x + 1$, $x + 2$ cm인 상자를 만들 거야." },
+          { who: "minseo", text: "부피는 딱 $60\\text{ cm}^3$로 하자." },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "전개하면 삼차방정식이야. 근의 공식도 없으니 못 풀어!" },
+          { who: "harin", text: "$x = 3$을 넣어 봐.\n$3 \\times 4 \\times 5 = 60$이잖아?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "surprised" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "어, 진짜네. 그럼 찾았으니 끝!" },
+          { who: "pago", text: "$x = 3$ 말고 다른 답은 정말 없을까요?" },
+        ],
+      },
+    ],
+    md: "식을 정리하면 삼차방정식 $x^3 + 3x^2 + 2x - 60 = 0$이에요. 아래 그래프에서 높이가 0이 되는 곳을 모두 찾아보세요.",
     widget: { widget: "RemainderHeightGraph", params: { f: [-60, 2, 3, 1], mode: "roots", a: 0, aRange: [-1, 5, 1], view: [-1.5, 5.5, -70, 70] } },
   },
 
@@ -110,11 +135,17 @@ const lesson: Lesson = {
           caption: "x와 −x는 제곱하면 같아서 높이도 같아요. 그래프가 좌우로 똑같은 것을 보며 근 네 개를 찾아보세요.",
         },
         {
+          type: "anim",
+          anim: "H1QuarticSubstituteFold",
+          caption: "$x^2$을 $t$로 바꾸면 포물선이 돼요. $t$ 하나에서 $x$는 몇 개 나오나요?",
+        },
+        {
           type: "text",
           md: "근은 $-3$, $-1$, $1$, $3$이에요. 계산으로 찾는 길도 있어요. 이 식에는 $x^4$과 $x^2$만 있어서, $x^2$을 **한 덩어리** $t$로 보면 $t^2 - 10t + 9 = 0$, 곧 이차방정식이에요. 이렇게 바꾸는 것을 **치환**이라고 해요. $t^2 - 10t + 9 = (t - 1)(t - 9) = 0$이라서 $t = 1$ 또는 $t = 9$예요. $x^2 = 1$에서 $x = \\pm 1$, $x^2 = 9$에서 $x = \\pm 3$이에요. $t$ 하나가 $x$ 두 개(거울처럼 양쪽)로 바뀌었어요.",
         },
         {
           type: "check",
+          key: "substitution.3",
           question: {
             kind: "numeric",
             prompt: "$x^4 - 13x^2 + 36 = 0$의 근 중 **양수인 근**을 모두 더하면 얼마일까요?",
@@ -430,6 +461,28 @@ const lesson: Lesson = {
       },
     },
   ],
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "$x - 3$을 떼어 내면 $x^2 + 6x + 20$이 남아." },
+        { who: "junho", text: "판별식이 $36 - 80 < 0$이라 실근이 없네!" },
+      ],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그럼 상자는 $3 \\times 4 \\times 5$ 하나뿐이구나." },
+        { who: "pago", text: "맞아요. 인수를 떼어 내니 아는 방정식만 남았어요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1QuarticSubstituteFold" },
+    line: "어려운 방정식도 인수분해·치환·대입으로 차수를 낮추면 이미 아는 방정식이 돼요.",
+  },
 };
 
 export default lesson;
