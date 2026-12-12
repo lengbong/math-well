@@ -16,9 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "표지판만 남은 산길",
-    md: `안개 낀 산에 길이 지워졌어요. 남은 것은 자리마다 꽂힌 **기울기 표지판**(파란 짧은 선)뿐이에요. 표지판은 "여기서는 이만큼 기울어져 올라가라"고 알려 줘요.
-
-아래 지도의 표지판은 $x$ 자리에서 기울기가 $e^{x}$예요. 초록 길은 표지판을 따라가고 있나요? 주황 손잡이로 길을 위아래로 옮겨도 여전히 따라갈까요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "안개 낀 산길",
+        actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "map", label: "기울기 $e^{x}$" },
+        lines: [
+          { who: "doyun", text: "안개 때문에 길은 지워지고 기울기 표지판만 남았어." },
+          { who: "minseo", text: "표지판마다 기울기가 $e^{x}$래. $x = 0$에서는 $1$이야." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "다항함수처럼 지수를 올리고 나누면 돼! 길은 $\\frac{e^{x+1}}{x+1}$이야!" },
+          { who: "harin", text: "그 길이 정말 표지판을 따라가? 왜 그렇게 돼?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "기울기가 $e^{x}$인 표지판을 그대로 따라가는 길은 어떤 곡선일까요?" }],
+      },
+    ],
+    md: "파란 짧은 선이 표지판, 초록 곡선이 길이에요. 주황 손잡이로 길을 위아래로 옮겨 보세요.",
     widget: { widget: "H3IntegSlopeWalk", params: { fn: "exp", reveal: false } },
   },
 
@@ -144,6 +167,11 @@ const lesson: Lesson = {
           md: "$y = -\\frac{1}{x^{2}}$는 $\\frac{1}{x}$를 **미분해 버린** 것이라 표지판과 전혀 안 맞아요. $y = \\ln x$는 오른쪽에서는 딱 맞지만 왼쪽에는 길이 아예 없어요. 로그는 양수에서만 정의되니까요.\n\n$y = \\ln|x|$는 오른쪽 길을 거울에 비춰 왼쪽에도 길을 만들어요. 양쪽 모두 표지판에 붙어요.",
         },
         {
+          type: "anim",
+          anim: "H3IntegLnMirror",
+          caption: "오른쪽 길 $y = \\ln x$를 $y$축에 비춰 보세요. 비춘 길은 왼쪽 표지판에도 붙을까요?",
+        },
+        {
           type: "callout",
           tone: "idea",
           md: "$x \\neq 0$에서 $(\\ln|x|)' = \\frac{1}{x}$예요. 그리고 $x > 0$에서 지수가 $-1$이 아닌 실수 $\\alpha$이면 $x^{\\alpha}$의 부정적분은 다항함수 때와 같은 모양이에요.",
@@ -156,6 +184,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "recip.6",
           question: {
             kind: "numeric",
             prompt: "정적분 $\\int_{1}^{e^{2}} \\frac{1}{x}\\,dx$의 값은 얼마일까요?",
@@ -414,6 +443,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "내 길을 미분해 보니 $e^{x}$가 안 나오네." },
+        { who: "minseo", text: "$(e^{x})' = e^{x}$니까 길은 $y = e^{x} + C$야. 위아래로 옮겨도 돼." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "$\\frac{1}{x}$ 표지판은 $y$축에 비춰서 양쪽에 길이 생겼고." },
+        { who: "pago", text: "미분 공식을 거꾸로 읽고, 미분해서 되돌아오는지 확인해요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3IntegLnMirror" },
+    tex: "\\begin{gathered} \\int e^{x}\\,dx = e^{x} + C \\\\ \\int a^{x}\\,dx = \\dfrac{a^{x}}{\\ln a} + C \\\\ (a > 0,\\ a \\neq 1) \\\\ \\int \\frac{1}{x}\\,dx = \\ln|x| + C \\\\ \\int \\sin x\\,dx = -\\cos x + C \\end{gathered}",
+    line: "미분 공식을 거꾸로 읽어요. $\\frac{1}{x}$의 길은 $y$축 양쪽에 있어 $\\ln|x| + C$예요.",
+  },
 };
 
 export default lesson;
