@@ -20,9 +20,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "이자를 자주 받으면 부자가 될까?",
-    md: `1만 원을 맡기면 **1년 뒤 이자 100%**, 곧 2만 원을 주는 은행이 있다고 해 봐요. 그런데 이 은행이 "이자를 반년마다 50%씩 나눠 줄게요"라고 해요. 이자에도 이자가 붙으니 조금 더 받아요.
-
-그렇다면 매달, 매일, 매분… 끝없이 잘게 나눠 받으면 1년 뒤 돈은 **끝없이 커질까요?** 아래 슬라이더로 직접 늘려 보세요.`,
+    comic: [
+      {
+        scene: "home",
+        narration: "이런 은행이 있다면",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "1년 이자가 100%! 1만\u00a0원을 맡기면 2만\u00a0원이 돼." },
+          { who: "minseo", text: "반년마다 50%씩 나눠 받으면 이자에도 이자가 붙어. 2.25만\u00a0원이야." },
+        ],
+        prop: { item: "bill", label: "1만 원" },
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "surprised" }],
+        lines: [
+          { who: "junho", text: "그럼 매일, 매초 나눠 받으면 돈이 끝없이 불어나겠다. 부자 되겠네!" },
+          { who: "harin", text: "그런데 나눌수록 한 번에 붙는 이자는 줄잖아." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", mood: "happy", pose: "point" }],
+        lines: [{ who: "pago", text: "끝없이 잘게 나눠 받으면, 1년\u00a0뒤 돈은 얼마까지 커질까요?" }],
+        prop: { item: "calendar", label: "1년" },
+      },
+    ],
+    md: `아래 슬라이더로 1년 동안 나눠 받는 횟수를 늘려 보세요. 1년 뒤 금액은 어떻게 변하나요?`,
     widget: { widget: "H3FuncDerivCompound", params: { index: 0 } },
   },
 
@@ -73,6 +97,11 @@ const lesson: Lesson = {
           caption: "점 P를 이리저리 옮겨 보세요. 초록 높이는 바뀌는데, 주황 밑변 TH는 어떤가요?",
         },
         {
+          type: "anim",
+          anim: "H3ExpTriangleStretch",
+          caption: "왜 밑변은 늘 같을까요? 곡선과 접선 삼각형을 통째로 옮기고 늘려 보며 지켜보세요.",
+        },
+        {
           type: "text",
           md: `파란 곡선 $\\textcolor{${B}}{y = 2^x}$ 위의 점 P에서 접선(주황 선)을 그었어요. 접선의 기울기는 직각삼각형의 $\\frac{\\textcolor{${G}}{\\text{높이 PH}}}{\\textcolor{${Y}}{\\text{밑변 TH}}}$예요.\n\nP를 어디로 옮겨도 **주황 밑변은 늘 1.44**예요. 그래서 높이가 2배가 되면 기울기도 2배가 돼요. "기울기 ÷ 높이"는 늘 0.693으로 같아요.`,
         },
@@ -88,6 +117,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "slope-height.5",
           question: {
             kind: "choice",
             prompt: "$y = 2^x$에서 $x = 1$일 때 접선의 기울기는 약 1.39예요. 높이가 2배인 $x = 2$에서 접선의 기울기는 약 얼마일까요?",
@@ -417,6 +447,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "매초 나눠 받아도 $2.718\\cdots$만\u00a0원을 못 넘네." },
+        { who: "minseo", text: "횟수가 늘수록 한 번의 몫이 줄어서, $e$에 다가갈 뿐이야." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그 $e$가 기울기와 높이가 똑같은 곡선의 밑이었어." },
+        { who: "pago", text: "그래서 $e^x$는 미분해도 자기 자신이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3ExpTriangleStretch" },
+    tex: "\\begin{gathered} (e^x)' = e^x \\\\ (\\ln x)' = \\frac{1}{x} \\end{gathered}",
+    line: "지수함수의 기울기는 높이에 비례하고, 그 비율이 꼭 $1$인 밑이 $e$예요.",
+  },
 };
 
 export default lesson;
