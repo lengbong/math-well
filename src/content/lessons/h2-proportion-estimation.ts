@@ -18,10 +18,46 @@ const lesson: Lesson = {
 
   hook: {
     title: "1000명에게 물었는데 왜 '오차 ±3.1%p'일까?",
-    md: `뉴스에서 "전국 1000명을 조사한 결과 찬성 52%, 95% 신뢰수준에서 표본오차 ±3.1%p"라는 말을 들어 봤나요? 우리나라 사람은 5000만 명이 넘는데 겨우 1000명에게 묻고 어떻게 이렇게 말할 수 있을까요? '±3.1%p'는 어디서 나온 수일까요?
-
-아래 항아리에는 빨간 구슬이 40% 들어 있어요. 우리가 그 사실을 모른다고 치고, 국자로 떠서 빨간 구슬의 비율을 짐작해 보세요.`,
+    md: "아래 항아리에는 빨간 구슬이 40% 들어 있어요. 그 사실을 모른다고 치고, 국자로 50개씩 떠서 빨간 구슬의 비율을 짐작해 보세요.",
     widget: { widget: "H2StatsSampleScoop", params: { mode: "prop", p: 0.4, n: 50, lockN: true } },
+
+    comic: [
+      {
+        scene: "home",
+        narration: "저녁 뉴스",
+        actors: [
+          { who: "doyun", mood: "neutral", pose: "point" },
+          { who: "harin", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "doyun", text: "전국 1000명에게 물었더니 찬성 52%래. 표본오차는 ±3.1%p고." },
+          { who: "harin", text: "±3.1%p는 어디서 나온 수야?" },
+        ],
+        prop: { item: "phone" },
+      },
+      {
+        scene: "home",
+        actors: [
+          { who: "junho", mood: "proud", pose: "point" },
+          { who: "minseo", mood: "worried" },
+        ],
+        lines: [
+          { who: "junho", text: "우리나라는 5000만\u00a0명인데 겨우 1000명? 5만\u00a0명에 1명꼴이니 엉터리야!" },
+          { who: "minseo", text: "그럼 몇 명에게 물어야 믿을 수 있을까…" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [
+          { who: "doyun", mood: "thinking", pose: "think" },
+          { who: "pago", pose: "peek" },
+        ],
+        lines: [
+          { who: "doyun", text: "그래도 뉴스에서는 늘 1000명쯤만 묻던데." },
+          { who: "pago", text: "±3.1%p를 정하는 건 물어본 1000명일까요, 5000만\u00a0명 전체일까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -181,6 +217,11 @@ const lesson: Lesson = {
             hints: ["$1.96 \\times \\sqrt{\\frac{0.25}{n}} = \\frac{0.98}{\\sqrt{n}}$이에요.", "$\\frac{0.98}{\\sqrt{n}} \\le 0.07$이면 $\\sqrt{n} \\ge 14$예요."],
             explain: "$\\frac{0.98}{\\sqrt{n}} \\le 0.07$에서 $\\sqrt{n} \\ge 14$, 곧 $n \\ge 196$이에요. 오차 범위를 절반으로 줄이려면 $n$을 4배로 늘려야 해요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "H2StatsMarginShrink",
+          caption: "물어보는 사람 수를 늘릴 때 종과 오차 범위가 어떻게 달라지는지 보세요.",
         },
         {
           type: "text",
@@ -371,6 +412,37 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [
+        { who: "harin", mood: "happy", pose: "point" },
+        { who: "junho", mood: "surprised" },
+      ],
+      lines: [
+        { who: "harin", text: "$1.96\\sqrt{\\frac{0.5 \\times 0.5}{1000}} \\approx 0.031$이니까 ±3.1%p야." },
+        { who: "junho", text: "식 어디에도 5000만이 없네! 1000명만 들어 있어." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [
+        { who: "minseo", mood: "happy", pose: "cheer" },
+        { who: "pago", mood: "proud" },
+      ],
+      lines: [
+        { who: "minseo", text: "고르게 뽑기만 하면 1000명으로 충분하구나." },
+        { who: "pago", text: "맞아요. 오차 범위는 뽑은 사람 수가 정해요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2StatsMarginShrink" },
+    tex: "\\begin{aligned} \\sigma(\\hat{p}) &= \\sqrt{\\frac{pq}{n}} \\\\ p &\\ge \\hat{p} - 1.96\\sqrt{\\frac{\\hat{p}\\hat{q}}{n}} \\\\ p &\\le \\hat{p} + 1.96\\sqrt{\\frac{\\hat{p}\\hat{q}}{n}} \\end{aligned}",
+    line: "오차 범위는 1.96 × √(p̂q̂/n)이에요. 4배로 많이 물으면 반이 되고, 모집단 크기와는 무관해요.",
+  },
 };
 
 export default lesson;
