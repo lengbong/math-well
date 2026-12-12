@@ -15,10 +15,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "한낮의 그림자",
-    md: `해가 머리 꼭대기에 있는 한낮에는 그림자가 발밑에 짧게 생겨요. 빛이 바닥에 거의 **수직으로** 내리쬐기 때문이에요.
-
-아래 그림에서 빛은 위에서 똑바로 내려와요. 분홍 막대를 세웠다 눕혔다 해 보세요. 막대가 바닥과 이루는 각 $\\theta$가 커지면 그림자는 어떻게 되나요? 막대를 똑바로 세우면요?`,
+    md: "아래 그림에서 빛은 위에서 똑바로 내려와요. 분홍 막대를 세웠다 눕혔다 하며 각 $\\theta$에 따라 그림자가 어떻게 바뀌는지 보세요.",
     widget: { widget: "H3SpaceShadow", params: { mode: "segment", theta: 20, cos: false } },
+    comic: [
+      {
+        scene: "sports",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin" }],
+        lines: [
+          { who: "doyun", text: "한낮이라 그림자가 발밑에 쏙 들어갔어." },
+          { who: "harin", text: "해가 거의 머리 위에서 똑바로 비추니까." },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "막대를 $45^\\circ$ 세우면 그림자는 딱 절반이겠지. $90^\\circ$의 반이니까." },
+          { who: "minseo", text: "각이 반이면 길이도 반일까? 재 봐야 알 것 같아." },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "막대를 아예 똑바로 세우면 그림자는 어떻게 돼?" },
+          { who: "pago", text: "막대가 바닥과 이루는 각과 그림자 길이는 어떤 관계일까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -103,6 +127,11 @@ $\\cos\\theta = \\dfrac{\\text{밑변}}{\\text{빗변}} = \\dfrac{AB'}{AB}$
           caption: "판을 들어 올려 보세요. 그림자의 세로(경첩 방향)와 가로(경첩에 수직인 방향) 중 어느 쪽이 줄어드나요?",
         },
         {
+          type: "anim",
+          anim: "H3PlateShadow",
+          caption: "판의 두 변이 그림자에서 각각 어떻게 되는지, 그리고 원 판은 어떤지 보세요.",
+        },
+        {
           type: "text",
           md: `직사각형 판이 경첩을 축으로 바닥과 $\\theta$의 각을 이루며 들려 있어요. 이때 $\\theta$는 앞에서 배운 **두 평면이 이루는 각**이에요.
 
@@ -113,6 +142,7 @@ $\\cos\\theta = \\dfrac{\\text{밑변}}{\\text{빗변}} = \\dfrac{AB'}{AB}$
         },
         {
           type: "check",
+          key: "area.2",
           question: {
             kind: "numeric",
             prompt: "넓이가 20인 직사각형 판이 바닥과 $60^\\circ$의 각을 이뤄요. 판의 바닥 위로의 정사영의 넓이는 얼마일까요?",
@@ -365,6 +395,31 @@ $\\cos\\theta = \\dfrac{S'}{S}$
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "sports",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "$45^\\circ$면 절반이 아니라 $\\cos 45^\\circ$배, 약 0.71배였어!" },
+        { who: "minseo", text: "똑바로 세우면 $\\cos 90^\\circ = 0$이라 그림자는 점이 돼." },
+      ],
+    },
+    {
+      scene: "sports",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
+      lines: [
+        { who: "harin", text: "그림자 길이는 막대의 $\\cos\\theta$배, 판이면 넓이도 $\\cos\\theta$배구나." },
+        { who: "pago", text: "맞아요. 그게 정사영이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H3PlateShadow" },
+    tex: "\\begin{gathered} l' = l\\cos\\theta \\\\ S' = S\\cos\\theta \\end{gathered}",
+    line: "수직으로 비친 그림자(정사영)는 길이도 넓이도 원래의 $\\cos\\theta$배예요.",
+  },
 };
 
 export default lesson;
