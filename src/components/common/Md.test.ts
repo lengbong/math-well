@@ -56,6 +56,24 @@ describe("수식과 붙은 말 묶기", () => {
     expect(html("양수 $a$의 제곱근", false)).not.toContain("whitespace-nowrap");
   });
 
+  it("긴 식 바로 뒤의 쉼표·마침표는 식 안으로(다음 줄 맨 앞에 혼자 떨어지지 않게)", () => {
+    const tex = (out: string) => [...out.matchAll(/<annotation encoding="application\/x-tex">([^<]*)<\/annotation>/g)].map((m) => m[1]);
+    const long = html("$x^2 + 5x + 6 = (x + 2)(x + 3)$, 그래서 $2 \\times 3 + 3 \\times 5 + 2 \\times 5 = 31$.");
+    expect(tex(long)).toEqual(["x^2 + 5x + 6 = (x + 2)(x + 3),", "2 \\times 3 + 3 \\times 5 + 2 \\times 5 = 31."]);
+    expect(long).toMatch(/<\/span> 그래서 /);
+    // 짧은 식은 쉼표와 함께 묶이니 글자 쉼표 그대로
+    const short = html("$a + b = c$, 끝");
+    expect(tex(short)).toEqual(["a + b = c"]);
+    expect(short).toMatch(/<\/span>,<\/span> 끝$/);
+    // 느낌표(계승으로 읽힌다)·빈칸 없이 이어지는 말은 그대로
+    expect(tex(html("$x^2 + 5x + 6 = (x + 2)(x + 3)$! 그리고 $x^2 + 5x + 6 = (x + 2)(x + 3)$,이"))).toEqual([
+      "x^2 + 5x + 6 = (x + 2)(x + 3)",
+      "x^2 + 5x + 6 = (x + 2)(x + 3)",
+    ]);
+    // glue={false}(말풍선)는 bubbleChunks가 따로 다룬다
+    expect(tex(html("$x^2 + 5x + 6 = (x + 2)(x + 3)$, 끝", false))).toEqual(["x^2 + 5x + 6 = (x + 2)(x + 3)"]);
+  });
+
   it("여러 줄 글(Md)도 같은 규칙", () => {
     const out = renderToStaticMarkup(Md({ children: "첫 줄 $a$의 값\n둘째 줄 $b$를 봐요" }));
     expect(out.match(/whitespace-nowrap/g)?.length).toBe(2);

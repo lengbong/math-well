@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import { ConceptLink } from "@/components/lesson/ConceptLink";
 import { READY_IDS } from "@/content/lessons/registry.gen";
 import { linkify } from "@/lib/conceptLinks";
+import { tuckPunct } from "@/lib/mathPunct";
 import { textWidth } from "@/lib/textWidth";
 
 const tex = (src: string, display: boolean) =>
@@ -60,6 +61,8 @@ function pieces(text: string): Piece[] {
 }
 
 function inline(text: string, ln?: Links, glue = true): ReactNode[] {
+  // 묶지 않는 긴 식 뒤의 쉼표·마침표는 식 안으로 — 다음 줄 맨 앞에 혼자 떨어지지 않게
+  if (glue) text = tuckPunct(text, (word) => textWidth(word) > KEEP_MATH_WORD);
   const nodes: ReactNode[] = [];
   let word: Piece[] = [];
   const flush = () => {
