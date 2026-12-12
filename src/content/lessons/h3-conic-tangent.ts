@@ -16,9 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "트랙을 벗어난 자동차",
-    md: `타원 모양 트랙을 돌던 자동차가 미끄러져 트랙을 벗어나면, 그 순간 달리던 방향으로 곧게 나아가요. 그 길은 트랙을 **딱 한 점에서 스치는** 직선, 곧 **접선**이에요.
-
-아래에서 직선을 위아래로 밀어 보세요. 직선이 타원과 만나는 분홍 점이 2개에서 0개로 바뀌는 사이, 딱 **한 점**에서 스치는 순간이 있어요. 그 순간 '판별식 $D$'는 얼마일까요?`,
+    comic: [
+      {
+        scene: "sports",
+        narration: "자동차 경주를 보던 날",
+        actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "neutral" }],
+        prop: { item: "car" },
+        lines: [
+          { who: "harin", text: "저 차, 미끄러지더니 타원 트랙 밖으로 곧게 나가 버렸어!" },
+          { who: "doyun", text: "달리던 방향 그대로야. 트랙을 딱 한\u00a0점에서 스치는 직선이지." },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "스치기만 해도 만나긴 하잖아. 그러니까 판별식은 양수겠지!" },
+          { who: "minseo", text: "두 점에서 만날 때도 양수인데, 그럼 둘이 어떻게 달라?" },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "직선이 타원을 딱 한\u00a0점에서 스치는 순간, 판별식 $D$는 얼마일까요?" }],
+      },
+    ],
+    md: "아래에서 직선을 위아래로 밀어 보세요. 타원과 만나는 분홍 점이 2개에서 0개로 바뀌는 사이, 딱 **한 점**에서 스치는 순간을 찾아요.",
     widget: { widget: "H3ConicTangentTouch", params: { curve: "ellipse", aa: 12, bb: 4, m: 1, k: 0 } },
   },
 
@@ -48,6 +71,11 @@ const lesson: Lesson = {
         },
         { type: "math", tex: "x^2 + 3(x + k)^2 = 12" },
         { type: "math", tex: "4x^2 + 6kx + 3k^2 - 12 = 0" },
+        {
+          type: "anim",
+          anim: "H3ConicTangentMerge",
+          caption: "직선을 위로 밀 때 타원과 만나는 점과 아래 이차식의 근이 함께 움직이는 모습을 보세요.",
+        },
         {
           type: "text",
           md: "이 방정식의 실근이 분홍 점의 $x$좌표예요. 두 점이 하나로 겹치는 순간은 실근이 하나(중근)인 순간, 곧 판별식이 0인 순간이에요. $\\dfrac{D}{4} = 9k^2 - 4(3k^2 - 12) = 48 - 3k^2 = 0$에서 $k = \\pm 4$예요.",
@@ -339,6 +367,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "sports",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "스치는 순간엔 판별식이 0이었어!" },
+        { who: "minseo", text: "두 교점이 한\u00a0점으로 겹쳐서 근이 하나, 중근이 되니까." },
+      ],
+    },
+    {
+      scene: "sports",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "차가 트랙을 벗어나며 달린 그 직선이 바로 $D = 0$인 접선이에요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3ConicTangentMerge" },
+    tex: "\\begin{gathered} \\dfrac{x^2}{12} + \\dfrac{y^2}{4} = 1, \\quad y = x + k \\\\[4pt] 4x^2 + 6kx + 3k^2 - 12 = 0 \\\\[4pt] \\dfrac{D}{4} = 48 - 3k^2 = 0 \\;\\Rightarrow\\; k = \\pm 4 \\end{gathered}",
+    line: "직선의 식을 넣은 이차방정식이 중근을 가질 때, 곧 $D = 0$일 때 접선이에요.",
+  },
 };
 
 export default lesson;
