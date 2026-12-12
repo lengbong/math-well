@@ -14,9 +14,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "자로 재지 않고 정삼각형 그리기",
-    md: `눈금이 하나도 없는 자와 컴퍼스만 있어요. 선분 AB를 한 변으로 하는 **정삼각형**(세 변의 길이가 모두 같은 삼각형)을 그릴 수 있을까요? 길이를 잴 수는 없어요.
-
-힌트: 컴퍼스로 그린 원 위의 점은 모두 중심에서 같은 거리에 있어요. 아래 작도판에서 컴퍼스로 A를 중심으로 B를 지나는 원을 그려 보세요. 그다음엔 무엇을 하면 될까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "수학 시간",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        prop: { item: "compass" },
+        lines: [
+          { who: "minseo", text: "눈금 없는 자와 컴퍼스로 선분 AB를 한\u00a0변으로 하는 정삼각형을 그리래." },
+          { who: "doyun", text: "길이를 못 재는데 세\u00a0변을 어떻게 똑같이 맞춰?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "AB랑 비슷해 보이게 눈대중으로 그으면 되지! 거의 같잖아." },
+          { who: "harin", text: "거의 같은 거랑 꼭\u00a0같은\u00a0건 다르지 않아? 왜\u00a0같은지 어떻게\u00a0알아?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "재지 않고도 세\u00a0변이 꼭\u00a0같게 하려면, 컴퍼스로 무엇을 할\u00a0수 있을까요?" }],
+      },
+    ],
+    md: "힌트: 원 위의 점은 모두 중심에서 같은 거리에 있어요. 아래 작도판에서 A를 중심으로 B를 지나는 원부터 그려 보세요.",
     widget: { widget: "CompassStraightedge", params: { task: "free" } },
   },
 
@@ -85,6 +108,11 @@ const lesson: Lesson = {
             hints: ["원 위의 점과 중심 사이의 거리는 언제나 무엇과 같나요?"],
             explain: "Q는 P를 중심으로 하고 반지름이 $\\overline{AB}$인 원 위의 점이에요. 원 위의 점은 중심에서 반지름만큼 떨어져 있으니 $\\overline{PQ} = \\overline{AB}$예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M1CompassEquilateral",
+          caption: "같은 벌림을 두 번 옮기면 도입의 정삼각형이 생겨요. 세 변이 왜 꼭 같은지 지켜보세요.",
         },
         {
           type: "callout",
@@ -433,6 +461,27 @@ P를 지나는 직선을 하나 그어 l과 만나게 하면, 그 교점에 각�
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      prop: { anim: "M1CompassEquilateral" },
+      lines: [
+        { who: "junho", text: "벌림 그대로 원을 두\u00a0개 그리니까 C까지 거리가 둘\u00a0다 AB야!" },
+        { who: "minseo", text: "눈대중이 아니라 원이라서 세\u00a0변이 꼭 같아." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "맞아요. 컴퍼스는 재지 않고 길이를 옮겨 주는 도구예요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1CompassEquilateral" },
+    line: "컴퍼스로 길이를 옮기면 재지 않고도 같은 길이의 선분, 같은 크기의 각, 삼각형을 그릴 수 있어요.",
+  },
 };
 
 export default lesson;

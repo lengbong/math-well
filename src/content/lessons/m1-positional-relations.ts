@@ -16,9 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "고가도로와 그 아래 도로",
-    md: `고가도로 아래로 다른 도로가 비스듬히 지나가요. 두 도로는 아무리 길게 뻗어도 만나지 않아요. 그렇다고 나란한 것도 아니에요.
-
-평면에 그린 두 직선이라면 '만난다' 아니면 '평행하다'로 끝났을 텐데, 공간에서는 셋째 경우가 생겨요. 아래 상자를 돌려 보며 모서리 AB와 모서리 CG를 비교해 보세요. 두 모서리는 만날까요, 평행할까요?`,
+    comic: [
+      {
+        scene: "street",
+        narration: "고가도로 아래에서",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
+        prop: { item: "car" },
+        lines: [
+          { who: "doyun", text: "위의 고가도로랑 이\u00a0아래 도로는 비스듬히 엇갈려\u00a0지나가." },
+          { who: "harin", text: "아무리 길게 뻗어도 둘은 안\u00a0만나겠네." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "안 만나면 평행이지! 기찻길처럼 말이야." },
+          { who: "minseo", text: "그런데 두 도로는 방향이 달라. 나란하지 않은데?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "만나지도\u00a0않고 나란하지도\u00a0않은 두\u00a0도로는 어떤\u00a0관계일까요?" }],
+      },
+    ],
+    md: "아래 상자의 모서리 AB와 CG를 고가도로와 그 아래 도로라고 생각해 보세요. 상자를 돌려 보며 두 모서리가 만나는지, 평행한지 살펴보세요.",
     widget: { widget: "CuboidRelations", params: { mode: "edges", ref: "AB" } },
   },
 
@@ -104,6 +127,11 @@ const lesson: Lesson = {
           caption: "다른 모서리를 하나씩 눌러 AB와 비교해 보세요. '모든 관계 색칠하기'를 켜면 한눈에 보여요. 상자를 돌려 꼬인 위치를 확인해 보세요.",
         },
         {
+          type: "anim",
+          anim: "M1SkewSheetTurn",
+          caption: "종이 한 장을 대 보며 AB와 CD, AB와 CG를 견줘 봐요. 어느 쌍이 한 종이 위에 함께 눕나요?",
+        },
+        {
           type: "text",
           md: `모서리 AB와 CG처럼, 상자에서는 **만나지도 않고 평행하지도 않은** 두 직선이 있어요. 고가도로와 그 아래를 비스듬히 지나는 도로처럼 서로 다른 높이에서 엇갈려 지나가요. 이런 두 직선은 **꼬인 위치**에 있다고 해요. 꼬인 위치의 두 직선은 종이 한 장(한 평면) 위에 함께 놓을 수 없어요.
 
@@ -111,6 +139,8 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          // 움직이는 그림이 앞에 들어가 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          key: "skew-lines.2",
           question: {
             kind: "numeric",
             prompt: "직육면체 ABCD-EFGH에서 모서리 AB와 **꼬인 위치**에 있는 모서리는 모두 몇 개일까요?",
@@ -401,6 +431,26 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "안 만나도 한\u00a0평면에 함께 못\u00a0놓이면 평행이 아니구나!" },
+        { who: "minseo", text: "그래서 고가도로와 아래\u00a0도로는 꼬인\u00a0위치야." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "맞아요. 공간에서는 만나지도, 평행하지도\u00a0않은 꼬인\u00a0위치가 있어요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1SkewSheetTurn" },
+    line: "만나지 않는 두 직선이 한 평면에 놓이면 평행, 아니면 꼬인 위치예요.",
+  },
 };
 
 export default lesson;

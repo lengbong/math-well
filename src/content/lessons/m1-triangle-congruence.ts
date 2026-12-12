@@ -16,9 +16,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "철탑은 왜 삼각형투성이일까?",
-    md: `송전탑이나 철교를 보면 쇠막대가 온통 삼각형으로 엮여 있어요. 막대 네 개로 만든 사각형 틀은 손으로 밀면 쉽게 찌그러지는데, 막대 세 개로 만든 삼각형 틀은 꿈쩍도 안 해요.
-
-아래는 길이가 정해진 세 막대예요. 변 BC는 바닥에 고정되어 있고, 꼭짓점 A를 끌어서 막대 길이에 맞는 삼각형을 만들어 보세요. 모양이 다른 삼각형을 또 만들 수 있을까요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "송전탑 아래에서",
+        actors: [{ who: "doyun", mood: "surprised", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "저 송전탑 좀 봐. 쇠막대가 온통 삼각형으로 엮여 있어." },
+          { who: "harin", text: "왜 하필 삼각형이야? 사각형으로 엮으면 안\u00a0돼?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "쇠막대가 굵어서 튼튼한\u00a0거지! 사각형도 막대만 굵으면 안\u00a0찌그러져." },
+          { who: "minseo", text: "막대 네\u00a0개로 만든 사각형\u00a0틀은 막대가 멀쩡한데도 밀면 찌그러졌어." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "막대 세\u00a0개의 길이는 그대로\u00a0두고, 모양이 다른 삼각형을 또 만들\u00a0수 있을까요?" }],
+      },
+    ],
+    md: "아래 세 막대로 직접 해 봐요. 바닥 막대 BC는 고정되어 있으니, 꼭짓점 A를 끌어 막대 길이에 맞는 삼각형을 만들어 보세요.",
     widget: { widget: "TriangleDeterminer", params: { mode: "SSS", a: 6, b: 4, c: 3.5 } },
   },
 
@@ -86,6 +108,11 @@ const lesson: Lesson = {
           caption: "막대 세 개로 삼각형 틀을 만들어요. 꼭짓점 A를 끌어 맞춰 보고, 'A가 놓일 수 있는 자리 보기'를 켜 보세요. A가 갈 수 있는 곳은 BC 위쪽에 몇 군데인가요?",
         },
         {
+          type: "anim",
+          anim: "M1RigidTriangleFrame",
+          caption: "도입의 사각형 틀과 삼각형 틀을 밀어 보고, 삼각형의 꼭짓점 A가 놓일 수 있는 자리를 따라가 보세요.",
+        },
+        {
           type: "text",
           md: `이제부터 쓸 생각은 하나예요. **꼭짓점 A가 놓일 수 있는 자리가 딱 한 군데뿐이면, 삼각형은 하나로 정해져요.** 같은 조건으로 만든 삼각형은 모두 그 하나와 같으니 서로 포개어지겠죠.
 
@@ -93,6 +120,8 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          // 움직이는 그림이 앞에 들어가 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          key: "sss.2",
           question: {
             kind: "choice",
             prompt: "세 변의 길이가 각각 같은 두 삼각형은 어떤 관계일까요?",
@@ -416,6 +445,29 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "막대가 굵어서가 아니었네! A가 놓일 자리가 한\u00a0군데뿐이라 모양이 안\u00a0바뀌는 거야." },
+        { who: "minseo", text: "세\u00a0변의 길이가 같으면 누가 만들어도 똑같은 삼각형이 돼." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그래서 송전탑을 삼각형으로 엮는구나." },
+        { who: "pago", text: "맞아요. 세\u00a0변이 같은 두 삼각형은 포개어지는 합동이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1RigidTriangleFrame" },
+    line: "세 변이 같거나, 두 변과 끼인각이 같거나, 한 변과 양 끝각이 같으면 두 삼각형은 합동이에요.",
+  },
 };
 
 export default lesson;
