@@ -518,7 +518,7 @@ const lesson: Lesson = {
       actors: [{ who: "doyun", mood: "thinking" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
         { who: "doyun", text: "'가'에게 두 칸 주면 화살이 두 개라 함수가 아니구나." },
-        { who: "minseo", text: "사물함이 3개였다면 짝이 딱 맞는 일대일대응이었겠다." },
+        { who: "minseo", text: "사물함이 3개고 친구마다 다른\u00a0칸을 주면 일대일대응이야." },
       ],
     },
   ],

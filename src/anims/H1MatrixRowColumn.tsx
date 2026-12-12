@@ -100,6 +100,14 @@ function Cell({ c, fill, stroke }: { c: Pt; fill: Color; stroke: Color }) {
   return <rect x={c[0] - CW / 2 + 2} y={c[1] - CH / 2 + 2} width={CW - 4} height={CH - 4} rx={6} style={{ fill, stroke, strokeWidth: 1.5 }} />;
 }
 
+/** 날아가는 수 밑에 까는 판: 지나가는 칸의 수와 글자가 섞여 보이지 않게(날기 시작과 끝에는 없다) */
+function FlyChip({ at, text, p }: { at: Pt; text: string; p: number }) {
+  const o = clamp01(2.5 * Math.sin(Math.PI * clamp01(p)));
+  if (o <= 0.001) return null;
+  const w = labelWidth(text, TOKEN_SIZE) + 14;
+  return <rect x={at[0] - w / 2} y={at[1] - 16} width={w} height={32} rx={8} opacity={o} style={{ fill: C.paper, stroke: alpha(C.gold, 0.6), strokeWidth: 1.5 }} />;
+}
+
 /** 금색 테두리(지금 짝짓는 행·열·칸) */
 function Ring({ x0, y0, x1, y1, o, w = 3 }: { x0: number; y0: number; x1: number; y1: number; o: number; w?: number }) {
   if (o <= 0.001) return null;
@@ -275,15 +283,21 @@ export default function H1MatrixRowColumn({ t }: AnimProps) {
               const [x, yy] = src ? lerpPoint(src, [TOKEN_X[k], y], p) : [TOKEN_X[k], y];
               const op = k % 2 === 1;
               return (
-                <Label key={k} x={x} y={yy} size={TOKEN_SIZE} weight={op ? "medium" : "bold"} color={TOKEN_COLOR[k]} opacity={src ? 1 : p}>
-                  {s}
-                </Label>
+                <g key={k}>
+                  {src && <FlyChip at={[x, yy]} text={s} p={p} />}
+                  <Label x={x} y={yy} size={TOKEN_SIZE} weight={op ? "medium" : "bold"} color={TOKEN_COLOR[k]} opacity={src ? 1 : p}>
+                    {s}
+                  </Label>
+                </g>
               );
             })}
             {r.fr > 0.001 && (
-              <Label x={lerp(TOKEN_X[8], RES_X, r.fr)} y={lerp(y, rowY(i), r.fr)} size={24} weight="bold" color={C.brand}>
-                {BILL[i]}
-              </Label>
+              <g>
+                <FlyChip at={[lerp(TOKEN_X[8], RES_X, r.fr), lerp(y, rowY(i), r.fr)]} text={String(BILL[i])} p={r.fr} />
+                <Label x={lerp(TOKEN_X[8], RES_X, r.fr)} y={lerp(y, rowY(i), r.fr)} size={24} weight="bold" color={C.brand}>
+                  {BILL[i]}
+                </Label>
+              </g>
             )}
           </g>
         );

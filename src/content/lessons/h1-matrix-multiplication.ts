@@ -57,7 +57,7 @@ const lesson: Lesson = {
         ],
         lines: [
           { who: "minseo", text: "지민이 몫부터 차근차근 구해 보자. 어떤 수들이 필요하지?" },
-          { who: "pago", text: "지민이가 낼 돈은 두\u00a0표의 어느\u00a0줄과 어느\u00a0줄을 짝지어 구할까요?" },
+          { who: "pago", text: "지민이가 낼\u00a0돈은 어느\u00a0줄과 어느\u00a0줄을 짝지어 구할까요?" },
         ],
       },
     ],

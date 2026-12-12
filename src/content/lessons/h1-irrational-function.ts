@@ -439,7 +439,7 @@ const lesson: Lesson = {
         { who: "doyun", mood: "proud", pose: "stand" },
       ],
       lines: [
-        { who: "harin", text: "4\u00a0m² 텃밭 네 개를 붙이면 16\u00a0m²라서 그렇구나." },
+        { who: "harin", text: "4\u00a0m² 텃밭 네\u00a0개를 붙이면 한\u00a0변이 2\u00a0m씩 두\u00a0번이구나." },
         { who: "doyun", text: "넓이를 늘려도 한\u00a0변은 천천히 길어지는 게 $y = \\sqrt{x}$구나." },
       ],
     },
