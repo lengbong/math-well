@@ -18,9 +18,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "사물함 나눠 주기",
-    md: `새 학기에 친구 세 명(가, 나, 다)에게 사물함을 나눠 줘요. 한 친구에게 두 개를 주거나, 한 친구만 빼먹으면 곤란하겠죠?
-
-아래 그림에서 **친구(초록 칸)를 누른 다음 사물함 번호(주황 칸)를 누르면** 화살표가 이어져요. 같은 사물함을 또 누르면 지워져요. 어떻게 이어야 "제대로 나눠 준 것"일까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "새 학기 첫날",
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun" }],
+        prop: { item: "box", count: 4, label: "사물함 1~4번" },
+        lines: [
+          { who: "minseo", text: "가, 나, 다 세 친구에게 사물함 1~4번을 나눠 주자." },
+          { who: "doyun", text: "'가'는 짐이 많으니 두 칸 주면 남는 칸도 없겠다!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "box", count: 4, label: "4번이 남으면?" },
+        lines: [
+          { who: "junho", text: "맞아, 4번이 남으면 잘못 나눈 거잖아!" },
+          { who: "harin", text: "남는 사물함이 있으면 정말 안 되는 거야? 왜?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "한 친구가 두 칸 받는 건 괜찮을까?" },
+          { who: "pago", text: "제대로 나눠 주려면 무엇을 꼭 지켜야 할까요?" },
+        ],
+      },
+    ],
+    md: `**친구(초록 칸)를 누른 다음 사물함 번호(주황 칸)를 누르면** 화살표가 이어지고, 같은 사물함을 또 누르면 지워져요. 두 칸 받은 친구도, 남는 사물함도 직접 만들어 보세요.`,
     widget: {
       widget: "FuncArrowMapper",
       params: { columns: [{ name: "친구", items: ["가", "나", "다"] }, { name: "사물함", items: [1, 2, 3, 4] }], checks: [] },
@@ -110,6 +137,11 @@ const lesson: Lesson = {
           caption: "곡선을 바꿔 가며 초록 손잡이를 좌우로 끌어 보세요. 세로선이 곡선과 두 번 만나는 곡선은 무엇인가요?",
         },
         {
+          type: "anim",
+          anim: "H1FunctionArrowsToGraph",
+          caption: "화살 하나가 그래프의 점 하나가 되는 것을 보고, 세로선이 점을 몇 개 만나는지 세어 보세요.",
+        },
+        {
           type: "text",
           md: "정의역이 수 전체처럼 넓으면 화살표를 다 그릴 수 없어요. 그래서 점 $(x, f(x))$를 모두 찍은 **그래프**로 봐요.\n\n세로선 $x = a$가 그래프와 만나는 점은 \"$x$가 $a$일 때의 $y$ 값\"이에요. 두 번 만나면 $a$에서 화살이 두 개 나가는 것과 같아요.",
         },
@@ -121,6 +153,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "vertical-line.3",
           question: {
             kind: "choice",
             prompt: "다음 중 $y$가 $x$의 함수인 그래프가 **아닌** 것은 무엇일까요?",
@@ -470,6 +503,29 @@ const lesson: Lesson = {
       },
     },
   ],
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "happy" }],
+      prop: { item: "box", count: 4, label: "4번은 비어도 돼요" },
+      lines: [
+        { who: "junho", text: "남는 4번은 괜찮았네! 친구마다 딱 한 칸씩이면 돼." },
+        { who: "pago", text: "맞아요. 친구에게서 나가는 화살만 세면 돼요." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "thinking" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "doyun", text: "'가'에게 두 칸 주면 화살이 두 개라 함수가 아니구나." },
+        { who: "minseo", text: "사물함이 3개고 친구마다 다른\u00a0칸을 주면 일대일대응이야." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1FunctionArrowsToGraph", t: 10.9 },
+    line: "$X$의 원소마다 화살이 딱 하나씩 나가면 함수, 짝이 남김없이 딱 맞으면 일대일대응이에요.",
+  },
 };
 
 export default lesson;

@@ -22,9 +22,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "속도 기록만 남은 자동차",
-    md: `자동차 블랙박스에 **속도 기록**만 남아 있어요. 처음 2초 동안은 속도가 점점 줄어들다가 멈추고, 그다음에는 **뒤로** 움직여요.
-
-속도 그래프(위)와 실제로 움직이는 점 P(아래)를 함께 봐요. 시각 $t$를 움직여 보세요. 4초 뒤 P는 어디에 있을까요? 그동안 바퀴는 모두 몇 m를 굴렀을까요?`,
+    comic: [
+      {
+        scene: "street",
+        narration: "블랙박스 속 속도 기록",
+        actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "minseo", mood: "neutral", pose: "think" }],
+        prop: { item: "car" },
+        lines: [
+          { who: "doyun", text: "삼촌 차 블랙박스에 위치는 없고 속도 기록만 남았대." },
+          { who: "minseo", text: "초속 $4\\text{ m}$로 시작해서 2초에 멈추고, 그다음엔 뒤로 갔어." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { anim: "H2IntAppTripSlices", t: 0 },
+        lines: [
+          { who: "junho", text: "그래프 넓이가 위로 $4$, 아래로 $4$니까 더하면 $0$. 바퀴는 하나도 안 굴렀네!" },
+          { who: "harin", text: "앞으로 갔다가 뒤로 온 건 분명한데, 왜 $0$이야?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "4초 뒤 차는 어디에 있고, 그동안 바퀴는 모두 몇 m를 굴렀을까요?" }],
+      },
+    ],
+    md: "시각 $t$를 움직여 보세요. 위는 속도 그래프, 아래는 실제로 움직이는 점 P예요.",
     widget: {
       widget: "H2IntegralVelocityTrip",
       params: { v: [4, -2], T: 5, t: 0, track: [-3, 6], vView: [-6, 5] },
@@ -162,12 +186,18 @@ const lesson: Lesson = {
           md: "4초 동안 앞으로 4 m(파란 삼각형), 뒤로 4 m(빨간 삼각형)를 가서 제자리로 왔어요. **위치의 변화량**은 빨강을 음수로 세어 $4 - 4 = 0$이지만, 바퀴가 실제로 구른 **움직인 거리**는 둘 다 양수로 세어 $4 + 4 = 8$ m예요.",
         },
         {
+          type: "anim",
+          anim: "H2IntAppTripSlices",
+          caption: "0.5초 조각이 막대로 바뀌어 수직선에 이어져요. 파란 막대와 빨간 막대는 각각 어느 쪽으로 이어지나요?",
+        },
+        {
           type: "callout",
           tone: "idea",
           md: "$t = a$에서 $t = b$까지\n\n- 위치의 변화량: $\\int_a^b v(t)\\,dt$ (뒤로 간 것은 뺌)\n- 움직인 거리: $\\int_a^b |v(t)|\\,dt$ (모두 더함)\n\n움직인 거리는 $v(t)$의 부호가 바뀌는 곳(멈추는 순간)에서 나눠 계산해요. 넓이를 구할 때 $x$축과 만나는 곳에서 나눈 것과 똑같아요.",
         },
         {
           type: "check",
+          key: "back-and-forth.4",
           question: {
             kind: "puzzle",
             prompt: "시각 $t$를 옮겨, 점 P가 **출발점으로 다시 돌아온 순간**($t > 0$)을 찾아보세요.",
@@ -382,6 +412,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "차는 제자리로 왔는데, 바퀴는 앞으로 $4\\text{ m}$, 뒤로 $4\\text{ m}$를 굴렀구나!" },
+        { who: "minseo", text: "위치의 변화량은 $4 - 4 = 0$, 움직인 거리는 $4 + 4 = 8\\text{ m}$야." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "거리를 잴 때는 뒤로 간 넓이도 뒤집어서 더하는 거구나." },
+        { who: "pago", text: "$v$를 적분하면 위치의 변화량, $|v|$를 적분하면 움직인 거리예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2IntAppTripSlices" },
+    tex: "\\begin{gathered} \\text{넓이} = \\int_a^b |f(x) - g(x)|\\,dx \\\\ x(b) - x(a) = \\int_a^b v(t)\\,dt \\\\ \\text{움직인 거리} = \\int_a^b |v(t)|\\,dt \\end{gathered}",
+    line: "넓이와 움직인 거리는 절댓값을 적분해요. 속도를 그대로 적분하면 위치의 변화량이에요.",
+  },
 };
 
 export default lesson;

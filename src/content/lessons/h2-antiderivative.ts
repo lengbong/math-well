@@ -17,9 +17,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "기울기 표지판만 남은 산길",
-    md: `산길 지도가 있는데 높이는 하나도 적혀 있지 않아요. 대신 곳곳에 **'여기서는 이만큼 기울어요'** 하는 작은 표지판(파란 짧은 선)만 서 있어요. 왼쪽은 내리막, 가운데는 평평하고, 오른쪽으로 갈수록 오르막이 점점 가팔라지는 길이에요.
-
-보라 곡선은 표지판을 그대로 따라 걸은 길이에요. 주황 출발점을 위아래로 끌어 보세요. 출발 높이를 바꿔도 표지판을 따라가는 길을 만들 수 있을까요? 그런 길은 몇 개나 있을까요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "등산 동아리 답사",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "map" },
+        lines: [
+          { who: "doyun", text: "산길 지도를 받았는데 높이가 하나도 안 적혀 있어." },
+          { who: "minseo", text: "대신 '여기선 이만큼 기울어요' 표지판만 잔뜩 있네." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "표지판만 따라 걸으면 길은 딱 하나로 정해지지!" },
+          { who: "harin", text: "왜 하나뿐이야? 어디서 출발하는지는 안 적혀 있는데." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "출발 높이를 바꿔도 표지판을 따라 걸을 수 있을까요? 그런 길은 몇 개일까요?" }],
+      },
+    ],
+    md: "아래 파란 짧은 선이 표지판이고, 보라 곡선은 표지판을 따라 걸은 길이에요. 주황 출발점을 위아래로 끌어 보세요.",
     widget: {
       widget: "H2IntegralSlopeTrail",
       params: { f: [0, 1], C: -1, cRange: [-3, 3, 0.5], view: [-3, 3, -3, 5] },
@@ -79,6 +102,11 @@ const lesson: Lesson = {
           caption: "보라 곡선을 어디로 옮겨도 표지판을 따라가나요? 같은 세로줄의 표지판은 어떻게 생겼나요?",
         },
         {
+          type: "anim",
+          anim: "H2AntiderivParallelTrails",
+          caption: "높이가 다른 두 점에서 같은 표지판을 따라 걸어요. 두 길과 한 세로줄의 표지판을 견주어 보세요.",
+        },
+        {
           type: "text",
           md: "같은 세로줄(같은 $x$)의 표지판은 높이와 상관없이 **모두 평행**해요. 기울기는 $x$에만 달려 있으니까요. 그래서 길을 통째로 위아래로 옮겨도 표지판을 그대로 따라가요.\n\n식으로는 $x^2 + 1$, $x^2 - 3$처럼 상수를 더한 것이에요. 상수를 미분하면 0이라서 $(x^2 + C)' = 2x$예요.",
         },
@@ -95,6 +123,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "plus-c.6",
           question: {
             kind: "choice",
             prompt: "다음 중 $2x$의 부정적분이 **아닌** 것은 무엇일까요?",
@@ -413,6 +442,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "map" },
+      lines: [
+        { who: "junho", text: "출발 높이만 바꾸면 길이 끝도 없이 많네! 모양은 다 똑같고." },
+        { who: "minseo", text: "같은 세로줄의 표지판이 다 평행해서, 길을 위아래로 옮겨도 따라가." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "그래서 부정적분 끝에 $+ C$를 붙이는구나." },
+        { who: "pago", text: "지나는 점 하나만 알면 그중 한 길이 정해져요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2AntiderivParallelTrails" },
+    tex: "\\begin{gathered} \\int x^n\\,dx = \\dfrac{1}{n+1}x^{n+1} + C \\\\ (n = 0, 1, 2, \\cdots) \\end{gathered}",
+    line: "미분하면 $f(x)$가 되는 함수가 부정적분이에요. 위아래로 옮겨도 미분은 같아서 $+ C$를 붙여요.",
+  },
 };
 
 export default lesson;

@@ -17,9 +17,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "밭을 옮겨 심으면",
-    md: `왼쪽 밭은 $y = \\sin x\\cos x$ 아래 넓이예요. 처음 보는 모양이라 바로 계산하기 어려워요.
-
-그런데 왼쪽 막대를 하나씩 오른쪽 밭으로 **옮겨 심으면** 오른쪽은 그냥 삼각형이에요! 막대 수를 늘려 보세요. 왼쪽 막대 넓이의 합은 오른쪽 삼각형의 넓이 $\\frac{1}{2}$에 다가갈까요?`,
+    comic: [
+      {
+        scene: "park",
+        narration: "모양이 낯선 밭",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$y = \\sin x\\cos x$" },
+        lines: [
+          { who: "doyun", text: "할머니 밭 테두리를 식으로 쓰면 이렇대." },
+          { who: "minseo", text: "$x = 0$부터 $\\frac{\\pi}{2}$까지인데, 이런 넓이는 공식표에 없어." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "$t = \\sin x$로 놓으면 $\\int_0^{\\frac{\\pi}{2}} t\\,dt$니까 $\\frac{\\pi^2}{8}$이지!" },
+          { who: "harin", text: "밭을 옮겼는데 끝은 그대로 $\\frac{\\pi}{2}$야? 왜?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "막대를 하나씩 오른쪽 밭으로 옮겨 심으면, 넓이는 얼마가 될까요?" }],
+      },
+    ],
+    md: "왼쪽 밭의 막대를 오른쪽 $t$ 밭으로 옮겨 심은 그림이에요. 막대 수를 늘려 보세요.",
     widget: { widget: "H3IntegSubstStrips", params: { preset: "sin", n: 4 } },
   },
 
@@ -183,6 +206,11 @@ const lesson: Lesson = {
           caption: "t = sin x예요. 왼쪽 밭의 양 끝 0과 π/2는 오른쪽 밭에서 어디가 되나요?",
         },
         {
+          type: "anim",
+          anim: "H3SubstStripMove",
+          caption: "막대 하나를 $t = \\sin x$의 밭으로 옮겨 심어 보세요. 폭과 높이는 어떻게 바뀌고, 넓이는 어떻게 되나요?",
+        },
+        {
           type: "text",
           md: "밭을 옮기면 밭의 **양 끝도 옮겨져요**. $x = 0$은 $t = \\sin 0 = 0$으로, $x = \\frac{\\pi}{2}$는 $t = \\sin\\frac{\\pi}{2} = 1$로 가요.\n\n그래서 왼쪽 넓이는 오른쪽 삼각형의 넓이와 같아요.",
         },
@@ -200,6 +228,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "definite.6",
           question: {
             kind: "numeric",
             prompt: "$\\int_{0}^{1} 2x(x^{2}+1)^{3}\\,dx$의 값은 얼마일까요?",
@@ -387,6 +416,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "끝값을 그대로 두면 엉뚱한 밭을 잰 거였구나." },
+        { who: "minseo", text: "$\\frac{\\pi}{2}$는 $t = 1$로 가니까 $\\int_0^1 t\\,dt = \\frac{1}{2}$이야." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "폭이 $\\cos x$배로 줄어도 높이에 $\\cos x$가 있어서 넓이가 같구나." },
+        { who: "pago", text: "옮겨 심을 때는 $dt = g'(x)\\,dx$와 끝값을 함께 옮겨요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3SubstStripMove" },
+    tex: "\\begin{gathered} \\int_a^b f(g(x))\\,g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(t)\\,dt \\\\ (t = g(x),\\ dt = g'(x)\\,dx) \\end{gathered}",
+    line: "$t = g(x)$로 옮기면 폭이 $g'(x)$배가 되고, 높이의 $g'(x)$가 그만큼 갚아 넓이가 같아요.",
+  },
 };
 
 export default lesson;
