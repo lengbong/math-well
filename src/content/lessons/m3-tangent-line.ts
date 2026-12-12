@@ -12,9 +12,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "바퀴는 도로에 어떻게 닿을까?",
-    md: `자전거 바퀴는 둥글고 도로는 곧아요. 바퀴가 도로에 닿는 곳은 딱 **한 점**이에요. 바퀴살 하나가 그 점을 향해 있을 때, 그 바퀴살은 도로와 어떤 각을 이룰까요?
-
-아래 원 위의 점 T를 지나는 직선이 있어요. 손잡이를 끌어 직선을 돌려 보세요. 직선이 원과 **T 한 점에서만** 만나는 순간, 직선과 반지름 OT가 이루는 각은 몇 도인가요?`,
+    comic: [
+      {
+        scene: "street",
+        narration: "자전거를 타고 가다 잠깐 멈춘 길",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "바퀴는 둥글고 도로는 곧아서, 닿는 곳은 딱 한 점이야." },
+          { who: "minseo", text: "그 점을 향한 바퀴살은 도로와 어떤 각을 이룰까?" },
+        ],
+        prop: { item: "bicycle" },
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "바퀴살은 비스듬히 닿으니까 60°쯤이겠지!" },
+          { who: "harin", text: "왜 하필 60°야? 바퀴가 구르면 그 각도 바뀌어?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "junho", text: "음… 바퀴 크기마다 다를지도?" },
+          { who: "pago", text: "도로에 닿는 점을 향한 바퀴살은 도로와 몇 도를 이룰까요?" },
+        ],
+      },
+    ],
+    md: "원 위의 점 T를 지나는 직선의 손잡이를 끌어 돌려 보세요. 직선이 원과 **T 한 점에서만** 만나는 순간, 직선과 반지름 OT가 이루는 각은 몇 도인가요?",
     widget: { widget: "CircleTangentTouch", params: { mode: "pivot" } },
   },
 
@@ -84,14 +110,20 @@ const lesson: Lesson = {
           },
         },
         {
+          type: "anim",
+          anim: "M3TangentSqueeze",
+          caption: "직선을 돌려 S를 T에 가깝게 할 때, 중심에서 현에 내린 수선이 어떻게 되는지 봐요.",
+        },
+        {
           type: "check",
+          key: "perpendicular.2",
           question: {
             kind: "numeric",
-            prompt: "점 P에서 원 O에 그은 접선의 접점이 T예요. $\\angle TOP = 58°$일 때 $\\angle OPT$는 몇 도일까요?",
+            prompt: "점 P에서 원 O에 그은 접선의 접점이 T예요. $\\angle TOP = 58^\\circ$일 때 $\\angle OPT$는 몇 도일까요?",
             answer: 32,
             unit: "°",
             hints: ["접선 PT와 반지름 OT가 이루는 각 $\\angle OTP$는 몇 도인가요?", "$\\triangle OTP$의 세 내각의 합을 이용해요."],
-            explain: "접선은 접점을 지나는 반지름에 수직이라 $\\angle OTP = 90°$예요. $\\angle OPT = 180° - 90° - 58° = 32°$예요.",
+            explain: "접선은 접점을 지나는 반지름에 수직이라 $\\angle OTP = 90^\\circ$예요. $\\angle OPT = 180^\\circ - 90^\\circ - 58^\\circ = 32^\\circ$예요.",
           },
         },
         {
@@ -129,8 +161,13 @@ const lesson: Lesson = {
             answer: 4,
             unit: "cm",
             hints: ["반지름 OA를 그으면 $\\angle OAP$는 몇 도인가요?", "직각삼각형 OAP에서 빗변은 OP예요. 피타고라스 정리를 써 보세요."],
-            explain: "$\\angle OAP = 90°$이므로 $\\overline{PA}^2 = 5^2 - 3^2 = 16$, $\\overline{PA} = 4\\text{ cm}$예요. 위젯에서 P를 (4, 3)이나 (5, 0)에 놓으면 확인할 수 있어요.",
+            explain: "$\\angle OAP = 90^\\circ$이므로 $\\overline{PA}^2 = 5^2 - 3^2 = 16$, $\\overline{PA} = 4\\text{ cm}$예요. 위젯에서 P를 (4, 3)이나 (5, 0)에 놓으면 확인할 수 있어요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M3TangentKiteFold",
+          caption: "반지름 OA, OB와 선분 OP를 그은 뒤, OP를 따라 접어 PA와 PB를 겹쳐 봐요.",
         },
         {
           type: "callout",
@@ -149,7 +186,7 @@ const lesson: Lesson = {
         },
         {
           type: "math",
-          tex: "\\begin{gathered} \\angle PAO = \\angle PBO = 90° \\\\ \\overline{OA} = \\overline{OB}\\ (\\text{반지름}) \\\\ \\overline{OP}\\text{는 공통} \\end{gathered}",
+          tex: "\\begin{gathered} \\angle PAO = \\angle PBO = 90^\\circ \\\\ \\overline{OA} = \\overline{OB}\\ (\\text{반지름}) \\\\ \\overline{OP}\\text{는 공통} \\end{gathered}",
         },
         {
           type: "text",
@@ -165,17 +202,17 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "점 P에서 원 O에 그은 두 접선의 접점이 A, B예요. $\\angle APB = 70°$일 때 $\\angle AOB$는 몇 도일까요?",
+            prompt: "점 P에서 원 O에 그은 두 접선의 접점이 A, B예요. $\\angle APB = 70^\\circ$일 때 $\\angle AOB$는 몇 도일까요?",
             answer: 110,
             unit: "°",
             hints: ["사각형 PAOB에서 $\\angle PAO$와 $\\angle PBO$는 몇 도인가요?", "사각형의 네 내각의 합은 360°예요."],
-            explain: "사각형 PAOB에서 $\\angle PAO = \\angle PBO = 90°$이므로 $\\angle AOB = 360° - 90° - 90° - 70° = 110°$예요.",
+            explain: "사각형 PAOB에서 $\\angle PAO = \\angle PBO = 90^\\circ$이므로 $\\angle AOB = 360^\\circ - 90^\\circ - 90^\\circ - 70^\\circ = 110^\\circ$예요.",
           },
         },
         {
           type: "callout",
           tone: "idea",
-          md: "두 접선과 두 반지름이 만드는 사각형 PAOB에서 $\\angle APB + \\angle AOB = 180°$예요.",
+          md: "두 접선과 두 반지름이 만드는 사각형 PAOB에서 $\\angle APB + \\angle AOB = 180^\\circ$예요.",
         },
       ],
     },
@@ -247,7 +284,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "$\\triangle OHT$와 $\\triangle OHT'$에서 $\\overline{HT} = \\overline{HT'}$, $\\angle OHT = \\angle OHT' = 90°$, $\\overline{OH}$는 공통이에요. SAS 합동이라 $\\overline{OT'} = \\overline{OT}$, 곧 T′도 중심에서 반지름만큼 떨어져 있어요.",
+              md: "$\\triangle OHT$와 $\\triangle OHT'$에서 $\\overline{HT} = \\overline{HT'}$, $\\angle OHT = \\angle OHT' = 90^\\circ$, $\\overline{OH}$는 공통이에요. SAS 합동이라 $\\overline{OT'} = \\overline{OT}$, 곧 T′도 중심에서 반지름만큼 떨어져 있어요.",
             },
           ],
           leadsTo: "m1-triangle-congruence",
@@ -271,7 +308,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "접점 A는 $\\angle OAP = 90°$인 점이어야 해요. 그림은 직선 OP를 기준으로 위아래가 똑같아서, 위쪽에 그런 점이 하나 있으면 아래쪽에도 똑같이 하나 있어요. 그래서 접선은 OP에 대해 대칭인 두 개예요. 원 위의 점에서는 접선이 하나, 원 안의 점에서는 하나도 없어요.",
+          md: "접점 A는 $\\angle OAP = 90^\\circ$인 점이어야 해요. 그림은 직선 OP를 기준으로 위아래가 똑같아서, 위쪽에 그런 점이 하나 있으면 아래쪽에도 똑같이 하나 있어요. 그래서 접선은 OP에 대해 대칭인 두 개예요. 원 위의 점에서는 접선이 하나, 원 안의 점에서는 하나도 없어요.",
         },
       ],
       children: [
@@ -294,7 +331,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "사각형 PAOB의 네 내각의 합은 360°예요. 그중 접점에서의 두 각 $\\angle PAO$, $\\angle PBO$가 각각 90°이니, 남은 두 각 $\\angle APB + \\angle AOB$는 $360° - 180° = 180°$예요.",
+          md: "사각형 PAOB의 네 내각의 합은 360°예요. 그중 접점에서의 두 각 $\\angle PAO$, $\\angle PBO$가 각각 90°이니, 남은 두 각 $\\angle APB + \\angle AOB$는 $360^\\circ - 180^\\circ = 180^\\circ$예요.",
         },
       ],
       children: [
@@ -347,7 +384,7 @@ const lesson: Lesson = {
         answer: 12,
         unit: "cm",
         hints: ["$\\angle OAP$의 크기부터 생각해 보세요."],
-        explain: "접선은 반지름에 수직이라 $\\angle OAP = 90°$예요. $\\overline{PA}^2 = 13^2 - 5^2 = 144$이므로 $\\overline{PA} = 12\\text{ cm}$예요.",
+        explain: "접선은 반지름에 수직이라 $\\angle OAP = 90^\\circ$예요. $\\overline{PA}^2 = 13^2 - 5^2 = 144$이므로 $\\overline{PA} = 12\\text{ cm}$예요.",
       },
     },
     {
@@ -356,11 +393,11 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "점 P에서 원 O에 그은 두 접선의 접점이 A, B예요. $\\angle APB = 48°$일 때 $\\angle AOB$는 몇 도일까요?",
+        prompt: "점 P에서 원 O에 그은 두 접선의 접점이 A, B예요. $\\angle APB = 48^\\circ$일 때 $\\angle AOB$는 몇 도일까요?",
         answer: 132,
         unit: "°",
         hints: ["사각형 PAOB에서 직각인 각은 어디인가요?"],
-        explain: "$\\angle PAO = \\angle PBO = 90°$이므로 $\\angle AOB = 360° - 180° - 48° = 132°$예요.",
+        explain: "$\\angle PAO = \\angle PBO = 90^\\circ$이므로 $\\angle AOB = 360^\\circ - 180^\\circ - 48^\\circ = 132^\\circ$예요.",
       },
     },
     {
@@ -421,6 +458,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "비스듬한 게 아니라 딱 90°였어! 바퀴 크기와도 상관없고." },
+        { who: "minseo", text: "접선은 접점을 지나는 반지름에 늘 수직이니까." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "그럼 바퀴가 굴러도 닿는 점의 바퀴살은 늘 도로에 수직이구나." },
+        { who: "pago", text: "맞아요. 접점에서 반지름과 접선은 언제나 직각이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3TangentSqueeze" },
+    tex: "\\begin{gathered} \\overline{OT} \\perp (\\text{접선}) \\\\ \\overline{PA} = \\overline{PB} \\end{gathered}",
+    line: "접선은 접점을 지나는 반지름에 수직이고, 원 밖의 한 점에서 그은 두 접선의 길이는 같아요.",
+  },
 };
 
 export default lesson;
