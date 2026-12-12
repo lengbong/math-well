@@ -19,9 +19,29 @@ const lesson: Lesson = {
 
   hook: {
     title: "회장, 부회장, 서기를 뽑아요",
-    md: `반장 선거에 지민, 서준, 하윤, 도윤, 수아 다섯 명이 나왔어요. 1등은 회장, 2등은 부회장, 3등은 서기가 돼요.
-
-누가 어느 자리에 앉느냐가 다르면 다른 결과예요. 결과는 모두 몇 가지일까요? 아래 칸에 사람을 차례로 앉혀 보며 짐작해 보세요. **칸 아래의 수**가 무엇을 뜻하는지 눈여겨보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "반장 선거 날",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "paper", label: "후보 5명 · 회장 · 부회장 · 서기" },
+        lines: [{ who: "minseo", text: "후보가 다섯 명이야. 1등은 회장, 2등은 부회장, 3등은 서기래." }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "proud", pose: "point" }],
+        lines: [
+          { who: "harin", text: "결과는 모두 몇 가지나 나올까?" },
+          { who: "junho", text: "5명에 자리가 3개니까 $5 \\times 3 = 15$가지지!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "회장이 정해지면, 부회장 후보는 몇 명 남을까요?" }],
+      },
+    ],
+    md: "아래 칸에 사람을 차례로 앉혀 보세요. **칸 아래의 수**가 칸마다 어떻게 달라지는지 눈여겨보세요.",
     widget: {
       widget: "PermutationSeatFiller",
       params: { items: FIVE, r: 3, nControl: false, rControl: false, seatNames: ["회장", "부회장", "서기"], collect: false },
@@ -47,6 +67,11 @@ const lesson: Lesson = {
             hints: ["첫째 칸에 지민을 앉히고 나머지를 바꿔 가며 다 찾은 다음, 첫째 칸을 서준으로 바꿔요.", "첫째 칸 한 사람마다 줄이 몇 개씩 나오나요?"],
             explain: "첫째 칸에 올 수 있는 사람이 3명, 그 각각에 대하여 둘째 칸은 남은 2명, 셋째 칸은 남은 1명이에요. 그래서 $3 \\times 2 \\times 1 = 6$가지예요. 첫째 칸을 기준으로 2줄씩 3묶음이 나와요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "H1PermSeatTree",
+          caption: "첫째 칸부터 차례로 채우며 갈래가 몇 개씩 뻗는지 지켜보세요.",
         },
         {
           type: "text",
@@ -409,6 +434,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "회장이 정해지면 부회장은 남은 4명, 서기는 3명 중에서였어!" },
+        { who: "minseo", text: "모두 $5 \\times 4 \\times 3 = 60$가지야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "칸을 하나 채울 때마다 고를 사람이 하나씩 줄어요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1PermSeatTree" },
+    tex: "\\begin{gathered} {}_{n}\\mathrm{P}_{r} = n(n-1)\\cdots(n-r+1) \\\\ = \\dfrac{n!}{(n-r)!} \\;\\; (0 \\le r \\le n) \\end{gathered}",
+    line: "칸을 하나 채울 때마다 고를 수 있는 것이 하나씩 줄어, 칸 수만큼 곱해요.",
+  },
 };
 
 export default lesson;
