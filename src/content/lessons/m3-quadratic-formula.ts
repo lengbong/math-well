@@ -18,9 +18,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "정사각형 하나와 막대 열 개",
-    md: `1200년쯤 전 바그다드의 수학자 알콰리즈미는 이런 문제를 냈어요. "정사각형 하나와 그 한 변의 10배를 더하면 39가 된다." 오늘날의 식으로 쓰면 $x^2 + 10x = 39$예요.
-
-$x^2 + 10x - 39$를 인수분해하지 않고도, 그는 **그림을 정사각형으로 완성해서** 답을 찾았어요. 아래에서 막대를 눌러 옮기고 빈 귀퉁이를 채워 보세요. 큰 정사각형이 만들어지나요?`,
+    comic: [
+      {
+        scene: "plain",
+        narration: "1200년쯤 전, 바그다드",
+        actors: [{ who: "scholar", name: "알콰리즈미", mood: "thinking", pose: "point" }],
+        lines: [{ who: "scholar", text: "정사각형 하나와 그 한\u00a0변의 10배를 더하면 39가 된다네. 한\u00a0변은 얼마일까?" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "proud", pose: "point" }],
+        lines: [
+          { who: "harin", text: "오늘날 식으로 쓰면 $x^2 + 10x = 39$래." },
+          { who: "junho", text: "3을 넣으면 $9 + 30 = 39$! 답은 3 하나네." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "넣어 봐서 맞힌 거잖아. 다른 수는 정말 안 될까?" },
+          { who: "pago", text: "정사각형을 완성해 보면, 답이 정말 3 하나뿐일까요?" },
+        ],
+      },
+    ],
+    md: "아래 그림은 $x^2 + 10x = 39$를 넓이로 나타낸 거예요. 막대를 눌러 옮기고 빈 귀퉁이를 채워 큰 정사각형을 만들어 보세요.",
     widget: { widget: "QuadraticSquareCompleter", params: { b: 10, c: 39 } },
   },
 
@@ -58,6 +80,11 @@ $x^2 + 10x - 39$를 인수분해하지 않고도, 그는 **그림을 정사각�
           type: "callout",
           tone: "warn",
           md: "$x^2 = 9$의 해를 $x = 3$ 하나만 쓰면 틀려요. $-3$도 제곱하면 9예요. 제곱근은 양수와 음수 두 개이니 꼭 $\\pm$를 붙여요.",
+        },
+        {
+          type: "anim",
+          anim: "M3RootSquaresOnLine",
+          caption: "정사각형의 넓이가 9, 4, 0일 때 해는 각각 몇 개인가요? 넓이가 −4인 정사각형도 있을까요?",
         },
         {
           type: "callout",
@@ -478,6 +505,31 @@ $x^2 + 10x - 39$를 인수분해하지 않고도, 그는 **그림을 정사각�
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "$(x + 5)^2 = 64$" },
+      lines: [
+        { who: "harin", text: "귀퉁이 25를 양변에 더하니 $(x + 5)^2 = 64$야." },
+        { who: "junho", text: "$x + 5$가 $-8$이어도 되잖아! $x = -13$도 답이야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "제곱해서 64인 수가 두\u00a0개라 답도 두\u00a0개구나." },
+        { who: "pago", text: "맞아요. 이 과정을 문자로 하면 근의 공식이 돼요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3RootSquaresOnLine" },
+    tex: "\\begin{gathered} ax^2 + bx + c = 0\\text{의 해} \\\\ x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\end{gathered}",
+    line: "정사각형을 완성해 제곱근으로 푸는 과정을 문자로 하면 근의 공식이에요. 근호 안이 음수면 해가 없어요.",
+  },
 };
 
 export default lesson;
