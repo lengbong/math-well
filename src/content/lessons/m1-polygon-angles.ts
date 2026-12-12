@@ -28,14 +28,14 @@ const lesson: Lesson = {
         scene: "classroom",
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "정오각형의 한 내각이 $108°$니까 $108°$씩 돌면 되지!" },
+          { who: "junho", text: "정오각형의 한 내각이 $108^\\circ$니까 $108^\\circ$씩 돌면 되지!" },
           { who: "harin", text: "거북이가 트는 각이 왜 내각이랑 같아?" },
         ],
       },
       {
         scene: "classroom",
         actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "$108°$씩 다섯\u00a0번 돌면 모두 몇\u00a0도를 돌까요? 그때 거북이는 처음 방향을 보고 있을까요?" }],
+        lines: [{ who: "pago", text: "$108^\\circ$씩 다섯\u00a0번 돌면 모두 몇\u00a0도를 돌까요? 그때 거북이는 처음 방향을 보고 있을까요?" }],
       },
     ],
     md: "아래에서 ▶를 눌러 거북이가 꼭짓점마다 실제로 몇 도씩 도는지 보세요. 꼭짓점을 끌어 모양을 바꿔도, 돈 각을 모두 모으면 얼마인가요?",
@@ -203,7 +203,7 @@ const lesson: Lesson = {
         {
           type: "anim",
           anim: "M1TurtleTurns",
-          caption: "도입의 거북이가 $108°$씩 돌 때와 $72°$씩 돌 때를 견줘 보세요. 꼭짓점마다 돈 각을 모두 모으면 몇 도인가요?",
+          caption: "도입의 거북이가 $108^\\circ$씩 돌 때와 $72^\\circ$씩 돌 때를 견줘 보세요. 꼭짓점마다 돈 각을 모두 모으면 몇 도인가요?",
         },
         {
           type: "callout",
@@ -491,8 +491,8 @@ const lesson: Lesson = {
       scene: "classroom",
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "거북이가 트는 각은 내각이 아니라 외각이었네! $72°$씩 다섯\u00a0번이면 딱 한\u00a0바퀴야." },
-        { who: "minseo", text: "$108°$씩 돌면 모두 $540°$라서 제자리로 못 돌아와." },
+        { who: "junho", text: "거북이가 트는 각은 내각이 아니라 외각이었네! $72^\\circ$씩 다섯\u00a0번이면 딱 한\u00a0바퀴야." },
+        { who: "minseo", text: "$108^\\circ$씩 돌면 모두 $540^\\circ$라서 제자리로 못 돌아와." },
       ],
     },
     {
@@ -500,7 +500,7 @@ const lesson: Lesson = {
       actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "proud" }],
       lines: [
         { who: "harin", text: "꼭짓점이 몇\u00a0개든 튼 각을 다 모으면 한\u00a0바퀴겠네?" },
-        { who: "pago", text: "맞아요. 다각형의 외각의 합은 언제나 $360°$예요." },
+        { who: "pago", text: "맞아요. 다각형의 외각의 합은 언제나 $360^\\circ$예요." },
       ],
     },
   ],

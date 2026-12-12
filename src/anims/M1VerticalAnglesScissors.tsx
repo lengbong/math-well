@@ -19,9 +19,9 @@ export const meta: AnimMeta = {
   duration: T.end,
   chapters: [
     { at: T.start, caption: "두 직선이 가위 날처럼 만나 각이 네 개 생겼어요. 마주 보는 $\\angle a$와 $\\angle c$를 견줘 봐요." },
-    { at: T.ab, caption: "$\\angle a$와 $\\angle b$를 합치면 직선 하나가 돼요. 평각, $180°$예요." },
-    { at: T.bc, caption: "$\\angle b$와 $\\angle c$를 합쳐도 다른 직선 하나, 평각 $180°$예요." },
-    { at: T.same, caption: "둘 다 $180°$에서 같은 $\\angle b$를 뺀 나머지예요. 그래서 $\\angle a = \\angle c$예요." },
+    { at: T.ab, caption: "$\\angle a$와 $\\angle b$를 합치면 직선 하나가 돼요. 평각, $180^\\circ$예요." },
+    { at: T.bc, caption: "$\\angle b$와 $\\angle c$를 합쳐도 다른 직선 하나, 평각 $180^\\circ$예요." },
+    { at: T.same, caption: "둘 다 $180^\\circ$에서 같은 $\\angle b$를 뺀 나머지예요. 그래서 $\\angle a = \\angle c$예요." },
     { at: T.open, caption: "가위를 더 벌려도 $\\angle a$와 $\\angle c$는 똑같이 커져요. 맞꼭지각은 언제나 같아요." },
   ],
   still: T.end,

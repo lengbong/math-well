@@ -490,7 +490,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "M1PizzaSliceCopies" },
     tex: "\\begin{gathered} l = 2\\pi r \\times \\frac{x}{360} \\\\ S = \\pi r^2 \\times \\frac{x}{360} = \\frac{1}{2} r l \\end{gathered}",
-    line: "중심각이 $x°$인 부채꼴은 원의 $\\frac{x}{360}$이라 호의 길이와 넓이도 원의 $\\frac{x}{360}$이에요.",
+    line: "중심각이 $x^\\circ$인 부채꼴은 원의 $\\frac{x}{360}$이라 호의 길이와 넓이도 원의 $\\frac{x}{360}$이에요.",
   },
 };
 

@@ -529,7 +529,7 @@ const lesson: Lesson = {
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$\\angle a = \\angle c$" },
       lines: [
-        { who: "junho", text: "두 각 다 $180°$에서 같은\u00a0각을\u00a0뺀\u00a0거라서 똑같이 커지는구나!" },
+        { who: "junho", text: "두 각 다 $180^\\circ$에서 같은\u00a0각을\u00a0뺀\u00a0거라서 똑같이 커지는구나!" },
         { who: "minseo", text: "날이 길면 끝\u00a0사이만 멀어지지, 각은 똑같아." },
       ],
     },

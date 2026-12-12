@@ -465,7 +465,7 @@ P를 지나는 직선을 하나 그어 l과 만나게 하면, 그 교점에 각�
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
       prop: { anim: "M1CompassEquilateral" },
       lines: [
         { who: "junho", text: "벌림 그대로 원을 두\u00a0개 그리니까 C까지 거리가 둘\u00a0다 AB야!" },
