@@ -22,11 +22,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "평균이 7권이라고요?",
-    md: `서윤이네 모둠 6명이 한 달 동안 읽은 책을 세어 봤어요. 2권, 3권, 3권, 4권, 5권… 그리고 만화책 시리즈를 몰아 읽은 친구가 **25권**이었어요.
-
-모둠 기록장에는 "우리 모둠은 평균 **7권**을 읽었어요!"라고 적혔어요. 계산은 맞아요. 그런데 6명 중 **7권 넘게 읽은 친구는 한 명뿐**이에요.
-
-아래 점 하나가 친구 한 명이에요. 25권인 점을 끌어 보세요. 주황 평균 표시(▲)는 어떻게 움직일까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "모둠 독서 기록장",
+        actors: [{ who: "minseo" }, { who: "doyun", mood: "worried" }],
+        lines: [
+          { who: "minseo", text: "우리 모둠 6명이 한\u00a0달에 평균 7권을 읽었대." },
+          { who: "doyun", text: "다들 7권이나? 난 3권밖에 못 읽었는데…" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "평균이 7권이면 보통 다들 7권쯤 읽은 거지!" },
+          { who: "minseo", text: "그런데 7권 넘게 읽은 친구는 25권 읽은 한 명뿐이야." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "7권이 정말 우리 모둠의 '보통'일까?" },
+          { who: "pago", text: "25권 한 명이 평균을 얼마나 끌어올렸을까요?" },
+        ],
+      },
+    ],
+    md: "아래 점 하나가 친구 한 명이에요. 25권인 점을 끌어 보세요. 주황 평균 표시(▲)는 어떻게 움직일까요?",
     widget: { widget: "MeanMedianModeDots", params: { ...BOOK, show: ["mean"] } },
   },
 
@@ -205,6 +228,7 @@ const lesson: Lesson = {
               "점을 **4권**에 두면 총합이 21이라 평균이 $21 \\div 6 = 3.5$이고, 크기순 2, 3, 3, 4, 4, 5의 중앙값도 3.5예요. 사실 **1권**에 둬도 돼요. 그때는 평균이 $18 \\div 6 = 3$이고, 1, 2, 3, 3, 4, 5의 중앙값도 3이에요.",
           },
         },
+        { type: "anim", anim: "M1BooksLevelMedian" },
         {
           type: "callout",
           tone: "idea",
@@ -482,6 +506,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "25권 한 명이 평균을 7권까지 끌어올린 거였구나!" },
+        { who: "doyun", text: "줄 세우면 한가운데가 3권과 4권 사이니까, 3권인 나도 보통쯤이네." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "우리 모둠의 '보통'은 중앙값 3.5권이 더 잘 보여 주네." },
+        { who: "pago", text: "극단값이 있으면 중앙값도 함께 보세요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1BooksLevelMedian", t: 15.3 },
+    tex: "(\\text{평균}) = \\frac{(\\text{변량의 총합})}{(\\text{변량의 개수})}",
+    line: "평균은 평평하게 고른 높이, 중앙값은 줄의 한가운데예요. 극단값이 있으면 중앙값을 봐요.",
+  },
 };
 
 export default lesson;

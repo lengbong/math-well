@@ -15,9 +15,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "어느 자리에서 무대가 더 넓게 보일까?",
-    md: `원 모양으로 둘러앉은 객석이 있어요. 무대의 양 끝 A, B도 그 원 위에 있어요. 자리마다 무대를 바라보는 각 $\\angle APB$가 다르다면, 어떤 자리는 무대가 넓게 보이고 어떤 자리는 좁게 보이겠죠.
-
-관객 P를 원 위의 여러 자리로 옮겨 보세요. 무대가 가장 넓게 보이는 자리는 어디인가요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "원 모양으로 둘러앉는 야외 공연장",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "객석도 무대 양 끝도 다 한 원 위에 있대." },
+          { who: "harin", text: "그럼 자리마다 무대가 다르게 보일까?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }],
+        lines: [{ who: "junho", text: "당연히 정면 한가운데 자리가 제일 넓게 보이지! 거기가 명당이야." }],
+        prop: { anim: "M3InscribedSameArc", params: { closeup: true } },
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "옆자리는 무대 끝이 더 가까운데, 정말 좁게 보일까?" },
+          { who: "pago", text: "자리마다 무대 양 끝을 바라보는 각 $\\angle APB$, 정말 다를까요?" },
+        ],
+      },
+    ],
+    md: "관객 P를 원 위의 여러 자리로 옮겨 보세요. 무대가 가장 넓게 보이는 자리는 어디인가요?",
     widget: { widget: "InscribedAngleExplorer", params: { mode: "one", A: 210, B: 330, P: 150, central: false, lock: ["A", "B", "central", "proof"] } },
   },
 
@@ -42,12 +65,17 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "원 O에서 호 AB에 대한 중심각 $\\angle AOB$가 $80°$예요. 호 AB에 대한 원주각 $\\angle APB$는 몇 도일까요?",
+            prompt: "원 O에서 호 AB에 대한 중심각 $\\angle AOB$가 $80^\\circ$예요. 호 AB에 대한 원주각 $\\angle APB$는 몇 도일까요?",
             answer: 40,
             unit: "°",
             hints: ["위젯에서 중심각이 원주각의 몇 배였는지 떠올려 보세요."],
-            explain: "원주각은 중심각의 $\\frac{1}{2}$이에요. $\\angle APB = 80° \\div 2 = 40°$예요.",
+            explain: "원주각은 중심각의 $\\frac{1}{2}$이에요. $\\angle APB = 80^\\circ \\div 2 = 40^\\circ$예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M3InscribedHalfCentral",
+          caption: "원주각 ∠APB를 두 장 떠서 중심 O로 옮기면 중심각 ∠AOB와 어떻게 되는지 봐요.",
         },
         {
           type: "callout",
@@ -118,12 +146,17 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "원 O에서 $\\angle AOB = 100°$이고, 점 P, Q는 중심각 쪽 호 AB 위에 있지 않은 원 위의 점이에요. $\\angle APB + \\angle AQB$는 몇 도일까요?",
+            prompt: "원 O에서 $\\angle AOB = 100^\\circ$이고, 점 P, Q는 중심각 쪽 호 AB 위에 있지 않은 원 위의 점이에요. $\\angle APB + \\angle AQB$는 몇 도일까요?",
             answer: 100,
             unit: "°",
             hints: ["$\\angle APB$와 $\\angle AQB$는 모두 같은 호 AB에 대한 원주각이에요."],
-            explain: "두 각은 같은 호 AB에 대한 원주각이라 모두 $100° \\div 2 = 50°$예요. 합은 $50° + 50° = 100°$예요.",
+            explain: "두 각은 같은 호 AB에 대한 원주각이라 모두 $100^\\circ \\div 2 = 50^\\circ$예요. 합은 $50^\\circ + 50^\\circ = 100^\\circ$예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M3InscribedSameArc",
+          caption: "관객 P가 옆자리, 정면 한가운데, 무대 끝 가까이로 옮겨 앉을 때 ∠APB를 재 봐요.",
         },
         {
           type: "callout",
@@ -144,13 +177,13 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "선분 AB가 지름이면 중심각 $\\angle AOB$는 평각, 곧 $180°$예요. 그러면 원주각은 몇 도일까요? 직접 만들어 확인해 봐요.",
+          md: "선분 AB가 지름이면 중심각 $\\angle AOB$는 평각, 곧 $180^\\circ$예요. 그러면 원주각은 몇 도일까요? 직접 만들어 확인해 봐요.",
         },
         {
           type: "check",
           question: {
             kind: "puzzle",
-            prompt: "점 A와 B를 옮겨 $\\angle APB = 90°$가 되게 만들어 보세요. 점 P는 고정되어 있어요.",
+            prompt: "점 A와 B를 옮겨 $\\angle APB = 90^\\circ$가 되게 만들어 보세요. 점 P는 고정되어 있어요.",
             widget: "InscribedAngleExplorer",
             params: { mode: "one", A: 200, B: 330, P: 90, lock: ["P", "proof"] },
             goal: (s) => {
@@ -158,24 +191,24 @@ const lesson: Lesson = {
               return !!t && t.mode === "one" && Math.abs(t.angP - 90) < 1e-3;
             },
             hints: ["원주각이 90°이려면 중심각은 몇 도여야 하나요?", "중심각이 180°이면 A, O, B는 어떻게 놓이나요?"],
-            explain: "중심각이 $180°$일 때, 곧 **AB가 지름일 때** 원주각이 $90°$가 돼요. A, O, B가 한 직선 위에 놓여요.",
+            explain: "중심각이 $180^\\circ$일 때, 곧 **AB가 지름일 때** 원주각이 $90^\\circ$가 돼요. A, O, B가 한 직선 위에 놓여요.",
           },
         },
         {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "선분 AB가 원 O의 지름이고 점 C는 원 위의 점이에요. $\\angle CAB = 28°$일 때 $\\angle ABC$는 몇 도일까요?",
+            prompt: "선분 AB가 원 O의 지름이고 점 C는 원 위의 점이에요. $\\angle CAB = 28^\\circ$일 때 $\\angle ABC$는 몇 도일까요?",
             answer: 62,
             unit: "°",
             hints: ["지름 AB에 대한 원주각 $\\angle ACB$는 몇 도인가요?"],
-            explain: "지름에 대한 원주각이므로 $\\angle ACB = 90°$예요. $\\triangle ABC$에서 $\\angle ABC = 180° - 90° - 28° = 62°$예요.",
+            explain: "지름에 대한 원주각이므로 $\\angle ACB = 90^\\circ$예요. $\\triangle ABC$에서 $\\angle ABC = 180^\\circ - 90^\\circ - 28^\\circ = 62^\\circ$예요.",
           },
         },
         {
           type: "callout",
           tone: "idea",
-          md: "**반원에 대한 원주각은 $90°$**예요. 거꾸로, 원주각이 $90°$이면 그 원주각이 바라보는 현은 지름이에요.",
+          md: "**반원에 대한 원주각은 $90^\\circ$**예요. 거꾸로, 원주각이 $90^\\circ$이면 그 원주각이 바라보는 현은 지름이에요.",
         },
         {
           type: "callout",
@@ -189,7 +222,7 @@ const lesson: Lesson = {
           blocks: [
             {
               type: "text",
-              md: "네 꼭짓점이 모두 한 원 위에 있는 사각형을 그 원에 **내접하는 사각형**이라고 해요. 마주 보는 두 각 $\\angle A$와 $\\angle C$는 원을 둘로 나눈 두 호를 하나씩 바라보는 원주각이에요. 두 호의 중심각을 더하면 $360°$이니, 원주각을 더하면 그 절반인 $180°$예요.",
+              md: "네 꼭짓점이 모두 한 원 위에 있는 사각형을 그 원에 **내접하는 사각형**이라고 해요. 마주 보는 두 각 $\\angle A$와 $\\angle C$는 원을 둘로 나눈 두 호를 하나씩 바라보는 원주각이에요. 두 호의 중심각을 더하면 $360^\\circ$이니, 원주각을 더하면 그 절반인 $180^\\circ$예요.",
             },
             { type: "widget", widget: "InscribedAngleExplorer", params: { mode: "quad" }, caption: "꼭짓점을 옮겨 보세요. ∠A + ∠C와 ∠B + ∠D는 늘 얼마인가요?" },
           ],
@@ -215,7 +248,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "한 꼭짓점에서 내각과 외각을 더하면 $180°$예요. 삼각형의 세 내각을 더해도 $180°$예요. 두 식에서 같은 내각을 빼면, 외각 = 나머지 두 내각의 합이 나와요.",
+              md: "한 꼭짓점에서 내각과 외각을 더하면 $180^\\circ$예요. 삼각형의 세 내각을 더해도 $180^\\circ$예요. 두 식에서 같은 내각을 빼면, 외각 = 나머지 두 내각의 합이 나와요.",
             },
           ],
           leadsTo: "m1-polygon-angles",
@@ -262,7 +295,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "지름 AB에 대한 중심각 $\\angle AOB$는 한 직선이 만드는 평각 $180°$예요. 원주각은 그 절반이니 $90°$예요.",
+          md: "지름 AB에 대한 중심각 $\\angle AOB$는 한 직선이 만드는 평각 $180^\\circ$예요. 원주각은 그 절반이니 $90^\\circ$예요.",
         },
       ],
       children: [
@@ -272,7 +305,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "맞아요. 직각삼각형 ABC($\\angle C = 90°$)의 외심은 빗변 AB의 중점이라서, 외접원의 지름이 AB예요. 곧 C는 지름 AB를 바라보는 원 위의 점이에요. 같은 사실을 원 쪽에서 보면 '지름에 대한 원주각은 90°', 삼각형 쪽에서 보면 '직각삼각형의 외심은 빗변의 중점'이에요.",
+              md: "맞아요. 직각삼각형 ABC($\\angle C = 90^\\circ$)의 외심은 빗변 AB의 중점이라서, 외접원의 지름이 AB예요. 곧 C는 지름 AB를 바라보는 원 위의 점이에요. 같은 사실을 원 쪽에서 보면 '지름에 대한 원주각은 90°', 삼각형 쪽에서 보면 '직각삼각형의 외심은 빗변의 중점'이에요.",
             },
           ],
           leadsTo: "m2-circumcenter-incenter",
@@ -285,7 +318,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "그러면 P가 바라보는 호가 바뀌어요. 이제 P는 원의 나머지 부분, 곧 반대쪽 호를 바라봐요. 두 호의 중심각을 더하면 $360°$라서, 반대쪽 호 위의 점에서 본 각과 원래 각을 더하면 $180°$가 돼요.",
+          md: "그러면 P가 바라보는 호가 바뀌어요. 이제 P는 원의 나머지 부분, 곧 반대쪽 호를 바라봐요. 두 호의 중심각을 더하면 $360^\\circ$라서, 반대쪽 호 위의 점에서 본 각과 원래 각을 더하면 $180^\\circ$가 돼요.",
         },
         { type: "widget", widget: "InscribedAngleExplorer", params: { mode: "two", A: 210, B: 330, P: 100, Q: 270 }, caption: "P와 Q가 서로 다른 호 위에 있을 때 ∠APB + ∠AQB는 얼마인가요?" },
       ],
@@ -296,7 +329,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "사각형 APBQ가 원에 내접하면 $\\angle P$와 $\\angle Q$는 서로 다른 호를 바라보는 원주각이라 합이 $180°$예요. 사각형의 네 내각의 합이 $360°$이니 나머지 두 각의 합도 $180°$예요.",
+              md: "사각형 APBQ가 원에 내접하면 $\\angle P$와 $\\angle Q$는 서로 다른 호를 바라보는 원주각이라 합이 $180^\\circ$예요. 사각형의 네 내각의 합이 $360^\\circ$이니 나머지 두 각의 합도 $180^\\circ$예요.",
             },
           ],
           leadsTo: "m1-polygon-angles",
@@ -346,11 +379,11 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "원 O에서 $\\angle AOB = 140°$예요. 호 AB에 대한 원주각 $\\angle APB$는 몇 도일까요?",
+        prompt: "원 O에서 $\\angle AOB = 140^\\circ$예요. 호 AB에 대한 원주각 $\\angle APB$는 몇 도일까요?",
         answer: 70,
         unit: "°",
         hints: ["원주각은 중심각의 몇 배인가요?"],
-        explain: "원주각은 중심각의 $\\frac{1}{2}$이므로 $\\angle APB = 140° \\div 2 = 70°$예요.",
+        explain: "원주각은 중심각의 $\\frac{1}{2}$이므로 $\\angle APB = 140^\\circ \\div 2 = 70^\\circ$예요.",
       },
     },
     {
@@ -360,10 +393,10 @@ const lesson: Lesson = {
       question: {
         kind: "choice",
         prompt: "선분 AB가 원 O의 지름이고 점 P는 A, B가 아닌 원 위의 점이에요. $\\angle APB$의 크기는 얼마일까요?",
-        choices: ["$45°$", "$60°$", "$90°$", "P의 위치에 따라 달라요"],
+        choices: ["$45^\\circ$", "$60^\\circ$", "$90^\\circ$", "P의 위치에 따라 달라요"],
         answer: 2,
         hints: ["지름 AB에 대한 중심각은 몇 도인가요?"],
-        explain: "지름에 대한 중심각은 $180°$이므로 원주각은 늘 $90°$예요. P가 원 위 어디에 있어도 같아요.",
+        explain: "지름에 대한 중심각은 $180^\\circ$이므로 원주각은 늘 $90^\\circ$예요. P가 원 위 어디에 있어도 같아요.",
       },
     },
     {
@@ -372,11 +405,11 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "numeric",
-        prompt: "원 O 위의 세 점 A, B, C에 대하여 $\\angle BAC = 40°$예요. $\\angle OBC$는 몇 도일까요? (점 A는 $\\angle BAC$가 바라보는 호 BC 위에 있지 않아요.)",
+        prompt: "원 O 위의 세 점 A, B, C에 대하여 $\\angle BAC = 40^\\circ$예요. $\\angle OBC$는 몇 도일까요? (점 A는 $\\angle BAC$가 바라보는 호 BC 위에 있지 않아요.)",
         answer: 50,
         unit: "°",
         hints: ["호 BC에 대한 중심각 $\\angle BOC$부터 구해 보세요.", "$\\triangle OBC$에서 $\\overline{OB}$와 $\\overline{OC}$는 무엇인가요?"],
-        explain: "$\\angle BOC = 2 \\times 40° = 80°$예요. $\\overline{OB} = \\overline{OC}$(반지름)이라 $\\triangle OBC$는 이등변삼각형이고, $\\angle OBC = (180° - 80°) \\div 2 = 50°$예요.",
+        explain: "$\\angle BOC = 2 \\times 40^\\circ = 80^\\circ$예요. $\\overline{OB} = \\overline{OC}$(반지름)이라 $\\triangle OBC$는 이등변삼각형이고, $\\angle OBC = (180^\\circ - 80^\\circ) \\div 2 = 50^\\circ$예요.",
       },
     },
     {
@@ -385,7 +418,7 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "puzzle",
-        prompt: "점 A와 P는 고정되어 있어요. 점 B를 옮겨 $\\angle APB = 30°$가 되게 만들어 보세요.",
+        prompt: "점 A와 P는 고정되어 있어요. 점 B를 옮겨 $\\angle APB = 30^\\circ$가 되게 만들어 보세요.",
         widget: "InscribedAngleExplorer",
         params: { mode: "one", A: 200, B: 330, P: 90, lock: ["A", "P", "proof"] },
         goal: (s) => {
@@ -393,7 +426,7 @@ const lesson: Lesson = {
           return !!t && t.mode === "one" && Math.abs(t.angP - 30) < 1e-3;
         },
         hints: ["원주각이 30°이려면 중심각은 몇 도여야 하나요?", "중심각을 보면서 ∠AOB가 60°가 되는 곳으로 B를 옮겨 보세요."],
-        explain: "원주각이 $30°$이려면 P가 없는 쪽 호 AB의 중심각이 $60°$여야 해요. A에서 $60°$만큼 떨어진 곳(P 반대쪽)에 B를 놓으면 돼요.",
+        explain: "원주각이 $30^\\circ$이려면 P가 없는 쪽 호 AB의 중심각이 $60^\\circ$여야 해요. A에서 $60^\\circ$만큼 떨어진 곳(P 반대쪽)에 B를 놓으면 돼요.",
       },
     },
     {
@@ -402,17 +435,41 @@ const lesson: Lesson = {
       level: 3,
       question: {
         kind: "numeric",
-        prompt: "선분 AB는 원 O의 지름이고, 점 C는 지름 AB의 위쪽 반원 위에, 점 D는 아래쪽 반원 위에 있어요. $\\angle CAB = 25°$일 때 $\\angle ADC$는 몇 도일까요?",
+        prompt: "선분 AB는 원 O의 지름이고, 점 C는 지름 AB의 위쪽 반원 위에, 점 D는 아래쪽 반원 위에 있어요. $\\angle CAB = 25^\\circ$일 때 $\\angle ADC$는 몇 도일까요?",
         answer: 65,
         unit: "°",
         hints: [
           "먼저 $\\triangle ABC$에서 $\\angle ACB$와 $\\angle ABC$를 구해 보세요.",
           "$\\angle ADC$와 $\\angle ABC$는 모두 어떤 호에 대한 원주각인가요? B와 D는 같은 쪽에 있나요?",
         ],
-        explain: "AB가 지름이라 $\\angle ACB = 90°$이고 $\\angle ABC = 180° - 90° - 25° = 65°$예요. B와 D는 모두 호 AC(위쪽 반원 쪽의 짧은 호)가 아닌 쪽에 있으니, $\\angle ADC$와 $\\angle ABC$는 같은 호 AC에 대한 원주각이에요. 그래서 $\\angle ADC = 65°$예요.",
+        explain: "AB가 지름이라 $\\angle ACB = 90^\\circ$이고 $\\angle ABC = 180^\\circ - 90^\\circ - 25^\\circ = 65^\\circ$예요. B와 D는 모두 호 AC(위쪽 반원 쪽의 짧은 호)가 아닌 쪽에 있으니, $\\angle ADC$와 $\\angle ABC$는 같은 호 AC에 대한 원주각이에요. 그래서 $\\angle ADC = 65^\\circ$예요.",
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "정면 한가운데도, 옆자리도, 무대 끝 가까이도 다 60°였어!" },
+        { who: "harin", text: "모두 같은 호를 바라보니까, 중심각 120°의 절반이구나." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "무대 반대쪽 원 위라면 어느 자리에서나 무대가 같은 각으로 보이네." },
+        { who: "pago", text: "맞아요. 한 호에 대한 원주각은 모두 같아요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3InscribedSameArc" },
+    tex: "\\begin{gathered} \\angle APB = \\frac{1}{2}\\angle AOB \\\\ \\angle APB = \\angle AQB \\end{gathered}",
+    line: "원주각은 같은 호에 대한 중심각의 절반이고, 한 호에 대한 원주각은 모두 같아요.",
+  },
 };
 
 export default lesson;

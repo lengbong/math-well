@@ -3,6 +3,8 @@
  * 일어나지 않을 확률(1 − p) → 확률의 덧셈(동시에 일어나지 않는 두 사건) → 겹칠 때의 함정
  * → 확률의 곱셈(서로 영향을 주지 않는 두 사건, 넓이로 보기) → "적어도 하나" → 꺼낸 것을 다시 넣지 않을 때.
  * 위젯: ProbabilityAreaSquare(확률 곱셈 정사각형), SampleSpaceGrid(두 주사위 표), CaseTreeBuilder(차례로 꺼내기 수형도)
+ * 움직이는 그림: M2ProbabilityTwoTickets(도입의 뽑기 두 번 — 16칸 중 첫째 당첨 4칸 + 둘째 당첨 4칸은 모서리 한 칸을
+ * 두 번 센 것이라 7칸, 반대쪽 '둘 다 꽝' 3 × 3 = 9칸을 빼도 1 − 9/16 = 7/16 < 1/2). 만화, 도입 위젯(4 × 4, 1칸씩), 그림이 같은 수를 쓴다.
  */
 import type { Lesson } from "@/content/types";
 import type { ProbabilityAreaSquareState } from "@/widgets/ProbabilityAreaSquare";
@@ -26,11 +28,29 @@ const lesson: Lesson = {
 
   hook: {
     title: "두 번 뽑으면 확률도 두 배?",
-    md: `학교 축제의 뽑기 판은 4칸 중 1칸이 당첨이에요. 당첨될 확률은 $\\frac{1}{4}$이에요. 도윤이는 뽑기 표를 두 장 샀어요.
-
-"한 번에 $\\frac{1}{4}$이니까, 두 번 하면 $\\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$이지!"
-
-정말 그럴까요? 아래 정사각형에서 가로는 첫 번째 뽑기, 세로는 두 번째 뽑기예요. 16칸은 모두 똑같이 일어나요. **볼 영역**을 바꿔 가며 '적어도 한 번 당첨'이 몇 칸인지 세어 보세요.`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "학교 축제의 뽑기 판",
+        actors: [{ who: "doyun", mood: "happy" }],
+        prop: { item: "cards", count: 4, label: "4칸 중 1칸 당첨" },
+        lines: [{ who: "doyun", text: "당첨 확률이 $\\frac{1}{4}$이래. 그래서 뽑기 표를 두\u00a0장 샀어!" }],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "한 번에 $\\frac{1}{4}$이니까 두\u00a0번이면 $\\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$이지!" },
+          { who: "harin", text: "그럼 네\u00a0장 사면 무조건 당첨이야?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "두\u00a0장으로 적어도 한 번 당첨될 확률은 정말 $\\frac{1}{2}$일까요?" }],
+      },
+    ],
+    md: "아래 정사각형은 가로가 첫 번째, 세로가 두 번째 뽑기예요. **볼 영역**을 바꿔 가며 '적어도 한 번 당첨'이 16칸 중 몇 칸인지 세어 보세요.",
     widget: {
       widget: "ProbabilityAreaSquare",
       params: { m: 4, n: 4, a: 1, b: 1, aName: "첫째 당첨", bName: "둘째 당첨", lock: ["a", "b", "m", "n"] },
@@ -201,8 +221,10 @@ const lesson: Lesson = {
           params: { m: 4, n: 4, a: 1, b: 1, aName: "첫째 당첨", bName: "둘째 당첨", view: "neither", views: ["neither", "atLeast", "both"] },
           caption: "'둘 다 아님'과 '적어도 하나'의 칸 수를 더하면 늘 전체가 되나요?",
         },
+        { type: "anim", anim: "M2ProbabilityTwoTickets", caption: "두 띠를 더한 8칸과 '둘 다 꽝'을 뺀 칸 수를 견주어 보세요." },
         {
           type: "check",
+          key: "at-least.2",
           question: {
             kind: "numeric",
             prompt: "어떤 문제를 가은이가 맞힐 확률은 $\\frac{2}{3}$, 나연이가 맞힐 확률은 $\\frac{3}{4}$이에요. 두 사람이 따로 풀 때, **적어도 한 사람이** 이 문제를 맞힐 확률을 구해 보세요.",
@@ -445,6 +467,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "doyun", text: "16칸에서 둘 다 꽝인 9칸을 빼면 7칸, $\\frac{7}{16}$이야." },
+        { who: "junho", text: "$\\frac{1}{2}$보다 작네? 둘 다 당첨인 칸을 두\u00a0번 셌구나!" },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "그럼 네\u00a0장을 사도 꼭 당첨되는 건 아니겠다." },
+        { who: "pago", text: "'적어도 한 번'은 한\u00a0덩어리인 반대쪽을 구해 1에서 빼요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M2ProbabilityTwoTickets" },
+    tex: "\\begin{gathered} (\\text{A 또는 B}) = p + q \\\\ (\\text{A와 B가 동시에}) = p \\times q \\end{gathered}",
+    line: "겹치지 않으면 더하고, 서로 영향이 없으면 곱하고, '적어도 하나'는 1에서 빼요.",
+  },
 };
 
 export default lesson;

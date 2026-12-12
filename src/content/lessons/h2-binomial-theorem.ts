@@ -15,9 +15,25 @@ const lesson: Lesson = {
 
   hook: {
     title: "(a+b)를 세 번 곱하면",
-    md: `$(a+b)^2 = a^2 + 2ab + b^2$은 중학교 때 외웠어요. 그럼 $(a+b)^3$은요? $(a+b)^{10}$은요? 하나하나 곱하다 보면 금방 지쳐요.
-
-전개는 사실 **괄호마다 하나씩 골라 곱하기**예요. 아래에서 괄호를 눌러 $a$나 $b$를 바꿔 보세요. 고른 것을 곱한 결과가 어떤 항이 되나요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "수학 시간",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "harin", mood: "neutral" }],
+        lines: [{ who: "minseo", text: "$(a+b)^2$은 외웠는데, $(a+b)^3$은 어떻게 펼쳐질까?" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }],
+        lines: [{ who: "junho", text: "쉽지! 지수만 3으로 바꾸면 $a^3 + b^3$이야!" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "괄호 셋에서 하나씩 골라 곱하면, $a^2b$는 몇\u00a0번 나올까요?" }],
+      },
+    ],
+    md: "아래에서 괄호를 눌러 $a$나 $b$를 바꿔 보세요. 고른 것을 곱한 결과가 어떤 항이 되나요?",
     widget: { widget: "H2ProbBracketPicker", params: { n: 3, nControl: false, collect: false } },
   },
 
@@ -63,11 +79,17 @@ const lesson: Lesson = {
           caption: "괄호 4개에서 파란 a를 2개 고르는 방법을 찾아 기록해 보세요. 몇 개인가요? 아래 줄의 조합 기호와 비교해 보세요.",
         },
         {
+          type: "anim",
+          anim: "H2BracketPickBins",
+          caption: "고르기 16가지가 같은 항끼리 모이는 것을 지켜보세요. 몇 개씩 모이나요?",
+        },
+        {
           type: "text",
           md: "$a^2b^2$이 되려면 괄호 4개 중 **어느 두 괄호에서 $a$를 고를지**만 정하면 돼요. 나머지 괄호에서는 저절로 $b$를 골라요. 괄호 4개 중 2개를 고르는 방법은 ${}_{4}\\mathrm{C}_{2} = 6$가지라서 $a^2b^2$의 계수는 6이에요.",
         },
         {
           type: "check",
+          key: "coef-is-comb.2",
           question: {
             kind: "numeric",
             prompt: "$(a+b)^5$를 전개할 때 $a^3b^2$의 계수는 얼마일까요?",
@@ -362,6 +384,24 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }],
+      lines: [{ who: "junho", text: "$a^3 + 3a^2b + 3ab^2 + b^3$이었어! $a^2b$가 되는 고르기가 3가지라서." }],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "계수는 $b$를 고를 괄호를 정하는 조합의 수예요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2BracketPickBins" },
+    tex: "\\begin{gathered} (a+b)^n \\text{의 일반항} \\\\ {}_{n}\\mathrm{C}_{r}\\,a^{n-r}b^{r} \\end{gathered}",
+    line: "괄호마다 하나씩 골라 곱하고, $b$를 고를 괄호 $r$개를 정하는 수 ${}_{n}\\mathrm{C}_{r}$이 계수예요.",
+  },
 };
 
 export default lesson;

@@ -12,9 +12,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "깨진 접시 조각으로 원래 접시를 그리려면",
-    md: `땅속에서 둥근 접시의 조각이 나왔어요. 남은 건 테두리 한 토막뿐이에요. 원래 접시를 복원하려면 **원의 중심**이 어디였는지 알아야 해요. 그래야 컴퍼스를 대고 나머지 테두리를 그릴 수 있으니까요.
-
-아래 조각 위에 점 네 개가 찍혀 있어요. 점 P를 끌어 원래 원의 중심을 찾아보세요. 눈대중으로 찾기 어렵다면, 어떤 선을 그어야 도움이 될까요?`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "역사 체험 학습장",
+        actors: [{ who: "doyun", mood: "surprised", pose: "cheer" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "흙 속에서 접시 조각이 나왔어! 원래 접시를 다시 그려 볼까?" },
+          { who: "minseo", text: "컴퍼스로 그리려면 원의 중심부터 알아야 해." },
+        ],
+        prop: { item: "compass" },
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }],
+        lines: [{ who: "junho", text: "조각 양 끝을 잇고, 그 선의 한가운데가 중심이지!" }],
+        prop: { anim: "M3ChordFoldHalf", params: { closeup: true } },
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "doyun", text: "그럼 중심이 조각 바로 옆이잖아. 접시가 그렇게 작았을까?" },
+          { who: "pago", text: "조각 양 끝을 이은 현은 원의 중심이 어디 있다고 알려 줄까요?" },
+        ],
+      },
+    ],
+    md: "조각 위의 점 P를 끌어 원래 원의 중심을 찾아보세요. 눈대중으로 어렵다면 어떤 선을 그어야 도움이 될까요?",
     widget: { widget: "CircleChordBisector", params: { mode: "center" } },
   },
 
@@ -68,13 +92,19 @@ const lesson: Lesson = {
           caption: "현을 길게도, 짧게도, 비스듬하게도 만들어 보세요. AM과 BM은 언제 달라지나요?",
         },
         {
+          type: "anim",
+          anim: "M3ChordFoldHalf",
+          caption: "중심에서 내린 수선이 현을 어떻게 나누는지, 선 OM을 따라 접어서 확인해 봐요.",
+        },
+        {
           type: "check",
+          key: "perpendicular-bisects.2",
           question: {
             kind: "numeric",
             prompt: "반지름의 길이가 5 cm인 원 O에서 중심 O와 현 AB 사이의 거리 $\\overline{OM}$이 3 cm예요. 현 AB의 길이는 몇 cm일까요?",
             answer: 8,
             unit: "cm",
-            hints: ["$\\triangle OAM$은 $\\angle OMA = 90°$인 직각삼각형이고, 빗변은 반지름 OA예요.", "피타고라스 정리로 $\\overline{AM}$을 먼저 구해요. 현 AB는 $\\overline{AM}$의 몇 배인가요?"],
+            hints: ["$\\triangle OAM$은 $\\angle OMA = 90^\\circ$인 직각삼각형이고, 빗변은 반지름 OA예요.", "피타고라스 정리로 $\\overline{AM}$을 먼저 구해요. 현 AB는 $\\overline{AM}$의 몇 배인가요?"],
             explain: "$\\triangle OAM$에서 $\\overline{AM}^2 = 5^2 - 3^2 = 16$이므로 $\\overline{AM} = 4\\text{ cm}$예요. 수선은 현을 이등분하니 $\\overline{AB} = 2\\overline{AM} = 8\\text{ cm}$예요.",
           },
         },
@@ -96,7 +126,7 @@ const lesson: Lesson = {
         },
         {
           type: "math",
-          tex: "\\begin{gathered} \\angle OMA = \\angle OMB = 90° \\\\ \\overline{OA} = \\overline{OB}\\ (\\text{반지름}) \\\\ \\overline{OM}\\text{은 공통} \\end{gathered}",
+          tex: "\\begin{gathered} \\angle OMA = \\angle OMB = 90^\\circ \\\\ \\overline{OA} = \\overline{OB}\\ (\\text{반지름}) \\\\ \\overline{OM}\\text{은 공통} \\end{gathered}",
         },
         {
           type: "text",
@@ -169,7 +199,13 @@ const lesson: Lesson = {
           caption: "격자점 (4, 3), (−4, 3)에 C, D를 놓아 보세요. OM과 ON, AB와 CD는 어떤가요?",
         },
         {
+          type: "anim",
+          anim: "M3ChordSameDistance",
+          caption: "현을 중심 둘레로 돌리고, 중심 쪽으로 옮겨 보며 거리와 길이를 비교해요.",
+        },
+        {
           type: "check",
+          key: "equal-distance.2",
           question: {
             kind: "numeric",
             prompt: "원 O에서 $\\overline{OM} \\perp \\overline{AB}$, $\\overline{ON} \\perp \\overline{CD}$이고 $\\overline{OM} = \\overline{ON} = 4\\text{ cm}$, $\\overline{AB} = 6\\text{ cm}$예요. $\\overline{CD}$는 몇 cm일까요?",
@@ -253,7 +289,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "$\\triangle OAM$은 $\\angle OMA = 90°$인 직각삼각형이고 빗변은 반지름 OA예요. 피타고라스 정리에 따라 (빗변)$^2$ = (나머지 두 변의 제곱의 합)이에요.",
+              md: "$\\triangle OAM$은 $\\angle OMA = 90^\\circ$인 직각삼각형이고 빗변은 반지름 OA예요. 피타고라스 정리에 따라 (빗변)$^2$ = (나머지 두 변의 제곱의 합)이에요.",
             },
           ],
           leadsTo: "m2-pythagorean",
@@ -340,7 +376,7 @@ const lesson: Lesson = {
       question: {
         kind: "choice",
         prompt: "원 O의 중심에서 현 AB에 내린 수선의 발을 M이라고 해요. **언제나** 옳은 것은 무엇일까요?",
-        choices: ["$\\overline{OM} = \\overline{AM}$", "$\\overline{AM} = \\overline{BM}$", "$\\overline{OA} = \\overline{AB}$", "$\\angle OAM = 45°$"],
+        choices: ["$\\overline{OM} = \\overline{AM}$", "$\\overline{AM} = \\overline{BM}$", "$\\overline{OA} = \\overline{AB}$", "$\\angle OAM = 45^\\circ$"],
         answer: 1,
         hints: ["위젯에서 현을 여러 모양으로 바꿨을 때 늘 같았던 두 길이는 무엇이었나요?"],
         explain: "중심에서 현에 내린 수선은 현을 이등분하므로 $\\overline{AM} = \\overline{BM}$이에요. 나머지는 현의 위치에 따라 맞기도 하고 틀리기도 해요.",
@@ -373,7 +409,7 @@ const lesson: Lesson = {
           return !!c && c.mode === "two" && c.sameLength;
         },
         hints: ["현의 길이를 바꾸려면 중심과의 거리 ON을 어떻게 해야 하나요?", "ON이 OM과 같아지도록 C와 D 사이를 벌리거나 좁혀 보세요."],
-        explain: "현 CD가 현 AB와 길이가 같아지는 순간 $\\overline{ON} = \\overline{OM}$이 돼요. 길이가 같은 두 현은 중심에서 같은 거리에 있어요. 이때 $\\angle COD = \\angle AOB = 120°$이기도 해요.",
+        explain: "현 CD가 현 AB와 길이가 같아지는 순간 $\\overline{ON} = \\overline{OM}$이 돼요. 길이가 같은 두 현은 중심에서 같은 거리에 있어요. 이때 $\\angle COD = \\angle AOB = 120^\\circ$이기도 해요.",
       },
     },
     {
@@ -382,11 +418,11 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "numeric",
-        prompt: "원 O에 내접하는 $\\triangle ABC$에서 중심 O와 두 현 AB, AC 사이의 거리가 같아요. $\\angle BAC = 50°$일 때 $\\angle ABC$는 몇 도일까요?",
+        prompt: "원 O에 내접하는 $\\triangle ABC$에서 중심 O와 두 현 AB, AC 사이의 거리가 같아요. $\\angle BAC = 50^\\circ$일 때 $\\angle ABC$는 몇 도일까요?",
         answer: 65,
         unit: "°",
         hints: ["중심에서 같은 거리에 있는 두 현 AB, AC의 길이는 어떤가요?", "$\\triangle ABC$는 어떤 삼각형이 되나요?"],
-        explain: "중심에서 같은 거리에 있으니 $\\overline{AB} = \\overline{AC}$이고, $\\triangle ABC$는 이등변삼각형이에요. 두 밑각이 같으므로 $\\angle ABC = (180° - 50°) \\div 2 = 65°$예요.",
+        explain: "중심에서 같은 거리에 있으니 $\\overline{AB} = \\overline{AC}$이고, $\\triangle ABC$는 이등변삼각형이에요. 두 밑각이 같으므로 $\\angle ABC = (180^\\circ - 50^\\circ) \\div 2 = 65^\\circ$예요.",
       },
     },
     {
@@ -406,6 +442,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "현의 한가운데는 중심이 아니라, 중심으로 가는 길 위에 있었네!" },
+        { who: "minseo", text: "현의 수직이등분선은 늘 원의 중심을 지나니까." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "현을 두 개 그어서 수직이등분선 두 개가 만나는 점을 찾으면 되겠다!" },
+        { who: "pago", text: "맞아요. 그 점이 접시의 중심이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3ChordFoldHalf" },
+    tex: "\\begin{gathered} \\overline{OM} \\perp \\overline{AB}\\text{이면 } \\overline{AM} = \\overline{BM} \\\\ \\overline{OM} = \\overline{ON}\\text{이면 } \\overline{AB} = \\overline{CD} \\end{gathered}",
+    line: "중심에서 현에 내린 수선은 현을 이등분하고, 같은 거리의 두 현은 길이가 같아요.",
+  },
 };
 
 export default lesson;
