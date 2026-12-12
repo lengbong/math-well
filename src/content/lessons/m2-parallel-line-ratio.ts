@@ -180,7 +180,7 @@ const lesson: Lesson = {
         {
           type: "anim",
           anim: "M2NotebookStrip",
-          caption: "공책 줄에 띠를 비스듬히 놓고 첫 도막을 한 칸씩 밀어 보세요. 줄은 띠를 어떻게 나누나요?",
+          caption: "공책 줄에 띠를 비스듬히 놓고 첫 도막을 한 칸씩 밀면 줄이 띠를 어떻게 나누는지 보세요.",
         },
         {
           type: "callout",

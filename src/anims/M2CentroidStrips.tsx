@@ -21,7 +21,7 @@ export const meta: AnimMeta = {
     { at: T.ad, caption: "판을 변 BC에 평행한 띠로 잘라요. 띠마다 균형이 잡히는 가운데 점들은 중선 AD 위에 놓여요." },
     { at: T.be, caption: "변 CA에 평행한 띠의 가운데 점들은 중선 BE 위에 놓여요. 두 중선은 점 G에서 만나요." },
     { at: T.cf, caption: "변 AB에 평행한 띠로 잘라도 중선 CF가 G를 지나요. 판은 세 중선이 만나는 G에서 균형을 잡아요." },
-    { at: T.turn, caption: "△ABC를 G를 중심으로 절반으로 줄인 다음 반 바퀴 돌리면 삼각형 DEF에 꼭 겹쳐요. A는 D로 가요." },
+    { at: T.turn, caption: "△ABC를 G를 중심으로 절반으로 줄인 다음 반 바퀴 돌리면 △DEF에 꼭 겹쳐요. A는 D로 가요." },
     { at: T.ratio, caption: "GD는 GA의 절반이라 GD 두 개가 GA를 꼭 채워요. 그래서 무게중심 G는 중선을 $2 : 1$로 나눠요." },
   ],
   still: T.end,
@@ -236,7 +236,8 @@ export default function M2CentroidStrips({ t }: AnimProps) {
       <Fade show={gIn}>
         <circle cx={P(G)[0]} cy={P(G)[1]} r={r2(lerp(9, 14, gPop))} style={{ fill: "none", stroke: GOLD, strokeWidth: 2.5 }} />
         <Dot at={P(G)} r={5.5} />
-        <Label x={off(G, 14, -16)[0]} y={off(G, 14, -16)[1]} size={20}>G</Label>
+        {/* 이름은 중선 BE(G의 왼쪽 아래로)와 GD 사이 빈 곳에 — 오른쪽 위에 두면 BE가 글자를 지난다 */}
+        <Label x={off(G, -10, 21)[0]} y={off(G, -10, 21)[1]} size={20}>G</Label>
       </Fade>
 
       {/* 꼭짓점 이름 */}

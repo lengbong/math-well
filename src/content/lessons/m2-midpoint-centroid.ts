@@ -75,7 +75,7 @@ const lesson: Lesson = {
         {
           type: "anim",
           anim: "M2MidpointDouble",
-          caption: "작은 삼각형 AMN을 A에서 두 배로 키우고, MN을 그대로 내려 BC에 대어 보세요.",
+          caption: "작은 삼각형 AMN을 A를 중심으로 두 배로 키우고 MN을 그대로 내려 BC에 대면 어떻게 되는지 보세요.",
         },
         {
           type: "callout",
@@ -177,7 +177,7 @@ const lesson: Lesson = {
         {
           type: "anim",
           anim: "M2CentroidStrips",
-          caption: "판을 가는 띠로 잘라 띠마다 가운데를 받쳐 보세요. 균형점은 어디에 모이고, 중선을 어떻게 나누나요?",
+          caption: "판을 가는 띠로 자르면 띠마다의 균형점이 어디에 모이고, 그 점이 중선을 어떻게 나누는지 보세요.",
         },
         {
           type: "callout",

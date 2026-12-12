@@ -60,7 +60,7 @@ const lesson: Lesson = {
           params: { mode: "para", A: [-1, 2], B: [-3, -2], C: [2, -2], show: ["sides", "angles"], lock: ["diagonals"] },
           caption: "어느 변끼리 길이가 같고, 어느 각끼리 크기가 같나요? 이웃한 두 각을 더하면 얼마인가요?",
         },
-        { type: "anim", anim: "M2ParallelogramHalfTurn", caption: "대각선 AC로 나눈 두 삼각형 가운데 하나를 반 바퀴 돌려 보세요. 무엇끼리 포개지나요?" },
+        { type: "anim", anim: "M2ParallelogramHalfTurn", caption: "대각선 AC로 나눈 두 삼각형 가운데 하나를 반 바퀴 돌리면 무엇끼리 포개지는지 보세요." },
         {
           type: "text",
           md: `까닭은 대각선 하나로 설명돼요. 대각선 AC를 그으면 $\\triangle ABC$와 $\\triangle CDA$에서
@@ -76,18 +76,18 @@ const lesson: Lesson = {
           key: "sides-angles.3",
           question: {
             kind: "numeric",
-            prompt: "평행사변형 ABCD에서 $\\angle A = 110°$예요. $\\angle B$는 몇 도일까요?",
+            prompt: "평행사변형 ABCD에서 $\\angle A = 110^\\circ$예요. $\\angle B$는 몇 도일까요?",
             answer: 70,
             unit: "°",
             hints: ["$\\angle A$와 $\\angle B$는 대각이 아니라 이웃한 각이에요.", "$\\overline{AD} \\parallel \\overline{BC}$일 때 이웃한 두 각을 더하면 얼마였나요?"],
-            explain: "대각의 크기가 같으니 $\\angle A = \\angle C$, $\\angle B = \\angle D$이고 네 각의 합이 360°예요. 그래서 $\\angle A + \\angle B = 180°$, $\\angle B = 180° - 110° = 70°$예요.",
+            explain: "대각의 크기가 같으니 $\\angle A = \\angle C$, $\\angle B = \\angle D$이고 네 각의 합이 $360^\\circ$예요. 그래서 $\\angle A + \\angle B = 180^\\circ$, $\\angle B = 180^\\circ - 110^\\circ = 70^\\circ$예요.",
           },
         },
         {
           type: "callout",
           tone: "idea",
           title: "평행사변형의 성질 ①, ②",
-          md: "평행사변형은 **두 쌍의 대변의 길이가 각각 같고, 두 쌍의 대각의 크기가 각각 같아요.** 이웃한 두 각의 크기의 합은 180°예요.",
+          md: "평행사변형은 **두 쌍의 대변의 길이가 각각 같고, 두 쌍의 대각의 크기가 각각 같아요.** 이웃한 두 각의 크기의 합은 $180^\\circ$예요.",
         },
       ],
     },
@@ -320,11 +320,11 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "평행사변형 ABCD에서 $\\angle A = 65°$예요. $\\angle D$는 몇 도일까요?",
+        prompt: "평행사변형 ABCD에서 $\\angle A = 65^\\circ$예요. $\\angle D$는 몇 도일까요?",
         answer: 115,
         unit: "°",
         hints: ["$\\angle A$와 $\\angle D$는 이웃한 각이에요."],
-        explain: "평행사변형에서 이웃한 두 각의 크기의 합은 180°이므로 $\\angle D = 180° - 65° = 115°$예요.",
+        explain: "평행사변형에서 이웃한 두 각의 크기의 합은 $180^\\circ$이므로 $\\angle D = 180^\\circ - 65^\\circ = 115^\\circ$예요.",
       },
     },
     {

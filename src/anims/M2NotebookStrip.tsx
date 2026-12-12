@@ -94,15 +94,14 @@ function Ticks({ s, s0, s1, k }: { s: Strip; s0: number; s1: number; k: number }
   return <g>{out}</g>;
 }
 
-/** 띠 바깥쪽(side = ±1)에 놓는 이름 */
 /** 띠에서 높이 y0(위 줄)부터 y1(아래 줄)까지의 부분: 띠 옆(side = −1 왼쪽, 1 오른쪽)에 나란한 선으로 묶고 이름을 단다.
- *  옆으로만 밀어서 묶는 선의 두 끝이 두 줄의 높이에 그대로 있다. */
-function Part({ s, y0, y1, side, tex, color }: { s: Strip; y0: number; y1: number; side: number; tex: string; color: string }) {
+ *  옆으로만 밀어서 묶는 선의 두 끝이 두 줄의 높이에 그대로 있다. 이름은 높이 labelY(기본: 가운데)에. */
+function Part({ s, y0, y1, side, tex, color, labelY = (y0 + y1) / 2 }: { s: Strip; y0: number; y1: number; side: number; tex: string; color: string; labelY?: number }) {
   const c = Math.cos(s.phi);
   const dx = side * (HW / c + 0.3);
   const a = at(s, (s.top[1] - (y0 - 0.1)) / c);
   const b = at(s, (s.top[1] - (y1 + 0.1)) / c);
-  const m = at(s, (s.top[1] - (y0 + y1) / 2) / c);
+  const m = at(s, (s.top[1] - labelY) / c);
   const [lx, ly] = P([m[0] + dx + side * 0.32, m[1]]);
   return (
     <g>
@@ -195,11 +194,12 @@ export default function M2NotebookStrip({ t }: AnimProps) {
 
       {/* a, b와 a′, b′ */}
       <Fade show={ab}>
-        <Part s={s1} y0={3} y1={1} side={-1} tex="a" color={GOOD} />
+        {/* a, a′의 이름은 가운데(y = 2)에 두면 점선이 된 둘째 줄에 걸쳐서 그 위 칸 가운데에 */}
+        <Part s={s1} y0={3} y1={1} side={-1} tex="a" color={GOOD} labelY={2.5} />
         <Part s={s1} y0={1} y1={0} side={-1} tex="b" color={GOOD} />
       </Fade>
       <Fade show={ab2}>
-        <Part s={s2} y0={3} y1={1} side={1} tex="a'" color={GOOD} />
+        <Part s={s2} y0={3} y1={1} side={1} tex="a'" color={GOOD} labelY={2.5} />
         <Part s={s2} y0={1} y1={0} side={1} tex="b'" color={GOOD} />
       </Fade>
       <Fade show={row}>
@@ -208,7 +208,7 @@ export default function M2NotebookStrip({ t }: AnimProps) {
 
       {/* 줄 이름 대신 첫 장면의 안내 */}
       <Fade show={1 - seg(t, 3.6, 3.9)}>
-        <Label x={P(at(s1, L1))[0] + 12} y={P(at(s1, L1))[1] - 6} size={18} color={C.inkSoft} anchor="start">
+        <Label x={P(at(s1, L1))[0] + 20} y={P(at(s1, L1))[1] - 6} size={18} color={C.inkSoft} anchor="start">
           넷째 줄을 지나쳐요
         </Label>
       </Fade>

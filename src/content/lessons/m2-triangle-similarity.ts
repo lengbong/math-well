@@ -129,23 +129,23 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "choice",
-            prompt: "$\\triangle ABC$에서 $\\angle A = 50°$, $\\angle B = 60°$이고, $\\triangle DEF$에서 $\\angle D = 50°$, $\\angle F = 70°$예요. 두 삼각형은 닮음일까요?",
+            prompt: "$\\triangle ABC$에서 $\\angle A = 50^\\circ$, $\\angle B = 60^\\circ$이고, $\\triangle DEF$에서 $\\angle D = 50^\\circ$, $\\angle F = 70^\\circ$예요. 두 삼각형은 닮음일까요?",
             choices: ["닮음이에요. $\\triangle ABC \\backsim \\triangle DEF$", "닮음이에요. $\\triangle ABC \\backsim \\triangle DFE$", "각이 한 쌍만 같아서 닮음이 아니에요", "변의 길이를 몰라서 알 수 없어요"],
             answer: 0,
             hints: ["$\\triangle ABC$의 나머지 한 각 $\\angle C$를 구해 보세요.", "크기가 같은 각끼리 대응점이에요."],
-            explain: "$\\angle C = 180° - (50° + 60°) = 70°$예요. $\\angle A = \\angle D = 50°$, $\\angle C = \\angle F = 70°$로 두 쌍의 각이 같으니 AA 닮음이에요. A↔D, C↔F이므로 B↔E이고, $\\triangle ABC \\backsim \\triangle DEF$로 써요.",
+            explain: "$\\angle C = 180^\\circ - (50^\\circ + 60^\\circ) = 70^\\circ$예요. $\\angle A = \\angle D = 50^\\circ$, $\\angle C = \\angle F = 70^\\circ$로 두 쌍의 각이 같으니 AA 닮음이에요. A↔D, C↔F이므로 B↔E이고, $\\triangle ABC \\backsim \\triangle DEF$로 써요.",
           },
         },
         {
           type: "anim",
           anim: "M2TwoAnglesFit",
-          caption: "두 각만 같은 작은 삼각형을 큰 삼각형의 구석에 넣고 키워 보세요. 어디서 꼭 맞나요?",
+          caption: "두 각만 같은 작은 삼각형을 큰 삼각형의 구석에 넣고 키우면 어디서 꼭 맞는지 보세요.",
         },
         {
           type: "callout",
           tone: "idea",
           title: "AA 닮음",
-          md: "**두 쌍의 대응각의 크기가 각각 같으면** 두 삼각형은 닮음이에요. 세 내각의 합이 180°라서 두 각이 같으면 나머지 한 각도 저절로 같아요.",
+          md: "**두 쌍의 대응각의 크기가 각각 같으면** 두 삼각형은 닮음이에요. 세 내각의 합이 $180^\\circ$라서 두 각이 같으면 나머지 한 각도 저절로 같아요.",
         },
       ],
     },
@@ -247,7 +247,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "삼각형은 세 각이 정해지면 모양이 한 가지로 굳어요. 변 하나를 늘이려면 각이 반드시 바뀌어야 하기 때문이에요. 사각형은 달라요. 직사각형을 가로로만 늘여도 네 각은 여전히 90°예요. 각을 그대로 둔 채 변의 길이의 비를 바꿀 수 있어서, 각만으로는 모양이 정해지지 않아요.",
+          md: "삼각형은 세 각이 정해지면 모양이 한 가지로 굳어요. 변 하나를 늘이려면 각이 반드시 바뀌어야 하기 때문이에요. 사각형은 달라요. 직사각형을 가로로만 늘여도 네 각은 여전히 $90^\\circ$예요. 각을 그대로 둔 채 변의 길이의 비를 바꿀 수 있어서, 각만으로는 모양이 정해지지 않아요.",
         },
       ],
       children: [
@@ -334,7 +334,7 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "$\\triangle ABC$와 $\\triangle DEF$에서 $\\angle A = \\angle D = 70°$, $\\angle B = \\angle E = 50°$예요. $\\overline{AB} = 6\\text{ cm}$, $\\overline{DE} = 9\\text{ cm}$, $\\overline{BC} = 8\\text{ cm}$일 때 $\\overline{EF}$의 길이는 몇 cm일까요?",
+        prompt: "$\\triangle ABC$와 $\\triangle DEF$에서 $\\angle A = \\angle D = 70^\\circ$, $\\angle B = \\angle E = 50^\\circ$예요. $\\overline{AB} = 6\\text{ cm}$, $\\overline{DE} = 9\\text{ cm}$, $\\overline{BC} = 8\\text{ cm}$일 때 $\\overline{EF}$의 길이는 몇 cm일까요?",
         answer: 12,
         unit: "cm",
         hints: ["두 쌍의 각이 같으니 AA 닮음이에요. 닮음비를 먼저 구해요.", "변 BC의 대응변은 변 EF예요."],
@@ -395,11 +395,11 @@ const lesson: Lesson = {
       level: 3,
       question: {
         kind: "numeric",
-        prompt: "$\\angle A = 90°$인 직각삼각형 ABC에서 꼭짓점 A에서 빗변 BC에 내린 수선의 발을 D라고 해요. $\\overline{AB} = 6\\text{ cm}$, $\\overline{BC} = 9\\text{ cm}$일 때 $\\overline{BD}$의 길이는 몇 cm일까요?",
+        prompt: "$\\angle A = 90^\\circ$인 직각삼각형 ABC에서 꼭짓점 A에서 빗변 BC에 내린 수선의 발을 D라고 해요. $\\overline{AB} = 6\\text{ cm}$, $\\overline{BC} = 9\\text{ cm}$일 때 $\\overline{BD}$의 길이는 몇 cm일까요?",
         answer: 4,
         unit: "cm",
         hints: ["$\\triangle ABC$와 $\\triangle DBA$를 비교해 보세요. 두 삼각형 모두 직각이 있고, $\\angle B$를 함께 가져요.", "$\\triangle ABC \\backsim \\triangle DBA$에서 $\\overline{AB} : \\overline{DB} = \\overline{BC} : \\overline{BA}$예요."],
-        explain: "$\\triangle ABC$와 $\\triangle DBA$에서 $\\angle BAC = \\angle BDA = 90°$이고 $\\angle B$는 공통이므로 AA 닮음이에요. 대응변끼리 $\\overline{AB} : \\overline{DB} = \\overline{BC} : \\overline{BA}$, 곧 $6 : \\overline{BD} = 9 : 6$이에요. $9 \\times \\overline{BD} = 36$이므로 $\\overline{BD} = 4\\text{ cm}$예요.",
+        explain: "$\\triangle ABC$와 $\\triangle DBA$에서 $\\angle BAC = \\angle BDA = 90^\\circ$이고 $\\angle B$는 공통이므로 AA 닮음이에요. 대응변끼리 $\\overline{AB} : \\overline{DB} = \\overline{BC} : \\overline{BA}$, 곧 $6 : \\overline{BD} = 9 : 6$이에요. $9 \\times \\overline{BD} = 36$이므로 $\\overline{BD} = 4\\text{ cm}$예요.",
       },
     },
   ],
@@ -416,7 +416,7 @@ const lesson: Lesson = {
       actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
       lines: [
         { who: "junho", text: "변을 다 잴 필요가 없었네. 그래서 막대 하나로 충분했구나!" },
-        { who: "pago", text: "막대와 피라미드는 직각과 햇빛의 각이 같아서 AA 닮음이에요." },
+        { who: "pago", text: "막대와 피라미드가 그림자와 만드는 두 삼각형은 직각과 햇빛의 각이 같아 AA 닮음이에요." },
       ],
     },
   ],

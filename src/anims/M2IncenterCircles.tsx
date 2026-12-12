@@ -249,7 +249,8 @@ export default function M2IncenterCircles({ t }: AnimProps) {
       </Fade>
       <Fade show={atI}>
         <Dot at={P(I)} r={6 + 2 * iHit} color={mix(GOLD, GOOD, final)} />
-        <Label x={P(I)[0] + 15} y={P(I)[1] + 19} size={22} weight="bold">
+        {/* 이름은 ∠A의 이등분선(위)과 변 AB로 가는 반지름(왼쪽 위) 사이 빈 곳에 — 세로선 옆에 두면 표시 금처럼 보인다 */}
+        <Label x={P(I)[0] - 15} y={P(I)[1] - 26} size={22} weight="bold">
           I
         </Label>
       </Fade>

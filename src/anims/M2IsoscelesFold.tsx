@@ -113,6 +113,9 @@ export default function M2IsoscelesFold({ t }: AnimProps) {
         <polygon points={pts([A, B, D].map(P))} strokeDasharray="6 5" style={{ fill: "none", stroke: mix(C.surface, GOLD, 0.6), strokeWidth: 1.8 }} />
       </Fade>
 
+      {/* 접기 전에는 삼각형 전체를 한 번 칠해 두 반쪽이 맞닿는 곳에 희미한 금이 보이지 않게 한다 */}
+      {tint === 0 && <polygon points={pts([A, B, Cv].map(P))} style={{ fill: TRI_FILL }} />}
+
       {/* 오른쪽 반(움직이지 않음) */}
       <polygon points={pts([A, D, Cv].map(P))} style={{ fill: TRI_FILL }} />
       <polygon points={pts(ANG_C.map(P))} style={{ fill: BASE_FILL, stroke: GREEN, strokeWidth: 1.8 + 1.6 * baseGlow }} />
