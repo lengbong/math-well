@@ -13,9 +13,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "얼마나 가파른가요?",
-    md: `휠체어 경사로, 미끄럼틀, 산길. 어떤 것은 완만하고 어떤 것은 가팔라요. '가파른 정도'를 수 하나로 말할 수 있을까요?
-
-직선 위에 점 P와 Q가 있어요. P에서 Q까지 가려면 **옆으로 몇 칸, 위로 몇 칸** 가야 하는지 계단이 보여 줘요. 두 점을 끌어 계단을 크게도, 작게도 만들어 보세요. 변하지 않는 것이 있나요?`,
+    comic: [
+      {
+        scene: "park",
+        narration: "놀이터",
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
+        prop: { item: "ruler" },
+        lines: [
+          { who: "minseo", text: "큰 미끄럼틀은 높이 3 m, 옆으로 6 m야." },
+          { who: "harin", text: "작은 미끄럼틀은 높이 2 m, 옆으로 2 m야." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        lines: [
+          { who: "junho", text: "더 높은 큰 미끄럼틀이 더 가파르지! 높이만 보면 돼." },
+          { who: "doyun", text: "타 보면 작은 미끄럼틀이 더 아찔하던데?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "작은 미끄럼틀이 더 낮은데 왜 더 가파를까?" },
+          { who: "pago", text: "옆으로 간 만큼과 위로 간 만큼, 어떻게 견주면 좋을까요?" },
+        ],
+      },
+    ],
+    md: "직선 위의 두 점 P, Q를 끌어 계단을 크게도, 작게도 만들어 보세요. 계단의 크기가 바뀌어도 변하지 않는 것이 있나요?",
     widget: { widget: "SlopeRiseRun", params: { a: 2, b: 0, lock: ["a"], px: 0, qx: 1 } },
   },
 
@@ -43,6 +69,11 @@ const lesson: Lesson = {
             hints: ["$x = 1$일 때와 $x = 4$일 때의 $y$의 값을 각각 구해 빼요."],
             explain: "$x = 1$이면 $y = 3$, $x = 4$이면 $y = 9$예요. $y$의 값의 증가량은 $9 - 3 = 6$이에요. $x$의 값의 증가량 3의 2배예요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2SlopeStairs",
+          caption: "작은 계단과 큰 계단에서 $y$의 값의 증가량은 $x$의 값의 증가량의 몇 배인가요?",
         },
         {
           type: "callout",
@@ -394,6 +425,31 @@ $\\frac{y_2 - y_1}{x_2 - x_1}$ (단, $x_1 \\neq x_2$)
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      prop: { item: "paper", label: "$3 \\div 6 = 0.5 \\qquad 2 \\div 2 = 1$" },
+      lines: [
+        { who: "junho", text: "높이만 보면 안 되는구나! 옆으로 1 m 갈 때 얼마나 올라가는지 봐야 해." },
+        { who: "doyun", text: "큰 건 0.5 m, 작은 건 1 m씩 올라가. 작은 게 더 가팔라!" },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "위로 간 만큼을 옆으로 간 만큼으로 나누면 되는구나." },
+        { who: "pago", text: "직선에서는 그 비율을 기울기라고 해요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2SlopeStairs" },
+    tex: "(\\text{기울기}) = \\frac{(y\\text{의 값의 증가량})}{(x\\text{의 값의 증가량})}",
+    line: "일차함수 $y = ax + b$의 그래프에서 증가량의 비율은 늘 $a$로 일정해요. 이 $a$가 기울기예요.",
+  },
 };
 
 export default lesson;

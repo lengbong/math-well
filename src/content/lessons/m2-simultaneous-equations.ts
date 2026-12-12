@@ -19,9 +19,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "사과 한 개는 얼마일까요?",
-    md: `과일 가게에 묶음 두 가지가 있어요. 사과 2개와 배 1개 묶음은 3500원, 사과 1개와 배 1개 묶음은 2300원이에요. 낱개 값은 적혀 있지 않아요.
-
-두 묶음을 나란히 놓고 견주어 보세요. 한 묶음에서 다른 묶음을 **빼면** 무엇이 남을까요? 아래에서 '더하기'를 '빼기'로 바꿔 보세요.`,
+    comic: [
+      {
+        scene: "shop",
+        narration: "동네 과일 가게",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "clerk", name: "가게 주인", mood: "happy", pose: "point" }],
+        prop: { item: "apple", count: 3 },
+        lines: [
+          { who: "clerk", text: "사과 2개에 배 1개는 3500원, 사과 1개에 배 1개는 2300원!" },
+          { who: "doyun", text: "사과만 하나 사고 싶은데, 낱개 값이 없네." },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "과일 3개에 3500원이니까 하나에 1166원쯤!" },
+          { who: "minseo", text: "사과랑 배 값이 같다는 보장은 없잖아?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "사과 한 개 값을 알아낼 방법이 있을까?" },
+          { who: "pago", text: "두 묶음에서 서로 다른 것은 무엇인가요?" },
+        ],
+      },
+    ],
+    md: "아래에 두 묶음을 나란히 놓았어요. '더하기'를 '빼기'로 바꾸면 무엇이 남는지 보세요.",
     widget: {
       widget: "EliminationWorkbench",
       params: { eq1: [2, 1, 3500], eq2: [1, 1, 2300], op: "add", picture: true, xName: "사과", yName: "배", unit: "원", lock: ["m", "n"] },
@@ -141,6 +167,11 @@ const lesson: Lesson = {
             hints: ["$y$의 계수 3과 $-2$를 둘 다 6으로 맞춰 보세요.", "①에 2, ②에 3을 곱하면 $6y$와 $-6y$가 돼요. 부호가 다르니 더해요."],
             explain: "① $\\times 2$는 $4x + 6y = 26$, ② $\\times 3$은 $9x - 6y = 0$이에요. 더하면 $13x = 26$, $x = 2$예요. ①에 대입하면 $4 + 3y = 13$, $y = 3$이에요. 확인: $3 \\times 2 - 2 \\times 3 = 0$.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2SimultaneousFruit",
+          caption: "묶음을 두 번 사면 개수도 값도 두 배예요. 무엇이 같아지는지 보세요.",
         },
         {
           type: "callout",
@@ -425,6 +456,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "$3500 - 2300 = 1200$" },
+      lines: [
+        { who: "minseo", text: "두 묶음은 사과 1개만 달라. 그러니까 사과는 1200원!" },
+        { who: "junho", text: "그럼 배는 2300원에서 빼면 1100원이네." },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "개수가 다르면 묶음을 두 번 사서 맞추면 되겠다!" },
+        { who: "pago", text: "같은 것을 덜어 내면 미지수 하나가 사라져요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2SimultaneousFruit" },
+    line: "계수를 같게 맞춘 뒤 두 식을 빼거나 더하면 미지수 하나가 사라져요.",
+  },
 };
 
 export default lesson;

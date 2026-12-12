@@ -271,6 +271,16 @@ describe("bubbleChunks", () => {
     expect(join("$\\sin^2\\theta + \\cos^2\\theta = 1$이에요")).toBe("$\\sin^2\\theta + \\cos^2\\theta = 1$이에요");
   });
 
+  it("언제나 묶이지는 않는 식 뒤의 쉼표·마침표는 식 안으로", () => {
+    expect(join("겉넓이는 $12 + 8 + 6 + 10 = 36$, 두 배")).toBe("겉넓이는 $12 + 8 + 6 + 10 = 36,$ 두 배");
+    // 쉼표까지 재면 넘치는 짧은 식은 {…}로 감싼 채 옮긴다 → 식 속 + = 뒤에서도, 식과 쉼표 사이에서도 줄이 바뀌지 않는다
+    expect(join("직선 $y = -2x + 3$, 그래서")).toBe("직선 ${y = -2x + 3},$ 그래서");
+    expect(join("$\\sin^2\\theta + \\cos^2\\theta = 1$, 그래서")).toBe("$\\sin^2\\theta + \\cos^2\\theta = 1,$ 그래서");
+    // 짧은 식은 쉼표째 한 묶음이라 그대로, 물음표 뒤에 말이 이어지면 그대로
+    expect(bubbleChunks("$x = 3$, 맞지?").find((c) => c.keep === "always")?.text).toBe("${x = 3}$,");
+    expect(join("$\\sin^2\\theta + \\cos^2\\theta = 1$?인가")).toBe("$\\sin^2\\theta + \\cos^2\\theta = 1$?인가");
+  });
+
   it("수와 단위, 짧은 따옴표 말은 빈칸에서 갈라지지 않는다", () => {
     expect(join("딱 5 m면 직각")).toBe("딱 5\u00a0m면 직각");
     expect(join("'얼마나 더'가 아니라")).toBe("'얼마나\u00a0더'가 아니라");
