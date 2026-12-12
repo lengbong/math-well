@@ -18,9 +18,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "아이템 두 개, 어느 것부터?",
-    md: `게임에서 아이템 두 개를 얻었어요. 파란 아이템은 점수에 **3점을 더해** 주고, 보라 아이템은 점수를 **2배로** 만들어 줘요. 지금 점수는 1점이에요.
-
-파란 것을 먼저 쓰는 게 좋을까요, 보라 것을 먼저 쓰는 게 좋을까요? 아래 기계에 1을 넣고, '순서 바꾸기'도 눌러 보세요.`,
+    comic: [
+      {
+        scene: "home",
+        narration: "게임하는 중",
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "doyun" }],
+        prop: { item: "phone", label: "지금 점수 1점" },
+        lines: [
+          { who: "junho", text: "아이템 두 개 얻었다! 파랑은 3점 더하기, 보라는 점수 2배야." },
+          { who: "doyun", text: "지금 1점이잖아. 어느 것부터 쓸 거야?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "순서가 무슨 상관이야. 더하고 곱하나, 곱하고 더하나 똑같지!" },
+          { who: "harin", text: "정말 똑같아? 왜 그렇게 생각해?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "두 순서로 다 해 보면 알 수 있지 않을까?" },
+          { who: "pago", text: "파랑 먼저와 보라 먼저, 점수는 정말 같을까요?" },
+        ],
+      },
+    ],
+    md: `아래 기계에 점수 1을 넣고 **'순서 바꾸기'**도 눌러 보세요. 파란 기계가 $+3$, 보라 기계가 $\\times 2$예요.`,
     widget: { widget: "FuncMachineChain", params: { machines: [F_PLUS3, G_TIMES2], x: 1, xRange: [0, 10], swap: true } },
   },
 
@@ -112,6 +138,11 @@ const lesson: Lesson = {
           caption: "'순서 바꾸기'를 눌러 보세요. 같은 수를 넣었는데 나온 수가 같나요?",
         },
         {
+          type: "anim",
+          anim: "H1CompositeOrderBars",
+          caption: "점수를 막대로 놓고 두 순서로 기계를 지나게 했어요. 어느 순서에서 무엇이 두 배가 되는지 보세요.",
+        },
+        {
           type: "text",
           md: "$f$ 다음 $g$이면 1 → 4 → 8이지만, $g$ 다음 $f$이면 1 → 2 → 5예요. **같은 기계 두 대라도 잇는 순서에 따라 다른 함수**가 돼요.\n\n양말을 신고 신발을 신는 것과, 신발을 신고 양말을 신는 것이 다른 것과 같아요.",
         },
@@ -122,6 +153,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "order-matters.3",
           question: {
             kind: "numeric",
             prompt: "$f(x) = x^2$, $g(x) = x - 2$일 때 $(f \\circ g)(5)$의 값은 얼마일까요?",
@@ -369,6 +401,30 @@ const lesson: Lesson = {
       },
     },
   ],
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "happy" }],
+      prop: { item: "phone", label: "8점과 5점" },
+      lines: [
+        { who: "junho", text: "파랑 먼저면 8점, 보라 먼저면 5점! 순서가 중요했네." },
+        { who: "pago", text: "맞아요. $g \\circ f$와 $f \\circ g$는 다른 함수예요." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "harin", mood: "thinking" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "harin", text: "그런데 왜 하필 3점 차이가 나?" },
+        { who: "minseo", text: "파랑을 먼저 쓰면 더한 3점까지 두 배가 되거든." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1CompositeOrderBars" },
+    tex: "(g \\circ f)(x) = g(f(x))",
+    line: "$g \\circ f$는 $f$를 먼저 지나는 함수 하나예요. 순서를 바꾸면 보통 결과가 달라져요.",
+  },
 };
 
 export default lesson;
