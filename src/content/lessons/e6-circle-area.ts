@@ -16,11 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "큰 피자 한 판, 작은 피자 두 판",
-    md: `친구 넷이 피자를 시키려고 해요. 가격이 같다면 **지름 30 cm 피자 한 판**과 **지름 20 cm 피자 두 판** 중 어느 쪽을 먹는 게 이득일까요?
-
-"20 cm가 두 판이면 40 cm니까 두 판이 더 많지!" 정말 그럴까요? 피자의 양은 지름이 아니라 **넓이**로 견줘야 해요.
-
-원은 둥글어서 1 cm² 정사각형으로 빈틈없이 덮을 수가 없어요. 그런데 아래처럼 원을 잘게 잘라 다시 붙여 보면 어떨까요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "넷이 피자 시키는 날",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "pizza", label: "30 cm 한 판 = 20 cm 두 판 값" },
+        lines: [
+          { who: "doyun", text: "지름 30\u00a0cm 한\u00a0판이랑 20\u00a0cm 두\u00a0판이 값이 같대." },
+          { who: "minseo", text: "넷이 먹을 건데 어느 쪽이 더 많을까?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "20\u00a0cm가 두\u00a0판이면 **40\u00a0cm**! 두\u00a0판이 더 많지!" },
+          { who: "harin", text: "피자 양을 지름끼리 더해서 견줘도 될까?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "큰 피자 한\u00a0판과 작은 피자 두\u00a0판, 어느 쪽이 더 넓을까요?" }],
+      },
+    ],
+    md: "원은 둥글어서 1 cm² 정사각형으로 빈틈없이 덮을 수 없어요. 아래처럼 원을 잘게 잘라 다시 붙여 보면 어떨까요?",
     widget: { widget: "CircleSectorRearranger", params: { pieces: 16, radius: 3, labels: false } },
   },
 
@@ -136,6 +157,11 @@ const lesson: Lesson = {
           caption: "'원으로 되돌리기'와 '잘라 붙이기'를 번갈아 눌러 보세요. 파란 굽은 선과 주황 선은 원의 어디에서 왔나요?",
         },
         {
+          type: "anim",
+          anim: "E6PizzaToRectangle",
+          caption: "피자를 16조각으로 잘라 엇갈려 붙여요. 붙인 모양의 가로와 세로가 원의 어디에서 왔는지 보세요.",
+        },
+        {
           type: "text",
           md: "붙여 만든 직사각형을 살펴봐요.\n\n- **가로**(아래 변): 조각의 둥근 가장자리(파란 굽은 선)들이 모인 것, 곧 원주의 반이에요. 위 변의 초록 굽은 선들이 나머지 반이에요.\n- **세로**(주황 선): 조각의 곧은 변, 곧 **반지름**이에요.\n\n원주는 (반지름) × 2 × (원주율)이니, 그 반인 가로는 (반지름) × (원주율)이에요.",
         },
@@ -143,6 +169,8 @@ const lesson: Lesson = {
         { type: "math", tex: "\\begin{gathered} (\\text{원의 넓이}) = (\\text{가로}) \\times (\\text{세로}) \\\\ = (\\text{반지름}) \\times (\\text{원주율}) \\times (\\text{반지름}) \\end{gathered}" },
         {
           type: "check",
+          // 앞에 움직이는 그림이 들어와 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          key: "formula.4",
           question: {
             kind: "numeric",
             prompt: "반지름이 5 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
@@ -410,6 +438,32 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "706.5 cm² > 628 cm²" },
+      lines: [
+        { who: "minseo", text: "반지름이 15\u00a0cm니까 30\u00a0cm 한\u00a0판은 706.5\u00a0cm²야." },
+        { who: "junho", text: "20\u00a0cm는 한\u00a0판에 314\u00a0cm², 두\u00a0판이라도 628\u00a0cm²… 큰 한\u00a0판이 더 넓네!" },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "지름을 더해 보면 안 되고, 넓이로 견줘야 하는구나." },
+        { who: "pago", text: "원의 넓이는 반지름 × 반지름 × 원주율이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6PizzaToRectangle" },
+    tex: "(\\text{원의 넓이}) = (\\text{반지름}) \\times (\\text{반지름}) \\times (\\text{원주율})",
+    line: "원을 잘게 잘라 붙이면 가로가 반지름 × 원주율, 세로가 반지름인 직사각형이 돼요.",
+  },
 };
 
 export default lesson;

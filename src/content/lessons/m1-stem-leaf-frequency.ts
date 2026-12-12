@@ -23,11 +23,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "흩어진 숫자 20개",
-    md: `체육 시간에 반 친구 20명이 1분 동안 줄넘기를 했어요. 선생님 기록장에는 이렇게 적혀 있어요.
-
-67, 72, 58, 80, 64, 75, 91, 69, 70, 83, 61, 77, 72, 86, 60, 79, 54, 73, 88, 65
-
-**몇 회쯤 한 친구가 가장 많을까요?** 숫자만 보고는 한눈에 알기 어려워요. 아래 카드를 십의 자리끼리 모아 보면 어떨까요? 카드를 하나 고르고 들어갈 줄을 눌러 보세요.`,
+    comic: [
+      {
+        scene: "sports",
+        narration: "체육 시간, 1분 줄넘기",
+        actors: [{ who: "teacher", name: "체육 선생님" }, { who: "doyun", mood: "worried" }],
+        lines: [
+          { who: "teacher", text: "20명의 기록이에요. 67, 72, 58, 80, 64, 75, 91…" },
+          { who: "doyun", text: "숫자가 스무\u00a0개나 되니 눈이 빙글빙글해." },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "제일 많이 한 게 91회니까 다들 90회쯤 했겠지!" },
+          { who: "minseo", text: "91회는 한 명뿐인걸. 다른 기록은 어디쯤 몰려 있지?" },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "몇 회쯤 한 친구가 가장 많을까?" },
+          { who: "pago", text: "비슷한 기록끼리 모아 보면 무엇이 보일까요?" },
+        ],
+      },
+    ],
+    md: "아래 카드를 십의 자리끼리 모아 보세요. 카드를 하나 고르고 들어갈 줄을 눌러 보세요.",
     widget: { widget: "StemLeafBuilder", params: { data: JUMP, mode: "stem" } },
   },
 
@@ -59,6 +82,7 @@ const lesson: Lesson = {
             explain: "70, 72, 72, 73, 75, 77, 79로 7개예요. 잎으로 쓰면 0 2 2 3 5 7 9이고, 같은 72가 두 번이니 잎 2도 두 번 써요.",
           },
         },
+        { type: "anim", anim: "M1StemLeafSort" },
         {
           type: "callout",
           tone: "warn",
@@ -384,6 +408,29 @@ $${STEM_TEX}$
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "sports",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "십의 자리끼리 모으니 70회대 줄이 제일 길구나!" },
+        { who: "doyun", text: "70회대가 7명이고, 90회대는 겨우 1명이네." },
+      ],
+    },
+    {
+      scene: "sports",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "줄의 길이만 봐도 기록이 어디에 몰렸는지 보여." },
+        { who: "pago", text: "칸에 나눠 담으면 흩어진 수도 한눈에 읽혀요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1StemLeafSort" },
+    line: "줄기와 잎 그림은 값을 그대로 남기고, 도수분포표는 계급으로 묶어 몰린 곳을 보여요.",
+  },
 };
 
 export default lesson;

@@ -17,9 +17,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "직접 못 재면 빼서 잰다",
-    md: `$\\int x e^{x}\\,dx$는 치환으로도 공식으로도 바로 안 풀려요. 그런데 그림으로 보면 이 적분은 **초록 조각**의 넓이예요.
-
-초록 조각은 주황 사각형에서 파란 조각을 뺀 것이에요. 사각형도, 파란 조각($\\int e^{x}\\,dx$)도 쉽게 구할 수 있어요! $b$를 움직여 초록 + 파랑이 늘 사각형인지 확인해 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "숙제의 마지막 문제",
+        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "doyun", mood: "thinking", pose: "point" }],
+        prop: { item: "paper", label: "$\\int xe^{x}\\,dx$" },
+        lines: [
+          { who: "minseo", text: "치환해도 안 풀리고, 공식표에도 없는 모양이야." },
+          { who: "doyun", text: "$x$랑 $e^{x}$가 곱해져 있어서 그런가 봐." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "따로 적분해서 곱하면 되지! $\\frac{x^2}{2} \\times e^{x}$!" },
+          { who: "harin", text: "곱해진 걸 적분할 때도 따로따로 해도 돼? 왜?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "직접 재기 어려운 넓이를, 쉬운 넓이에서 빼서 잴 수는 없을까요?" }],
+      },
+    ],
+    md: "가로 $x$, 세로 $e^{x}$인 곡선이 주황 사각형을 초록과 파랑으로 나눠요. $b$를 움직여 보세요.",
     widget: { widget: "H3IntegPartsArea", params: { preset: "xex", b: 1.5 } },
   },
 
@@ -39,6 +62,11 @@ const lesson: Lesson = {
           md: "가로를 $f(x) = x$, 세로를 $g(x) = e^{x}$로 놓으면 곡선이 주황 사각형을 두 조각으로 나눠요. 초록은 곡선 왼쪽, 파랑은 곡선 아래예요. 합치면 언제나 사각형 $f(b)\\,g(b)$예요.\n\n가로가 $x$ 그대로라 곡선은 그냥 $y = e^{x}$의 그래프예요. 그래서 파랑은 $e^{x}$ 아래 넓이 $\\int_{0}^{b} e^{x}\\,dx$예요. 초록은 가로로 얇게 자른 띠를 쌓은 것인데, 곡선 위 점 $(x, e^{x})$ 높이의 띠는 길이가 $x$, 두께는 $e^{x}$가 늘어난 만큼($e^{x}\\,dx$)이라 초록은 $\\int_{0}^{b} xe^{x}\\,dx$예요.\n\n$b$를 조금 늘리면 사각형은 **위쪽 띠**와 **오른쪽 띠**만큼 커져요. 위쪽 띠는 초록에, 오른쪽 띠는 파랑에 붙어요. 이것이 곱의 미분법 $(fg)' = fg' + f'g$의 그림이에요.",
         },
         {
+          type: "anim",
+          anim: "H3PartsRectSplit",
+          caption: "같은 $dx$가 만드는 초록 가로 띠와 파랑 세로 띠를 보세요. $b$가 커지면 두 조각은 어떻게 자라나요?",
+        },
+        {
           type: "callout",
           tone: "idea",
           title: "부분적분법",
@@ -47,6 +75,7 @@ const lesson: Lesson = {
         { type: "math", tex: "\\int f g'\\,dx = fg - \\int f' g\\,dx" },
         {
           type: "check",
+          key: "rectangle.4",
           question: {
             kind: "choice",
             prompt: "그림에서 $b = 1$일 때 주황 사각형의 넓이는 $1 \\times e = e$예요. 파랑이 $e - 1$이면 초록은 얼마일까요?",
@@ -391,6 +420,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "따로 적분해서 곱한 건 미분하면 $xe^{x}$가 안 나오네." },
+        { who: "minseo", text: "초록 = 사각형 − 파랑이니까 $xe^{x} - e^{x} + C$야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "직접 못 재는 초록을 사각형에서 파랑을 빼서 잰 거구나." },
+        { who: "pago", text: "미분하면 간단해지는 쪽을 $f$로 놓으면 파랑이 쉬워져요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3PartsRectSplit" },
+    tex: "\\int fg'\\,dx = fg - \\int f'g\\,dx",
+    line: "곡선이 사각형 $fg$를 둘로 나눠서, 구하려는 조각 = 사각형 − 다른 조각이에요.",
+  },
 };
 
 export default lesson;

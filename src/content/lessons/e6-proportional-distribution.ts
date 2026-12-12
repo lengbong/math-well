@@ -22,11 +22,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "낸 돈만큼 나누기",
-    md: `지호는 **4000원**, 서아는 **6000원**을 내서 귤 한 상자를 샀어요. 상자에는 귤이 **20개** 들어 있어요.
-
-"반씩 10개 나누자!" 하면 서아가 조금 서운하겠죠. 서아가 돈을 더 많이 냈으니까요.
-낸 돈의 비는 $4000 : 6000 = 2 : 3$이에요. 귤도 $2 : 3$으로 나누려면 몇 개씩 가져야 할까요? 칸막이를 끌어 찾아보세요.`,
-    widget: { widget: "ShareSplitter", params: { total: 20, target: [2, 3], names: ["지호", "서아"], unit: "개", split: 10, allowParts: false } },
+    comic: [
+      {
+        scene: "shop",
+        narration: "과일 가게 앞",
+        actors: [{ who: "minseo", mood: "happy" }, { who: "junho", mood: "happy" }],
+        prop: { item: "box", label: "귤 20개" },
+        lines: [
+          { who: "minseo", text: "준호는 4000원, 나는 6000원을 내서 귤 한\u00a0상자를 샀어." },
+          { who: "junho", text: "상자에 귤이 **20개** 들었어. 이제 나누자!" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "junho", text: "둘이니까 반씩, **10개**씩 나누면 공평하지!" },
+          { who: "minseo", text: "난 돈을 더 많이 냈는데, 똑같이 10개씩?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "낸 돈이 $4000 : 6000$이에요. 귤 20개를 몇 개씩 나누면 공평할까요?" }],
+      },
+    ],
+    md: "낸 돈의 비는 $4000 : 6000 = 2 : 3$이에요. 칸막이를 끌어 귤 20개도 $2 : 3$으로 나누어 보세요.",
+    widget: { widget: "ShareSplitter", params: { total: 20, target: [2, 3], names: ["준호", "민서"], unit: "개", split: 10, allowParts: false } },
   },
 
   steps: [
@@ -37,12 +59,12 @@ const lesson: Lesson = {
         {
           type: "widget",
           widget: "ShareSplitter",
-          params: { total: 20, target: [2, 3], names: ["지호", "서아"], unit: "개", split: 10, allowParts: false },
-          caption: "띠 한 칸이 귤 1개예요. 칸막이를 옮겨 주황(지호)과 파랑(서아)의 비가 2 : 3이 되는 곳을 찾아보세요. 그때 지호는 몇 개인가요?",
+          params: { total: 20, target: [2, 3], names: ["준호", "민서"], unit: "개", split: 10, allowParts: false },
+          caption: "띠 한 칸이 귤 1개예요. 칸막이를 옮겨 주황(준호)과 파랑(민서)의 비가 2 : 3이 되는 곳을 찾아보세요. 그때 준호는 몇 개인가요?",
         },
         {
           type: "text",
-          md: `칸막이를 8칸째에 놓으면 지호 $${P(8)}$개, 서아 $${Q(12)}$개예요. $${P(8)} : ${Q(12)}$의 두 항을 4로 나누면 $${P(2)} : ${Q(3)}$이고, 두 몫을 더하면 20개 그대로예요.`,
+          md: `칸막이를 8칸째에 놓으면 준호 $${P(8)}$개, 민서 $${Q(12)}$개예요. $${P(8)} : ${Q(12)}$의 두 항을 4로 나누면 $${P(2)} : ${Q(3)}$이고, 두 몫을 더하면 20개 그대로예요.`,
         },
         {
           type: "text",
@@ -71,6 +93,11 @@ const lesson: Lesson = {
       title: "비의 두 수를 더한 만큼 나누기",
       blocks: [
         {
+          type: "anim",
+          anim: "E6TangerineShare",
+          caption: "준호와 민서가 낸 돈을 2000원씩 묶어 보고, 귤 20개도 같은 수의 묶음으로 나누어 보세요.",
+        },
+        {
           type: "widget",
           widget: "ShareSplitter",
           params: { total: 35, target: [3, 4], unit: "개", split: 17, parts: true },
@@ -87,6 +114,8 @@ const lesson: Lesson = {
         { type: "math", tex: "\\begin{gathered} \\text{가} = 35 \\times \\frac{3}{3 + 4} = 15 \\\\ \\text{나} = 35 \\times \\frac{4}{3 + 4} = 20 \\end{gathered}" },
         {
           type: "check",
+          // 앞에 움직이는 그림이 들어와 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          key: "count-parts.4",
           question: {
             kind: "numeric",
             prompt: "45를 $4 : 5$로 비례배분할 때, 앞의 몫은 얼마일까요?",
@@ -145,7 +174,7 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "도입에서 지호와 서아가 낸 돈은 $4000 : 6000$이었어요. 귤 20개를 $4000 + 6000 = 10000$묶음으로 나눌 수는 없죠. 그래서 비의 성질로 **가장 간단한 자연수의 비**로 바꾼 다음 나눠요. $4000 : 6000 = 2 : 3$, $0.6 : 0.4 = 3 : 2$처럼요.",
+          md: "도입에서 준호와 민서가 낸 돈은 $4000 : 6000$이었어요. 귤 20개를 $4000 + 6000 = 10000$묶음으로 나눌 수는 없죠. 그래서 비의 성질로 **가장 간단한 자연수의 비**로 바꾼 다음 나눠요. $4000 : 6000 = 2 : 3$, $0.6 : 0.4 = 3 : 2$처럼요.",
         },
         {
           type: "check",
@@ -236,7 +265,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "낸 만큼 받으니까요. 지호는 4000원으로 귤 8개, 서아는 6000원으로 12개를 받았어요. 둘 다 **500원에 귤 1개꼴**이에요. 1원당 받은 양이 같으니 누구도 손해 보지 않아요.",
+          md: "낸 만큼 받으니까요. 준호는 4000원으로 귤 8개, 민서는 6000원으로 12개를 받았어요. 둘 다 **500원에 귤 1개꼴**이에요. 1원당 받은 양이 같으니 누구도 손해 보지 않아요.",
         },
       ],
       children: [
@@ -246,7 +275,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "반씩 10개면 지호는 400원에 1개꼴, 서아는 600원에 1개꼴이 돼요. 돈을 더 낸 서아가 귤 1개를 더 비싸게 산 셈이라 손해예요. 비율로 견주면 공평한지 아닌지가 또렷해져요.",
+              md: "반씩 10개면 준호는 400원에 1개꼴, 민서는 600원에 1개꼴이 돼요. 돈을 더 낸 민서가 귤 1개를 더 비싸게 산 셈이라 손해예요. 비율로 견주면 공평한지 아닌지가 또렷해져요.",
             },
           ],
           leadsTo: "e6-ratio",
@@ -385,6 +414,32 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "준호 8개 · 민서 12개" },
+      lines: [
+        { who: "harin", text: "돈은 2000원씩 2묶음, 3묶음. 귤도 5묶음으로 나누면 한\u00a0묶음에 4개야." },
+        { who: "junho", text: "나는 2묶음 8개, 민서는 3묶음 12개구나. 반씩은 불공평했네!" },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "둘 다 500원에 귤 1개꼴이 됐어." },
+        { who: "pago", text: "전체를 주어진 비로 나누는 것, 그게 비례배분이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6TangerineShare" },
+    tex: "\\begin{gathered} 20 \\times \\frac{2}{2 + 3} = 8 \\\\ 20 \\times \\frac{3}{2 + 3} = 12 \\end{gathered}",
+    line: "전체를 비의 두 수의 합만큼 묶음으로 똑같이 나누고, 비의 수만큼 묶음을 가져요.",
+  },
 };
 
 export default lesson;

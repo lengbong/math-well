@@ -5,6 +5,9 @@
  * 사분위수 구하는 법(이 레슨 전체에서 이것 하나만 쓴다):
  *   크기순으로 늘어놓고 중앙값을 제2사분위수로 한다. 변량의 개수가 홀수이면 중앙값을 빼고, 짝수이면 그대로 반으로 나눈다.
  *   아래쪽 절반의 중앙값이 제1사분위수, 위쪽 절반의 중앙값이 제3사분위수.
+ * 움직이는 그림: M3BoxPlotFiveNumbers(도입의 11명 기록을 작은 값부터 한 칸씩 줄 세우고, 중앙값 27과 두 절반의 가운데
+ * 20, 33을 찾은 뒤 다섯 개의 수 12, 20, 27, 33, 45만 수직선으로 내려 상자그림을 그린다. 기록을 모두 점으로 찍으면
+ * 네 부분에 2명씩 — 오른쪽 선이 긴 것은 사람이 많아서가 아니라 넓게 흩어져서다). 만화, 도입 위젯, 그림이 같은 자료를 쓴다.
  */
 import type { Lesson } from "@/content/types";
 import type { QuartileBoxState } from "@/widgets/QuartileBoxPlotBuilder";
@@ -33,11 +36,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "다섯 개의 수로 그린 그림",
-    md: `체육 시간에 우리 모둠 11명이 1분 동안 윗몸 일으키기를 했어요. 줄기와 잎 그림이나 히스토그램으로 나타낼 수도 있지만, 학년 전체 여덟 반을 비교하려면 그림이 여덟 장이나 필요해요.
-
-그래서 자료를 **다섯 개의 수**로 줄여 한 줄짜리 그림으로 나타내는 방법이 있어요. 그 그림이 **상자그림**이에요.
-
-아래 점 하나가 친구 한 명이에요. 점을 끌어 보세요. 위의 상자와 선은 어떤 점을 따라 움직이고, 어떤 점에는 꿈쩍하지 않나요?`,
+    comic: [
+      {
+        scene: "sports",
+        narration: "체육 시간, 11명의 1분 윗몸 일으키기",
+        actors: [{ who: "teacher", name: "체육 선생님", mood: "thinking", pose: "think" }, { who: "doyun", mood: "proud" }],
+        lines: [
+          { who: "doyun", text: "우리 모둠은 12회부터 45회까지 다 달라요." },
+          { who: "teacher", text: "학년 여덟\u00a0반 기록을 한눈에 비교하고 싶은데…" },
+        ],
+        prop: { item: "paper", label: "11명 기록" },
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "반마다 평균 하나씩만 적으면 끝이죠!" },
+          { who: "minseo", text: "평균만으로는 기록이 어떻게 퍼졌는지 모르잖아." },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "harin", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "그래프 여덟\u00a0장은 너무 많고, 수\u00a0하나는 너무 적고…" },
+          { who: "pago", text: "기록 11개를 수\u00a0몇\u00a0개로 줄이면, 퍼진 모양까지 한\u00a0줄로 그릴 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "아래 점 하나가 친구 한 명이에요. 점을 끌면서 위의 상자와 선이 어떤 점을 따라 움직이고, 어떤 점에는 꿈쩍하지 않는지 보세요.",
     widget: { widget: "QuartileBoxPlotBuilder", params: { ...SITUP, split: false } },
   },
 
@@ -133,6 +160,11 @@ const lesson: Lesson = {
       title: "상자그림 그리기",
       blocks: [
         {
+          type: "anim",
+          anim: "M3BoxPlotFiveNumbers",
+          caption: "다섯 개의 수만 수직선으로 내려 상자그림을 그리고, 네 부분에 몇 명씩 있는지 세어 보세요.",
+        },
+        {
           type: "text",
           md: `최솟값, 제1사분위수, 제2사분위수, 제3사분위수, 최댓값 다섯 개의 수로 **상자그림**을 그려요.
 
@@ -148,6 +180,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "draw.2",
           question: {
             kind: "choice",
             prompt: "상자그림의 **상자**(제1사분위수부터 제3사분위수까지)에는 자료의 대략 얼마가 들어 있을까요?",
@@ -436,6 +469,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "sports",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "12,\u00a020,\u00a027,\u00a033,\u00a045. 다섯\u00a0개의 수면 한\u00a0줄로 그려져." },
+        { who: "junho", text: "그럼 여덟\u00a0반도 상자그림 여덟\u00a0줄이면 한눈에 보이겠다!" },
+      ],
+    },
+    {
+      scene: "sports",
+      actors: [{ who: "doyun", mood: "proud" }, { who: "teacher", name: "체육 선생님", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "오른쪽 선이 길어도 거기 있는 친구는 2명뿐이에요." },
+        { who: "pago", text: "네\u00a0부분의 사람 수는 거의\u00a0같아요. 길이는 흩어진 정도예요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M3BoxPlotFiveNumbers" },
+    line: "최솟값, 세 사분위수, 최댓값으로 그린 상자그림은 네 부분에 자료가 거의 같은 개수씩 있어요.",
+  },
 };
 
 export default lesson;
