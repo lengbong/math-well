@@ -15,15 +15,15 @@ import { C, Fade, Label, alpha, ease, lerp, mix, seg, stagger, type Color } from
 const T = { sort: 0, quartile: 4.1, five: 7.8, box: 11.6, parts: 15.5, end: 20 };
 
 export const meta: AnimMeta = {
-  title: "윗몸 일으키기 11명의 기록을 다섯 개의 수로 줄여 상자그림을 그리면 네 부분에 2명씩 들어 있어요",
+  title: "윗몸 일으키기 11명의 기록을 다섯 개의 수로 줄여 상자그림을 그리면 사분위수 자리의 3명 말고 네 부분에 2명씩 들어 있어요",
   strand: "data",
   duration: T.end,
   chapters: [
     { at: T.sort, caption: "11명의 윗몸 일으키기 기록(회)을 작은 값부터 크기순으로 줄 세워요." },
-    { at: T.quartile, caption: "가운데 27이 중앙값이에요. 27을 뺀 두 절반의 가운데 20과 33이 사분위수예요." },
+    { at: T.quartile, caption: "가운데 27이 중앙값(제2사분위수)이에요. 27을 뺀 두 절반의 가운데 20과 33이 제1, 제3사분위수예요." },
     { at: T.five, caption: "최솟값, 세 사분위수, 최댓값까지 다섯 개의 수만 수직선으로 내려보내요." },
     { at: T.box, caption: "제1사분위수부터 제3사분위수까지 상자, 중앙값에 세로선, 양 끝까지 선을 그어요." },
-    { at: T.parts, caption: "네 부분에 2명씩 들어 있어요. 오른쪽 선이 긴 것은 그 2명이 넓게 흩어져서예요." },
+    { at: T.parts, caption: "사분위수 자리의 3명을 빼면 네 부분에 2명씩이에요. 오른쪽 선이 긴 것은 그 2명이 넓게 흩어져서예요." },
   ],
   still: T.end,
 };
@@ -186,7 +186,7 @@ export default function M3BoxPlotFiveNumbers({ t }: AnimProps) {
       ))}
       <Fade show={headline}>
         <Label x={240} y={40} size={20} weight="bold" color={C.ink}>
-          네 부분에 2명씩
+          네 부분에 2명씩, 점선 위에 3명
         </Label>
       </Fade>
 
