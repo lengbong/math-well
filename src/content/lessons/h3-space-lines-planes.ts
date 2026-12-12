@@ -16,9 +16,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "기둥이 똑바로 섰는지 어떻게 알까요?",
-    md: `목수가 기둥을 세울 때는 직각자를 기둥에 대 봐요. 그런데 한 번만 대지 않고 **방향을 바꿔 두 번** 대요. 왜 한 번으로는 모자라고, 왜 세 번은 필요 없을까요?
-
-아래 그림의 주황 막대가 기둥이에요. 바닥에는 빨강·파랑·회색 직선이 있어요. 막대를 이리저리 기울이면서 세 직선과 이루는 각이 어떻게 바뀌는지 보세요.`,
+    comic: [
+      {
+        scene: "workshop",
+        actors: [{ who: "worker", name: "목수", mood: "happy", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        prop: { item: "ruler", label: "직각자" },
+        lines: [
+          { who: "worker", text: "기둥에 직각자를 대 보고, 방향을 바꿔 한 번 더 대요." },
+          { who: "doyun", text: "한 번 맞으면 된 거 아니에요?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "한 번 대서 $90^\\circ$면 끝이지. 두 번째는 괜한 거야." },
+          { who: "minseo", text: "확실하려면 사방을 다 재야 하지 않을까?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "한\u00a0번은 모자라고, 세\u00a0번은 필요 없다는 거야?" },
+          { who: "pago", text: "직각자를 몇 번 대야 똑바로 섰다고 할 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "아래 주황 막대가 기둥이에요. 막대를 이리저리 기울이며 바닥의 빨강·파랑·회색 직선과 이루는 각을 보세요.",
     widget: { widget: "H3SpacePoleFloor", params: { mode: "pole", tx: 0, ty: 20 } },
   },
 
@@ -146,6 +171,11 @@ const lesson: Lesson = {
           caption: "막대가 빨강과는 90°예요. 회색 선을 돌려 보세요. 그다음 '좌우로 기울기'를 0°로 맞추고 다시 회색 선을 돌려 보세요.",
         },
         {
+          type: "anim",
+          anim: "H3PoleTwoRightAngles",
+          caption: "바로 위에서 비춘 그림자를 따라가며, 직각자를 두 번 대면 왜 충분한지 보세요.",
+        },
+        {
           type: "text",
           md: `막대가 바닥에 똑바로 섰다는 것은 막대가 **바닥 위의 모든 직선과 수직**이라는 뜻이에요. 막대를 직선 $l$, 바닥을 평면 $\\alpha$라 하면, 이것을 **직선과 평면이 수직**이라 하고 $l \\perp \\alpha$로 써요. 이때 막대가 바닥과 만나는 점 O를 **수선의 발**이라고 해요.
 
@@ -153,6 +183,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "perp-plane.2",
           question: {
             kind: "choice",
             prompt: "막대가 바닥의 빨강 선과는 수직인데, 파랑 선과는 수직이 아니에요. 막대와 바닥은 어떤 관계일까요?",
@@ -376,6 +407,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "한 번만 재면 $90^\\circ$인 채로 기울 수도 있구나!" },
+        { who: "minseo", text: "그렇다고 사방을 다 잴 필요도 없었어." },
+      ],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "worker", name: "목수", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "바닥의 만나는 두 직선과 수직이면, 기둥은 바닥에 수직이에요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3PoleTwoRightAngles" },
+    tex: "\\begin{gathered} l \\perp m,\\ l \\perp n \\implies l \\perp \\alpha \\\\ (m,\\ n\\text{은 } \\alpha \\text{ 위에서 만나는 직선}) \\end{gathered}",
+    line: "직선이 평면 위의 만나는 두 직선과 수직이면 그 평면에 수직이에요.",
+  },
 };
 
 export default lesson;
