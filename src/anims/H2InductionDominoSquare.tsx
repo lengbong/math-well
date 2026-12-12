@@ -4,6 +4,8 @@
  * (i) 첫 도미노를 민다: P(1)은 1 = 1²(파란 한 칸).
  * (ii) 간격이 모두 가깝다: k × k에 ㄱ자 2k + 1칸(초록)을 붙이면 (k + 1) × (k + 1) — k² + (2k + 1) = (k + 1)².
  * 두 가지가 있으니 P(2), P(3), …가 차례로 쓰러지고 정사각형도 한 겹씩 자란다.
+ * 진짜 도미노·정사각형은 P(4)·4 × 4에서 멈추고 뒤는 흐린 도미노로만 쓰러진다 —
+ * 바로 뒤 확인 문제가 4 × 4 → 5 × 5의 ㄱ자 블록 수(9)를 묻는다.
  * 색: P(1) 확인 = 파랑(function), 'P(k)이면 P(k+1)' = 초록(geometry) — 위젯 H2SeqDominoRow와 같다.
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
@@ -33,12 +35,12 @@ const DW = 13;
 const DH = 60;
 const GAP = 51;
 const DX0 = 34;
-const COUNT = 6; // 진짜 도미노 P(1)~P(6)
-const GHOSTS = 2; // 뒤의 흐린 도미노
+const COUNT = 4; // 진짜 도미노 P(1)~P(4)
+const GHOSTS = 4; // 뒤의 흐린 도미노(앞의 셋은 쓰러진다)
 const dx = (i: number) => DX0 + i * GAP; // i = 0부터
 const LEAN = Math.asin((GAP - DW) / DH); // 다음 도미노에 기대는 각
 
-/** 도미노 i가 쓰러지기 시작하는 시각 */
+/** 도미노 i가 쓰러지기 시작하는 시각(4~6은 흐린 도미노) */
 const FALL = [4.4, 8.6, 11.8, 12.6, 13.4, 14.2, 16.9];
 const FALL_DUR = 0.5;
 
@@ -55,7 +57,7 @@ const poly = (ps: Pt[]) => ps.map(([x, y]) => `${r2(x)},${r2(y)}`).join(" ");
 
 /* ───── 정사각형 ───── */
 
-const SQ = 20;
+const SQ = 28;
 const SX = 40;
 const SY = 290; // 아래 왼쪽 꼭짓점
 const BLUE_FILL = mix(C.function, C.paper, 0.68);
@@ -71,7 +73,7 @@ function layerCells(k: number): [number, number][] {
 }
 
 /** 정사각형 한 변 k일 때의 식 */
-const INSTANCE = ["1 = 1^2", "1^2 + 3 = 2^2", "2^2 + 5 = 3^2", "3^2 + 7 = 4^2", "4^2 + 9 = 5^2", "5^2 + 11 = 6^2"];
+const INSTANCE = ["1 = 1^2", "1^2 + 3 = 2^2", "2^2 + 5 = 3^2", "3^2 + 7 = 4^2"];
 
 export default function H2InductionDominoSquare({ t }: AnimProps) {
   const fall = (i: number) => seg(t, FALL[i], FALL[i] + FALL_DUR, (x) => x * x);

@@ -460,7 +460,7 @@ const lesson: Lesson = {
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
         { who: "junho", text: "10번째 칸은 32개가 아니라 $2 + 9 \\times 3 = 29$개였네." },
-        { who: "minseo", text: "뒤집어 얹으면 기둥\u00a010개가 모두 31이니까, 그 반인 155개야." },
+        { who: "minseo", text: "뒤집어 얹으면 기둥\u00a010개가 모두 31이라 310개, 그 반인 155개야." },
       ],
     },
     {

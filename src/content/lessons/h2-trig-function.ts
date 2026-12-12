@@ -90,7 +90,7 @@ const lesson: Lesson = {
         {
           type: "anim",
           anim: "H2TrigMirrorTriangles",
-          caption: "$30^\\circ$의 직각삼각형이 칸을 따라 $150^\\circ$, $210^\\circ$, $330^\\circ$로 옮겨 갈 때 높이와 가로가 어떻게 되는지 지켜보세요.",
+          caption: "$30^\\circ$의 직각삼각형이 칸을 따라 $150^\\circ$, $210^\\circ$로 옮겨 갈 때 높이와 가로가 어떻게 되는지 지켜보세요.",
         },
         {
           type: "text",
@@ -449,8 +449,8 @@ $90^\\circ$, $270^\\circ$에서는 가로가 0이라 나눌 수 없어요. 동�
   ],
 
   summary: {
-    picture: { anim: "H2TrigMirrorTriangles" },
-    tex: "\\begin{gathered} \\sin\\theta = \\frac{y}{r}, \\quad \\cos\\theta = \\frac{x}{r} \\\\ \\sin^2\\theta + \\cos^2\\theta = 1 \\end{gathered}",
+    picture: { anim: "H2TrigMirrorTriangles", params: { all: true } },
+    tex: "\\begin{gathered} \\sin\\theta = \\frac{y}{r}, \\quad \\cos\\theta = \\frac{x}{r} \\\\ \\tan\\theta = \\frac{y}{x} \\\\ \\sin^2\\theta + \\cos^2\\theta = 1 \\end{gathered}",
     line: "sin, cos는 원 위를 도는 점의 높이와 가로예요. 부호는 점이 있는 사분면이 정해요.",
   },
 };

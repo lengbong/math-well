@@ -18,7 +18,7 @@ export const meta: AnimMeta = {
   chapters: [
     { at: T.start, caption: "삼각형 ABC를 감싸는 원(외접원)이에요. 분홍 변 $a$는 ∠A와 마주 봐요." },
     { at: T.slide, caption: "A를 원을 따라 옮겨도 ∠A는 $55^\\circ$ 그대로예요. 같은 호 BC에 대한 원주각이라서요." },
-    { at: T.right, caption: "B의 맞은편 A′에 오면 BA′이 지름이에요. 지름 위의 원주각이라 ∠C는 $90^\\circ$예요." },
+    { at: T.right, caption: "B의 맞은편 A′에 오면 BA′이 지름이에요. 지름 위의 원주각이라 ∠BCA′은 $90^\\circ$예요." },
     { at: T.sine, caption: "빗변이 지름 $2R$인 직각삼각형이에요. ∠A′ $=$ ∠A이니 $\\sin A = \\frac{a}{2R}$예요." },
     { at: T.law, caption: "그래서 $\\frac{a}{\\sin A} = 2R$이에요. 변 ÷ 마주 보는 각의 sin은 늘 외접원의 지름이에요." },
   ],

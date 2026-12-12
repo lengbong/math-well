@@ -427,7 +427,7 @@ $2S$에서 $S$를 빼면 가운데는 다 지워지고 **양 끝만** 남아요:
 
   summary: {
     picture: { anim: "H2GeomShiftSubtract" },
-    tex: "\\begin{gathered} a_n = ar^{n-1} \\\\ S_n = \\frac{a(r^n - 1)}{r - 1} \\end{gathered}",
+    tex: "\\begin{gathered} a_n = ar^{n-1} \\\\ S_n = \\frac{a(r^n - 1)}{r - 1}\\ (r \\ne 1) \\end{gathered}",
     line: "제$n$항은 첫째항에 공비를 $n - 1$번 곱한 값, 합은 공비를 곱해 한 칸 밀어 빼요.",
   },
 };
