@@ -16,9 +16,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "한 시간마다 둘로 나뉘는 세포",
-    md: `어떤 세포는 한 시간마다 둘로 나뉘어요. 처음 1개였다면 1시간 뒤 2개, 2시간 뒤 4개, 3시간 뒤 8개예요.
-
-하루(24시간)가 지나면 몇 개일까요? 아래 막대를 보세요. 다음 막대는 앞 막대 **두 개를 이어 붙인** 것이에요. 항의 개수를 늘리면 막대가 어떻게 자라는지 보세요.`,
+    comic: [
+      {
+        scene: "lab",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        prop: { item: "clock" },
+        lines: [
+          { who: "minseo", text: "이 세포는 한 시간마다 둘로 나뉘어. 1개가 1시간 뒤 2개, 2시간 뒤 4개야." },
+          { who: "doyun", text: "3시간 뒤엔 8개네. 하루가 지나면 몇 개나 될까?" },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "한 시간에 2배니까 $2 \\times 24 = 48$개! 생각보다 적네." },
+          { who: "harin", text: "3시간 만에 벌써 8개인데, 왜 곱하기 24야?" },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "24시간 뒤에는 세포가 몇\u00a0개일까요?" }],
+      },
+    ],
+    md: "처음 1개인 세포가 한 시간마다 둘로 나뉘어요. 아래에서 다음 막대는 앞 막대 **두 개를 이어 붙인** 것이에요. 항의 개수를 늘려 보세요.",
     widget: { widget: "H2SeqGrowthBars", params: { a: 1, r: 2, n: 4, lock: ["a", "r"], showFormula: false } },
   },
 
@@ -145,6 +167,11 @@ const lesson: Lesson = {
           caption: "S 줄의 모든 수에 공비를 곱한 것이 rS 줄이에요. 위아래로 같은 수가 보이나요? '위아래 같은 수 지우기'를 눌러 보세요.",
         },
         {
+          type: "anim",
+          anim: "H2GeomShiftSubtract",
+          caption: "막대마다 2를 곱해 아래로 옮기면 한 칸씩 밀려요. 위아래를 빼면 무엇이 남는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: `$S = 1 + 2 + 4 + 8 + 16$의 모든 항에 2를 곱하면 $2S = 2 + 4 + 8 + 16 + 32$예요. 곱하면 **한 칸씩 다음 항**이 되니까, 한 칸 밀어 놓으면 위아래가 똑같아요.
 
@@ -152,6 +179,7 @@ $2S$에서 $S$를 빼면 가운데는 다 지워지고 **양 끝만** 남아요:
         },
         {
           type: "check",
+          key: "shift-subtract.2",
           question: {
             kind: "numeric",
             prompt: "$1 + 2 + 2^2 + 2^3 + \\cdots + 2^9$을 구해 보세요.",
@@ -377,6 +405,31 @@ $2S$에서 $S$를 빼면 가운데는 다 지워지고 **양 끝만** 남아요:
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "lab",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "48개가 아니었어. 2를 24번 곱하니까 $2^{24}$, 1677만 개가 넘어!" },
+        { who: "minseo", text: "처음이 제1항이니까 24시간 뒤는 제25항 $1 \\times 2^{24}$이야." },
+      ],
+    },
+    {
+      scene: "lab",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "같은 수를 더할 때랑 곱할 때는 자라는 게 완전히 다르네." },
+        { who: "pago", text: "곱해 가는 수열의 합은 공비를 곱해 한 칸 밀어 빼면 양 끝만 남아요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2GeomShiftSubtract" },
+    tex: "\\begin{gathered} a_n = ar^{n-1} \\\\ S_n = \\frac{a(r^n - 1)}{r - 1} \\end{gathered}",
+    line: "제$n$항은 첫째항에 공비를 $n - 1$번 곱한 값, 합은 공비를 곱해 한 칸 밀어 빼요.",
+  },
 };
 
 export default lesson;
