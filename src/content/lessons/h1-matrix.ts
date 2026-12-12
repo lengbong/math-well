@@ -26,9 +26,44 @@ const lesson: Lesson = {
 
   hook: {
     title: "두 달 치 판매표를 한 번에 더하기",
-    md: `새로 문을 연 작은 분식집 1호점과 2호점이 떡볶이·김밥·순대를 한 달 동안 몇 그릇씩 팔았는지 적은 표가 1월 것, 2월 것 두 장 있어요.
-
-두 달을 합친 표를 만들려면 어떻게 할까요? 표의 칸을 하나 눌러 보세요. 세 표에서 **같은 자리**가 함께 금색으로 빛나요. 분홍은 1월, 파랑은 2월, 청록은 합계예요.`,
+    comic: [
+      {
+        scene: "shop",
+        narration: "도윤이 이모네 분식집",
+        actors: [
+          { who: "chef", name: "이모", mood: "happy", pose: "stand" },
+          { who: "doyun", mood: "neutral", pose: "stand" },
+        ],
+        lines: [
+          { who: "chef", text: "1월 표랑 2월 표를 합친\u00a0표 하나만 만들어 줄래?" },
+          { who: "doyun", text: "1호점·2호점에서 떡볶이, 김밥, 순대를 판 그릇\u00a0수네요." },
+        ],
+        prop: { item: "paper", count: 2, label: "1월 표 · 2월 표" },
+      },
+      {
+        scene: "shop",
+        actors: [
+          { who: "junho", mood: "proud", pose: "point" },
+          { who: "harin", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "junho", text: "합친 표? 1월 표 옆에 2월 표를 붙이면 끝!" },
+          { who: "harin", text: "그럼 1호점 김밥이 두\u00a0칸에 나뉘잖아. 그게 왜 합친 거야?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [
+          { who: "doyun", mood: "thinking", pose: "think" },
+          { who: "pago", mood: "thinking", pose: "peek" },
+        ],
+        lines: [
+          { who: "doyun", text: "이모는 김밥이 두\u00a0달 동안 몇\u00a0그릇인지 한\u00a0칸에서 보고 싶대." },
+          { who: "pago", text: "합계 표의 1호점\u00a0김밥 칸에는 몇\u00a0그릇을 적어야 할까요?" },
+        ],
+      },
+    ],
+    md: "표의 칸을 하나 눌러 보세요. 1월(분홍)·2월(파랑)·합계(청록) 세 표에서 **같은 자리**가 함께 금색으로 빛나요.",
     widget: {
       widget: "MatrixTableAdder",
       params: { a: JAN, b: FEB, ...NAMES, aName: "1월", bName: "2월", resultName: "두 달 합계", op: "add", opChoice: false, viewToggle: false },
@@ -89,6 +124,11 @@ const lesson: Lesson = {
           caption: "더하기와 빼기를 바꿔 보고, 칸을 눌러 계산을 확인해 보세요. '행렬로 보기'를 켜도 계산은 그대로인가요?",
         },
         {
+          type: "anim",
+          anim: "H1MatrixSamePlace",
+          caption: "2월의 수가 1월 표의 어느 칸으로 가는지 보세요. 꼴이 다른 두 행렬을 겹치면 어떻게 되는지도 보세요.",
+        },
+        {
           type: "text",
           md: `두 달 합계의 1호점 김밥 칸은 1월 김밥(분홍 5) + 2월 김밥(파랑 4) = 9예요. 다른 칸도 모두 **같은 자리끼리** 더해요. 빼기도 마찬가지예요. 2호점 김밥은 $1 - 3 = -2$, 곧 2월에 2그릇 더 팔았다는 뜻이에요.
 
@@ -96,6 +136,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "add-sub.2",
           question: {
             kind: "numeric",
             prompt: "$A = \\begin{pmatrix} 4 & -1 \\\\ 2 & 3 \\end{pmatrix}$, $B = \\begin{pmatrix} 1 & 5 \\\\ -2 & 0 \\end{pmatrix}$일 때, $A - B$의 $(1, 2)$ 성분을 구해 보세요.",
@@ -431,6 +472,38 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [
+        { who: "junho", mood: "surprised", pose: "stand" },
+        { who: "pago", mood: "happy", pose: "peek" },
+      ],
+      lines: [
+        { who: "junho", text: "1호점 김밥은 5 + 4 = 9그릇! 옆에 붙이는 게 아니라 같은\u00a0칸끼리 더하는 거였네." },
+        { who: "pago", text: "맞아요. 같은\u00a0가게의 같은\u00a0메뉴, 같은 자리끼리 더해요." },
+      ],
+      prop: { item: "paper", label: "5 + 4 = 9" },
+    },
+    {
+      scene: "shop",
+      actors: [
+        { who: "chef", name: "이모", mood: "happy", pose: "cheer" },
+        { who: "doyun", mood: "proud", pose: "point" },
+      ],
+      lines: [
+        { who: "chef", text: "합계 표도 1월 표랑 똑같이 생겼네. 한눈에 보여!" },
+        { who: "doyun", text: "가게 2개, 메뉴 3개 그대로라서 합계도 2×3 행렬이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H1MatrixSamePlace" },
+    tex: "\\begin{aligned} &\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} + \\begin{pmatrix} p & q \\\\ r & s \\end{pmatrix} \\\\ &= \\begin{pmatrix} a + p & b + q \\\\ c + r & d + s \\end{pmatrix} \\end{aligned}",
+    line: "꼴이 같은 두 행렬은 같은 자리의 성분끼리 더하고 빼요. $kA$는 모든 성분에 $k$를 곱해요.",
+  },
 };
 
 export default lesson;
