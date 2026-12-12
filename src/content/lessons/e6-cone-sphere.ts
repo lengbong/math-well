@@ -20,7 +20,7 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "수학 시간, 막대에 종이 붙이기",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }],
+        actors: [{ who: "doyun", mood: "happy" }],
         prop: { anim: "E6ConeSpinSlant", t: 0, params: { closeup: true } },
         lines: [{ who: "doyun", text: "직각삼각형 종이의 4\u00a0cm\u00a0변을 막대에 붙였어. 막대를\u00a0비벼 빙글빙글 돌려 볼게!" }],
       },

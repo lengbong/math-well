@@ -46,7 +46,8 @@ interface View {
   oy: number;
 }
 const MAIN: View = { s: 36, cx: 190, oy: 208 };
-const CLOSE: View = { s: 46, cx: 190, oy: 232 };
+/** 만화 소품: 막대를 짧게 하고 종이를 크게(종이·막대·화살표가 가운데에 오게) */
+const CLOSE: View = { s: 52, cx: 180, oy: 268 };
 
 /** 3차원(x 오른쪽, y 깊이, z 위) → 화면 */
 const at3 = (v: View, x: number, y: number, z: number): Pt => [v.cx + v.s * x, v.oy - v.s * (z + K * y)];
@@ -104,10 +105,10 @@ const standUp = (t: number) => seg(t, 11.3, 12.9);
 
 /* ───── 부품 ───── */
 
-function Stick({ v, show = 1 }: { v: View; show?: number }) {
+function Stick({ v, show = 1, below = 1.1, above = 0.9 }: { v: View; show?: number; below?: number; above?: number }) {
   if (show <= 0.001) return null;
-  const top = at3(v, 0, 0, HGT + 0.9);
-  const bottom = at3(v, 0, 0, -1.1);
+  const top = at3(v, 0, 0, HGT + above);
+  const bottom = at3(v, 0, 0, -below);
   return <Line from={bottom} to={top} color={mix(C.inkFaint, C.inkSoft, 0.5)} width={v.s / 6} opacity={show} />;
 }
 
@@ -141,7 +142,7 @@ export default function E6ConeSpinSlant({ t, params }: AnimProps<{ closeup?: boo
   if (params?.closeup) {
     return (
       <g>
-        <Stick v={CLOSE} />
+        <Stick v={CLOSE} below={0.3} above={0.85} />
         <SpinArrow v={CLOSE} show={1} />
         <Paper v={CLOSE} phi={0} fill={1} />
       </g>

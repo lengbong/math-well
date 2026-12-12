@@ -184,7 +184,8 @@ export default function E6PrismCountRows({ t }: AnimProps) {
         const flash = pulse(t, FLY[e.g].start + FLY[e.g].gap * e.slot - 0.05, 0.5);
         return (
           <g key={`e${i}`}>
-            {flash > 0.001 && <line {...seg2(a, b)} strokeLinecap="round" opacity={r2(flash * 0.8)} style={{ stroke: C.gold, strokeWidth: 8 }} />}
+            {/* 떠나는 순간의 빛: 제 무리 색으로(금색이면 주황 무리 '옆 모서리'와 헷갈린다) */}
+            {flash > 0.001 && <line {...seg2(a, b)} strokeLinecap="round" opacity={r2(flash * 0.35)} style={{ stroke: GROUP_COLOR[e.g], strokeWidth: 10 }} />}
             <line
               {...seg2(a, b)}
               strokeLinecap="round"

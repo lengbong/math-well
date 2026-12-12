@@ -3,7 +3,8 @@
  * 도입의 상자 가(가로 4 cm, 세로 3 cm, 높이 2 cm)에 한 모서리가 1 cm인 쌓기나무를 채운다:
  * 가로 4 cm → 한 줄에 4개, 세로 3 cm → 4개씩 3줄(한 층 12개), 높이 2 cm → 12개씩 2층(모두 24개).
  * 식(4 × 3 × 2 = 24)은 마지막 장면에서만.
- * 색은 레슨의 위젯(CubeVolumeBuilder)과 같다: 1층 주황, 2층 파랑, 상자 테두리 brand. 지금 세는 모서리와 눈금은 금색.
+ * 색은 레슨의 위젯(CubeVolumeBuilder)과 같다: 1층 주황, 2층 파랑, 상자 테두리 brand. 지금 세는 모서리는 굵은 brand, 눈금도 brand
+ *   (금색으로 칠하면 1층의 주황 쌓기나무와 섞여 보이지 않는다).
  * 그림은 교과서의 겨냥도처럼 앞면이 정면이고, 깊이(세로)는 0.7배로 오른쪽 위로 비스듬히 그린다.
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
@@ -127,7 +128,7 @@ for (let j = NY - 1; j >= 0; j--) for (let l = 0; l < NZ; l++) for (let i = 0; i
 
 export default function E6CuboidVolumeCount({ t }: AnimProps) {
   const cover = seg(t, -0.6, -0.1);
-  /** 지금 세는 모서리(금색) */
+  /** 지금 세는 모서리(굵은 brand) */
   const hiX = seg(t, 2.7, 3.0) * (1 - seg(t, 5.8, 6.2));
   const hiY = seg(t, 6.6, 6.9) * (1 - seg(t, 9.6, 10.0));
   const hiZ = seg(t, 10.5, 10.8) * (1 - seg(t, 13.1, 13.5));
@@ -147,7 +148,7 @@ export default function E6CuboidVolumeCount({ t }: AnimProps) {
     return <Cube key={`${i}-${j}-${l}`} i={i} j={j} l={l} lift={lift} show={clamp(p / 0.3, 0, 1)} />;
   });
 
-  const tickColor = (hi: number) => mix(C.inkSoft, C.gold, hi);
+  const tickColor = (hi: number) => mix(C.inkSoft, C.brand, hi);
 
   return (
     <g>
@@ -165,9 +166,9 @@ export default function E6CuboidVolumeCount({ t }: AnimProps) {
 
       <Fade show={cover}>
         {/* 지금 세는 모서리 */}
-        {hiX > 0.001 && <line {...segAttr(V.f00, V.f40)} strokeLinecap="round" style={{ stroke: alpha(C.gold, hiX), strokeWidth: 5 }} />}
-        {hiY > 0.001 && <line {...segAttr(V.f40, V.b40)} strokeLinecap="round" style={{ stroke: alpha(C.gold, hiY), strokeWidth: 5 }} />}
-        {hiZ > 0.001 && <line {...segAttr(V.f00, V.f02)} strokeLinecap="round" style={{ stroke: alpha(C.gold, hiZ), strokeWidth: 5 }} />}
+        {hiX > 0.001 && <line {...segAttr(V.f00, V.f40)} strokeLinecap="round" style={{ stroke: alpha(C.brand, hiX), strokeWidth: 5 }} />}
+        {hiY > 0.001 && <line {...segAttr(V.f40, V.b40)} strokeLinecap="round" style={{ stroke: alpha(C.brand, hiY), strokeWidth: 5 }} />}
+        {hiZ > 0.001 && <line {...segAttr(V.f00, V.f02)} strokeLinecap="round" style={{ stroke: alpha(C.brand, hiZ), strokeWidth: 5 }} />}
         {SEEN_EDGES.map(([a, b], k) => (
           <line key={`e${k}`} {...segAttr(a, b)} strokeLinecap="round" style={{ stroke: C.brand, strokeWidth: 1.8 }} />
         ))}

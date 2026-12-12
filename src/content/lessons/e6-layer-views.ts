@@ -33,7 +33,7 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "proud" }, { who: "minseo", mood: "thinking", pose: "think" }],
         prop: { anim: "E6LayerSlices", t: 0, params: { closeup: true } },
         lines: [
           { who: "junho", text: "이 쌓기나무는 보이는\u00a0것만 세면 돼. 9개야!" },
@@ -429,7 +429,7 @@ const lesson: Lesson = {
 
   summary: {
     picture: { anim: "E6LayerSlices" },
-    line: "층별 모양은 층마다 위에서 본 모양이에요. 칸을 모두 더하면 숨은 것까지 쌓기나무의 수예요.",
+    line: "층별 모양은 층마다 위에서 본 모양이에요. 칸을 모두 더하면 숨은 것까지 센 쌓기나무의 수예요.",
   },
 };
 

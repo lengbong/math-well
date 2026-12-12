@@ -26,7 +26,7 @@ const lesson: Lesson = {
         scene: "home",
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "보이는 면은 세 개뿐이야. ${12+8+6=26}$, 26\u00a0cm²면 돼!" },
+          { who: "junho", text: "보이는 면은 세 개뿐이야. ${12+8+6=26},$ 26\u00a0cm²면 돼!" },
           { who: "minseo", text: "상자를 뒤집으면 안 보이던 면도 나오잖아." },
         ],
       },

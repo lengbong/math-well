@@ -68,6 +68,8 @@ interface Face {
 const BLUE = C.function;
 const GREEN = C.geometry;
 const ORANGE = C.number;
+/** 짝(열)마다 색: 위·아래, 앞·뒤, 오른쪽·왼쪽. 강조 테두리도 제 색으로 — 금색이면 주황 짝(오른쪽·왼쪽)과 헷갈린다 */
+const PAIR_COLOR = [BLUE, GREEN, ORANGE];
 
 const fly = (start: number, i: number) => ({ from: start + 0.45 * i, to: start + 0.45 * i + 0.9 });
 
@@ -171,7 +173,7 @@ export default function E6CuboidSurfacePairs({ t }: AnimProps) {
         {resting
           .filter((s) => s.f.row === 1)
           .map((s, k) =>
-            hiddenGlow > 0.001 ? <polygon key={`g${k}`} points={ptsAttr(s.q)} strokeLinejoin="round" style={{ fill: "none", stroke: alpha(C.gold, hiddenGlow), strokeWidth: 3.5 }} /> : null,
+            hiddenGlow > 0.001 ? <polygon key={`g${k}`} points={ptsAttr(s.q)} strokeLinejoin="round" style={{ fill: "none", stroke: alpha(s.f.color, hiddenGlow), strokeWidth: 3.5 }} /> : null,
           )}
         {BOX_HIDDEN.map(([a, b], k) => (
           <line key={`h${k}`} {...segAttr(P(a), P(b))} strokeDasharray="5 4" strokeLinecap="round" style={{ stroke: alpha(C.brand, 0.6), strokeWidth: 1.4 }} />
@@ -213,7 +215,7 @@ export default function E6CuboidSurfacePairs({ t }: AnimProps) {
         const g = pulse(t, 10.7 + 0.6 * c, 1.0);
         if (!(g > 0.001)) return null;
         const b = pairBox(c);
-        return <rect key={`p${c}`} x={b.x} y={b.y} width={b.w} height={b.h} rx={8} style={{ fill: "none", stroke: alpha(C.gold, g), strokeWidth: 3 }} />;
+        return <rect key={`p${c}`} x={b.x} y={b.y} width={b.w} height={b.h} rx={8} style={{ fill: "none", stroke: alpha(PAIR_COLOR[c], g), strokeWidth: 3 }} />;
       })}
 
       <Fade show={seenSum}>
