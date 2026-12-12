@@ -17,13 +17,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "아무리 해도 딱 맞지 않는 점",
-    md: `아래 그림에는 점으로 만든 정사각형이 있어요. 왼쪽 보라 정사각형 **하나**와, 오른쪽의 똑같은 파란 정사각형 **두 개**예요.
-
-a와 b를 바꿔 **두 쪽 점의 수를 똑같이** 만들어 보세요. 아깝게 1 차이가 나는 쌍은 있어도, 딱 맞는 쌍은 나오지 않아요.
-
-이 놀이는 √2와 이어져 있어요. 딱 맞는 쌍이 있다면 √2를 분수 $\\frac{a}{b}$로 쓸 수 있게 되거든요(이유는 4단계에서 봐요).
-
-그런데 수는 끝이 없어요. 더 큰 수에서는 맞을지도 모르잖아요? **'절대 안 된다'를 어떻게 확신할 수 있을까요?**`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "16개 · 18개" },
+        lines: [
+          { who: "minseo", text: "점 정사각형 하나와 똑같은 정사각형 둘, 점 수를 맞춰 보자." },
+          { who: "harin", text: "$4 \\times 4$는 16개, $3 \\times 3$ 두 개는 18개. 안 맞네." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
+        prop: { item: "paper", label: "49개 · 50개" },
+        lines: [
+          { who: "harin", text: "$7 \\times 7$은 49개, $5 \\times 5$ 두 개는 50개! 1 차이야." },
+          { who: "junho", text: "더 큰 수로 계속\u00a0해\u00a0보면 언젠가 딱 맞겠지!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "100번 해 봐도 '절대 안 맞는다'고는 말 못 하잖아." },
+          { who: "pago", text: "끝없는 수를 다 확인하지 않고도 '절대'를 알 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "아래 그림에서 a와 b를 바꿔 보라 정사각형 하나와 파란 정사각형 둘의 **점 수를 똑같이** 만들어 보세요. 딱 맞는 쌍이 있다면 √2를 분수 $\\frac{a}{b}$로 쓸 수 있게 돼요(이유는 4단계에서 봐요).",
     widget: { widget: "SetLogicParityGrid", params: { mode: "root2", a: 4, b: 3 } },
   },
 
@@ -153,6 +175,11 @@ a와 b를 바꿔 **두 쪽 점의 수를 똑같이** 만들어 보세요. 아깝
           caption: "7 × 7 = 49개와 5 × 5 두 묶음 = 50개. 아깝게 1 차이예요. 더 큰 수에서는 딱 같아질까요?",
         },
         {
+          type: "anim",
+          anim: "H1Root2HalfSquares",
+          caption: "√2가 분수 $\\frac{a}{b}$라고 가정하고 정사각형으로 따라가 봐요. 어디에서 말이 안 되게 되나요?",
+        },
+        {
           type: "text",
           md: `결론을 부정했더니 **말이 안 되는 결과(모순)** 가 나오면, 결론이 참일 수밖에 없어요. 이런 증명 방법을 **귀류법**이라고 해요.
 
@@ -170,6 +197,7 @@ a와 b를 바꿔 **두 쪽 점의 수를 똑같이** 만들어 보세요. 아깝
         { type: "math", tex: "a = 2c \\;\\Rightarrow\\; b^2 = 2c^2" },
         {
           type: "check",
+          key: "contradiction.5",
           question: {
             kind: "puzzle",
             prompt: "$b \\ge 3$인 범위에서 $a^2$과 $2b^2$의 **차이가 1**인 쌍을 찾아보세요. (딱 맞는 쌍은 절대 없다는 것을 방금 증명했어요.)",
@@ -481,6 +509,30 @@ $40^2 + 40 + 41 = 1681 = 41 \\times 41$
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "proud", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "harin", text: "딱 맞는 쌍이 있다고 하면, 약분해도 $a$도 $b$도 짝수가 돼. 모순이야." },
+        { who: "junho", text: "그럼 아무리 큰 수로 해도 절대 안 맞는구나!" },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "다 해 보지 않고도 '절대'라고 말할 수 있네." },
+        { who: "pago", text: "맞아요. 결론을 부정해서 모순이 나오면 결론이 참이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1Root2HalfSquares" },
+    tex: "\\begin{gathered} \\frac{a+b}{2} \\ge \\sqrt{ab} \\;\\; (a > 0,\\ b > 0) \\\\ \\text{등호는 } a = b\\text{일 때} \\end{gathered}",
+    line: "결론을 부정해 모순이 나오면 결론이 참이에요(귀류법). 두 양수의 산술평균은 기하평균 이상이에요.",
+  },
 };
 
 export default lesson;

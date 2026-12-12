@@ -27,12 +27,46 @@ const lesson: Lesson = {
 
   hook: {
     title: "이 게임, 해 볼 만할까?",
-    md: `축제 부스에서 동전 2개를 던지는 게임을 해요. **앞면이 나온 개수 × 500원**을 상금으로 줘요. 참가비는 600원이에요.
-
-앞면이 2개면 1000원을 받으니 이득이고, 0개면 한 푼도 못 받아요. 그럼 **여러 번 하면** 이득일까요, 손해일까요?
-
-아래 시소 판에는 앞면의 개수 0, 1, 2(파랑)가 있고, 그 개수가 나올 확률만큼 분홍 블록이 쌓여 있어요. 주황 받침점은 어디쯤에 있나요?`,
+    md: "아래 시소 판에는 앞면의 개수 0, 1, 2(파랑)가 있고, 그 개수가 나올 확률만큼 분홍 블록이 쌓여 있어요. 주황 받침점은 어디쯤에 있나요?",
     widget: { widget: "H2StatsBalanceBeam", params: { values: [0, 1, 2], den: 4, counts: [1, 2, 1], fulcrum: "mean", name: "X", table: false, meanLabel: "받침점의 자리" } },
+
+    comic: [
+      {
+        scene: "street",
+        narration: "학교 축제 부스",
+        actors: [
+          { who: "clerk", name: "부스 선배", mood: "happy", pose: "point" },
+          { who: "doyun", mood: "happy" },
+        ],
+        prop: { item: "coin", count: 2 },
+        lines: [
+          { who: "clerk", text: "동전 2개를 던져서 앞면 하나에 500원! 참가비는 600원이야." },
+          { who: "doyun", text: "앞면이 2개면 1000원이네." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [
+          { who: "junho", mood: "proud", pose: "cheer" },
+          { who: "minseo", mood: "worried" },
+        ],
+        lines: [
+          { who: "junho", text: "1000원 받으면 400원이 남아! 여러 판 하면 언젠가는 이득이지." },
+          { who: "minseo", text: "앞면이 0개면 600원을 그냥 잃는데…" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [
+          { who: "harin", mood: "thinking", pose: "think" },
+          { who: "pago", pose: "peek" },
+        ],
+        lines: [
+          { who: "harin", text: "이길 때도 질 때도 있으면, 여러 판 하면 어떻게 돼?" },
+          { who: "pago", text: "그럼 한 판에 상금을 평균 얼마씩 받는 셈일까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -128,6 +162,11 @@ const lesson: Lesson = {
           },
         },
         {
+          type: "anim",
+          anim: "H2StatsBalanceMean",
+          caption: "결과 10개를 쌓은 시소에서, 결과의 평균과 값 × 확률의 합이 왜 같은지 보세요.",
+        },
+        {
           type: "text",
           md: "시소가 수평이 되는 받침점이 $X$의 **평균**이에요. 기댓값이라고도 하고 $\\mathrm{E}(X)$로 써요. 계산은 '**값(파랑) × 확률(분홍)**'을 모두 더하면 돼요.",
         },
@@ -137,6 +176,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "balance-point.4",
           question: {
             kind: "numeric",
             prompt: "복권 한 장의 상금은 0원(확률 0.7), 1000원(확률 0.2), 5000원(확률 0.1)이에요. 상금의 기댓값은 몇 원일까요?",
@@ -429,6 +469,37 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [
+        { who: "junho", mood: "worried" },
+        { who: "doyun", mood: "thinking", pose: "think" },
+      ],
+      lines: [
+        { who: "junho", text: "받침점이 1이니까 앞면은 평균\u00a01개, 상금은 평균 500원…" },
+        { who: "doyun", text: "참가비가 600원이니 한\u00a0판에 평균 100원씩 손해네." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [
+        { who: "minseo", mood: "happy" },
+        { who: "pago", mood: "proud" },
+      ],
+      lines: [
+        { who: "minseo", text: "1000원 받는 판만 보면 안\u00a0되고, 확률만큼 무게를 줘야 해." },
+        { who: "pago", text: "맞아요. 값 × 확률을 모두 더한 기댓값이 여러 판의 평균이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2StatsBalanceMean" },
+    tex: "\\begin{aligned} \\mathrm{E}(X) &= x_1p_1 + \\cdots + x_np_n \\\\ \\mathrm{V}(X) &= \\mathrm{E}(X^2) - \\{\\mathrm{E}(X)\\}^2 \\end{aligned}",
+    line: "값 × 확률을 모두 더하면 시소의 받침점, 곧 평균이에요. 받침점에서 흩어진 정도가 분산이에요.",
+  },
 };
 
 export default lesson;
