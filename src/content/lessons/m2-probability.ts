@@ -2,6 +2,8 @@
  * 확률의 뜻 — 중2 확률.
  * 상대도수가 가까워지는 값 → (사건이 일어나는 경우의 수) ÷ (모든 경우의 수) → "똑같이 일어난다"는 조건 → 0 이상 1 이하.
  * 위젯: SampleSpaceGrid(두 주사위·두 동전의 경우의 표, 실험 포함), ChanceSpinner(회전판 실험, 초6 위젯 재사용)
+ * 움직이는 그림: M2ProbabilitySumPiles(두 주사위의 36칸을 같은 합끼리 쌓으면 높이가 1, 2, …, 6, …, 2, 1칸 —
+ * 합은 11가지여도 똑같이 나오지 않는다. 합이 7일 확률 6/36, 합이 2일 확률 1/36). 만화의 보드게임, 도입 위젯(합을 적은 표), 그림이 같은 표를 쓴다.
  */
 import type { Lesson } from "@/content/types";
 import type { SampleSpaceGridState } from "@/widgets/SampleSpaceGrid";
@@ -22,11 +24,29 @@ const lesson: Lesson = {
 
   hook: {
     title: "어느 수에 걸까?",
-    md: `주사위 두 개를 던져 **두 눈의 수의 합**만큼 말을 움직이는 보드게임을 해요. 던지기 전에 합을 미리 맞히면 한 번 더 던질 수 있어요.
-
-하준이는 "합은 2부터 12까지 11가지니까, 뭘 골라도 똑같아." 하고 말해요. 정말 그럴까요?
-
-아래에서 **100번**, **1000번**을 눌러 실제로 던져 보세요. 칸마다 나온 횟수가 적혀요. 어떤 합이 자주 나오나요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "주사위 두 개로 하는 보드게임",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }],
+        prop: { item: "dice", count: 2 },
+        lines: [{ who: "doyun", text: "던지기 전에 두 눈의 합을 맞히면 한\u00a0번 더 던질 수 있어!" }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "합은 2부터 12까지 11가지니까 뭘 골라도 똑같아. 난\u00a012!" },
+          { who: "minseo", text: "12가 나오려면 두 주사위가 다 6이어야 하잖아." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "11가지 합은 정말 똑같은 정도로 나올까요? 어느 합에 걸면 좋을까요?" }],
+      },
+    ],
+    md: "아래에서 **100번**, **1000번**을 눌러 실제로 던져 보세요. 칸마다 나온 횟수가 적혀요.",
     widget: {
       widget: "SampleSpaceGrid",
       params: { cellLabel: "sum", run: true, headerSelect: false },
@@ -87,12 +107,14 @@ const lesson: Lesson = {
           params: { labelChoices: ["pair", "sum"], cellLabel: "sum" },
           caption: "합이 7인 칸을 모두 칠해 보세요. 확률은 얼마인가요? 합이 2인 칸은요?",
         },
+        { type: "anim", anim: "M2ProbabilitySumPiles", caption: "36칸을 같은 합끼리 쌓으면 합마다 높이가 어떻게 다른지 보세요." },
         {
           type: "math",
           tex: "p = \\frac{(\\text{사건 A가 일어나는 경우의 수})}{(\\text{모든 경우의 수})} = \\frac{a}{n}",
         },
         {
           type: "check",
+          key: "counting.3",
           question: {
             kind: "numeric",
             prompt: "서로 다른 주사위 두 개를 동시에 던질 때, 두 눈의 수의 합이 **8**일 확률을 구해 보세요. (분수로 써도 돼요. 예: 1/6)",
@@ -427,6 +449,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "합이 7인 칸은 6칸, 12인 칸은 1칸뿐이야. 7이 6배나 잘 나와." },
+        { who: "junho", text: "11가지라고 다 똑같이 나오는 게 아니었구나!" },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "다음 판엔 7에 걸어야지." },
+        { who: "pago", text: "똑같이 나오는 건 36칸이에요. 그 칸을 세어서 나눠요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M2ProbabilitySumPiles" },
+    tex: "\\begin{gathered} p = \\frac{a}{n} \\\\ 0 \\le p \\le 1 \\end{gathered}",
+    line: "모든 경우가 똑같이 일어날 때, 사건의 경우의 수를 모든 경우의 수로 나눠요.",
+  },
 };
 
 export default lesson;
