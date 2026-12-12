@@ -17,11 +17,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "누구를 주머니에 넣을까요?",
-    md: `선생님이 "우리 반에서 **키가 큰 학생**은 앞으로 나오세요"라고 하면 교실이 시끄러워져요. 170 cm인 친구는 나가야 할까요? 사람마다 생각이 달라요.
-
-그런데 "**키가 170 cm 이상인 학생**은 나오세요"라고 하면 다툼이 없어요. 누가 나갈지 모두 똑같이 정할 수 있으니까요.
-
-수학에서도 이렇게 **넣을지 말지 분명한 모임**을 주머니처럼 다뤄요. 아래 구슬 가운데 **12의 약수**를 골라 주머니에 넣어 보세요. 몇 개가 들어가나요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "teacher", mood: "neutral", pose: "point" }, { who: "junho", mood: "proud", pose: "cheer" }],
+        lines: [
+          { who: "teacher", text: "키가 큰 학생은 앞으로 나오세요." },
+          { who: "junho", text: "170 cm인 저는 당연히 나가야죠!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "doyun", text: "180 cm는 넘어야 큰 거 아냐?" },
+          { who: "minseo", text: "누가 나갈지 사람마다 다르네." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "왜 다들 고르는 사람이 다르지?" },
+          { who: "pago", text: "누가 골라도 똑같은 모임이 되려면 무엇이 필요할까요?" },
+        ],
+      },
+    ],
+    md: "아래 구슬 가운데 **12의 약수**를 골라 주머니에 넣어 보세요. 몇 개가 들어가나요?",
     widget: { widget: "SetLogicBagBuilder", params: { rule: "12의 약수" } },
   },
 
@@ -229,6 +251,11 @@ $A \\subset B$이지만 $A \\neq B$일 때, 곧 작은 원이 큰 원 안에 들
           caption: "구슬 a, b, c로 만들 수 있는 주머니 모양을 모두 모아 보세요. 빈 주머니도 한 가지예요.",
         },
         {
+          type: "anim",
+          anim: "H1SubsetDoubling",
+          caption: "구슬 a, b, c를 하나씩 넣을지 뺄지 정해 봐요. 주머니 모양은 어떻게 늘어나나요?",
+        },
+        {
           type: "text",
           md: `$\\{a, b, c\\}$의 부분집합은 구슬마다 **넣을지, 뺄지** 정하면 하나씩 만들어져요.
 
@@ -237,6 +264,7 @@ a를 넣을까 뺄까(2가지), b를 넣을까 뺄까(2가지), c를 넣을까 �
         { type: "math", tex: "2 \\times 2 \\times 2 = 2^{3} = 8" },
         {
           type: "check",
+          key: "subset-count.3",
           question: {
             kind: "numeric",
             prompt: "집합 $\\{1, 2, 3, 4\\}$의 부분집합은 모두 몇 개일까요?",
@@ -434,6 +462,28 @@ a를 넣을까 뺄까(2가지), b를 넣을까 뺄까(2가지), c를 넣을까 �
       },
     },
   ],
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "harin", text: "'170 cm 이상'이라고 하면 누가 골라도 똑같아." },
+        { who: "junho", text: "그럼 170 cm인 나는 확실히 나가는 거네!" },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "12의 약수처럼 기준이 분명해야 주머니에 담을 수 있구나." },
+        { who: "pago", text: "맞아요. 넣을지 말지 분명한 모임을 집합이라고 해요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1SubsetDoubling" },
+    line: "넣을지 말지 분명한 모임이 집합이에요. 원소가 $n$개인 집합의 부분집합은 $2^n$개예요.",
+  },
 };
 
 export default lesson;
