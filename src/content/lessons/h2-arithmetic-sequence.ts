@@ -16,9 +16,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "블록으로 계단을 쌓아요",
-    md: `블록으로 계단을 쌓아요. 첫째 칸에는 블록 2개, 그다음 칸마다 블록을 **3개씩 더** 얹어요.
-
-10번째 칸에는 블록이 몇 개 필요할까요? 계단 10칸을 다 쌓으려면 모두 몇 개가 필요할까요? 하나하나 세지 않고 알아내는 방법을 찾아봐요. 먼저 아래 계단에서 **주황 블록**과 **보라 블록**을 눈여겨보세요.`,
+    comic: [
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "box", count: 3 },
+        lines: [
+          { who: "doyun", text: "블록 계단을 쌓자. 첫째 칸은 2개, 칸마다 3개씩 더 얹는 거야." },
+          { who: "minseo", text: "10칸까지 쌓으면 블록이 모두 몇 개 필요할까?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "10번째 칸은 $2 + 3 \\times 10$, 그러니까 32개! 나머지도 이렇게 세면 돼." },
+          { who: "harin", text: "첫째 칸에는 3개를 얹지 않았잖아?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "10번째 칸은 몇\u00a0개일까요? 하나씩 세지 않고 모두 더할 수는 없을까요?" }],
+      },
+    ],
+    md: "첫째 칸에 블록 2개, 그다음 칸마다 **3개씩 더** 얹는 계단이에요. 아래 계단에서 **주황 블록**과 **보라 블록**을 눈여겨보세요.",
     widget: { widget: "H2SeqStairPairer", params: { a: 2, d: 3, n: 5, lock: ["a", "d"], showFormula: false } },
   },
 
@@ -149,6 +171,11 @@ const lesson: Lesson = {
           caption: "'거꾸로 하나 더 쌓기'를 켜 보세요. 같은 계단을 뒤집어 얹으면 기둥들의 높이가 어떻게 되나요? 공차나 개수를 바꿔도 그런가요?",
         },
         {
+          type: "anim",
+          anim: "H2ArithStairFlip",
+          caption: "도입의 계단 $2, 5, \\dots, 29$를 거꾸로 하나 더 쌓아 얹어요. 기둥의 높이를 지켜보세요.",
+        },
+        {
           type: "text",
           md: `회색 점선 계단은 원래 계단을 **거꾸로 뒤집은 것**이에요. 원래 계단은 오른쪽으로 갈수록 보라 블록 하나씩 높아지고, 뒤집은 계단은 하나씩 낮아져요. 그래서 둘을 합친 기둥은 **모두 같은 높이** $a_1 + a_n$이 돼요.
 
@@ -160,6 +187,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "gauss-pair.3",
           question: {
             kind: "numeric",
             prompt: "$1 + 2 + 3 + \\cdots + 100$을 구해 보세요.",
@@ -425,6 +453,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "10번째 칸은 32개가 아니라 $2 + 9 \\times 3 = 29$개였네." },
+        { who: "minseo", text: "뒤집어 얹으면 기둥\u00a010개가 모두 31이라 310개, 그 반인 155개야." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "공차는 $n - 1$번 더하고, 합은 (첫째항 + 끝항) × 개수 ÷ 2예요." }],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2ArithStairFlip" },
+    tex: "\\begin{gathered} a_n = a + (n-1)d \\\\ S_n = \\frac{n(a_1 + a_n)}{2} \\end{gathered}",
+    line: "제$n$항은 첫째항에 공차를 $n - 1$번 더한 값, 합은 거꾸로 짝지어 반으로 나눠요.",
+  },
 };
 
 export default lesson;

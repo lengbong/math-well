@@ -17,9 +17,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "손해 보지 않는 떡볶이 값은?",
-    md: `떡볶이 가게에서 한 그릇 값을 $x$천 원으로 정하면 하루 이익이 $y = -x^2 + 6x - 5$ (만 원)이 된다고 해요. 값이 너무 싸면 팔아도 남는 게 없고, 너무 비싸면 손님이 오지 않아요.
-
-검은 점을 끌어 값을 2천 원, 6천 원으로 정해 보세요. 막대가 초록이면 이익, 빨강이면 손해예요. 이익이 0보다 큰 값은 몇 천 원부터 몇 천 원 사이일까요?`,
+    comic: [
+      {
+        scene: "shop",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "bill", label: "$y = -x^2 + 6x - 5$" },
+        lines: [
+          { who: "doyun", text: "떡볶이를 $x$천 원에 팔면 하루 이익이 $y$만 원이래." },
+          { who: "minseo", text: "2천 원에 팔면 3만 원이 남네." },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "비쌀수록 많이 남지! 9천 원 받자." },
+          { who: "harin", text: "9를 넣으면 이익이 $-32$인데?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "surprised" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "헉, 32만 원 손해잖아!" },
+          { who: "pago", text: "이익이 나는 값은 얼마부터 얼마까지일까요?" },
+        ],
+      },
+    ],
+    md: "검은 점을 끌어 값을 2천 원, 6천 원으로 정해 보세요. 막대가 초록이면 이익, 빨강이면 손해예요.",
     widget: {
       widget: "QuadIneqShadowStrip",
       params: { a: -1, p: 3, q: 4, sign: ">", lock: ["a", "vertex", "sign"], probe: true, probeX: 2, view: [-1, 7, -6, 6] },
@@ -128,12 +153,18 @@ const lesson: Lesson = {
           },
         },
         {
+          type: "anim",
+          anim: "H1FlipSignSameShadow",
+          caption: "이익 식의 양변에 $-1$을 곱해 봐요. 그래프와 부등호는 어떻게 바뀌나요?",
+        },
+        {
           type: "callout",
           tone: "warn",
           md: "$x^2$ 앞이 음수인 부등식, 예를 들어 $-x^2 + 4x - 3 > 0$은 양변에 $-1$을 곱해 $x^2 - 4x + 3 < 0$으로 바꿔 풀면 편해요. **음수를 곱하면 부등호의 방향이 바뀌는 것**을 잊지 마세요.",
         },
         {
           type: "check",
+          key: "make-shadow.3",
           question: {
             kind: "numeric",
             prompt: "$-x^2 + 4x - 3 > 0$을 만족하는 정수 $x$의 값은 얼마일까요?",
@@ -435,6 +466,29 @@ const lesson: Lesson = {
       },
     },
   ],
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
+      lines: [
+        { who: "minseo", text: "양변에 $-1$을 곱하면\n$x^2 - 6x + 5 < 0$이야." },
+        { who: "harin", text: "$(x - 1)(x - 5) < 0$이니까\n$1 < x < 5$구나!" },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "9천 원은 너무 비쌌구나. 3천 원쯤 받을래." },
+        { who: "pago", text: "맞아요. 1천 원과 5천 원 사이에서만 이익이 나요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1FlipSignSameShadow" },
+    tex: "\\begin{gathered} (x - \\alpha)(x - \\beta) < 0 \\\\ \\iff \\alpha < x < \\beta \\quad (\\alpha < \\beta) \\end{gathered}",
+    line: "이차부등식의 해는 포물선이 $x$축보다 위나 아래인 곳이에요. 음수를 곱하면 부등호도 뒤집어요.",
+  },
 };
 
 export default lesson;

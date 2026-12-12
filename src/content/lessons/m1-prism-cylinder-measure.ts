@@ -16,11 +16,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "캔 하나에 드는 재료와 음료",
-    md: `음료수 캔을 만드는 공장에서는 두 가지를 꼭 계산해요. 캔 하나를 만드는 데 드는 **얇은 금속판의 넓이**와, 캔에 담을 수 있는 **음료의 양**이에요.
-
-앞의 것은 캔의 **겉넓이**(겉을 싸는 포장지의 넓이), 뒤의 것은 **부피**(안에 담기는 양)예요. 그런데 둥근 옆면은 자로 잴 수가 없어요.
-
-아래 원기둥의 '펼치기'를 끝까지 끌어 보세요. 파란 테두리를 잘 보세요. 둥근 옆면이 어떤 도형으로 바뀌나요?`,
+    comic: [
+      {
+        scene: "workshop",
+        narration: "음료 캔 공장 견학",
+        actors: [{ who: "worker", name: "공장 직원", mood: "happy" }, { who: "doyun", mood: "happy" }],
+        lines: [
+          { who: "worker", text: "캔 하나에 드는 금속판의 넓이와 담기는 음료의 양을 꼭 계산해요." },
+          { who: "doyun", text: "겉을 싸는 넓이랑 안에 담기는 양이네!" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "상자는 자로 재서 곱하면 되지만, 캔은 둥글어서 계산이 안 돼!" },
+          { who: "minseo", text: "옆면은 둥글고, 위아래는 동그란 원이야." },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "둥근 캔도 상자처럼 계산으로 구할 수 있을까?" },
+          { who: "pago", text: "둥근 옆면을 펴거나 캔을 잘라 붙이면 어떤 모양이 될까요?" },
+        ],
+      },
+    ],
+    md: "아래 원기둥의 '펼치기'를 끝까지 끌며 파란 테두리를 보세요. 둥근 옆면이 어떤 도형으로 바뀌나요?",
     widget: { widget: "PrismCylinderUnroller", params: { base: "circle", r: 2, h: 5, bases: ["circle"], modes: ["net"] } },
   },
 
@@ -174,6 +197,7 @@ const lesson: Lesson = {
           params: { base: "circle", r: 2, h: 6, mode: "stack", bases: ["circle"], modes: ["stack"] },
           caption: "이번엔 동그란 판을 쌓아요. 끝까지 쌓은 뒤, 반지름을 2에서 4로(2배로) 바꿔 보세요. 부피는 몇 배가 되나요?",
         },
+        { type: "anim", anim: "M1CylinderWedgeBrick" },
         {
           type: "text",
           md: "원기둥은 **동그란 판**을 쌓은 거예요. 판 한 장의 넓이는 원의 넓이 $\\pi r^2$(반지름 × 반지름 × 원주율)이니, $h$장 쌓으면 부피는 $\\pi r^2 \\times h$예요.",
@@ -181,6 +205,7 @@ const lesson: Lesson = {
         { type: "math", tex: "V = \\pi r^2 h" },
         {
           type: "check",
+          key: "cylinder-volume.3",
           question: {
             kind: "numeric",
             prompt: "밑면의 반지름이 2 cm, 높이가 7 cm인 원기둥의 부피는 $\\square\\pi\\,\\text{cm}^3$예요. □에 알맞은 수를 쓰세요.",
@@ -402,6 +427,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "옆면은 펴면 직사각형, 캔은 잘게 잘라 붙이면 직육면체에 가까워지는구나!" },
+        { who: "doyun", text: "그럼 둥근 캔도 상자처럼 곱해서 구하면 되겠네." },
+      ],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "금속판은 원 2장과 직사각형 1장이야." },
+        { who: "pago", text: "기둥의 부피는 언제나 (밑넓이) × (높이)예요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1CylinderWedgeBrick" },
+    tex: "\\begin{gathered}(\\text{겉넓이}) = \\pi r^2 \\times 2 + 2\\pi r \\times h \\\\ V = \\pi r^2 h\\end{gathered}",
+    line: "둥근 옆면은 펴면 직사각형이고, 원기둥의 부피도 (밑넓이) × (높이)예요.",
+  },
 };
 
 export default lesson;

@@ -17,11 +17,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "2의 배수 또는 3의 배수",
-    md: `1부터 10까지 적힌 카드가 있어요. 2의 배수 카드는 5장(2, 4, 6, 8, 10), 3의 배수 카드는 3장(3, 6, 9)이에요.
-
-그럼 **2의 배수 또는 3의 배수**인 카드는 몇 장일까요? $5 + 3 = 8$장일까요?
-
-아래 그림에서 보라 원은 2의 배수, 파란 원은 3의 배수예요. 칸을 눌러 칠하며 세어 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "proud", pose: "cheer" }],
+        prop: { item: "cards", label: "1 ~ 10" },
+        lines: [
+          { who: "doyun", text: "1부터 10까지 카드 중에 2의 배수나 3의 배수를 모두 골라 봐." },
+          { who: "junho", text: "2의 배수 5장, 3의 배수 3장. $5 + 3 = 8$장이지!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "junho", mood: "surprised" }],
+        lines: [
+          { who: "minseo", text: "직접 골라 보니 7장밖에 없는데?" },
+          { who: "junho", text: "어? 분명히 8장이었는데!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "harin", text: "5장도 3장도 맞게 셌는데…" },
+          { who: "pago", text: "더하면 8장인데, 왜 카드는 7장뿐일까요?" },
+        ],
+      },
+    ],
+    md: "아래 그림에서 보라 원은 2의 배수, 파란 원은 3의 배수예요. 칸을 눌러 칠하며 **2의 배수 또는 3의 배수**인 카드를 세어 보세요.",
     widget: { widget: "SetLogicRegionPainter", params: BASE },
   },
 
@@ -228,6 +251,11 @@ $U$의 원소 가운데 A에 속하지 않는 것의 집합을 A의 **여집합*
           caption: "보라 테두리(A에 듦)와 파란 테두리(B에 듦)를 세어 보세요. 테두리가 두 겹인 구슬은 어디에 있나요?",
         },
         {
+          type: "anim",
+          anim: "H1VennDoubleCount",
+          caption: "두 원의 카드를 따로 세어 칩을 놓아 봐요. 칩 수와 카드 수는 같나요?",
+        },
+        {
           type: "text",
           md: `$n(A) + n(B) = 5 + 3 = 8$인데, 칠한 $A \\cup B$에는 구슬이 7개예요. 겹친 칸의 6에는 **보라 테두리와 파란 테두리가 두 겹**으로 둘러져 있어요. 따로 세면 6을 두 번 세게 돼요.
 
@@ -236,6 +264,7 @@ $U$의 원소 가운데 A에 속하지 않는 것의 집합을 A의 **여집합*
         { type: "math", tex: "n(A \\cup B) = n(A) + n(B) - n(A \\cap B)" },
         {
           type: "check",
+          key: "count.3",
           question: {
             kind: "numeric",
             prompt: "어느 반 학생 가운데 축구를 좋아하는 학생이 18명, 농구를 좋아하는 학생이 15명, 둘 다 좋아하는 학생이 7명이에요. 축구나 농구 가운데 **적어도 하나**를 좋아하는 학생은 몇 명일까요?",
@@ -448,6 +477,29 @@ $U$의 원소 가운데 A에 속하지 않는 것의 집합을 A의 **여집합*
       },
     },
   ],
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "6은 2의 배수이면서 3의 배수라서 두 번 셌어." },
+        { who: "junho", text: "그래서\n$5 + 3 - 1 = 7$장이구나!" },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "축구랑 농구를 둘 다 좋아하는 친구도 한 번만 세야겠네." },
+        { who: "pago", text: "맞아요. 두 번 센 겹친 칸을 한 번 빼면 돼요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1VennDoubleCount" },
+    tex: "\\begin{gathered} n(A \\cup B) \\\\ = n(A) + n(B) - n(A \\cap B) \\end{gathered}",
+    line: "칸을 칠하면 합집합·교집합·여집합·차집합이 보여요. 개수는 겹친 칸을 한 번 빼요.",
+  },
 };
 
 export default lesson;

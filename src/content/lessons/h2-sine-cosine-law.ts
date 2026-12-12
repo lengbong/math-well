@@ -21,9 +21,30 @@ const lesson: Lesson = {
 
   hook: {
     title: "호수 건너편까지의 거리",
-    md: `호숫가의 두 지점 B와 C 사이에는 호수가 있어서 거리를 줄자로 잴 수 없어요. 대신 A 지점에서 B까지는 5 km, C까지는 4 km인 곧은 길이 나 있고, 두 길이 벌어진 각은 $60^\\circ$예요. 그럼 B와 C 사이는 몇 km일까요?
-
-직각이 없어서 피타고라스 정리를 바로 쓸 수 없어요. 아래 그림에서 C에서 내린 **파란 수선**과 **보라 가로**를 보며 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        lines: [
+          { who: "doyun", text: "A에서 B까지 5\u00a0km, C까지 4\u00a0km 길이 있어. 두 길 사이 각은 $60^\\circ$래." },
+          { who: "minseo", text: "B와 C 사이는 호수라서 줄자로 못 재." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "피타고라스 정리로 $\\sqrt{4^2 + 5^2} = \\sqrt{41}$\u00a0km지!" },
+          { who: "harin", text: "그건 직각일 때잖아? 여긴 $60^\\circ$인데?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "직각이 없을 때, 호수 건너 BC는 몇\u00a0km일까요?" }],
+      },
+    ],
+    md: "A에서 잰 두 길(5 km, 4 km)과 그 사이 각 $60^\\circ$로 호수 건너 BC를 구해 봐요. 아래 그림에서 C에서 내린 **파란 수선**과 **보라 가로**를 보며 짐작해 보세요.",
     widget: { widget: "H2TrigTriangleLaw", params: { mode: "cosine", b: 4, c: 5, A: 60 } },
   },
 
@@ -68,6 +89,11 @@ B, C를 그대로 두고 A만 원 위에서 옮기면 ∠A는 변하지 않아�
           caption: "B에서 원의 중심을 지나는 초록 지름 BA′을 그었어요. 삼각형 A′BC는 어떤 삼각형인가요?",
         },
         {
+          type: "anim",
+          anim: "H2SineLawDiameter",
+          caption: "꼭짓점 A를 외접원을 따라 B의 맞은편까지 옮겨요. ∠A와 직각이 어디에 생기는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: `두 가지를 쓰면 돼요.
 
@@ -91,6 +117,7 @@ B, C를 그대로 두고 A만 원 위에서 옮기면 ∠A는 변하지 않아�
         },
         {
           type: "check",
+          key: "diameter.5",
           question: {
             kind: "numeric",
             prompt: "외접원의 반지름이 5인 삼각형 ABC에서 $A = 30^\\circ$예요. 변 $a$의 길이는 얼마일까요?",
@@ -147,6 +174,11 @@ B, C를 그대로 두고 A만 원 위에서 옮기면 ∠A는 변하지 않아�
           caption: "A = 90°에서 시작해요. A를 줄이거나 늘리면 분홍 변 a와 '피타고라스와의 차이'는 어떻게 되나요?",
         },
         {
+          type: "anim",
+          anim: "H2CosineLawLake",
+          caption: "도입의 호수에서 C에서 수선을 내려 BC를 구해요. 직각삼각형이 어떻게 생기는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: `A가 직각이면 $a^2 = b^2 + c^2$(피타고라스 정리)이에요. 직각이 아니면 C에서 AB(또는 그 연장선)에 **수선 CH**를 내려 직각삼각형을 만들어요.
 
@@ -157,6 +189,7 @@ A를 축으로 반지름 $b$짜리 관람차를 떠올리면 C가 칸이에요. 
         { type: "math", tex: "a^2 = b^2 + c^2 - 2bc\\cos A" },
         {
           type: "check",
+          key: "cosine-law.5",
           question: {
             kind: "puzzle",
             prompt: "$b = 3$, $c = 5$로 정해져 있어요. 끼인각 A를 바꿔서 분홍 변 $a$가 **딱 7**이 되게 해 보세요.",
@@ -388,6 +421,28 @@ A를 축으로 반지름 $b$짜리 관람차를 떠올리면 C가 칸이에요. 
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "$\\sqrt{41}$이 아니라 $\\sqrt{21}$, 약 4.58\u00a0km였네!" },
+        { who: "minseo", text: "수선을 내리면 직각삼각형이 생겨서 피타고라스 정리를 쓸 수 있어." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "직각이 없어도 두 변과 끼인각을 알면 코사인법칙으로 나머지 한 변을 구해요." }],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2CosineLawLake" },
+    tex: "\\begin{gathered} \\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R \\\\ a^2 = b^2 + c^2 - 2bc\\cos A \\end{gathered}",
+    line: "마주 보는 변과 각 한 쌍을 알면 사인법칙, 두 변과 끼인각을 알면 코사인법칙을 써요.",
+  },
 };
 
 export default lesson;

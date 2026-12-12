@@ -2,6 +2,8 @@
  * 산포도와 표준편차 — 중3 통계(산포도).
  * 위젯: DispersionDeviationBoard(점을 끌면 편차 화살표, 편차의 제곱 막대, 분산, 표준편차가 함께 바뀐다).
  * 표준편차는 값이 자연수로 떨어지는 자료를 주로 쓰고, 그렇지 않을 때는 "제곱하여 분산이 되는 양수"로만 말한다.
+ * 움직이는 그림: M3DispersionSquares(나 선수의 편차 1, 3, −5, 1을 한 변으로 하는 정사각형 넓이 1 + 9 + 25 + 1 = 36을
+ * 네 정사각형에 고르게 나누면 9칸 = 분산, 그 한 변 3점 = 표준편차). 만화, 도입 위젯, 그림이 같은 두 선수의 기록을 쓴다.
  */
 import type { Lesson } from "@/content/types";
 import type { DispersionState } from "@/widgets/DispersionDeviationBoard";
@@ -22,14 +24,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "평균이 같은 두 양궁 선수",
-    md: `양궁부 두 선수가 연습에서 화살을 4발씩 쐈어요.
-
-- 가 선수: 8점, 6점, 6점, 8점
-- 나 선수: 8점, 10점, 2점, 8점
-
-두 선수 모두 **평균은 7점**이에요. 그런데 내일 시합에 한 명만 나갈 수 있다면, 감독님은 누구를 고를까요? 평균만으로는 두 선수의 차이가 보이지 않아요.
-
-아래는 나 선수의 기록이에요. 점을 끌어 보면서, 평균에서 **얼마나 떨어져 있는지**를 어떻게 하나의 수로 나타낼 수 있을지 생각해 보세요.`,
+    comic: [
+      {
+        scene: "sports",
+        narration: "양궁부 연습, 4발씩 쏜 점수",
+        actors: [{ who: "teacher", name: "감독님", mood: "thinking", pose: "think" }, { who: "doyun", mood: "neutral" }],
+        lines: [
+          { who: "doyun", text: "가\u00a0선수는 8,\u00a06,\u00a06,\u00a08점, 나\u00a0선수는 8,\u00a010,\u00a02,\u00a08점이에요." },
+          { who: "teacher", text: "둘 다 평균 7점이네. 내일 시합엔 한\u00a0명만 나갈 수 있는데…" },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "평균이 똑같으니까 누가 나가도 똑같지!" },
+          { who: "minseo", text: "나\u00a0선수는 2점을 쏜 적도 있잖아." },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "점수가 평균에서 얼마나 흩어져 있는지, 하나의 수로 나타낼 수 있을까요?" }],
+      },
+    ],
+    md: "아래는 나 선수의 기록이에요. 점을 끌어 보면서 평균에서 **얼마나 떨어져 있는지** 살펴보세요.",
     widget: { widget: "DispersionDeviationBoard", params: { ...ARCHER_B, show: ["deviation"], table: false } },
   },
 
@@ -162,6 +181,7 @@ const lesson: Lesson = {
       id: "sd",
       title: "표준편차: 단위를 되돌리기",
       blocks: [
+        { type: "anim", anim: "M3DispersionSquares", caption: "편차를 제곱한 넓이를 고르게 나누고, 그 정사각형의 한 변을 재어 보세요." },
         {
           type: "text",
           md: `분산에는 아쉬운 점이 하나 있어요. 편차를 제곱했으니 단위도 제곱이 돼요. 점수의 분산은 '점²'처럼 어색한 단위가 되고, 값도 원래 자료보다 훨씬 커져요.
@@ -177,6 +197,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "sd.3",
           question: {
             kind: "numeric",
             prompt: "어떤 자료의 분산이 **16**이에요. 표준편차는 얼마일까요?",
@@ -437,6 +458,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "sports",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "표준편차가 가\u00a0선수는 1점, 나\u00a0선수는 3점이야." },
+        { who: "junho", text: "평균이 같아도 가\u00a0선수가 훨씬 꾸준하구나!" },
+      ],
+    },
+    {
+      scene: "sports",
+      actors: [{ who: "teacher", name: "감독님", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "teacher", text: "그럼 내일 시합엔 가\u00a0선수를 내보내야겠다." },
+        { who: "pago", text: "가운데는 평균으로, 흩어진 정도는 표준편차로 봐요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M3DispersionSquares" },
+    tex: "\\begin{gathered} (\\text{분산}) = \\frac{\\{(\\text{편차})^2\\text{의 총합}\\}}{(\\text{변량의 개수})} \\\\ (\\text{표준편차}) = \\sqrt{(\\text{분산})} \\end{gathered}",
+    line: "편차를 제곱해 평균 내면 분산, 제곱해서 분산이 되는 양수가 표준편차예요.",
+  },
 };
 
 export default lesson;

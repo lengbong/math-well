@@ -19,12 +19,29 @@ const lesson: Lesson = {
 
   hook: {
     title: "분식집 차림표의 두 가지 질문",
-    md: `분식집에 김밥이 4종류, 라면이 3종류 있어요.
-
-- 질문 1: 김밥이나 라면 중 **하나만** 시키는 방법은 몇 가지일까요?
-- 질문 2: 김밥 하나 **그리고** 라면 하나를 시키는 방법은 몇 가지일까요?
-
-둘 다 4와 3으로 계산하는데 답이 달라요. 아래 판에서 '고르는 방식'을 바꿔 가며 칸이 어떻게 늘어서는지 보세요. 분홍은 김밥, 파랑은 라면이에요.`,
+    comic: [
+      {
+        scene: "shop",
+        narration: "분식집에서",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
+        prop: { item: "paper", label: "김밥 4가지 · 라면 3가지" },
+        lines: [{ who: "doyun", text: "김밥 4가지, 라면 3가지! 하나만 시키면 7가지 중에 고르는 거네." }],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "junho", mood: "proud", pose: "point" }],
+        lines: [
+          { who: "minseo", text: "김밥 하나랑 라면\u00a0하나를 같이 시키면?" },
+          { who: "junho", text: "그것도 4랑 3이니까 $4 + 3 = 7$가지지!" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "김밥마다 라면을 짝지어 보면, 정말 7가지일까요?" }],
+      },
+    ],
+    md: "아래 판에서 '고르는 방식'을 바꿔 가며 칸이 어떻게 늘어서는지 보세요. 분홍은 김밥, 파랑은 라면이에요.",
     widget: {
       widget: "SumProductMenuBoard",
       params: { groups: [KIMBAP, RAMEN], counts: [4, 3], mode: "or", editable: false },
@@ -83,6 +100,11 @@ const lesson: Lesson = {
           caption: "왼쪽 분홍 줄은 김밥, 위쪽 파랑 칸은 라면이에요. 칸 하나를 눌러 보세요. 어떤 짝인가요?",
         },
         {
+          type: "anim",
+          anim: "H1MenuLineToTable",
+          caption: "하나만 고를 때와 하나씩 짝지을 때, 칸이 어떻게 늘어서는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: `김밥 하나 **그리고** 라면 하나를 고르면 '김밥과 라면의 짝'이 생겨요. 짝을 빠짐없이 늘어놓으면 **표**가 돼요. 분홍 줄이 4줄, 줄마다 파랑 칸이 3칸씩이에요.
 
@@ -90,6 +112,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "and-table.2",
           question: {
             kind: "numeric",
             prompt: "필통이 3종류, 연필이 6종류 있어요. 필통 하나 **그리고** 연필 하나를 고르는 방법은 몇 가지일까요?",
@@ -492,6 +515,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "김밥마다 라면이 3가지씩 짝지어지니까 $4 \\times 3 = 12$가지였어!" },
+        { who: "doyun", text: "하나만 시킬 때는 그대로 7가지고." },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "'또는'은 한 줄로 이어 더하고, '그리고'는 표로 펼쳐 곱해요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1MenuLineToTable" },
+    tex: "\\begin{gathered} \\text{또는: } m + n \\\\ \\text{그리고: } m \\times n \\end{gathered}",
+    line: "겹치지 않는 '또는'은 이어 붙여 더하고, 하나씩 짝짓는 '그리고'는 표로 펼쳐 곱해요.",
+  },
 };
 
 export default lesson;
