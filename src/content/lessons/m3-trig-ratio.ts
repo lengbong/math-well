@@ -13,9 +13,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "그림자가 없는 날에도 높이를 잴 수 있을까",
-    md: `중2 때 막대의 그림자로 나무의 높이를 쟀어요. 같은 시각의 햇빛이 **닮은 직각삼각형**을 만들어 주었기 때문이에요. 그런데 구름이 낀 날에는 그림자가 없어요. 그때는 나무 꼭대기를 올려다본 **각도**만 잴 수 있다면 어떨까요?
-
-아래 직각삼각형은 $\\angle A$가 35°로 정해져 있어요. 꼭짓점 B를 끌어 삼각형을 크게, 작게 만들어 보세요. 세 변의 길이는 모두 바뀌는데, 값 표시줄의 세 나눗셈 결과는 어떻게 되나요?`,
+    comic: [
+      {
+        scene: "park",
+        narration: "구름 낀 날 공원",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "worried" }],
+        lines: [
+          { who: "doyun", text: "이 나무 높이를 재 보자. 중2 때처럼 그림자로 재면 돼." },
+          { who: "harin", text: "오늘은 구름이 껴서 그림자가 없는데?" },
+        ],
+        prop: { item: "tree" },
+      },
+      {
+        scene: "park",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "junho", mood: "proud" }],
+        lines: [
+          { who: "minseo", text: "여기서 나무 꼭대기를 올려다본 각은 $35^\\circ$야." },
+          { who: "junho", text: "각만으론 안 돼. 나무가 크면 삼각형도 커지니까 변의 비도 달라지잖아!" },
+        ],
+        prop: { item: "protractor" },
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "한 각이 $35^\\circ$인 직각삼각형이라면, 크기가 다를 때 변의 비도 정말 달라질까요?" }],
+      },
+    ],
+    md: "아래 직각삼각형은 $\\angle A$가 $35^\\circ$로 정해져 있어요. 꼭짓점 B를 끌어 크기를 바꾸면서 값 표시줄의 세 나눗셈 결과를 지켜보세요.",
     widget: { widget: "TrigRatioExplorer", params: { mode: "angle", angle: 35, hyp: 4, names: false, lock: ["angle", "focus", "ghosts"] } },
   },
 
@@ -26,7 +50,7 @@ const lesson: Lesson = {
       blocks: [
         {
           type: "text",
-          md: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\angle A$를 고정하고 크기만 바꿔 보세요. '크기가 다른 삼각형 겹쳐 보기'를 켜면 지금까지 만들 수 있는 삼각형들이 한꺼번에 보여요. 그다음 슬라이더로 $\\angle A$를 바꿔서도 해 보세요.",
+          md: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\angle A$를 고정하고 크기만 바꿔 보세요. '크기가 다른 삼각형 겹쳐 보기'를 켜면 지금까지 만들 수 있는 삼각형들이 한꺼번에 보여요. 그다음 슬라이더로 $\\angle A$를 바꿔서도 해 보세요.",
         },
         {
           type: "widget",
@@ -44,6 +68,11 @@ const lesson: Lesson = {
             hints: ["빗변이 2배가 될 때 변 BC의 길이는 어떻게 되는지 위젯에서 보세요."],
             explain: "$\\angle A$가 같은 직각삼각형은 모두 닮음이라서, 빗변이 2배가 되면 $\\overline{BC}$도 2배가 돼요. 분자와 분모가 똑같이 2배가 되니 나눈 값은 변하지 않아요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M3TrigSameRatio",
+          caption: "∠A는 그대로 두고 크기만 2배, 3배로 키웠어요. 마주 보는 변 ÷ 빗변은 어떻게 되나요?",
         },
         {
           type: "callout",
@@ -79,7 +108,7 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\overline{BC} = 3$, $\\overline{AC} = 4$, $\\overline{AB} = 5$일 때 $\\sin A$의 값을 구해 보세요.",
+            prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\overline{BC} = 3$, $\\overline{AC} = 4$, $\\overline{AB} = 5$일 때 $\\sin A$의 값을 구해 보세요.",
             answer: 3 / 5,
             hints: ["$\\sin A$는 (∠A와 마주 보는 변) ÷ (빗변)이에요."],
             explain: "$\\angle A$와 마주 보는 변은 $\\overline{BC} = 3$, 빗변은 $\\overline{AB} = 5$이므로 $\\sin A = \\dfrac{3}{5}$이에요. 소수로 쓰면 $0.6$이에요.",
@@ -111,7 +140,7 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "choice",
-            prompt: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\overline{BC} = 5$, $\\overline{CA} = 12$, $\\overline{AB} = 13$이에요. $\\tan B$의 값은 무엇일까요?",
+            prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\overline{BC} = 5$, $\\overline{CA} = 12$, $\\overline{AB} = 13$이에요. $\\tan B$의 값은 무엇일까요?",
             choices: ["$\\dfrac{5}{12}$", "$\\dfrac{12}{5}$", "$\\dfrac{5}{13}$", "$\\dfrac{12}{13}$"],
             answer: 1,
             hints: ["$\\angle B$와 마주 보는 변은 어느 변인가요? 꼭짓점 B가 없는 변을 찾아보세요.", "$\\tan B$ = (∠B와 마주 보는 변) ÷ (∠B를 낀 변, 빗변 말고)"],
@@ -151,7 +180,7 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "choice",
-            prompt: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\tan A = \\dfrac{3}{4}$일 때 $\\sin A$의 값은 무엇일까요?",
+            prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\tan A = \\dfrac{3}{4}$일 때 $\\sin A$의 값은 무엇일까요?",
             choices: ["$\\dfrac{3}{4}$", "$\\dfrac{4}{5}$", "$\\dfrac{3}{5}$", "$\\dfrac{5}{3}$"],
             answer: 2,
             hints: ["$\\overline{BC} = 3$, $\\overline{AC} = 4$인 직각삼각형을 그려 보세요.", "피타고라스 정리로 빗변 $\\overline{AB}$를 먼저 구해요."],
@@ -227,7 +256,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "$\\sin A$와 $\\cos A$는 분모가 빗변이에요. 빗변은 직각삼각형에서 가장 긴 변이라서 분자가 분모보다 작고, 값이 1보다 작아요. $\\tan A$는 빗변이 아닌 두 변의 비라서, $\\angle A$가 45°보다 크면 분자인 $\\overline{BC}$가 분모인 $\\overline{AC}$보다 길어져 1보다 커져요.",
+          md: "$\\sin A$와 $\\cos A$는 분모가 빗변이에요. 빗변은 직각삼각형에서 가장 긴 변이라서 분자가 분모보다 작고, 값이 1보다 작아요. $\\tan A$는 빗변이 아닌 두 변의 비라서, $\\angle A$가 $45^\\circ$보다 크면 분자인 $\\overline{BC}$가 분모인 $\\overline{AC}$보다 길어져 1보다 커져요.",
         },
       ],
       children: [
@@ -280,7 +309,7 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "choice",
-        prompt: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\overline{BC} = 8$, $\\overline{CA} = 15$, $\\overline{AB} = 17$이에요. $\\sin A$의 값은 무엇일까요?",
+        prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\overline{BC} = 8$, $\\overline{CA} = 15$, $\\overline{AB} = 17$이에요. $\\sin A$의 값은 무엇일까요?",
         choices: ["$\\dfrac{8}{15}$", "$\\dfrac{15}{17}$", "$\\dfrac{8}{17}$", "$\\dfrac{17}{8}$"],
         answer: 2,
         hints: ["$\\sin A$의 분모는 빗변이에요."],
@@ -293,7 +322,7 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\overline{BC} = 6$, $\\overline{AB} = 10$이에요. $\\cos A$의 값을 구해 보세요.",
+        prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\overline{BC} = 6$, $\\overline{AB} = 10$이에요. $\\cos A$의 값을 구해 보세요.",
         answer: 4 / 5,
         hints: ["$\\cos A$에는 변 $\\overline{AC}$가 필요해요. 피타고라스 정리로 먼저 구해요."],
         explain: "$\\overline{AC} = \\sqrt{10^2 - 6^2} = \\sqrt{64} = 8$이므로 $\\cos A = \\dfrac{\\overline{AC}}{\\overline{AB}} = \\dfrac{8}{10} = \\dfrac{4}{5}$예요.",
@@ -322,7 +351,7 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "numeric",
-        prompt: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\overline{AB} = 12$이고 $\\sin A = \\dfrac{2}{3}$이에요. $\\overline{BC}$의 길이를 구해 보세요.",
+        prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\overline{AB} = 12$이고 $\\sin A = \\dfrac{2}{3}$이에요. $\\overline{BC}$의 길이를 구해 보세요.",
         answer: 8,
         hints: ["$\\sin A = \\dfrac{\\overline{BC}}{\\overline{AB}}$에 아는 값을 넣어 보세요."],
         explain: "$\\dfrac{\\overline{BC}}{12} = \\dfrac{2}{3}$이므로 $\\overline{BC} = 12 \\times \\dfrac{2}{3} = 8$이에요.",
@@ -334,7 +363,7 @@ const lesson: Lesson = {
       level: 2,
       question: {
         kind: "choice",
-        prompt: "$\\angle C = 90°$인 직각삼각형 ABC에서 $\\tan A = 2$일 때 $\\cos A$의 값은 무엇일까요?",
+        prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\tan A = 2$일 때 $\\cos A$의 값은 무엇일까요?",
         choices: ["$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{5}}{5}$", "$\\dfrac{2\\sqrt{5}}{5}$", "$\\sqrt{5}$"],
         answer: 1,
         hints: ["$\\tan A = \\dfrac{2}{1}$로 보고 $\\overline{BC} = 2$, $\\overline{AC} = 1$인 직각삼각형을 그려 보세요.", "빗변은 $\\sqrt{2^2 + 1^2}$이에요."],
@@ -347,13 +376,37 @@ const lesson: Lesson = {
       level: 3,
       question: {
         kind: "numeric",
-        prompt: "$\\angle A = 90°$인 직각삼각형 ABC에서 $\\overline{AB} = 6$, $\\overline{AC} = 8$이에요. 꼭짓점 A에서 빗변 BC에 내린 수선의 발을 D라 하고 $\\angle BAD = x$라고 할 때, $\\sin x$의 값을 구해 보세요.",
+        prompt: "$\\angle A = 90^\\circ$인 직각삼각형 ABC에서 $\\overline{AB} = 6$, $\\overline{AC} = 8$이에요. 꼭짓점 A에서 빗변 BC에 내린 수선의 발을 D라 하고 $\\angle BAD = x$라고 할 때, $\\sin x$의 값을 구해 보세요.",
         answer: 3 / 5,
         hints: ["$\\triangle ABD$와 $\\triangle ABC$에서 $\\angle B$는 공통이에요. 그러면 $\\angle BAD$는 $\\triangle ABC$의 어느 각과 같을까요?", "$x = \\angle C$이니 $\\sin x = \\sin C$예요. $\\overline{BC}$를 먼저 구해요."],
-        explain: "$\\triangle ABD$에서 $\\angle BAD = 90° - \\angle B$이고, $\\triangle ABC$에서 $\\angle C = 90° - \\angle B$이므로 $x = \\angle C$예요. $\\overline{BC} = \\sqrt{6^2 + 8^2} = 10$이니 $\\sin x = \\sin C = \\dfrac{\\overline{AB}}{\\overline{BC}} = \\dfrac{6}{10} = \\dfrac{3}{5}$이에요.",
+        explain: "$\\triangle ABD$에서 $\\angle BAD = 90^\\circ - \\angle B$이고, $\\triangle ABC$에서 $\\angle C = 90^\\circ - \\angle B$이므로 $x = \\angle C$예요. $\\overline{BC} = \\sqrt{6^2 + 8^2} = 10$이니 $\\sin x = \\sin C = \\dfrac{\\overline{AB}}{\\overline{BC}} = \\dfrac{6}{10} = \\dfrac{3}{5}$이에요.",
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "삼각형이 커져도 각이 $35^\\circ$면 변의 비는 그대로네!" },
+        { who: "minseo", text: "그럼 나무까지 거리만 재면 높이도 구할 수 있겠다." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "각 하나만 정해지면 세 변의 비가 다 정해지는 거구나." },
+        { who: "pago", text: "맞아요. 그 비들을 $35^\\circ$의 삼각비라고 해요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M3TrigSameRatio" },
+    tex: "\\begin{gathered} \\sin A = \\frac{a}{c}, \\quad \\cos A = \\frac{b}{c} \\\\ \\tan A = \\frac{a}{b} \\end{gathered}",
+    line: "∠A가 같은 직각삼각형은 모두 닮음이라 변의 비가 ∠A 하나로 정해져요.",
+  },
 };
 
 export default lesson;
