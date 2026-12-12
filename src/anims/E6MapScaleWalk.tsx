@@ -74,7 +74,7 @@ function Link({ x, progress, opacity }: { x: number; progress: number; opacity: 
 const eqTex = `\\textcolor{number}{2} : \\textcolor{function}{3} = \\textcolor{number}{10} : \\textcolor{function}{15}`;
 
 export default function E6MapScaleWalk({ t }: AnimProps) {
-  const first = seg(t, 0.1, 0.9, ease.out);
+  const first = seg(t, -0.6, -0.1, ease.out); // 표지(t=0)에 지도 2 cm 조각이 이미 있다
   const firstReal = seg(t, 1.6, 2.4, ease.out);
   const linkFade = 1 - 0.7 * seg(t, T.same + 0.1, T.same + 0.6);
   const unknown = seg(t, T.ten + 1.8, T.ten + 2.3) * (1 - seg(t, T.real + 0.1, T.real + 0.4));
@@ -130,7 +130,7 @@ export default function E6MapScaleWalk({ t }: AnimProps) {
       })}
       {/* ① 지도 2 cm · 실제 3 km */}
       <Piece x={X0} y={MAP_Y} w={PW * first} map />
-      <Fade show={seg(t, 0.7, 1.1)}>
+      <Fade show={seg(t, -0.6, -0.1)}>
         <Label x={X0 + PW / 2} y={MAP_Y - 27} size={18} color={C.number}>
           2 cm
         </Label>

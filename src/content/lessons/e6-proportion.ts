@@ -38,7 +38,7 @@ const lesson: Lesson = {
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
           { who: "junho", text: "2\u00a0cm가 3\u00a0km면 늘 1 더 크잖아. 10\u00a0cm면 **11\u00a0km**!" },
-          { who: "harin", text: "지도 거리는 훨씬 길어졌는데, 실제 거리는 1만 더 커져?" },
+          { who: "harin", text: "지도 거리가 훨씬 길어져도 실제 거리와의 차이는 그대로 1이야?" },
         ],
       },
       {

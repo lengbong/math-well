@@ -452,7 +452,7 @@ const lesson: Lesson = {
       scene: "sports",
       actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "그래서 줄자는 바퀴가 몇 바퀴 돌았는지만 세면 되는구나." },
+        { who: "doyun", text: "한\u00a0바퀴에 원주만큼 가니까, 줄자는 몇 바퀴 돌았는지만 세면 되는구나." },
         { who: "pago", text: "원주 ÷ 지름은 늘 약 3.14, 이 비율이 원주율이에요." },
       ],
     },

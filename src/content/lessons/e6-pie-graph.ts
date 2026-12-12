@@ -302,7 +302,7 @@ const lesson: Lesson = {
       children: [
         {
           id: "why-3-6",
-          question: "1%가 왜 3.6°예요?",
+          question: "1%가 왜 $3.6^\\circ$예요?",
           answer: [
             {
               type: "text",
@@ -312,7 +312,7 @@ const lesson: Lesson = {
           children: [
             {
               id: "why-half-180",
-              question: "그럼 50%는 180°예요?",
+              question: "그럼 50%는 $180^\\circ$예요?",
               answer: [
                 {
                   type: "text",
