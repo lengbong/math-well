@@ -16,9 +16,33 @@ const lesson: Lesson = {
 
   hook: {
     title: "바닥 타일로 식 읽기",
-    md: `욕실 바닥에 타일을 깔아요. 가로는 $x$ 미터에 1 미터를 3번 더 이은 길이, 세로는 $x$ 미터에 1 미터를 2번 더 이은 길이예요. 아직 $x$가 얼마인지는 몰라요.
-
-그래도 **어떤 타일이 몇 장 드는지**는 셀 수 있어요. 아래 판에서 보라 큰 정사각형, 파란 막대, 주황 작은 네모를 세어 보세요. 가로나 세로의 1 개수를 바꾸면 무엇이 달라질까요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "도윤이네 욕실 바닥 공사",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "ruler" },
+        lines: [
+          { who: "doyun", text: "바닥이 가로 $x + 3$, 세로 $x + 2$ 미터래. $x$는 아직 몰라." },
+          { who: "minseo", text: "그래도 어떤 타일이 몇\u00a0장 드는지는 셀 수 있겠다." },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$x^2 + 6$" },
+        lines: [
+          { who: "junho", text: "쉽지! 큰 정사각형 1장, 작은 네모 $3 \\times 2 = 6$장이면 끝!" },
+          { who: "harin", text: "막대 타일은 왜 안 사? 빈 데가 생기잖아." },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "surprised" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "막대 타일은 어디에 몇\u00a0장 들까요?" }],
+      },
+    ],
+    md: "아래 판이 도윤이네 욕실 바닥이에요. 보라 큰 정사각형, 파란 막대, 주황 작은 네모가 몇 장씩인지 세고, 가로나 세로의 1 개수도 바꿔 보세요.",
     widget: { widget: "PolyTileAreaBoard", params: { mode: "multiply", a: 3, b: 2, lock: ["p", "q"] } },
   },
 
@@ -240,6 +264,11 @@ const lesson: Lesson = {
       title: "세로셈: 큰 식의 나눗셈",
       blocks: [
         {
+          type: "anim",
+          anim: "H1LongDivisionTiles",
+          caption: "앞에서 한 타일 쌓기를 세로셈으로 옮겨 적어요. 줄을 쌓을 때마다 세로셈에 무엇이 생기는지 보세요.",
+        },
+        {
           type: "text",
           md: "삼차식은 타일로 쌓을 수 없어서, 곱셈 표를 **거꾸로** 써요. 세로(나누는 식)는 $x - 1$로 정해져 있고, 가로(몫)의 칸을 우리가 채워요. 표의 합이 나눌 식에 가까워지게 몫의 칸을 하나씩 바꿔 보세요.",
         },
@@ -257,6 +286,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "long-division.3",
           question: {
             kind: "choice",
             prompt: "$(2x^3 - x^2 + 4) \\div (x - 1)$의 몫과 나머지는 무엇일까요?",
@@ -483,6 +513,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
+      prop: { item: "paper", label: "$x^2 + 5x + 6$" },
+      lines: [
+        { who: "junho", text: "막대가 오른쪽에 3장, 아래에 2장. 모두 5장이었네!" },
+        { who: "harin", text: "그래서 $x^2 + 6$이 아니라 $x^2 + 5x + 6$이구나." },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "곱하면 직사각형의 넓이, 나누면 쌓고 남은 타일이 보여요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1LongDivisionTiles" },
+    tex: "A = BQ + R",
+    line: "다항식은 타일의 넓이예요. 곱하면 직사각형, 나누면 쌓고 남은 타일이 나머지예요.",
+  },
 };
 
 export default lesson;

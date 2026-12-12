@@ -14,11 +14,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "합은 7, 곱은 12인 두 수",
-    md: `친구가 "두 수를 생각했어. **더하면 7, 곱하면 12**야."라고 해요. 조금 생각하면 3과 4가 떠오르죠.
-
-신기하게도 이차방정식 $x^{2} - 7x + 12 = 0$의 두 근이 바로 3과 4예요. 식 안의 **7과 12**가 두 근의 **합과 곱**이에요.
-
-아래에서 초록 점 α와 분홍 점 β를 3과 4로 끌어 보세요. 파랑 수와 보라 수가 무엇이 되나요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$x^{2} - 7x + 12 = 0$" },
+        lines: [
+          { who: "doyun", text: "두 수를 맞혀 봐. 더하면 7, 곱하면 12야." },
+          { who: "minseo", text: "3과 4네. 어제 푼 이 방정식의 근이랑 똑같아." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "식에 $-7$이 있으니까 두 근의 합은 $-7$이지!" },
+          { who: "harin", text: "$3 + 4$는 7인데? $-$는 어디서 왔어?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        prop: { item: "paper", label: "$(x - 3)(x - 4)$" },
+        lines: [
+          { who: "minseo", text: "12에는 $-$가 없는데 7에만 붙어 있어." },
+          { who: "pago", text: "이 곱을 펼치면 7과 12는 어디서 나올까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 초록 점 α와 분홍 점 β를 3과 4로 끌어 보세요. 파랑 수와 보라 수가 무엇이 되나요?",
     widget: { widget: "RootPairParabola", params: { alpha: 1, beta: 2, showSum: false, showProduct: false } },
   },
 
@@ -38,12 +62,18 @@ const lesson: Lesson = {
           caption: "두 근을 끌어 보세요. 파랑 수(x의 계수)와 보라 수(상수항)는 초록 수·분홍 수와 어떤 관계인가요?",
         },
         {
+          type: "anim",
+          anim: "H1RootsExpandTable",
+          caption: "$(x - 3)(x - 4)$를 네 칸으로 나눠 곱해요. 7과 12는 어느 칸에서 나오나요?",
+        },
+        {
           type: "text",
           md: "$(x - 2)(x - 3) = 0$은 x에 2나 3을 넣으면 괄호 하나가 0이 되니 두 근이 2와 3인 방정식이에요. 펼칠 때는 중학교에서 배운 곱셈 공식 $(x + p)(x + q) = x^{2} + (p + q)x + pq$에 $p = -\\alpha$, $q = -\\beta$를 넣어요.",
         },
         { type: "math", tex: "(x - \\alpha)(x - \\beta) = x^{2} - (\\alpha + \\beta)x + \\alpha\\beta" },
         {
           type: "check",
+          key: "expand-roots.4",
           question: {
             kind: "numeric",
             prompt: "두 근이 1과 4이고 $x^{2}$의 계수가 1인 이차방정식을 $x^{2} + bx + c = 0$으로 쓸 때, $c$의 값은?",
@@ -245,7 +275,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "가로를 $x$, $-\\alpha$로, 세로를 $x$, $-\\beta$로 나눈 2×2 칸을 그리고 칸마다 곱해 보세요: $x^{2}$, $-\\beta x$, $-\\alpha x$, $\\alpha\\beta$. 네 칸을 모두 더한 것이 펼친 식이에요. 가운데 두 칸이 x가 붙은 동류항이라 모아요.",
+              md: "세로를 $x$, $-\\alpha$로, 가로를 $x$, $-\\beta$로 나눈 2×2 칸을 그리고 칸마다 곱해 보세요: $x^{2}$, $-\\beta x$, $-\\alpha x$, $\\alpha\\beta$. 네 칸을 모두 더한 것이 펼친 식이에요. 가운데 두 칸이 x가 붙은 동류항이라 모아요.",
             },
           ],
           leadsTo: "m3-polynomial-multiplication",
@@ -404,6 +434,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "$-3x$와 $-4x$를 모아서 $-7x$구나. 그래서 합에 $-$가 붙어." },
+        { who: "harin", text: "12는 $-3$과 $-4$를 곱해서 $+$가 된 거고!" },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그럼 $x^{2} - 9x + 20 = 0$의 두 근은 합이 9, 곱이 20이네." },
+        { who: "pago", text: "맞아요. 근을 구하지 않아도 계수에서 보여요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1RootsExpandTable" },
+    tex: "\\begin{gathered} \\alpha + \\beta = -\\frac{b}{a} \\\\ \\alpha\\beta = \\frac{c}{a} \\end{gathered}",
+    line: "근을 구하지 않아도 계수만 보면 두 근의 합과 곱을 알 수 있어요.",
+  },
 };
 
 export default lesson;

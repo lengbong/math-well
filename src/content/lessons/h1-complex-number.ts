@@ -13,11 +13,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "제곱해서 −1이 되는 수가 있을까요?",
-    md: `2를 제곱해도 4, −2를 제곱해도 4예요. 수직선 위의 수는 무엇을 제곱해도 0보다 작아지지 않아요. 그래서 중학교에서는 $x^{2} = -1$을 '해가 없는 방정식'이라고 했어요.
-
-그런데 그림으로 보면 실마리가 있어요. 수직선에서 **−1을 곱하는 것은 0을 중심으로 반 바퀴 도는 것**이에요. 아래에서 [× (−1)]을 눌러 2가 어디로 가는지 보세요.
-
-반 바퀴를 **두 번에 나눠** 돌 수 있다면, 그 '반의 반 바퀴'는 무엇일까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "doyun", mood: "surprised", pose: "point" }],
+        prop: { item: "calculator", label: "Error" },
+        lines: [
+          { who: "minseo", text: "제곱해서 $-1$이 되는 수를 찾으래." },
+          { who: "doyun", text: "계산기에 $\\sqrt{-1}$을 넣었더니 Error가 떠." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$\\sqrt{-1} = -\\sqrt{1}$" },
+        lines: [
+          { who: "junho", text: "마이너스를 루트 밖으로 빼면 $-\\sqrt{1}$, 곧 $-1$이지!" },
+          { who: "harin", text: "$(-1)^{2}$은 1이잖아. 음수끼리 곱하면 왜 양수야?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "2를 제곱해도, $-2$를 제곱해도 4야. 음수가 안 나와." },
+          { who: "pago", text: "$-1$을 곱하면 반\u00a0바퀴 돌아요. 절반만 돌면 어디일까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 [× (−1)]을 한 번, 또 한 번 눌러 2가 0을 중심으로 어떻게 도는지 보세요.",
     widget: { widget: "ComplexTurnPlane", params: { mode: "turn", a: 2, b: 0, buttons: ["-1"] } },
   },
 
@@ -37,12 +61,18 @@ const lesson: Lesson = {
           caption: "× i를 두 번 누르면 화살표는 어디를 가리키나요? × (−1)을 한 번 한 것과 같은 자리인가요?",
         },
         {
+          type: "anim",
+          anim: "H1ComplexQuarterTurn",
+          caption: "반 바퀴를 두 번, 그리고 반 바퀴의 절반을 두 번 돌려 봐요. 1은 어디를 지나나요?",
+        },
+        {
           type: "text",
           md: "90° 돌리기를 두 번 하면 180°, 곧 반 바퀴라서 **× i를 두 번 한 것 = × (−1)**이에요. 1에서 시작하면 $1 \\times i \\times i = -1$, 곧 $i$를 제곱하면 −1이에요. 이렇게 '제곱해서 −1이 되는 수'로 새로 정한 수를 **i**라 하고, **허수단위**라고 불러요.",
         },
         { type: "math", tex: "i^{2} = -1" },
         {
           type: "check",
+          key: "half-turn.4",
           question: {
             kind: "choice",
             prompt: "1에서 시작해 [× i]를 **한 번** 누르면 화살표는 어느 쪽을 가리키나요?",
@@ -483,6 +513,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "반 바퀴를 두 번 돌면 제자리니까 $(-1)^{2} = 1$이었구나." },
+        { who: "harin", text: "절반만 돌면 수직선 밖 위쪽에 닿아. 거기가 $i$야!" },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "계산기는 수직선 위의 수만 알아서 Error가 났구나." },
+        { who: "pago", text: "맞아요. 90°씩 두 번 돌면 $-1$이니 $i^{2} = -1$이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1ComplexQuarterTurn", t: 15.6 },
+    tex: "i^{2} = -1",
+    line: "$i$를 곱하면 90° 돌아요. 두 번 돌면 반 바퀴라 $-1$을 곱한 것과 같아요.",
+  },
 };
 
 export default lesson;

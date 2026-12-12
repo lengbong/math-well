@@ -15,9 +15,37 @@ const lesson: Lesson = {
 
   hook: {
     title: "상자의 세 모서리 찾기",
-    md: `부피가 $x^3 + 6x^2 + 11x + 6$인 직육면체 상자가 있어요. 세 모서리의 길이를 모두 $x$에 대한 일차식으로 나타낼 수 있을까요? 부피 = 가로 × 세로 × 높이이니, 이 삼차식을 일차식 세 개의 곱으로 쪼개면 돼요.
-
-아래 그래프에서 $x$축 위의 점을 끌어 **그래프의 높이가 0이 되는 곳**을 찾고 '인수 떼어 내기'를 눌러 보세요. 몇 번 뗄 수 있나요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "도윤이네 택배 상자",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "box", label: "$x^3 + 6x^2 + 11x + 6$" },
+        lines: [
+          { who: "doyun", text: "이 상자 부피 식이 이거래." },
+          { who: "minseo", text: "세 모서리가 $x$에 대한 일차식이면 곱해서 이게 나오겠네." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$(x + 1)(x + 1)(x + 6)$" },
+        lines: [
+          { who: "junho", text: "상수항 6은 $1 \\times 1 \\times 6$이니까 딱 이거지!" },
+          { who: "harin", text: "$1 \\times 2 \\times 3$도 6이잖아. 왜 그건 아니야?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        prop: { item: "paper", label: "$x^3 + 8x^2 + 13x + 6$" },
+        lines: [
+          { who: "minseo", text: "준호 답을 전개하면 $8x^2$이 나와. 부피 식이 아니야." },
+          { who: "pago", text: "모두 전개해 보지 않고 진짜 모서리를 찾을 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "아래 그래프에서 점을 끌어 부피 식의 **높이가 0이 되는 곳**을 찾고 '인수 떼어 내기'를 눌러 보세요. 몇 번 뗄 수 있나요?",
     widget: { widget: "RemainderHeightGraph", params: { f: [6, 11, 6, 1], mode: "roots", a: 1, aRange: [-4, 1, 1], view: [-4.5, 1.5, -8, 12] } },
   },
 
@@ -37,11 +65,17 @@ const lesson: Lesson = {
           caption: "막대가 사라지는 a를 모두 찾아보세요. 그때 ‘나눗셈’ 줄의 식은 어떻게 생겼나요?",
         },
         {
+          type: "anim",
+          anim: "H1FactorZeroGap",
+          caption: "막대 높이는 나머지예요. 막대가 0이 되는 곳에서 곡선과 식이 어떻게 되는지 보세요.",
+        },
+        {
           type: "text",
           md: "$a = 1$에서 막대가 사라지고 '나눗셈' 줄이 $f(x) = (x - 1)(x^2 + x - 6) + 0$이 돼요. 나머지가 0이니 $f(x) = (x - 1)(x^2 + x - 6)$, 곧 $x - 1$은 $f(x)$의 **인수**(곱해서 $f(x)$를 만드는 식)예요. $a = 2$, $a = -3$에서도 마찬가지예요.",
         },
         {
           type: "check",
+          key: "factor-theorem.3",
           question: {
             kind: "choice",
             prompt: "$f(x) = x^3 - 7x + 6$에서 $f(2) = 0$이에요. 다음 중 $f(x)$의 인수는 무엇일까요?",
@@ -408,6 +442,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      prop: { item: "paper", label: "$(x + 1)(x + 2)(x + 3)$" },
+      lines: [
+        { who: "junho", text: "높이가 0인 곳이 $-1$, $-2$, $-3$이라 $x + 1$, $x + 2$, $x + 3$이네!" },
+        { who: "doyun", text: "곱해 보니 정말 부피 식이 나와." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "준호 답은 $x = -6$에서 높이가 0이 아니라서 틀렸구나." },
+        { who: "pago", text: "맞아요. $x$축과 만나는 곳마다 인수가 하나씩 있어요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1FactorZeroGap" },
+    tex: "f(a) = 0 \\Rightarrow {f(x) = (x - a)Q(x)}",
+    line: "높이가 0인 곳에서는 나머지가 0이라 나누어떨어져요. $x$축과 만나는 곳마다 인수가 하나예요.",
+  },
 };
 
 export default lesson;
