@@ -12,9 +12,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "사진을 늘렸더니 얼굴이 넓적해졌어요",
-    md: `발표 자료에 사진을 넣고 크기를 키우려고 옆쪽 손잡이를 끌었더니, 친구 얼굴이 옆으로 넓적해졌어요. 모서리 손잡이를 끌었을 때는 멀쩡했는데 말이에요.
-
-아래에서 왼쪽 도형을 가로와 세로로 따로 늘이거나 줄여 보세요. 어떻게 해야 **모양은 그대로이고 크기만** 달라질까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "neutral", pose: "point" }],
+        prop: { item: "paper", label: "발표 자료" },
+        lines: [
+          { who: "minseo", text: "발표 자료에 넣은 사진을 키웠더니 얼굴이 옆으로 넓적해졌어!" },
+          { who: "doyun", text: "옆쪽 손잡이만 끌어서 그래. 모서리를 끌면 멀쩡하던데." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "가로를 늘린 만큼 세로에도 똑같이 더하면 되지!" },
+          { who: "minseo", text: "세로는 가로의 절반인데, 똑같이 더해도 괜찮을까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "모양은 그대로 두고 크기만 바꾸려면 어떻게 늘여야 할까?" },
+          { who: "pago", text: "가로와 세로가 각각 몇 배가 되는지 견주어 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: `아래에서 왼쪽 도형을 가로와 세로로 따로 늘이거나 줄여 보세요. 어떻게 해야 **모양은 그대로이고 크기만** 달라질까요?`,
     widget: { widget: "SimilarFigureScaler", params: { sx: 2, sy: 1, link: false, lock: ["link", "shape"] } },
   },
 
@@ -43,6 +68,11 @@ const lesson: Lesson = {
             hints: ["위젯에서 두 배율이 서로 다를 때 각의 크기가 어떻게 되었는지 떠올려 보세요."],
             explain: "가로와 세로를 **같은 배율**로 늘여야 각의 크기가 그대로이고 모든 변이 똑같이 2배가 돼요. 배율이 다르면 도형이 찌그러져요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2SimilarPhoto",
+          caption: "세로에 가로와 같은 칸 수를 더할 때와 같은 수를 곱할 때, 얼굴 모양이 어떻게 다른지 보세요.",
         },
         {
           type: "callout",
@@ -398,6 +428,27 @@ $\\triangle ABC \\backsim \\triangle DEF$이고 $\\overline{AB} = 4$, $\\overlin
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      prop: { anim: "M2SimilarPhoto" },
+      lines: [{ who: "harin", text: "세로에 같은 칸을 더하면 찌그러지고, 같은 수를 곱해야 모양이 그대로야!" }],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "모서리 손잡이는 가로와 세로를 똑같은 배율로 늘여 준 거였네!" },
+        { who: "pago", text: "이렇게 일정한 비율로 확대하거나 축소한 도형이 닮은 도형이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2SimilarPhoto" },
+    line: "닮은 도형은 대응변의 길이의 비가 일정하고, 대응각의 크기가 각각 같아요.",
+  },
 };
 
 export default lesson;
