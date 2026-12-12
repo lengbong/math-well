@@ -36,7 +36,7 @@ const lesson: Lesson = {
         actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
         lines: [
           { who: "minseo", text: "옆자리는 무대 끝이 더 가까운데, 정말 좁게 보일까?" },
-          { who: "pago", text: "자리마다 무대 양 끝을 바라보는 각 $\\angle APB$, 정말 다를까요?" },
+          { who: "pago", text: "자리마다 무대 양 끝을 바라보는 각 $\\angle APB$, 정말 다를까요?" },
         ],
       },
     ],
@@ -460,7 +460,7 @@ const lesson: Lesson = {
       scene: "outdoors",
       actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "minseo", text: "그 원 위라면 어느 자리에 앉아도 무대가 같은 각으로 보이네." },
+        { who: "minseo", text: "무대 반대쪽 원 위라면 어느 자리에서나 무대가 같은 각으로 보이네." },
         { who: "pago", text: "맞아요. 한 호에 대한 원주각은 모두 같아요." },
       ],
     },

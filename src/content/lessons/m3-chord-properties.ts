@@ -456,7 +456,7 @@ const lesson: Lesson = {
       scene: "outdoors",
       actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "현을 두 개 그어서 수직이등분선 두 개가 만나는 점을 찾으면 되겠다!" },
+        { who: "doyun", text: "현을 두 개 그어서 수직이등분선 두 개가 만나는 점을 찾으면 되겠다!" },
         { who: "pago", text: "맞아요. 그 점이 접시의 중심이에요." },
       ],
     },

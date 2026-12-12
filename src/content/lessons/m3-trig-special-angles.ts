@@ -20,7 +20,7 @@ const lesson: Lesson = {
         actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking" }],
         lines: [
           { who: "minseo", text: "삼각자 하나는 $45^\\circ$, $45^\\circ$, $90^\\circ$이고 다른 하나는 $30^\\circ$, $60^\\circ$, $90^\\circ$야." },
-          { who: "harin", text: "각은 딱 떨어지는데, 세 변의 길이는 어떤 비일까?" },
+          { who: "harin", text: "각은 딱 떨어지는데, 세 변의 길이는 어떤 비일까?" },
         ],
         prop: { anim: "M3TrigHalfEquilateral", t: 0, params: { closeup: true } },
       },
@@ -36,7 +36,7 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "똑같은 삼각자 두 개를 붙이면 어떤 도형이 될까요?" }],
+        lines: [{ who: "pago", text: "똑같은 삼각자 두 개를 붙이면 어떤 도형이 될까요?" }],
       },
     ],
     md: "먼저 $45^\\circ$ 삼각자부터 볼까요? 정사각형의 윗변 위의 점 P를 끌어 $\\overline{AB} = \\overline{AP}$가 되는 곳을 찾고, 그때 $\\angle ABP$를 확인해 보세요.",
@@ -392,7 +392,7 @@ const lesson: Lesson = {
       scene: "classroom",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "그럼 $1 : \\sqrt{3} : 2$고, $45^\\circ$ 삼각자는 $1 : 1 : \\sqrt{2}$야." },
+        { who: "harin", text: "$30^\\circ$ 삼각자는 $1 : \\sqrt{3} : 2$, $45^\\circ$ 삼각자는 $1 : 1 : \\sqrt{2}$야." },
         { who: "pago", text: "맞아요. 각이 2배여도 마주 보는 변이 2배가 되지는 않아요." },
       ],
     },

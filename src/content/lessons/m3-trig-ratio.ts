@@ -397,8 +397,8 @@ const lesson: Lesson = {
       scene: "park",
       actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "각 하나에 비 하나가 정해지는 거구나." },
-        { who: "pago", text: "맞아요. 그 비를 $\\angle A$의 삼각비라고 해요." },
+        { who: "harin", text: "각 하나만 정해지면 세 변의 비가 다 정해지는 거구나." },
+        { who: "pago", text: "맞아요. 그 비들을 $35^\\circ$의 삼각비라고 해요." },
       ],
     },
   ],

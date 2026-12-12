@@ -438,7 +438,7 @@ const lesson: Lesson = {
       scene: "classroom",
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "x가 커지면 $\\sin x$는 커지는데 $\\cos x$는 작아지네!" },
+        { who: "junho", text: "$x$가 커지면 $\\sin x$는 커지는데 $\\cos x$는 작아지네!" },
         { who: "minseo", text: "빗변이 $1$이라 $\\overline{PH}$의 길이가 곧 $\\sin 40^\\circ$, 약 $0.6428$이야." },
       ],
     },
@@ -446,7 +446,7 @@ const lesson: Lesson = {
       scene: "classroom",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "$\\tan x$는 접선 위의 $\\overline{AT}$라서 끝없이 길어지고." },
+        { who: "harin", text: "$\\tan x$는 접선 위의 $\\overline{AT}$라서 $x$가 $90^\\circ$에 가까워지면 한없이 길어지고." },
         { who: "pago", text: "맞아요. 이렇게 구한 값을 모은 것이 삼각비의 표예요." },
       ],
     },

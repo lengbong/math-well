@@ -36,7 +36,7 @@ const lesson: Lesson = {
         actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
         lines: [
           { who: "junho", text: "음… 바퀴 크기마다 다를지도?" },
-          { who: "pago", text: "도로에 닿는 점을 향한 바퀴살은 도로와 몇 도를 이룰까요?" },
+          { who: "pago", text: "도로에 닿는 점을 향한 바퀴살은 도로와 몇 도를 이룰까요?" },
         ],
       },
     ],
@@ -464,7 +464,7 @@ const lesson: Lesson = {
       scene: "street",
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "비스듬한 게 아니라 딱 90°였어! 바퀴 크기와도 상관없고." },
+        { who: "junho", text: "딱 90°였어! 비스듬하지도 않고, 바퀴 크기와도 상관없어." },
         { who: "minseo", text: "접선은 접점을 지나는 반지름에 늘 수직이니까." },
       ],
     },
