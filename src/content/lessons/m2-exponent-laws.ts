@@ -20,7 +20,7 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
         prop: { item: "paper", label: "$2^{3} = 8$겹" },
         lines: [
-          { who: "doyun", text: "반으로 접을 때마다 2배! 세 번 접으니 8겹, $2^{3}$겹이야." },
+          { who: "doyun", text: "반으로 접을 때마다 2배! 세\u00a0번 접으니 8겹, $2^{3}$겹이야." },
           { who: "harin", text: "거기서 두 번 더 접으면 몇 겹이야?" },
         ],
       },
@@ -30,7 +30,7 @@ const lesson: Lesson = {
         prop: { item: "paper", label: "$2^{3} \\times 2^{2} = 2^{6}$ ?" },
         lines: [
           { who: "junho", text: "$2^{3}$에 $2^{2}$을 곱하니까, 지수끼리 곱해서 $2^{6}$겹!" },
-          { who: "minseo", text: "접은 건 3번에 2번을 더 접은 건데…" },
+          { who: "minseo", text: "접은 건 3번에 2번을 더\u00a0접은 건데…" },
         ],
       },
       {
