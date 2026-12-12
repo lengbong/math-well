@@ -14,9 +14,30 @@ const lesson: Lesson = {
 
   hook: {
     title: "관람차 칸은 축보다 얼마나 높을까?",
-    md: `반지름이 1(단위는 10 m라고 생각해요)인 관람차가 있어요. 칸 P가 오른쪽 끝에서 출발해 시계 반대 방향으로 돌아요.
-
-중3 때는 직각삼각형으로 sin, cos를 구했어요. 그런데 칸이 꼭대기를 지나 왼쪽으로, 아래로 내려가면 그 직각삼각형은 어디에 있을까요? 칸을 돌리면서 **파란 막대(높이)**와 **보라 막대(가로)**가 어떻게 바뀌는지 보세요.`,
+    comic: [
+      {
+        scene: "park",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        lines: [
+          { who: "doyun", text: "이 관람차 반지름이 10\u00a0m래. 우리 칸은 지금 $30^\\circ$ 돌았어." },
+          { who: "minseo", text: "$\\sin 30^\\circ = \\frac{1}{2}$이니까 칸은 축보다 5\u00a0m 높아." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "더 돌수록 높아지니까 $\\sin 150^\\circ$는 훨씬 크겠지!" },
+          { who: "harin", text: "그런데 $150^\\circ$면 직각삼각형이 어디 있어?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "$150^\\circ$ 돈 칸은 축보다 몇\u00a0m 높을까요?" }],
+      },
+    ],
+    md: "반지름 1(10 m)인 관람차의 칸을 돌려 보세요. 칸이 꼭대기를 지나 왼쪽, 아래로 가면 **파란 막대(높이)**와 **보라 막대(가로)**가 어떻게 바뀌는지 보세요.",
     widget: { widget: "H2TrigFerrisWheel", params: { deg: 30, tanToggle: false } },
   },
 
@@ -67,6 +88,11 @@ const lesson: Lesson = {
           caption: "칸을 왼쪽, 아래쪽으로 돌려 보세요. 막대가 축보다 아래나 왼쪽으로 가면 값은 어떻게 되나요?",
         },
         {
+          type: "anim",
+          anim: "H2TrigMirrorTriangles",
+          caption: "$30^\\circ$의 직각삼각형이 칸을 따라 $150^\\circ$, $210^\\circ$, $330^\\circ$로 옮겨 갈 때 높이와 가로가 어떻게 되는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: `직각삼각형이 없어도 **칸의 높이와 가로는 언제나 있어요.** 그래서 어떤 각이든 sin, cos를 '칸의 높이, 가로'로 정해요.
 
@@ -74,6 +100,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "all-angles.2",
           question: {
             kind: "puzzle",
             prompt: "칸을 돌려서 **축보다 $\\frac{1}{2}$만큼 낮고, 축보다 오른쪽**에 있게 해 보세요. ($0^\\circ$에서 $360^\\circ$ 사이에서)",
@@ -404,6 +431,28 @@ $90^\\circ$, $270^\\circ$에서는 가로가 0이라 나눌 수 없어요. 동�
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "$150^\\circ$ 돈 칸도 축보다 5\u00a0m 높네. $\\sin 150^\\circ = \\frac{1}{2}$이었어!" },
+        { who: "harin", text: "$30^\\circ$의 삼각형을 뒤집은 모양이라 높이가 같구나." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "sin, cos는 원 위를 도는 칸의 높이와 가로예요. 부호는 칸이 있는 쪽이 정해요." }],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H2TrigMirrorTriangles" },
+    tex: "\\begin{gathered} \\sin\\theta = \\frac{y}{r}, \\quad \\cos\\theta = \\frac{x}{r} \\\\ \\sin^2\\theta + \\cos^2\\theta = 1 \\end{gathered}",
+    line: "sin, cos는 원 위를 도는 점의 높이와 가로예요. 부호는 점이 있는 사분면이 정해요.",
+  },
 };
 
 export default lesson;
