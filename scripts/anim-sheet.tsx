@@ -16,9 +16,9 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import katex from "katex";
 import { renderToStaticMarkup } from "react-dom/server";
 import { animLoaders } from "../src/anims/registry.gen";
+import { MdInline } from "../src/components/common/Md";
 import { chapterAt, restTime } from "../src/anims/kit/time";
 import type { AnimMeta, AnimModule } from "../src/content/types";
 
@@ -82,18 +82,9 @@ function framesOf(meta: AnimMeta): Frame[] {
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** 자막(md): $수식$ · **굵게** · *기울임* 만 */
+/** 자막(md): 앱과 같은 MdInline으로(짧은 식+붙은 말 묶기까지 똑같이 줄이 나뉜다) */
 function captionHtml(md: string): string {
-  return md
-    .split(/(\$[^$]+\$)/)
-    .map((part) =>
-      part.startsWith("$") && part.endsWith("$") && part.length > 2
-        ? katex.renderToString(part.slice(1, -1), { throwOnError: false })
-        : esc(part)
-            .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
-            .replace(/\*([^*]+)\*/g, "<em>$1</em>"),
-    )
-    .join("");
+  return renderToStaticMarkup(<MdInline>{md}</MdInline>);
 }
 
 const visibleLength = (md: string) => md.replace(/\$[^$]*\$/g, "□").replace(/\*\*|\*/g, "").length;
@@ -173,7 +164,7 @@ function baseCss(): string {
   cssCache = `:root{${vars}}
 ${katexCss}
 *{box-sizing:border-box}
-body{margin:0;padding:24px;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-sans),"Noto Sans CJK KR","Noto Sans KR","WenQuanYi Zen Hei",sans-serif;width:${COLS * FRAME_W + (COLS - 1) * 16 + 48 + COLS * 22}px}
+body{margin:0;padding:24px;word-break:keep-all;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-sans),"Noto Sans CJK KR","Noto Sans KR","WenQuanYi Zen Hei",sans-serif;width:${COLS * FRAME_W + (COLS - 1) * 16 + 48 + COLS * 22}px}
 h1{font-size:22px;margin:0 0 4px;font-weight:600}h1 small{font-size:15px;font-weight:400;color:var(--color-ink-soft);margin-left:8px}
 .meta{margin:0 0 8px;color:var(--color-ink-soft);font-size:14px}
 .caps{margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.7}.caps .n{color:var(--color-ink-faint);font-size:13px;margin-right:4px}
@@ -185,7 +176,8 @@ h1{font-size:22px;margin:0 0 4px;font-weight:600}h1 small{font-size:15px;font-we
 .pic svg{display:block;width:100%;height:auto}
 .err{margin:0;padding:12px;color:var(--color-bad);font-size:13px;white-space:pre-wrap}
 .t{margin-top:8px;font-size:13px;color:var(--color-ink-faint)}
-.c{margin-top:2px;font-size:${phone ? 14 : 15}px;line-height:1.55}`;
+.c{margin-top:2px;font-size:${phone ? 14 : 15}px;line-height:1.55}
+.whitespace-nowrap{white-space:nowrap}`;
   return cssCache;
 }
 

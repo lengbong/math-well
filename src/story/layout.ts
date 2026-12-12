@@ -137,11 +137,13 @@ export function placeActors(panel: ComicPanel, look: Look): { actors: ActorSlot[
   const R = peekSide === "right" ? 288 : 364;
   const W = R - L;
   const hasProp = !!panel.prop;
+  const hasAnim = !!panel.prop && "anim" in panel.prop;
   const at = (f: number) => L + f * W;
 
   let fr: number[];
   if (n === 1) fr = hasProp ? [0.27] : [0.5];
-  else if (n === 2) fr = hasProp ? [0.16, 0.84] : [0.24, 0.76];
+  // 움직이는 그림을 사이에 둘 때는 둘이 양쪽으로 더 비켜 선다(그림을 크게)
+  else if (n === 2) fr = hasAnim ? [0.1, 0.9] : hasProp ? [0.16, 0.84] : [0.24, 0.76];
   else fr = [0.13, 0.5, 0.87].slice(0, n);
 
   const crowd = n >= 3 ? 0.86 : 1;
@@ -189,7 +191,39 @@ export function placeActors(panel: ComicPanel, look: Look): { actors: ActorSlot[
     const g = arrangeItems(p.item, p.count ?? 1, area);
     return { actors: slots, prop: { ...area, spots: g.spots, box: g.box } };
   }
-  return { actors: slots, prop: { ...area, spots: [], box: { l: area.cx - area.w / 2, r: area.cx + area.w / 2, t: area.bottom - area.h, b: area.bottom } } };
+  return { actors: slots, prop: { ...area, spots: [], box: animBox(area, slots, look) } };
+}
+
+/** 움직이는 그림 한 장면의 가로:세로(기본 크기 480×300 — 크기가 다른 그림은 상자 안에 여백이 생긴다) */
+export const ANIM_PROP_ASPECT = 480 / 300;
+/** 사람들 사이 빈 폭이 이보다 좁으면(손을 뻗은 사람 둘 사이 등) 소품 자리 그대로 — 사람과 겹칠 수 있다 */
+const MIN_ANIM_GAP = 64;
+
+/**
+ * 움직이는 그림 소품의 상자. 그림과 같은 가로:세로로, 옆 사람들(손 뻗은 폭까지) 사이에 비어 있는 폭을
+ * 다 쓴다 — 높이는 소품 자리의 높이까지라 말풍선 자리는 줄지 않는다. 사람들 앞에 놓이는 자리(셋 이상)는
+ * 자리 높이에 맞춘다. 빈 폭이 너무 좁으면(MIN_ANIM_GAP) 원래 자리 안에서 맞춘다.
+ */
+function animBox(area: { cx: number; bottom: number; w: number; h: number; front: boolean }, slots: ActorSlot[], look: Look) {
+  const A = ANIM_PROP_ASPECT;
+  let lo = area.cx - area.w / 2;
+  let hi = area.cx + area.w / 2;
+  if (!area.front) {
+    let l = 10;
+    let r = ART_W - 10;
+    for (const s of slots) {
+      const m = figureMetrics(s.who, look, s.pose);
+      const left = s.x - (s.dir === 1 ? m.far : m.near) * s.scale;
+      const right = s.x + (s.dir === 1 ? m.near : m.far) * s.scale;
+      if (s.x <= area.cx) l = Math.max(l, right + 8);
+      else r = Math.min(r, left - 8);
+    }
+    if (r - l >= MIN_ANIM_GAP) [lo, hi] = [l, r];
+  }
+  const w = Math.min(hi - lo, area.h * A);
+  const h = w / A;
+  const cx = Math.min(hi - w / 2, Math.max(lo + w / 2, area.cx));
+  return { l: cx - w / 2, r: cx + w / 2, t: area.bottom - h, b: area.bottom };
 }
 
 /* ───────── 말풍선 ───────── */

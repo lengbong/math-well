@@ -18,12 +18,44 @@ const lesson: Lesson = {
 
   hook: {
     title: "보물 지도의 암호",
-    md: `오래된 보물 지도에 이런 글이 적혀 있어요. **"보물은 (4, 2)에 묻혀 있다."**
-
-친구 둘이 서로 다른 곳을 팠어요. 한 친구는 오른쪽으로 4칸, 위로 2칸 간 곳을, 다른 친구는 오른쪽으로 2칸, 위로 4칸 간 곳을요.
-두 수만 적혀 있는데, 어느 쪽이 맞을까요?
-
-아래 지도에서 점 P를 끌어 보물을 찾아보세요. 원점 O에서 P까지 **주황 화살표**는 오른쪽으로 간 걸음, **파란 화살표**는 위로 간 걸음이에요. 일부러 반대로도 가 보세요.`,
+    comic: [
+      {
+        scene: "park",
+        narration: "보물찾기",
+        actors: [
+          { who: "minseo", mood: "happy", pose: "point" },
+          { who: "junho", mood: "surprised" },
+        ],
+        lines: [
+          { who: "minseo", text: "보물 지도에 $(4, 2)$라고 적혀 있어!" },
+          { who: "junho", text: "내가 먼저 찾을래!" },
+        ],
+        prop: { item: "map", label: "(4, 2)" },
+      },
+      {
+        scene: "park",
+        actors: [
+          { who: "junho", mood: "proud", pose: "cheer" },
+          { who: "harin", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "junho", text: "위로 4칸, 오른쪽으로 2칸! 여기를 파자!" },
+          { who: "harin", text: "난 오른쪽으로 4칸, 위로 2칸 간 곳을 팠는데?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [
+          { who: "junho", mood: "worried" },
+          { who: "pago", mood: "happy", pose: "peek" },
+        ],
+        lines: [
+          { who: "junho", text: "둘 다 4와 2인데 왜 서로 다른 곳이지?" },
+          { who: "pago", text: "같은 두 수인데, 보물은 어느 쪽에 있을까요?" },
+        ],
+      },
+    ],
+    md: "아래 지도에서 점 P를 끌어 보물을 찾아보세요. 주황 화살표(오른쪽 걸음)와 파란 화살표(위쪽 걸음)를 서로 바꿔 가 보면 어떻게 될까요?",
     widget: {
       widget: "CoordTreasureMap",
       params: { view: [-1, 6, -1, 6], treasures: [[4, 2]], quadrantToggle: false },
@@ -74,12 +106,18 @@ const lesson: Lesson = {
           caption: "두 보물 (1, 3)과 (3, 1)을 찾아보세요. 주황 화살표와 파란 화살표의 길이가 어떻게 바뀌나요?",
         },
         {
+          type: "anim",
+          anim: "M1OrderedPairPin",
+          caption: "수직선에서 평면으로 넓혀 갈 때, 점 하나를 정하려면 수가 몇 개 필요한지 보세요.",
+        },
+        {
           type: "text",
           md: `방금 P는 원점 O에서 **가로로 몇 걸음(주황)**, 그다음 **세로로 몇 걸음(파랑)** 갔어요. 평면에서는 이렇게 **두 수**가 있어야 위치가 하나로 정해져요.
 그래서 가로 수직선(**x축**)과 세로 수직선(**y축**)을 원점 O에서 수직으로 만나게 그려요. 주황 걸음은 x축을 따라, 파란 걸음은 y축 방향으로 재요.`,
         },
         {
           type: "check",
+          key: "ordered-pair.2",
           question: {
             kind: "choice",
             prompt: "(1, 3)과 (3, 1)은 좌표평면에서 어떤 관계일까요?",
@@ -461,6 +499,38 @@ x축과 y축을 통틀어 **좌표축**, 두 축이 만나는 점을 **원점** 
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [
+        { who: "junho", mood: "surprised" },
+        { who: "harin", mood: "happy" },
+      ],
+      lines: [
+        { who: "junho", text: "앞의 수가 가로, 뒤의 수가 세로구나. 내가 판 곳은 $(2, 4)$였어!" },
+        { who: "harin", text: "오른쪽으로 4, 위로 2. 보물은 여기 있었네." },
+      ],
+      prop: { item: "map", label: "(4, 2)" },
+    },
+    {
+      scene: "park",
+      actors: [
+        { who: "minseo", mood: "happy" },
+        { who: "pago", mood: "proud", pose: "point" },
+      ],
+      lines: [
+        { who: "minseo", text: "같은 4와 2라도 순서가 바뀌면 다른 점이야." },
+        { who: "pago", text: "그래서 (가로, 세로) 순서를 정한 두 수, 순서쌍으로 써요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M1OrderedPairPin" },
+    tex: "\\text{P}(x\\text{좌표},\\; y\\text{좌표})",
+    line: "평면의 점은 순서쌍 (x좌표, y좌표)로 정해져요. 순서가 바뀌면 다른 점이에요.",
+  },
 };
 
 export default lesson;

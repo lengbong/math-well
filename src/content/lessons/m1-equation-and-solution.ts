@@ -13,11 +13,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "보이지 않는 무게를 저울로 찾기",
-    md: `옛날 시장에서는 양팔 저울로 물건의 무게를 쟀어요. 한쪽에 물건, 다른 쪽에 무게를 아는 추를 올려 **균형**을 맞추면 무게를 알 수 있었죠.
-
-아래 저울에는 무게를 모르는 상자 $x$ 2개와 1 g 추 3개가 왼쪽에, 1 g 추 9개가 오른쪽에 있어요. 저울은 지금 균형을 이루고 있어요.
-
-상자 하나는 몇 g일까요? 저울에서 무엇을 내려 놓아도 균형이 깨지지 않을지 먼저 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "lab",
+        narration: "과학실의 양팔 저울",
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }],
+        prop: { item: "scale", label: "균형" },
+        lines: [{ who: "minseo", text: "상자 2개와 1 g 추 3개가 추 9개와 균형을 이뤘어." }],
+      },
+      {
+        scene: "lab",
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "9에서 3을 빼면 6, 상자는 6 g!", kind: "shout" },
+          { who: "harin", text: "왜 6이야? 상자는 2개인데?" },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "저울로 생각하니 헷갈려…", kind: "think" },
+          { who: "pago", text: "균형을 지키면서 상자 하나만 남기려면 어떻게 할까요?" },
+        ],
+      },
+    ],
+    md: "아래 저울의 접시 위 물건을 눌러 내려 보세요. 균형을 지키면서 상자 하나만 남길 수 있나요?",
     widget: { widget: "BalanceScale", params: { equation: "2x + 3 = 9" } },
   },
 
@@ -110,12 +131,18 @@ const lesson: Lesson = {
           caption: "한쪽에서만 빼면 어떻게 되나요? 양쪽에서 똑같이 하면요?",
         },
         {
+          type: "anim",
+          anim: "M1BalanceSameBoth",
+          caption: "한쪽만 바꿀 때와 양쪽에 똑같이 할 때 저울이 어떻게 되는지 보세요.",
+        },
+        {
           type: "text",
           md: "등식의 왼쪽 식을 **좌변**(왼쪽 접시), 오른쪽 식을 **우변**(오른쪽 접시), 둘을 함께 **양변**이라고 해요. 저울에서 알아낸 것, 곧 \"양쪽 접시에 똑같이 하면 균형은 그대로\"를 등식으로 쓰면 이렇게 돼요. 이것을 **등식의 성질**이라고 해요.",
         },
         { type: "math", tex: "\\begin{gathered} a = b \\text{ 이면 } \\\\ a + c = b + c, \\quad a - c = b - c, \\\\ ac = bc, \\quad \\frac{a}{c} = \\frac{b}{c}\\ (c \\ne 0) \\end{gathered}" },
         {
           type: "check",
+          key: "balance-properties.4",
           question: {
             kind: "choice",
             prompt: "$a = b$일 때, 다음 중 옳지 **않은** 것은 무엇일까요?",
@@ -415,6 +442,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "lab",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "$x = 3$" },
+      lines: [
+        { who: "minseo", text: "양쪽에서 추 3개씩 빼고, 양쪽을 반으로 나누면 $x = 3$!" },
+        { who: "junho", text: "6 g은 상자 2개의 무게였구나. 하나는 3 g!" },
+      ],
+    },
+    {
+      scene: "lab",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "양쪽에 똑같이 하면 균형, 곧 등식은 그대로예요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1BalanceSameBoth" },
+    line: "등식의 양변에 같은 수를 더하고, 빼고, 곱하고, 0이 아닌 수로 나눠도 등식은 그대로예요.",
+  },
 };
 
 export default lesson;
