@@ -17,12 +17,33 @@ const lesson: Lesson = {
   conceptId: "h2-nth-root",
 
   hook: {
-    title: "부피가 2배인 정육면체의 한 변은?",
-    md: `넓이가 9인 정사각형의 한 변은 3이에요. $3 \\times 3 = 9$이니까요. 이렇게 **두 번 곱해서** 9가 되는 수를 중학교에서 9의 **제곱근**이라고 했어요.
-
-이번에는 부피예요. 부피가 8인 정육면체의 한 변은 2예요($2 \\times 2 \\times 2 = 8$). 그럼 **세 번 곱해서** 64가 되는 수는 무엇일까요?
-
-아래 줄은 64를 **2 타일 6장을 곱한 줄**로 늘어놓은 거예요. 똑같은 두 묶음으로 나누면 한 묶음은 8이고, $8 \\times 8 = 64$예요. 묶음 수를 3으로 바꿔 보세요. 한 묶음은 얼마인가요?`,
+    title: "부피가 64인 정육면체의 한 변은?",
+    comic: [
+      {
+        scene: "workshop",
+        narration: "정육면체 상자 만들기",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "box", label: "한 변 2" },
+        lines: [
+          { who: "doyun", text: "한 변이 2면 부피는 $2 \\times 2 \\times 2 = 8$이야." },
+          { who: "minseo", text: "그럼 부피가 64인 상자는 한 변이 얼마지?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "세 번 곱하는 거니까 64를 3으로 나눠. 약 21!" },
+          { who: "harin", text: "$21 \\times 21 \\times 21$은 9000이 넘는데?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "세 번 곱해서 64가 되는 수는 무엇일까요?" }],
+      },
+    ],
+    md: `아래 줄은 64를 **2 타일 6장을 곱한 줄**로 놓은 거예요. 똑같이 두 묶음으로 나누면 한 묶음은 8인데, 세 묶음으로 나누면 한 묶음은 얼마일까요?`,
     widget: { widget: "H2ExpLogTiles", params: { mode: "root", factors: [[2, 6]], n: 2, nMax: 6 } },
   },
 
@@ -38,6 +59,11 @@ const lesson: Lesson = {
           caption: "64는 2 타일 6장을 곱한 줄이에요. **묶음 수 n**을 2, 3, 6으로 바꿔 보세요. 초록 한 묶음은 각각 얼마인가요? n = 4일 때는 왜 안 나눠지나요?",
         },
         {
+          type: "anim",
+          anim: "H2NthRootTiles",
+          caption: "묶음끼리 곱하면 다시 64가 돼요. 한 묶음이 정사각형, 정육면체의 한 변이 되는 것을 보세요.",
+        },
+        {
           type: "text",
           md: "묶음은 모두 똑같으니, 묶음 n개를 모두 곱하면 처음 줄 전체, 곧 64가 돼요. 그러니 **초록 한 묶음은 n번 곱해서 64가 되는 수**예요.\n\n- 두 묶음: 한 묶음 8. $8 \\times 8 = 8^{2} = 64$\n- 세 묶음: 한 묶음 4. $4 \\times 4 \\times 4 = 4^{3} = 64$\n- 여섯 묶음: 한 묶음 2. $2^{6} = 64$\n\n네 묶음은 타일 6장을 4로 똑같이 나눌 수 없어서 안 돼요.",
         },
@@ -48,6 +74,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "split-groups.3",
           question: {
             kind: "puzzle",
             prompt: "729는 **3 타일 6장**의 줄이에요. 묶음 수를 바꿔 **한 묶음이 9**가 되게 해 보세요.",
@@ -424,6 +451,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "workshop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "64를 3으로 나누는 게 아니라, 줄을 똑같이 세 묶음으로 나누는 거였어!" },
+        { who: "minseo", text: "한\u00a0변은 4야! $4 \\times 4 \\times 4 = 64$" },
+      ],
+    },
+    {
+      scene: "workshop",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "4는 세 번 곱해서 64가 되는\u00a0수, 64의 세제곱근이에요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2NthRootTiles" },
+    tex: "x^{n} = a \\;\\Rightarrow\\; x\\text{는 } a\\text{의 } n\\text{제곱근}",
+    line: "n번 곱해서 a가 되는 수가 a의 n제곱근이에요. a의 줄을 똑같이 n묶음으로 나눈 한 묶음이에요.",
+  },
 };
 
 export default lesson;

@@ -17,10 +17,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "넓이가 12인 텃밭",
-    md: `학교 옥상에 넓이가 **12 m²**인 직사각형 텃밭을 만들기로 했어요. 넓이만 정해져 있어서 모양은 마음대로예요.
-
-가로를 길게 하면 세로는 어떻게 될까요? 가로를 **2배**로 늘리면 세로는 몇 배가 될까요?
-아래 직사각형의 꼭짓점을 끌어 여러 모양을 만들어 보세요. **주황 변**이 가로, **파란 변**이 세로예요. 모눈 한 칸이 1 m²예요. 가로와 세로가 자연수일 때 직사각형 안의 칸이 늘 12칸인지도 세어 보세요.`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "학교 옥상 텃밭",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo" }],
+        prop: { item: "paper", label: "2 m × 6 m" },
+        lines: [
+          { who: "doyun", text: "텃밭 넓이는 12 m²로 정해졌대. 모양은 마음대로래." },
+          { who: "minseo", text: "지금 설계도는 가로 2 m, 세로 6 m야. 좀 길쭉하네." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        prop: { item: "paper", label: "4 m × 4 m" },
+        lines: [
+          { who: "junho", text: "가로를 2 m 늘리고 세로를 2 m 줄이면 되지! 4 m, 4 m!" },
+          { who: "minseo", text: "$4 \\times 4 = 16$이라서 넓이가 16 m²야. 12 m²가 아니야." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "늘린 만큼 줄였는데 왜 넓이가 달라져?" },
+          { who: "pago", text: "가로가 2배가 되면, 세로는 몇 배여야 넓이가 그대로일까요?" },
+        ],
+      },
+    ],
+    md: "아래 직사각형의 꼭짓점을 끌어 넓이가 12인 여러 모양을 만들어 보세요. **주황 변**이 가로, **파란 변**이 세로이고, 모눈 한 칸이 1 m²예요.",
     widget: { widget: "ConstantAreaRect", params: { total: 12, x: 2, unit: "m", trail: false } },
   },
 
@@ -40,7 +66,13 @@ const lesson: Lesson = {
           caption: "가로를 2에서 4로, 2에서 6으로 늘려 보세요. 세로는 몇 배가 되나요?",
         },
         {
+          type: "anim",
+          anim: "M1TwelveTiles",
+          caption: "칸 12개를 자르고 옆에 붙여 모양만 바꿔요. 가로가 2배, 3배가 될 때 세로가 몇 배가 되는지 보세요.",
+        },
+        {
           type: "check",
+          key: "double-half.2",
           question: {
             kind: "numeric",
             prompt: "넓이가 12 cm²인 직사각형의 가로가 2 cm일 때 세로는 6 cm예요. 가로가 4배인 8 cm가 되면 세로는 몇 cm일까요?",
@@ -403,6 +435,38 @@ $y = \\frac{a}{x}$ $(a \\neq 0)$
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [
+        { who: "junho", mood: "surprised" },
+        { who: "doyun", mood: "happy" },
+      ],
+      lines: [
+        { who: "junho", text: "세로에서 2 m를 빼는 게 아니라 반으로 나눠야 했구나! 4 m, 3 m!" },
+        { who: "doyun", text: "$4 \\times 3 = 12$, 칸이 딱 12개야. 가로가 6 m면 세로는 2 m고." },
+      ],
+      prop: { item: "paper", label: "4 m × 3 m" },
+    },
+    {
+      scene: "outdoors",
+      actors: [
+        { who: "minseo", mood: "happy" },
+        { who: "pago", mood: "proud", pose: "point" },
+      ],
+      lines: [
+        { who: "minseo", text: "칸 12개를 잘라 옆에 붙이니까 모양만 바뀌고 넓이는 그대로야." },
+        { who: "pago", text: "$x$가 2배, 3배가 될 때 $y$가 $\\frac{1}{2}$배, $\\frac{1}{3}$배가 되면 반비례예요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M1TwelveTiles" },
+    tex: "y = \\frac{a}{x} \\quad (a \\neq 0)",
+    line: "$x$가 2배, 3배가 될 때 $y$가 $\\frac{1}{2}$배, $\\frac{1}{3}$배가 되는 관계가 반비례예요.",
+  },
 };
 
 export default lesson;

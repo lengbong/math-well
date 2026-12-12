@@ -15,9 +15,44 @@ const lesson: Lesson = {
 
   hook: {
     title: "어느 자전거 대여점이 쌀까",
-    md: `자전거 대여점이 두 곳 있어요. ① 가게는 가입비 2천 원에 1시간마다 1천 원, ② 가게는 가입비 없이 1시간마다 2천 원이에요. $x$시간 빌린 요금을 $y$천 원이라 하면 ①은 $y = x + 2$, ②는 $y = 2x$예요.
-
-잠깐 탈 때는 ②가 싸고 오래 탈 때는 ①이 싸요. 그럼 **두 가게의 요금이 똑같아지는 때**가 있을까요? 금색 점을 끌어 두 식이 모두 참이 되는 자리를 찾아보세요.`,
+    comic: [
+      {
+        scene: "street",
+        narration: "자전거 대여점 앞",
+        actors: [
+          { who: "doyun", mood: "happy", pose: "point" },
+          { who: "minseo", mood: "neutral" },
+        ],
+        lines: [
+          { who: "doyun", text: "자전거 빌리자! ①은 가입비 2천 원에 1시간마다 1천 원이야." },
+          { who: "minseo", text: "②는 가입비 없이 1시간마다 2천 원이네." },
+        ],
+        prop: { item: "bicycle" },
+      },
+      {
+        scene: "street",
+        actors: [
+          { who: "junho", mood: "proud", pose: "point" },
+          { who: "minseo", mood: "thinking" },
+        ],
+        lines: [
+          { who: "junho", text: "가입비가 있으니까 ①이 무조건 비싸!" },
+          { who: "minseo", text: "3시간 타면 ①은 5천 원, ②는 6천 원인데?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [
+          { who: "harin", mood: "thinking", pose: "think" },
+          { who: "pago", pose: "peek" },
+        ],
+        lines: [
+          { who: "harin", text: "1시간이면 ②가, 3시간이면 ①이 싸네. 왜 뒤바뀌지?" },
+          { who: "pago", text: "두 가게의 요금이 똑같아지는 때가 있을까요?" },
+        ],
+      },
+    ],
+    md: "$x$시간 빌린 요금을 $y$천 원이라 하면 ①은 $y = x + 2$, ②는 $y = 2x$예요. 금색 점을 끌어 두 식이 모두 참이 되는 자리를 찾아보세요.",
     widget: {
       widget: "TwoLineCrossing",
       params: { l1: [1, 2], l2: [2, 0], lock: true, showIntersection: false, view: [-1, 8, -1, 9], probeStart: [5, 2], names: { x: "시간", y: "요금" } },
@@ -48,6 +83,11 @@ const lesson: Lesson = {
             hints: ["두 직선이 만나는 점을 찾아요."],
             explain: "두 직선은 점 $(2, 3)$에서 만나요. 넣어 보면 $2 + 3 = 5$, $2 \\times 2 - 3 = 1$로 두 식이 모두 참이에요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "M2BikeRentalCross",
+          caption: "도입의 두 자전거 대여점이에요. 요금이 같아지는 점은 두 식 중 어느 식을 참이 되게 하나요?",
         },
         {
           type: "callout",
@@ -306,6 +346,37 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [
+        { who: "junho", mood: "surprised", pose: "point" },
+        { who: "doyun", mood: "happy" },
+      ],
+      lines: [
+        { who: "junho", text: "2시간이면 두 가게 다 4천 원이네! ①이 무조건 비싼 게 아니었어." },
+        { who: "doyun", text: "②가 1시간마다 1천 원씩 더 비싸서 2시간이면 가입비 2천 원을 따라잡아." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [
+        { who: "harin", mood: "happy" },
+        { who: "pago", mood: "proud" },
+      ],
+      lines: [
+        { who: "harin", text: "교점은 두 직선 위에 다 있으니까 두 식을 모두 참이 되게 하는구나." },
+        { who: "pago", text: "연립방정식의 해는 두 그래프의 교점의 좌표예요." },
+      ],
+      prop: { item: "paper", label: "$x = 2,\\; y = 4$" },
+    },
+  ],
+
+  summary: {
+    picture: { anim: "M2BikeRentalCross" },
+    line: "연립방정식의 해는 두 그래프의 교점의 좌표예요. 평행하면 해가 없고, 일치하면 무수히 많아요.",
+  },
 };
 
 export default lesson;

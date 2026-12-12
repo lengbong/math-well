@@ -13,9 +13,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "끼리끼리 모으면 짧아져요",
-    md: `빨래를 개면서 양말은 양말끼리, 수건은 수건끼리 모으면 "양말 5켤레, 수건 3장"처럼 짧게 셀 수 있어요. 양말과 수건을 합쳐 "8개"라고 하면 무엇이 몇 개인지 알 수 없죠.
-
-식도 똑같아요. 아래 판의 보라색 긴 막대는 $x$ 하나, 주황 작은 네모는 1 하나예요. 빼는 것(음수)은 빨간 점선 타일이에요. 타일을 끌어 같은 것끼리 모아 보세요. 위에 적힌 식이 어떻게 바뀌나요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "빨래를 개는 날",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }],
+        lines: [{ who: "doyun", text: "양말 5켤레, 수건 3장! 끼리끼리 모으니까 세기 쉽다." }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "junho", mood: "proud", pose: "point" }],
+        prop: { item: "paper", label: "$2x + 3 + x + 1$" },
+        lines: [
+          { who: "minseo", text: "이 식도 끼리끼리 모으면 짧아질까?" },
+          { who: "junho", text: "다 더하면 되지! 답은 $7x$!", kind: "shout" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "양말이랑 수건을 합쳐 '8개'라고 하면 뭐가 몇 개인지 모르는데…" },
+          { who: "pago", text: "$x$와 1을 하나로 합쳐도 될까요?" },
+        ],
+      },
+    ],
+    md: "아래 판의 보라 막대는 $x$ 하나, 주황 네모는 1 하나예요. 타일을 끌어 같은 것끼리 모으면 위에 적힌 식이 어떻게 바뀌나요?",
     widget: { widget: "LikeTermTiles", params: { expr: "2x+3+x+1" } },
   },
 
@@ -71,11 +94,17 @@ const lesson: Lesson = {
           caption: "타일을 끌어 보세요. 빨간 점선 −x 막대를 보라 x 막대 위에 겹치면? 보라 막대를 주황 1 네모 위에 놓으면?",
         },
         {
+          type: "anim",
+          anim: "M1LikeTermsStretch",
+          caption: "x가 바뀔 때 막대와 네모 중 무엇이 늘어나는지 보세요.",
+        },
+        {
           type: "text",
           md: "모양이 같은 타일은 합쳐지고, 실선과 점선이 만나면 0이 되어 사라졌어요. 하지만 막대와 네모는 끝내 합쳐지지 않았죠. 이렇게 **모양이 같은 타일**, 곧 문자와 차수가 같은 항을 **동류항**이라고 해요. $3x$와 $-x$는 동류항이고, 2와 4 같은 상수항끼리도 동류항이에요.",
         },
         {
           type: "check",
+          key: "like-terms.2",
           question: {
             kind: "puzzle",
             prompt: "$2x - 3 + x + 5 - x$의 타일을 정리해서 **더 줄일 수 없는 식**을 만들어 보세요.",
@@ -407,6 +436,28 @@ $x$와 $-x$처럼 계수의 합이 0이 되는 짝은 사라져요.`,
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "$3x + 4$" },
+      lines: [
+        { who: "minseo", text: "$x$는 $x$끼리, 수는 수끼리 모으면 $3x + 4$야." },
+        { who: "junho", text: "$x = 2$면 $7x$는 14인데 원래 식은 10이네!" },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "막대는 막대끼리, 네모는 네모끼리. 동류항끼리만 모을 수 있어요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M1LikeTermsStretch" },
+    tex: "ax + bx = (a + b)x",
+    line: "문자와 차수가 같은 항(동류항)끼리만 계수를 더해 하나로 모아요.",
+  },
 };
 
 export default lesson;

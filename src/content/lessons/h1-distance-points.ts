@@ -14,9 +14,41 @@ const lesson: Lesson = {
 
   hook: {
     title: "걸어가는 길과 드론의 길",
-    md: `바둑판처럼 길이 난 동네가 있어요. 집은 A, 학교는 B예요. 걸어가면 길을 따라 **가로로 4칸, 세로로 3칸**, 모두 7칸을 걸어요.
-
-드론은 길을 따르지 않고 곧장 날아가요. 아래 그림의 **초록 선**이 드론의 길이에요. 7칸보다 짧은 건 눈에 보여요. 그럼 정확히 몇 칸일까요? 두 점을 끌어 계단의 모양을 바꿔 보면서 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "street",
+        narration: "바둑판처럼 길이 난 동네",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }],
+        prop: { item: "map", label: "가로 4칸 · 세로 3칸" },
+        lines: [{ who: "minseo", text: "우리 집에서 학교까지는 가로 4칸, 세로 3칸을 걸어." }],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "surprised" }],
+        prop: { item: "phone", label: "드론 조종" },
+        lines: [
+          { who: "doyun", text: "내 드론은 길을 안 따르고 학교까지 곧장 날아가!" },
+          { who: "harin", text: "와, 대각선 지름길이네." },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "가로 4칸, 세로 3칸 가는 건 같으니까 드론도 7칸이지!" },
+          { who: "minseo", text: "곧장 날아가도 똑같이 7칸일까?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "7칸보다는 짧아 보이는데…" },
+          { who: "pago", text: "드론의 길은 정확히 몇 칸일까요?" },
+        ],
+      },
+    ],
+    md: "아래 그림에서 집은 A, 학교는 B, **초록 선**이 드론의 길이에요. 두 점을 끌어 계단의 모양을 바꿔 보며 초록 선의 길이를 짐작해 보세요.",
     widget: { widget: "CoordLineDistance", params: { A: [1, 1], B: [5, 4], formula: false } },
   },
 
@@ -98,6 +130,11 @@ const lesson: Lesson = {
           caption: "음수 좌표에서도 계단을 그려 보세요. 값 표시줄의 식에 좌표가 어떻게 들어가나요?",
         },
         {
+          type: "anim",
+          anim: "H1DistanceStairs",
+          caption: "계단의 가로·세로를 축으로 옮기면 칸 수가 어떻게 읽히는지 보세요.",
+        },
+        {
           type: "text",
           md: `이제 그림의 각 부분에 기호로 이름을 붙여요. 두 점을 A$(x_1, y_1)$, B$(x_2, y_2)$라 하면
 
@@ -113,6 +150,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "formula.4",
           question: {
             kind: "choice",
             prompt: "두 점 A$(-2, 1)$, B$(1, -3)$ 사이의 거리는 무엇일까요?",
@@ -360,6 +398,28 @@ $(a - 1)^2 + 3^2 = (a - 5)^2 + 1^2$
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "paper", label: "$4^2 + 3^2 = 5^2$" },
+      lines: [
+        { who: "minseo", text: "계단의 빗변이니까 $\\sqrt{4^2 + 3^2} = 5$, 드론은 5칸이야!" },
+        { who: "junho", text: "7칸은 걸어가는 길이었구나." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "칸 수는 좌표의 차, 거리는 그 계단의 빗변이에요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1DistanceStairs", t: 15.15 },
+    tex: "\\overline{AB} = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}",
+    line: "가로·세로 칸 수는 좌표의 차, 거리는 그 계단의 빗변이에요.",
+  },
 };
 
 export default lesson;

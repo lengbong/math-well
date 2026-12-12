@@ -16,9 +16,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "말뚝에 묶인 염소",
-    md: `풀밭 한가운데 말뚝이 있고, 염소가 **5 m 줄**로 묶여 있어요. 염소가 줄을 팽팽하게 당긴 채로 한 바퀴 걸으면, 발자국은 어떤 모양을 그릴까요?
-
-아래 그림에서 점 P가 염소예요. 격자 한 칸은 1 m예요. 줄이 **딱 팽팽해지는**(남지도 모자라지도 않는) 자리를 찾을 때마다 초록 발자국이 남아요. 발자국을 여러 개 찍어 보고 모양을 짐작해 보세요.`,
+    comic: [
+      {
+        scene: "park",
+        narration: "체험 농장에서",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        prop: { item: "flag", label: "말뚝" },
+        lines: [
+          { who: "doyun", text: "저 염소는 말뚝에 5 m 줄로 묶여 있대." },
+          { who: "minseo", text: "줄을 팽팽하게 당긴 채로 빙 돌고 있네." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "paper", label: "가로 + 세로 = 5" },
+        lines: [
+          { who: "junho", text: "가로랑 세로를 더해서 5 m인 곳을 이으면 마름모야!" },
+          { who: "harin", text: "줄은 비스듬히 곧게 뻗는데, 가로랑 세로를 그냥 더해도 돼?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "줄이 딱 팽팽한 자리를 하나씩 찾아봐야겠어." },
+          { who: "pago", text: "그런 자리를 모두 모으면 어떤 모양이 될까요?" },
+        ],
+      },
+    ],
+    md: "아래 그림에서 점 P가 염소이고, 격자 한 칸은 1 m예요. 줄이 딱 팽팽한 자리를 찾을 때마다 초록 발자국이 남으니, 여러 개 찍어 모양을 짐작해 보세요.",
     widget: { widget: "CircleEqTether", params: { mode: "probe", r: 5, hideCircle: true, P: [1, 2] } },
   },
 
@@ -110,6 +137,11 @@ const lesson: Lesson = {
           caption: "말뚝이 C(2, 1)로 옮겨졌어요. P를 (5, 5)에 놓아 보세요. 주황 가로와 보라 세로는 각각 몇 칸인가요?",
         },
         {
+          type: "anim",
+          anim: "H1CircleStakeStairs",
+          caption: "계단이 말뚝에서 시작할 때, 점의 좌표에서 무엇을 빼야 가로와 세로가 되는지 보세요.",
+        },
+        {
           type: "text",
           md: `말뚝이 C$(2, 1)$에 있으면 계단은 원점이 아니라 **말뚝에서** 시작해요. P$(x, y)$까지 주황 가로는 $x - 2$칸, 보라 세로는 $y - 1$칸이에요. 값 표시줄의 $(5 - 2)^2$, $(5 - 1)^2$이 바로 그거예요.
 
@@ -118,6 +150,7 @@ const lesson: Lesson = {
         { type: "math", tex: "(x - a)^2 + (y - b)^2 = r^2" },
         {
           type: "check",
+          key: "move-stake.3",
           question: {
             kind: "numeric",
             prompt: "중심이 $(2, 1)$, 반지름이 5인 원이 점 $(5, k)$를 지나요. $k$가 양수일 때 $k$의 값은 얼마일까요?",
@@ -424,6 +457,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "flag", label: "말뚝" },
+      lines: [
+        { who: "junho", text: "가로 3 m, 세로 4 m인 곳에서 줄이 딱 팽팽했어!" },
+        { who: "minseo", text: "더하는 게 아니라 $3^2 + 4^2 = 5^2$이라서 그래." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "발자국을 모두 모으니 말뚝이 중심인 원이야!" },
+        { who: "pago", text: "말뚝을 원점에 두면 이 원은 $x^2 + y^2 = 5^2$이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1CircleStakeStairs" },
+    tex: "(x - a)^2 + (y - b)^2 = r^2",
+    line: "원 위의 점은 말뚝에서 그린 계단의 가로²\u00a0+\u00a0세로²이 늘 줄²과 같아요.",
+  },
 };
 
 export default lesson;

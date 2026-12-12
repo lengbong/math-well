@@ -2,7 +2,7 @@
  * 작은 TeX 조판기 — MathLabel이 쓴다. KaTeX 글꼴과 글자 치수로 수식을 **SVG 글자·선만으로** 짠다.
  * (foreignObject 없이 그려서 서버 렌더·정지 그림·모든 브라우저에서 같은 모습이 나온다.)
  *
- * 되는 것: 글자(변수는 기울임, 수·연산은 바로), ^ _ ' , \frac \dfrac, \sqrt, \overline, \left( \right),
+ * 되는 것: 글자(변수는 기울임, 수·연산은 바로), ^ _ ' , \frac \dfrac, \sqrt, \sqrt[n], \overline, \left( \right),
  * 그리스 문자, \sin \cos \tan \log …, \times \div \cdot \pm \le \ge \ne \approx \to \infty \angle \triangle \circ …,
  * 빈칸·도형 \square(□) \bigcirc(○), 비스듬한 화살표 \nearrow \searrow,
  * \text{…}(한글 가능), \textcolor{팔레트 이름}{…}, 띄우기 \, \: \; \! \quad.
@@ -68,7 +68,7 @@ type Node =
   | { k: "op"; name: string }
   | { k: "list"; items: Node[] }
   | { k: "frac"; num: Node; den: Node }
-  | { k: "sqrt"; body: Node }
+  | { k: "sqrt"; body: Node; index?: Node }
   | { k: "over"; body: Node }
   | { k: "scripts"; base: Node | null; sup?: Node; sub?: Node }
   | { k: "color"; color: string; body: Node }
@@ -117,6 +117,8 @@ const SYMBOLS: Record<string, ReturnType<typeof S>> = {
   swarrow: S("↙", "main", "rel"),
   Rightarrow: S("⇒", "main", "rel"),
   Leftrightarrow: S("⇔", "main", "rel"),
+  iff: S("⇔", "main", "rel"),
+  implies: S("⇒", "main", "rel"),
   in: S("∈", "main", "rel"),
   subset: S("⊂", "main", "rel"),
   subseteq: S("⊆", "main", "rel"),
@@ -363,8 +365,15 @@ class Parser {
         return { k: "frac", num, den };
       }
       case "sqrt": {
-        if (this.s[this.i] === "[") this.fail("거듭제곱근 \\sqrt[n]{…} 은 아직 못 그려요");
-        return { k: "sqrt", body: this.arg() };
+        // 거듭제곱근 \sqrt[n]{…}: [ ] 안은 작은 지수로
+        let index: Node | undefined;
+        if (this.s[this.i] === "[") {
+          const end = this.s.indexOf("]", this.i);
+          if (end < 0) this.fail("\\sqrt[ 의 ] 가 없어요");
+          index = { k: "list", items: new Parser(this.s.slice(this.i + 1, end)).list("eof") };
+          this.i = end + 1;
+        }
+        return { k: "sqrt", body: this.arg(), index };
       }
       case "overline":
       case "bar":
@@ -571,22 +580,36 @@ function lay(n: Node, size: number, level: number, color?: string): TexBox {
       const top = Math.max(body.h, 0.62 * size) + 0.14 * size; // 윗줄 높이(기준선 위)
       const bottom = Math.max(body.d, 0) + 0.06 * size; // 근호 아래 끝(기준선 아래)
       const span = top + bottom;
-      const foot = (x: number, yUp: number): [number, number] => [x * size, -yUp];
       const tickUp = -bottom + Math.min(0.46 * size, span * 0.45);
-      const bx = 0.66 * size;
+      // 거듭제곱근의 지수: 첨자 크기로 근호 왼쪽 위에 — 기준선은 근호 높이의 0.6(TeX와 같다),
+      // 오른쪽 끝은 올라가는 획 바로 앞. 지수가 넓으면 근호를 그만큼 오른쪽으로 민다.
+      let dx = 0;
+      let idxTop = 0;
+      let idxItems: TexItem[] = [];
+      if (n.index) {
+        const idx = lay(n.index, size * (level === 0 ? SCRIPT : SCRIPT2 / SCRIPT), level + 1, color);
+        const right = 0.42 * size;
+        dx = Math.max(0, idx.w - right + 0.04 * size);
+        const lift = Math.max(0.6 * span - bottom, tickUp + 0.08 * size + idx.d);
+        idxItems = shifted(idx.items, dx + right - idx.w, -lift);
+        idxTop = lift + idx.h;
+      }
+      const foot = (x: number, yUp: number): [number, number] => [dx + x * size, -yUp];
+      const bx = dx + 0.66 * size;
       const w = bx + body.w + 0.08 * size;
       return {
         w,
-        h: top + sw / 2,
+        h: Math.max(top + sw / 2, idxTop),
         d: bottom + sw / 2,
         items: [
           {
             k: "poly",
             w: sw,
             color,
-            points: [foot(0.04, tickUp - 0.06 * size), foot(0.15, tickUp), foot(0.3, -bottom), [0.58 * size, -top], [w, -top]],
+            points: [foot(0.04, tickUp - 0.06 * size), foot(0.15, tickUp), foot(0.3, -bottom), [dx + 0.58 * size, -top], [w, -top]],
           },
           ...shifted(body.items, bx, 0),
+          ...idxItems,
         ],
       };
     }
