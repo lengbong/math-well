@@ -22,10 +22,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "지도로 실제 거리 알아내기",
-    md: `캠핑장 안내 지도에 '지도에서 **2 cm**는 실제로 **3 km**'라고 적혀 있어요. 지도에서 재어 보니 매점까지 **10 cm**예요. 실제로는 몇 km를 걸어야 할까요?
-
-지도 거리와 실제 거리의 비는 어디서나 같아요. 그러니 $2 : 3$과 비율이 같은 $10 : □$를 찾으면 돼요.
-아래 저울에서 넷째 항을 움직여 두 비의 비율이 같아지는 곳을 찾아보세요.`,
+    comic: [
+      {
+        scene: "outdoors",
+        narration: "캠핑장 안내 지도 앞",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "map", label: "지도 2 cm = 실제 3 km" },
+        lines: [
+          { who: "doyun", text: "지도에서 매점까지 재어 보니 **10\u00a0cm**야." },
+          { who: "minseo", text: "지도의 2\u00a0cm가 실제로 3\u00a0km래. 그럼 실제로는 몇\u00a0km지?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "2\u00a0cm가 3\u00a0km면 늘 1 더 크잖아. 10\u00a0cm면 **11\u00a0km**!" },
+          { who: "harin", text: "지도 거리는 훨씬 길어졌는데, 실제 거리는 1만 더 커져?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "지도의 10\u00a0cm는 실제로 몇\u00a0km일까요? 정말 11\u00a0km일까요?" }],
+      },
+    ],
+    md: "지도 거리와 실제 거리의 비는 어디서나 같아요. 아래 저울에서 넷째 항을 움직여 $2 : 3$과 비율이 같은 $10 : □$를 찾아보세요.",
     widget: {
       widget: "ProportionCrossCheck",
       params: { terms: [2, 3, 10, 15], unknown: 3, start: 9, min: 1, max: 25, showProducts: false, labels: ["지도(cm)", "실제(km)", "지도(cm)", "실제(km)"] },
@@ -37,6 +59,11 @@ const lesson: Lesson = {
       id: "what-is-proportion",
       title: "비례식과 외항·내항",
       blocks: [
+        {
+          type: "anim",
+          anim: "E6MapScaleWalk",
+          caption: "지도의 2 cm가 실제로 3 km예요. 지도의 10 cm 안에 2 cm가 몇 개 들어가는지 세어 보세요.",
+        },
         {
           type: "widget",
           widget: "ProportionCrossCheck",
@@ -54,6 +81,8 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          // 앞에 움직이는 그림이 들어와 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          key: "what-is-proportion.4",
           question: {
             kind: "choice",
             prompt: "비례식인 것은 어느 것일까요?",
@@ -384,6 +413,32 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      prop: { item: "map", label: "10 cm → 15 km" },
+      lines: [
+        { who: "harin", text: "10\u00a0cm는 2\u00a0cm가 5개야. 그러니 실제도 3\u00a0km가 5개!" },
+        { who: "junho", text: "1씩 더하는 게 아니라 둘 다 5배였구나. 매점까지 15\u00a0km!" },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "doyun", mood: "worried" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "15\u00a0km면 걸어가긴 너무 먼데… 자전거를 빌려야겠다." },
+        { who: "pago", text: "$2 : 3 = 10 : 15$처럼 비율이 같은 두 비를 등호로 이은 식이 비례식이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "E6MapScaleWalk" },
+    tex: "\\begin{gathered} 2 : 3 = 10 : 15 \\\\ 2 \\times 15 = 3 \\times 10 \\end{gathered}",
+    line: "비율이 같은 두 비를 등호로 이은 식이 비례식이에요. 외항의 곱과 내항의 곱은 같아요.",
+  },
 };
 
 export default lesson;
