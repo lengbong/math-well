@@ -20,9 +20,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "공은 지금 어느 쪽으로 날아가요?",
-    md: `공을 비스듬히 던지면, 공은 **가로로는 1초에 3 m씩 꾸준히**, **세로로는 처음엔 빠르게 올라가다가 점점 느려지고 나중엔 내려와요.**
-
-아래 그림에서 시각 $t$를 바꿔 보세요. 주황 화살표(가로 빠르기)와 보라 화살표(세로 빠르기)를 이은 파란 화살표가 공이 날아가는 방향이에요. 공이 가장 높은 곳에 있을 때 파란 화살표는 어느 쪽을 가리킬까요?`,
+    comic: [
+      {
+        scene: "sports",
+        actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "공을 비스듬히 던졌어. 가로로는 1초에 3\u00a0m씩 꾸준히 가." },
+          { who: "harin", text: "위로는 점점 느려지다가 나중엔 내려오네." },
+        ],
+        prop: { item: "ball" },
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "꼭대기에선 공이 잠깐 멈추잖아. 그 순간엔 아무 데도 안\u00a0가!" },
+          { who: "minseo", text: "그래도 가로로는 계속 가고 있지 않아?" },
+        ],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", mood: "happy", pose: "point" }],
+        lines: [{ who: "pago", text: "가장 높은 곳에서 공은 어느 쪽으로 날아가고 있을까요?" }],
+      },
+    ],
+    md: "아래 그림에서 시각 $t$를 바꿔 보세요. 주황 화살표(가로 빠르기)와 보라 화살표(세로 빠르기)를 이은 파란 화살표가 공이 날아가는 방향이에요.",
     widget: { widget: "H3DiffMethodCurveWalker", params: { mode: "param", curve: "throw", t: 0.5 } },
   },
 
@@ -70,6 +92,11 @@ const lesson: Lesson = {
           caption: "타원 위를 도는 점이에요. 파란 접선이 가로선이 되는 순간과 세로선이 되는 순간을 찾아보세요. 그때 주황·보라 화살표는 어떻게 되나요?",
         },
         {
+          type: "anim",
+          anim: "H3ParamThrowSlope",
+          caption: "도입의 공을 다시 던져요. 파란 화살표의 기울기가 세로와 가로로 어떻게 정해지는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: "파란 화살표는 주황(가로)만큼 옆으로, 보라(세로)만큼 위로 가요. 그러니 접선의 기울기는 **세로 ÷ 가로**예요. $x$에 대한 $y$의 변화율 $\\frac{dy}{dx}$를 시각 $t$를 거쳐서 구한 셈이에요.",
         },
@@ -86,6 +113,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "rise-over-run.5",
           question: {
             kind: "numeric",
             prompt: "타원 $x = 3\\cos t$, $y = 2\\sin t$에서 $t = \\frac{\\pi}{4}$일 때 접선의 기울기 $\\frac{dy}{dx}$는 얼마일까요?",
@@ -352,6 +380,29 @@ const lesson: Lesson = {
       },
     },
   ],
+  outro: [
+    {
+      scene: "sports",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "꼭대기에서도 공은 멈추지 않았어. 가로로 1초에 3\u00a0m씩 가고 있었네." },
+        { who: "minseo", text: "세로 빠르기만 $0$이라 파란 화살표가 수평이었어." },
+      ],
+    },
+    {
+      scene: "sports",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "그래서 꼭대기에서 접선의 기울기가 $\\frac{0}{3} = 0$이구나." },
+        { who: "pago", text: "기울기는 세로 빠르기를 가로 빠르기로 나눈 값이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3ParamThrowSlope" },
+    tex: "\\begin{gathered} \\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} \\\\ (f^{-1})'(b) = \\frac{1}{f'(a)} \\end{gathered}",
+    line: "접선의 기울기는 세로 빠르기 ÷ 가로 빠르기예요. 원은 $y$를 $x$의 함수로 보고 미분해요.",
+  },
 };
 
 export default lesson;
