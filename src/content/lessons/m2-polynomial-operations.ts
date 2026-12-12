@@ -21,11 +21,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "두 사람의 장보기",
-    md: `문구점에서 공책 한 권은 $x$원, 펜 한 자루는 $y$원이에요. 민지는 공책 3권과 펜 2자루를 사서 $(3x + 2y)$원을 냈어요. 동생은 공책 1권과 펜 4자루를 사서 $(x + 4y)$원을 냈어요.
-
-두 사람이 낸 돈을 모두 합하면 얼마일까요? $x$와 $y$의 값을 몰라도 식을 짧게 줄일 수 있을까요?
-
-아래에서 괄호를 풀고, 같은 색 카드끼리 합쳐 보세요.`,
+    comic: [
+      {
+        scene: "shop",
+        actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "happy" }],
+        prop: { item: "book", count: 2, label: "공책 $x$원, 펜 $y$원" },
+        lines: [
+          { who: "minseo", text: "나는 공책 3권, 펜 2자루. $(3x + 2y)$원이야." },
+          { who: "doyun", text: "나는 공책 1권, 펜\u00a04자루. $(x + 4y)$원!" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$3 + 2 + 1 + 4 = 10$ ?" },
+        lines: [
+          { who: "junho", text: "합치면 간단해! 수를 다 더해서 $10xy$원!" },
+          { who: "harin", text: "공책이랑 펜을 한꺼번에 세어도 돼?" },
+        ],
+      },
+      {
+        scene: "shop",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "minseo", text: "둘이 낸 돈을 합친 식은 어떻게 줄이지?" },
+          { who: "pago", text: "바구니를 한데 모아 같은 물건끼리 놓아 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 괄호를 풀고, 같은 색 카드끼리 합쳐 보세요.",
     widget: { widget: "PolyTermMerger", params: { expr: "(3x+2y)+(x+4y)" } },
   },
 
@@ -45,11 +69,17 @@ const lesson: Lesson = {
           caption: "3x와 2y는 왜 합쳐지지 않을까요? 다 합치면 항이 몇 개 남나요?",
         },
         {
+          type: "anim",
+          anim: "M2BasketSort",
+          caption: "두 바구니를 한데 모아 정리하면 몇 권, 몇 자루가 되는지 지켜보세요.",
+        },
+        {
           type: "math",
           tex: "(3x + 2y) + (x + 4y) = 3x + 2y + x + 4y = (3 + 1)x + (2 + 4)y = 4x + 6y",
         },
         {
           type: "check",
+          key: "add.3",
           question: {
             kind: "choice",
             prompt: "$(2a + 3b) + (4a - 5b)$를 간단히 하면 어느 것일까요?",
@@ -454,6 +484,28 @@ $-(5 - 2)$는 $(-1) \\times (5 - 2)$라서, 분배법칙으로 $-1$이 안의 �
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "shop",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$4x + 6y$" },
+      lines: [
+        { who: "junho", text: "공책 4권, 펜 6자루니까 $4x + 6y$원이구나." },
+        { who: "harin", text: "공책 값이랑 펜 값은 다르니까 $10xy$로는 못\u00a0합쳐." },
+      ],
+    },
+    {
+      scene: "shop",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "괄호를 풀고 동류항끼리만 모으면 다항식의 덧셈이\u00a0돼요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2BasketSort" },
+    tex: "\\begin{gathered} 3x + 2y + x + 4y = 4x + 6y \\\\ a(b + c) = ab + ac \\end{gathered}",
+    line: "괄호를 풀어 동류항끼리 모으고, 단항식은 분배법칙으로 항마다 곱해요.",
+  },
 };
 
 export default lesson;
