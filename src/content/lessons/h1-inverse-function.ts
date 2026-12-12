@@ -21,9 +21,44 @@ const lesson: Lesson = {
 
   hook: {
     title: "처음 수를 맞혀라",
-    md: `친구가 마음속으로 수를 하나 골라 **2배 하고 1을 더했더니 7**이 나왔대요. 친구가 고른 수는 무엇일까요?
-
-아래 그림은 $f(x) = 2x + 1$의 화살표예요. 7에서 거꾸로 따라가면 처음 수가 보여요. '화살표 뒤집기'를 켜 보세요. 뒤집은 화살표도 함수일까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "쉬는 시간, 수 맞히기",
+        actors: [
+          { who: "minseo", mood: "happy", pose: "stand" },
+          { who: "doyun", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "minseo", text: "내가 고른 수를 2배 하고 1을 더했더니 7이 나왔어." },
+          { who: "doyun", text: "처음에 고른 수가 뭐였는지 맞히면 되는 거지?" },
+        ],
+        prop: { item: "paper", label: "2배 하고 +1 → 7" },
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "junho", mood: "proud", pose: "point" },
+          { who: "harin", mood: "thinking", pose: "think" },
+        ],
+        lines: [
+          { who: "junho", text: "거꾸로 하면 되지! 7을 2로 나누고 1을 빼면 2.5야!" },
+          { who: "harin", text: "2.5를 넣으면 정말 7이 나와? 왜 그 순서야?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "minseo", mood: "worried", pose: "think" },
+          { who: "pago", mood: "thinking", pose: "peek" },
+        ],
+        lines: [
+          { who: "minseo", text: "내가 고른 수는 2.5가 아닌데…" },
+          { who: "pago", text: "7에서 처음 수로 돌아가려면 무엇부터 되돌려야 할까요?" },
+        ],
+      },
+    ],
+    md: "**'화살표 뒤집기'**를 켜고 $f(x) = 2x + 1$의 화살표를 $7$에서 거꾸로 따라가 보세요. 뒤집은 화살표도 함수일까요?",
     widget: {
       widget: "FuncArrowMapper",
       params: { columns: [{ name: "X", items: [1, 2, 3] }, { name: "Y", items: [3, 5, 7] }], arrows: [[0, 0], [1, 1], [2, 2]], edit: false, flip: true, values: true },
@@ -120,6 +155,11 @@ const lesson: Lesson = {
             hints: ["$f$가 마지막에 한 '+ 1'부터 취소해요.", "첫째 칸은 '− 1', 둘째 칸은 '× 2'를 취소하는 계산이에요."],
             explain: "'− 1 → ÷ 2'로 만들면 $g(x) = \\frac{x - 1}{2}$이고, $g(f(x)) = \\frac{(2x + 1) - 1}{2} = x$예요. 순서를 바꿔 '÷ 2 → − 1'로 하면 $x + \\frac{1}{2} - 1$이 되어 되돌아가지 않아요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "H1InverseUndoMachine",
+          caption: "3을 넣어 7이 나온 기계를 두 가지 순서로 되돌려요. 어느 순서가 처음 수 3으로 돌아오는지 보세요.",
         },
         {
           type: "text",
@@ -392,6 +432,38 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [
+        { who: "junho", mood: "surprised", pose: "stand" },
+        { who: "pago", mood: "happy", pose: "peek" },
+      ],
+      lines: [
+        { who: "junho", text: "1부터 빼고 2로 나눠야 했네! 7에서 6, 그리고 3!" },
+        { who: "pago", text: "맞아요. 마지막에 한 일부터 거꾸로 되돌려요." },
+      ],
+      prop: { item: "paper", label: "7 → 6 → 3" },
+    },
+    {
+      scene: "classroom",
+      actors: [
+        { who: "doyun", mood: "happy", pose: "point" },
+        { who: "minseo", mood: "proud", pose: "stand" },
+      ],
+      lines: [
+        { who: "doyun", text: "양말 신고 신발 신었으면 신발부터 벗는 거랑 같네." },
+        { who: "minseo", text: "맞아, 내가 고른 수는 3이었어. 2.5를 넣으면 6이 나와." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H1InverseUndoMachine" },
+    tex: "y = f(x) \\iff x = f^{-1}(y)",
+    line: "일대일대응 $f$를 거꾸로 되돌리는 함수가 $f^{-1}$예요. 그래프는 $y = x$에 대칭이에요.",
+  },
 };
 
 export default lesson;
