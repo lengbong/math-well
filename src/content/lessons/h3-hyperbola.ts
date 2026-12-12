@@ -16,9 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "천둥소리로 번개 위치 찾기",
-    md: `번개가 쳤을 때, 서로 떨어진 두 친구가 천둥소리를 들은 시각을 비교해 보니 A가 B보다 **2초 먼저** 들었어요. 소리는 1초에 약 340 m를 가니까, 번개는 A보다 B에서 약 680 m 더 먼 곳에 있어요.
-
-그런데 'B까지의 거리 − A까지의 거리 = 680 m'인 곳은 한 점이 아니라 곡선 하나예요. 아래에서 두 핀 F, F′을 두 친구라 생각하고 연필 P를 끌어 보세요. **두 줄의 길이의 차**는 어떻게 되나요?`,
+    comic: [
+      {
+        scene: "night",
+        narration: "천둥 치던 밤, 두 친구의 통화",
+        actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        prop: { item: "phone", label: "2초 차이" },
+        lines: [
+          { who: "harin", text: "번쩍한 뒤 천둥을 내가 너보다 **2초 먼저** 들었어!" },
+          { who: "doyun", text: "소리는 1초에 약\u00a0340\u00a0m 가니까, 번개는 나한테서 약\u00a0680\u00a0m 더 멀었네." },
+        ],
+      },
+      {
+        scene: "night",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "그럼 번개 친 곳은 하린이 쪽 한\u00a0점으로 딱 정해지겠다!" },
+          { who: "minseo", text: "680 m 더 먼 곳이 정말 한 군데뿐일까?" },
+        ],
+      },
+      {
+        scene: "night",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "두 사람까지의 거리의 차가 680 m인 곳을 모두 모으면 어떤 모양일까요?" }],
+      },
+    ],
+    md: "아래에서 두 핀 F, F′을 두 친구라 생각하고 연필 P를 끌어 보세요. **두 줄의 길이의 차**는 어떻게 되나요?",
     widget: { widget: "H3ConicHyperbolaPins", params: { mode: "string", a: 3, c: 5, y: 2 } },
   },
 
@@ -41,6 +64,11 @@ const lesson: Lesson = {
             hints: ["P를 위아래로 끌면 곡선을 따라 움직여요. 키보드라면 ↑, ↓를 계속 눌러요.", "한쪽을 다 그렸으면 '다른 갈래로'를 누르고 다시 위아래로 움직여요."],
             explain: "F에 가까운 오른쪽 갈래에서는 주황 줄이 파란 줄보다 6만큼 길고, F′에 가까운 왼쪽 갈래에서는 파란 줄이 6만큼 길어요. 두 갈래를 합쳐 **쌍곡선**이라고 해요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "H3HyperbolaTwoRipples",
+          caption: "F에서 $r$, F′에서 $r + 6$인 곳을 두 원으로 찾아가며 어떤 곡선이 생기는지 보세요.",
         },
         {
           type: "text",
@@ -215,7 +243,7 @@ const lesson: Lesson = {
           answer: [
             {
               type: "text",
-              md: "그러면 F에 더 가까운 오른쪽 갈래 하나만 나와요. 천둥 이야기에서 'A가 먼저 들었다'는 걸 알면 번개는 한쪽 갈래 위에 있다고 좁힐 수 있는 것과 같아요.",
+              md: "그러면 F에 더 가까운 오른쪽 갈래 하나만 나와요. 천둥 이야기에서 '하린이가 먼저 들었다'는 걸 알면 번개는 한쪽 갈래 위에 있다고 좁힐 수 있는 것과 같아요.",
             },
           ],
           leadsTo: "m1-absolute-value",
@@ -375,6 +403,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "night",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "한\u00a0점이 아니라 곡선이었어. 그것도 두 갈래!" },
+        { who: "minseo", text: "먼저 들은 하린이 쪽 갈래 위 어딘가에 번개가 쳤겠네." },
+      ],
+    },
+    {
+      scene: "night",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "두 초점까지의 거리의 차가 일정한 점들, 그게 쌍곡선이에요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3HyperbolaTwoRipples" },
+    tex: "\\begin{gathered} |\\overline{PF} - \\overline{PF'}| = 2a \\\\ \\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1, \\quad c^2 = a^2 + b^2 \\end{gathered}",
+    line: "두 초점까지의 거리의 차가 $2a$로 일정한 점들이 쌍곡선이에요.",
+  },
 };
 
 export default lesson;
