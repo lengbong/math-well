@@ -18,10 +18,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "깃대 하나로 판 세우기",
-    md: `3D 게임을 만드는 사람은 바닥, 벽, 비탈길 같은 **판(평면)**과 굴러가는 **공(구)**을 컴퓨터에 알려 줘야 해요. 판에 꽂힌 **깃대의 방향** 하나와 판 위의 **한 점**만 알려 주면 판 전체가 정해질까요?
-
-아래에서 보라 깃대 $\\vec{n}$의 성분을 바꿔 보세요. 초록 판이 어떻게 기우는지, 화면을 끌어 이리저리 돌려 보세요.`,
+    md: "아래에서 보라 깃대 $\\vec{n}$의 성분을 바꿔 보세요. 초록 판이 어떻게 기우는지, 화면을 끌어 이리저리 돌려 보세요.",
     widget: { widget: "H3VecSpace", params: { mode: "plane", A: [0, 0, 0], n: [0, 0, 2], size: 3 } },
+    comic: [
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        lines: [
+          { who: "doyun", text: "내가 만드는 3D 게임이야. 공이 굴러갈 비탈길 판을 컴퓨터에 알려 줘야 해." },
+          { who: "minseo", text: "판에 수직으로 꽂은 깃대 방향이랑, 판 위의 점 하나를 알려 주면 어때?" },
+        ],
+        prop: { item: "ball" },
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "깃대는 그냥 꽂힌 막대잖아. 판이 어느 쪽으로 기울었는지는 따로 알려 줘야지!" },
+          { who: "minseo", text: "깃대가 판과 늘 직각이라면, 기울기도 이미 들어\u00a0있지 않을까?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "깃대를 기울이면 왜 판도 같이 기울어야 해?" },
+          { who: "pago", text: "깃대 방향 하나와 판\u00a0위의 한 점만 알려 주면 판\u00a0전체가 정해질까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -36,6 +61,11 @@ const lesson: Lesson = {
           caption: "초록 점 Q의 좌표를 바꿔 보세요. 값 표시줄의 내적이 0이 될 때 Q는 어디에 있나요?",
         },
         {
+          type: "anim",
+          anim: "H3FlagpolePlane",
+          caption: "깃대와 직각인 화살표의 끝점을 하나씩 모으면 어떤 모양이 되는지, 깃대를 기울이면 어떻게 되는지 보세요.",
+        },
+        {
           type: "text",
           md: `점 A에 깃대 $${N("\\vec{n}")}$을 꽂아요. A에서 Q로 가는 화살표 $${G("\\overrightarrow{AQ}")}$가 깃대와 **수직**이면 Q는 판 위에 있어요. 이런 Q를 모두 모은 것이 A를 지나고 $${N("\\vec{n}")}$에 수직인 **평면**이에요.
 
@@ -44,6 +74,7 @@ $${N("\\vec{n}")}$을 평면의 **법선벡터**라고 해요. 수직이면 내�
         { type: "math", tex: `${N("\\vec{n}")} \\cdot (\\vec{p} - \\vec{a}) = 0` },
         {
           type: "check",
+          key: "plane.3",
           question: {
             kind: "choice",
             prompt: "점 A$(1, 1, 1)$을 지나고 법선벡터가 $\\vec{n} = (0, 0, 2)$인 평면 위에 있는 점은 어느 것일까요?",
@@ -395,6 +426,31 @@ $x^2 - 2x = (x - 1)^2 - 1$, $y^2 + 4y = (y + 2)^2 - 4$, $z^2 - 2z = (z - 1)^2 - 
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "깃대를 기울였더니 판이 같이 기울었어! 기울기를 따로 알려 줄 필요가 없네." },
+        { who: "minseo", text: "깃대와 직각인 화살표의 끝을 다 모은 게 판이니까, 점 하나만 더 있으면 돼." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", pose: "peek" }],
+      lines: [
+        { who: "doyun", text: "게임에는 판 위의 점 하나와 깃대 방향만 저장하면 되겠다." },
+        { who: "pago", text: "맞아요. 그 깃대가 평면의 법선벡터예요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H3FlagpolePlane" },
+    tex: "\\begin{gathered} \\vec{n}\\cdot(\\vec{p} - \\vec{a}) = 0 \\\\ |\\vec{p} - \\vec{c}| = r \\end{gathered}",
+    line: "평면은 법선벡터와 직각인 쪽으로, 구는 중심에서 같은 거리로 점을 모은 것이에요.",
+  },
 };
 
 export default lesson;

@@ -16,10 +16,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "드론은 어디에 떠 있을까요?",
-    md: `방 안에 작은 드론이 떠 있어요. 드론의 위치를 친구에게 정확히 알려 주려면 수가 몇 개 필요할까요? 바닥 지도 위의 위치만으로는 모자라요. **높이**도 말해야 하니까요.
-
-아래 그림은 방의 한 모서리예요. 바닥과 두 벽이 만나는 세 줄눈을 축으로 삼았어요. 단추로 수 세 개를 바꿔 점 P를 옮겨 보세요.`,
+    md: "아래 그림은 방의 한 모서리예요. 바닥과 두 벽이 만나는 세 줄눈을 축으로 삼았으니, 단추로 수를 바꿔 점 P를 옮겨 보세요.",
     widget: { widget: "H3SpaceCoordBox", params: { mode: "point", P: [2, 3, 2], min: 0 } },
+    comic: [
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        lines: [
+          { who: "doyun", text: "방 안에 드론이 떠 있어. 어디 있는지 말로 알려 줘 봐." },
+          { who: "minseo", text: "방 모서리에서 앞으로 2, 옆으로 3만큼 간 곳 위야." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "바닥 지도처럼 수 두 개면 충분하지. $(2, 3)$이야!" },
+          { who: "minseo", text: "그럼 바닥에 놓인 드론도 똑같이 $(2, 3)$이잖아?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "드론은 바닥에서 2만큼 떠 있는데, 그건 어떻게 말하지?" },
+          { who: "pago", text: "드론의 위치를 정확히 알려 주려면 수가 몇 개 필요할까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -70,6 +94,11 @@ const lesson: Lesson = {
           caption: "A와 B를 맞은편 꼭짓점으로 하는 상자예요. 보라 점선(바닥 대각선)을 먼저 구하고, 그다음 분홍 AB를 구해요.",
         },
         {
+          type: "anim",
+          anim: "H3DroneBoxDiagonal",
+          caption: "원점에서 드론까지 걸어간 길로 상자를 만들고, 피타고라스 정리를 어떤 순서로 두 번 쓰는지 보세요.",
+        },
+        {
           type: "text",
           md: `평면에서는 두 점 사이에 계단을 그리고 피타고라스 정리를 한 번 썼어요. 공간에서는 **두 번** 써요.
 
@@ -85,6 +114,7 @@ const lesson: Lesson = {
         { type: "math", tex: "\\begin{aligned}\\overline{AB}^2 = {} & (x_2 - x_1)^2 + (y_2 - y_1)^2 \\\\ & + (z_2 - z_1)^2\\end{aligned}" },
         {
           type: "check",
+          key: "distance.4",
           question: {
             kind: "numeric",
             prompt: "두 점 A$(1, 2, 3)$, B$(4, 6, 15)$ 사이의 거리는 얼마일까요?",
@@ -387,6 +417,31 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "높이 2까지 넣어서 $(2, 3, 2)$로 말해야 했네!" },
+        { who: "minseo", text: "수 세 개면 방 안의 위치가 딱 하나로 정해져." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", pose: "peek" }],
+      lines: [
+        { who: "doyun", text: "드론 두 대 사이 거리도 상자의 대각선으로 재면 되겠다." },
+        { who: "pago", text: "맞아요. 수 세 개로 위치를 정하는 공간, 그게 좌표공간이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H3DroneBoxDiagonal" },
+    tex: "\\begin{gathered} \\overline{AB}^2 = (x_2 - x_1)^2 \\\\ {} + (y_2 - y_1)^2 + (z_2 - z_1)^2 \\\\[10pt] (x - a)^2 + (y - b)^2 \\\\ {} + (z - c)^2 = r^2 \\end{gathered}",
+    line: "두 점 사이 거리는 상자의 대각선이에요. 중심 $(a, b, c)$에서 거리가 $r$인 점들이 구예요.",
+  },
 };
 
 export default lesson;

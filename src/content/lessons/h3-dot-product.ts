@@ -20,10 +20,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "비스듬히 끄는 썰매",
-    md: `눈밭에서 썰매를 줄로 끌어요. 썰매는 땅을 따라 **오른쪽으로만** 움직이는데, 줄은 비스듬히 위로 당기고 있어요. 당기는 힘 가운데 썰매를 앞으로 보내는 데 쓰이는 것은 얼마일까요?
-
-아래에서 파란 화살표는 썰매가 가는 방향, 주황 화살표는 줄이 당기는 힘이에요. 해가 바로 위에서 비춘다고 생각하면 주황 화살표의 **그림자**(초록)가 땅에 생겨요. 주황 끝점을 끌어 줄의 각도를 바꿔 보세요.`,
+    md: "아래에서 파란 화살표는 썰매가 가는 방향, 주황 화살표는 줄이 당기는 힘이에요. 해가 바로 위에서 비춘다고 생각하고, 주황 끝점을 끌어 초록 그림자가 어떻게 바뀌는지 보세요.",
     widget: { widget: "H3VecShadowDot", params: { a: [4, 0], b: [3, 3], lock: ["a"], showComp: false } },
+    comic: [
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin" }],
+        lines: [
+          { who: "doyun", text: "썰매에 짐을 싣고 줄로 끌고 가자!" },
+          { who: "harin", text: "썰매는 땅을 따라 가는데, 줄은 비스듬히 위로 당기네." },
+        ],
+        prop: { item: "box" },
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "당기는 힘은 전부 썰매를 앞으로 보내는 데 쓰여. 세게만 당기면 돼!" },
+          { who: "minseo", text: "줄은 위로도 당기는데, 그\u00a0몫도 앞으로 가는 데 쓰일까?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "그럼 앞으로 가는 데 쓰이는 건 얼마만큼이야?" },
+          { who: "pago", text: "비스듬히 당기는 힘 가운데 썰매를 앞으로 보내는 몫은 얼마일까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -38,6 +63,11 @@ const lesson: Lesson = {
           caption: "주황 끝점을 끌어 보세요. 초록 그림자가 길수록 내적은 어떻게 되나요?",
         },
         {
+          type: "anim",
+          anim: "H3SledShadowDot",
+          caption: "썰매를 끄는 줄의 그림자가 어떻게 생기고, 줄의 각에 따라 어떻게 달라지는지 보세요.",
+        },
+        {
           type: "text",
           md: `주황 화살표 $${vb}$를 파란 화살표 $${va}$의 직선 위로 수직으로 비추면 초록 그림자가 생겨요. 그 길이는 직각삼각형에서 **빗변 × cos**이라 $${G("|\\vec{b}|\\cos\\theta")}$예요($\\theta$는 두 화살표가 벌어진 각).
 
@@ -46,18 +76,19 @@ const lesson: Lesson = {
         { type: "math", tex: `\\vec{a}\\cdot\\vec{b} = ${A("|\\vec{a}|")}\\,${G("|\\vec{b}|\\cos\\theta")}` },
         {
           type: "check",
+          key: "shadow.3",
           question: {
             kind: "numeric",
-            prompt: "$|\\vec{a}| = 3$, $|\\vec{b}| = 4$이고 두 벡터가 이루는 각이 $60°$일 때 $\\vec{a} \\cdot \\vec{b}$는 얼마일까요?",
+            prompt: "$|\\vec{a}| = 3$, $|\\vec{b}| = 4$이고 두 벡터가 이루는 각이 $60^\\circ$일 때 $\\vec{a} \\cdot \\vec{b}$는 얼마일까요?",
             answer: 6,
-            hints: ["먼저 그림자 길이 $|\\vec{b}|\\cos 60°$를 구해요. $\\cos 60° = \\frac{1}{2}$이에요.", "그림자 길이는 $2$예요. 여기에 $|\\vec{a}|$를 곱해요."],
+            hints: ["먼저 그림자 길이 $|\\vec{b}|\\cos 60^\\circ$를 구해요. $\\cos 60^\\circ = \\frac{1}{2}$이에요.", "그림자 길이는 $2$예요. 여기에 $|\\vec{a}|$를 곱해요."],
             explain: "그림자 길이는 $4 \\times \\frac{1}{2} = 2$이고, $\\vec{a} \\cdot \\vec{b} = 3 \\times 2 = 6$이에요.",
           },
         },
         {
           type: "callout",
           tone: "idea",
-          md: "$\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta$ ($0° \\le \\theta \\le 180°$). 내적의 결과는 화살표가 아니라 **수**예요.",
+          md: "$\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta$ ($0^\\circ \\le \\theta \\le 180^\\circ$). 내적의 결과는 화살표가 아니라 **수**예요.",
         },
       ],
     },
@@ -81,10 +112,10 @@ const lesson: Lesson = {
           type: "check",
           question: {
             kind: "numeric",
-            prompt: "$|\\vec{a}| = 2$, $|\\vec{b}| = 3$이고 두 벡터가 이루는 각이 $120°$일 때 $\\vec{a} \\cdot \\vec{b}$는 얼마일까요?",
+            prompt: "$|\\vec{a}| = 2$, $|\\vec{b}| = 3$이고 두 벡터가 이루는 각이 $120^\\circ$일 때 $\\vec{a} \\cdot \\vec{b}$는 얼마일까요?",
             answer: -3,
-            hints: ["둔각이라 그림자가 반대쪽으로 생겨요. 부호를 먼저 생각해요.", "$\\cos 120° = -\\frac{1}{2}$이에요."],
-            explain: "$2 \\times 3 \\times \\cos 120° = 6 \\times \\left(-\\frac{1}{2}\\right) = -3$이에요.",
+            hints: ["둔각이라 그림자가 반대쪽으로 생겨요. 부호를 먼저 생각해요.", "$\\cos 120^\\circ = -\\frac{1}{2}$이에요."],
+            explain: "$2 \\times 3 \\times \\cos 120^\\circ = 6 \\times \\left(-\\frac{1}{2}\\right) = -3$이에요.",
           },
         },
         {
@@ -144,9 +175,9 @@ const lesson: Lesson = {
           type: "text",
           md: `두 식 $\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta$와 $a_1 b_1 + a_2 b_2$를 같다고 놓으면 각도를 계산할 수 있어요.
 
-$\\vec{a} = (3, 1)$, $\\vec{b} = (1, 2)$이면 내적은 $3 + 2 = 5$, 길이는 $\\sqrt{10}$, $\\sqrt{5}$예요. $\\cos\\theta = \\frac{5}{\\sqrt{50}} = \\frac{1}{\\sqrt{2}}$이니 $\\theta = 45°$예요.
+$\\vec{a} = (3, 1)$, $\\vec{b} = (1, 2)$이면 내적은 $3 + 2 = 5$, 길이는 $\\sqrt{10}$, $\\sqrt{5}$예요. $\\cos\\theta = \\frac{5}{\\sqrt{50}} = \\frac{1}{\\sqrt{2}}$이니 $\\theta = 45^\\circ$예요.
 
-자기 자신과의 내적은 사잇각이 $0°$라 $\\vec{a} \\cdot \\vec{a} = |\\vec{a}|^2$이에요. 길이를 내적으로 다룰 수 있어요.`,
+자기 자신과의 내적은 사잇각이 $0^\\circ$라 $\\vec{a} \\cdot \\vec{a} = |\\vec{a}|^2$이에요. 길이를 내적으로 다룰 수 있어요.`,
         },
         { type: "math", tex: "\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|}" },
         {
@@ -154,10 +185,10 @@ $\\vec{a} = (3, 1)$, $\\vec{b} = (1, 2)$이면 내적은 $3 + 2 = 5$, 길이는 
           question: {
             kind: "choice",
             prompt: "$\\vec{a} = (2, 0)$, $\\vec{b} = (-1, \\sqrt{3})$가 이루는 각의 크기는 얼마일까요?",
-            choices: ["$120°$", "$60°$", "$150°$", "$30°$"],
+            choices: ["$120^\\circ$", "$60^\\circ$", "$150^\\circ$", "$30^\\circ$"],
             hints: ["내적은 $2 \\times (-1) + 0 \\times \\sqrt{3}$이에요. 음수니까 둔각이에요.", "$|\\vec{b}| = \\sqrt{1 + 3} = 2$예요. $\\cos\\theta = \\frac{-2}{2 \\times 2}$예요."],
             answer: 0,
-            explain: "내적 $-2$, 길이 $2$와 $2$이므로 $\\cos\\theta = -\\frac{1}{2}$, $\\theta = 120°$예요.",
+            explain: "내적 $-2$, 길이 $2$와 $2$이므로 $\\cos\\theta = -\\frac{1}{2}$, $\\theta = 120^\\circ$예요.",
           },
         },
         {
@@ -240,7 +271,7 @@ $\\vec{a} = (3, 1)$, $\\vec{b} = (1, 2)$이면 내적은 $3 + 2 = 5$, 길이는 
           answer: [
             {
               type: "text",
-              md: "고2에서 삼각함수를 원 위의 점으로 정의했어요. 각 $\\theta$만큼 돈 점의 $x$좌표가 $\\cos\\theta$예요. $90°$를 넘으면 점이 $y$축 왼쪽으로 넘어가서 $x$좌표가 음수가 돼요. 그림자가 반대쪽으로 넘어가는 것과 같아요.",
+              md: "고2에서 삼각함수를 원 위의 점으로 정의했어요. 각 $\\theta$만큼 돈 점의 $x$좌표가 $\\cos\\theta$예요. $90^\\circ$를 넘으면 점이 $y$축 왼쪽으로 넘어가서 $x$좌표가 음수가 돼요. 그림자가 반대쪽으로 넘어가는 것과 같아요.",
             },
           ],
           leadsTo: "h2-trig-function",
@@ -302,9 +333,9 @@ $\\vec{a} = (3, 1)$, $\\vec{b} = (1, 2)$이면 내적은 $3 + 2 = 5$, 길이는 
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "$|\\vec{a}| = 2$, $|\\vec{b}| = 5$이고 두 벡터가 이루는 각이 $60°$일 때 $\\vec{a} \\cdot \\vec{b}$는 얼마일까요?",
+        prompt: "$|\\vec{a}| = 2$, $|\\vec{b}| = 5$이고 두 벡터가 이루는 각이 $60^\\circ$일 때 $\\vec{a} \\cdot \\vec{b}$는 얼마일까요?",
         answer: 5,
-        hints: ["그림자 길이는 $5 \\cos 60°$예요.", "$\\cos 60° = \\frac{1}{2}$이에요."],
+        hints: ["그림자 길이는 $5 \\cos 60^\\circ$예요.", "$\\cos 60^\\circ = \\frac{1}{2}$이에요."],
         explain: "$2 \\times 5 \\times \\frac{1}{2} = 5$예요.",
       },
     },
@@ -358,7 +389,7 @@ $\\vec{a} = (3, 1)$, $\\vec{b} = (1, 2)$이면 내적은 $3 + 2 = 5$, 길이는 
         prompt: "$|\\vec{a}| = 3$, $|\\vec{b}| = 2$, $|\\vec{a} + \\vec{b}| = \\sqrt{19}$일 때 $\\vec{a} \\cdot \\vec{b}$의 값은 얼마일까요?",
         answer: 3,
         hints: ["$|\\vec{a} + \\vec{b}|^2 = (\\vec{a} + \\vec{b}) \\cdot (\\vec{a} + \\vec{b})$로 펼쳐요.", "$|\\vec{a}|^2 + 2\\vec{a} \\cdot \\vec{b} + |\\vec{b}|^2 = 19$예요."],
-        explain: "$9 + 2\\vec{a} \\cdot \\vec{b} + 4 = 19$에서 $\\vec{a} \\cdot \\vec{b} = 3$이에요. (이때 $\\cos\\theta = \\frac{3}{6} = \\frac{1}{2}$, 두 벡터가 이루는 각은 $60°$예요.)",
+        explain: "$9 + 2\\vec{a} \\cdot \\vec{b} + 4 = 19$에서 $\\vec{a} \\cdot \\vec{b} = 3$이에요. (이때 $\\cos\\theta = \\frac{3}{6} = \\frac{1}{2}$, 두 벡터가 이루는 각은 $60^\\circ$예요.)",
       },
     },
     {
@@ -371,10 +402,35 @@ $\\vec{a} = (3, 1)$, $\\vec{b} = (1, 2)$이면 내적은 $3 + 2 = 5$, 길이는 
         answer: 60,
         unit: "°",
         hints: ["내적은 $1 \\times 2 + 2 \\times 1 + (-1) \\times 1$이에요.", "두 벡터의 크기는 모두 $\\sqrt{6}$이에요. $\\cos\\theta = \\frac{3}{6}$이에요."],
-        explain: "$\\vec{a} \\cdot \\vec{b} = 3$, $|\\vec{a}| = |\\vec{b}| = \\sqrt{6}$이므로 $\\cos\\theta = \\frac{3}{6} = \\frac{1}{2}$, $\\theta = 60°$예요.",
+        explain: "$\\vec{a} \\cdot \\vec{b} = 3$, $|\\vec{a}| = |\\vec{b}| = \\sqrt{6}$이므로 $\\cos\\theta = \\frac{3}{6} = \\frac{1}{2}$, $\\theta = 60^\\circ$예요.",
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "힘이 다 쓰이는 게 아니었어. 그림자 3칸만큼만 앞으로 가는 데 쓰여!" },
+        { who: "minseo", text: "줄을 눕힐수록 그림자가 길어져서 더 많이 쓰이고." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
+      lines: [
+        { who: "harin", text: "그림자 길이에 가는 쪽 화살표의 길이를 곱하면 수 하나가 나오네." },
+        { who: "pago", text: "맞아요. 그 수가 두 벡터의 내적이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H3SledShadowDot" },
+    tex: "\\begin{gathered} \\begin{aligned} \\vec{a}\\cdot\\vec{b} &= |\\vec{a}||\\vec{b}|\\cos\\theta \\\\ &= a_1 b_1 + a_2 b_2 \\end{aligned} \\\\ (0^\\circ \\le \\theta \\le 180^\\circ) \\end{gathered}",
+    line: "내적은 한 화살표의 길이에 다른 화살표의 그림자 길이를 곱한 수예요.",
+  },
 };
 
 export default lesson;

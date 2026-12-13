@@ -21,10 +21,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "강을 건너는 배는 어디로 갈까",
-    md: `배가 강 건너편을 향해 **오른쪽으로 4칸**만큼 저어 가요. 그런데 그동안 강물이 배를 **위로 3칸**만큼 떠밀어요.
-
-배가 실제로 움직인 길은 어떤 화살표일까요? 아래에서 파란 화살표(배가 젓는 만큼)에 주황 화살표(물이 미는 만큼)를 이어 붙여 보세요. 초록 화살표의 길이는 얼마일까요?`,
+    md: "아래에서 파란 화살표(배가 젓는 만큼)에 주황 화살표(물이 미는 만큼)를 이어 붙여 보세요. 초록 화살표가 배가 실제로 움직인 길이에요.",
     widget: { widget: "H3VecArrowChain", params: { mode: "add", a: [4, 0], b: [0, 3], view: [-2, 7, -2, 5] } },
+    comic: [
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin" }],
+        lines: [
+          { who: "doyun", text: "보트로 강 건너편까지 오른쪽으로 4칸만 저어 가면 돼!" },
+          { who: "harin", text: "그동안 강물이 배를 위로 3칸 떠밀 텐데?" },
+        ],
+        prop: { anim: "H3BoatRiverArrows", t: 0 },
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "젓는 4칸에 떠밀리는 3칸, 합쳐서 7칸 간 거지!" },
+          { who: "minseo", text: "배는 비스듬히 갔는데 그냥 더해도 될까?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "두 움직임이 한꺼번에 일어나면 어떻게 합쳐?" },
+          { who: "pago", text: "배가 실제로 움직인 길은 어떤 화살표이고, 길이는 몇 칸일까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -75,6 +100,11 @@ const lesson: Lesson = {
           caption: "파란 끝점과 주황 끝점을 끌어 보세요. 그다음 '평행사변형' 스위치를 켜 보세요. b를 먼저 가도 같은 곳에 도착하나요?",
         },
         {
+          type: "anim",
+          anim: "H3BoatRiverArrows",
+          caption: "배가 젓는 화살표와 물이 미는 화살표를 어떻게 합치는지, 순서를 바꾸면 어떻게 되는지 보세요.",
+        },
+        {
           type: "text",
           md: `파란 화살표 $${va}$만큼 간 다음, **그 끝에서** 주황 화살표 $${vb}$만큼 더 가요. 처음 자리에서 마지막 자리로 가는 초록 화살표가 $${G("\\vec{a} + \\vec{b}")}$예요.
 
@@ -85,6 +115,7 @@ const lesson: Lesson = {
         { type: "math", tex: "\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}" },
         {
           type: "check",
+          key: "add.3",
           question: {
             kind: "choice",
             prompt: "$\\vec{a}$는 '오른쪽 2칸, 위로 1칸', $\\vec{b}$는 '오른쪽 1칸, 아래로 3칸'인 벡터예요. $\\vec{a} + \\vec{b}$는 어떤 움직임일까요?",
@@ -381,13 +412,38 @@ $${va}$와 $${vb}$가 **평행하지 않으면**, $m$과 $n$에 분수 같은 �
       level: 3,
       question: {
         kind: "numeric",
-        prompt: "$|\\vec{a}| = 2$, $|\\vec{b}| = 3$이고, 두 벡터를 같은 점에서 출발시켰을 때 벌어진 각이 $60°$예요. $|\\vec{a} + \\vec{b}|^2$의 값은 얼마일까요?",
+        prompt: "$|\\vec{a}| = 2$, $|\\vec{b}| = 3$이고, 두 벡터를 같은 점에서 출발시켰을 때 벌어진 각이 $60^\\circ$예요. $|\\vec{a} + \\vec{b}|^2$의 값은 얼마일까요?",
         answer: 19,
-        hints: ["$\\vec{a}$ 끝에 $\\vec{b}$를 이어 붙이면 삼각형이 생겨요. 꺾이는 곳의 안쪽 각은 $60°$가 아니라 $180° - 60°$예요.", "코사인법칙: $c^2 = 2^2 + 3^2 - 2 \\cdot 2 \\cdot 3 \\cos 120°$예요."],
-        explain: "이어 붙인 삼각형에서 두 변 2, 3 사이의 각은 $120°$예요. 코사인법칙으로 $|\\vec{a} + \\vec{b}|^2 = 4 + 9 - 12\\cos 120° = 13 + 6 = 19$예요. (평행사변형으로 보면 $\\vec{a} + \\vec{b}$는 $60°$를 사이에 둔 두 변의 긴 대각선이에요.)",
+        hints: ["$\\vec{a}$ 끝에 $\\vec{b}$를 이어 붙이면 삼각형이 생겨요. 꺾이는 곳의 안쪽 각은 $60^\\circ$가 아니라 $180^\\circ - 60^\\circ$예요.", "코사인법칙: $c^2 = 2^2 + 3^2 - 2 \\cdot 2 \\cdot 3 \\cos 120^\\circ$예요."],
+        explain: "이어 붙인 삼각형에서 두 변 2, 3 사이의 각은 $120^\\circ$예요. 코사인법칙으로 $|\\vec{a} + \\vec{b}|^2 = 4 + 9 - 12\\cos 120^\\circ = 13 + 6 = 19$예요. (평행사변형으로 보면 $\\vec{a} + \\vec{b}$는 $60^\\circ$를 사이에 둔 두 변의 긴 대각선이에요.)",
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "7칸이 아니라 5칸이었어! 화살표 셋이 직각삼각형이 되네." },
+        { who: "minseo", text: "파란 화살표 끝에 주황 화살표를 이어 붙인 게 초록이야." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
+      lines: [
+        { who: "harin", text: "움직임을 합칠 땐 길이가 아니라 화살표를 이어 붙이는구나." },
+        { who: "pago", text: "맞아요. 그게 벡터의 덧셈이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H3BoatRiverArrows" },
+    tex: "\\begin{gathered} \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC} \\\\ \\overrightarrow{OA} - \\overrightarrow{OB} = \\overrightarrow{BA} \\end{gathered}",
+    line: "벡터를 더할 때는 화살표를 이어 붙여요. 방향이 다르면 길이는 그냥 더해지지 않아요.",
+  },
 };
 
 export default lesson;

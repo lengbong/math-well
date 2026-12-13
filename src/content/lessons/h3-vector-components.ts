@@ -20,10 +20,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "화살표를 문자로 보내려면",
-    md: `친구에게 보물이 있는 곳을 문자로 알려 주려고 해요. 화살표 그림은 보낼 수 없어요. **수 두 개**만으로 화살표를 정확히 전할 수 있을까요?
-
-아래 점 P를 끌어 보세요. 원점에서 P로 가는 파란 화살표가 보라색 가로 계단과 분홍색 세로 계단으로 나뉘어요.`,
+    md: "아래 점 P를 끌어 보세요. 원점에서 P로 가는 파란 화살표가 보라색 가로 계단과 분홍색 세로 계단으로 나뉘어요.",
     widget: { widget: "H3VecGridSteps", params: { mode: "position", P: [4, 2], showLength: false } },
+    comic: [
+      {
+        scene: "park",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        lines: [
+          { who: "doyun", text: "보물은 출발점에서 오른쪽 4칸, 위로 2칸에 묻었어. 화살표를 그려서 보낼게." },
+          { who: "minseo", text: "이 문자방은 글자만 돼. 그림은 못 보내." },
+        ],
+        prop: { item: "phone" },
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "화살표 길이만 보내면 되지. $\\sqrt{20}$칸!" },
+          { who: "minseo", text: "길이만 알면 어느 쪽으로 가야 하는지 모르잖아." },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "왜 길이 하나로는 안\u00a0돼? 그럼 뭘 보내야 해?" },
+          { who: "pago", text: "수 두 개만으로 화살표를 정확히 전할 수 있을까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -108,6 +133,11 @@ const lesson: Lesson = {
           caption: "A와 B를 끌어 보세요. A에서 B로 가는 계단은 B의 좌표와 A의 좌표로 어떻게 계산되나요? '위치벡터 보기'도 켜 보세요.",
         },
         {
+          type: "anim",
+          anim: "H3ArrowComponents",
+          caption: "A에서 B로 가는 화살표를 계단으로 바꾸고 원점으로 옮기면서, 성분이 어떻게 나오는지 보세요.",
+        },
+        {
           type: "text",
           md: `A$(-2, 1)$에서 B$(3, 3)$으로 가려면 가로로 $3 - (-2) = ${X("5")}$칸, 세로로 $3 - 1 = ${Y("2")}$칸 가요. **끝점의 좌표에서 시작점의 좌표를 빼면** 돼요. 그래서 A$(x_1, y_1)$에서 B$(x_2, y_2)$로 가는 벡터는 아래와 같아요.
 
@@ -116,6 +146,7 @@ const lesson: Lesson = {
         { type: "math", tex: `\\overrightarrow{AB} = (${X("x_2 - x_1")},\\ ${Y("y_2 - y_1")})` },
         {
           type: "check",
+          key: "between.3",
           question: {
             kind: "numeric",
             prompt: "두 점 A$(1, -2)$, B$(4, 2)$에 대하여 $|\\overrightarrow{AB}|$는 얼마일까요?",
@@ -419,6 +450,31 @@ $\\vec{p} = \\vec{a} + \\frac{m}{m + n}(\\vec{b} - \\vec{a})$를 정리하면 �
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "길이 하나가 아니라 가로 4칸, 세로 2칸, 곧 $(4, 2)$를 보내면 됐네!" },
+        { who: "doyun", text: "출발점이 어디든 (끝점)\u00a0−\u00a0(시작점)을 보내면 그 화살표가 그대로 전해져." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
+      lines: [
+        { who: "harin", text: "화살표 하나가 수\u00a0두\u00a0개로 바뀌는구나." },
+        { who: "pago", text: "맞아요. 그 수 두 개를 벡터의 성분이라고 해요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H3ArrowComponents" },
+    tex: "\\overrightarrow{AB} = (x_2 - x_1,\\ y_2 - y_1)",
+    line: "화살표는 가로·세로 칸 수인 성분으로 나타내요. 두 점 사이의 벡터는 (끝점) − (시작점)이에요.",
+  },
 };
 
 export default lesson;
