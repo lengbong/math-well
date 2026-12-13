@@ -10,7 +10,7 @@ DESIGN.md의 원칙("먼저 만지고 그다음에 말한다", "재미는 내용
 | 마무리 컷 | 단계를 모두 마친 뒤 "마무리" | `outro` (1~2컷) | 도입의 질문이 풀린다 |
 | 한 장 정리 | 마무리 컷 아래 | `summary` | 핵심 그림 + 핵심 식 + 한 줄. 익히면 도감에 모인다 |
 
-검사: `npm run validate`(형식·글자 수·그림 존재·여러 시각에 그려 보기·기록 키), 모든 레슨 완비는 `npm run validate -- --strict`.
+검사: `npm run validate`(형식·글자 수·그림 존재·여러 시각에 그려 보기·기록 키, 그리고 **모든 레슨에 네 장치가 다 있는지**). 새 레슨 초안을 쓰는 동안만 `npm run validate -- --loose`로 완비 검사를 끈다.
 
 ---
 
@@ -146,7 +146,8 @@ summary: {
 
 **점검 명령**
 ```bash
-npm run validate -- --strict=e6-ratio,m2-*     # 적은 레슨만 엄격하게(만화·마무리·그림·정리가 다 있어야)
+npm run validate                                # 모든 레슨에 만화·마무리·그림·정리가 다 있어야(기본)
+npm run validate -- --strict=e6-ratio,m2-*     # 적은 레슨만 엄격하게(맡은 묶음만 볼 때)
 npm test                                        # 모든 그림 장면을 장면마다 그려 본다(scenes.test.ts)
 npm run sheet -- E6RatioSameTaste [--phone] [--at 2.5,7]   # 그림 하나: 장면마다 처음·가운데·멈춘 그림(+ 지정 시각)
 npm run sheet:lesson -- e6-ratio [--phone] [--out <폴더>]

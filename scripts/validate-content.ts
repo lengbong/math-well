@@ -11,11 +11,12 @@ import { closeEnough, parseNumeric } from "../src/components/lesson/answer";
 import { lessonIds, lostIds, readBaseline } from "./keys-baseline";
 import { checkLessonVisuals, loadAnims } from "./validate-visuals";
 
-// --strict: 모든 레슨에 도입 만화·마무리 컷·움직이는 그림·한 장 정리가 있어야 한다
+// 기본(엄격): 모든 레슨에 도입 만화·마무리 컷·움직이는 그림·한 장 정리가 있어야 한다 — 212레슨 모두 갖췄다.
 // --strict=e6-ratio,m2-*: 적은 레슨만 엄격하게(작가가 맡은 묶음만 확인할 때). *는 앞부분이 같은 모든 id.
+// --loose: 그림 장치가 빠져도 넘어간다(새 레슨 초안을 쓰는 중에만).
 const strictArg = process.argv.find((a) => a === "--strict" || a.startsWith("--strict="));
 const strictPatterns = strictArg?.startsWith("--strict=") ? strictArg.slice("--strict=".length).split(",").filter(Boolean) : null;
-const STRICT = Boolean(strictArg);
+const STRICT = !process.argv.includes("--loose");
 const isStrict = (id: string) =>
   STRICT && (!strictPatterns || strictPatterns.some((p) => (p.endsWith("*") ? id.startsWith(p.slice(0, -1)) : id === p)));
 
