@@ -16,9 +16,36 @@ const lesson: Lesson = {
 
   hook: {
     title: "아킬레스는 거북을 따라잡을까",
-    md: `옛 그리스의 제논은 이런 이야기를 했어요. 발 빠른 아킬레스가 앞서 출발한 거북을 쫓아요. 아킬레스가 거북이 있던 곳에 닿으면 거북은 조금 앞에 가 있고, 그곳에 닿으면 또 조금 앞에 가 있어요. 이 일이 **끝없이** 되풀이되니, 아킬레스는 영원히 못 따라잡는다는 거예요.
-
-정말 그럴까요? 먼저 비슷한 실험을 해 봐요. 컵에 반을 붓고, 남은 곳의 반을 붓고, 또 그 반을 붓고… 끝없이 부으면 컵이 넘칠까요?`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "옛 그리스 제논의 이야기",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "junho", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "아킬레스가 거북이 있던 곳에 가면, 거북은 또 조금\u00a0앞에 가 있대." },
+          { who: "junho", text: "거기 가면 또 조금 앞이고? 그게 끝이 없겠네." },
+        ],
+        prop: { item: "book", label: "제논의 역설" },
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        lines: [
+          { who: "junho", text: "끝없이 더하면 끝없이 걸리잖아. 아킬레스는 영원히 못\u00a0따라잡아!" },
+          { who: "doyun", text: "진짜 달리기에선 금방 따라잡던데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", mood: "happy", pose: "point" }],
+        lines: [
+          { who: "minseo", text: "단계가 끝없는 건 맞아. 그런데 단계마다 점점 짧아지지." },
+          { who: "pago", text: "끝없이 많은 양을 더하면, 그\u00a0합도 꼭 끝없이\u00a0커질까요?" },
+        ],
+        prop: { item: "cup", label: "반, 그 반, 또 그 반…" },
+      },
+    ],
+    md: `제논의 이야기를 따지기 전에 실험부터 해 봐요. 컵에 반을 붓고, 남은 곳의 반을 붓고, 또 그 반을 붓고… 끝없이 부으면 컵이 넘칠까요?`,
     widget: { widget: "H3SeqLimitCup", params: { series: "half", n: 1, nMax: 12, rim: 1, showSum: false } },
   },
 
@@ -34,12 +61,18 @@ const lesson: Lesson = {
           caption: "n을 하나씩 늘려 보세요. 주황 조각(이번에 부은 양)과 파란 물 높이, 오른쪽 점은 어떻게 되나요?",
         },
         {
+          type: "anim",
+          anim: "H3SeriesAchillesRace",
+          caption: "도입의 아킬레스와 거북이에요. 거북이 아킬레스의 절반 빠르기로 달리면 어떻게 되는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: "$\\frac{1}{2}$, $\\frac{1}{4}$, $\\frac{1}{8}$, …을 차례로 부으면 물 높이는 $\\frac{1}{2}$, $\\frac{3}{4}$, $\\frac{7}{8}$, …이 돼요. 매번 **남은 빈 곳의 반**을 채우니 빈 곳은 $\\frac{1}{2}$, $\\frac{1}{4}$, $\\frac{1}{8}$, …로 줄어요.\n\n그래서 물 높이는 끝없이 올라가지만 **1을 넘지 않고 1에 한없이 가까워져요.** 무한히 많이 부어도 컵 하나로 충분해요.",
         },
         { type: "math", tex: "\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\cdots = 1" },
         {
           type: "check",
+          key: "half-cup.3",
           question: {
             kind: "numeric",
             prompt: "다섯 번 부었을 때(n = 5) 컵의 **남은 빈 곳**은 얼마일까요?",
@@ -397,6 +430,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "단계는 끝없는데, 달린 거리를 다 더하면 $200$\u00a0m였어." },
+        { who: "doyun", text: "시간도 반씩 줄어서, 정해진 시각에 따라잡아." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "끝없이 더해도 합이 유한할 수 있구나." },
+        { who: "pago", text: "부분합이 한 값에 다가가면, 그 값이 급수의 합이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3SeriesAchillesRace" },
+    tex: "\\begin{gathered} \\sum_{n=1}^{\\infty} a_n = \\lim_{n \\to \\infty} S_n \\\\ \\sum_{n=1}^{\\infty} ar^{n-1} = \\frac{a}{1 - r} \\ (|r| < 1) \\end{gathered}",
+    line: "끝없이 더해도 부분합 $S_n$이 한 값에 다가가면, 그 값이 급수의 합이에요.",
+  },
 };
 
 export default lesson;
