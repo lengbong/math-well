@@ -446,7 +446,7 @@ const lesson: Lesson = {
       prop: { item: "paper", label: "$x \\ge 120$" },
       lines: [
         { who: "junho", text: "$120$\u00a0cm만이 아니라 $121$\u00a0cm도, $135.5$\u00a0cm도 다\u00a0되네." },
-        { who: "harin", text: "탈 수 있는 키는 셀 수 없이 많아. $120$ 이상 전부야!" },
+        { who: "harin", text: "탈 수 있는 키는 셀 수 없이 많아. $120$\u00a0cm 이상 전부야!" },
       ],
     },
     {
@@ -457,7 +457,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "M2NumberLineFlip" },
-    tex: "\\begin{gathered} a < b \\Rightarrow a + c < b + c \\\\ a < b,\\ c < 0 \\Rightarrow ac > bc \\end{gathered}",
+    tex: "\\begin{gathered} a < b \\Rightarrow a + c < b + c \\\\ a < b,\\ c > 0 \\Rightarrow ac < bc \\\\ a < b,\\ c < 0 \\Rightarrow ac > bc \\end{gathered}",
     line: "부등식의 해는 범위예요. 음수를 곱하거나 나눌 때만 부등호 방향이 바뀌어요.",
   },
 };

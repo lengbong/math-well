@@ -21,16 +21,16 @@ const lesson: Lesson = {
         prop: { item: "paper", label: "$1 \\div 3 = 0.333\\cdots$" },
         lines: [
           { who: "harin", text: "1을 3으로 나누면 0.333…\u2060이니까, 0.333…\u2060은 $\\frac{1}{3}$이야." },
-          { who: "minseo", text: "그럼 거꾸로, 0.2727…\u2060은 어떤 분수일까?" },
+          { who: "minseo", text: "그럼 거꾸로, $0.\\dot{2}\\dot{7}$은 어떤 분수일까?" },
         ],
       },
       {
         scene: "classroom",
         actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking" }],
-        prop: { item: "paper", label: "$0.2727\\cdots = \\frac{27}{100}$ ?" },
+        prop: { item: "paper", label: "$0.\\dot{2}\\dot{7} = \\frac{27}{100}$ ?" },
         lines: [
           { who: "junho", text: "쉽지! 0.27이니까 $\\frac{27}{100}$!" },
-          { who: "doyun", text: "뒤에 27이 끝없이 더 붙어 있는데?" },
+          { who: "doyun", text: "점이 찍혀 있잖아. 뒤에 27이 끝없이 더 붙는데?" },
         ],
       },
       {

@@ -474,7 +474,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "M2NotebookBudget" },
-    tex: "ax > b,\\ a < 0 \\Rightarrow x < \\frac{b}{a}",
+    tex: "\\begin{gathered} ax > b,\\ a > 0 \\Rightarrow x > \\frac{b}{a} \\\\ ax > b,\\ a < 0 \\Rightarrow x < \\frac{b}{a} \\end{gathered}",
     line: "이항해 정리하고, 음수로 나누면 부등호를 뒤집어요. 개수는 범위 안의 자연수로 답해요.",
   },
 };

@@ -503,8 +503,8 @@ $-(5 - 2)$는 $(-1) \\times (5 - 2)$라서, 분배법칙으로 $-1$이 안의 �
   ],
   summary: {
     picture: { anim: "M2BasketSort" },
-    tex: "\\begin{gathered} 3x + 2y + x + 4y = 4x + 6y \\\\ a(b + c) = ab + ac \\end{gathered}",
-    line: "괄호를 풀어 동류항끼리 모으고, 단항식은 분배법칙으로 항마다 곱해요.",
+    tex: "\\begin{gathered} 3x + 2y + x + 4y = 4x + 6y \\\\ -(b - c) = -b + c \\\\ a(b + c) = ab + ac \\end{gathered}",
+    line: "괄호를 풀어 동류항끼리 모으고, 단항식을 곱하거나 나눌 때는 항마다 해요.",
   },
 };
 

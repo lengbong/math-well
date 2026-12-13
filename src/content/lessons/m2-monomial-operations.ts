@@ -23,7 +23,7 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
         prop: { item: "paper", label: "가로 $2a$, 세로 $3b$" },
         lines: [
-          { who: "doyun", text: "가로 $a$, 세로 $b$인 타일을 가로로 2장, 세로로 3장 깔았어." },
+          { who: "doyun", text: "가로\u00a0$a$, 세로\u00a0$b$인 타일을 가로로 2장, 세로로 3장 깔았어." },
           { who: "harin", text: "바닥 넓이는 타일 한\u00a0장 $ab$의 몇\u00a0배일까?" },
         ],
       },
@@ -146,7 +146,7 @@ const lesson: Lesson = {
         },
         {
           type: "math",
-          tex: "12x^{3}y^{2} \\div 4xy = 3x^{2}y",
+          tex: "12x^{3}y^{2} \\div 4xy = \\frac{12x^{3}y^{2}}{4xy} = 3x^{2}y",
         },
         {
           type: "check",

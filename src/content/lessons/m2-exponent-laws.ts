@@ -462,8 +462,8 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "M2FoldDoubling" },
-    tex: "\\begin{gathered} a^{m} \\times a^{n} = a^{m+n} \\\\ (a^{m})^{n} = a^{mn} \\end{gathered}",
-    line: "곱하면 지수를 더하고, 거듭제곱을 또 거듭제곱하면 지수를 곱해요.",
+    tex: "\\begin{aligned} a^{m} \\times a^{n} &= a^{m+n} \\\\ (a^{m})^{n} &= a^{mn} \\\\ a^{m} \\div a^{n} &= a^{m-n} \\;\\, {\\small (a \\neq 0,\\ m > n)} \\\\ (ab)^{n} &= a^{n}b^{n} \\end{aligned}",
+    line: "밑이 같으면 곱셈은 지수를 더하고, 거듭제곱의 거듭제곱은 지수를 곱해요.",
   },
 };
 

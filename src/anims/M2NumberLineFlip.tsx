@@ -18,7 +18,7 @@ export const meta: AnimMeta = {
   chapters: [
     { at: T.start, caption: "수직선에서 $2$는 $4$의 왼쪽에 있어요. 그래서 $2 < 4$예요." },
     { at: T.double, caption: "양변에 $2$를 곱하면 두 점이 $0$에서 두 배로 멀어져요. $4 < 8$, 순서가 그대로예요." },
-    { at: T.negate, caption: "이번에는 $-1$을 곱해요. 두 점이 $0$을 가운데 두고 반대쪽으로 넘어가 $-2$, $-4$가 돼요." },
+    { at: T.negate, caption: "다시 $2 < 4$에서 $-1$을 곱해요. 두 점이 $0$을 가운데 두고 반대쪽으로 넘어가 $-2$, $-4$가 돼요." },
     { at: T.result, caption: "이제 $-2$가 $-4$의 오른쪽이라 $-2 > -4$예요. 음수를 곱하면 부등호 방향이 바뀌어요." },
   ],
   still: T.end,
@@ -112,9 +112,9 @@ export default function M2NumberLineFlip({ t }: AnimProps) {
   const flipped = turn > 0;
   const pa: [number, number] = flipped ? arcPoint(2, turn) : [LINE.X(2 * m), LINE.y];
   const pb: [number, number] = flipped ? arcPoint(4, turn) : [LINE.X(4 * m), LINE.y];
-  // 늘어날 때는 이름을 겹쳐 바꾸고, 돌 때는 옛 이름을 지웠다가 내려앉은 뒤 새 이름을 쓴다
-  const oldShow = flipped ? 1 - seg(t, 9.4, 9.7) : 1 - seg(t, 5.55, 5.8) * (1 - seg(t, 8.2, 8.5));
-  const newShow = flipped ? seg(t, 11.35, 11.6) : seg(t, 5.55, 5.8) * (1 - seg(t, 8.2, 8.5));
+  // 늘어날 때는 이름을 겹쳐 바꾸고, 2와 4로 돌아가는 동안(8.2~8.9)과 돌 때는 옛 이름을 지웠다가 다 온 뒤 새 이름을 쓴다
+  const oldShow = flipped ? 1 - seg(t, 9.4, 9.7) : 1 - seg(t, 5.55, 5.8) * (1 - seg(t, 8.85, 9.1));
+  const newShow = flipped ? seg(t, 11.35, 11.6) : seg(t, 5.55, 5.8) * (1 - seg(t, 8.2, 8.4));
   const la = flipped ? ["2", "-2"] : ["2", "4"];
   const lb = flipped ? ["4", "-4"] : ["4", "8"];
 

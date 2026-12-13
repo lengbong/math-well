@@ -123,10 +123,10 @@ export default function M2FoldDoubling({ t }: AnimProps) {
         );
       })}
       <Fade show={braceA}>
-        <Brace from={[cx(1) - CH / 2, CY + 24]} to={[cx(3) + CH / 2, CY + 24]} color={C.algebra} tex="2^{3}" labelColor={C.algebra} />
+        <Brace from={[cx(1) - CH / 2, CY + 24]} to={[cx(3) + CH / 2, CY + 24]} color={C.algebra} tex="2^{3}" labelSize={24} labelColor={C.algebra} />
       </Fade>
       <Fade show={braceB}>
-        <Brace from={[cx(4) - CH / 2, CY + 24]} to={[cx(5) + CH / 2, CY + 24]} color={C.function} tex="2^{2}" labelColor={C.function} />
+        <Brace from={[cx(4) - CH / 2, CY + 24]} to={[cx(5) + CH / 2, CY + 24]} color={C.function} tex="2^{2}" labelSize={24} labelColor={C.function} />
       </Fade>
       <Fade show={total}>
         <MathLabel tex="= 2^{5}" x={cx(5) + CH / 2 + 14} y={CY} size={30} anchor="start" />
