@@ -14,11 +14,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "끝없는 꼬리를 자르는 법",
-    md: `$0.333\\cdots$이 $\\dfrac{1}{3}$이라는 것은 알고 있어요. $1 \\div 3$을 해 봤으니까요. 그런데 거꾸로, $0.2727\\cdots$은 어떤 분수일까요? 나눗셈을 거꾸로 할 수는 없는데요.
-
-끝없이 이어지는 꼬리가 문제예요. 그런데 **똑같은 꼬리를 가진 수가 하나 더 있다면** 서로 빼서 꼬리를 없앨 수 있지 않을까요?
-
-아래에서 $x = 0.\\dot{2}\\dot{7}$에 10, 100, 1000을 곱해 보며 꼬리가 똑같아지는 때를 찾아보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$1 \\div 3 = 0.333\\cdots$" },
+        lines: [
+          { who: "harin", text: "1을 3으로 나누면 0.333…\u2060이니까, 0.333…\u2060은 $\\frac{1}{3}$이야." },
+          { who: "minseo", text: "그럼 거꾸로, $0.\\dot{2}\\dot{7}$은 어떤 분수일까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        prop: { item: "paper", label: "$0.\\dot{2}\\dot{7} = \\frac{27}{100}$ ?" },
+        lines: [
+          { who: "junho", text: "쉽지! 0.27이니까 $\\frac{27}{100}$!" },
+          { who: "doyun", text: "점이 찍혀 있잖아. 뒤에 27이 끝없이 더 붙는데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "끝없는 꼬리는 어떻게 잘라 내지?" },
+          { who: "pago", text: "똑같은 꼬리를 가진 수가 하나 더 있다면 어떨까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 $x = 0.\\dot{2}\\dot{7}$에 10, 100, 1000을 곱해 보며 위아래 두 수의 꼬리가 똑같아지는 때를 찾아보세요.",
     widget: { widget: "RepeatingDecimalShifter", params: { rep: "27", m: 1, n: 0 } },
   },
 
@@ -73,11 +97,17 @@ const lesson: Lesson = {
           caption: "10배 한 식의 꼬리는 7272…, x의 꼬리는 2727…이에요. 몇 배를 해야 꼬리가 같아지나요?",
         },
         {
+          type: "anim",
+          anim: "M2TailShiftCancel",
+          caption: "숫자가 한 자리씩 옮겨 갈 때 두 꼬리가 어떻게 되는지 지켜보세요.",
+        },
+        {
           type: "math",
           tex: "\\begin{aligned} 100x &= 27.2727\\cdots \\\\ x &= 0.2727\\cdots \\\\ \\hline 99x &= 27 \\end{aligned} \\qquad\\Rightarrow\\qquad x = \\frac{27}{99} = \\frac{3}{11}",
         },
         {
           type: "check",
+          key: "two-digit.3",
           question: {
             kind: "choice",
             prompt: "$x = 0.\\dot{1}5\\dot{3}$을 분수로 나타낼 때 가장 편리한 식은 어느 것일까요?",
@@ -432,6 +462,28 @@ $0.\\dot{9}$는 움직이는 수가 아니에요. 9가 이미 끝없이 다 놓�
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$100x - x = 99x = 27$" },
+      lines: [
+        { who: "junho", text: "100배 하니까 꼬리가 똑같아져서, 빼니까 싹\u00a0사라졌어!" },
+        { who: "minseo", text: "$99x = 27$이니까 $\\frac{27}{99}$, 약분하면 $\\frac{3}{11}$이야. $\\frac{27}{100}$이 아니었네." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "꼬리가 같은 수를 하나 더 만들어 빼면, 끝없는 순환소수도 분수가\u00a0돼요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2TailShiftCancel" },
+    tex: "0.\\dot{2}\\dot{7} = \\frac{27}{99} = \\frac{3}{11}",
+    line: "순환마디 길이만큼 소수점을 옮겨 꼬리를 맞추고 빼면, 순환소수가 분수가 돼요.",
+  },
 };
 
 export default lesson;

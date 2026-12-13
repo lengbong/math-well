@@ -17,11 +17,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "타일 몇 장이 필요할까",
-    md: `가로가 $a$, 세로가 $b$인 직사각형 타일이 있어요. 이 타일을 가로로 2장, 세로로 3장 깔아 큰 직사각형 바닥을 만들었어요.
-
-바닥의 가로는 $2a$, 세로는 $3b$예요. 그러면 바닥의 넓이 $2a \\times 3b$는 타일 넓이 $ab$의 몇 배일까요? 5배일까요, 6배일까요?
-
-아래에서 가로와 세로의 계수를 바꾸며 칸을 세어 보세요.`,
+    comic: [
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
+        prop: { item: "paper", label: "가로 $2a$, 세로 $3b$" },
+        lines: [
+          { who: "doyun", text: "가로\u00a0$a$, 세로\u00a0$b$인 타일을 가로로 2장, 세로로 3장 깔았어." },
+          { who: "harin", text: "바닥 넓이는 타일 한\u00a0장 $ab$의 몇\u00a0배일까?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "$2a$랑 $3b$니까 $2 + 3 = 5$배!" },
+          { who: "minseo", text: "줄마다 2장씩, 그런 줄이 3줄인데…" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "5배일까, 6배일까?" },
+          { who: "pago", text: "깔린 타일을 한 장씩 세어 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: "아래에서 가로와 세로의 계수를 바꾸며 $ab$ 칸이 몇 개인지 세어 보세요.",
     widget: { widget: "MonomialAreaModel", params: { w: 2, wv: "a", terms: [[3, "b"]] } },
   },
 
@@ -41,11 +64,17 @@ const lesson: Lesson = {
           caption: "칸의 수는 두 계수로 어떻게 계산되나요?",
         },
         {
+          type: "anim",
+          anim: "M2TileFloor",
+          caption: "타일을 세는 셈과 식의 곱셈이 어떻게 맞아떨어지는지 지켜보세요.",
+        },
+        {
           type: "math",
           tex: "2a \\times 3b = 2 \\times a \\times 3 \\times b = (2 \\times 3) \\times (a \\times b) = 6ab",
         },
         {
           type: "check",
+          key: "area.3",
           question: {
             kind: "numeric",
             prompt: "$4a \\times 5b = \\square\\, ab$에서 $\\square$에 알맞은 수는 무엇일까요?",
@@ -421,6 +450,28 @@ $a = 2$를 넣으면 앞의 것은 $-12$, 뒤의 것은 $36$이에요.`,
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$2 \\times 3 = 6$장" },
+      lines: [
+        { who: "junho", text: "2장씩 3줄이니까 5장이 아니라 6장이네!" },
+        { who: "minseo", text: "그래서 $2a \\times 3b = 6ab$, 타일 넓이의 6배야." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "계수는 계수끼리, 문자는 문자끼리 곱하면\u00a0돼요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2TileFloor" },
+    tex: "\\begin{gathered} 2a \\times 3b = 6ab \\\\ 12x^{3}y^{2} \\div 4xy = 3x^{2}y \\end{gathered}",
+    line: "곱셈은 계수끼리, 문자끼리 곱하고, 나눗셈은 분수로 놓고 약분해요.",
+  },
 };
 
 export default lesson;
