@@ -453,7 +453,7 @@ const lesson: Lesson = {
       scene: "home",
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "매초 나눠 받아도 $2.718\\cdots$만\u00a0원을 못 넘네." },
+        { who: "junho", text: "매초 나눠 받아도 $e = 2.718\\cdots$만\u00a0원을 못 넘네." },
         { who: "minseo", text: "횟수가 늘수록 한 번의 몫이 줄어서, $e$에 다가갈 뿐이야." },
       ],
     },
@@ -468,7 +468,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "H3ExpTriangleStretch" },
-    tex: "\\begin{gathered} (e^x)' = e^x \\\\ (\\ln x)' = \\frac{1}{x} \\end{gathered}",
+    tex: "\\begin{gathered} (e^x)' = e^x \\\\ (\\ln x)' = \\frac{1}{x} \\ (x > 0) \\end{gathered}",
     line: "지수함수의 기울기는 높이에 비례하고, 그 비율이 꼭 $1$인 밑이 $e$예요.",
   },
 };

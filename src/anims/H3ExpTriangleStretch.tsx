@@ -17,7 +17,7 @@ export const meta: AnimMeta = {
   strand: "function",
   duration: T.end,
   chapters: [
-    { at: T.start, caption: "$y = 2^x$의 $x = 0$에서 접선을 그었어요. 높이 $1$, 밑변 약 $1.44$인 직각삼각형이에요." },
+    { at: T.start, caption: "$y = 2^x$의 $x = 0$에서 접선을 그었어요. 높이\u00a0$1$, 밑변 약\u00a0$1.44$인 직각삼각형이에요." },
     { at: T.shift, caption: "곡선과 삼각형을 통째로 오른쪽으로 $1$만큼 옮겨요. 밑변의 길이는 그대로예요." },
     { at: T.stretch, caption: "이제 세로로 $2$배 늘려요. 곡선은 $y = 2^x$에 꼭 겹치고, 삼각형은 높이만 $2$배가 돼요." },
     { at: T.insight, caption: "그래서 밑변은 어디서나 약 $1.44$예요. 기울기 $=$ 높이 $\\div\\ 1.44$, 곧 높이에 비례해요." },

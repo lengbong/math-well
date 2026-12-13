@@ -394,13 +394,13 @@ const lesson: Lesson = {
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
         { who: "harin", text: "그래서 꼭대기에서 접선의 기울기가 $\\frac{0}{3} = 0$이구나." },
-        { who: "pago", text: "기울기는 세로 빠르기를 가로 빠르기로 나눈 값이에요." },
+        { who: "pago", text: "가로 빠르기가 $0$이 아니면, 기울기는 세로 빠르기를 가로 빠르기로 나눈 값이에요." },
       ],
     },
   ],
   summary: {
     picture: { anim: "H3ParamThrowSlope" },
-    tex: "\\begin{gathered} \\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} \\\\ (f^{-1})'(b) = \\frac{1}{f'(a)} \\end{gathered}",
+    tex: "\\begin{gathered} \\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} \\ (dx/dt \\ne 0) \\\\ (f^{-1})'(b) = \\frac{1}{f'(a)} \\\\ (b = f(a),\\ f'(a) \\ne 0) \\end{gathered}",
     line: "접선의 기울기는 세로 빠르기 ÷ 가로 빠르기예요. 원은 $y$를 $x$의 함수로 보고 미분해요.",
   },
 };

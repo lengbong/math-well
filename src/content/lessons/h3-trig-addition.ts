@@ -417,7 +417,7 @@ const lesson: Lesson = {
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
         { who: "junho", text: "$\\sin 75^\\circ$는 약 $0.966$이었어. 그냥 더한 값이 아니네." },
-        { who: "minseo", text: "높이가 두 조각인데, 조각마다 다른 각의 $\\cos$가 곱해져." },
+        { who: "minseo", text: "높이가 두 조각이야. 조각마다 한 각의 $\\sin$에 다른 각의 $\\cos$이 곱해져." },
       ],
     },
     {

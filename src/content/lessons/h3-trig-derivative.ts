@@ -240,7 +240,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "도로 재면 호의 길이가 각의 수와 같지 않아요. $x°$는 $\\frac{\\pi x}{180}$라디안이니 $\\frac{\\sin x°}{x} \\to \\frac{\\pi}{180} \\approx 0.0175$가 돼요. 그러면 $(\\sin x)'$에도 $\\frac{\\pi}{180}$이 붙어 버려요. 라디안은 '각 = 호의 길이'라서 비가 깔끔하게 1이 돼요.",
+          md: "도로 재면 호의 길이가 각의 수와 같지 않아요. $x^\\circ$는 $\\frac{\\pi x}{180}$라디안이니 $\\frac{\\sin x^\\circ}{x} \\to \\frac{\\pi}{180} \\approx 0.0175$가 돼요. 그러면 $(\\sin x)'$에도 $\\frac{\\pi}{180}$이 붙어 버려요. 라디안은 '각 = 호의 길이'라서 비가 깔끔하게 1이 돼요.",
         },
       ],
       children: [
@@ -408,7 +408,7 @@ const lesson: Lesson = {
       scene: "park",
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "꼭대기에서는 위로 가는 빠르기가 $0$이었어. 거꾸로 생각했네." },
+        { who: "junho", text: "꼭대기와 바닥에서는 위로 가는 빠르기가 $0$이었어. 거꾸로 생각했네." },
         { who: "minseo", text: "가운데 높이를 올라갈 때 가장 빨라. 기울기가 $\\cos 0 = 1$이야." },
       ],
     },
@@ -424,7 +424,7 @@ const lesson: Lesson = {
   summary: {
     picture: { anim: "H3TrigWheelRise" },
     tex: "\\begin{gathered} (\\sin x)' = \\cos x \\\\ (\\cos x)' = -\\sin x \\end{gathered}",
-    line: "높이 $\\sin x$의 기울기는 $\\cos x$예요. 옆에서 가장 크고, 꼭대기·바닥에서 $0$이에요.",
+    line: "높이 $\\sin x$의 기울기는 $\\cos x$예요. 가운데 높이를 올라갈 때 가장 크고, 꼭대기·바닥에서 $0$이에요.",
   },
 };
 

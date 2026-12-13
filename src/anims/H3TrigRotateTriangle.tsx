@@ -22,7 +22,7 @@ export const meta: AnimMeta = {
     { at: T.turn, caption: "삼각형을 통째로 $\\alpha$만큼 돌려요. P는 각 $\\alpha + \\beta$의 점이라 높이가 $\\sin(\\alpha + \\beta)$예요." },
     { at: T.blue, caption: "파랑 조각 $\\cos\\beta$는 가로선과 각 $\\alpha$를 이뤄요. 그 높이는 $\\sin\\alpha\\cos\\beta$예요." },
     { at: T.green, caption: "초록 조각 $\\sin\\beta$는 세로선과 각 $\\alpha$를 이뤄요. 그 높이는 $\\cos\\alpha\\sin\\beta$예요." },
-    { at: T.sum, caption: "두 높이를 쌓으면 P의 높이예요. $\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$" },
+    { at: T.sum, caption: "두 높이 $\\sin\\alpha\\cos\\beta$와 $\\cos\\alpha\\sin\\beta$를 쌓으면 P의 높이 $\\sin(\\alpha + \\beta)$예요." },
   ],
   still: T.end,
 };

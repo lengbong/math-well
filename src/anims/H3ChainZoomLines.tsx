@@ -141,7 +141,7 @@ export default function H3ChainZoomLines({ t }: AnimProps) {
       <Fade show={insight}>
         <Panel x={128} y={244} w={204} h={50} />
         <MathLabel tex="\frac{dy}{dx} = \frac{dy}{du} \times \frac{du}{dx}" x={230} y={269} size={20} />
-        <rect x={340} y={66} width={134} height={218} rx={12} style={{ fill: "none", stroke: C.gold, strokeWidth: 3 }} />
+        <rect x={340} y={66} width={134} height={218} rx={12} style={{ fill: "none", stroke: C.brand, strokeWidth: 3 }} />
       </Fade>
     </g>
   );

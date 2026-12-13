@@ -473,17 +473,17 @@ const lesson: Lesson = {
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "'아주 조금'은 어떤 수보다도 작아지는 거였구나." },
-        { who: "pago", text: "극한값은 닿는 값이 아니라 한없이 다가가는 값이에요." },
+        { who: "harin", text: "그럼 $0.999\\cdots$는 1보다 아주 조금 작은 수가 아니야?" },
+        { who: "pago", text: "$0.999\\cdots$는 이 수열의 극한값을 뜻해요. 그래서 꼭 1이에요." },
       ],
     },
   ],
   summary: {
     picture: { anim: "H3SeqNinesZoom" },
     tex: "\\lim_{n \\to \\infty} a_n = \\alpha",
-    line: "아무리 좁은 띠를 깔아도 어느 항부터 모두 그 안에 들어오면, 그 값이 극한값이에요.",
+    line: "$\\alpha$ 둘레에 아무리 좁은 띠를 깔아도 어느 항부터 모두 들어오면, $\\alpha$가 극한값이에요.",
   },
 };
 

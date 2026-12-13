@@ -5,7 +5,7 @@
  * 아킬레스가 k단계까지 달린 거리 P(k) = 200(1 − 1/2^k) → 200. 1단계 시간을 1로 하면 걸린 시간도 1 + 1/2 + 1/4 + … → 2.
  * 마지막 장은 같은 경주를 일정한 빠르기로 다시 돌린다: 끝없는 단계의 끝점들은 200 m 앞에 몰려 있고, 시간 2에 그곳을 지나 따라잡는다.
  * 색: 아킬레스·지금까지 달린 거리 = 파랑(위젯 H3SeqLimitCup의 물 높이), 이번 단계 = 주황(위젯의 이번 조각),
- *     합(200 m, 2) = 초록 점선(위젯의 '끝까지 부으면'), 거북 = 초록 점, 걸린 시간 = 보라, 따라잡은 곳 = 주황.
+ *     합(200 m, 2) = 초록 점선(위젯의 '끝까지 부으면'), 거북 = 분홍 점(초록 점선과 헷갈리지 않게), 걸린 시간 = 보라, 따라잡은 곳 = 주황.
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
 import { Arrow, C, Dim, Dot, Fade, Label, Line, alpha, ease, lerp, seg, stagger } from "@/anims/kit";
@@ -21,7 +21,7 @@ export const meta: AnimMeta = {
     { at: T.start, caption: "거북이 $100$ m 앞에서 출발해요. 아킬레스는 거북보다 $2$배 빨라요." },
     { at: T.stages, caption: "아킬레스가 거북이 있던 곳에 닿으면 거북은 또 앞에 있어요. 간격은 반씩 줄어요." },
     { at: T.many, caption: "단계는 끝없이 이어져도, 달린 거리 $100 + 50 + 25 + \\cdots$는 $200$ m에 다가가요." },
-    { at: T.time, caption: "1단계 시간을 $1$로 하면 걸린 시간은 $1 + \\frac{1}{2} + \\frac{1}{4} + \\cdots$, 모두 $2$ 안이에요." },
+    { at: T.time, caption: "1단계 시간을 $1$로 하면 걸린 시간 $1 + \\frac{1}{2} + \\frac{1}{4} + \\cdots$도 $2$에 다가가요." },
     { at: T.race, caption: "같은 경주를 다시 봐요. 끝없는 단계를 시간 $2$에 다 지나, $200$ m에서 따라잡아요." },
   ],
   still: T.end,
@@ -120,10 +120,10 @@ export default function H3SeriesAchillesRace({ t }: AnimProps) {
 
       {/* 거북이 있던 곳(이번 단계의 목표) */}
       {!replay && k < 3 && stageP(t, k + 1) > 0 && stageP(t, k + 1) < 1 && (
-        <circle cx={xOf(P(k + 1))} cy={TRACK_Y} r={8} style={{ fill: "none", stroke: C.geometry, strokeWidth: 2, strokeDasharray: "4 3" }} />
+        <circle cx={xOf(P(k + 1))} cy={TRACK_Y} r={8} style={{ fill: "none", stroke: C.data, strokeWidth: 2, strokeDasharray: "4 3" }} />
       )}
       <Fade show={seg(t, 3.75, 4.0) * (1 - seg(t, 5.3, 5.55))}>
-        <Label x={xOf(100)} y={TRACK_Y - 26} size={18} color={C.geometry}>
+        <Label x={xOf(100)} y={TRACK_Y - 26} size={18} color={C.data}>
           거북이 있던 곳
         </Label>
       </Fade>
@@ -133,12 +133,12 @@ export default function H3SeriesAchillesRace({ t }: AnimProps) {
         <Dim from={[xOf(0), TRACK_Y - 40]} to={[xOf(100), TRACK_Y - 40]} label="100 m 앞" size={18} />
         {/* 빠르기 화살표: 아킬레스가 거북의 2배 */}
         <Arrow from={[xOf(0), TRACK_Y - 17]} to={[xOf(0) + 64, TRACK_Y - 17]} color={C.function} width={3} />
-        <Arrow from={[xOf(100), TRACK_Y - 17]} to={[xOf(100) + 32, TRACK_Y - 17]} color={C.geometry} width={3} />
+        <Arrow from={[xOf(100), TRACK_Y - 17]} to={[xOf(100) + 32, TRACK_Y - 17]} color={C.data} width={3} />
       </Fade>
 
       {/* 두 사람 */}
       <Fade show={runnerOp}>
-        <Dot at={[xOf(bM), TRACK_Y]} r={8} color={C.geometry} />
+        <Dot at={[xOf(bM), TRACK_Y]} r={8} color={C.data} />
         <Dot at={[xOf(aM), TRACK_Y]} r={8} color={C.function} />
       </Fade>
 
@@ -231,7 +231,7 @@ export default function H3SeriesAchillesRace({ t }: AnimProps) {
       <Label x={X0 + 20} y={282} size={18} anchor="start">
         아킬레스
       </Label>
-      <Dot at={[X0 + 116, 282]} r={7} color={C.geometry} />
+      <Dot at={[X0 + 116, 282]} r={7} color={C.data} />
       <Label x={X0 + 130} y={282} size={18} anchor="start">
         거북(빠르기가 아킬레스의 절반)
       </Label>

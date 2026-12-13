@@ -392,7 +392,7 @@ const lesson: Lesson = {
       scene: "home",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "1보다 작은 수를 끝없이 곱하면 0으로 가는구나." },
+        { who: "harin", text: "1보다 작은 양수를 끝없이 곱하면 0으로 가는구나." },
         { who: "pago", text: "$r$의 크기가 1보다 작으면 $r^n$은 0으로 수렴해요." },
       ],
     },

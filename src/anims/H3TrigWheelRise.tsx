@@ -21,7 +21,7 @@ export const meta: AnimMeta = {
     { at: T.start, caption: "반지름 $1$인 관람차에서 각 $x$의 자리 P의 높이는 $\\sin x$예요." },
     { at: T.step, caption: "P가 호를 따라 아주 조금 $h$만큼 가요. 확대하면 그 길은 반지름에 수직인 곧은 선이에요." },
     { at: T.rise, caption: "그 선은 세로선과 각 $x$를 이뤄요. 올라간 높이는 약 $h\\cos x$, 오르는 빠르기는 $\\cos x$예요." },
-    { at: T.around, caption: "한 바퀴 돌며 위로 가는 빠르기를 분홍으로 그려요. 옆에서 가장 크고, 꼭대기와 바닥에서는 $0$이에요." },
+    { at: T.around, caption: "한 바퀴 돌며 위로 가는 빠르기를 분홍으로 그려요. 가운데 높이를 올라갈 때 가장 크고, 꼭대기·바닥에서 $0$이에요." },
     { at: T.insight, caption: "분홍 그래프는 $y = \\cos x$예요. 그래서 $(\\sin x)' = \\cos x$예요." },
   ],
   still: T.end,
@@ -103,9 +103,9 @@ export default function H3TrigWheelRise({ t }: AnimProps) {
 
       {/* ── 확대 창 ── */}
       <Fade show={magIn}>
-        <circle cx={P[0]} cy={P[1]} r={13} style={{ fill: "none", stroke: C.gold, strokeWidth: 2.5 }} />
-        <Line from={[P[0] + 12, P[1] - 4]} to={[MAG[0] - MAG_R * 0.94, MAG[1] - MAG_R * 0.34]} color={C.gold} width={1.8} />
-        <circle cx={MAG[0]} cy={MAG[1]} r={MAG_R} style={{ fill: C.surface, stroke: C.gold, strokeWidth: 2.5 }} />
+        <circle cx={P[0]} cy={P[1]} r={13} style={{ fill: "none", stroke: C.inkSoft, strokeWidth: 2.5 }} />
+        <Line from={[P[0] + 12, P[1] - 4]} to={[MAG[0] - MAG_R * 0.94, MAG[1] - MAG_R * 0.34]} color={C.inkSoft} width={1.8} />
+        <circle cx={MAG[0]} cy={MAG[1]} r={MAG_R} style={{ fill: C.surface, stroke: C.inkSoft, strokeWidth: 2.5 }} />
         {/* 바퀴의 테(확대하면 곧은 선) */}
         <Line from={[S[0] + 22 * dir[0], S[1] + 22 * dir[1]]} to={[E[0] - 26 * dir[0], E[1] - 26 * dir[1]]} color={C.inkFaint} width={2} />
         {/* 반지름 쪽과 직각 */}

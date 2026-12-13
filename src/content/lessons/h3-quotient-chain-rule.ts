@@ -430,14 +430,14 @@ const lesson: Lesson = {
       scene: "street",
       actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "minseo", text: "$y = x^6$의 배율 6도 $3 \\times 2$였어." },
+        { who: "minseo", text: "$x = 1$에서 $y = x^6$의 배율 6도 $3 \\times 2$였어." },
         { who: "pago", text: "기계를 이으면 배율을 곱해요." },
       ],
     },
   ],
   summary: {
     picture: { anim: "H3ChainZoomLines" },
-    tex: "\\begin{gathered} \\{f(g(x))\\}' = f'(g(x))\\,g'(x) \\\\ \\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^{2}} \\end{gathered}",
+    tex: "\\begin{gathered} \\{f(g(x))\\}' = f'(g(x))\\,g'(x) \\\\ \\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^{2}} \\ (g \\ne 0) \\end{gathered}",
     line: "기계를 이으면 배율을 곱해요(겉미분 × 속미분). 분수 꼴은 몫의 미분법으로 미분해요.",
   },
 };

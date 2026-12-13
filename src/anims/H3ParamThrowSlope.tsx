@@ -21,7 +21,7 @@ export const meta: AnimMeta = {
     { at: T.arrows, caption: "$t = 0.5$에서 가로 빠르기는 $3$, 세로 빠르기는 $3$이에요. 둘을 이은 파란 화살표가 공이 가는 방향이에요." },
     { at: T.slope, caption: "파란 화살표는 곡선에 딱 붙는 접선 방향이에요. 그 기울기는 세로 ÷ 가로라서 $\\frac{3}{3} = 1$이에요." },
     { at: T.rise, caption: "공이 오르면 가로 빠르기는 그대로, 세로 빠르기만 줄어요. 꼭대기에서는 세로가 $0$이라 기울기도 $0$이에요." },
-    { at: T.insight, caption: "내려올 때는 세로 빠르기가 음수예요. 어느 순간이든 $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$예요." },
+    { at: T.insight, caption: "내려올 때는 세로 빠르기가 음수예요. 가로 빠르기가 $0$이 아니면 언제나 $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$예요." },
   ],
   still: T.end,
 };
@@ -122,8 +122,8 @@ export default function H3ParamThrowSlope({ t }: AnimProps) {
         <MathLabel tex="-3" x={A[0] + 8} y={(A[1] + B[1]) / 2} size={20} anchor="start" color={C.algebra} />
       </Fade>
       <Fade show={atTop}>
-        <circle cx={P[0]} cy={P[1]} r={15} style={{ fill: "none", stroke: C.gold, strokeWidth: 3 }} />
-        <Label x={P[0] + 22} y={P[1] - 30} size={18} anchor="start" color={C.gold} halo>
+        <circle cx={P[0]} cy={P[1]} r={15} style={{ fill: "none", stroke: C.algebra, strokeWidth: 3 }} />
+        <Label x={P[0] + 22} y={P[1] - 30} size={18} anchor="start" color={C.algebra} halo>
           꼭대기: 세로 빠르기 0
         </Label>
       </Fade>
@@ -151,7 +151,7 @@ export default function H3ParamThrowSlope({ t }: AnimProps) {
         <MathLabel tex="= \frac{-3}{3} = -1" x={252} y={261} size={22} anchor="start" />
       </Fade>
       <Fade show={insight}>
-        <rect x={30} y={228} width={420} height={66} rx={12} style={{ fill: "none", stroke: C.gold, strokeWidth: 3 }} />
+        <rect x={30} y={228} width={420} height={66} rx={12} style={{ fill: "none", stroke: C.brand, strokeWidth: 3 }} />
       </Fade>
     </g>
   );
