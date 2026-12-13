@@ -20,10 +20,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "비스듬히 끄는 썰매",
-    md: `눈밭에서 썰매를 줄로 끌어요. 썰매는 땅을 따라 **오른쪽으로만** 움직이는데, 줄은 비스듬히 위로 당기고 있어요. 당기는 힘 가운데 썰매를 앞으로 보내는 데 쓰이는 것은 얼마일까요?
-
-아래에서 파란 화살표는 썰매가 가는 방향, 주황 화살표는 줄이 당기는 힘이에요. 해가 바로 위에서 비춘다고 생각하면 주황 화살표의 **그림자**(초록)가 땅에 생겨요. 주황 끝점을 끌어 줄의 각도를 바꿔 보세요.`,
+    md: "아래에서 파란 화살표는 썰매가 가는 방향, 주황 화살표는 줄이 당기는 힘이에요. 해가 바로 위에서 비춘다고 생각하고, 주황 끝점을 끌어 초록 그림자가 어떻게 바뀌는지 보세요.",
     widget: { widget: "H3VecShadowDot", params: { a: [4, 0], b: [3, 3], lock: ["a"], showComp: false } },
+    comic: [
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin" }],
+        lines: [
+          { who: "doyun", text: "썰매에 짐을 싣고 줄로 끌고 가자!" },
+          { who: "harin", text: "썰매는 땅을 따라 가는데, 줄은 비스듬히 위로 당기네." },
+        ],
+        prop: { item: "box" },
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "당기는 힘은 전부 썰매를 앞으로 보내는 데 쓰여. 세게만 당기면 돼!" },
+          { who: "minseo", text: "줄은 위로도 당기는데, 그\u00a0몫도 앞으로 가는 데 쓰일까?" },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "그럼 앞으로 가는 데 쓰이는 건 얼마만큼이야?" },
+          { who: "pago", text: "비스듬히 당기는 힘 가운데 썰매를 앞으로 보내는 몫은 얼마일까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -38,6 +63,11 @@ const lesson: Lesson = {
           caption: "주황 끝점을 끌어 보세요. 초록 그림자가 길수록 내적은 어떻게 되나요?",
         },
         {
+          type: "anim",
+          anim: "H3SledShadowDot",
+          caption: "썰매를 끄는 줄의 그림자가 어떻게 생기고, 줄의 각에 따라 어떻게 달라지는지 보세요.",
+        },
+        {
           type: "text",
           md: `주황 화살표 $${vb}$를 파란 화살표 $${va}$의 직선 위로 수직으로 비추면 초록 그림자가 생겨요. 그 길이는 직각삼각형에서 **빗변 × cos**이라 $${G("|\\vec{b}|\\cos\\theta")}$예요($\\theta$는 두 화살표가 벌어진 각).
 
@@ -46,6 +76,7 @@ const lesson: Lesson = {
         { type: "math", tex: `\\vec{a}\\cdot\\vec{b} = ${A("|\\vec{a}|")}\\,${G("|\\vec{b}|\\cos\\theta")}` },
         {
           type: "check",
+          key: "shadow.3",
           question: {
             kind: "numeric",
             prompt: "$|\\vec{a}| = 3$, $|\\vec{b}| = 4$이고 두 벡터가 이루는 각이 $60°$일 때 $\\vec{a} \\cdot \\vec{b}$는 얼마일까요?",
@@ -375,6 +406,31 @@ $\\vec{a} = (3, 1)$, $\\vec{b} = (1, 2)$이면 내적은 $3 + 2 = 5$, 길이는 
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "outdoors",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "힘이 다 쓰이는 게 아니었어. 그림자 3칸만큼만 앞으로 가는 데 쓰여!" },
+        { who: "minseo", text: "줄을 눕힐수록 그림자가 길어져서 더 많이 쓰이고." },
+      ],
+    },
+    {
+      scene: "outdoors",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
+      lines: [
+        { who: "harin", text: "그림자 길이에 가는 쪽 화살표의 길이를 곱하면 내적이구나." },
+        { who: "pago", text: "맞아요. 그게 벡터의 내적이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H3SledShadowDot" },
+    tex: "\\begin{gathered} \\vec{a}\\cdot\\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta \\\\ = a_1 b_1 + a_2 b_2 \\end{gathered}",
+    line: "내적은 한 화살표의 길이에 다른 화살표의 그림자 길이를 곱한 수예요.",
+  },
 };
 
 export default lesson;
