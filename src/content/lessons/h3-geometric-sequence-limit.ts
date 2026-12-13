@@ -16,9 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "몸속의 약은 어떻게 될까",
-    md: `약 100 mg을 먹었어요. 한 시간이 지날 때마다 몸속에 남은 약의 **80%만** 남고 나머지는 빠져나간대요. 그러면 몸속의 약은 결국 어떻게 될까요?
-
-아래 막대는 한 시간마다 남은 약의 양이에요. 남는 비율을 바꿔 보세요. 90%, 95%로 높여도 막대는 결국 바닥(0) 쪽으로 내려갈까요?`,
+    comic: [
+      {
+        scene: "home",
+        narration: "감기에 걸린 날",
+        actors: [{ who: "doyun", mood: "worried" }, { who: "minseo", mood: "neutral", pose: "point" }],
+        prop: { item: "box", label: "감기약 100 mg" },
+        lines: [
+          { who: "doyun", text: "약 100 mg을 먹었는데, 한\u00a0시간마다 80%만 남는대." },
+          { who: "minseo", text: "한 시간 뒤엔 80 mg, 그다음엔 64 mg이네." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "빠지는 양이 점점 줄잖아. 어디쯤에서 멈추고 계속 남을걸?" },
+          { who: "harin", text: "남는 비율이 95%면 더 그렇겠다. 정말 그럴까?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "같은 비율로 끝없이 줄면, 몸속의\u00a0약은 결국 어떻게 될까요?" }],
+      },
+    ],
+    md: "아래 막대는 한 시간마다 남은 약의 양이에요. 남는 비율을 90%, 95%로 높여도 막대는 결국 바닥(0) 쪽으로 내려갈까요?",
     widget: { widget: "H3SeqLimitPowerBars", params: { a: 100, r: 0.8, rRange: [0.5, 0.95, 0.05], yMax: 110, signed: false, unit: "mg", nMax: 20, rLabel: "한 시간 뒤 남는 비율", percent: true, hint: "첫 막대 = 처음 먹은 100 mg, 다음 막대 = 한 시간씩 지난 뒤 남은 양" } },
   },
 
@@ -34,6 +57,11 @@ const lesson: Lesson = {
           caption: "보라색 r을 0과 1 사이에서 움직여 보세요. 파란 막대는 어디로 가나요? r이 1에 가까우면 어떻게 달라지나요?",
         },
         {
+          type: "anim",
+          anim: "H3GeoHalvingStairs",
+          caption: "도입의 약이 $80\\%$씩, $95\\%$씩 남을 때 몇 시간마다 절반 아래로 줄어드는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: "넣은 수를 **$r$배로 만들어 내놓는 복사기**가 있다고 해 봐요. 1을 넣고 한 번, 두 번, … 돌린 결과가 파란 막대 $r^1, r^2, r^3, \\ldots$이에요. $r = \\frac{1}{2}$이면 $\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\ldots$로 반씩 줄어요.\n\n$r$이 1에 가까울수록 천천히 줄지만, 1보다 작은 한 **결국 바닥(0)에 한없이 가까워져요.** 매번 조금씩이라도 깎이는 일이 끝없이 쌓이기 때문이에요.",
         },
@@ -44,6 +72,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "shrink.3",
           question: {
             kind: "choice",
             prompt: "$\\lim_{n \\to \\infty} (0.99)^n$은 어떻게 될까요?",
@@ -349,6 +378,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "4시간마다 절반 아래로 줄어드네. 멈추는 데가 없어." },
+        { who: "doyun", text: "95%여도 14시간마다 절반\u00a0아래야. 결국 0에 가까워져." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "1보다 작은 양수를 끝없이 곱하면 0으로 가는구나." },
+        { who: "pago", text: "$r$의 크기가 1보다 작으면 $r^n$은 0으로 수렴해요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3GeoHalvingStairs" },
+    tex: "\\begin{gathered} \\{r^n\\}\\text{이 수렴하는 조건} \\\\ -1 < r \\le 1 \\end{gathered}",
+    line: "$-1 < r < 1$이면 $r^n$은 $0$으로, $r = 1$이면 $1$로 수렴하고, 나머지는 발산해요.",
+  },
 };
 
 export default lesson;

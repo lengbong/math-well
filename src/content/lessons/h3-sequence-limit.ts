@@ -16,9 +16,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "0.999…는 어디로 갈까",
-    md: `$0.9$, $0.99$, $0.999$, $0.9999$, … 9를 하나씩 끝없이 붙여 가는 수들이 있어요. 이 수들은 점점 커지는데, 끝없이 커질까요? 아니면 어딘가에서 멈출까요?
-
-아래 그림은 이 수들을 차례로 점으로 찍은 거예요. 아래쪽 ◆를 오른쪽으로 끌면, 그 자리의 수가 몇인지 보여요.`,
+    comic: [
+      {
+        scene: "classroom",
+        narration: "민서가 적은 수들",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking" }],
+        prop: { item: "paper", label: "$0.9,\\ 0.99,\\ 0.999,\\ \\ldots$" },
+        lines: [
+          { who: "minseo", text: "9를 하나씩 끝없이 붙여 가는 수들이야." },
+          { who: "harin", text: "점점 커지는데, 끝없이 커지는 걸까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "1은 절대 못 넘지. 그러니 $0.999\\cdots$는 1보다 아주 조금 작은 수야!" },
+          { who: "doyun", text: "그 '아주 조금'은 대체 얼마인데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "9를 끝없이 붙이면, 이\u00a0수들은 어디로 다가갈까요?" }],
+      },
+    ],
+    md: "아래 그림은 이 수들을 차례로 점으로 찍은 거예요. 아래쪽 ◆를 오른쪽으로 끌면 그 자리의 수가 보여요.",
     widget: { widget: "H3SeqLimitDots", params: { seq: "nines", nMax: 12, showBand: false, showLimit: false, gateAt: 1 } },
   },
 
@@ -71,11 +94,17 @@ const lesson: Lesson = {
           caption: "주황 띠를 좁혀 보세요. 그다음 문지기 ◆를 옮겨, 그 뒤의 점이 모두 초록(띠 안)이 되는 자리를 찾아보세요.",
         },
         {
+          type: "anim",
+          anim: "H3SeqNinesZoom",
+          caption: "도입의 $0.9$, $0.99$, $0.999$, …를 $1$ 둘레에서 10배씩 확대해 가며 지켜보세요.",
+        },
+        {
           type: "text",
           md: "'한없이 가까워진다'를 그림으로 확인하는 방법이에요. 극한값 0을 가운데로 **주황 띠**를 깔아요. **반폭**은 가운데 점선에서 띠 끝까지의 거리예요. **문지기 ◆**는 '이 항부터 뒤쪽만 볼게요'라는 표시예요.\n\n띠의 반폭이 $0.5$이면 3번째 항부터, $0.1$이면 11번째 항부터 모두 띠 안이에요.\n\n띠를 좁히면 문지기는 뒤로 물러나야 하지만, **어떤 띠를 깔아도 문지기 자리는 늘 있어요.** 이것이 '0에 한없이 가까워진다'의 정확한 뜻이에요.",
         },
         {
           type: "check",
+          key: "band.2",
           question: {
             kind: "puzzle",
             prompt: "띠의 반폭이 $0.03$으로 아주 좁아요. 문지기 ◆를 옮겨, **그 뒤의 점이 모두 띠 안**에 들어오는 **가장 앞자리**를 찾아보세요.",
@@ -432,6 +461,30 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "확대할 때마다 같은 그림이야. 1까지 남은 거리가 한없이 줄어." },
+        { who: "minseo", text: "아무리 좁은 띠에도 결국 다 들어가. 극한값은 1이야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "그럼 $0.999\\cdots$는 1보다 아주 조금 작은 수가 아니야?" },
+        { who: "pago", text: "$0.999\\cdots$는 이 수열의 극한값을 뜻해요. 그래서 꼭 1이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3SeqNinesZoom" },
+    tex: "\\lim_{n \\to \\infty} a_n = \\alpha",
+    line: "$\\alpha$ 둘레에 아무리 좁은 띠를 깔아도 어느 항부터 모두 들어오면, $\\alpha$가 극한값이에요.",
+  },
 };
 
 export default lesson;
