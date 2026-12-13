@@ -3,7 +3,7 @@
  * (foreignObject 없이 그려서 서버 렌더·정지 그림·모든 브라우저에서 같은 모습이 나온다.)
  *
  * 되는 것: 글자(변수는 기울임, 수·연산은 바로), ^ _ ' , \frac \dfrac, \sqrt, \sqrt[n], \overline, \left( \right),
- * 그리스 문자, \sin \cos \tan \log …, \times \div \cdot \pm \le \ge \ne \approx \to \infty \angle \triangle \circ …,
+ * 그리스 문자, \sin \cos \tan \log …, \times \div \cdot \pm \le \ge \ne \approx \to \infty \emptyset \angle \triangle \circ …,
  * 빈칸·도형 \square(□) \bigcirc(○), 비스듬한 화살표 \nearrow \searrow,
  * \text{…}(한글 가능), \textcolor{팔레트 이름}{…}, 띄우기 \, \: \; \! \quad.
  * 모르는 명령은 개발 중에 오류를 낸다(npm run validate·sheet가 잡는다). 한글 옆의 공백은 남긴다.
@@ -128,6 +128,8 @@ const SYMBOLS: Record<string, ReturnType<typeof S>> = {
   parallel: S("∥", "main", "rel"),
   mid: S("|", "main", "rel"),
   infty: S("∞", "main", "ord"),
+  emptyset: S("∅", "main", "ord"),
+  varnothing: S("∅", "main", "ord"),
   angle: S("∠", "main", "ord"),
   triangle: S("△", "main", "ord"),
   square: S("□", "main", "ord"),

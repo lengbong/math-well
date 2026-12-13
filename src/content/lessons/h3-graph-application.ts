@@ -17,9 +17,32 @@ const lesson: Lesson = {
 
   hook: {
     title: "약은 언제 가장 많이 남아 있을까?",
-    md: `약을 먹으면 혈액 속 약의 양은 처음에 빠르게 늘었다가, 가장 많아진 뒤 서서히 줄어요. 이런 변화를 $y = xe^{-x}$ 같은 모양의 식으로 나타내기도 해요($x$는 시간).
-
-점 P를 옮겨 보세요. 약이 **가장 많은** 때는 언제일까요? 그리고 약이 **가장 빠르게 줄어드는** 때는요? 다항함수가 아닌 함수도 미분 두 번이면 이런 질문에 답할 수 있어요.`,
+    comic: [
+      {
+        scene: "home",
+        narration: "감기약을 먹은 뒤",
+        actors: [{ who: "doyun", mood: "worried" }, { who: "harin", mood: "happy", pose: "point" }],
+        prop: { anim: "H3MedicineDropBars", t: 3.3 },
+        lines: [
+          { who: "doyun", text: "약은 언제 몸에 가장 많이 남아 있을까?" },
+          { who: "harin", text: "빠르게 늘었다가 서서히 준대. $y = xe^{-x}$ 같은 모양이래." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "가장 빠르게 줄어드는 건 꼭대기 바로 뒤겠지. 거기서 떨어지니까!" },
+          { who: "minseo", text: "꼭대기에선 접선이 가로선인데? 거의 안 줄 것 같아." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "약이 가장 많은 때와 가장 빠르게 줄어드는 때는 각각 언제일까요?" }],
+      },
+    ],
+    md: "점 P를 옮겨 보세요. 약이 **가장 많은** 때와 **가장 빠르게 줄어드는** 때를 찾을 수 있나요? 다항함수가 아니어도 미분 두 번이면 답할 수 있어요.",
     widget: { widget: "H3DiffMethodConcavity", params: { fn: "xexp", x: 0.25 } },
   },
 
@@ -67,6 +90,11 @@ const lesson: Lesson = {
           caption: "도입의 약 그래프 y = xe^(−x)예요. 표를 보고 조각을 맞춰 보세요. 완성되면 실제 그래프와 비교해 보세요.",
         },
         {
+          type: "anim",
+          anim: "H3MedicineDropBars",
+          caption: "약의 양 그래프에서 가장 많은 곳과 가장 빠르게 줄어드는 곳이 어디인지 지켜보세요.",
+        },
+        {
           type: "text",
           md: "곱의 미분법과 $(e^{-x})' = -e^{-x}$(합성함수의 미분법)로 두 번 미분해요.",
         },
@@ -83,6 +111,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "with-exponential.6",
           question: {
             kind: "choice",
             prompt: "$f(x) = xe^{-x}$의 극댓값은 무엇일까요?",
@@ -363,6 +392,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "꼭대기 바로 뒤가 아니라 $x = 2$에서 가장 빠르게 줄어드네!" },
+        { who: "minseo", text: "줄어든 양이 커지다가 거기서부터 작아졌거든." },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "가장 많은 때는 $f' = 0$인 $x = 1$, 가장 빠르게 줄어드는 때는 변곡점 $x = 2$예요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3MedicineDropBars" },
+    tex: "\\begin{gathered} f'(x) = (1 - x)e^{-x} \\\\ f''(x) = (x - 2)e^{-x} \\end{gathered}",
+    line: "$y = xe^{-x}$는 $f' = 0$인 $x = 1$에서 가장 많고, $f''$의 부호가 바뀌는 $x = 2$에서 가장 빠르게 줄어요.",
+  },
 };
 
 export default lesson;

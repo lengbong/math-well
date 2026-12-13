@@ -26,6 +26,13 @@ describe("layoutTex", () => {
     expect(n.y).toBeLessThan(rule!.k === "rule" ? rule!.y : 0);
     expect(d.y).toBeGreaterThan(rule!.k === "rule" ? rule!.y : 0);
   });
+  it("공집합 기호는 ∅ 한 글자", () => {
+    for (const src of ["\\emptyset", "\\varnothing", "A \\cap B = \\emptyset"]) {
+      const box = layoutTex(src, 24);
+      expect(glyphs(box.items).some((g) => g.ch === "∅")).toBe(true);
+      expect(finite(box.items)).toBe(true);
+    }
+  });
   it("빼기는 진짜 빼기 기호, 한글 옆 공백은 남는다", () => {
     expect(glyphs(layoutTex("-1", 24).items)[0].ch).toBe("−");
     const spaced = measureTex("한 주기 2\\pi", 20).width;
