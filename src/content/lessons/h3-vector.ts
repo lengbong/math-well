@@ -412,10 +412,10 @@ $${va}$와 $${vb}$가 **평행하지 않으면**, $m$과 $n$에 분수 같은 �
       level: 3,
       question: {
         kind: "numeric",
-        prompt: "$|\\vec{a}| = 2$, $|\\vec{b}| = 3$이고, 두 벡터를 같은 점에서 출발시켰을 때 벌어진 각이 $60°$예요. $|\\vec{a} + \\vec{b}|^2$의 값은 얼마일까요?",
+        prompt: "$|\\vec{a}| = 2$, $|\\vec{b}| = 3$이고, 두 벡터를 같은 점에서 출발시켰을 때 벌어진 각이 $60^\\circ$예요. $|\\vec{a} + \\vec{b}|^2$의 값은 얼마일까요?",
         answer: 19,
-        hints: ["$\\vec{a}$ 끝에 $\\vec{b}$를 이어 붙이면 삼각형이 생겨요. 꺾이는 곳의 안쪽 각은 $60°$가 아니라 $180° - 60°$예요.", "코사인법칙: $c^2 = 2^2 + 3^2 - 2 \\cdot 2 \\cdot 3 \\cos 120°$예요."],
-        explain: "이어 붙인 삼각형에서 두 변 2, 3 사이의 각은 $120°$예요. 코사인법칙으로 $|\\vec{a} + \\vec{b}|^2 = 4 + 9 - 12\\cos 120° = 13 + 6 = 19$예요. (평행사변형으로 보면 $\\vec{a} + \\vec{b}$는 $60°$를 사이에 둔 두 변의 긴 대각선이에요.)",
+        hints: ["$\\vec{a}$ 끝에 $\\vec{b}$를 이어 붙이면 삼각형이 생겨요. 꺾이는 곳의 안쪽 각은 $60^\\circ$가 아니라 $180^\\circ - 60^\\circ$예요.", "코사인법칙: $c^2 = 2^2 + 3^2 - 2 \\cdot 2 \\cdot 3 \\cos 120^\\circ$예요."],
+        explain: "이어 붙인 삼각형에서 두 변 2, 3 사이의 각은 $120^\\circ$예요. 코사인법칙으로 $|\\vec{a} + \\vec{b}|^2 = 4 + 9 - 12\\cos 120^\\circ = 13 + 6 = 19$예요. (평행사변형으로 보면 $\\vec{a} + \\vec{b}$는 $60^\\circ$를 사이에 둔 두 변의 긴 대각선이에요.)",
       },
     },
   ],
@@ -441,8 +441,8 @@ $${va}$와 $${vb}$가 **평행하지 않으면**, $m$과 $n$에 분수 같은 �
 
   summary: {
     picture: { anim: "H3BoatRiverArrows" },
-    tex: "\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}",
-    line: "벡터를 더할 때는 화살표의 끝에 다음 화살표를 이어 붙여요. 길이는 그냥 더해지지 않아요.",
+    tex: "\\begin{gathered} \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC} \\\\ \\overrightarrow{OA} - \\overrightarrow{OB} = \\overrightarrow{BA} \\end{gathered}",
+    line: "벡터를 더할 때는 화살표를 이어 붙여요. 방향이 다르면 길이는 그냥 더해지지 않아요.",
   },
 };
 

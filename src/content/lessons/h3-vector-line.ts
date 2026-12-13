@@ -456,7 +456,7 @@ $x$, $y$, $z$마다 $t$를 구해 등호로 이으면 공간의 직선의 방정
   summary: {
     picture: { anim: "H3DroneTrailLine" },
     tex: "\\vec{p} = \\vec{a} + t\\vec{u} \\quad (t\\text{는 실수})",
-    line: "점 A에서 방향벡터로 t걸음 간 자리를 모든 실수 t에 대해 모으면 직선이에요.",
+    line: "점 A에서 방향벡터로 $t$걸음 간 자리를 모든 실수 $t$에 대해 모으면 직선이에요.",
   },
 };
 

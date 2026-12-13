@@ -42,7 +42,7 @@ const lesson: Lesson = {
         scene: "home",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
         lines: [
-          { who: "harin", text: "왜 깃대만으로는 안\u00a0돼? 판\u00a0위의 점이 하나 더 있는데도?" },
+          { who: "harin", text: "깃대를 기울이면 왜 판도 같이 기울어야 해?" },
           { who: "pago", text: "깃대 방향 하나와 판\u00a0위의 한 점만 알려 주면 판\u00a0전체가 정해질까요?" },
         ],
       },

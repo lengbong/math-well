@@ -432,15 +432,15 @@ const lesson: Lesson = {
       actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", pose: "peek" }],
       lines: [
         { who: "doyun", text: "드론 두 대 사이 거리도 상자의 대각선으로 재면 되겠다." },
-        { who: "pago", text: "맞아요. 그게 좌표공간이에요." },
+        { who: "pago", text: "맞아요. 수 세 개로 위치를 정하는 공간, 그게 좌표공간이에요." },
       ],
     },
   ],
 
   summary: {
     picture: { anim: "H3DroneBoxDiagonal" },
-    tex: "\\begin{aligned}\\overline{AB}^2 = {} & (x_2 - x_1)^2 + (y_2 - y_1)^2 \\\\ & + (z_2 - z_1)^2\\end{aligned}",
-    line: "공간의 두 점 사이 거리는 상자의 대각선이에요. 피타고라스 정리를 두 번 써요.",
+    tex: "\\begin{gathered} \\overline{AB}^2 = (x_2 - x_1)^2 \\\\ {} + (y_2 - y_1)^2 + (z_2 - z_1)^2 \\\\[10pt] (x - a)^2 + (y - b)^2 \\\\ {} + (z - c)^2 = r^2 \\end{gathered}",
+    line: "두 점 사이 거리는 상자의 대각선이에요. 중심 $(a, b, c)$에서 거리가 $r$인 점들이 구예요.",
   },
 };
 

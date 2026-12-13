@@ -364,7 +364,7 @@ export default function H3BoatRiverArrows({ t }: AnimProps) {
 
       {/* 5장: 직각과 길이 */}
       <g opacity={right}>
-        <RightAngle at={pA} u={pO} v={pAB} size={14} color={C.inkSoft} />
+        <RightAngle at={pA} u={pO} v={pAB} size={22} color={C.inkSoft} />
       </g>
       <Fade show={lens}>
         <MathLabel

@@ -457,7 +457,7 @@ $\\vec{p} = \\vec{a} + \\frac{m}{m + n}(\\vec{b} - \\vec{a})$를 정리하면 �
       actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
       lines: [
         { who: "junho", text: "길이 하나가 아니라 가로 4칸, 세로 2칸, 곧 $(4, 2)$를 보내면 됐네!" },
-        { who: "doyun", text: "출발점이 달라도 (끝점) − (시작점)을 보내면 같은 화살표야." },
+        { who: "doyun", text: "출발점이 어디든 (끝점)\u00a0−\u00a0(시작점)을 보내면 그 화살표가 그대로 전해져." },
       ],
     },
     {
@@ -465,7 +465,7 @@ $\\vec{p} = \\vec{a} + \\frac{m}{m + n}(\\vec{b} - \\vec{a})$를 정리하면 �
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
       lines: [
         { who: "harin", text: "화살표 하나가 수\u00a0두\u00a0개로 바뀌는구나." },
-        { who: "pago", text: "맞아요. 그게 벡터의 성분이에요." },
+        { who: "pago", text: "맞아요. 그 수 두 개를 벡터의 성분이라고 해요." },
       ],
     },
   ],

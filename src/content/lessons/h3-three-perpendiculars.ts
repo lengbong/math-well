@@ -397,7 +397,7 @@ PO와 OH는 O에서 **만나는 두 직선**이고, 둘 다 주황 삼각형이 
       scene: "street",
       actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "junho", text: "바닥에서 O와 가장 가까운 점이 줄도 가장 짧은 점이었네!" },
+        { who: "junho", text: "연석에서 O와 가장 가까운 점이 줄도 가장 짧은 점이었네!" },
         { who: "doyun", text: "거기서는 줄도 연석이랑 딱 직각이야." },
       ],
     },

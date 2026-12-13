@@ -410,7 +410,7 @@ $\\cos\\theta = \\dfrac{S'}{S}$
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
       lines: [
         { who: "harin", text: "그림자 길이는 막대의 $\\cos\\theta$배, 판이면 넓이도 $\\cos\\theta$배구나." },
-        { who: "pago", text: "맞아요. 그게 정사영이에요." },
+        { who: "pago", text: "맞아요. 수직으로 비춘 그 그림자가 정사영이에요." },
       ],
     },
   ],

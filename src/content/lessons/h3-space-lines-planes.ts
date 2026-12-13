@@ -38,7 +38,7 @@ const lesson: Lesson = {
         scene: "workshop",
         actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
         lines: [
-          { who: "harin", text: "한\u00a0번은 모자라고, 세\u00a0번은 필요 없다는 거야?" },
+          { who: "harin", text: "목수님은 왜 하필 두\u00a0번만 대는 걸까?" },
           { who: "pago", text: "직각자를 몇 번 대야 똑바로 섰다고 할 수 있을까요?" },
         ],
       },
