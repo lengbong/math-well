@@ -19,10 +19,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "일정하게 날아가는 드론",
-    md: `드론 한 대가 점 A에서 출발해 **1초마다 똑같은 화살표만큼** 움직여요. 오른쪽으로 2칸, 위로 1칸씩이에요.
-
-아래에서 '걸음 수 t'를 바꿔 보세요. 2초 뒤, 3.5초 뒤, 그리고 1초 *전*에는 드론이 어디에 있었을까요? 드론이 지나는 자리를 모두 모으면 어떤 모양일까요?`,
+    md: "아래에서 '걸음 수 t'를 바꿔 보세요. 2초 뒤, 3.5초 뒤, 그리고 1초 *전*에 드론이 어디에 있는지 찾아보세요.",
     widget: { widget: "H3VecLineWalker", params: { mode: "direction", A: [-2, -1], u: [2, 1], t: 0, lock: ["A", "u"] } },
+    comic: [
+      {
+        scene: "park",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        lines: [
+          { who: "doyun", text: "내 드론은 A에서 1초마다 오른쪽으로 2칸, 위로 1칸씩 똑같이 날아." },
+          { who: "minseo", text: "1초, 2초 뒤에 어디 있는지 모눈에 적어 볼게." },
+        ],
+        prop: { item: "phone" },
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "1초, 2초, 3초 자리만 찍히니까 점이 띄엄띄엄 놓이겠지. 출발 전은 없고!" },
+          { who: "minseo", text: "그럼 1.5초일 때 드론은 어디에도 없는\u00a0걸까?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        lines: [
+          { who: "harin", text: "왜 1초 전은 없어? 그때도 드론은 날고 있었잖아." },
+          { who: "pago", text: "2초 뒤, 3.5초 뒤, 1초 전까지, 드론이 지나는 자리를 모두 모으면 어떤 모양일까요?" },
+        ],
+      },
+    ],
   },
 
   steps: [
@@ -72,6 +97,11 @@ const lesson: Lesson = {
           caption: "t를 −4부터 4까지 끝에서 끝으로 옮겨 보세요. 반걸음(0.5)일 때 점은 어디에 있나요? 파란 끝점을 끌어 방향도 바꿔 보세요.",
         },
         {
+          type: "anim",
+          anim: "H3DroneTrailLine",
+          caption: "드론의 발자국을 t가 음수일 때, 분수일 때까지 하나씩 모으면 어떤 모양이 되는지 보세요.",
+        },
+        {
           type: "text",
           md: `$t$가 음수면 뒤로 걸어요. $t$가 0.5처럼 분수이면 반걸음이에요. $t$에 **모든 실수**를 넣어 생긴 점을 다 모으면, A를 지나고 $${U("\\vec{u}")}$ 방향으로 뻗은 **직선**이 돼요.
 
@@ -79,6 +109,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "trail.2",
           question: {
             kind: "choice",
             prompt: "점 A$(-2, -1)$을 지나고 방향벡터가 $\\vec{u} = (2, 1)$인 직선 위에 있는 점은 어느 것일까요?",
@@ -402,6 +433,31 @@ $x$, $y$, $z$마다 $t$를 구해 등호로 이으면 공간의 직선의 방정
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "띄엄띄엄이 아니었어! 1.5초에도, 1초 전에도 드론은 같은 직선 위에 있었네." },
+        { who: "minseo", text: "$t$에 모든 실수를 넣으니까 발자국이 빈틈없이 이어졌어." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", pose: "peek" }],
+      lines: [
+        { who: "doyun", text: "그럼 드론이 날아간 길은 $\\vec{p} = \\vec{a} + t\\vec{u}$ 한\u00a0줄로 적으면 되겠다." },
+        { who: "pago", text: "맞아요. 그게 직선의 벡터방정식이에요." },
+      ],
+    },
+  ],
+
+  summary: {
+    picture: { anim: "H3DroneTrailLine" },
+    tex: "\\vec{p} = \\vec{a} + t\\vec{u} \\quad (t\\text{는 실수})",
+    line: "점 A에서 방향벡터로 t걸음 간 자리를 모든 실수 t에 대해 모으면 직선이에요.",
+  },
 };
 
 export default lesson;
