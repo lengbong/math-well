@@ -22,7 +22,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "관람차는 언제 가장 빨리 올라갈까?",
-    md: "관람차에 탄 사람의 높이는 사인함수처럼 오르내려요. 꼭대기와 바닥에서는 잠깐 멈춘 듯하고, 중간 높이를 지날 때는 쑥쑥 올라가요.\n\n높이가 변하는 빠르기는 그래프의 **접선의 기울기**예요. 아래 곡선 $y = \\sin x$ 위의 점 P를 옮겨 보세요. 기울기는 어디서 가장 크고, 어디서 0일까요?",
+    comic: [
+      {
+        scene: "park",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "관람차에 탄 사람의 높이는 사인 그래프처럼 오르내린대." },
+          { who: "harin", text: "그럼 언제 가장 빨리 올라가는 거야?" },
+        ],
+        prop: { anim: "H3TrigWheelRise", t: 0 },
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "높이 올라갈수록 빨라지겠지! 꼭대기\u00a0근처가 제일\u00a0빠를걸." },
+          { who: "minseo", text: "꼭대기에선 오히려 잠깐 멈춘 것 같던데?" },
+        ],
+      },
+      {
+        scene: "park",
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", mood: "happy", pose: "point" }],
+        lines: [{ who: "pago", text: "높이가 변하는 빠르기는 어디서 가장 크고, 어디서\u00a00일까요?" }],
+      },
+    ],
+    md: "높이가 변하는 빠르기는 그래프의 **접선의 기울기**예요. 아래 곡선 $y = \\sin x$ 위의 점 P를 옮기며 주황 접선이 언제 가장 가파른지 보세요.",
     widget: { widget: "H3FuncDerivSlopeTracer", params: { fn: "sin", k: 2, trail: false, toggle: false } },
   },
 
@@ -107,6 +131,11 @@ const lesson: Lesson = {
           caption: "점 P를 0부터 2π까지 한 칸씩 옮겨 분홍 기울기 점을 찍어 보세요. 분홍 점들은 어떤 그래프를 이루나요? 다 찍었으면 스위치를 켜 보세요.",
         },
         {
+          type: "anim",
+          anim: "H3TrigWheelRise",
+          caption: "바퀴 위의 점 P가 아주 조금 움직일 때 높이가 얼마나 오르는지, 확대해서 지켜보세요.",
+        },
+        {
           type: "text",
           md: `$x = 0$에서 기울기는 1이에요. 바로 앞에서 구한 $\\lim_{h \\to 0}\\frac{\\sin h}{h} = 1$이 '원점에서 $y = \\sin x$의 기울기'였던 거예요.\n\n꼭대기 $x = \\frac{\\pi}{2}$에서 기울기 0, $x = \\pi$에서 −1… $\\textcolor{${D}}{\\text{분홍 점}}$들은 $y = \\cos x$의 그래프를 그려요.`,
         },
@@ -131,6 +160,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "sin-slope.4",
           question: {
             kind: "numeric",
             prompt: "곡선 $y = \\sin x$ 위의 점 $\\left(\\frac{\\pi}{3}, \\frac{\\sqrt{3}}{2}\\right)$에서 접선의 기울기는 얼마일까요?",
@@ -210,7 +240,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "도로 재면 호의 길이가 각의 수와 같지 않아요. $x°$는 $\\frac{\\pi x}{180}$라디안이니 $\\frac{\\sin x°}{x} \\to \\frac{\\pi}{180} \\approx 0.0175$가 돼요. 그러면 $(\\sin x)'$에도 $\\frac{\\pi}{180}$이 붙어 버려요. 라디안은 '각 = 호의 길이'라서 비가 깔끔하게 1이 돼요.",
+          md: "도로 재면 호의 길이가 각의 수와 같지 않아요. $x^\\circ$는 $\\frac{\\pi x}{180}$라디안이니 $\\frac{\\sin x^\\circ}{x} \\to \\frac{\\pi}{180} \\approx 0.0175$가 돼요. 그러면 $(\\sin x)'$에도 $\\frac{\\pi}{180}$이 붙어 버려요. 라디안은 '각 = 호의 길이'라서 비가 깔끔하게 1이 돼요.",
         },
       ],
       children: [
@@ -373,6 +403,29 @@ const lesson: Lesson = {
       },
     },
   ],
+  outro: [
+    {
+      scene: "park",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "꼭대기와 바닥에서는 위로 가는 빠르기가 $0$이었어. 거꾸로 생각했네." },
+        { who: "minseo", text: "가운데 높이를 올라갈 때 가장 빨라. 기울기가 $\\cos 0 = 1$이야." },
+      ],
+    },
+    {
+      scene: "park",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "그래서 기울기를 찍으면 $\\cos x$의 그래프가 되는구나." },
+        { who: "pago", text: "$(\\sin x)' = \\cos x$, 맞아요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H3TrigWheelRise" },
+    tex: "\\begin{gathered} (\\sin x)' = \\cos x \\\\ (\\cos x)' = -\\sin x \\end{gathered}",
+    line: "높이 $\\sin x$의 기울기는 $\\cos x$예요. 가운데 높이를 올라갈 때 가장 크고, 꼭대기·바닥에서 $0$이에요.",
+  },
 };
 
 export default lesson;

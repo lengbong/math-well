@@ -14,11 +14,34 @@ const lesson: Lesson = {
 
   hook: {
     title: "물고기가 살기 좋은 물",
-    md: `열대어가 건강하게 사는 수온은 **22 °C 이상**이면서 **28 °C 이하**래요. 수온을 $x$ °C라 하면 두 조건은 $x \\geq 22$와 $x \\leq 28$이에요.
-
-한 조건만 맞으면 안 되고 **두 조건을 동시에** 만족해야 해요. 아래에서 점 P(지금 수온)를 끌어 ①, ② 두 불이 **모두 켜지는 곳**을 찾아보세요.
-
-그 범위를 식 하나로 어떻게 쓸 수 있을까요?`,
+    comic: [
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "thermometer", label: "$20\\,^\\circ\\text{C}$" },
+        lines: [
+          { who: "doyun", text: "열대어는 물이 $22\\,^\\circ\\text{C}$ 이상, $28\\,^\\circ\\text{C}$ 이하여야 건강하대." },
+          { who: "minseo", text: "지금은 $20\\,^\\circ\\text{C}$이니까 히터를 켜야겠다." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried", pose: "think" }],
+        lines: [
+          { who: "junho", text: "히터를 세게 틀자! $30\\,^\\circ\\text{C}$도 22 이상이니까 괜찮아." },
+          { who: "minseo", text: "그럼 28 이하는 어기잖아. 둘 다 맞아야 해." },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "22 이상이면서 28 이하… 말로 하니 길다." },
+          { who: "pago", text: "두 조건을 한꺼번에 지키는 온도를 식 하나로 쓸 수 있을까요?" },
+        ],
+      },
+    ],
+    md: "수온을 $x\\,^\\circ\\text{C}$라 하면 두 조건은 $x \\geq 22$와 $x \\leq 28$이에요. 점 P(지금 수온)를 끌어 ①, ② 두 불이 **모두 켜지는 곳**을 찾아보세요.",
     widget: {
       widget: "IneqSystemOverlapLine",
       params: { ineqs: [{ op: ">=", v: 22 }, { op: "<=", v: 28 }], min: 18, max: 32, p: 20, overlap: false },
@@ -174,6 +197,11 @@ const lesson: Lesson = {
           },
           caption: "P를 움직여 두 불이 모두 켜지는 범위를 읽어 보세요.",
         },
+        {
+          type: "anim",
+          anim: "H1MiddleBetweenLines",
+          caption: "세 식을 직선으로 그렸어요. 굵은 선은 어디에서 파랑과 분홍 사이에 끼나요?",
+        },
         { type: "math", tex: "x - 1 < 2x + 1 \\;\\Rightarrow\\; x > -2" },
         { type: "math", tex: "2x + 1 \\le x + 4 \\;\\Rightarrow\\; x \\le 3" },
         {
@@ -182,6 +210,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "abc-form.5",
           question: {
             kind: "numeric",
             prompt: "$-1 \\leq 2x + 3 < 9$의 해에 속하는 정수 중 **가장 큰 수**는?",
@@ -281,7 +310,7 @@ const lesson: Lesson = {
       answer: [
         {
           type: "text",
-          md: "연립부등식은 '①**이고** ②'라는 뜻이에요. 두 불이 **동시에** 켜져야 해요. 한쪽 띠에만 있는 수는 다른 조건을 어겨요. 예를 들어 열대어 수온이 30 °C면 '22 °C 이상'은 맞지만 '28 °C 이하'가 틀려서 물고기에게 좋지 않아요.",
+          md: "연립부등식은 '①**이고** ②'라는 뜻이에요. 두 불이 **동시에** 켜져야 해요. 한쪽 띠에만 있는 수는 다른 조건을 어겨요. 예를 들어 열대어 수온이 $30\\,^\\circ\\text{C}$면 '$22\\,^\\circ\\text{C}$ 이상'은 맞지만 '$28\\,^\\circ\\text{C}$ 이하'가 틀려서 물고기에게 좋지 않아요.",
         },
       ],
       children: [
@@ -481,6 +510,28 @@ const lesson: Lesson = {
       },
     },
   ],
+  outro: [
+    {
+      scene: "home",
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      lines: [
+        { who: "minseo", text: "두 띠가 겹치는 곳만 남기면 $22 \\leq x \\leq 28$이야." },
+        { who: "junho", text: "아, 30은 한쪽 띠에만 있었구나!" },
+      ],
+    },
+    {
+      scene: "home",
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "히터는 22와 28 사이로 맞춰 둘게." },
+        { who: "pago", text: "맞아요. '이고'로 묶인 조건은 겹치는 곳이 답이에요." },
+      ],
+    },
+  ],
+  summary: {
+    picture: { anim: "H1MiddleBetweenLines", t: 15.4 },
+    line: "연립부등식의 해는 각 부등식의 해가 모두 겹치는 범위예요. 절댓값 부등식은 거리로 읽어요.",
+  },
 };
 
 export default lesson;

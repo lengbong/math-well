@@ -14,11 +14,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "접고 또 접으면",
-    md: `종이를 반으로 한 번 접으면 2겹, 또 접으면 4겹, 또 접으면 8겹이 돼요. 세 번 접으면 $2^{3}$겹이에요.
-
-이미 세 번 접은 종이를 **두 번 더** 접으면 몇 겹일까요? $2^{3}$에 $2^{2}$을 곱한 셈인데, 답을 2의 거듭제곱으로 쓰면 지수는 얼마가 될까요? 6일까요, 5일까요?
-
-아래 판에서 2를 낱개로 풀어 놓고 세어 보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
+        prop: { item: "paper", label: "$2^{3} = 8$겹" },
+        lines: [
+          { who: "doyun", text: "반으로 접을 때마다 2배! 세\u00a0번 접으니 8겹, $2^{3}$겹이야." },
+          { who: "harin", text: "거기서 두 번 더 접으면 몇 겹이야?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$2^{3} \\times 2^{2} = 2^{6}$ ?" },
+        lines: [
+          { who: "junho", text: "$2^{3}$에 $2^{2}$을 곱하니까, 지수끼리 곱해서 $2^{6}$겹!" },
+          { who: "minseo", text: "접은 건 3번에 2번을 더\u00a0접은 건데…" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "그럼 지수는 6일까, 5일까?" },
+          { who: "pago", text: "곱한 2를 하나씩 풀어 놓고 세어 보면 어떨까요?" },
+        ],
+      },
+    ],
+    md: "아래 판에서 $2^{3} \\times 2^{2}$의 2를 낱개로 풀어 놓고 세어 보세요.",
     widget: { widget: "ExponentTokenBoard", params: { mode: "mul", base: "2", m: 3, n: 2 } },
   },
 
@@ -37,9 +61,15 @@ const lesson: Lesson = {
           params: { mode: "mul", m: 3, n: 2 },
           caption: "두 묶음의 낱개 수와 결과의 지수 사이에 어떤 관계가 있나요?",
         },
+        {
+          type: "anim",
+          anim: "M2FoldDoubling",
+          caption: "종이를 접을 때마다 곱하는 2가 어떻게 쌓이는지 지켜보세요.",
+        },
         { type: "math", tex: "a^{m} \\times a^{n} = a^{m+n} \\qquad (m,\\ n\\text{은 자연수})" },
         {
           type: "check",
+          key: "mul.3",
           question: {
             kind: "numeric",
             prompt: "$x^{4} \\times x^{5} = x^{\\square}$에서 $\\square$에 알맞은 수는 무엇일까요?",
@@ -413,6 +443,28 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$2 \\times 2 \\times 2 \\times 2 \\times 2$" },
+      lines: [
+        { who: "junho", text: "2를 세어 보니 6개가 아니라 5개네. 32겹!" },
+        { who: "minseo", text: "3번 접고 2번 더 접었으니까 지수도 $3 + 2 = 5$야." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "밑이 같은 거듭제곱을 곱하면, 곱한 개수가 이어\u00a0붙어서 지수가 더해져요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2FoldDoubling" },
+    tex: "\\begin{aligned} a^{m} \\times a^{n} &= a^{m+n} \\\\ (a^{m})^{n} &= a^{mn} \\\\ a^{m} \\div a^{n} &= a^{m-n} \\;\\, {\\small (a \\neq 0,\\ m > n)} \\\\ (ab)^{n} &= a^{n}b^{n} \\end{aligned}",
+    line: "밑이 같으면 곱셈은 지수를 더하고, 거듭제곱의 거듭제곱은 지수를 곱해요.",
+  },
 };
 
 export default lesson;

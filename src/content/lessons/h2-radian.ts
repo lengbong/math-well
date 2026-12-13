@@ -24,9 +24,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "자전거 바퀴에 끈 감기",
-    md: `자전거 바퀴의 **반지름과 똑같은 길이**로 끈을 하나 잘랐어요. 이 끈을 바퀴 테두리에 딱 붙여 감으면, 바퀴 중심에서 본 각은 몇 도쯤 될까요?
-
-아래 그림에서 초록 끈을 감아 보세요. 바퀴(원)를 크게 하거나 작게 해도 끈 하나가 만드는 각이 그대로인지도 지켜보세요.`,
+    comic: [
+      {
+        scene: "street",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "bicycle" },
+        lines: [
+          { who: "doyun", text: "바퀴 반지름만큼 끈을 잘라서 테두리에 감아 볼게." },
+          { who: "minseo", text: "바퀴 중심에서 보면 몇 도쯤 될까?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "큰 바퀴는 끈이 기니까 각도 더 커지겠지!" },
+          { who: "harin", text: "큰 바퀴는 테두리도 더 길잖아?" },
+        ],
+      },
+      {
+        scene: "street",
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [{ who: "pago", text: "끈 하나가 만드는 각, 바퀴\u00a0크기에 따라 달라질까요?" }],
+      },
+    ],
+    md: "아래 그림에서 초록 끈을 감아 보세요. 바퀴(원)를 크게 하거나 작게 해도 끈 하나가 만드는 각이 그대로인지 지켜보세요.",
     widget: { widget: "H2TrigRadianWrap", params: { mode: "wrap", r: 2, t: 0 } },
   },
 
@@ -84,6 +106,11 @@ const lesson: Lesson = {
             hints: ["초록 호의 끝이 왼쪽 '반 바퀴' 자리에 닿을 때까지 감아요.", "끈 3개로는 조금 모자라요. 값 표시줄의 각이 180°에 가장 가까워지는 곳을 찾아요."],
             explain: "끈 약 $3.14$개, 곧 $\\pi$개가 필요해요. 반원의 둘레는 $\\pi r$이라서, 반지름 $r$짜리 끈이 꼭 $\\pi$개 들어가요.",
           },
+        },
+        {
+          type: "anim",
+          anim: "H2RadianStringRays",
+          caption: "크기가 다른 세 원에 끈을 감을 때, 끈의 끝이 어디에 놓이는지 지켜보세요.",
         },
         {
           type: "text",
@@ -429,6 +456,27 @@ const lesson: Lesson = {
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "street",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "junho", text: "큰 바퀴든 작은 바퀴든 끈 하나는 약 $57.3^\\circ$네!" },
+        { who: "doyun", text: "반 바퀴에는 끈이 $\\pi$개, 약 $3.14$개 들어가." },
+      ],
+    },
+    {
+      scene: "street",
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "끈 1개가 만드는 각이 1 라디안, 반 바퀴는 $\\pi$ 라디안이에요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "H2RadianStringRays" },
+    tex: "180^\\circ = \\pi \\text{ (라디안)}",
+    line: "원의 크기와 상관없이 반지름만큼의 끈 1개를 감은 각이 1 라디안, 반 바퀴는 끈 $\\pi$개예요.",
+  },
 };
 
 export default lesson;

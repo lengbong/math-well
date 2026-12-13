@@ -17,11 +17,35 @@ const lesson: Lesson = {
 
   hook: {
     title: "끝나지 않는 나눗셈",
-    md: `계산기에 $1 \\div 4$를 누르면 0.25가 나와요. 깔끔하게 끝나죠. 그런데 $1 \\div 7$을 누르면 화면이 0.142857142857…로 가득 차요.
-
-화면이 더 넓다면 그 뒤에는 어떤 숫자가 나올까요? 언젠가 끝나기는 할까요?
-
-아래 기계로 $1 \\div 7$을 한 자리씩 직접 나눠 보세요. 몫의 숫자보다 **나머지**를 눈여겨보세요.`,
+    comic: [
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
+        prop: { item: "calculator", label: "$1 \\div 4 = 0.25$" },
+        lines: [
+          { who: "doyun", text: "0.25에서 딱 끝나네." },
+          { who: "harin", text: "그럼 1을 7로 나누면?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "calculator", label: "$0.142857142857$" },
+        lines: [
+          { who: "junho", text: "화면이 꽉 찼네! 화면이 더 넓으면 언젠가 끝나겠지." },
+          { who: "minseo", text: "그런데 142857이 두 번 나왔어." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "harin", text: "화면이 끝없이 넓다면, 언젠가 끝나기는 할까?" },
+          { who: "pago", text: "나눌 때마다 남는 **나머지**를 지켜볼까요?" },
+        ],
+      },
+    ],
+    md: "아래 기계로 $1 \\div 7$을 한 자리씩 직접 나눠 보세요. 몫의 숫자보다 **나머지**를 눈여겨보세요.",
     widget: { widget: "RepeatingDecimalDivider", params: { num: 1, den: 7 } },
   },
 
@@ -119,6 +143,11 @@ const lesson: Lesson = {
           caption: "나머지가 처음으로 다시 나오는 것은 몇 번째 자리에서인가요? 분모를 바꿔도 해 보세요.",
         },
         {
+          type: "anim",
+          anim: "M2RemainderRing",
+          caption: "나머지 칸이 다 찬 뒤에 무슨 일이 생기는지 지켜보세요.",
+        },
+        {
           type: "text",
           md: `7로 나눈 나머지는 0, 1, 2, 3, 4, 5, 6의 **7가지뿐**이에요. 나누어떨어지지 않는다면 0을 뺀 6가지만 나올 수 있어요. 그러니 늦어도 7번째 나머지에서는 **앞에서 나온 나머지가 또 나올 수밖에** 없어요.
 
@@ -126,6 +155,7 @@ const lesson: Lesson = {
         },
         {
           type: "check",
+          key: "why-repeat.3",
           question: {
             kind: "numeric",
             prompt: "어떤 자연수를 13으로 나누는 나눗셈이 나누어떨어지지 않아요. 이 나눗셈을 계속할 때 나올 수 있는 **서로 다른 나머지**는 최대 몇 가지일까요?",
@@ -476,6 +506,28 @@ $2 \\div 7$은 이 고리의 2에서, $3 \\div 7$은 3에서 출발하는 것뿐
       },
     },
   ],
+
+  outro: [
+    {
+      scene: "classroom",
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$\\frac{1}{7} = 0.\\dot{1}4285\\dot{7}$" },
+      lines: [
+        { who: "junho", text: "나머지가 1로 돌아와서 142857이 또 나오는구나!" },
+        { who: "minseo", text: "나머지 칸이 6개뿐이라 언젠가 다시 나올 수밖에 없어." },
+      ],
+    },
+    {
+      scene: "classroom",
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [{ who: "pago", text: "분수는 나누어떨어지거나, 같은\u00a0토막이 끝없이 되풀이돼요." }],
+    },
+  ],
+  summary: {
+    picture: { anim: "M2RemainderRing" },
+    tex: "\\frac{1}{7} = 0.\\dot{1}4285\\dot{7}",
+    line: "나머지가 $0$이 되면 유한소수, 같은 나머지가 돌아오면 순환소수예요.",
+  },
 };
 
 export default lesson;
