@@ -411,6 +411,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$\\overline{AB} = \\overline{AC}$인 이등변삼각형 ABC의 변 AC 위에 점 D가 있고, $\\overline{AD} = \\overline{BD} = \\overline{BC}$예요. $\\angle A$는 몇 도일까요?",
+        figure: {
+          anim: "M2FigThreeEqualSegments",
+          alt: "꼭짓점 A가 위에, 밑변 BC가 아래에 있는 뾰족한 이등변삼각형 ABC예요. 변 AC 위에 점 D가 있고 선분 BD가 그어져 있어요. 선분 AD, BD, BC에 길이가 같다는 표시가 있고, 각 A에 물음표가 표시돼 있어요.",
+        },
         answer: 36,
         unit: "°",
         hints: [

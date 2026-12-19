@@ -436,6 +436,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "선분 AB는 원 O의 지름이고, 점 C는 지름 AB의 위쪽 반원 위에, 점 D는 아래쪽 반원 위에 있어요. $\\angle CAB = 25^\\circ$일 때 $\\angle ADC$는 몇 도일까요?",
+        figure: {
+          anim: "M3FigInscribedDiameter",
+          alt: "원 O에 지름 AB가 가로로 놓여 있어요. 점 C는 위쪽 반원의 오른쪽에, 점 D는 아래쪽 반원의 오른쪽에 있고, 선분 AC, AD, CD가 그어져 있어요. 각 CAB에 25도, 각 ADC에 물음표가 표시돼 있어요.",
+        },
         answer: 65,
         unit: "°",
         hints: [

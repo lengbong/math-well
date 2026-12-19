@@ -55,10 +55,60 @@ export interface Recommendation {
   reason: string;
 }
 
+/** 추천에 쓰는 공통 판단: 익힌 것으로 보는지, 얕은 것 먼저 세우기 */
+function frame(all: Concept[], concepts: Record<string, ConceptProgress>, grade?: GradeId) {
+  const known = new Set(all.map((c) => c.id));
+  const unlocks = new Map<string, number>();
+  for (const c of all) for (const p of c.prereqs) unlocks.set(p, (unlocks.get(p) ?? 0) + 1);
+  const gradeOfId = new Map(all.map((c) => [c.id, c.grade]));
+  const floor = grade ? gradeIndex(grade) : 0;
+  const below = (id: string) => gradeIndex(gradeOfId.get(id) ?? "e6") < floor;
+  /** 익혔거나, 아이 학년보다 아래라 아는 것으로 보는(손대지 않은) 개념 */
+  const mastered = (id: string) => !!concepts[id]?.mastered || (below(id) && !concepts[id]);
+  const missing = (c: Concept) => c.prereqs.filter((p) => known.has(p) && !mastered(p)).length;
+  /** 얕은 학년 → 이 개념이 열어 주는 다음 개념이 많은 순 */
+  const byDepth = (a: Concept, b: Concept) =>
+    gradeIndex(a.grade) - gradeIndex(b.grade) || (unlocks.get(b.id) ?? 0) - (unlocks.get(a.id) ?? 0);
+  return { mastered, missing, byDepth };
+}
+
+/** 가장 최근에 들른 "익힌" 개념 — 방금 익힌 개념으로 본다 */
+export function latestMastered(concepts: Record<string, ConceptProgress>): string | null {
+  let best: string | null = null;
+  let at = "";
+  for (const [id, p] of Object.entries(concepts)) {
+    if (p.mastered && p.lastVisited > at) {
+      at = p.lastVisited;
+      best = id;
+    }
+  }
+  return best;
+}
+
+/**
+ * 개념 from을 익힌 다음에 이어 갈 개념들: from을 뿌리로 둔, 레슨이 준비된, 아직 안 익힌 개념.
+ * 나머지 뿌리도 다 익힌 것을 먼저, 그다음 얕은 순. 레슨의 익힘 알림·익힘 구역과 홈의 추천이 같은 것을 고르게 한다.
+ */
+export function followUps(
+  all: Concept[],
+  concepts: Record<string, ConceptProgress>,
+  ready: ReadonlySet<string>,
+  from: string,
+  opts: { grade?: GradeId } = {},
+): Concept[] {
+  const f = frame(all, concepts, opts.grade);
+  const done = (id: string) => id === from || f.mastered(id);
+  const left = (c: Concept) => c.prereqs.filter((p) => !done(p)).length;
+  return all
+    .filter((c) => c.prereqs.includes(from) && ready.has(c.id) && !concepts[c.id]?.mastered)
+    .sort((a, b) => Math.min(1, left(a)) - Math.min(1, left(b)) || f.byDepth(a, b) || left(a) - left(b));
+}
+
 /**
  * 오늘의 추천.
  * 1순위: 레슨이 준비됐고, 아직 안 익혔고, 선수 개념을 모두 익힌 개념(뿌리가 없는 개념 포함).
- *        얕은 학년 → 이 개념이 열어 주는 다음 개념이 많은 순.
+ *        배우다 멈춘 것 → 방금 익힌 개념에서 이어지는 것 → 얕은 학년 → 이 개념이 열어 주는 다음 개념이 많은 순.
+ *        (방금 "약수와 배수"를 익혔는데 상관없는 "평면도형의 넓이"를 권하지 않게, 이어지는 것을 앞에 둔다.)
  * 2순위(1순위가 모자랄 때): 준비됐지만 선수 개념이 조금 남은 개념(남은 수가 적은 순).
  * 지금 "이어서 하기"에 나온 개념은 뺀다.
  */
@@ -70,22 +120,16 @@ export function recommend(
 ): Recommendation[] {
   const limit = opts.limit ?? 3;
   const exclude = new Set(opts.exclude ?? []);
-  const known = new Set(all.map((c) => c.id));
-  const unlocks = new Map<string, number>();
-  for (const c of all) for (const p of c.prereqs) unlocks.set(p, (unlocks.get(p) ?? 0) + 1);
-  const gradeOfId = new Map(all.map((c) => [c.id, c.grade]));
-  const floor = opts.grade ? gradeIndex(opts.grade) : 0;
-  const below = (id: string) => gradeIndex(gradeOfId.get(id) ?? "e6") < floor;
-  const mastered = (id: string) => !!concepts[id]?.mastered || (below(id) && !concepts[id]);
+  const { mastered, missing, byDepth } = frame(all, concepts, opts.grade);
+  const latest = latestMastered(concepts);
+  const latestTitle = latest ? all.find((c) => c.id === latest)?.title : undefined;
+  const follows = (c: Concept) => !!latest && c.prereqs.includes(latest);
 
   const open: { c: Concept; missing: number }[] = [];
   for (const c of all) {
     if (!ready.has(c.id) || mastered(c.id) || exclude.has(c.id)) continue;
-    const missing = c.prereqs.filter((p) => known.has(p) && !mastered(p)).length;
-    open.push({ c, missing });
+    open.push({ c, missing: missing(c) });
   }
-  const byDepth = (a: Concept, b: Concept) =>
-    gradeIndex(a.grade) - gradeIndex(b.grade) || (unlocks.get(b.id) ?? 0) - (unlocks.get(a.id) ?? 0);
 
   const first = open
     .filter((x) => x.missing === 0)
@@ -93,15 +137,17 @@ export function recommend(
       // 이미 손댄 개념을 조금 먼저
       const ta = concepts[a.c.id] ? 0 : 1;
       const tb = concepts[b.c.id] ? 0 : 1;
-      return ta - tb || byDepth(a.c, b.c);
+      return ta - tb || Number(follows(b.c)) - Number(follows(a.c)) || byDepth(a.c, b.c);
     })
     .map(({ c }): Recommendation => ({
       concept: c,
       reason: concepts[c.id]
         ? "배우다 멈춘 개념이에요"
-        : c.prereqs.length
-          ? "뿌리 개념을 모두 익혔어요"
-          : "바로 시작할 수 있어요",
+        : follows(c) && latestTitle
+          ? `익힌 ‘${latestTitle}’에서 이어져요`
+          : c.prereqs.length
+            ? "뿌리 개념을 모두 익혔어요"
+            : "바로 시작할 수 있어요",
     }));
   if (first.length >= limit) return first.slice(0, limit);
 

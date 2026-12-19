@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Concept, GradeId, StrandId } from "@/content/types";
 import type { ConceptProgress } from "@/lib/progress/store";
-import { continueTarget, nodeStateOf, recommend, startingConcept } from "./recommend";
+import { continueTarget, followUps, latestMastered, nodeStateOf, recommend, startingConcept } from "./recommend";
 
 /* 작은 가짜 그래프로 검증한다(실제 콘텐츠는 계속 바뀌므로 쓰지 않는다). */
 
@@ -124,17 +124,41 @@ describe("recommend: 오늘의 추천", () => {
     expect(recs.map((r) => r.reason)).toEqual(["바로 시작할 수 있어요", "바로 시작할 수 있어요"]);
   });
 
-  it("선수 개념을 모두 익힌 개념이 열린다", () => {
+  it("방금 익힌 개념에서 이어지는 개념을 맨 앞에 권한다", () => {
     const recs = recommend(all, { "e6-root": mastered() }, allReady, { limit: 2 });
-    expect(ids(recs)).toEqual(["e6-solo", "e6-mid"]);
-    expect(recs[1].reason).toBe("뿌리 개념을 모두 익혔어요");
+    expect(ids(recs)).toEqual(["e6-mid", "e6-solo"]); // 이어지는 mid가 뿌리 없는 solo보다 먼저
+    expect(recs[0].reason).toBe("익힌 ‘e6-root’에서 이어져요");
+    expect(recs[1].reason).toBe("바로 시작할 수 있어요");
+  });
+
+  it("여러 개를 익혔으면 가장 최근에 들른 익힌 개념에서 이어지는 것이 먼저다", () => {
+    const g = [concept("e6-a"), concept("e6-b"), concept("e6-a2", ["e6-a"]), concept("e6-b2", ["e6-b"])];
+    const ready = new Set(g.map((c) => c.id));
+    const older = mastered({ lastVisited: "2026-02-01T00:00:00.000Z" });
+    const newer = mastered({ lastVisited: "2026-03-01T00:00:00.000Z" });
+    expect(ids(recommend(g, { "e6-a": older, "e6-b": newer }, ready))).toEqual(["e6-b2", "e6-a2"]);
+    expect(ids(recommend(g, { "e6-a": newer, "e6-b": older }, ready))).toEqual(["e6-a2", "e6-b2"]);
+    // 익힌 것이 아닌 '배우는 중' 기록은 방금 익힌 개념으로 치지 않는다
+    expect(latestMastered({ "e6-a": older, "e6-b": progress({ lastVisited: "2026-04-01T00:00:00.000Z" }) })).toBe("e6-a");
+  });
+
+  it("이어지는 개념이라도 다른 뿌리가 남아 있으면 바로 할 수 있는 것 뒤에 온다", () => {
+    const recs = recommend(all, { "e6-root": mastered() }, allReady, { limit: 4 });
+    expect(ids(recs)).toEqual(["e6-mid", "e6-solo", "m1-top", "m1-two"]); // two는 root에서 이어지지만 solo가 남았다
+    expect(recs[3].reason).toBe("뿌리 개념 1개를 먼저 보면 좋아요");
+  });
+
+  it("선수 개념을 모두 익힌 개념이 열린다", () => {
+    const recs = recommend(all, { "e6-root": mastered(), "e6-mid": mastered({ lastVisited: "2026-01-02T00:00:00.000Z" }) }, allReady, { limit: 3 });
+    expect(ids(recs)).toEqual(["m1-top", "e6-solo", "m1-two"]);
+    expect(recs[0].reason).toBe("익힌 ‘e6-mid’에서 이어져요");
   });
 
   it("익힌 개념은 다시 권하지 않는다", () => {
-    const done = { "e6-root": mastered(), "e6-solo": mastered(), "e6-mid": mastered() };
+    const done = { "e6-root": mastered(), "e6-solo": mastered({ lastVisited: "2026-01-03T00:00:00.000Z" }), "e6-mid": mastered() };
     const recs = recommend(all, done, allReady, { limit: 10 });
-    expect(ids(recs).sort()).toEqual(["m1-top", "m1-two"]);
-    expect(recs.every((r) => r.reason === "뿌리 개념을 모두 익혔어요")).toBe(true);
+    expect(ids(recs)).toEqual(["m1-two", "m1-top"]); // 가장 최근에 익힌 solo에서 이어지는 two가 먼저
+    expect(recs.map((r) => r.reason)).toEqual(["익힌 ‘e6-solo’에서 이어져요", "뿌리 개념을 모두 익혔어요"]);
   });
 
   it("전부 익혔으면 권할 것이 없다", () => {
@@ -240,6 +264,31 @@ describe("recommend: 오늘의 추천", () => {
       const recs = recommend(g, { "m1-a": mastered() }, new Set(g.map((c) => c.id)), { limit: 10, grade: "m1" });
       expect(ids(recs)).toEqual(["m2-b", "h1-c"]);
     });
+  });
+});
+
+describe("followUps: 익힌 다음에 이어 갈 개념", () => {
+  /*
+   *  e6-root ──▶ e6-mid
+   *     │ ╲
+   *     │  ▶ m1-two (e6-solo도 필요)
+   *     ▶ m1-far
+   */
+  const all = [concept("e6-root"), concept("e6-solo"), concept("m1-far", ["e6-root"]), concept("e6-mid", ["e6-root"]), concept("m1-two", ["e6-root", "e6-solo"])];
+  const ready = new Set(all.map((c) => c.id));
+
+  it("그 개념을 뿌리로 둔 것만, 다른 뿌리가 안 남은 것 → 얕은 학년 순으로", () => {
+    expect(followUps(all, { "e6-root": mastered() }, ready, "e6-root").map((c) => c.id)).toEqual(["e6-mid", "m1-far", "m1-two"]);
+  });
+  it("아직 '익힘' 표시가 저장되기 전이어도(방금 익히는 순간) 그 개념은 익힌 것으로 친다", () => {
+    expect(followUps(all, {}, ready, "e6-root").map((c) => c.id)).toEqual(["e6-mid", "m1-far", "m1-two"]);
+  });
+  it("이미 익힌 것과 레슨이 없는 것은 뺀다", () => {
+    const some = new Set(["e6-root", "e6-mid", "m1-two"]);
+    expect(followUps(all, { "e6-root": mastered(), "e6-mid": mastered() }, some, "e6-root").map((c) => c.id)).toEqual(["m1-two"]);
+  });
+  it("이어질 개념이 없으면 빈 목록", () => {
+    expect(followUps(all, {}, ready, "e6-mid")).toEqual([]);
   });
 });
 

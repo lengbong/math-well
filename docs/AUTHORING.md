@@ -22,6 +22,25 @@
 - **그림 장치 넷**도 꼭 넣는다: 도입 만화(`hook.comic`), 단계 본문의 움직이는 그림(`anim` 블록, `src/anims/<이름>.tsx`), 마무리 컷(`outro`), 한 장 정리(`summary`). 규칙과 본보기는 `docs/VISUALS.md` — 없으면 `npm run validate`가 잡는다(초안 중에만 `-- --loose`).
 - (선택) **선생님 대본** `src/content/teacher/<conceptId>.ts` — 3D 선생님이 이 레슨을 말로 진행할 때 하는 말. 있으면 레슨에 [선생님과 함께] 단추가 생긴다. 쓰는 법은 `docs/TEACHER.md`(본보기 `src/content/teacher/e6-ratio.ts`). **대본이 있는 레슨의 블록을 넣거나 빼면 대본의 블록 번호도 맞춘다** — `npm run validate`가 잡는다.
 
+### 문제 그림 (`figure`)
+고르기(choice)·수 입력(numeric) 문제는 `prompt` 다음에 그림을 둘 수 있다. 도형 문제를 글로만 읽게 하지 않으려는 것이다. 퍼즐은 위젯이 그림이라 쓰지 않는다.
+
+```ts
+question: {
+  kind: "numeric",
+  prompt: "선분 AB는 원 O의 지름이고 … $\\angle ADC$는 몇 도일까요?",
+  figure: { anim: "M3FigInscribedDiameter", alt: "원 O에 지름 AB가 있고 … 각 ADC에 물음표가 표시돼 있어요." },
+  answer: 65,
+}
+```
+
+- 그림은 `src/anims/`의 모듈이다(`AnimStill`이 그린다). 이미 있는 움직이는 그림의 한 장면을 쓰려면 `t`(초)와 `params`를 주고, 없으면 **문제 그림 전용 정지 그림**을 새로 만든다: `src/anims/<학년>Fig<무엇>.tsx`, `meta`는 `duration: 0, chapters: [], size: [360, 높이]`(본문 `anim` 블록에는 못 쓴다). 본보기: `M3FigInscribedDiameter` · `H3FigPerpToPlane` · `M2FigTwoPerpendiculars`.
+- **좌표는 문제 조건에서 계산한다**(각·길이·위치가 조건과 꼭 맞게). 눈대중으로 놓지 않는다.
+- 주어진 것(각·길이·같은 길이 표시)은 `C.geometry`, 묻는 것은 `C.brand`와 "?"로 표시하고 **값은 적지 않는다.** 풀이에서 긋는 보조선도 그리지 않는다.
+- 글자는 논리 크기 18 이상, 수식은 `MathLabel`. 390폭에서 그림은 약 304px로 줄어든다.
+- `alt`는 필수다. 그림을 못 보는 학생에게 읽어 줄 보통 글(해요체, `$`·`\명령` 없이 "각 CAB에 25도"처럼)로 어디에 무엇이 있는지와 표시된 값을 말한다. 문제 글에 없는 값과 답은 말하지 않는다.
+- 문제의 id·key는 바꾸지 않는다. `npm run validate`가 없는 그림 · 빈 alt · `t` 범위 · 그림과 alt 속 정답 수를 잡는다. 390폭과 넓은 화면에서 한 번씩 눈으로 본다.
+
 ## 정확성
 - 수학 내용이 틀리면 안 된다. 모든 문제의 정답과 풀이를 직접 다시 계산해 확인한다.
 - 용어와 표기는 한국 교과서(2022 개정)를 따른다. 그 학년이 아직 배우지 않은 것(초6에게 문자식·음수 등)을 쓰지 않는다.
@@ -62,7 +81,8 @@
   npm run e2e:puzzles              # 모든 퍼즐을 실제 조작으로 풀어 "맞았어요" 확인(+ 처음 상태 검사)
   npm run e2e:puzzles -- --only=e6-ratio --key=c:big-jug --shots --out=shots
   npm run e2e:numeric              # 수 입력 도전 과제마다 정답("3/4", "35%"…)은 맞고, 틀린 값은 아닌지
-  npm run e2e:flows                # 화면 흐름: 첫 등록 화면(320·360·390폭), 지도 주소 새로 고침, 풀이 같이 보기, 어림한 값, 마무리·익힘 알림, 튜터 입구
+  npm run e2e:flows                # 화면 흐름: 첫 등록 화면(320·360·390폭), 지도 주소 새로 고침·내 자리로, 휴대폰 만화 넘기기, 그림 "장면마다 멈춤",
+                                   #   풀이 같이 보기, 어림한 값, 마무리·익힘 알림·이어 갈 개념, 실험실 학년 묶음·찾기, 문제 그림, 튜터 입구
   ```
   `scripts/e2e/`가 `out/`을 `/math-well/` 하위 경로로 직접 띄운다(포트 3141~3149 중 빈 곳, `--port`로 지정 가능). Playwright는 전역 설치본을 쓴다. 프로필 화면은 프로필을 미리 심어 건너뛴다.
 - 새 퍼즐을 만들면 학생이 할 조작(마우스·키보드)을 적는다. 여럿이 동시에 작업할 때는 `scripts/e2e/recipes/<단원>.ts`에 파일을 나눠 쓴다(같은 폴더 README). 조작이 없으면 `e2e:puzzles`가 실패로 알린다.

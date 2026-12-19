@@ -102,14 +102,30 @@ interface QuestionBase {
   hints?: string[];
 }
 
+/**
+ * 문제 그림: 문제 글과 답하는 곳 사이에 놓이는 정지 그림(고르기·수 입력 문제만).
+ * 움직이는 그림의 한 장면을 그대로 쓰거나, 그 문제만을 위한 정지 그림 모듈(`duration: 0`, 이름은 `<학년>Fig…`)을 만든다.
+ * 그림은 문제 글의 조건과 꼭 맞게(좌표를 계산해서) 그리고, **답을 알려 주지 않는다** — 묻는 값은 물음표로.
+ */
+export interface QuestionFigure {
+  /** src/anims/<이름>.tsx 의 파일 이름 */
+  anim: string;
+  /** 보여 줄 시각(초). 없으면 그 그림의 meta.still */
+  t?: number;
+  params?: Record<string, unknown>;
+  /** 그림을 못 보는 학생을 위한 글 설명(필수, 보통 글 — 수식 기호 없이). 문제 글에 없는 값·답을 말하지 않는다 */
+  alt: string;
+}
+
 export type Question =
-  | (QuestionBase & { kind: "choice"; choices: string[]; answer: number })
+  | (QuestionBase & { kind: "choice"; choices: string[]; answer: number; figure?: QuestionFigure })
   | (QuestionBase & {
       kind: "numeric";
       answer: number;
       /** 허용 오차(기본 0) */
       tolerance?: number;
       unit?: string;
+      figure?: QuestionFigure;
     })
   | (QuestionBase & {
       /** 위젯을 직접 조작해 목표 상태를 만드는 퍼즐 */
@@ -233,7 +249,7 @@ export interface AnimMeta {
   /** 무엇을 보여 주는지 한 줄(화면 낭독기·목록) */
   title: string;
   strand: StrandId;
-  /** 전체 길이(초). 0이면 정지 그림(만화 소품·정리 카드 전용, 본문 블록에는 못 쓴다) */
+  /** 전체 길이(초). 0이면 정지 그림(만화 소품·정리 카드·문제 그림 전용, 본문 블록에는 못 쓴다) */
   duration: number;
   /** 장면들(at 오름차순). 정지 그림이면 [] */
   chapters: AnimChapter[];

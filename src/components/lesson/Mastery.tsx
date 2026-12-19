@@ -1,30 +1,46 @@
 "use client";
 import Link from "next/link";
-import type { Concept, LessonSummary } from "@/content/types";
+import { useMemo } from "react";
+import { CONCEPTS } from "@/content/concepts";
+import type { Concept, GradeId, LessonSummary } from "@/content/types";
 import { READY_IDS } from "@/content/lessons/registry.gen";
-import { XP } from "@/lib/progress/store";
+import { XP, useProgress } from "@/lib/progress/store";
+import { followUps } from "@/lib/recommend";
 import { cardLabel } from "@/lib/cards";
 import { Pago } from "@/story";
 import { CARD_STRAND } from "@/components/cards/cardStyle";
 import { STRAND_STYLE } from "./strand";
 
+const READY = new Set(READY_IDS);
+
 /**
  * 익힘 달성 표시. celebrate(이번 방문에서 방금 익힘)면 파고가 두 손을 들고 물결이 몇 번 퍼진다(CSS만).
  * 레슨에 한 장 정리(summary)가 있으면 그 카드가 도감에 모였다고 알리고 도감의 그 카드 자리(/cards/#<개념 id>)로 잇는다.
+ * 다음 개념은 하나를 앞에 세운다 — 여기서 바로 이어지는(레슨이 있고 아직 안 익힌) 개념. 익힘 알림·홈의 추천과 같은 것이다.
+ * 이어 갈 것이 없으면(다 익혔거나 레슨이 없으면) 지도로 잇는다.
  */
 export function Mastery({
   celebrate,
   nexts,
   concept,
   summary,
+  grade,
 }: {
   celebrate: boolean;
   nexts: Concept[];
-  /** 이 레슨의 개념(한 장 정리 카드 안내에 쓴다) */
+  /** 이 레슨의 개념(한 장 정리 카드 안내·이어 갈 개념 고르기에 쓴다) */
   concept?: Concept;
   summary?: LessonSummary;
+  /** 아이 학년(이어 갈 개념을 고를 때 아래 학년 뿌리는 아는 것으로 본다) */
+  grade?: GradeId;
 }) {
   const card = concept && summary ? concept : null;
+  const progress = useProgress((s) => s.concepts);
+  const lead = useMemo(
+    () => (concept ? (followUps(CONCEPTS, progress, READY, concept.id, { grade })[0] ?? null) : null),
+    [concept, progress, grade],
+  );
+  const others = nexts.filter((n) => n.id !== lead?.id);
   return (
     <section
       aria-labelledby="mastery-title"
@@ -66,12 +82,36 @@ export function Mastery({
           </Link>
         </div>
       )}
-      {nexts.length > 0 && (
+      {lead ? (
+        <div className="mt-4" data-mastery-next>
+          <p className="text-sm text-ink-soft">여기서 바로 이어지는 개념이에요</p>
+          <Link
+            href={`/concept/${lead.id}`}
+            className="mt-2 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-brand px-5 font-semibold text-surface transition hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            <span className="truncate">이어서 ‘{lead.title}’ 파기</span>
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
+      ) : (
+        concept && (
+          <div className="mt-4" data-mastery-next>
+            <Link
+              href={`/map?c=${encodeURIComponent(concept.id)}`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 font-semibold text-surface transition hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              지도에서 다음 우물 고르기
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
+        )
+      )}
+      {others.length > 0 && (
         <>
-          <p className="mt-4 text-sm text-ink-soft">이 개념을 딛고 올라가는 다음 개념</p>
+          <p className="mt-4 text-sm text-ink-soft">{lead ? "이 개념을 딛고 올라가는 다른 개념" : "이 개념을 딛고 올라가는 다음 개념"}</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {nexts.map((n) => {
-              const ready = READY_IDS.includes(n.id);
+            {others.map((n) => {
+              const ready = READY.has(n.id);
               return (
                 <Link
                   key={n.id}

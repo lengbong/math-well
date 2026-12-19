@@ -9,7 +9,7 @@ import type { Block, Question, WhyNode } from "../src/content/types";
 import { lessonQuestions } from "../src/lib/review/questions";
 import { closeEnough, parseNumeric } from "../src/components/lesson/answer";
 import { lessonIds, lostIds, readBaseline } from "./keys-baseline";
-import { checkLessonVisuals, loadAnims } from "./validate-visuals";
+import { checkLessonVisuals, checkQuestionFigure, loadAnims } from "./validate-visuals";
 
 // 기본(엄격): 모든 레슨에 도입 만화·마무리 컷·움직이는 그림·한 장 정리가 있어야 한다 — 212레슨 모두 갖췄다.
 // --strict=e6-ratio,m2-*: 적은 레슨만 엄격하게(작가가 맡은 묶음만 확인할 때). *는 앞부분이 같은 모든 id.
@@ -57,6 +57,8 @@ const checkQ = (where: string, q: Question) => {
   if (q.kind === "choice" && (q.answer < 0 || q.answer >= q.choices.length)) err(`${where}: 정답 번호가 범위 밖`);
   if (q.kind === "puzzle") needWidget(where, q.widget);
   if (!q.explain) err(`${where}: 풀이 없음`);
+  // 문제 그림(figure): 등록된 그림·글 설명·시각 — 그림 모듈은 main()이 먼저 불러 둔다
+  checkQuestionFigure(where, q, err);
 };
 const checkBlocks = (where: string, blocks: Block[]) => {
   for (const b of blocks) {

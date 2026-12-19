@@ -90,3 +90,27 @@ export function restTime(meta: Pick<AnimMeta, "chapters" | "duration">, i: numbe
 }
 /** 쉬는 그림을 다음 장면 시작보다 얼마나 앞에서 고르는지(초) */
 export const REST_LEAD = 0.05;
+
+/* ───────── 자막 읽을 시간 ───────── */
+
+/** 자막의 읽을 글자 수: 수식($…$)의 명령어(\frac 등)는 한 글자로, 공백과 꾸밈 기호는 세지 않는다 */
+export function captionLength(text: string): number {
+  const plain = text
+    .replace(/\$([^$]*)\$/g, (_, m: string) => m.replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_]/g, ""))
+    .replace(/\*\*|[`*~]/g, "")
+    .replace(/\s+/g, "");
+  return Array.from(plain).length;
+}
+
+/** 눈을 그림에서 자막으로 옮기는 시간(초) */
+export const READ_BASE = 1;
+/** 1초에 읽는 글자 수 — 그림을 함께 보는 초·중학생 기준으로 넉넉하게 */
+export const READ_CPS = 9;
+
+/**
+ * 자막 한 줄을 읽는 데 주는 시간(초). 장면이 이보다 짧으면 플레이어가 장면 끝(쉬는 그림)에서 남은 만큼 기다린다.
+ * 장면 길이를 그림마다 고치지 않고도 자막이 읽히기 전에 지나가지 않게 한다.
+ */
+export function readSeconds(text: string): number {
+  return clamp(READ_BASE + captionLength(text) / READ_CPS, 2.5, 14);
+}

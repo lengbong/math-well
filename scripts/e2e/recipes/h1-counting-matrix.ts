@@ -51,7 +51,7 @@ const R: Record<string, Recipe> = {
   },
   "h1-sum-product-rule c:seven-and-twelve": async (c) => {
     await step(c, "김밥 가짓수", "늘리기", 1);
-    await step(c, "라면 가짓수", "늘리기", 2);
+    await step(c, "라면 가짓수", "늘리기", 3);
     await c.card.getByRole("radio", { name: "그리고: 하나씩 골라요" }).click();
   },
 

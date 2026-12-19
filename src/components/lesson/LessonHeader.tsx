@@ -43,7 +43,12 @@ export function Trail({ trail, current }: { trail: string[]; current: Concept })
   );
 }
 
-export function LessonHeader({ concept }: { concept: Concept }) {
+/**
+ * 레슨 머리말. 한 줄 요약(결론)은 단계를 다 마친 뒤에만 보여 준다 —
+ * 요약이 도입 만화의 질문("자리마다 다르게 보일까?")에 대한 답을 먼저 말해 버리기 때문이다.
+ * 마치기 전에는 "이걸 왜 배워요?" 한 줄만 둔다. 요약은 지도·도감·마무리의 한 장 정리에서도 볼 수 있다.
+ */
+export function LessonHeader({ concept, finished = false }: { concept: Concept; finished?: boolean }) {
   const st = STRAND_STYLE[concept.strand];
   const roots = prereqsOf(concept.id);
   return (
@@ -59,13 +64,21 @@ export function LessonHeader({ concept }: { concept: Concept }) {
         </span>
       </div>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{concept.title}</h1>
-      <p className="mt-2 text-lg leading-relaxed text-ink-soft">
-        <MdInline linkFrom={concept.id}>{concept.summary}</MdInline>
-      </p>
-      {concept.why && (
-        <p className="mt-2 text-sm text-ink-soft">
+      {finished && (
+        <p className="mt-2 text-lg leading-relaxed text-ink-soft" data-lesson-summary>
+          <MdInline linkFrom={concept.id}>{concept.summary}</MdInline>
+        </p>
+      )}
+      {concept.why ? (
+        <p className={`mt-2 text-ink-soft ${finished ? "text-sm" : "text-base leading-relaxed"}`}>
           <span className="font-semibold text-ink">이걸 왜 배워요?</span> {concept.why}
         </p>
+      ) : (
+        !finished && (
+          <p className="mt-2 text-lg leading-relaxed text-ink-soft">
+            <MdInline linkFrom={concept.id}>{concept.summary}</MdInline>
+          </p>
+        )
       )}
       <RootChips id={concept.id} roots={roots} />
     </header>

@@ -127,7 +127,7 @@ function lessonHtml(id: string, lesson: Lesson, uses: AnimUse[], css: string): {
 
   const hookInner = `<p class="mb-1 text-xs font-semibold text-brand">도입</p>
 <h3 class="mb-3 text-xl font-bold text-ink">${esc(lesson.hook.title)}</h3>
-${lesson.hook.comic?.length ? renderToStaticMarkup(<ComicStrip panels={lesson.hook.comic} grade={concept.grade} label="도입 만화" />) : `<p class="text-bad">도입 만화(hook.comic)가 없어요.</p>`}
+${lesson.hook.comic?.length ? renderToStaticMarkup(<ComicStrip panels={lesson.hook.comic} grade={concept.grade} label="도입 만화" stack />) : `<p class="text-bad">도입 만화(hook.comic)가 없어요.</p>`}
 <div class="mt-3 text-[15px] leading-relaxed text-ink-soft">${renderToStaticMarkup(<Md>{lesson.hook.md}</Md>)}</div>`;
   parts.push(section("hook", "도입 만화 · hook.md", hookInner));
   sections.push("hook");
@@ -144,7 +144,7 @@ ${lesson.hook.comic?.length ? renderToStaticMarkup(<ComicStrip panels={lesson.ho
     sections.push("anim-0");
   }
 
-  const wrapInner = `${lesson.outro?.length ? renderToStaticMarkup(<ComicStrip panels={lesson.outro} grade={concept.grade} label="마무리 컷" />) : `<p class="text-bad">마무리 컷(outro)이 없어요.</p>`}
+  const wrapInner = `${lesson.outro?.length ? renderToStaticMarkup(<ComicStrip panels={lesson.outro} grade={concept.grade} label="마무리 컷" stack />) : `<p class="text-bad">마무리 컷(outro)이 없어요.</p>`}
 <div class="mt-5 flex flex-wrap items-start gap-5">
   ${lesson.summary ? renderToStaticMarkup(<SummaryCard concept={concept} summary={lesson.summary} collected />) : `<p class="text-bad">한 장 정리(summary)가 없어요.</p>`}
   ${lesson.summary ? `<div class="w-[200px]">${renderToStaticMarkup(<SummaryCard concept={concept} summary={lesson.summary} collected variant="mini" />)}</div>` : ""}

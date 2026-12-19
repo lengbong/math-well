@@ -1,11 +1,16 @@
+"use client";
 /**
  * 만화 칸들(도입 만화·마무리 만화).
+ *
+ * 좁은 화면(640px 아래)에서는 칸을 세로로 쌓지 않고 한 칸씩 옆으로 넘겨 본다(다음 칸이 조금 보이고, 아래 점이 자리를 알려 준다).
+ * 세로로 쌓으면 세 칸이 한 화면을 다 차지해, 처음 만질 것이 두 화면 아래로 밀린다. 넓은 화면에서는 나란히 놓는다.
  *
  * 칸 하나 = 그림 층(SVG — 배경·사람·소품, 화면 낭독기에서는 숨김) + 글 층(HTML — 해설 상자·말풍선).
  * 그림은 칸 아래에 붙어 있고(가로 400 × 세로 300), 말풍선은 가장 높은 머리보다 위의 "말풍선 자리"에
  * HTML 격자로 놓인다. 글이 길면 칸이 위로 늘어나고 배경도 따라 늘어난다 → 말풍선끼리, 말풍선과 얼굴이 겹치지 않는다.
  * 말꼬리는 격자의 빈 세로 띠를 지나 말하는 사람의 머리 위를 가리킨다.
  */
+import { useEffect, useRef, useState } from "react";
 import type { ActorId, ComicLine, ComicPanel, ComicProp, GradeId } from "@/content/types";
 import { AnimStill } from "@/anims/kit";
 import { MdInline } from "@/components/common/Md";
@@ -23,20 +28,90 @@ export interface ComicStripProps {
   /** 화면 낭독기에 읽힐 이름(예: "도입 만화") */
   label?: string;
   className?: string;
+  /** 휴대폰에서도 넘기지 않고 세로로 쌓는다(작가용 점검 그림 `npm run sheet:lesson`이 모든 컷을 한 장에 찍을 때) */
+  stack?: boolean;
 }
 
-export function ComicStrip({ panels, grade, label, className }: ComicStripProps) {
-  if (!panels?.length) return null;
+export function ComicStrip({ panels, grade, label, className, stack = false }: ComicStripProps) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const [at, setAt] = useState(0);
+  const n = panels?.length ?? 0;
+
+  // 옆으로 넘긴 자리: 가운데에 가장 가까운 칸
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el || n < 2) return;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const mid = el.scrollLeft + el.clientWidth / 2;
+      let best = 0;
+      let bestD = Infinity;
+      Array.from(el.children).forEach((c, i) => {
+        const k = c as HTMLElement;
+        const d = Math.abs(k.offsetLeft - el.offsetLeft + k.offsetWidth / 2 - mid);
+        if (d < bestD) {
+          bestD = d;
+          best = i;
+        }
+      });
+      setAt(best);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [n]);
+
+  if (!n) return null;
   const look = lookOf(grade);
-  const n = panels.length;
   const cols = n === 1 ? "sm:max-w-md" : n === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
+  const many = n > 1 && !stack;
+  const go = (i: number) => {
+    const el = listRef.current;
+    const k = el?.children[i] as HTMLElement | undefined;
+    if (!el || !k) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: k.offsetLeft - el.offsetLeft - (el.clientWidth - k.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
+  };
   return (
     <div role="group" aria-label={label ?? "만화"} data-comic className={className}>
-      <ol role="list" className={`grid gap-3 ${cols}`}>
+      <ol
+        ref={listRef}
+        role="list"
+        className={
+          many
+            ? `flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain [scrollbar-width:none] sm:grid sm:overflow-visible [&::-webkit-scrollbar]:hidden ${cols}`
+            : `grid gap-3 ${cols}`
+        }
+      >
         {panels.map((p, i) => (
-          <Panel key={i} panel={p} look={look} />
+          <Panel key={i} panel={p} look={look} className={many ? "w-[86%] shrink-0 snap-center sm:w-auto sm:shrink" : undefined} />
         ))}
       </ol>
+      {many && (
+        <div className="mt-1 flex items-center justify-center sm:hidden" data-comic-dots>
+          {panels.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={`${n}칸 중 ${i + 1}번째 칸 보기`}
+              aria-current={i === at ? "true" : undefined}
+              className="grid h-11 w-9 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-brand"
+            >
+              <span aria-hidden className={`h-2 rounded-full transition-[width,background-color] ${i === at ? "w-5 bg-ink-soft" : "w-2 bg-line"}`} />
+            </button>
+          ))}
+          <span aria-hidden className="ml-1 text-xs text-ink-soft tabular-nums">
+            {at < n - 1 ? "옆으로 넘겨요 →" : `${n}/${n}`}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -46,13 +121,13 @@ export function ComicStrip({ panels, grade, label, className }: ComicStripProps)
 const BUBBLE_FONT = "clamp(12px, 4.3cqw, 15px)";
 const SMALL_FONT = "clamp(10.5px, 3.4cqw, 12.5px)";
 
-function Panel({ panel, look }: { panel: ComicPanel; look: Look }) {
+function Panel({ panel, look, className = "" }: { panel: ComicPanel; look: Look; className?: string }) {
   const L = layoutPanel(panel, look);
   const nameOf = (who: ActorId) => actorName(who, panel.actors.find((a) => a.who === who)?.name);
   const item = panel.prop && "item" in panel.prop ? panel.prop : undefined;
   const anim = panel.prop && "anim" in panel.prop ? panel.prop : undefined;
   return (
-    <li className="@container relative isolate flex flex-col overflow-hidden rounded-xl border-2 border-ink bg-surface">
+    <li className={`@container relative isolate flex flex-col overflow-hidden rounded-xl border-2 border-ink bg-surface ${className}`}>
       {/* 그림 층 */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <svg viewBox="0 0 400 300" className="absolute inset-x-0 bottom-0 block h-auto w-full overflow-visible" focusable="false">

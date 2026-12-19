@@ -310,11 +310,12 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "가로 4 cm, 세로 3 cm, 높이 2 cm인 직육면체의 겉넓이는 몇 cm²일까요?",
-        answer: 52,
+        // 도입·마무리의 선물 상자(4, 3, 2 → 52)와 다른 상자
+        prompt: "가로 5 cm, 세로 4 cm, 높이 2 cm인 직육면체의 겉넓이는 몇 cm²일까요?",
+        answer: 76,
         unit: "cm²",
-        hints: ["세 면의 넓이: $4 \\times 3$, $3 \\times 2$, $4 \\times 2$", "세 넓이를 더해 2를 곱해요."],
-        explain: "$(12 + 6 + 8) \\times 2 = 26 \\times 2 = 52$(cm²)예요.",
+        hints: ["세 면의 넓이: $5 \\times 4$, $4 \\times 2$, $5 \\times 2$", "세 넓이를 더해 2를 곱해요."],
+        explain: "$(20 + 8 + 10) \\times 2 = 38 \\times 2 = 76$(cm²)예요.",
       },
     },
     {

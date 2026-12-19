@@ -401,6 +401,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$\\angle A = 90^\\circ$이고 $\\overline{AB} = \\overline{AC}$인 직각이등변삼각형 ABC가 있어요. 꼭짓점 A를 지나고 변 BC와 만나지 않는 직선 $l$에 B, C에서 내린 수선의 발을 각각 D, E라고 해요. $\\overline{BD} = 5\\text{ cm}$, $\\overline{CE} = 3\\text{ cm}$일 때 $\\overline{DE}$의 길이는 몇 cm일까요?",
+        figure: {
+          anim: "M2FigTwoPerpendiculars",
+          alt: "가로로 그은 직선 엘 위에 왼쪽부터 점 D, A, E가 차례로 있고, 삼각형 ABC는 직선 위쪽에 있어요. 꼭짓점 A에 직각 표시가, 변 AB와 변 AC에 길이가 같다는 표시가 있어요. B에서 직선에 내린 수선 BD에는 5 cm, C에서 내린 수선 CE에는 3 cm라고 적혀 있고, D에서 E까지의 길이에 물음표가 표시돼 있어요.",
+        },
         answer: 8,
         unit: "cm",
         hints: [

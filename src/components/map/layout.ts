@@ -45,7 +45,8 @@ const GAP_Y = 8;
 const BAND_PAD_Y = 14;
 const LANE_PAD_X = 8;
 const MIN_NODE_W = 108;
-const FOOT_H = 28;
+// 우물 바닥의 고인 물. 맨 아래까지 내렸을 때 구석의 "내 자리로" 단추가 마지막 줄 칩을 가리지 않을 만큼 깊게
+const FOOT_H = 48;
 
 export const gutterOf = (compact: boolean) => (compact ? 40 : 64);
 export const wallOf = (compact: boolean) => (compact ? 8 : 12);

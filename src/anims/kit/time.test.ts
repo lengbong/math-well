@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chapterAt, chapterEnd, ease, lerpPoints, pulse, restTime, seg, stagger } from "./time";
+import { captionLength, chapterAt, chapterEnd, ease, lerpPoints, pulse, readSeconds, restTime, seg, stagger } from "./time";
 
 describe("seg", () => {
   it("구간 앞은 0, 뒤는 1, 가운데는 결을 따른다", () => {
@@ -61,5 +61,20 @@ describe("장면 시각", () => {
     expect(chapterAt(meta.chapters, restTime(meta, 1))).toBe(1);
     expect(chapterEnd(meta, 0)).toBe(4);
     expect(chapterEnd(meta, 2)).toBe(12);
+  });
+});
+
+describe("자막 읽을 시간", () => {
+  it("공백과 꾸밈 기호는 세지 않고, 수식 명령어는 한 글자로 센다", () => {
+    expect(captionLength("가 나 다")).toBe(3);
+    expect(captionLength("**굵게** 써요")).toBe(4);
+    expect(captionLength("넓이는 $\\frac{1}{2}$")).toBe(3 + 3); // x12
+    expect(captionLength("$a^2 + b^2$")).toBe(5); // a2+b2
+  });
+  it("짧은 자막도 2.5초, 긴 자막은 글자 수만큼 늘고 14초를 넘지 않는다", () => {
+    expect(readSeconds("짧아요")).toBe(2.5);
+    expect(readSeconds("가".repeat(45))).toBeCloseTo(6);
+    expect(readSeconds("가".repeat(72))).toBeCloseTo(9);
+    expect(readSeconds("가".repeat(500))).toBe(14);
   });
 });

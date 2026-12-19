@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Challenge, Lesson, WhyNode } from "@/content/types";
+import { CONCEPTS } from "@/content/concepts";
 import { getConcept, nextOf } from "@/content/graph";
 import { READY_IDS, lessonLoaders } from "@/content/lessons/registry.gen";
 import { Md } from "@/components/common/Md";
@@ -13,7 +14,9 @@ import { bringIntoView, teacherSpot } from "@/components/teacher/scroll";
 import { TeacherAside, TeacherDock } from "@/components/teacher/TeacherPanel";
 import { useTeacherClass } from "@/components/teacher/useTeacherClass";
 import type { TutorContext } from "@/components/tutor/TutorPanel";
+import { contentGrade, currentGrade, useActiveProfile } from "@/lib/progress/profiles";
 import { useProgress, useProgressReady, type AttemptEvent } from "@/lib/progress/store";
+import { followUps } from "@/lib/recommend";
 import { announceMastery } from "@/lib/celebrate";
 import { challengeKey } from "@/lib/review/questions";
 import { useTutorConnected } from "@/lib/tutor/settings";
@@ -32,6 +35,7 @@ import { LessonWrap } from "./LessonWrap";
 import { ComicStrip } from "@/story";
 
 const EMPTY: string[] = [];
+const READY = new Set(READY_IDS);
 
 /** 익힘 기준: 모든 단계 + 도전 과제 절반 이상(올림) */
 export function meetsMastery(lesson: Lesson, stepsDone: string[], challengesDone: string[]) {
@@ -79,6 +83,8 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
     if (c && !c.mastered && meetsMastery(lesson, c.stepsDone, c.challengesDone)) useProgress.getState().markMastered(id);
   }, [ready, lesson, id]);
 
+  const profile = useActiveProfile();
+  const grade = profile ? contentGrade(currentGrade(profile)) : undefined;
   const [celebrate, setCelebrate] = useState(false);
   const checkMastery = useCallback(() => {
     if (!lesson) return;
@@ -88,7 +94,8 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
       setCelebrate(true);
       sfx.master();
       // 익힘 구역은 맨 아래라 지금 화면 밖이다 — 화면 위에 알림을 띄운다(방금 푼 풀이는 그대로 보인다)
-      const next = nextOf(id).find((n) => READY_IDS.includes(n.id));
+      // 알림의 "다음"은 익힘 구역·홈의 추천과 같은 것을 고른다(바로 이어 갈 수 있는 것 먼저)
+      const next = followUps(CONCEPTS, useProgress.getState().concepts, READY, id, { grade })[0];
       announceMastery({
         conceptId: id,
         title: concept.title,
@@ -96,7 +103,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
         next: next ? { id: next.id, title: next.title } : null,
       });
     }
-  }, [lesson, id, concept.title]);
+  }, [lesson, id, concept.title, grade]);
 
   /* ── 단계 ── */
   const [currentOverride, setCurrent] = useState<number | null>(null);
@@ -198,7 +205,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
       <main className="mx-auto flex w-full max-w-6xl flex-1 gap-6 px-4 pt-6 pb-28 sm:px-6 lg:pb-12">
         <div className="mx-auto w-full max-w-3xl min-w-0 flex-1">
           <Trail trail={trail} current={concept} />
-          <LessonHeader concept={concept} />
+          <LessonHeader concept={concept} finished={!!lesson && ready && current >= lesson.steps.length} />
 
           {loadError && <p className="rounded-card bg-bad-soft p-4 text-sm text-ink">레슨을 불러오지 못했어요. 새로고침해 볼까요?</p>}
           {!loadError && (!lesson || !ready) && <Skeleton />}
@@ -292,7 +299,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                 </section>
               )}
 
-              {mastered && <Mastery celebrate={celebrate} nexts={nextOf(id)} concept={concept} summary={lesson.summary} />}
+              {mastered && <Mastery celebrate={celebrate} nexts={nextOf(id)} concept={concept} summary={lesson.summary} grade={grade} />}
             </>
           )}
           {/* 아래에 붙은 선생님 화상이 레슨 끝을 가리지 않게 */}
@@ -313,22 +320,25 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
 /** 선생님과 함께 시작하기 — 대본이 있는 개념에만. 누르기 전에는 3D·소리를 하나도 받지 않는다 */
 function TeacherStart({ again, resume, onStart }: { again: boolean; resume: boolean; onStart: () => void }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 rounded-card border border-brand-soft bg-surface p-4 shadow-card sm:flex-row sm:items-center">
-      <svg viewBox="0 0 40 40" className="size-10 shrink-0 text-brand" aria-hidden>
+    <div className="mb-6 flex items-center gap-3 rounded-card border border-brand-soft bg-surface p-3 shadow-card sm:p-4">
+      <svg viewBox="0 0 40 40" className="size-9 shrink-0 text-brand sm:size-10" aria-hidden>
         <rect x="9" y="5" width="28" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
         <path d="M14 11h10M14 16h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <circle cx="9" cy="24" r="4" fill="currentColor" />
         <path d="M2 38c0-5 3-8 7-8s7 3 7 8" fill="currentColor" />
         <path d="M12 28l8-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <div className="flex-1">
+      {/* 좁은 화면에서는 한 줄로 줄인다(도입 만화와 처음 만질 것을 위로 올리려고) */}
+      <div className="min-w-0 flex-1">
         <p className="font-semibold text-ink">선생님과 함께 배우기</p>
-        <p className="mt-0.5 text-sm text-ink-soft">3D 선생님이 그림과 문제를 하나씩 꺼내며 말로 설명해요. 소리가 나와요.</p>
+        <p className="mt-0.5 text-sm text-ink-soft">
+          <span className="hidden sm:inline">3D 선생님이 그림과 문제를 하나씩 꺼내며 말로 설명해요. </span>소리가 나와요.
+        </p>
       </div>
       <button
         type="button"
         onClick={onStart}
-        className="min-h-11 shrink-0 rounded-full bg-brand px-5 font-semibold text-surface transition hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="min-h-11 shrink-0 rounded-full bg-brand px-4 font-semibold text-surface transition hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:px-5"
       >
         {again ? "처음부터 다시 듣기" : resume ? "이어서 수업 듣기" : "선생님과 시작하기"}
       </button>

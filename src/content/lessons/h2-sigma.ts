@@ -424,15 +424,16 @@ const lesson: Lesson = {
     },
     {
       id: "cans",
-      title: "캔 20줄",
+      title: "캔 30줄",
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "$\\displaystyle\\sum_{k=1}^{20} k$를 구해 보세요.",
-        answer: 210,
+        // 도입·마무리의 20줄(210개)과 다른 수
+        prompt: "캔을 30줄까지 쌓았어요. $\\displaystyle\\sum_{k=1}^{30} k$를 구해 보세요.",
+        answer: 465,
         unit: "개",
-        hints: ["거꾸로 하나 더 쌓으면 가로 20, 세로 21인 직사각형이에요."],
-        explain: "$\\dfrac{20 \\times 21}{2} = 210$이에요. 도입의 캔은 모두 210개예요.",
+        hints: ["거꾸로 하나 더 쌓으면 가로 30, 세로 31인 직사각형이에요."],
+        explain: "$\\dfrac{30 \\times 31}{2} = 465$예요. 도입보다 10줄 더 쌓으면 캔은 모두 465개예요.",
       },
     },
     {

@@ -382,6 +382,10 @@ PO와 OH는 O에서 **만나는 두 직선**이고, 둘 다 주황 삼각형이 
       question: {
         kind: "numeric",
         prompt: "평면 $\\alpha$ 위에 한 변의 길이가 6인 정삼각형 ABC가 있어요. 점 P는 $\\alpha$ 밖에 있고 $PA \\perp \\alpha$, $PA = 3$이에요. 삼각형 PBC의 넓이는 얼마일까요?",
+        figure: {
+          anim: "H3FigPerpToPlane",
+          alt: "평면 알파 위에 정삼각형 ABC가 놓여 있고, 꼭짓점 A에서 평면에 수직으로 세운 선분 PA의 위쪽 끝에 점 P가 있어요. PA의 길이는 3, 정삼각형의 한 변의 길이는 6이라고 적혀 있어요. P와 B, P와 C가 이어져 있고, 삼각형 PBC가 칠해져 물음표가 표시돼 있어요.",
+        },
         answer: 18,
         hints: [
           "BC를 밑변으로 보고, P에서 BC까지의 거리(높이)를 구해요.",

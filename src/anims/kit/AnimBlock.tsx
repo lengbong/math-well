@@ -6,6 +6,8 @@
  * - 진행 막대: 장면 점을 누르면 그 장면으로, 끌면 그 시각으로. 키보드: Space 재생/멈춤, ←/→ 1초(동작 줄이기면 장면),
  *   PageUp/PageDown 장면, Home/End 처음/끝.
  * - 화면 밖으로 나가거나 탭이 숨으면 잠시 멈췄다가 돌아오면 이어서 재생한다.
+ * - 자막 읽을 시간: 장면이 자막을 읽는 데 필요한 시간(readSeconds)보다 짧으면, 장면 끝의 쉬는 그림에서 남은 만큼 기다렸다가 넘어간다.
+ * - "장면마다 멈춤"(기기에 기억): 켜면 장면이 끝날 때마다 멈추고, [이어서 보기]를 눌러야 다음 장면으로 간다.
  * - "동작 줄이기": 움직임 없이 장면마다 '쉬는 그림'(그 장면이 끝난 모습, restTime)만 보여 준다.
  *   재생하면 쉬는 그림을 차례로 넘긴다.
  * - 뿌리 요소: data-anim-player={이름}, data-anim-chapter={지금 장면 번호(0부터)}.
@@ -15,7 +17,8 @@ import type { AnimModule } from "@/content/types";
 import { Md } from "@/components/common/Md";
 import { useReducedMotion } from "@/widgets/kit/hooks";
 import { animSize, useAnimModule } from "./load";
-import { chapterAt, chapterEnd, clamp, restTime } from "./time";
+import { saveAnimStep, useAnimStep } from "./prefs";
+import { chapterAt, chapterEnd, clamp, readSeconds, restTime } from "./time";
 
 /** 동작 줄이기 재생에서 쉬는 그림 하나를 보여 주는 최소 시간(초) */
 const HOLD_MIN = 4;
@@ -68,6 +71,7 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
   const still = !(D > 0) || !chapters.length;
 
   const rm = useReducedMotion();
+  const step = useAnimStep();
   const pageVisible = usePageVisible();
   const [t, setT] = useState(0);
   const [started, setStarted] = useState(false);
@@ -75,6 +79,12 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
   const [inView, setInView] = useState(true);
   const [scrubbing, setScrubbing] = useState(false);
   const tRef = useRef(0);
+  // 지금 장면을 재생으로 본 시간(초) — 자막 읽을 시간을 채웠는지 본다
+  const seenRef = useRef({ i: -1, s: 0 });
+  const stepRef = useRef(step);
+  useEffect(() => {
+    stepRef.current = step;
+  }, [step]);
   const rootRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const playRef = useRef<HTMLButtonElement>(null);
@@ -82,6 +92,8 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
   const running = playing && inView && pageVisible && !scrubbing && !still;
   const cur = still ? 0 : chapterAt(chapters, t);
   const ended = started && !playing && t >= D - 1e-6;
+  /** 장면의 움직임이 끝난 자리(쉬는 그림)에 멈춰 있다 — "장면마다 멈춤"에서 다음 장면을 기다리는 곳 */
+  const atSceneEnd = !still && started && !playing && cur < N - 1 && t >= restTime(meta, cur) - 1e-6;
 
   const go = (nt: number) => {
     const v = clamp(nt, 0, D);
@@ -106,7 +118,25 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
-      const nt = Math.min(D, tRef.current + dt);
+      let nt = Math.min(D, tRef.current + dt);
+      const i = chapterAt(chapters, tRef.current);
+      const seen = seenRef.current;
+      if (seen.i !== i) {
+        seen.i = i;
+        seen.s = 0;
+      }
+      seen.s += dt;
+      if (i < N - 1 && nt >= chapters[i + 1].at) {
+        // 장면이 끝났다: 쉬는 그림에서 멈추거나(장면마다 멈춤), 자막을 읽을 시간이 남았으면 기다린다
+        const rest = Math.max(tRef.current, restTime(meta, i));
+        if (stepRef.current) {
+          tRef.current = rest;
+          setT(rest);
+          setPlaying(false);
+          return;
+        }
+        if (seen.s < readSeconds(chapters[i].caption)) nt = rest;
+      }
       tRef.current = nt;
       setT(nt);
       if (nt >= D) {
@@ -117,14 +147,14 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [running, rm, D]);
+  }, [running, rm, D, N, chapters, meta]);
 
   // 동작 줄이기 재생: 쉬는 그림을 차례로 넘긴다
   useEffect(() => {
     if (!running || !rm) return;
     const i = chapterAt(chapters, tRef.current);
     if (i >= N - 1) return;
-    const hold = Math.max(HOLD_MIN, chapterEnd(meta, i) - chapters[i].at) * 1000;
+    const hold = Math.max(HOLD_MIN, chapterEnd(meta, i) - chapters[i].at, readSeconds(chapters[i].caption)) * 1000;
     const id = window.setTimeout(() => {
       const next = restTime(meta, i + 1);
       tRef.current = next;
@@ -139,13 +169,23 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
   const play = () => {
     setStarted(true);
     if (rm) {
-      if (!started || t >= D - 1e-6) go(restTime(meta, 0));
+      const fresh = !started || t >= D - 1e-6;
       if (N <= 1) {
         go(D);
         setPlaying(false);
         return;
       }
-    } else if (t >= D - 1e-6) go(0);
+      if (step) {
+        // 장면마다 멈춤: 누를 때마다 쉬는 그림을 하나씩 넘긴다
+        go(restTime(meta, fresh ? 0 : Math.min(N - 1, cur + 1)));
+        setPlaying(false);
+        return;
+      }
+      if (fresh) go(restTime(meta, 0));
+    } else if (t >= D - 1e-6) {
+      seenRef.current = { i: -1, s: 0 };
+      go(0);
+    } else if (atSceneEnd) go(chapters[cur + 1].at); // 멈춰 있던 장면 끝에서 다음 장면으로
     setPlaying(true);
   };
   const pause = () => setPlaying(false);
@@ -159,6 +199,7 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
       go(restTime(meta, i));
       setPlaying(false);
     } else {
+      seenRef.current = { i: -1, s: 0 };
       go(chapters[i].at);
       setPlaying(true);
     }
@@ -167,6 +208,7 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
     if (rm) toChapter(0);
     else {
       setStarted(true);
+      seenRef.current = { i: -1, s: 0 };
       go(0);
       setPlaying(true);
     }
@@ -268,6 +310,9 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
 
   const pct = D > 0 ? (t / D) * 100 : 0;
   const state = !started ? "cover" : playing ? "playing" : ended ? "ended" : "paused";
+  // 장면마다 멈춤에서 장면 끝에 서 있으면 주 단추가 "이어서 보기"가 된다
+  const waiting = step && atSceneEnd;
+  const mainLabel = playing ? "일시정지" : ended ? "다시 보기" : waiting ? "이어서 보기" : "재생";
 
   return (
     <figure ref={rootRef} className="my-4" data-anim-player={name} data-anim-chapter={cur} data-anim-state={state}>
@@ -296,12 +341,12 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
             ref={playRef}
             type="button"
             onClick={toggle}
-            aria-label={playing ? "일시정지" : ended ? "다시 보기" : "재생"}
-            title={playing ? "일시정지" : ended ? "다시 보기" : "재생"}
-            className={`flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand text-surface transition-colors hover:bg-brand-deep focus-visible:ring-4 focus-visible:ring-brand/30 focus-visible:outline-none ${ended ? "px-4 text-sm font-semibold" : "w-11"}`}
+            aria-label={mainLabel}
+            title={mainLabel}
+            className={`flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand text-surface transition-colors hover:bg-brand-deep focus-visible:ring-4 focus-visible:ring-brand/30 focus-visible:outline-none ${ended || waiting ? "px-4 text-sm font-semibold" : "w-11"}`}
           >
             {playing ? <PauseIcon className="size-5" /> : ended ? <ReplayIcon className="size-5" /> : <PlayIcon className="size-5" />}
-            {ended && <span>다시 보기</span>}
+            {(ended || waiting) && <span>{mainLabel}</span>}
           </button>
           <div
             ref={trackRef}
@@ -336,6 +381,18 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
         <ChapterCaption index={cur} count={N} text={chapters[cur]?.caption ?? ""} />
 
         <div className="mt-1 flex items-center justify-end gap-1.5">
+          <button
+            type="button"
+            aria-pressed={step}
+            onClick={() => saveAnimStep(!step)}
+            title="켜면 장면이 끝날 때마다 멈춰요"
+            className={`mr-auto inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors focus-visible:ring-4 focus-visible:ring-brand/30 focus-visible:outline-none ${
+              step ? "border-brand bg-brand-soft font-semibold text-brand-deep" : "border-line bg-surface text-ink-soft hover:border-brand hover:text-brand"
+            }`}
+          >
+            <span aria-hidden className={`size-2 rounded-full ${step ? "bg-brand" : "bg-line"}`} />
+            장면마다 멈춤
+          </button>
           <NavButton label="처음부터" onClick={restart}>
             <RestartIcon className="size-5" />
           </NavButton>
@@ -355,7 +412,8 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
 /** 지금 장면의 자막(바뀔 때만 다시 그린다 — 재생 중 매 프레임 Md를 다시 짜지 않게) */
 const ChapterCaption = memo(function ChapterCaption({ index, count, text }: { index: number; count: number; text: string }) {
   return (
-    <div aria-live="polite" className="mt-2 flex items-start gap-2 px-1">
+    // 자막 줄 수가 장면마다 달라도 아래 단추가 오르내리지 않게 세 줄(넓은 화면은 두 줄) 자리를 잡아 둔다
+    <div aria-live="polite" className="mt-2 flex min-h-[4.6rem] items-start gap-2 px-1 sm:min-h-[3.1rem]">
       <span aria-hidden className="mt-0.5 shrink-0 rounded-full bg-sunken px-2 py-0.5 text-xs font-semibold text-ink-soft tabular-nums">
         {index + 1}/{count}
       </span>

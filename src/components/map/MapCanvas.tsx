@@ -7,6 +7,7 @@ import { NODE_STATE_LABEL, type NodeState } from "@/lib/recommend";
 import { Gem } from "./Gem";
 import { edgePath, type MapLayout } from "./layout";
 import type { ScrollReq } from "./MapList";
+import { spotlight } from "./spotlight";
 import { StoneWall } from "./StoneWall";
 import { STRAND_CLASS, nodeClass } from "./strandStyle";
 import { LAMP_GLOW, WELL_PALETTE, stratumColor } from "./wellPalette";
@@ -32,10 +33,10 @@ interface Props {
   pagoId: string | null;
 }
 
-/** 우물 바닥 물결(한 물결 28px) */
-function footWave(w: number) {
+/** 우물 바닥 물결(한 물결 28px). h는 고인 물의 깊이 */
+function footWave(w: number, h: number) {
   const n = Math.ceil(w / 28) + 1;
-  return `M0 7${" q7 -2.6 14 0 t14 0".repeat(n)}V40H0Z`;
+  return `M0 7${" q7 -2.6 14 0 t14 0".repeat(n)}V${h}H0Z`;
 }
 
 type EdgeKind = "root" | "next" | "hover" | "normal";
@@ -93,6 +94,7 @@ export function MapCanvas({
   );
   const tabId = (focusId && layout.nodes.has(focusId) ? focusId : null) ?? (selected && layout.nodes.has(selected) ? selected : null) ?? ordered[0]?.id;
 
+  const spotDone = useRef(-1);
   useEffect(() => {
     const box = scrollReq && layout.nodes.get(scrollReq.id);
     const sc = rootRef.current?.parentElement;
@@ -110,9 +112,15 @@ export function MapCanvas({
       if (box.y - layout.header < top) top = box.y - layout.header - 12;
       else if (box.y + box.h > top + visH) top = box.y + box.h - visH + 12;
     }
-    // 처음 열 때(n = 0)와 움직임 줄이기를 켠 때는 바로, 그 밖에는 부드럽게
-    const smooth = scrollReq.n > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // 처음 열 때(n = 0) · 보기를 바꿔 자리만 잡을 때(passive) · 움직임 줄이기를 켠 때는 바로, 그 밖에는 부드럽게
+    const smooth = scrollReq.n > 0 && !scrollReq.passive && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     sc.scrollTo({ left: Math.max(0, left), top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
+    // "내 자리로": 요청마다 한 번만 반짝인다(같은 요청으로 다시 맞출 때는 그대로)
+    if (scrollReq.spot && spotDone.current !== scrollReq.n) {
+      spotDone.current = scrollReq.n;
+      const el = refs.current.get(scrollReq.id);
+      if (el) spotlight(el);
+    }
     // occludeRight가 바뀌어도(패널이 열려도) 같은 요청이면 다시 맞춘다
   }, [scrollReq, layout, occludeRight]);
 
@@ -186,7 +194,7 @@ export function MapCanvas({
           </linearGradient>
         </defs>
         <rect width={W} height={foot} style={{ fill: stratumColor(6) }} />
-        <path d={footWave(W)} fill="url(#mw-map-foot)" />
+        <path d={footWave(W, foot)} fill="url(#mw-map-foot)" />
       </svg>
       {/* 오른쪽 돌벽 */}
       <div className="absolute border-l border-ink-faint/40" style={{ left: W - wall, top: header, width: wall, height: H - header }} aria-hidden>
@@ -270,6 +278,7 @@ export function MapCanvas({
               else refs.current.delete(c.id);
             }}
             type="button"
+            data-pago={isPago || undefined}
             tabIndex={c.id === tabId ? 0 : -1}
             aria-pressed={isSel}
             aria-label={`${gradeOf(c.grade).short} ${strandOf(c.strand).label}: ${c.title}, ${NODE_STATE_LABEL[state]}${

@@ -314,11 +314,12 @@ const lesson: Lesson = {
       level: 1,
       question: {
         kind: "numeric",
-        prompt: "가로 4 cm, 세로 3 cm, 높이 2 cm인 직육면체의 부피는 몇 cm³일까요?",
-        answer: 24,
+        // 도입·마무리의 상자 가(4, 3, 2 → 24)와 다른 상자
+        prompt: "가로 7 cm, 세로 3 cm, 높이 2 cm인 직육면체의 부피는 몇 cm³일까요?",
+        answer: 42,
         unit: "cm³",
         hints: ["가로 × 세로 × 높이"],
-        explain: "$4 \\times 3 \\times 2 = 24$이니 **24 cm³**예요.",
+        explain: "$7 \\times 3 \\times 2 = 42$이니 **42 cm³**예요.",
       },
     },
     {

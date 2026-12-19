@@ -1,13 +1,14 @@
 "use client";
 /**
- * 문제 엔진: choice / numeric / puzzle.
+ * 문제 엔진: choice / numeric / puzzle. 고르기·수 입력 문제는 글 아래에 그림(figure)을 둘 수 있다.
  * 오답에 벌점은 없다. 부드러운 말 + 힌트를 하나씩 연다. 맞히면 풀이(explain)를 보여 준다.
  * 힌트를 다 열고도 한 번 더 막히면 "풀이 같이 보기"가 열린다 — 풀이를 본 문제는 맞힌 것으로 세지 않고
  * 오답 노트로 간다(같은 자리에서는 다시 풀지 않는다. 다음에 다시 만나면 기록된다).
  */
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import type { Question } from "@/content/types";
+import type { Question, QuestionFigure } from "@/content/types";
 import type { AttemptEvent } from "@/lib/progress/store";
+import { AnimStill } from "@/anims/kit";
 import { Md } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
 import { checkNumeric } from "./answer";
@@ -161,6 +162,7 @@ export function QuestionCard({
         {solvedBefore && !solved && !revealed && <span className="mt-0.5 text-xs text-ink-faint">전에 맞힌 문제예요</span>}
       </div>
       <Md className="mt-2 text-ink">{question.prompt}</Md>
+      {question.kind !== "puzzle" && question.figure && <Figure figure={question.figure} />}
 
       <div className="mt-3">
         {question.kind === "choice" && (
@@ -256,6 +258,20 @@ export function QuestionCard({
           <Md>{question.explain}</Md>
         </div>
       )}
+    </div>
+  );
+}
+
+/* ───────── 문제 그림 ───────── */
+
+/**
+ * 문제 글과 답하는 곳 사이의 정지 그림(움직이는 그림의 한 장면). 그림(svg)이 role="img"와 글 설명(alt)을 갖는다.
+ * 바탕은 플레이어와 같은 paper — 그림 속 글자의 테두리가 이 색이다.
+ */
+function Figure({ figure }: { figure: QuestionFigure }) {
+  return (
+    <div className="mx-auto mt-3 w-full max-w-[360px] overflow-hidden rounded-xl border border-line bg-paper" data-question-figure={figure.anim}>
+      <AnimStill anim={figure.anim} t={figure.t} params={figure.params} label={figure.alt} />
     </div>
   );
 }

@@ -13,6 +13,8 @@ import {
   type Block,
   type ComicPanel,
   type Lesson,
+  type Question,
+  type QuestionFigure,
   type WhyNode,
 } from "../src/content/types";
 
@@ -68,16 +70,17 @@ function checkAnimMeta(name: string, m: AnimModule, err: Err) {
   if (meta.still != null && (meta.still < 0 || meta.still > meta.duration)) err(`${where}: still이 0~duration 밖`);
 }
 
-/** 장면을 여러 시각에 그려 본다(오류·같은 시각 다른 그림 = 순수하지 않음) */
+/** 장면을 여러 시각에 그려 본다(오류·같은 시각 다른 그림 = 순수하지 않음). at = 더 그려 볼 시각(문제 그림의 t) */
 const rendered = new Set<string>();
-function renderCheck(where: string, name: string, params: Record<string, unknown> | undefined, err: Err) {
+function renderCheck(where: string, name: string, params: Record<string, unknown> | undefined, err: Err, at?: number) {
   const m = modules.get(name);
   if (!m) return;
-  const key = name + JSON.stringify(params ?? null);
+  const key = name + JSON.stringify(params ?? null) + (at != null ? `@${at}` : "");
   if (rendered.has(key)) return;
   rendered.add(key);
   const { duration, chapters, still } = m.meta;
   const times = new Set<number>([0, duration, still ?? duration]);
+  if (at != null) times.add(at);
   chapters.forEach((c, i) => {
     times.add(c.at);
     times.add((c.at + (chapters[i + 1]?.at ?? duration)) / 2);
@@ -100,6 +103,46 @@ function needAnim(where: string, name: string, params: Record<string, unknown> |
   if (!m) return;
   if (opts.moving && !(m.meta.duration > 0)) err(`${where}: 본문 블록의 그림 ${name}이 정지 그림(duration 0)`);
   renderCheck(where, name, params, err);
+}
+
+/* ───────── 문제 그림 ───────── */
+
+/** 글 속의 수(자연수·소수) */
+const numbersIn = (text: string) => (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+/** 그림에 적힌 글자(<text> 조각들) */
+const textRuns = (svg: string) => [...svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
+
+/**
+ * 문제 그림(question.figure, 고르기·수 입력 문제): 등록된 그림인지, 글 설명(alt)이 있는지, t가 그 그림의 길이 안인지,
+ * 그 시각에 그려지는지. 수 입력 문제는 그림·글 설명에 정답과 같은 수가 (문제 글에는 없는데) 적혀 있으면 알린다 — 그림은 답을 알려 주지 않는다.
+ */
+export function checkQuestionFigure(where: string, q: Question, err: Err) {
+  // 타입 검사 없이 돌 때도 있어서(tsx) 퍼즐에 잘못 붙은 그림도 본다
+  const f = (q as { figure?: QuestionFigure }).figure;
+  if (f == null) return;
+  const at = `${where}/문제 그림`;
+  if (q.kind === "puzzle") return err(`${at}: 퍼즐에는 그림 칸이 없어요(위젯이 그림이에요)`);
+  if (typeof f !== "object" || typeof f.anim !== "string") return err(`${at}: { anim: "…", alt: "…" } 모양으로 써요`);
+  if (typeof f.alt !== "string" || !f.alt.trim()) err(`${at}: 글 설명(alt) 없음 — 그림을 못 보는 학생에게 읽어 줄 글이에요`);
+  else if (/\$|\\[a-zA-Z]/.test(f.alt)) err(`${at}: 글 설명(alt)은 보통 글로 써요($·\\명령은 화면 낭독기가 글자 그대로 읽어요)`);
+  if (!animLoaders[f.anim]) return err(`${at}: 없는 그림 ${f.anim}`);
+  const m = modules.get(f.anim);
+  if (!m) return;
+  if (f.t != null && !(f.t >= 0 && f.t <= m.meta.duration))
+    return err(m.meta.duration > 0 ? `${at}: t(${f.t})가 그림 ${f.anim}의 길이(0~${m.meta.duration}초) 밖` : `${at}: 그림 ${f.anim}은 정지 그림이라 t를 쓰지 않아요(받은 값 ${f.t})`);
+  renderCheck(at, f.anim, f.params, err, f.t);
+  if (q.kind !== "numeric" || !Number.isFinite(q.answer)) return;
+  // 정답과 같은 수가 문제 글에 이미 있으면(주어진 값과 우연히 같음) 견줄 수 없다
+  const same = (n: number) => Math.abs(n - Math.abs(q.answer)) < 1e-9;
+  if (numbersIn(q.prompt).some(same)) return;
+  let drawn = "";
+  try {
+    drawn = renderToStaticMarkup(createElement(m.default, { t: f.t ?? m.meta.still ?? m.meta.duration, params: f.params }));
+  } catch {
+    return; // 그리기 오류는 위에서 알렸다
+  }
+  if (textRuns(drawn).some((run) => numbersIn(run).some(same))) err(`${at}: 그림에 정답과 같은 수(${q.answer})가 적혀 있어요 — 묻는 값은 물음표로`);
+  if (typeof f.alt === "string" && numbersIn(f.alt).some(same)) err(`${at}: 글 설명(alt)에 정답과 같은 수(${q.answer})가 있어요`);
 }
 
 /* ───────── 레슨 ───────── */

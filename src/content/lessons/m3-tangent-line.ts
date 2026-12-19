@@ -448,6 +448,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "점 P에서 원 O에 그은 두 접선의 접점이 A, B이고 $\\overline{PA} = 8\\text{ cm}$예요. 호 AB 위의 점 C(원에서 P에 가까운 쪽)에서 원에 접선을 그어 $\\overline{PA}$, $\\overline{PB}$와 만나는 점을 각각 D, E라고 할 때, $\\triangle PDE$의 둘레의 길이는 몇 cm일까요?",
+        figure: {
+          anim: "M3FigThirdTangent",
+          alt: "원 O의 왼쪽 바깥에 점 P가 있고, P에서 원에 그은 두 접선이 위쪽 접점 A와 아래쪽 접점 B에서 원에 닿아요. P에 가까운 쪽 호 AB 위의 점 C에서 그은 접선이 선분 PA와 점 D에서, 선분 PB와 점 E에서 만나요. PA의 길이는 8 cm라고 적혀 있고, 삼각형 PDE가 굵게 칠해져 있어요.",
+        },
         answer: 16,
         unit: "cm",
         hints: [
