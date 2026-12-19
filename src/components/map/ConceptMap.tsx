@@ -90,8 +90,9 @@ function MapInner({ initialId }: { initialId?: string }) {
   const select = useCallback((id: string | null, center = false) => {
     setSelected(id);
     if (id) setScrollReq((r) => ({ id, n: (r?.n ?? 0) + 1, center }));
-    const url = id ? `/map?c=${encodeURIComponent(id)}` : "/map";
-    window.history.replaceState(null, "", url);
+    // 지금 경로(배포 하위 경로 /math-well/map/ 포함)를 그대로 두고 ?c=만 바꾼다 — "/map"으로 쓰면 사이트 밖 주소가 되어 새로 고칠 때 404
+    const { pathname } = window.location;
+    window.history.replaceState(null, "", id ? `${pathname}?c=${encodeURIComponent(id)}` : pathname);
   }, []);
 
   // 넓은 화면(lg 이상)에서는 패널이 오른쪽에 떠 있다

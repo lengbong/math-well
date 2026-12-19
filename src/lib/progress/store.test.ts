@@ -103,6 +103,27 @@ describe("XP (DESIGN 7장: 단계 5, 확인 문제 5, 왜? 2, 도전 10/20/30, �
   });
 });
 
+describe("recordAttempt: 오답 노트", () => {
+  it("풀이 같이 보기(reveal)는 놓친 것으로 보고 오답 노트에 넣지만, xp도 맞힌 날도 주지 않는다", async () => {
+    const { progress } = await pageWithChild();
+    progress.getState().recordAttempt("e6-ratio", "c:boss", { t: "reveal" }, { xp: 3 });
+    const q = progress.getState().concepts["e6-ratio"].qs?.["c:boss"];
+    expect(q).toEqual({ miss: 1, note: 1 });
+    expect(progress.getState().xp).toBe(0);
+  });
+
+  it("전에 맞힌 문제에서 풀이를 보면 맞힌 날은 남기고 다시 오답 노트로", async () => {
+    const { progress } = await pageWithChild();
+    const s = progress.getState();
+    s.recordAttempt("e6-ratio", "c:a", { t: "solved", wrong: 0, hints: 0 });
+    s.recordAttempt("e6-ratio", "c:a", { t: "reveal" });
+    const q = progress.getState().concepts["e6-ratio"].qs?.["c:a"];
+    expect(q?.ok).toBe("2026-03-15");
+    expect(q?.note).toBe(1);
+    expect(q?.miss).toBeUndefined();
+  });
+});
+
 describe("statusOf", () => {
   it("기록이 없으면 new, 있으면 learning, 익히면 mastered", async () => {
     const { page, progress } = await pageWithChild();

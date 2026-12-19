@@ -65,8 +65,10 @@ export type AttemptEvent =
   | { t: "miss" }
   | { t: "hint"; n: number }
   | { t: "solved"; wrong: number; hints: number }
-  /** 복습에서 "넘어갈게요"(놓친 것으로 본다) */
-  | { t: "skip" };
+  /** 복습에서 "잘 모르겠어요, 풀이 볼게요"(놓친 것으로 본다) */
+  | { t: "skip" }
+  /** 힌트를 다 쓰고도 막혀 "풀이 같이 보기"를 열었다(놓친 것으로 본다 — 맞힌 것으로 세지 않고 오답 노트로) */
+  | { t: "reveal" };
 
 export interface ProgressData {
   version: 1;
@@ -241,7 +243,7 @@ export const useProgress = create<State>()(
               q.note = 1;
               delete q.run;
             };
-            if (ev.t === "miss" || ev.t === "skip") {
+            if (ev.t === "miss" || ev.t === "skip" || ev.t === "reveal") {
               if (!q.ok) q.miss = 1;
               toNote();
             } else if (ev.t === "hint") {

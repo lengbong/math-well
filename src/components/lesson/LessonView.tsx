@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Challenge, Lesson, WhyNode } from "@/content/types";
 import { getConcept, nextOf } from "@/content/graph";
-import { lessonLoaders } from "@/content/lessons/registry.gen";
+import { READY_IDS, lessonLoaders } from "@/content/lessons/registry.gen";
 import { Md } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
 import { bringIntoView, teacherSpot } from "@/components/teacher/scroll";
@@ -14,7 +14,9 @@ import { TeacherAside, TeacherDock } from "@/components/teacher/TeacherPanel";
 import { useTeacherClass } from "@/components/teacher/useTeacherClass";
 import type { TutorContext } from "@/components/tutor/TutorPanel";
 import { useProgress, useProgressReady, type AttemptEvent } from "@/lib/progress/store";
+import { announceMastery } from "@/lib/celebrate";
 import { challengeKey } from "@/lib/review/questions";
+import { useTutorConnected } from "@/lib/tutor/settings";
 import { sfx } from "@/lib/sound";
 import { TeacherTouch } from "./Blocks";
 import { Challenges } from "./Challenges";
@@ -85,8 +87,16 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
       useProgress.getState().markMastered(id);
       setCelebrate(true);
       sfx.master();
+      // 익힘 구역은 맨 아래라 지금 화면 밖이다 — 화면 위에 알림을 띄운다(방금 푼 풀이는 그대로 보인다)
+      const next = nextOf(id).find((n) => READY_IDS.includes(n.id));
+      announceMastery({
+        conceptId: id,
+        title: concept.title,
+        hasCard: !!lesson.summary,
+        next: next ? { id: next.id, title: next.title } : null,
+      });
     }
-  }, [lesson, id]);
+  }, [lesson, id, concept.title]);
 
   /* ── 단계 ── */
   const [currentOverride, setCurrent] = useState<number | null>(null);
@@ -104,6 +114,8 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
 
   /* ── 튜터 ── */
   const isDesktop = useIsDesktop();
+  // 튜터가 연결되지 않았으면 떠 있는 단추를 두지 않는다(눌러도 "연결되지 않았어요"뿐이라)
+  const tutorConnected = useTutorConnected();
   const [tutorOpen, setTutorOpen] = useState(false);
   const [panelKey, setPanelKey] = useState(0);
   const [seed, setSeed] = useState<string | undefined>();
@@ -292,7 +304,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
       </main>
 
       {teaching && !isDesktop && <TeacherDock teacher={teacher} stepCount={lesson?.steps.length ?? 0} conceptId={id} />}
-      {!teaching && !tutorOpen && <TutorOpenButton onClick={() => askTutor()} />}
+      {!teaching && !tutorOpen && tutorConnected && <TutorOpenButton onClick={() => askTutor()} />}
       {!teaching && tutorOpen && !isDesktop && <TutorSheet conceptId={id} context={tutorContext} panelKey={panelKey} onClose={closeTutor} />}
     </LessonContext.Provider>
   );

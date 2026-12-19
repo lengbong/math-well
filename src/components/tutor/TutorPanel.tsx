@@ -7,7 +7,7 @@ import { getConcept } from "@/content/graph";
 import { useProgress } from "@/lib/progress/store";
 import { askTutor, loadConversation, saveConversation, STORED_MESSAGES, TutorError } from "@/lib/tutor/client";
 import { TUTOR_LIMITS, type TutorMessage } from "@/lib/tutor/protocol";
-import { useTutorSettings } from "@/lib/tutor/settings";
+import { useTutorConnected } from "@/lib/tutor/settings";
 
 export interface TutorContext {
   /** 지금 보고 있는 단계 제목 */
@@ -86,6 +86,7 @@ function TutorConversation({
 }) {
   const concept = getConcept(conceptId);
   const countTutorAsk = useProgress((s) => s.countTutorAsk);
+  const connected = useTutorConnected();
 
   const [messages, setMessages] = useState<TutorMessage[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -154,6 +155,8 @@ function TutorConversation({
       });
     try {
       await askTutor({ conceptId, messages: history, context: requestContext, signal: ctrl.signal, onText: setAnswer });
+      // "묻는 용기" 배지는 튜터가 실제로 답한 질문만 센다(연결 안 됨·오류로 끝난 질문은 세지 않는다)
+      if (!ctrl.signal.aborted) countTutorAsk();
     } catch (err) {
       if (!ctrl.signal.aborted) {
         const e = err instanceof TutorError ? err : new TutorError("network");
@@ -172,8 +175,7 @@ function TutorConversation({
 
   const send = (raw: string) => {
     const text = raw.trim().slice(0, TUTOR_LIMITS.userChars);
-    if (!text || busy) return;
-    countTutorAsk();
+    if (!text || busy || !connected) return;
     setInput("");
     const next: TutorMessage[] = [...messages, { role: "user", content: text }];
     void run(next.slice(-STORED_MESSAGES));
@@ -218,8 +220,6 @@ function TutorConversation({
     } else send(s.text);
   };
 
-  const settings = useTutorSettings();
-  const connected = !!settings || !!process.env.NEXT_PUBLIC_TUTOR_URL;
   // 설정이 없으면 묻기 전부터 안내한다
   const shown: Problem = problem ?? (connected ? null : { code: "no_key" });
   const noKey = shown?.code === "no_key" || shown?.code === "auth_failed";
@@ -279,7 +279,7 @@ function TutorConversation({
                   key={s.label}
                   type="button"
                   onClick={() => pickStarter(s)}
-                  disabled={busy}
+                  disabled={busy || !connected}
                   className="rounded-full border border-line bg-paper px-3 py-1.5 text-left text-sm text-ink-soft hover:border-brand hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50"
                 >
                   {s.label}
@@ -356,11 +356,12 @@ function TutorConversation({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKeyDown}
+            disabled={!connected}
             maxLength={TUTOR_LIMITS.userChars}
             rows={2}
             placeholder={noKey ? "튜터가 아직 연결되지 않았어요" : "궁금한 걸 적어 보세요"}
             title="Enter 보내기 · Shift+Enter 줄바꿈"
-            className="max-h-40 min-h-11 flex-1 resize-none rounded-xl border border-line bg-paper px-3 py-2 text-sm leading-relaxed text-ink placeholder:text-ink-faint focus:border-brand focus:outline-none"
+            className="max-h-40 min-h-11 flex-1 resize-none rounded-xl border border-line bg-paper px-3 py-2 text-sm leading-relaxed text-ink placeholder:text-ink-faint focus:border-brand focus:outline-none disabled:cursor-not-allowed disabled:bg-sunken"
           />
           {busy ? (
             <button
@@ -373,7 +374,7 @@ function TutorConversation({
           ) : (
             <button
               type="submit"
-              disabled={!input.trim()}
+              disabled={!input.trim() || !connected}
               className="h-11 shrink-0 rounded-xl bg-brand px-3.5 text-sm font-medium text-surface hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-40"
             >
               보내기

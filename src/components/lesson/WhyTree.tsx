@@ -13,6 +13,7 @@ import { digHref } from "./strand";
 import { MdInline } from "@/components/common/Md";
 import { sfx } from "@/lib/sound";
 import { Pago } from "@/story";
+import { useTutorConnected } from "@/lib/tutor/settings";
 
 /** 깊이별 우물 벽 색(1=얕음 → 3+=깊음) */
 const WALL = ["border-brand-soft", "border-brand", "border-brand-deep"];
@@ -71,6 +72,8 @@ function WhyItem({
 }) {
   const [open, setOpen] = useState(false);
   const { askTutor, conceptId } = useLesson();
+  // 튜터가 연결되지 않았으면 "튜터에게 묻기"를 두지 않는다(수업 중 선생님도 같은 튜터로 답한다)
+  const tutorConnected = useTutorConnected();
   const here = [...path, node.question];
   const lvl = Math.min(depth, 3) - 1;
   const root = node.leadsTo ? getConcept(node.leadsTo) : undefined;
@@ -130,6 +133,7 @@ function WhyItem({
                 ↓ 뿌리 개념 ‘{root.title}’로 내려가기
               </Link>
             )}
+            {tutorConnected && (
             <button
               type="button"
               onClick={() => askTutor(node.question, here)}
@@ -137,6 +141,7 @@ function WhyItem({
             >
               그래도 모르겠어요 → 튜터에게 묻기
             </button>
+            )}
           </div>
         </div>
       )}

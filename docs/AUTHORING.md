@@ -61,6 +61,8 @@
   npm run e2e -- --only=e6-ratio,m1-*   # 일부만
   npm run e2e:puzzles              # 모든 퍼즐을 실제 조작으로 풀어 "맞았어요" 확인(+ 처음 상태 검사)
   npm run e2e:puzzles -- --only=e6-ratio --key=c:big-jug --shots --out=shots
+  npm run e2e:numeric              # 수 입력 도전 과제마다 정답("3/4", "35%"…)은 맞고, 틀린 값은 아닌지
+  npm run e2e:flows                # 화면 흐름: 첫 등록 화면(320·360·390폭), 지도 주소 새로 고침, 풀이 같이 보기, 어림한 값, 마무리·익힘 알림, 튜터 입구
   ```
   `scripts/e2e/`가 `out/`을 `/math-well/` 하위 경로로 직접 띄운다(포트 3141~3149 중 빈 곳, `--port`로 지정 가능). Playwright는 전역 설치본을 쓴다. 프로필 화면은 프로필을 미리 심어 건너뛴다.
 - 새 퍼즐을 만들면 학생이 할 조작(마우스·키보드)을 적는다. 여럿이 동시에 작업할 때는 `scripts/e2e/recipes/<단원>.ts`에 파일을 나눠 쓴다(같은 폴더 README). 조작이 없으면 `e2e:puzzles`가 실패로 알린다.

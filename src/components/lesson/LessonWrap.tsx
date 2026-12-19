@@ -12,6 +12,9 @@ import { useProgress } from "@/lib/progress/store";
 
 const EMPTY: string[] = [];
 
+/** 마무리 제목의 id — 마지막 단계를 마치면 StepFlow가 이리로 데려온다 */
+export const WRAP_TITLE_ID = "wrap-title";
+
 export function LessonWrap({
   concept,
   lesson,
@@ -28,8 +31,8 @@ export function LessonWrap({
   if (!lesson.outro?.length && !lesson.summary) return null;
   const note = wrapNote({ mastered, justMastered, left: challengesToCollect(lesson, challengesDone) });
   return (
-    <section aria-labelledby="wrap-title" className="mb-10" data-lesson-wrap>
-      <h2 id="wrap-title" className="mb-3 text-lg font-bold text-ink">
+    <section aria-labelledby={WRAP_TITLE_ID} className="mb-10" data-lesson-wrap>
+      <h2 id={WRAP_TITLE_ID} tabIndex={-1} className="mb-3 scroll-mt-24 text-lg font-bold text-ink outline-none">
         마무리
       </h2>
       {lesson.outro?.length ? <ComicStrip panels={lesson.outro} grade={concept.grade} label="마무리 만화" /> : null}

@@ -5,6 +5,7 @@ import { levelOf } from "@/lib/progress/store";
 import { WellMark } from "@/components/shell/WellMark";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { ProfileForm } from "./ProfileForm";
+import { Pago } from "@/story/Pago";
 
 /** "누가 공부하나요?" — 처음 열 때, 그리고 아이가 둘 이상이면 새 탭을 열 때마다 나온다. */
 export function ProfilePicker() {
@@ -20,15 +21,22 @@ export function ProfilePicker() {
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-4 pt-10 pb-16 sm:pt-16">
-      <WellMark className="h-12 w-12" />
-      <h1 className="mt-4 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-        {first ? "반가워요! 누가 공부할까요?" : "누가 공부하나요?"}
-      </h1>
-      <p className="mt-2 text-center text-sm text-ink-soft">
-        {first
-          ? "이름을 등록하면 기록이 따로 쌓여요. 형제자매도 각자 등록할 수 있어요."
-          : "자기 이름을 눌러 시작하세요. 기록은 아이마다 따로 쌓여요."}
-      </p>
+      {first ? (
+        // 맨 처음 화면: 파고가 아이에게 직접 인사한다(부모님 안내는 카드 아래 작은 글로)
+        <>
+          <Pago size={88} mood="happy" pose="cheer" />
+          <h1 className="mt-3 text-center text-2xl font-bold tracking-tight text-ink sm:text-3xl">안녕하세요! 길잡이 두더지 파고예요</h1>
+          <p className="mt-2 max-w-md text-center text-ink-soft">
+            수학 우물을 한 칸씩 같이 파 내려가 봐요. 먼저 이름이랑 학년을 알려 줄래요?
+          </p>
+        </>
+      ) : (
+        <>
+          <WellMark className="h-12 w-12" />
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-ink sm:text-3xl">누가 공부하나요?</h1>
+          <p className="mt-2 text-center text-sm text-ink-soft">자기 이름을 눌러 시작하세요. 기록은 아이마다 따로 쌓여요.</p>
+        </>
+      )}
 
       {!adding && (
         <ul className="mt-8 grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
@@ -69,7 +77,7 @@ export function ProfilePicker() {
 
       {adding && (
         <div className="mt-8 w-full max-w-md rounded-card border border-line bg-surface p-5 shadow-card sm:p-6">
-          <h2 className="mb-4 text-lg font-bold text-ink">{first ? "첫 번째 아이 등록" : "아이 추가"}</h2>
+          <h2 className="mb-4 text-lg font-bold text-ink">{first ? "내 이름과 학년" : "아이 추가"}</h2>
           <ProfileForm
             submitLabel="시작하기"
             usedColors={profiles.map((p) => p.color)}
@@ -80,6 +88,11 @@ export function ProfilePicker() {
             }}
           />
         </div>
+      )}
+      {adding && first && (
+        <p className="mt-4 max-w-md text-center text-xs text-ink-soft">
+          부모님께: 기록은 이 기기의 브라우저에만 이름별로 따로 쌓여요. 형제자매도 나중에 각자 등록할 수 있어요.
+        </p>
       )}
     </main>
   );

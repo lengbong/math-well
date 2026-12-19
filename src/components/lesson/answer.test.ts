@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { closeEnough, parseNumeric } from "./answer";
+import { COMMA_MSG, FORMAT_MSG, checkNumeric, closeEnough, parseNumeric } from "./answer";
 
 /** QuestionCard가 숫자 답을 채점하는 방식 그대로: 읽을 수 없으면 null, 아니면 맞았는지 */
 function grade(input: string, answer: number, opts: { unit?: string; tolerance?: number } = {}) {
@@ -243,5 +243,70 @@ describe("채점(읽기 + 비교)", () => {
   it("읽을 수 없는 답은 오답이 아니라 '읽을 수 없음'이다", () => {
     expect(grade("모르겠어요", 3)).toBeNull();
     expect(grade("", 0)).toBeNull();
+  });
+});
+
+describe("checkNumeric: 채점 결과", () => {
+  const prob = { answer: 18 / 67 };
+  it("분수로 쓰면 맞는다", () => {
+    expect(checkNumeric("18/67", prob).kind).toBe("right");
+    expect(checkNumeric("180/670", prob).kind).toBe("right");
+  });
+
+  it("끝없는 소수를 어림해 쓰면 틀린 게 아니라 '거의 맞아요'", () => {
+    for (const s of ["0.27", "0.269", "0.2687", "0.3"]) {
+      const v = checkNumeric(s, prob);
+      expect(v.kind, s).toBe("near");
+      if (v.kind === "near") expect(v.msg).toContain("분수");
+    }
+  });
+
+  it("단위가 없는 문제에 퍼센트로 써도 읽는다", () => {
+    expect(checkNumeric("27%", prob).kind).toBe("near");
+    expect(checkNumeric("26.87 %", prob).kind).toBe("near");
+    expect(checkNumeric("25%", { answer: 0.25 }).kind).toBe("right");
+    // 답이 27인 "몇 퍼센트" 문제에 %를 붙여 써도 맞는다
+    expect(checkNumeric("27%", { answer: 27 }).kind).toBe("right");
+  });
+
+  it("단위가 %인 문제는 그대로 읽는다", () => {
+    expect(checkNumeric("35%", { answer: 35, unit: "%" }).kind).toBe("right");
+    expect(checkNumeric("0.35", { answer: 35, unit: "%" }).kind).toBe("wrong");
+  });
+
+  it("어림한 값이 아니면 그냥 틀렸다", () => {
+    expect(checkNumeric("0.2", prob).kind).toBe("wrong");
+    expect(checkNumeric("0.28", prob).kind).toBe("wrong");
+    expect(checkNumeric("1/4", prob).kind).toBe("wrong");
+    // 정수로 반올림한 값은 어림으로 보지 않는다(2.5에 3은 그냥 틀림)
+    expect(checkNumeric("3", { answer: 2.5 }).kind).toBe("wrong");
+    expect(checkNumeric("0", { answer: 0.004 }).kind).toBe("wrong");
+    expect(checkNumeric("0.0", { answer: 0.004 }).kind).toBe("wrong");
+  });
+
+  it("끝나는 소수를 반올림해 쓰면 끝자리까지 부탁한다", () => {
+    const v = checkNumeric("0.13", { answer: 0.125 });
+    expect(v.kind).toBe("near");
+    if (v.kind === "near") expect(v.msg).toContain("끝자리");
+  });
+
+  it("쉼표를 소수점으로 쓰면 쓰는 법을 알려 준다", () => {
+    expect(checkNumeric("0,75", { answer: 0.75 })).toEqual({ kind: "format", msg: COMMA_MSG });
+    expect(checkNumeric("2,5", { answer: 2.5 }).kind).toBe("format");
+    expect(checkNumeric("-0,5", { answer: -0.5 }).kind).toBe("format");
+    // 천 단위 쉼표는 그대로 읽는다
+    expect(checkNumeric("1,200", { answer: 1200 }).kind).toBe("right");
+    expect(checkNumeric("12,345.6", { answer: 12345.6 }).kind).toBe("right");
+    expect(checkNumeric("1,200원", { answer: 1200, unit: "원" }).kind).toBe("right");
+  });
+
+  it("읽을 수 없으면 형식 안내", () => {
+    expect(checkNumeric("삼분의 사", { answer: 0.75 })).toEqual({ kind: "format", msg: FORMAT_MSG });
+    expect(checkNumeric("3:4", { answer: 0.75 }).kind).toBe("format");
+  });
+
+  it("허용 오차가 있는 문제는 오차 안이면 맞는다", () => {
+    expect(checkNumeric("0.87", { answer: 0.872, tolerance: 0.005 }).kind).toBe("right");
+    expect(checkNumeric("0.50", { answer: 0.504, tolerance: 0.001 }).kind).toBe("near");
   });
 });

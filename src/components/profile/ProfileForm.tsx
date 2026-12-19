@@ -60,7 +60,8 @@ export function ProfileForm({
     >
       <div className="flex items-center gap-4">
         <ProfileAvatar profile={{ name: name || "?", color }} size="lg" />
-        <label className="flex flex-1 flex-col gap-1.5">
+        {/* min-w-0·w-full: 입력칸의 기본 폭이 좁은 휴대폰에서 카드 밖으로 밀고 나가지 않게 */}
+        <label className="flex min-w-0 flex-1 flex-col gap-1.5">
           <span className="text-sm font-semibold text-ink">이름</span>
           <input
             value={name}
@@ -68,7 +69,8 @@ export function ProfileForm({
             maxLength={NAME_MAX}
             placeholder="예: 서준"
             autoFocus
-            className="h-11 rounded-xl border border-line bg-surface px-3 text-base text-ink outline-none focus:border-brand"
+            aria-describedby={ok ? undefined : `${uid}-need-name`}
+            className="h-11 w-full min-w-0 rounded-xl border border-line bg-surface px-3 text-base text-ink outline-none focus:border-brand"
           />
         </label>
       </div>
@@ -117,7 +119,7 @@ export function ProfileForm({
         </div>
       </fieldset>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="submit"
           disabled={!ok}
@@ -133,6 +135,11 @@ export function ProfileForm({
           >
             취소
           </button>
+        )}
+        {!ok && (
+          <p id={`${uid}-need-name`} className="text-sm text-ink-soft">
+            이름을 쓰면 시작할 수 있어요.
+          </p>
         )}
       </div>
     </form>

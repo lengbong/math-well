@@ -19,6 +19,7 @@ import { StrandGlyph } from "../StrandGlyph";
 import { PagoHero } from "./PagoBubble";
 import { RecentCards } from "./RecentCards";
 import { wellModel, type WellModel } from "./well";
+import { useTutorConnected } from "@/lib/tutor/settings";
 
 const READY = new Set(READY_IDS);
 /** 낱말 잇기표(U+2060): 닫는 따옴표와 조사 사이에서 줄이 바뀌지 않게 */
@@ -57,6 +58,7 @@ const secondaryBtn =
 /* ───────── 처음 온 아이 ───────── */
 
 function Welcome({ grade }: { grade?: GradeId }) {
+  const tutorConnected = useTutorConnected();
   const model = useMemo(() => wellModel(CONCEPTS, {}, grade), [grade]);
   const pick = pagoPick(CONCEPTS, {}, READY, grade);
   const start = pick?.concept;
@@ -101,7 +103,12 @@ function Welcome({ grade }: { grade?: GradeId }) {
         <ol className="mt-4 grid gap-3 sm:grid-cols-3">
           {[
             ["먼저 만져 봐요", "점을 끌고, 막대를 밀고, 도형을 잘라 봐요. 정의는 그다음이에요."],
-            ["막히면 아래로", "\"왜?\"를 누르면 더 기초가 되는 개념으로 내려가요. 바닥에는 AI 튜터가 기다려요."],
+            [
+              "막히면 아래로",
+              tutorConnected
+                ? "\"왜?\"를 누르면 더 기초가 되는 개념으로 내려가요. 바닥에는 AI 튜터가 기다려요."
+                : "\"왜?\"를 누르면 더 기초가 되는 개념으로 내려가요. 힌트를 다 봐도 막히면 풀이를 같이 봐요.",
+            ],
             ["틀려도 괜찮아요", "오답에 벌점은 없어요. 모르는 건 부끄러운 게 아니라, 아래 계단이 비어 있다는 신호예요."],
           ].map(([t, d], i) => (
             <li key={t} className="rounded-card border border-line bg-surface p-5">

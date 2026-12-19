@@ -106,6 +106,8 @@ function RunSet({ items, onAgain, onClose }: { items: ReviewItem[]; onAgain: () 
   const [idx, setIdx] = useState(0);
   const [results, setResults] = useState<Record<string, Result>>({});
   const [finished, setFinished] = useState<Record<string, boolean>>({});
+  // "잘 모르겠어요"를 누른 문제 — 풀이를 펼쳐 보여 준 뒤에 넘어간다
+  const [shown, setShown] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);
   const item = items[idx];
   const done = idx >= items.length;
@@ -126,6 +128,8 @@ function RunSet({ items, onAgain, onClose }: { items: ReviewItem[]; onAgain: () 
   const onAttempt = (it: ReviewItem) => (ev: AttemptEvent) => {
     useProgress.getState().recordAttempt(it.conceptId, it.key, ev, { xp: XP.review });
     if (ev.t === "solved") record(it, { solved: true, clean: ev.wrong === 0 && ev.hints < 2 });
+    // 힌트를 다 쓰고 "풀이 같이 보기"를 열었다 — 놓친 것으로 보고 "다음 문제"를 연다
+    if (ev.t === "reveal") record(it, { solved: false, clean: false });
   };
 
   const go = () => {
@@ -134,10 +138,11 @@ function RunSet({ items, onAgain, onClose }: { items: ReviewItem[]; onAgain: () 
     requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
+  // 답을 모른 채 넘어가지 않게, 풀이를 펼친 다음 "다음 문제"로 간다
   const skip = (it: ReviewItem) => {
     useProgress.getState().recordAttempt(it.conceptId, it.key, { t: "skip" });
     record(it, { solved: false, clean: false });
-    go();
+    setShown((m) => ({ ...m, [itemId(it)]: true }));
   };
 
   if (done) return <Summary items={items} results={results} finished={finished} onAgain={onAgain} onClose={onClose} />;
@@ -179,12 +184,16 @@ function RunSet({ items, onAgain, onClose }: { items: ReviewItem[]; onAgain: () 
           <MdInline>{item.source}</MdInline>
         </p>
         <div className="mt-3">
-          <QuestionCard question={item.question} onAttempt={onAttempt(item)} />
+          <QuestionCard question={item.question} onAttempt={onAttempt(item)} revealed={!!shown[itemId(item)]} />
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           {r ? (
             <p className="text-sm text-ink-soft" role="status">
-              {r.clean ? `좋아요, 잘 기억하고 있어요! +${XP.review} XP` : `맞혔어요! +${XP.review} XP · 오답 노트에 담아 둘게요`}
+              {!r.solved
+                ? "풀이를 읽고 넘어가요 · 오답 노트에 담아 둘게요"
+                : r.clean
+                  ? `좋아요, 잘 기억하고 있어요! +${XP.review} XP`
+                  : `맞혔어요! +${XP.review} XP · 오답 노트에 담아 둘게요`}
             </p>
           ) : (
             <button
@@ -192,7 +201,7 @@ function RunSet({ items, onAgain, onClose }: { items: ReviewItem[]; onAgain: () 
               onClick={() => skip(item)}
               className="min-h-11 rounded-full px-3 text-sm text-ink-soft transition hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
             >
-              잘 모르겠어요, 넘어갈게요
+              잘 모르겠어요, 풀이 볼게요
             </button>
           )}
           {r && (

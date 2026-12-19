@@ -130,13 +130,14 @@ function NoteRow({
   onToggle: () => void;
 }) {
   const [tries, setTries] = useState(0);
-  const [last, setLast] = useState<"clean" | "messy" | null>(null);
+  const [last, setLast] = useState<"clean" | "messy" | "revealed" | null>(null);
   const conquered = !stat.note;
   const run = stat.run ?? 0;
 
   const onAttempt = (ev: AttemptEvent) => {
     useProgress.getState().recordAttempt(row.conceptId, row.key, ev, { xp: XP.review });
     if (ev.t === "solved") setLast(ev.wrong === 0 && ev.hints < 2 ? "clean" : "messy");
+    if (ev.t === "reveal") setLast("revealed");
   };
 
   return (
@@ -169,7 +170,9 @@ function NoteRow({
               <p className="text-sm text-ink">
                 {conquered
                   ? "두 번 연달아 맞혔어요. 오답 노트에서 뺐어요!"
-                  : last === "clean"
+                  : last === "revealed"
+                    ? "풀이를 다 읽었으면, 처음부터 혼자 다시 풀어 봐요."
+                    : last === "clean"
                     ? "깨끗하게 맞혔어요! 한 번 더 맞히면 노트에서 빠져요."
                     : "맞혔어요. 다음엔 힌트 없이 도전해 봐요. 언제든 다시 풀 수 있어요."}
               </p>

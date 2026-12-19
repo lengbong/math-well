@@ -17,7 +17,8 @@
     "test": "vitest run",
     "e2e": "node scripts/e2e/lessons.mjs",
     "e2e:puzzles": "npm run gen && tsx scripts/e2e/puzzles.ts",
-    "e2e:numeric": "npm run gen && tsx scripts/e2e/numeric.ts"
+    "e2e:numeric": "npm run gen && tsx scripts/e2e/numeric.ts",
+    "e2e:flows": "npm run gen && tsx scripts/e2e/flows.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

@@ -71,5 +71,14 @@ export function useTutorSettings(): TutorSettings | null {
   return useSyncExternalStore(subscribe, readTutorSettings, () => null);
 }
 
+/**
+ * 튜터를 쓸 수 있는지: 부모님이 이 기기에 키를 넣었거나, 빌드 때 중계 주소(NEXT_PUBLIC_TUTOR_URL)가 들어왔다.
+ * 연결되지 않았으면 아이 화면에서 튜터로 가는 길(떠 있는 단추, 왜? 나무의 링크)을 숨긴다 — 막다른 길이라서.
+ */
+export function useTutorConnected(): boolean {
+  const settings = useTutorSettings();
+  return !!settings || !!process.env.NEXT_PUBLIC_TUTOR_URL;
+}
+
 /** 화면에 보여 줄 때 키를 가린다: sk-ant-…abcd */
 export const maskKey = (k: string) => (k.length > 12 ? `${k.slice(0, 7)}…${k.slice(-4)}` : "••••");

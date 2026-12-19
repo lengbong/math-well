@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   announceLevelUp,
+  announceMastery,
   dismissLevelUp,
+  dismissMastery,
   isQuietJump,
   LEVEL_UP_LEAVE_MS,
   levelUpTo,
@@ -43,7 +45,7 @@ describe("levelUpTo", () => {
 describe("레벨 업 알림", () => {
   afterEach(() => {
     vi.useRealTimers();
-    useCelebration.setState({ levelUp: null });
+    useCelebration.setState({ levelUp: null, mastery: null });
   });
 
   it("알리면 보이고, 닫으면 사라지는 움직임 뒤에 비워진다", () => {
@@ -73,5 +75,44 @@ describe("레벨 업 알림", () => {
     announceLevelUp(3);
     vi.advanceTimersByTime(LEVEL_UP_LEAVE_MS * 2);
     expect(useCelebration.getState().levelUp).toMatchObject({ level: 3, leaving: false });
+  });
+});
+
+describe("익힘 알림", () => {
+  const note = { conceptId: "e6-ratio", title: "비율", hasCard: true, next: { id: "e6-percent", title: "백분율" } };
+  afterEach(() => {
+    vi.useRealTimers();
+    useCelebration.setState({ levelUp: null, mastery: null });
+  });
+
+  it("알리면 보이고, 닫으면 비워진다", () => {
+    vi.useFakeTimers();
+    announceMastery(note);
+    const m = useCelebration.getState().mastery;
+    expect(m).toMatchObject({ title: "비율", level: null, leaving: false });
+    dismissMastery(m!.seq);
+    vi.advanceTimersByTime(LEVEL_UP_LEAVE_MS);
+    expect(useCelebration.getState().mastery).toBeNull();
+  });
+
+  it("익힌 뒤 오른 레벨은 알림을 따로 띄우지 않고 익힘 알림에 적는다", () => {
+    announceMastery(note);
+    announceLevelUp(2);
+    expect(useCelebration.getState().levelUp).toBeNull();
+    expect(useCelebration.getState().mastery?.level).toBe(2);
+  });
+
+  it("막 뜬 레벨 알림은 거두고 익힘 알림에 함께 적는다", () => {
+    announceLevelUp(3);
+    announceMastery(note);
+    expect(useCelebration.getState().levelUp).toBeNull();
+    expect(useCelebration.getState().mastery?.level).toBe(3);
+  });
+
+  it("익힘 알림이 사라지는 중이면 레벨 알림은 따로 뜬다", () => {
+    announceMastery(note);
+    dismissMastery();
+    announceLevelUp(4);
+    expect(useCelebration.getState().levelUp).toMatchObject({ level: 4 });
   });
 });

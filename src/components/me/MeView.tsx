@@ -16,6 +16,7 @@ import { useActiveProfile } from "@/lib/progress/profiles";
 import { Heatmap } from "./Heatmap";
 import { Medal } from "./Medal";
 import { SoundSettingsPanel } from "./SoundSettings";
+import { useTutorConnected } from "@/lib/tutor/settings";
 
 const card = "rounded-card border border-line bg-surface p-5";
 
@@ -28,9 +29,14 @@ export function MeView() {
   const widgetsTried = useProgress((s) => s.widgetsTried);
   const tutorAsks = useProgress((s) => s.tutorAsks);
 
+  // 튜터가 연결되지 않았으면 얻을 수 없는 "묻는 용기"는 보이지 않는다(이미 얻었으면 그대로 둔다)
+  const tutorConnected = useTutorConnected();
   const badges = useMemo(
-    () => computeBadges({ version: 1, concepts, xp, days, widgetsTried, tutorAsks }, CONCEPTS),
-    [concepts, xp, days, widgetsTried, tutorAsks],
+    () =>
+      computeBadges({ version: 1, concepts, xp, days, widgetsTried, tutorAsks }, CONCEPTS).filter(
+        (b) => tutorConnected || b.id !== "tutor-10" || b.earned,
+      ),
+    [concepts, xp, days, widgetsTried, tutorAsks, tutorConnected],
   );
 
   if (!ready) return <div className="min-h-[70vh]" aria-busy="true" />;

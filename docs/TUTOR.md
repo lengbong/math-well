@@ -4,7 +4,8 @@
 > - 부모님이 **내 기록 → AI 튜터 설정**에 Anthropic API 키를 넣으면, 키는 그 컴퓨터 브라우저의 localStorage(`mathwell:tutor-settings`)에만 저장되고 브라우저가 Anthropic API를 바로 부른다(`src/lib/tutor/direct.ts`, SDK `dangerouslyAllowBrowser`). 같은 컴퓨터의 모든 프로필이 함께 쓴다.
 > - 모델: 기본 `claude-opus-5-5`, 설정에서 Sonnet 5.5 / Haiku 5.5로 바꿀 수 있다. effort `low`, max_tokens 6000, 자동 캐시. Opus·Sonnet은 거절 시 서버 쪽 대체(`server-side-fallback-2026-07-01`, `fallbacks: "default"`), Haiku 5.5는 대체가 없어 거절을 그대로 안내한다.
 > - "연결 확인"은 답을 만들지 않는 모델 조회(`models.retrieve`)라 비용이 없다.
-> - 키가 없으면 패널이 묻기 전부터 "아직 연결되지 않았어요"와 설정 링크를 보여 준다.
+> - 연결되기 전(키도 `NEXT_PUBLIC_TUTOR_URL`도 없음)에는 아이 화면의 튜터 입구를 숨긴다: 레슨의 떠 있는 "튜터에게 묻기" 단추, "왜?" 나무 끝의 튜터 링크, 홈 안내 문구, 튜터 배지(`useTutorConnected`, `src/lib/tutor/settings.ts`). 내 기록의 설정 카드는 그대로 둔다.
+> - 패널이 열려 있는데 키가 없으면(설정에서 키를 지운 경우) 묻기 전부터 "아직 연결되지 않았어요"와 설정 링크를 보여 주고, 입력을 막는다. 질문 수는 답을 받은 뒤에만 센다.
 > - 대안: 빌드 때 `NEXT_PUBLIC_TUTOR_URL`(키를 숨긴 중계 서버)을 주면 키가 없는 컴퓨터는 그 주소로 묻는다. 형식은 아래 API 절과 같다.
 > - 한계: 키가 브라우저에 있으므로, 그 컴퓨터를 쓰는 사람은 개발자 도구로 키를 볼 수 있다. 결제 한도가 낮은 전용 키와 콘솔의 월 사용 한도를 권한다.
 > - 아래 "API" 절은 원래 서버 경로(지금은 지움, git 기록에 있음) 기준이다.

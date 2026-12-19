@@ -8,6 +8,7 @@ import type { LessonStep } from "@/content/types";
 import { Blocks } from "./Blocks";
 import { sfx } from "@/lib/sound";
 import { Pago } from "@/story";
+import { WRAP_TITLE_ID } from "./LessonWrap";
 
 /** 선생님과 함께 수업 중일 때 선생님이 어디까지 칠판에 꺼냈는지 */
 export interface TeacherBoard {
@@ -39,13 +40,23 @@ export function StepFlow({
   const focusRef = useRef<HTMLHeadingElement>(null);
   const shown = useRef(current);
 
-  // "다음"을 누르면 새 단계 제목으로 초점과 화면을 옮긴다(처음 그릴 때는 그대로)
+  // "다음"을 누르면 새 단계 제목으로 초점과 화면을 옮긴다(처음 그릴 때는 그대로).
+  // 마지막 단계를 마치면 바로 아래 마무리(이야기의 끝·한 장 정리)로 데려간다.
   useEffect(() => {
     if (shown.current === current) return;
     shown.current = current;
+    if (current >= steps.length) {
+      const raf = requestAnimationFrame(() => {
+        const wrap = document.getElementById(WRAP_TITLE_ID);
+        if (!wrap) return;
+        wrap.focus({ preventScroll: true });
+        wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      return () => cancelAnimationFrame(raf);
+    }
     focusRef.current?.focus({ preventScroll: true });
     focusRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [current]);
+  }, [current, steps.length]);
 
   const allDone = current >= steps.length;
   const togglePeek = (id: string) => (sfx.fold(!peek.includes(id)), setPeek((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id])));
@@ -131,7 +142,8 @@ export function StepFlow({
             <Pago size={48} mood="happy" pose="cheer" />
           </span>
           <p className="text-sm text-ink" role="status">
-            단계를 모두 마쳤어요. 궁금한 게 남았다면 아래 <b>왜?</b>로 파고들고, <b>도전 과제</b>로 확인해 봐요.
+            단계를 모두 마쳤어요. 아래 <b>마무리</b>에서 이야기의 끝과 한 장 정리를 보고, 궁금한 게 남았다면 <b>왜?</b>로 파고들고,{" "}
+            <b>도전 과제</b>로 확인해 봐요.
           </p>
         </div>
       )}
