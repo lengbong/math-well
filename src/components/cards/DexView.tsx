@@ -1,7 +1,7 @@
 "use client";
 /**
  * 한 장 정리 도감(/cards): 카드 212장을 교육과정 순서로 학년마다 늘어놓는다.
- * - 모은 카드(익힌 개념)는 작은 카드 — 누르면 크게 본다(CardDialog). 정리는 화면 가까이 온 카드만 불러온다.
+ * - 모은 카드(익힌 개념)는 작은 카드 — 누르면 크게 본다(CardDialog). 그림은 화면 가까이 있는 카드에만 그린다.
  * - 아직 못 모은 자리는 개념 이름이 적힌 빈 카드 — 누르면 그 레슨으로 간다.
  * - 갈래로 거를 수 있고, 학년 단추로 건너뛴다.
  * - 주소 끝 #<개념 id>로 오면(레슨 마무리의 "도감 보기") 그 카드를 화면 가운데로 가져와 잠깐 표시한다.
@@ -189,7 +189,7 @@ export function DexView() {
   );
 }
 
-/** 모은 카드: 누르면 크게 본다. 정리는 화면 가까이 와야 불러온다 */
+/** 모은 카드: 누르면 크게 본다. 화면에서 멀어지면 이름 글만 남긴 같은 크기의 틀로 바꾼다(찾기·초점·스크롤 자리는 그대로) */
 function CollectedSlot({ concept, onOpen }: { concept: Concept; onOpen: (id: string) => void }) {
   const ref = useRef<HTMLButtonElement>(null);
   const near = useNearViewport(ref);
@@ -208,7 +208,7 @@ function CollectedSlot({ concept, onOpen }: { concept: Concept; onOpen: (id: str
   );
 }
 
-/** 화면 가까이 온 모은 카드: 정리를 불러와 작은 카드로(정리가 아직 없는 레슨이면 보석 카드) */
+/** 화면 가까이 있는 모은 카드: 정리를 읽어 작은 카드로(정리가 아직 없는 레슨이면 보석 카드) */
 function NearCard({ concept }: { concept: Concept }) {
   const summary = useLessonSummary(concept.id);
   if (summary === undefined) return <CardFrame concept={concept} loading />;
@@ -216,7 +216,7 @@ function NearCard({ concept }: { concept: Concept }) {
   return <GemCard concept={concept} />;
 }
 
-/** 그림을 불러오기 전의 작은 카드 틀(이름·번호는 바로 보인다) */
+/** 그림이 없는 작은 카드 틀(화면에서 멀거나 정리를 불러오는 중)(이름·번호는 바로 보인다) */
 function CardFrame({ concept, loading = false }: { concept: Concept; loading?: boolean }) {
   const s = CARD_STRAND[concept.strand];
   return (

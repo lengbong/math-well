@@ -15,6 +15,7 @@
     "report": "npm run gen && tsx scripts/report-content.ts",
     "sheet": "npm run gen && tsx scripts/anim-sheet.tsx",
     "sheet:lesson": "npm run gen && tsx scripts/lesson-sheet.tsx",
+    "pretest": "npm run gen",
     "test": "vitest run",
     "e2e": "node scripts/e2e/lessons.mjs",
     "e2e:puzzles": "npm run gen && tsx scripts/e2e/puzzles.ts",

@@ -33,7 +33,7 @@
   전 학년(초6~고3) 개념을 모두 그래프에 넣고, 레슨 파일이 있는 개념만 "준비됨"으로 열린다. 나머지는 지도에 "준비 중"으로 보인다.
 - **레슨(Lesson)**: `src/content/lessons/<conceptId>.ts`, `export default`. 파일을 만들면 자동 등록된다.
 - **위젯(Widget)**: `src/widgets/<이름>.tsx`, default 컴포넌트 + `meta`. 파일을 만들면 자동 등록된다.
-- 등록기: `npm run gen` (dev/build/typecheck/validate 앞에 자동 실행). `*.gen.ts`는 커밋하지 않는다. 위젯·그림·레슨·대본 목록과 함께 위젯마다 그 위젯을 쓰는 가장 낮은 학년(`src/widgets/grades.gen.ts`, 실험실의 학년 묶음)도 만든다.
+- 등록기: `npm run gen` (dev/build/typecheck/validate 앞에 자동 실행). `*.gen.ts`는 커밋하지 않는다. 위젯·그림·레슨·대본 목록과 함께 위젯마다 그 위젯을 쓰는 가장 낮은 학년(`src/widgets/grades.gen.ts`, 실험실의 학년 묶음)도 만든다. 레슨마다의 한 장 정리(`summary`)는 레슨을 실제로 불러와 색인 하나(`src/content/lessons/summaries.gen.ts`)로 뽑는다 — 도감·홈·지도의 카드는 레슨 파일을 받지 않고 이 색인만(그 화면에서 동적으로) 받는다. 그래서 개발 서버를 켜 둔 채 `summary`를 고쳤으면 `npm run gen`을 다시 돌려야 카드에 보인다.
 - 검사: `npm run validate` — id 중복, 없는 선수 개념, 순환, 없는 위젯, 정답 범위 등.
 
 ### 레슨의 구조
@@ -95,7 +95,7 @@
 - 레벨, 연속 학습일은 기록에서 계산한다(`levelOf`, `streakOf`).
 - 배지는 저장하지 않고 기록에서 계산한다(`src/lib/badges.ts`). 예: 첫 우물, 7일 연속, 깊이 파는 사람(왜? 30개), 갈래별 탐험가.
 - `/me`는 배지를 메달로 그린다(`src/components/me/Medal.tsx`): 얻으면 리본과 금빛 메달, 아직이면 점선 테두리와 진행(지금/목표). 새 배지·점수·화폐는 만들지 않는다.
-- 한 장 정리 카드도 저장하지 않는다 — 익힌 개념(`mastered`)이 곧 모은 카드다. 도감(`/cards`)의 요약은 화면 가까이 온 카드만 레슨 모듈에서 불러온다.
+- 한 장 정리 카드도 저장하지 않는다 — 익힌 개념(`mastered`)이 곧 모은 카드다. 도감(`/cards`)의 정리는 레슨 모듈이 아니라 빌드 전에 뽑은 색인(3장 등록기)에서 읽고, 그림은 화면 가까이 있는 카드에만 그린다(멀어지면 내리고 이름 글은 남긴다).
 - 레벨 업: `SoundBridge`가 알아채면 소리와 함께 파고가 잠깐 축하한다(`src/lib/celebrate.ts` → `LevelUpCelebration`). 몇 초 뒤 저절로 사라지고 입력을 막지 않는다(`aria-live="polite"`, 움직임 줄이기 설정을 따른다). 기록 가져오기처럼 한 번에 크게 뛰면(`MAX_GAIN`) 소리도 축하도 없다.
 - 지도에서 익힌 개념은 갈래 색으로 채워지고, 배우는 중은 테두리, 준비 중은 흐리게.
 

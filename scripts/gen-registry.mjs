@@ -1,4 +1,5 @@
 // src/widgets/*.tsx, src/anims/*.tsx, src/content/lessons/*.ts, src/content/teacher/*.ts 를 훑어 레지스트리를 만든다.
+// 레슨의 한 장 정리는 따로 색인(summaries.gen.ts)으로도 뽑는다.
 // 파일만 추가하면 등록되므로 여러 사람이 동시에 작업해도 충돌하지 않는다.
 // 언제 돌려도 같은 결과가 나온다(목록은 모두 정렬하고, 내용이 그대로면 파일을 다시 쓰지 않는다).
 import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
@@ -47,6 +48,29 @@ export function lowestWidgetGrades(lessons) {
   return Object.fromEntries([...best].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
 
+/* ───────── 한 장 정리 색인 ───────── */
+
+/**
+ * 레슨마다의 한 장 정리(summary). 정규식으로 소스를 읽지 않고 레슨을 실제로 불러와 뽑는다(식·문자열을 어떻게 적어도 같게).
+ * 레슨은 TS라 tsx를 잠깐 건다. 열쇠는 ids 순서, 정리가 없는 레슨은 빠진다.
+ */
+async function lessonSummaries(ids) {
+  const { register } = await import("tsx/esm/api");
+  const unregister = register();
+  const out = {};
+  try {
+    for (const id of ids) {
+      const m = await import(pathToFileURL(join(root, "src/content/lessons", `${id}.ts`)).href);
+      // tsx가 CJS로 읽으면 default가 한 겹 더 싸여 온다
+      const lesson = m.default?.default ?? m.default;
+      if (lesson?.summary) out[id] = lesson.summary;
+    }
+  } finally {
+    await unregister();
+  }
+  return out;
+}
+
 /* ───────── 파일 쓰기 ───────── */
 
 const names = (dir, ext) =>
@@ -64,7 +88,7 @@ function write(file, text) {
   writeFileSync(path, text);
 }
 
-function main() {
+async function main() {
   const widgets = names("src/widgets", ".tsx");
   write(
     "src/widgets/registry.gen.ts",
@@ -93,6 +117,17 @@ function main() {
       `};\n\n/** 레슨이 준비된 개념 id */\nexport const READY_IDS: string[] = ${JSON.stringify(lessons)};\n`,
   );
 
+  // 한 장 정리 색인: 도감·홈·지도의 카드는 이것만 받는다(레슨 파일을 통째로 받지 않게). 쓰는 곳에서 동적으로만 불러온다
+  const summaries = Object.entries(await lessonSummaries(lessons));
+  write(
+    "src/content/lessons/summaries.gen.ts",
+    `${head}import type { LessonSummary } from "@/content/types";\n\n` +
+      `/** 개념 id → 그 레슨의 한 장 정리 */\n` +
+      `export const LESSON_SUMMARIES: Partial<Record<string, LessonSummary>> = {\n` +
+      summaries.map(([id, s]) => `  ${JSON.stringify(id)}: ${JSON.stringify(s)},\n`).join("") +
+      `};\n`,
+  );
+
   // 위젯 → 학년(실험실이 내 학년 위젯을 먼저 보여 주는 데 쓴다): 레슨 파일을 훑어 그 위젯을 쓰는 가장 낮은 학년을 적는다
   const exists = new Set(widgets);
   const grades = Object.entries(
@@ -118,9 +153,9 @@ function main() {
   );
 
   console.log(
-    `registry: widgets ${widgets.length} (학년 ${grades.length}), anims ${anims.length}, lessons ${lessons.length}, teachers ${teachers.length}`,
+    `registry: widgets ${widgets.length} (학년 ${grades.length}), anims ${anims.length}, lessons ${lessons.length} (정리 ${summaries.length}), teachers ${teachers.length}`,
   );
 }
 
 // `node scripts/gen-registry.mjs` 로 직접 돌릴 때만 파일을 쓴다(테스트가 위 함수만 불러 쓸 수 있게)
-if (process.argv[1] && pathToFileURL(realpathSync(process.argv[1])).href === import.meta.url) main();
+if (process.argv[1] && pathToFileURL(realpathSync(process.argv[1])).href === import.meta.url) await main();
