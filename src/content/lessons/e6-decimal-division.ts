@@ -19,25 +19,22 @@ const lesson: Lesson = {
       {
         scene: "kitchen",
         narration: "생일 파티 준비",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "neutral" }],
+        actors: [{ who: "junho", mood: "happy" }, { who: "harin", mood: "neutral" }],
         prop: { item: "bottle", label: "주스 1.5 L" },
-        lines: [{ who: "doyun", text: "주스 1.5 L를 0.3 L\u00a0컵에 가득가득 따르자!" }],
+        lines: [{ who: "junho", text: "주스 1.5 L를 0.3 L\u00a0컵에 가득가득 따르자!" }],
       },
       {
         scene: "kitchen",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "$15 \\div 3 = 5$에 소수점 하나 찍으면 0.5컵이야!" },
-          { who: "minseo", text: "주스가 1.5 L나 있는데 컵 하나도 못 채운다고?" },
+          { who: "doyun", text: "$15 \\div 3 = 5$인데 소수니까 0.5컵 아닐까?" },
+          { who: "minseo", text: "난 5컵일 것 같은데?" },
         ],
       },
       {
         scene: "kitchen",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "소수점은 대체 어디에 찍어야 맞는 거야?" },
-          { who: "pago", text: "0.3 L 컵에 몇 번 따를 수 있을까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }],
+        lines: [{ who: "harin", text: "0.3 L 컵에 몇\u00a0번 따를 수 있는지 어떻게 알아?" }],
       },
     ],
     md: "아래 **주황 띠**는 주스 전체, **파란 조각** 하나는 컵 하나예요. 컵 크기를 바꿔 가며 파란 조각이 주황 띠 안에 **몇 번 들어가는지** 세어 보세요.",
@@ -93,7 +90,13 @@ const lesson: Lesson = {
         },
         { type: "math", tex: "1.5 \\div 0.3 \\;=\\; 15 \\div 3 \\;=\\; 150 \\div 30 \\;=\\; 5" },
         {
+          type: "anim",
+          anim: "E6JuiceUnitChange",
+          caption: "주스와 컵은 그대로 두고 재는 단위만 바꿔요. 식의 두 수는 어떻게 바뀌고, 몫은 어떻게 되나요?",
+        },
+        {
           type: "check",
+          key: "change-unit.3",
           question: {
             kind: "choice",
             prompt: "$2.56 \\div 0.08$과 몫이 같은 것은 어느 것일까요?",
@@ -102,11 +105,6 @@ const lesson: Lesson = {
             hints: ["두 수에 **똑같이** 같은 수를 곱한 것을 찾아요.", "2.56과 0.08에 각각 100을 곱하면 무엇이 될까요?"],
             explain: "두 수에 똑같이 100을 곱하면 $256 \\div 8$이에요. 몫은 둘 다 32예요. 다른 보기는 한쪽에만 곱했거나 곱한 수가 달라서 몫이 달라져요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "E6JuiceUnitChange",
-          caption: "주스와 컵은 그대로 두고 재는 단위만 바꿔요. 식의 두 수는 어떻게 바뀌고, 몫은 어떻게 되나요?",
         },
         {
           type: "callout",
@@ -387,17 +385,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "kitchen",
-      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       prop: { item: "cup", count: 5, label: "5컵" },
       lines: [
-        { who: "doyun", text: "0.3 L씩 다섯 번 따르니 딱 5컵이야." },
-        { who: "junho", text: "$1.5 \\div 0.3$은 $15 \\div 3$과 몫이 같구나. 0.5가 아니라 5컵!" },
+        { who: "doyun", text: "다섯 번 따르니 딱 5컵! 0.5컵이 아니었네." },
+        { who: "minseo", text: "$1.5 \\div 0.3$은 $15 \\div 3$과 몫이 같아." },
       ],
     },
     {
       scene: "kitchen",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "두 수에 똑같이 10을 곱했으니 몫은 그대로예요." }],
+      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "doyun", mood: "happy" }],
+      lines: [{ who: "harin", text: "두 수에 똑같이 10을 곱해도 몫은 그대로구나!" }],
     },
   ],
   summary: {

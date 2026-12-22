@@ -23,22 +23,22 @@ const lesson: Lesson = {
       {
         scene: "kitchen",
         narration: "소풍 가기 전 부엌",
-        actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "happy" }, { who: "harin", mood: "happy" }],
         prop: { item: "bottle", count: 1, label: "$\\frac{3}{4}$ L" },
-        lines: [{ who: "harin", text: "주스 $\\frac{3}{4}$ L를 $\\frac{1}{8}$ L짜리 작은\u00a0컵에 가득가득 담자." }],
+        lines: [{ who: "minseo", text: "주스 $\\frac{3}{4}$ L를 $\\frac{1}{8}$ L짜리 작은\u00a0컵에 가득가득 담자." }],
       },
       {
         scene: "kitchen",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "neutral", pose: "point" }],
         lines: [
-          { who: "junho", text: "나누면 작아지지! 몫은 $\\frac{3}{4}$보다 작을 거야." },
-          { who: "minseo", text: "이번엔 컵 수를 세는 건데?" },
+          { who: "harin", text: "나누면 작아지니까 $\\frac{3}{4}$보다 작겠지?" },
+          { who: "junho", text: "작은 컵이니까 여러 번 나올걸?" },
         ],
       },
       {
         scene: "kitchen",
-        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "$\\frac{1}{8}$ L 컵으로 몇 번 덜어 낼 수 있을까요?" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [{ who: "minseo", text: "그럼 $\\frac{1}{8}$ L 컵으로 몇\u00a0번 덜어 낼 수 있는 걸까?" }],
       },
     ],
     md: "아래 **주황 막대**가 주스, 위의 **파란 칸** 하나가 컵 하나예요. 덜어 낸 횟수를 하나씩 늘려 보세요.",
@@ -130,7 +130,13 @@ const lesson: Lesson = {
         },
         { type: "math", tex: `${O("\\frac{3}{4}")} \\div ${B("\\frac{1}{8}")} = ${O("\\frac{6}{8}")} \\div ${B("\\frac{1}{8}")} = ${O("6")} \\div ${B("1")} = 6` },
         {
+          type: "anim",
+          anim: "E6JuicePourCups",
+          caption: "주스 통의 눈금을 잘게 나눈 뒤 한 컵씩 따르며 몇 컵이 되는지 세어 보세요.",
+        },
+        {
           type: "check",
+          key: "different-denominator.3",
           question: {
             kind: "numeric",
             prompt: "$\\frac{5}{6} \\div \\frac{2}{9}$를 계산해 보세요.",
@@ -138,11 +144,6 @@ const lesson: Lesson = {
             hints: ["6과 9의 최소공배수로 통분해요.", "$\\frac{15}{18} \\div \\frac{4}{18}$이에요."],
             explain: "18로 통분하면 $\\frac{15}{18} \\div \\frac{4}{18} = 15 \\div 4 = \\frac{15}{4} = 3\\frac{3}{4}$이에요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "E6JuicePourCups",
-          caption: "주스 통의 눈금을 잘게 나눈 뒤 한 컵씩 따르며 몇 컵이 되는지 세어 보세요.",
         },
         {
           type: "callout",
@@ -386,19 +387,19 @@ const lesson: Lesson = {
     },
     {
       id: "cup-size",
-      title: "딱 6번에 덜어 내는 컵",
+      title: "딱 9번에 덜어 내는 컵",
       level: 3,
       question: {
         kind: "puzzle",
-        prompt: "물 $\\frac{3}{4}$ L를 **정확히 6번**에 남김없이 덜어 내려고 해요. 컵의 크기(나누는 수)를 알맞게 정해 보세요.",
+        prompt: "물 $\\frac{3}{4}$ L를 **정확히 9번**에 남김없이 덜어 내려고 해요. 컵의 크기(나누는 수)를 알맞게 정해 보세요.",
         widget: "FractionMeasurer",
-        params: { a: 3, b: 4, c: 1, d: 4, copies: 6, lock: ["a", "b", "copies"] },
+        params: { a: 3, b: 4, c: 1, d: 4, copies: 9, lock: ["a", "b", "copies"] },
         goal: (s) => {
           const m = meas(s);
-          return !!m && m.a === 3 && m.b === 4 && m.copies === 6 && m.exact;
+          return !!m && m.a === 3 && m.b === 4 && m.copies === 9 && m.exact;
         },
-        hints: ["$\\frac{3}{4} \\div \\square = 6$이 되어야 해요. 컵은 $\\frac{1}{4}$ L보다 커야 할까요, 작아야 할까요?", "$\\frac{3}{4}$을 6조각으로 똑같이 나누려면, $\\frac{3}{4}$을 분자가 6인 분수로 바꿔 보세요."],
-        explain: "$\\frac{3}{4} = \\frac{6}{8}$이니 $\\frac{1}{8}$ L 컵으로 6번이에요. 확인하면 $\\frac{3}{4} \\div \\frac{1}{8} = \\frac{6}{8} \\div \\frac{1}{8} = 6$이에요.",
+        hints: ["$\\frac{3}{4} \\div \\square = 9$이 되어야 해요. 컵은 $\\frac{1}{4}$ L보다 커야 할까요, 작아야 할까요?", "$\\frac{3}{4}$을 9조각으로 똑같이 나누려면, $\\frac{3}{4}$을 분자가 9인 분수로 바꿔 보세요."],
+        explain: "$\\frac{3}{4} = \\frac{9}{12}$이니 $\\frac{1}{12}$ L 컵으로 9번이에요. 확인하면 $\\frac{3}{4} \\div \\frac{1}{12} = \\frac{9}{12} \\div \\frac{1}{12} = 9$이에요.",
       },
     },
     {
@@ -424,17 +425,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "kitchen",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
       prop: { item: "cup", count: 6, label: "6컵" },
       lines: [
         { who: "harin", text: "$\\frac{3}{4} = \\frac{6}{8}$이라 $\\frac{1}{8}$ L씩 6번, 6컵이야!" },
-        { who: "junho", text: "몫이 $\\frac{3}{4}$보다 훨씬 크잖아!" },
+        { who: "junho", text: "거 봐, 여러 번 나온다니까." },
       ],
     },
     {
       scene: "kitchen",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "작은 컵일수록 더 많이 덜어 내요. 통분한 뒤 분자끼리 나누면 돼요." }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "harin", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "harin", text: "나눴는데 몫이 $\\frac{3}{4}$보다 커질 수도 있구나." },
+        { who: "minseo", text: "몇\u00a0번 들어가는지 세는 거니까." },
+      ],
     },
   ],
   summary: {

@@ -25,25 +25,22 @@ const lesson: Lesson = {
       {
         scene: "kitchen",
         narration: "쿠키 굽는 날",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
         prop: { item: "scale", count: 1, label: "설탕 $\\frac{3}{4}$ kg" },
         lines: [{ who: "doyun", text: "설탕 $\\frac{3}{4}$ kg을 통에 부었더니 $\\frac{2}{5}$만 찼어." }],
       },
       {
         scene: "kitchen",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "doyun", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "통의 $\\frac{2}{5}$니까 곱하기! $\\frac{3}{4} \\times \\frac{2}{5} = \\frac{3}{10}$ kg이야." },
-          { who: "minseo", text: "가득 채운 통이 지금보다 가볍다고?" },
+          { who: "junho", text: "곱하면 되지! $\\frac{3}{4} \\times \\frac{2}{5} = \\frac{3}{10}$ kg이야." },
+          { who: "doyun", text: "가득 채웠는데 더 가벼워져?" },
         ],
       },
       {
         scene: "kitchen",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "그럼 $\\frac{2}{5}$로 나눠야 하나? 분수로는 어떻게 나눠?" },
-          { who: "pago", text: "통을 가득 채우면 설탕은 몇 kg일까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "thinking" }],
+        lines: [{ who: "harin", text: "잠깐, 한\u00a0통을 가득 채우면 설탕은 몇\u00a0kg이야?" }],
       },
     ],
     md: "아래 통의 **주황 칸**이 지금 부은 설탕이에요. 단계를 하나씩 눌러 한 칸, 그다음 통 가득을 구해 보세요.",
@@ -67,7 +64,13 @@ const lesson: Lesson = {
         },
         { type: "math", tex: `\\begin{aligned} ${O("\\tfrac{3}{4}")} \\div ${P("\\tfrac{2}{5}")} &= ${O("\\tfrac{3}{4}")} \\div ${P("2")} \\times ${P("5")} \\\\ &= \\frac{3}{8} \\times 5 = \\frac{15}{8} = 1\\frac{7}{8} \\end{aligned}` },
         {
+          type: "anim",
+          anim: "E6SugarTinFlip",
+          caption: "통의 한 칸을 구하고 다섯 칸을 채우는 동안, 식의 2와 5가 어디로 가는지 보세요.",
+        },
+        {
           type: "check",
+          key: "one-part-then-whole.3",
           question: {
             kind: "numeric",
             prompt: "물 $\\frac{2}{3}$ L가 병의 $\\frac{4}{7}$를 채웠어요. 병 하나 가득이면 몇 L일까요?",
@@ -76,11 +79,6 @@ const lesson: Lesson = {
             hints: ["먼저 병의 $\\frac{1}{7}$, 곧 한 칸에 든 물을 구해요: $\\frac{2}{3} \\div 4$", "한 칸의 7배가 병 가득이에요."],
             explain: "한 칸은 $\\frac{2}{3} \\div 4 = \\frac{2}{12} = \\frac{1}{6}$ L이고, 7칸이면 $\\frac{1}{6} \\times 7 = \\frac{7}{6} = 1\\frac{1}{6}$ L예요. 식으로는 $\\frac{2}{3} \\div \\frac{4}{7} = \\frac{2}{3} \\times \\frac{7}{4} = \\frac{14}{12} = \\frac{7}{6}$이에요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "E6SugarTinFlip",
-          caption: "통의 한 칸을 구하고 다섯 칸을 채우는 동안, 식의 2와 5가 어디로 가는지 보세요.",
         },
         {
           type: "callout",
@@ -456,17 +454,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "kitchen",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
       prop: { item: "paper", label: "$\\frac{3}{4} \\div \\frac{2}{5} = \\frac{15}{8}$" },
       lines: [
-        { who: "harin", text: "한 칸이 $\\frac{3}{8}$ kg이니 다섯\u00a0칸이면 $\\frac{15}{8}$ kg이야." },
-        { who: "junho", text: "$\\frac{3}{10}$이 아니라 $1\\frac{7}{8}$ kg! 가득 채우니 더 무겁네." },
+        { who: "junho", text: "다섯\u00a0칸이면 $\\frac{15}{8}$ kg. $\\frac{3}{10}$ kg이 아니었네!" },
+        { who: "doyun", text: "가득 채우니까 더 무거워지는 게 맞지." },
       ],
     },
     {
       scene: "kitchen",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "$\\div \\frac{2}{5}$는 $\\times \\frac{5}{2}$와 같아요. 나누는\u00a0분수를 뒤집어 곱했어요." }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "happy" }],
+      lines: [{ who: "harin", text: "$\\div \\frac{2}{5}$는 $\\times \\frac{5}{2}$랑 같네. 나누는 분수를 뒤집어 곱해." }],
     },
   ],
   summary: {
