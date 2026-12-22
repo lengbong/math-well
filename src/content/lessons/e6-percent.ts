@@ -18,25 +18,22 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "축제 투표 결과",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "neutral" }],
         prop: { item: "paper", label: "찬성 투표" },
-        lines: [{ who: "doyun", text: "체육복 사진 찬성이 1반은\u00a020명\u00a0중\u00a013명, 2반은\u00a025명\u00a0중\u00a016명이래." }],
+        lines: [{ who: "minseo", text: "체육복 사진 찬성이 1반은\u00a020명\u00a0중\u00a013명, 2반은\u00a025명\u00a0중\u00a016명이야." }],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "16명이 13명보다 많잖아. 2반이 더 찬성하는 반이야!" },
-          { who: "minseo", text: "그런데 2반은 학생이 5명 더 많은걸." },
+          { who: "junho", text: "16명이 13명보다 많잖아. 2반이 더 찬성했네!" },
+          { who: "doyun", text: "잠깐, 2반은 사람도 더 많아." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "찬성한 사람 수만 세면 왜 안 돼?" },
-          { who: "pago", text: "두 반을 똑같은 크기로 맞추면 어느 반이 더 찬성한 걸까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "minseo", mood: "thinking" }],
+        lines: [{ who: "harin", text: "학생 수가 다른 두 반은 어떻게 견줘야 공평해?" }],
       },
     ],
     md: "아래 모눈은 반 전체를 언제나 **100칸**으로 놓아요. 1반을 칠해 본 다음, 기준량을 25명으로 바꿔 2반도 칠해 보세요.",
@@ -64,7 +61,14 @@ const lesson: Lesson = {
 찬성한 사람 수는 2반이 많지만, 반 학생 수에 대한 찬성 비율은 1반이 조금 더 높아요.`,
         },
         {
+          type: "anim",
+          anim: "E6VoteHundredGrid",
+          caption: "학생 수가 다른 두 반을 똑같은 100칸 모눈으로 옮겨 봐요. 이제 무엇을 견주면 될까요?",
+        },
+        {
           type: "check",
+          // 움직이는 그림 바로 뒤로 옮겼다. 기록 키는 옛 자리 그대로
+          key: "into-hundred.3",
           question: {
             kind: "numeric",
             prompt: "어느 동아리 25명 가운데 9명이 6학년이에요. 동아리 학생 수에 대한 6학년 학생 수의 비율을 백분율로 나타내 보세요.",
@@ -73,11 +77,6 @@ const lesson: Lesson = {
             hints: ["기준량이 25명이면 한 명은 100칸 가운데 몇 칸일까요?", "한 명이 4칸이에요. 9명은 몇 칸일까요?"],
             explain: "25명이 100칸을 나누면 한 명이 4칸이에요. 9명은 $9 \\times 4 = 36$칸이니 **36%**예요. $\\frac{9}{25} = \\frac{36}{100}$이라고 생각해도 같아요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "E6VoteHundredGrid",
-          caption: "학생 수가 다른 두 반을 똑같은 100칸 모눈으로 옮겨 봐요. 이제 무엇을 견주면 될까요?",
         },
         {
           type: "callout",
@@ -368,17 +367,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "1반 65% · 2반 64%" },
       lines: [
-        { who: "minseo", text: "둘 다 100칸으로 맞추니 1반 65칸, 2반 64칸이야." },
-        { who: "junho", text: "찬성한 사람은 2반이 많아도, 찬성하는 비율은 1반이 더 높구나!" },
+        { who: "junho", text: "100칸으로 맞추니 1반 65칸, 2반 64칸… 1반이 더 높네!" },
+        { who: "doyun", text: "찬성한 사람은 2반이 많아도 비율은 1반이 높아." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "기준량을 100으로 맞춘 비율, 그게 백분율이에요." }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "harin", text: "100을 기준으로 맞춘 비율, 그게 백분율이지?" },
+        { who: "minseo", text: "응, 그래서 바로 견줄 수 있는 거야." },
+      ],
     },
   ],
   summary: {

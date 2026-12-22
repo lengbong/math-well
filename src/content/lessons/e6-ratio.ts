@@ -32,14 +32,19 @@ const lesson: Lesson = {
       },
       {
         scene: "kitchen",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "worried", pose: "think" }],
         lines: [
-          { who: "junho", text: "물을 3컵 더 넣었으니 원액도 3컵 더!" },
-          { who: "pago", text: "정말 그럴까요?" },
+          { who: "doyun", text: "물을 3컵 더 넣으니까 원액도 3컵 더 넣으면 딱이야!" },
+          { who: "junho", text: "진짜? 왠지 너무 진할 것 같은데…" },
         ],
       },
+      {
+        scene: "kitchen",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [{ who: "pago", text: "원액을 5컵 넣으면 견본과 정말 같은 맛일까요?" }],
+      },
     ],
-    md: "아래 잔은 준호 말대로 원액 5컵, 물 6컵이에요. 오른쪽 견본 잔과 맛이 같은지 보고, 컵 수를 직접 바꿔 보며 먼저 짐작해 보세요.",
+    md: "아래 잔은 도윤 말대로 원액 5컵, 물 6컵이에요. 오른쪽 견본 잔과 맛이 같은지 보고, 컵 수를 직접 바꿔 보며 먼저 짐작해 보세요.",
     widget: { widget: "RatioMixer", params: { a: 5, b: 6, compare: { a: 2, b: 3 }, show: [] } },
   },
 
@@ -193,6 +198,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "E6RatioSameTaste",
           caption: "같은 수를 곱한 짝과 더한 짝, 색을 견주어 보세요.",
+        },
+        {
+          type: "check",
+          key: "same-ratio.see",
+          question: {
+            kind: "choice",
+            prompt: "그림에서 견본에 3컵씩 더 부었더니 진해졌어요. 견본($2 : 3$)과 색이 똑같은 것은 어느 것일까요? (원액 : 물)",
+            choices: ["$8 : 12$", "$4 : 5$", "$7 : 8$", "$3 : 2$"],
+            answer: 0,
+            hints: ["색은 원액이 물의 몇 배인지에 따라 정해져요.", "견본 한 묶음(2컵, 3컵)을 몇 번 부으면 되는지 찾아봐요."],
+            explain: "견본 묶음을 4번 부으면 원액 8컵, 물 12컵이라 색이 같아요. $4 : 5$와 $7 : 8$은 양쪽에 같은 컵 수를 **더한** 것이라 더 진해요.",
+          },
         },
         {
           type: "callout",
@@ -502,17 +519,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "kitchen",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       prop: { item: "cup", count: 10, label: "원액 4 · 물 6" },
       lines: [
-        { who: "minseo", text: "물이 3컵에서 6컵, **2배**가 됐으니 원액도 2배인 4컵!" },
-        { who: "junho", text: "3컵 더가 아니었구나!" },
+        { who: "doyun", text: "물이 3컵에서 6컵, **2배**니까 원액도 2배인 4컵이네!" },
+        { who: "junho", text: "어쩐지 5컵은 너무 진할 것 같더라." },
       ],
     },
     {
       scene: "kitchen",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "맛을 정하는 건 '얼마나 더'가 아니라 **몇 배**인지예요." }],
+      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "happy" }],
+      lines: [{ who: "harin", text: "맛을 정하는 건 '얼마나 더'가 아니라 **몇 배**구나!" }],
     },
   ],
   summary: {

@@ -35,16 +35,20 @@ const lesson: Lesson = {
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
+        narration: "지나가던 하린",
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "minseo", mood: "worried" }],
         lines: [
-          { who: "junho", text: "둘이니까 반씩, **10개**씩 나누면 공평하지!" },
-          { who: "minseo", text: "난 돈을 더 많이 냈는데, 똑같이 10개씩?" },
+          { who: "harin", text: "둘이니까 **10개**씩 나누면 되겠네!" },
+          { who: "minseo", text: "난 돈을 더 많이 냈는데…" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "낸 돈이 $4000 : 6000$이에요. 귤 20개를 몇 개씩 나누면 공평할까요?" }],
+        actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "junho", text: "10개면 난 좋은데…", kind: "think" },
+          { who: "pago", text: "낸 돈만큼 나누려면 귤 20개를 몇 개씩 가져야 할까요?" },
+        ],
       },
     ],
     md: "낸 돈의 비는 $4000 : 6000 = 2 : 3$이에요. 칸막이를 끌어 귤 20개도 $2 : 3$으로 나누어 보세요.",
@@ -96,6 +100,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "E6TangerineShare",
           caption: "준호와 민서가 낸 돈을 2000원씩 묶어 보고, 귤 20개도 같은 수의 묶음으로 나누어 보세요.",
+        },
+        {
+          type: "check",
+          key: "count-parts.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림처럼 2000원씩 묶었더니 준호는 2묶음, 민서는 3묶음이었어요. 귤이 40개였다면 민서는 몇 개를 가질까요?",
+            answer: 24,
+            unit: "개",
+            hints: ["돈이 모두 몇 묶음인지 세고, 귤도 같은 수의 묶음으로 나눠요.", "40개를 5묶음으로 나누면 한 묶음은 몇 개일까요?"],
+            explain: "귤 40개를 5묶음으로 나누면 한 묶음에 8개예요. 민서는 3묶음이니 **24개**, 준호는 2묶음 16개예요.",
+          },
         },
         {
           type: "widget",
@@ -418,19 +434,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "thinking" }],
       prop: { item: "paper", label: "준호 8개 · 민서 12개" },
       lines: [
-        { who: "harin", text: "돈은 2000원씩 2묶음, 3묶음. 귤도 5묶음으로 나누면 한\u00a0묶음에 4개야." },
-        { who: "junho", text: "나는 2묶음 8개, 민서는 3묶음 12개구나. 반씩은 불공평했네!" },
+        { who: "harin", text: "돈이 2묶음, 3묶음이니까 귤도 5묶음에서 2묶음, 3묶음이구나!" },
+        { who: "junho", text: "난 8개, 민서는 12개. 아쉽지만 이게 맞네." },
       ],
     },
     {
       scene: "shop",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "둘 다 500원에 귤 1개꼴이 됐어." },
-        { who: "pago", text: "전체를 주어진 비로 나누는 것, 그게 비례배분이에요." },
+        { who: "minseo", text: "둘 다 500원에 귤 1개꼴이야." },
+        { who: "harin", text: "비로 나누는 비례배분, 이제 알겠어!" },
       ],
     },
   ],

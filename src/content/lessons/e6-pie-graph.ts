@@ -35,25 +35,25 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "학급 신문 만들기",
-        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
         prop: { item: "paper", label: "등교 방법 25명" },
         lines: [
-          { who: "minseo", text: "걸어서 12명, 자전거 5명, 버스 5명, 자동차 3명이야." },
+          { who: "junho", text: "걸어서 12명, 자전거 5명, 버스 5명, 자동차 3명이야." },
           { who: "doyun", text: "신문 칸이 작으니까 **동그란 그래프**로 넣자!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "걸어서가 제일 많으니까 원의 반은 넘겠지!" },
-          { who: "harin", text: "제일 많으면 꼭 반을 넘어?" },
+          { who: "minseo", text: "다른 건 5명, 3명인데 12명이잖아. 원의 반은 넘겠어." },
+          { who: "doyun", text: "제일 많아도 반은 안 될 수 있지 않아?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "25명 전체가 원 하나라면, 걸어서 12명은 원의 반보다 많을까요, 적을까요?" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "minseo", mood: "neutral" }],
+        lines: [{ who: "harin", text: "25명이 원 하나라면, 12명은 반보다 많을까, 적을까?" }],
       },
     ],
     md: "신문에 넣을 원그래프예요. 경계를 끌어 보며 걸어서 오는 친구가 원의 반을 넘는지 짐작해 보세요.",
@@ -75,6 +75,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "E6PieWalkersHalf",
           caption: "25명이 둘레 100칸짜리 원을 똑같이 나누어 가져요. 걸어서 오는 12명은 원의 반을 넘을까요?",
+        },
+        {
+          type: "check",
+          key: "band-to-circle.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림의 원에서 자동차를 타고 오는 3명은 원 전체의 몇 %를 차지할까요?",
+            answer: 12,
+            unit: "%",
+            hints: ["25명이 100칸을 똑같이 나누면 한 명은 몇 칸일까요?", "한 명이 4칸이에요. 3명은 몇 칸일까요?"],
+            explain: "한 명이 4칸이니 3명은 $3 \\times 4 = 12$칸, 곧 **12%**예요. 사람 수 3을 그대로 3%라고 하면 안 돼요.",
+          },
         },
         {
           type: "text",
@@ -460,20 +472,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "걸어서 48칸 < 반원 50칸" },
       lines: [
-        { who: "harin", text: "한\u00a0명이 4칸이니까 걸어서 12명은 48칸이야." },
-        { who: "junho", text: "반원은 50칸이니 2칸 모자라! 제일 많아도 반은 못 넘었네." },
+        { who: "minseo", text: "48칸이라 반원 50칸에 2칸 모자라! 제일 많다고 반은 아니네." },
+        { who: "doyun", text: "그래도 반 가까이는 걸어서 오는구나." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [
-        { who: "doyun", text: "그래도 반 가까이는 걸어서 오는구나." },
-        { who: "pago", text: "원 전체가 100%라서 '반쯤'이 한눈에 보여요." },
-      ],
+      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "junho", mood: "happy" }],
+      lines: [{ who: "harin", text: "원 전체가 100%라서 '반쯤'이 한눈에 보이네!" }],
     },
   ],
 
