@@ -205,10 +205,12 @@ export default function EratosthenesSieve({ params, onState }: WidgetProps<Erato
         </div>
       }
     >
+      {/* 좁은 틀(왜? 안)에서도 칸이 서로 겹치지 않게: 너비는 열에 맞추고, 더 좁으면 틈과 글자를 줄인다 */}
+      <div className="@container">
       <div
         role="group"
         aria-label={`1부터 ${max}까지의 수`}
-        className="mx-auto grid gap-1 p-1"
+        className="mx-auto grid gap-1 p-1 @max-[230px]:gap-px @max-[230px]:p-0"
         style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, maxWidth: cols === 6 ? 420 : 560 }}
       >
         {cells.map((n) => {
@@ -223,7 +225,7 @@ export default function EratosthenesSieve({ params, onState }: WidgetProps<Erato
               type="button"
               onClick={() => tap(n)}
               aria-label={`${n}, ${state}`}
-              className={`relative flex aspect-square min-h-7 touch-manipulation items-center justify-center rounded-lg text-[13px] font-medium outline-none transition-colors focus-visible:ring-4 focus-visible:ring-brand/30 sm:text-sm ${
+              className={`relative flex aspect-square min-h-7 w-full min-w-0 touch-manipulation items-center justify-center rounded-lg text-[13px] font-medium outline-none transition-colors focus-visible:ring-4 focus-visible:ring-brand/30 sm:text-sm @max-[230px]:text-[10px] ${
                 n === 1
                   ? "bg-sunken text-ink-faint"
                   : isC
@@ -239,6 +241,7 @@ export default function EratosthenesSieve({ params, onState }: WidgetProps<Erato
             </button>
           );
         })}
+      </div>
       </div>
     </WidgetFrame>
   );

@@ -48,7 +48,8 @@ export function Challenges({
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => (sfx.fold(!isOpen), setOpen(isOpen ? null : ch.id))}
-                className="flex min-h-14 w-full items-center gap-3 rounded-card px-3 py-2.5 text-left transition hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
+                // 좁은 폭(390 미만)에서는 제목을 아랫줄에 통째로 둔다. 딱지·XP 사이에 끼면 낱말이 쪼개진다
+                className="flex min-h-14 w-full items-center gap-3 rounded-card px-3 py-2.5 text-left transition hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand max-[390px]:flex-wrap max-[390px]:gap-y-1"
               >
                 <span className="w-5 shrink-0 text-center text-sm tabular-nums text-ink-faint">{i + 1}</span>
                 <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${LEVEL_STYLE[ch.level]}`}>
@@ -57,11 +58,11 @@ export function Challenges({
                     {"●".repeat(ch.level)}
                   </span>
                 </span>
-                <span className="flex-1 font-medium text-ink"><MdInline>{ch.title}</MdInline></span>
+                <span className="min-w-0 flex-1 font-medium wrap-break-word text-ink max-[390px]:order-last max-[390px]:basis-full max-[390px]:pl-8"><MdInline>{ch.title}</MdInline></span>
                 {isDone ? (
-                  <span className="shrink-0 rounded-full bg-good-soft px-2 py-0.5 text-xs font-semibold text-good-deep">✓ +{XP.challenge[ch.level]} XP</span>
+                  <span className="shrink-0 rounded-full bg-good-soft px-2 py-0.5 text-xs font-semibold text-good-deep max-[390px]:ml-auto">✓ +{XP.challenge[ch.level]} XP</span>
                 ) : (
-                  <span className="shrink-0 text-xs tabular-nums text-ink-faint">+{XP.challenge[ch.level]} XP</span>
+                  <span className="shrink-0 text-xs tabular-nums text-ink-faint max-[390px]:ml-auto">+{XP.challenge[ch.level]} XP</span>
                 )}
               </button>
               {isOpen && (

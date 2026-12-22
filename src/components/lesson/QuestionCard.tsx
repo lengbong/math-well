@@ -317,7 +317,9 @@ function Choice({
               }
             }}
             className={[
-              "flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-left transition focus-visible:outline-2 focus-visible:outline-brand",
+              "flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-left transition focus-visible:outline-2 focus-visible:outline-brand max-[360px]:gap-1.5 max-[360px]:px-2",
+              // 연립방정식처럼 여러 줄 수식은 좁은 폭에서 번호를 위에 두어야 카드 안에 들어온다
+              "max-[360px]:has-[.mtable]:flex-col max-[360px]:has-[.mtable]:items-start max-[360px]:has-[.mtable]:text-[15px]",
               right
                 ? "border-good bg-good-soft font-medium"
                 : shownAnswer

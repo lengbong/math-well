@@ -148,7 +148,7 @@ function NoteRow({
         onClick={onToggle}
         className="flex min-h-14 w-full items-center gap-3 rounded-card px-3 py-2.5 text-left transition hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
       >
-        <span className="min-w-0 flex-1 text-sm font-medium text-ink">
+        <span className="min-w-0 flex-1 text-sm font-medium wrap-break-word text-ink">
           <MdInline>{source}</MdInline>
         </span>
         {conquered ? (

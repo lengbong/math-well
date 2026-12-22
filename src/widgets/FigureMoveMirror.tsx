@@ -463,9 +463,15 @@ function Substitute({ move, m, n }: { move: Move; m: number; n: number }) {
             ? [X("(−x)"), Y("(−y)")]
             : [Y("y"), X("x")];
   return (
-    <span className="whitespace-nowrap">
-      <V>x</V> 자리에 {xs}, <V>y</V> 자리에 {ys}
-    </span>
+    // 320 폭에서는 한 줄에 안 들어간다. x 쪽과 y 쪽 사이에서만 줄을 바꾼다
+    <>
+      <span className="whitespace-nowrap">
+        <V>x</V> 자리에 {xs},
+      </span>{" "}
+      <span className="whitespace-nowrap">
+        <V>y</V> 자리에 {ys}
+      </span>
+    </>
   );
 }
 
