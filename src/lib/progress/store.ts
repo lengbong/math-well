@@ -7,6 +7,7 @@
  */
 import { create } from "zustand";
 import { addDays, todayKey } from "@/lib/review/dates";
+import { applyAttempt, tidyStat } from "@/lib/review/note";
 import { Cell, type Change } from "./cell";
 import { mergeProgress } from "./merge";
 import { beforeRecordWrite } from "./profiles";
@@ -41,8 +42,10 @@ export interface QuestionStat {
   hints?: number;
   /** 마지막으로 맞힌 날(YYYY-MM-DD) */
   ok?: string;
-  /** 1 = 오답 노트에 들어 있어요(틀렸거나 힌트를 2개 이상 열었을 때) */
+  /** 1 = 오답 노트에 들어 있어요. 넣고 빼는 규칙은 lib/review/note.ts */
   note?: 1;
+  /** 1 = 노트에 이번 실수로 막 들어왔어요(전부터 있던 문제가 아님). 바로 고쳐 맞히면 도로 뺀다. 없을 수 있다(예전 기록) */
+  fresh?: 1;
   /** 오답 노트에 있는 동안 깨끗하게(틀리지 않고 힌트 1개 이하) 연달아 맞힌 횟수. 2가 되면 빠진다 */
   run?: number;
   /** 오답 노트에서 빠진(정복한) 마지막 날 */
@@ -65,6 +68,7 @@ export const REVIEW_INTERVALS = [1, 3, 7, 21, 60] as const;
 
 /** QuestionCard가 알려 주는 풀이 사건 */
 export type AttemptEvent =
+  /** 틀렸다. 한 문제를 푸는 동안 처음 틀릴 때 한 번만 온다(몇 번 틀렸는지는 solved의 wrong) */
   | { t: "miss" }
   | { t: "hint"; n: number }
   | { t: "solved"; wrong: number; hints: number }
@@ -149,7 +153,7 @@ function sanitizeProgress(d: Record<string, unknown>): ProgressData {
       // 복습·오답 노트 기록(없을 수 있는 칸). 모양이 맞는 것만 옮긴다.
       if (isRecord(raw.qs)) {
         const qs: Record<string, QuestionStat> = {};
-        for (const [k, q] of Object.entries(raw.qs)) if (isRecord(q)) qs[k] = q as QuestionStat;
+        for (const [k, q] of Object.entries(raw.qs)) if (isRecord(q)) qs[k] = tidyStat(q as QuestionStat);
         concepts[id].qs = qs;
       }
       if (isRecord(raw.review) && typeof raw.review.due === "string" && typeof raw.review.stage === "number") {
@@ -321,33 +325,8 @@ export const useProgress = create<State>()((_, get) => {
       edit((s) => {
         const c = s.concepts[id] ?? blank(at);
         const prev = c.qs?.[key];
-        const q: QuestionStat = { ...prev };
-        let gain = 0;
-        const toNote = () => {
-          q.note = 1;
-          delete q.run;
-        };
-        if (ev.t === "miss" || ev.t === "skip" || ev.t === "reveal") {
-          if (!q.ok) q.miss = 1;
-          toNote();
-        } else if (ev.t === "hint") {
-          if (ev.n > (q.hints ?? 0)) q.hints = ev.n;
-          if (ev.n >= 2) toNote();
-        } else {
-          q.ok = day;
-          if (ev.hints > (q.hints ?? 0)) q.hints = ev.hints;
-          const clean = ev.wrong === 0 && ev.hints < 2;
-          if (!clean) toNote();
-          else if (q.note) {
-            const run = (q.run ?? 0) + 1;
-            if (run >= 2) {
-              delete q.note;
-              delete q.run;
-              q.cleared = day;
-            } else q.run = run;
-          }
-          gain = opts?.xp ?? 0;
-        }
+        const q = applyAttempt(prev, ev, day);
+        const gain = ev.t === "solved" ? (opts?.xp ?? 0) : 0;
         if (prev && JSON.stringify(prev) === JSON.stringify(q) && !gain) return s;
         return {
           concepts: { ...s.concepts, [id]: { ...c, qs: { ...c.qs, [key]: q } } },

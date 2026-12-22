@@ -122,6 +122,68 @@ describe("recordAttempt: 오답 노트", () => {
     expect(q?.note).toBe(1);
     expect(q?.miss).toBeUndefined();
   });
+
+  it("한 번 틀리고 바로 맞히면 노트에 없고, 두 번 틀리고 맞히면 남는다(xp는 둘 다 준다)", async () => {
+    const { id, progress } = await pageWithChild();
+    const s = progress.getState();
+    s.recordAttempt("a", "c:1", { t: "miss" }, { xp: 3 });
+    expect(saved(id).state.concepts.a.qs["c:1"]).toEqual({ miss: 1, note: 1, fresh: 1 });
+    s.recordAttempt("a", "c:1", { t: "solved", wrong: 1, hints: 0 }, { xp: 3 });
+    s.recordAttempt("a", "c:2", { t: "miss" }, { xp: 3 });
+    s.recordAttempt("a", "c:2", { t: "solved", wrong: 2, hints: 0 }, { xp: 3 });
+    expect(saved(id).state.concepts.a.qs).toEqual({ "c:1": { miss: 1, ok: "2026-03-15" }, "c:2": { miss: 1, ok: "2026-03-15", note: 1 } });
+    expect(progress.getState().xp).toBe(6);
+  });
+
+  it("틀린 채 나갔다가 다음에 열어 한 번 틀리고 맞히면 노트에 남는다", async () => {
+    const { progress } = await pageWithChild();
+    progress.getState().recordAttempt("a", "c:1", { t: "miss" });
+    const again = await openPage(browser);
+    await again.useProfiles.getState().boot();
+    const s = again.useProgress.getState();
+    s.recordAttempt("a", "c:1", { t: "miss" });
+    s.recordAttempt("a", "c:1", { t: "solved", wrong: 1, hints: 0 });
+    expect(again.useProgress.getState().concepts.a.qs?.["c:1"]).toEqual({ miss: 1, ok: "2026-03-15", note: 1 });
+  });
+
+  it("예전 기록(fresh가 없음)의 노트는 그대로 남고, 한 번 틀리고 맞혀도 빠지지 않는다", async () => {
+    const { progress } = await pageWithChild();
+    const old = { miss: 1, note: 1, run: 1, ok: "2026-02-01" };
+    const concepts = { a: { stepsDone: ["s1"], qs: { "c:1": old } } };
+    progress.getState().importData({ version: 1, concepts } as unknown as ProgressData);
+    expect(progress.getState().exportData().concepts.a.qs).toEqual({ "c:1": old });
+    progress.getState().recordAttempt("a", "c:1", { t: "miss" });
+    progress.getState().recordAttempt("a", "c:1", { t: "solved", wrong: 1, hints: 0 });
+    expect(progress.getState().concepts.a.qs?.["c:1"]).toEqual({ miss: 1, note: 1, ok: "2026-03-15" });
+  });
+
+  it.each([true, 0, 2, "1", null, {}])("fresh가 이상한 값(%j)이면 그 칸만 버리고 전부터 있던 문제로 본다", async (fresh) => {
+    const { progress } = await pageWithChild();
+    const concepts = { a: { stepsDone: [], qs: { "c:1": { miss: 1, note: 1, fresh }, "c:2": { ok: "2026-02-01", fresh: 1 } } } };
+    progress.getState().importData({ version: 1, concepts } as unknown as ProgressData);
+    expect(progress.getState().concepts.a.qs).toEqual({ "c:1": { miss: 1, note: 1 }, "c:2": { ok: "2026-02-01" } });
+    progress.getState().recordAttempt("a", "c:1", { t: "solved", wrong: 1, hints: 0 });
+    expect(progress.getState().concepts.a.qs?.["c:1"].note).toBe(1);
+  });
+
+  it("아이를 바꾸면 노트도 따로다: 한 아이가 틀린 채 둔 문제가 다른 아이에게 섞이지 않는다", async () => {
+    const { page, id, progress } = await pageWithChild("하늘");
+    progress.getState().recordAttempt("a", "c:1", { t: "miss" });
+    const other = await page.useProfiles.getState().add({ name: "바다", grade: "e6", color: "data" });
+    await page.useProfiles.getState().choose(other.id);
+    progress.getState().recordAttempt("a", "c:1", { t: "miss" });
+    progress.getState().recordAttempt("a", "c:1", { t: "solved", wrong: 1, hints: 0 });
+    expect(saved(other.id).state.concepts.a.qs["c:1"]).toEqual({ miss: 1, ok: "2026-03-15" });
+    expect(saved(id).state.concepts.a.qs["c:1"]).toEqual({ miss: 1, note: 1, fresh: 1 });
+  });
+
+  it("푸는 도중에 내보내고 가져와도 막 들어온 문제인지가 이어진다", async () => {
+    const { progress } = await pageWithChild();
+    progress.getState().recordAttempt("a", "c:1", { t: "miss" });
+    progress.getState().importData(JSON.parse(JSON.stringify(progress.getState().exportData())));
+    progress.getState().recordAttempt("a", "c:1", { t: "solved", wrong: 1, hints: 0 });
+    expect(progress.getState().concepts.a.qs?.["c:1"]).toEqual({ miss: 1, ok: "2026-03-15" });
+  });
 });
 
 describe("statusOf", () => {

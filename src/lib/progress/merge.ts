@@ -80,7 +80,15 @@ function mergeConcept(m: ConceptProgress, t: ConceptProgress): { concept: Concep
 function mergeStats(m: ConceptProgress["qs"], t: ConceptProgress["qs"]): ConceptProgress["qs"] {
   if (!m) return t;
   const pick: Record<string, QuestionStat> = {};
-  for (const [k, q] of Object.entries(m)) if (!t?.[k] || (q.ok ?? "") > (t[k].ok ?? "")) pick[k] = q;
+  for (const [k, q] of Object.entries(m)) {
+    const theirs = t?.[k];
+    if (!theirs || (q.ok ?? "") > (theirs.ok ?? "")) pick[k] = q;
+    // 두 탭이 거의 동시에 틀렸다: 한쪽이라도 전부터 노트에 있던 문제로 보았으면 그것이 맞다(도로 빼지 않게)
+    else if (theirs.fresh && q.note && !q.fresh && q.ok === theirs.ok && q.cleared === theirs.cleared) {
+      pick[k] = { ...theirs };
+      delete pick[k].fresh;
+    }
+  }
   return Object.keys(pick).length ? { ...t, ...pick } : t;
 }
 

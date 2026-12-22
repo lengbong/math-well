@@ -51,7 +51,11 @@ export function noteItems(concepts: Concepts): NoteItem[] {
   return out;
 }
 
-/** 오답 노트에서 빼낸(정복한) 문제 수 */
+/** 이 문제가 지금 오답 노트에 들어 있는지 */
+export const inNotes = (concepts: Concepts, q: Pick<NoteItem, "conceptId" | "key">): boolean =>
+  !!concepts[q.conceptId]?.qs?.[q.key]?.note;
+
+/** 오답 노트에서 빼낸(정복한) 문제 수. 한 번 틀리고 바로 맞혀 도로 뺀 문제는 들지 않는다 */
 export function clearedCount(concepts: Concepts): number {
   let n = 0;
   for (const c of Object.values(concepts)) for (const stat of Object.values(c.qs ?? {})) if (stat?.cleared && !stat.note) n++;
