@@ -6,8 +6,11 @@
  * (exportData / importData가 그 경계다).
  */
 import { create } from "zustand";
-import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 import { addDays, todayKey } from "@/lib/review/dates";
+import { Cell, type Change } from "./cell";
+import { mergeProgress } from "./merge";
+import { beforeRecordWrite } from "./profiles";
+import { readItem } from "./storage";
 
 export type ConceptStatus = "new" | "learning" | "mastered";
 
@@ -112,8 +115,8 @@ const today = () => {
 };
 
 export const emptyProgress = (): ProgressData => ({ version: 1, concepts: {}, xp: 0, days: {}, widgetsTried: [], tutorAsks: 0 });
-const blank = (): ConceptProgress => {
-  const t = new Date().toISOString();
+const now = () => new Date().toISOString();
+const blank = (t = now()): ConceptProgress => {
   return { stepsDone: [], checksDone: [], challengesDone: [], whysOpened: [], mastered: false, firstVisited: t, lastVisited: t };
 };
 
@@ -159,153 +162,228 @@ function sanitizeProgress(d: Record<string, unknown>): ProgressData {
   return { version: 1, concepts, xp: num(d.xp), days, widgetsTried: strings(d.widgetsTried), tutorAsks: num(d.tutorAsks) };
 }
 
-/**
- * 막히거나 꽉 찬 localStorage에서도 죽지 않는 저장소. 쓰기에 실패하면 기록은 화면(메모리)에서만 이어진다.
- * 감싸지 않으면 저장 실패가 기록 동작(completeStep 등)과 프로필 고르기 밖으로 예외로 튀어나온다.
- */
-const safeStorage: StateStorage = {
-  getItem: (k) => {
-    try {
-      return localStorage.getItem(k);
-    } catch {
-      return null;
-    }
+/* ───────── 저장: 같은 아이의 탭이 여럿이어도 서로의 기록을 지우지 않는다(cell.ts) ───────── */
+
+interface Saved {
+  data: ProgressData;
+  /** 통째로 바꾼(초기화·가져오기) 때(ms). 더 나중에 바꾼 쪽이 이긴다 — 합치면 지운 기록이 다른 탭 때문에 되살아난다 */
+  replacedAt: number;
+}
+
+const isEmpty = (d: ProgressData) => !d.xp && !Object.keys(d.concepts).length && !d.widgetsTried.length && !d.tutorAsks;
+
+const record = new Cell<Saved>({
+  empty: () => ({ data: emptyProgress(), replacedAt: 0 }),
+  // {state, version}은 예전(zustand persist)부터의 형식이다. 바꾸지 않는다.
+  encode: ({ data, replacedAt }) => JSON.stringify({ state: data, version: 1, ...(replacedAt ? { replacedAt } : {}) }),
+  decode: (raw) => {
+    const d: unknown = JSON.parse(raw);
+    if (!isRecord(d) || !isRecord(d.state) || (typeof d.version === "number" && d.version !== 1)) return null;
+    // JSON으로는 읽혀도 모양이 망가져 있을 수 있다(concepts: null 등). 읽을 때도 가져오기와 같은 검사를 거친다.
+    const data = sanitizeProgress(d.state);
+    const lossy = !isRecord(d.state.concepts) || Object.keys(d.state.concepts).length !== Object.keys(data.concepts).length;
+    return { value: { data, replacedAt: num(d.replacedAt) }, lossy };
   },
-  setItem: (k, v) => {
-    try {
-      localStorage.setItem(k, v);
-    } catch {
-      /* 저장 공간 없음·막힘 */
-    }
+  combine: (mine, theirs, unsaved) => {
+    if (theirs.replacedAt > mine.replacedAt) return theirs;
+    if (theirs.replacedAt < mine.replacedAt) return mine;
+    // 새로 고치지 않은 예전 화면은 언제 초기화했는지 적지 않는다. 텅 빈 기록을 쓰는 것은 초기화뿐이다.
+    if (isEmpty(theirs.data)) return theirs;
+    const redone = unsaved.reduce((v, run) => run(v), theirs);
+    const data = mergeProgress(mine.data, redone.data);
+    return data === redone.data ? redone : { ...redone, data };
   },
-  removeItem: (k) => {
-    try {
-      localStorage.removeItem(k);
-    } catch {
-      /* 무시 */
-    }
-  },
+});
+
+let elsewhere = false;
+/** 지금 알리는 변화가 다른 탭에서 온 것(또는 다른 아이의 기록을 연 것)인지. 구독자가 축하를 하지 않으려고 본다. */
+export const isFromElsewhere = () => elsewhere;
+
+function publish(fromElsewhere: boolean) {
+  elsewhere = fromElsewhere;
+  try {
+    useProgress.setState(record.value.data);
+  } finally {
+    elsewhere = false;
+  }
+}
+
+/** 다른 탭이 한 것을 받아들인다 */
+export function syncRecord() {
+  if (record.pull()) publish(true);
+}
+
+function commit(run: Change<Saved>) {
+  // 목록 먼저: 이 아이가 다른 탭에서 지워졌으면 기록 칸에서 손을 뗀다
+  beforeRecordWrite();
+  syncRecord();
+  if (record.change(run)) publish(false);
+  else record.flush();
+}
+
+/** 기록을 고친다. 다른 탭의 기록 위에 다시 할 수 있으니 때(날짜)는 바깥에서 정해 온다. 바꿀 것이 없으면 s를 그대로 돌려준다 */
+const edit = (run: (s: ProgressData) => Partial<ProgressData>) =>
+  commit((r) => {
+    const patch = run(r.data);
+    return patch === r.data ? r : { ...r, data: { ...r.data, ...patch } };
+  });
+
+/** 기록을 통째로 바꾼다. 다른 탭의 기록과 합치지 않는다 */
+const replace = (data: ProgressData) => {
+  const at = Date.now();
+  commit((r) => ({ data, replacedAt: Math.max(at, r.replacedAt + 1) }));
 };
 
-export const useProgress = create<State>()(
-  persist(
-    (set, get) => {
-      /** 개념 기록의 배열 필드에 항목을 한 번만 더하고, 처음일 때만 xp를 준다 */
-      const addOnce = (
-        conceptId: string,
-        field: "stepsDone" | "checksDone" | "challengesDone" | "whysOpened",
-        item: string,
-        xp: number,
-      ) =>
-        set((s) => {
-          const c = s.concepts[conceptId] ?? blank();
-          if (c[field].includes(item)) return s;
-          const day = today();
-          return {
-            concepts: { ...s.concepts, [conceptId]: { ...c, [field]: [...c[field], item], lastVisited: new Date().toISOString() } },
-            xp: s.xp + xp,
-            days: { ...s.days, [day]: (s.days[day] ?? 0) + xp },
-          };
-        });
+/* 어느 칸을 쓸지는 profiles.ts가 정한다. 정하기 전에는 아무 칸도 건드리지 않는다. */
 
+export const recordKey = () => record.key;
+
+/** 그 칸의 기록을 연다. 이미 열려 있으면 그대로 이어 쓴다(저장이 막힌 브라우저에서는 화면의 기록이 하나뿐인 사본이다). */
+export function openRecord(key: string) {
+  if (record.key === key) return syncRecord();
+  record.open(key);
+  publish(true);
+}
+
+/** 기록 칸에서 손을 뗀다(더 쓰지 않는다) */
+export function closeRecord() {
+  record.close();
+  publish(true);
+}
+
+/** 들고 있는 기록을 다른 칸으로 옮긴다. 그 칸에 저장까지 되었으면 true */
+export function moveRecord(key: string): boolean {
+  const saved = record.moveTo(key);
+  publish(true);
+  return saved;
+}
+
+/** 열지 않고 읽기만 한다. 없거나 읽을 수 없으면 null */
+export function peekRecord(key: string): ProgressData | null {
+  const raw = readItem(key);
+  if (!raw) return null;
+  try {
+    const d = JSON.parse(raw) as { state?: unknown; version?: unknown } | null;
+    return isRecord(d?.state) && (typeof d.version !== "number" || d.version === 1) ? sanitizeProgress(d.state) : null;
+  } catch {
+    return null;
+  }
+}
+
+export const useProgress = create<State>()((_, get) => {
+  /** 개념 기록의 배열 필드에 항목을 한 번만 더하고, 처음일 때만 xp를 준다 */
+  const addOnce = (
+    conceptId: string,
+    field: "stepsDone" | "checksDone" | "challengesDone" | "whysOpened",
+    item: string,
+    xp: number,
+  ) => {
+    const day = today();
+    const at = now();
+    edit((s) => {
+      const c = s.concepts[conceptId] ?? blank(at);
+      if (c[field].includes(item)) return s;
       return {
-        ...emptyProgress(),
-        visit: (id) =>
-          set((s) => ({
-            concepts: { ...s.concepts, [id]: { ...(s.concepts[id] ?? blank()), lastVisited: new Date().toISOString() } },
-          })),
-        completeStep: (id, stepId) => addOnce(id, "stepsDone", stepId, XP.step),
-        completeCheck: (id, key) => addOnce(id, "checksDone", key, XP.check),
-        completeChallenge: (id, chId, level) => addOnce(id, "challengesDone", chId, XP.challenge[level]),
-        openWhy: (id, whyId) => addOnce(id, "whysOpened", whyId, XP.why),
-        markMastered: (id) =>
-          set((s) => {
-            const c = s.concepts[id] ?? blank();
-            if (c.mastered) return s;
-            const day = today();
-            return {
-              concepts: {
-                ...s.concepts,
-                [id]: { ...c, mastered: true, review: c.review ?? { stage: 0, due: addDays(todayKey(), REVIEW_INTERVALS[0]) } },
-              },
-              xp: s.xp + XP.master,
-              days: { ...s.days, [day]: (s.days[day] ?? 0) + XP.master },
-            };
-          }),
-        recordAttempt: (id, key, ev, opts) =>
-          set((s) => {
-            const c = s.concepts[id] ?? blank();
-            const prev = c.qs?.[key];
-            const q: QuestionStat = { ...prev };
-            const day = today();
-            let gain = 0;
-            const toNote = () => {
-              q.note = 1;
-              delete q.run;
-            };
-            if (ev.t === "miss" || ev.t === "skip" || ev.t === "reveal") {
-              if (!q.ok) q.miss = 1;
-              toNote();
-            } else if (ev.t === "hint") {
-              if (ev.n > (q.hints ?? 0)) q.hints = ev.n;
-              if (ev.n >= 2) toNote();
-            } else {
-              q.ok = day;
-              if (ev.hints > (q.hints ?? 0)) q.hints = ev.hints;
-              const clean = ev.wrong === 0 && ev.hints < 2;
-              if (!clean) toNote();
-              else if (q.note) {
-                const run = (q.run ?? 0) + 1;
-                if (run >= 2) {
-                  delete q.note;
-                  delete q.run;
-                  q.cleared = day;
-                } else q.run = run;
-              }
-              gain = opts?.xp ?? 0;
-            }
-            if (prev && JSON.stringify(prev) === JSON.stringify(q) && !gain) return s;
-            return {
-              concepts: { ...s.concepts, [id]: { ...c, qs: { ...c.qs, [key]: q } } },
-              ...(gain ? { xp: s.xp + gain, days: { ...s.days, [day]: (s.days[day] ?? 0) + gain } } : {}),
-            };
-          }),
-        finishReview: (id, remembered) =>
-          set((s) => {
-            const c = s.concepts[id];
-            if (!c) return s;
-            const day = today();
-            const last = REVIEW_INTERVALS.length - 1;
-            const stage = remembered ? Math.min((c.review?.stage ?? 0) + 1, last) : 0;
-            const log = [...(c.review?.log ?? []).filter((d) => d !== day), day].slice(-30);
-            const review: ReviewSchedule = { stage, due: addDays(day, REVIEW_INTERVALS[stage]), last: day, log };
-            return { concepts: { ...s.concepts, [id]: { ...c, review } } };
-          }),
-        tryWidget: (name) => set((s) => (s.widgetsTried.includes(name) ? s : { widgetsTried: [...s.widgetsTried, name] })),
-        countTutorAsk: () => set((s) => ({ tutorAsks: s.tutorAsks + 1 })),
-        exportData: () => {
-          const { version, concepts, xp, days, widgetsTried, tutorAsks } = get();
-          return { version, concepts, xp, days, widgetsTried, tutorAsks };
-        },
-        importData: (data) => {
-          const d: unknown = data;
-          if (!isRecord(d) || d.version !== 1 || !isRecord(d.concepts)) throw new Error("알 수 없는 기록 형식이에요");
-          set(sanitizeProgress(d));
-        },
-        reset: () => set(emptyProgress()),
+        concepts: { ...s.concepts, [conceptId]: { ...c, [field]: [...c[field], item], lastVisited: at } },
+        xp: s.xp + xp,
+        days: { ...s.days, [day]: (s.days[day] ?? 0) + xp },
       };
+    });
+  };
+
+  return {
+    ...emptyProgress(),
+    visit: (id) => {
+      const at = now();
+      edit((s) => ({ concepts: { ...s.concepts, [id]: { ...(s.concepts[id] ?? blank(at)), lastVisited: at } } }));
     },
-    // 이름은 프로필을 고를 때 profiles.ts가 바꾼다. 고르기 전에는 아무 칸도 건드리지 않는다.
-    {
-      name: "mathwell:progress:_none",
-      version: 1,
-      skipHydration: true,
-      storage: createJSONStorage(() => safeStorage),
-      // 저장된 칸이 JSON으로는 읽혀도 모양이 망가져 있을 수 있다(concepts: null 등). 읽을 때도 같은 검사를 거친다.
-      merge: (persisted, current) => (isRecord(persisted) ? { ...current, ...sanitizeProgress(persisted) } : current),
+    completeStep: (id, stepId) => addOnce(id, "stepsDone", stepId, XP.step),
+    completeCheck: (id, key) => addOnce(id, "checksDone", key, XP.check),
+    completeChallenge: (id, chId, level) => addOnce(id, "challengesDone", chId, XP.challenge[level]),
+    openWhy: (id, whyId) => addOnce(id, "whysOpened", whyId, XP.why),
+    markMastered: (id) => {
+      const day = today();
+      const at = now();
+      const due = addDays(todayKey(), REVIEW_INTERVALS[0]);
+      edit((s) => {
+        const c = s.concepts[id] ?? blank(at);
+        if (c.mastered) return s;
+        return {
+          concepts: { ...s.concepts, [id]: { ...c, mastered: true, review: c.review ?? { stage: 0, due } } },
+          xp: s.xp + XP.master,
+          days: { ...s.days, [day]: (s.days[day] ?? 0) + XP.master },
+        };
+      });
     },
-  ),
-);
+    recordAttempt: (id, key, ev, opts) => {
+      const day = today();
+      const at = now();
+      edit((s) => {
+        const c = s.concepts[id] ?? blank(at);
+        const prev = c.qs?.[key];
+        const q: QuestionStat = { ...prev };
+        let gain = 0;
+        const toNote = () => {
+          q.note = 1;
+          delete q.run;
+        };
+        if (ev.t === "miss" || ev.t === "skip" || ev.t === "reveal") {
+          if (!q.ok) q.miss = 1;
+          toNote();
+        } else if (ev.t === "hint") {
+          if (ev.n > (q.hints ?? 0)) q.hints = ev.n;
+          if (ev.n >= 2) toNote();
+        } else {
+          q.ok = day;
+          if (ev.hints > (q.hints ?? 0)) q.hints = ev.hints;
+          const clean = ev.wrong === 0 && ev.hints < 2;
+          if (!clean) toNote();
+          else if (q.note) {
+            const run = (q.run ?? 0) + 1;
+            if (run >= 2) {
+              delete q.note;
+              delete q.run;
+              q.cleared = day;
+            } else q.run = run;
+          }
+          gain = opts?.xp ?? 0;
+        }
+        if (prev && JSON.stringify(prev) === JSON.stringify(q) && !gain) return s;
+        return {
+          concepts: { ...s.concepts, [id]: { ...c, qs: { ...c.qs, [key]: q } } },
+          ...(gain ? { xp: s.xp + gain, days: { ...s.days, [day]: (s.days[day] ?? 0) + gain } } : {}),
+        };
+      });
+    },
+    finishReview: (id, remembered) => {
+      const day = today();
+      edit((s) => {
+        const c = s.concepts[id];
+        if (!c) return s;
+        // 두 탭에서 같은 복습을 마쳐도 간격은 하루에 한 칸만 늘린다
+        if (remembered && c.review?.last === day) return s;
+        const last = REVIEW_INTERVALS.length - 1;
+        const stage = remembered ? Math.min((c.review?.stage ?? 0) + 1, last) : 0;
+        const log = [...(c.review?.log ?? []).filter((d) => d !== day), day].slice(-30);
+        const review: ReviewSchedule = { stage, due: addDays(day, REVIEW_INTERVALS[stage]), last: day, log };
+        return { concepts: { ...s.concepts, [id]: { ...c, review } } };
+      });
+    },
+    tryWidget: (name) => edit((s) => (s.widgetsTried.includes(name) ? s : { widgetsTried: [...s.widgetsTried, name] })),
+    countTutorAsk: () => edit((s) => ({ tutorAsks: s.tutorAsks + 1 })),
+    exportData: () => {
+      const { version, concepts, xp, days, widgetsTried, tutorAsks } = get();
+      return { version, concepts, xp, days, widgetsTried, tutorAsks };
+    },
+    // 초기화·가져오기는 다른 탭의 기록과 합치지 않고 그대로 바꾼다(다른 탭도 이것을 따른다)
+    importData: (data) => {
+      const d: unknown = data;
+      if (!isRecord(d) || d.version !== 1 || !isRecord(d.concepts)) throw new Error("알 수 없는 기록 형식이에요");
+      replace(sanitizeProgress(d));
+    },
+    reset: () => replace(emptyProgress()),
+  };
+});
 
 /** 프로필을 고르고 그 아이의 기록을 읽어 왔는지. false인 동안은 기록에 의존하는 UI를 비워 둔다. */
 export { useProgressReady } from "./profiles";

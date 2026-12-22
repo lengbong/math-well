@@ -3,6 +3,7 @@ import { useState } from "react";
 import { MAX_PROFILES, currentGrade, gradeInfo, peekXp, useProfiles } from "@/lib/progress/profiles";
 import { levelOf } from "@/lib/progress/store";
 import { ProfileAvatar } from "./ProfileAvatar";
+import { NewChild } from "./NewChild";
 import { ProfileForm } from "./ProfileForm";
 
 /** 내 기록 화면의 "프로필" 칸: 이름·학년·색 고치기, 추가, 지우기 */
@@ -11,7 +12,6 @@ export function ProfileManager() {
   const activeId = useProfiles((s) => s.activeId);
   const update = useProfiles((s) => s.update);
   const remove = useProfiles((s) => s.remove);
-  const add = useProfiles((s) => s.add);
   const switchTo = useProfiles((s) => s.switchTo);
   const [editing, setEditing] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
@@ -99,15 +99,7 @@ export function ProfileManager() {
       {profiles.length < MAX_PROFILES &&
         (adding ? (
           <div className="mt-3 rounded-xl border border-line p-3">
-            <ProfileForm
-              submitLabel="추가"
-              usedColors={profiles.map((p) => p.color)}
-              onCancel={() => setAdding(false)}
-              onSubmit={async (v) => {
-                await add(v);
-                setAdding(false);
-              }}
-            />
+            <NewChild submitLabel="추가" onCancel={() => setAdding(false)} onDone={() => setAdding(false)} />
           </div>
         ) : (
           <button type="button" className={`${btn} mt-3`} onClick={() => setAdding(true)}>

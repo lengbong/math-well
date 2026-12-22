@@ -32,12 +32,14 @@ export function ProfileForm({
   submitLabel,
   onSubmit,
   onCancel,
+  cancelLabel = "취소",
   usedColors = [],
 }: {
   initial?: Partial<Profile>;
   submitLabel: string;
   onSubmit: (v: ProfileInput) => void;
   onCancel?: () => void;
+  cancelLabel?: string;
   usedColors?: ProfileColor[];
 }) {
   const uid = useId();
@@ -133,7 +135,7 @@ export function ProfileForm({
             onClick={onCancel}
             className="flex h-11 items-center rounded-xl border border-line bg-surface px-5 text-sm font-semibold text-ink hover:bg-sunken"
           >
-            취소
+            {cancelLabel}
           </button>
         )}
         {!ok && (

@@ -4,7 +4,8 @@ import { MAX_PROFILES, currentGrade, gradeInfo, peekXp, useProfiles } from "@/li
 import { levelOf } from "@/lib/progress/store";
 import { WellMark } from "@/components/shell/WellMark";
 import { ProfileAvatar } from "./ProfileAvatar";
-import { ProfileForm } from "./ProfileForm";
+import { NewChild } from "./NewChild";
+import { StorageProblemNote } from "./StorageNotice";
 import { Pago } from "@/story/Pago";
 
 /** "누가 공부하나요?" — 처음 열 때, 그리고 아이가 둘 이상이면 새 탭을 열 때마다 나온다. */
@@ -12,9 +13,11 @@ export function ProfilePicker() {
   const profiles = useProfiles((s) => s.profiles);
   const lastId = useProfiles((s) => s.lastId);
   const choose = useProfiles((s) => s.choose);
-  const add = useProfiles((s) => s.add);
-  const [adding, setAdding] = useState(profiles.length === 0);
+  const guestWork = useProfiles((s) => s.guestWork);
+  const removed = useProfiles((s) => s.removed);
   const first = profiles.length === 0;
+  const [wantAdd, setAdding] = useState(false);
+  const adding = first || (wantAdd && profiles.length < MAX_PROFILES);
 
   // 마지막으로 쓴 아이를 맨 앞에
   const ordered = [...profiles].sort((a, b) => (a.id === lastId ? -1 : b.id === lastId ? 1 : 0));
@@ -28,6 +31,7 @@ export function ProfilePicker() {
           <h1 className="mt-3 text-center text-2xl font-bold tracking-tight text-ink sm:text-3xl">안녕하세요! 길잡이 두더지 파고예요</h1>
           <p className="mt-2 max-w-md text-center text-ink-soft">
             수학 우물을 한 칸씩 같이 파 내려가 봐요. 먼저 이름이랑 학년을 알려 줄래요?
+            {guestWork && " 방금 레슨에서 한 것도 그대로 이어져요."}
           </p>
         </>
       ) : (
@@ -37,6 +41,13 @@ export function ProfilePicker() {
           <p className="mt-2 text-center text-sm text-ink-soft">자기 이름을 눌러 시작하세요. 기록은 아이마다 따로 쌓여요.</p>
         </>
       )}
+
+      {removed && (
+        <p role="status" className="mt-6 w-full max-w-md rounded-xl bg-sunken px-4 py-3 text-sm leading-relaxed text-ink">
+          <b className="font-semibold">{removed}</b>의 기록이 다른 창에서 지워졌어요. 누가 이어서 공부할지 다시 정해 주세요.
+        </p>
+      )}
+      <StorageProblemNote />
 
       {!adding && (
         <ul className="mt-8 grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
@@ -77,15 +88,11 @@ export function ProfilePicker() {
 
       {adding && (
         <div className="mt-8 w-full max-w-md rounded-card border border-line bg-surface p-5 shadow-card sm:p-6">
-          <h2 className="mb-4 text-lg font-bold text-ink">{first ? "내 이름과 학년" : "아이 추가"}</h2>
-          <ProfileForm
+          <NewChild
+            title={first ? "내 이름과 학년" : "아이 추가"}
             submitLabel="시작하기"
-            usedColors={profiles.map((p) => p.color)}
             onCancel={first ? undefined : () => setAdding(false)}
-            onSubmit={async (v) => {
-              const p = await add(v);
-              await choose(p.id);
-            }}
+            onDone={(p) => choose(p.id)}
           />
         </div>
       )}

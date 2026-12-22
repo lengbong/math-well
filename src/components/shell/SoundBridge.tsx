@@ -11,11 +11,10 @@ import { useEffect, useRef } from "react";
 import { CONCEPTS } from "@/content/concepts";
 import { computeBadges } from "@/lib/badges";
 import { announceLevelUp, isQuietJump, levelUpTo } from "@/lib/celebrate";
-import { useProgress, useProgressReady } from "@/lib/progress/store";
+import { isFromElsewhere, useProgress, useProgressReady, type ProgressData } from "@/lib/progress/store";
 import { sfx, unlockSound } from "@/lib/sound";
 
-const earnedCount = () => {
-  const { version, concepts, xp, days, widgetsTried, tutorAsks } = useProgress.getState();
+const earnedCount = ({ version, concepts, xp, days, widgetsTried, tutorAsks }: ProgressData = useProgress.getState()) => {
   return computeBadges({ version, concepts, xp, days, widgetsTried, tutorAsks }, CONCEPTS).filter((b) => b.earned).length;
 };
 
@@ -47,7 +46,13 @@ export function SoundBridge() {
     // 한 박자 안에 기록이 여러 번 바뀔 수 있다(단계를 마치며 바로 익힘까지) — 그 사이에 오른 레벨을 모아 둔다
     let leveled: number | null = null;
     let quiet = false;
-    const unsub = useProgress.subscribe((s) => {
+    const unsub = useProgress.subscribe((s, prev) => {
+      // 다른 탭에서 한 것은 그 탭이 이미 축하했다. 여기서는 세어 두기만 한다.
+      if (isFromElsewhere()) {
+        xp = s.xp;
+        badges += earnedCount(s) - earnedCount(prev);
+        return;
+      }
       // xp가 그대로여도 배지는 생길 수 있어서(실험실 도구, 튜터 질문 수) 바뀔 때마다 살핀다
       const up = levelUpTo(xp, s.xp);
       if (up) leveled = Math.max(leveled ?? 0, up);

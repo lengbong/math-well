@@ -5,7 +5,7 @@
  *  2) 빌드 때 NEXT_PUBLIC_TUTOR_URL(키를 숨긴 중계 서버)이 주어졌으면 그 주소로 묻는다.
  * 둘 다 없으면 "아직 연결되지 않음"으로 처리하고 나머지 기능은 그대로 쓴다.
  */
-import { tutorKey, useProfiles } from "@/lib/progress/profiles";
+import { GUEST_ID, tutorKey, useProfiles } from "@/lib/progress/profiles";
 import { DirectTutorError, streamDirect } from "./direct";
 import { readTutorSettings } from "./settings";
 import {
@@ -20,7 +20,7 @@ import {
 
 /** 개념별로 남겨 두는 최대 메시지 수(오래된 것부터 버린다) */
 export const STORED_MESSAGES = 40;
-const key = (conceptId: string) => tutorKey(useProfiles.getState().activeId ?? "_", conceptId);
+const key = (conceptId: string) => tutorKey(useProfiles.getState().activeId ?? GUEST_ID, conceptId);
 
 interface Stored {
   v: 1;
