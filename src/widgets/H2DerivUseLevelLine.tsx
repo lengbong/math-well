@@ -30,6 +30,7 @@ import {
   useReportState,
   useStage,
   withDefaults,
+  josa,
 } from "@/widgets/kit";
 import { polyDeriv, polyEval, polyRealRoots } from "@/widgets/H2DerivUseTangentRuler";
 
@@ -212,7 +213,7 @@ export default function H2DerivUseLevelLine({ params, onState }: WidgetProps<Par
         aspect={0.75}
         grid
         axes
-        label={win ? `곡선 ${fTex}, 범위 ${fmtFrac(lo)}부터 ${fmtFrac(hi)}까지` : `곡선 ${fTex}와 가로선 y = ${fmtFrac(k)}`}
+        label={win ? `곡선 ${fTex}, 범위 ${fmtFrac(lo)}부터 ${fmtFrac(hi)}까지` : `곡선 ${josa(fTex, "과/와")} 가로선 y = ${fmtFrac(k)}`}
       >
         {win && <WindowBand lo={lo} hi={hi} />}
         {!win && r.levels && from == null &&

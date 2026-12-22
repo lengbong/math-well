@@ -32,6 +32,7 @@ import {
   useReportState,
   useStage,
   withDefaults,
+  josa,
 } from "@/widgets/kit";
 import type { Place, Vec2 } from "@/widgets/kit";
 import { pickPlace } from "@/widgets/H2LimitLabelPlace";
@@ -268,7 +269,7 @@ export default function H2DerivUseTangentRuler({ params, onState }: WidgetProps<
                 </Readout>
               )}
               {P && (
-                <Readout label={`보라 자가 점 P${fmtPoint(P)}를`} tone={throughP ? "good" : "soft"} emphasis={!!throughP}>
+                <Readout label={`보라 자가 점 ${josa(`P${fmtPoint(P)}`, "을/를")}`} tone={throughP ? "good" : "soft"} emphasis={!!throughP}>
                   {throughP ? "지나요!" : "지나지 않아요"}
                 </Readout>
               )}

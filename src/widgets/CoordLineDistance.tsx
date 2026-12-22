@@ -23,6 +23,7 @@ import {
   useStage,
   withDefaults,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -231,7 +232,7 @@ export default function CoordLineDistance({ params, onState }: WidgetProps<Param
       readout={readout}
       controls={showSqToggle ? <Toggle label="세 변 위에 정사각형 그리기" checked={sq} onChange={setSq} tone="geometry" /> : undefined}
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid={{ step: 1 }} axes maxHeight={420} label={mode === "pair" ? `두 점 ${aName}, ${bName}와 그 사이의 거리` : `x축 위의 점 P와 두 점 A, B`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid={{ step: 1 }} axes maxHeight={420} label={mode === "pair" ? `두 점 ${aName}, ${josa(bName, "과/와")} 그 사이의 거리` : `x축 위의 점 P와 두 점 A, B`}>
         {mode === "pair" && sq && squares()}
         {mode === "pair" && stairs(A, B, "geometry", true, false, sq && dx !== 0 && dy !== 0)}
         {mode === "axisPoint" && (

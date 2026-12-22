@@ -24,6 +24,7 @@ import {
   withDefaults,
   type Tone,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -174,7 +175,7 @@ export default function TwoLineCrossing({ params, onState }: WidgetProps<Params,
           ))}
           {p.probe &&
             lines.map((l) => (
-              <Readout key={`s${l.n}`} label={`${l.n}에 ${fmtCoord(probe)}를 넣으면`} tone={l.on ? "good" : "bad"} emphasis>
+              <Readout key={`s${l.n}`} label={`${l.n}에 ${josa(fmtCoord(probe), "을/를")} 넣으면`} tone={l.on ? "good" : "bad"} emphasis>
                 <Tex>{substTex(l)}</Tex>
               </Readout>
             ))}

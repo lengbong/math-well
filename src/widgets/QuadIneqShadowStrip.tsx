@@ -34,6 +34,7 @@ import {
   useStage,
   withDefaults,
   type Tone,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -323,7 +324,7 @@ export default function QuadIneqShadowStrip({ params, onState }: WidgetProps<Par
         </>
       }
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.75} grid axes label={`포물선 y = ${texPoly([c, b, a])}과 x축`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.75} grid axes label={`포물선 y = ${josa(texPoly([c, b, a]), "과/와")} x축`}>
         <FillBetween f={(x) => Math.max(f(x), 0)} g={0} tone="good" opacity={up ? 0.28 : 0.1} />
         <FillBetween f={(x) => Math.min(f(x), 0)} g={0} tone="bad" opacity={up ? 0.1 : 0.28} />
         <AxisShadow f={f} roots={rt.xs} up={up} />

@@ -33,6 +33,7 @@ import {
   useStage,
   withDefaults,
   type Tone,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -260,7 +261,7 @@ export default function QuadLineMeetLab({ params, onState }: WidgetProps<Params,
         </>
       }
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.78} grid axes label={`좌표평면 위의 포물선 ${curveTex}와 ${useLine ? `직선 ${lineTex}` : "x축"}`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.78} grid axes label={`좌표평면 위의 포물선 ${josa(curveTex, "과/와")} ${useLine ? `직선 ${lineTex}` : "x축"}`}>
         {!useLine && <Segment from={[xMin, 0]} to={[xMax, 0]} tone="algebra" weight={3.5} opacity={0.55} />}
         {gaps && intGaps.map((x) => <GapBar key={x} x={x} y0={g(x)} y1={f(x)} />)}
         {diff && <FunctionPlot f={(x) => f(x) - g(x)} tone="gold" weight={2} dashed />}

@@ -23,6 +23,7 @@ import {
   useReportState,
   withDefaults,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -249,7 +250,7 @@ export default function CoordLineSection({ params, onState }: WidgetProps<Params
 
   return (
     <WidgetFrame hint={mode === "inner" ? innerHint : "꼭짓점을 끌어 보세요. 세 중선은 늘 한 점에서 만나요"} readout={readout} controls={controls}>
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid={{ step: 1 }} axes maxHeight={420} label={mode === "inner" ? `선분 AB를 ${m} 대 ${n}으로 나누는 점 P` : "삼각형 ABC와 무게중심 G"}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid={{ step: 1 }} axes maxHeight={420} label={mode === "inner" ? `선분 AB를 ${m} 대 ${josa(n, "으로/로")} 나누는 점 P` : "삼각형 ABC와 무게중심 G"}>
         {body}
       </Stage>
     </WidgetFrame>

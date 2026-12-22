@@ -3,6 +3,7 @@
  * "왜?" 파고들기. 질문을 열면 답이 펼쳐지고, 그 아래로 더 깊은 질문이 이어진다.
  * 깊이가 깊어질수록 물빛이 짙어지는 "우물"처럼 보이게 한다.
  */
+import { josaTail } from "@/widgets/kit/format";
 import Link from "@/components/common/Link";
 import { useState } from "react";
 import type { WhyNode } from "@/content/types";
@@ -130,7 +131,7 @@ function WhyItem({
                 onClick={() => sfx.dig()}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand-soft px-3.5 py-2 text-sm font-medium text-brand-deep transition hover:bg-brand hover:text-surface focus-visible:outline-2 focus-visible:outline-brand"
               >
-                ↓ 뿌리 개념 ‘{root.title}’로 내려가기
+                ↓ 뿌리 개념 ‘{root.title}’{josaTail(root.title, "으로/로")} 내려가기
               </Link>
             )}
             {tutorConnected && (

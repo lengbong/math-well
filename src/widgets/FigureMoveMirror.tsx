@@ -54,6 +54,7 @@ import {
   useReportState,
   withDefaults,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -304,7 +305,7 @@ function PointMode({ P0, ctl, view, lockP, onState }: { P0: Vec2; ctl: Ctl; view
       }
       controls={controls}
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes maxHeight={440} label={`${MOVE_LABEL[move]}: 점 P(${fm(P[0])}, ${fm(P[1])})가 P′(${fm(P2[0])}, ${fm(P2[1])})로`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes maxHeight={440} label={`${MOVE_LABEL[move]}: 점 ${josa(`P(${fm(P[0])}, ${fm(P[1])})`, "이/가")} ${josa(`P′(${fm(P2[0])}, ${fm(P2[1])})`, "으로/로")}`}>
         <Mirror move={move} view={view} />
         {move === "shift" && (m !== 0 || n !== 0) && (
           <>
@@ -530,7 +531,7 @@ function Equation({ fig, shape, ctl, view, onState }: { fig: Figure; shape: numb
         </>
       }
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes maxHeight={440} label={`원래 도형 ${eqText(fig, shape, false)}를 ${MOVE_LABEL[move]}한 도형 ${eq}`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes maxHeight={440} label={`원래 도형 ${josa(eqText(fig, shape, false), "을/를")} ${MOVE_LABEL[move]}한 도형 ${eq}`}>
         <Mirror move={move} view={view} />
         {draw(shape, false, "soft", 2.5)}
         {draw(moved.shape, moved.sideways, "brand", 3)}

@@ -30,7 +30,7 @@
  */
 import { useState, type ReactNode } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { Readout, Slider, Stepper, Tex, Toggle, WidgetFrame, clamp, cleanFloat, fmtNum, isLocked, texParen, tone as toneOf, useReportState, withDefaults, type Tone } from "@/widgets/kit";
+import { Readout, Slider, Stepper, Tex, Toggle, WidgetFrame, clamp, cleanFloat, fmtNum, isLocked, texParen, tone as toneOf, useReportState, withDefaults, type Tone, josa } from "@/widgets/kit";
 import { DEG, HaloText, RotateButtons, project, useMeasuredWidth, useOrbit, type V3, type View3 } from "@/widgets/PrismPyramidViewer";
 
 export const meta: WidgetMeta = {
@@ -514,7 +514,7 @@ export default function H3VecSpace({ params, onState }: WidgetProps<Record<strin
         )}
         {ball && (
           <Readout label="구의 중심에서 판까지" tone={tangent ? "good" : "data"} emphasis={!!tangent}>
-            {ballDist === null ? "−" : tangent ? `반지름 ${fmtNum(ball.r)}과 같아요. 판이 구에 딱 접해요!` : `${fmtNum(Math.round(ballDist * 100) / 100)} (반지름 ${fmtNum(ball.r)})`}
+            {ballDist === null ? "−" : tangent ? `반지름 ${josa(fmtNum(ball.r), "과/와")} 같아요. 판이 구에 딱 접해요!` : `${fmtNum(Math.round(ballDist * 100) / 100)} (반지름 ${fmtNum(ball.r)})`}
           </Readout>
         )}
         {p.showEq && nzV(n) && (

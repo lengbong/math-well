@@ -28,6 +28,7 @@ import {
   useReportState,
   withDefaults,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -115,7 +116,7 @@ export default function H3DiffMethodInverseSlope({ params, onState }: WidgetProp
           <Tex>{F.invTex}</Tex>
         </span>
       </div>
-      <Stage xMin={vMin} xMax={vMax} yMin={vMin} yMax={vMax} grid axes label={`P(${fmtNum(a)}, ${fmtNum(b)})와 거울에 비친 Q(${fmtNum(b)}, ${fmtNum(a)})`}>
+      <Stage xMin={vMin} xMax={vMax} yMin={vMin} yMax={vMax} grid axes label={`${josa(`P(${fmtNum(a)}, ${fmtNum(b)})`, "과/와")} 거울에 비친 Q(${fmtNum(b)}, ${fmtNum(a)})`}>
         <Line from={[0, 0]} to={[1, 1]} tone="faint" dashed weight={1.5} />
         <FunctionPlot f={F.f} tone="function" />
         <ParametricPlot xy={(t) => [F.f(t), t]} t={[vMin - 1, vMax + 1]} tone="geometry" weight={2.5} />

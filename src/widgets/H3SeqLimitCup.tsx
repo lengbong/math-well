@@ -25,6 +25,7 @@ import {
   useReportState,
   useStage,
   withDefaults,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -216,7 +217,7 @@ export default function H3SeqLimitCup({ params, onState }: WidgetProps<Params, H
         aspect={0.7}
         axes={{ xLabel: "n", yLabel: "", step: [xStep(nMax), yStep], format: (v, ax) => (ax === "x" ? (v > 0 ? String(v) : "") : fmtNum(v)) }}
         grid={false}
-        label={`컵에 ${n}개의 항을 부은 물 높이 ${fmtS(sn)}와 부분합의 점`}
+        label={`컵에 ${n}개의 항을 부은 물 높이 ${josa(fmtS(sn), "과/와")} 부분합의 점`}
       >
         <HGuides step={yStep} />
         {p.showSum && sum !== null && <SumLine y={sum} />}

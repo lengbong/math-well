@@ -128,8 +128,14 @@ const letterSound = (ch: string): FinalSound => ("lLrR".includes(ch) ? "rieul" :
  * 낱말(수·분수·단위·한글·영어 글자)의 끝소리.
  * 수는 한자어로 읽는다: 1·7·8 → ㄹ(일·칠·팔), 3·6 → 받침(삼·육), 0으로 끝나면 영·십·백·천 → 받침, 2·4·5·9 → 없음.
  * 분수 "3/4"는 "4분의 3"으로 읽으므로 분자의 끝자리를 본다. 수 뒤의 단위(5 kg)는 단위 소리로. 닫는 괄호·따옴표는 건너뛴다.
+ * 거듭제곱(x², x^{2}, a^{x})은 "…제곱"이라 받침, LaTeX 분수 \frac{3}{4}도 분자를 본다.
  */
 export function finalSound(word: string | number): FinalSound {
+  // 지수는 닫는 중괄호를 지우기 전에 본다("x^{2}"의 끝은 2가 아니라 "제곱"). 90^\circ는 "도"라 뺀다
+  const open = String(word).replace(/[\s)\]"'’”」』]+$/u, "");
+  if (/(?:[²³]|\^[0-9a-zA-Z]|\^\{(?!\\circ\})(?:[^{}]|\{[^{}]*\})*\})$/.test(open)) return "other";
+  const texF = open.match(/\\[dt]?frac\{([^{}]*)\}\{[^{}]*\}$/);
+  if (texF) return finalSound(texF[1]);
   let w = String(word).replace(/[\s)\]}"'’”」』]+$/u, "");
   for (const [u, snd] of UNIT_SOUND) {
     const head = w.slice(0, -u.length);
@@ -160,3 +166,6 @@ export function josa(word: string | number, pair: JosaPair): string {
   const use = pair === "으로/로" ? (s === "other" ? withB : without) : s === "none" ? without : withB;
   return `${word}${use}`;
 }
+
+/** 조사만 돌려준다. 낱말이 <Tex>나 따옴표 안에 따로 그려질 때: josaTail("x^{2}", "과/와") → "과" */
+export const josaTail = (word: string | number, pair: JosaPair) => josa(word, pair).slice(String(word).length);

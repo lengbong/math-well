@@ -7,7 +7,7 @@
  */
 import { useState, type ReactNode } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { KitButton, Readout, Stepper, Tex, WidgetFrame, clamp, tone as toneOf, useReportState, withDefaults } from "@/widgets/kit";
+import { KitButton, Readout, Stepper, Tex, WidgetFrame, clamp, tone as toneOf, useReportState, withDefaults, josa } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "제곱근 자릿수 사냥",
@@ -170,7 +170,7 @@ export default function RootDigitHunter({ params, onState }: WidgetProps<Params,
         </>
       }
     >
-      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[520px]" role="img" aria-label={`제곱근 ${n}이 들어 있는 칸을 좁혀 가는 그림. 지금 어림값 ${level === 0 ? "없음" : dec(prefix, level - 1)}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[520px]" role="img" aria-label={`제곱근 ${josa(n, "이/가")} 들어 있는 칸을 좁혀 가는 그림. 지금 어림값 ${level === 0 ? "없음" : dec(prefix, level - 1)}`}>
         {rowItems}
       </svg>
     </WidgetFrame>

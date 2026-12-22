@@ -5,7 +5,7 @@
  */
 import { useMemo, useState } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { KitButton, Readout, Segmented, WidgetFrame, isLocked, useReportState, withDefaults } from "@/widgets/kit";
+import { KitButton, Readout, Segmented, WidgetFrame, isLocked, useReportState, withDefaults, josa } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "에라토스테네스의 체",
@@ -111,7 +111,7 @@ export default function EratosthenesSieve({ params, onState }: WidgetProps<Erato
     if (!isPrime(n)) {
       const d = smallestFactor(n);
       setMsg({
-        text: `${eun(n)} 아직 남아 있지만 ${n} = ${d} × ${n / d}라서 소수가 아니에요. 남은 수 가운데 가장 작은 수부터 골라 보세요.`,
+        text: `${eun(n)} 아직 남아 있지만 ${n} = ${d} × ${josa(n / d, "이라/라")}서 소수가 아니에요. 남은 수 가운데 가장 작은 수부터 골라 보세요.`,
         tone: "warn",
       });
       return;
