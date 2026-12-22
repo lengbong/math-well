@@ -120,8 +120,14 @@ export default function H3IntegUsePathLength({ params, onState }: WidgetProps<Pa
           </Readout>
           {p.showExact && (
             <>
-              <Readout label="곡선의 길이" tone="function">
-                <Tex>{`${P.exactTex} \\approx ${fmtNum(P.L, { digits: 4 })}`}</Tex>
+              <Readout tone="function">
+                {/* 적분식이 길어 좁은 폭에서는 이름 아랫줄로 내려간다 */}
+                <span className="flex flex-wrap items-baseline gap-x-1.5">
+                  <span className="text-xs font-normal text-ink-faint">곡선의 길이</span>
+                  <span className="max-[360px]:text-xs">
+                    <Tex>{P.exactTex}</Tex> <Tex>{`\\approx ${fmtNum(P.L, { digits: 4 })}`}</Tex>
+                  </span>
+                </span>
               </Readout>
               <Readout label="곡선 − 선분 합" tone="bad">
                 {fmtNum(P.L - Ln, { digits: 4 })}

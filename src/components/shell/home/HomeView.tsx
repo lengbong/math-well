@@ -101,7 +101,15 @@ function Welcome({ grade }: { grade?: GradeId }) {
         </p>
         <div className="mt-6 flex flex-wrap gap-2 sm:gap-2.5">
           <Link href={startHref} className={primaryBtn}>
-            {start ? `${start.unit === "기초 다지기" ? "기초 다지기" : gradeOf(start.grade).short}부터 시작하기` : "시작하기"}
+            {start ? (
+              <span>
+                {start.title}부터
+                {/* 좁은 폭에서는 긴 개념 이름이 두 줄이 되므로 뒷말은 화면 낭독에만 남긴다 */}
+                <span className="max-[380px]:sr-only"> 시작하기</span>
+              </span>
+            ) : (
+              "시작하기"
+            )}
             <ArrowRightIcon />
           </Link>
           <Link href="/map" className={secondaryBtn}>
@@ -109,9 +117,8 @@ function Welcome({ grade }: { grade?: GradeId }) {
           </Link>
         </div>
         {start ? (
-          <p className="mt-3 text-sm text-ink-soft">
-            첫 삽은 &lsquo;{start.title}&rsquo;{WJ}에서 떠요.
-          </p>
+          // 첫 개념 이름은 단추에 있으니, 여기서는 그걸 왜 배우는지 한 줄
+          start.why && <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">{start.why}</p>
         ) : (
           <p className="mt-3 text-xs text-ink-soft">첫 레슨을 준비하고 있어요. 그동안 지도에서 우물 속을 먼저 구경해 보세요.</p>
         )}

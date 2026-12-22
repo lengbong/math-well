@@ -77,7 +77,7 @@ export function StepFlow({
                   className="flex min-h-11 w-full items-center gap-3 rounded-card px-4 py-2 text-left text-ink-soft transition hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
                 >
                   <span className="grid size-6 shrink-0 place-items-center rounded-full bg-good-soft text-xs font-bold text-good-deep">✓</span>
-                  <span className="flex-1">
+                  <span className="min-w-0 flex-1 wrap-break-word">
                     {i + 1}. {s.title}
                   </span>
                   <span className="text-xs text-ink-faint">{open ? "접기" : "다시 보기"}</span>
@@ -101,7 +101,7 @@ export function StepFlow({
                 <p className="text-xs font-semibold text-brand">
                   {i + 1}단계 / {steps.length}
                 </p>
-                <h3 ref={focusRef} tabIndex={-1} className="mt-1 scroll-mt-24 text-xl font-bold text-ink outline-none sm:text-2xl">
+                <h3 ref={focusRef} tabIndex={-1} className="mt-1 scroll-mt-24 text-xl font-bold wrap-break-word text-ink outline-none sm:text-2xl">
                   {s.title}
                 </h3>
                 <div className="mt-4">
@@ -131,7 +131,7 @@ export function StepFlow({
           return (
             <li key={s.id} className="flex items-center gap-3 rounded-card border border-dashed border-line px-4 py-2.5 text-ink-faint">
               <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sunken text-xs tabular-nums">{i + 1}</span>
-              {s.title}
+              <span className="min-w-0 wrap-break-word">{s.title}</span>
             </li>
           );
         })}

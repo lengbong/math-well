@@ -111,11 +111,21 @@ export default function ParallelCutRatio({ params, onState }: WidgetProps<Params
         }
         footer={
           <p style={{ fontVariantNumeric: "tabular-nums" }}>
-            <span className="mr-3 inline-block whitespace-nowrap">
-              a = {len(a1)}, b = {len(b1)} → a ÷ b = <b>{fmtNum(a1 / b1)}</b>
+            <span className="mr-3 inline-block">
+              <span className="whitespace-nowrap">
+                a = {len(a1)}, b = {len(b1)}
+              </span>{" "}
+              <span className="whitespace-nowrap">
+                → a ÷ b = <b>{fmtNum(a1 / b1)}</b>
+              </span>
             </span>
-            <span className="inline-block whitespace-nowrap">
-              a′ = {len(a2)}, b′ = {len(b2)} → a′ ÷ b′ = <b>{fmtNum(a2 / b2)}</b>
+            <span className="inline-block">
+              <span className="whitespace-nowrap">
+                a′ = {len(a2)}, b′ = {len(b2)}
+              </span>{" "}
+              <span className="whitespace-nowrap">
+                → a′ ÷ b′ = <b>{fmtNum(a2 / b2)}</b>
+              </span>
             </span>
           </p>
         }
@@ -191,11 +201,21 @@ export default function ParallelCutRatio({ params, onState }: WidgetProps<Params
       }
       footer={
         <p style={{ fontVariantNumeric: "tabular-nums" }}>
-          <span className="mr-3 inline-block whitespace-nowrap">
-            AD = {len(AD)}, DB = {len(DB)} → AD ÷ DB = <b>{fmtNum(AD / DB)}</b>
+          <span className="mr-3 inline-block">
+            <span className="whitespace-nowrap">
+              AD = {len(AD)}, DB = {len(DB)}
+            </span>{" "}
+            <span className="whitespace-nowrap">
+              → AD ÷ DB = <b>{fmtNum(AD / DB)}</b>
+            </span>
           </span>
-          <span className="mr-3 inline-block whitespace-nowrap">
-            AE = {len(AE)}, EC = {len(EC)} → AE ÷ EC = <b>{fmtNum(AE / EC)}</b>
+          <span className="mr-3 inline-block">
+            <span className="whitespace-nowrap">
+              AE = {len(AE)}, EC = {len(EC)}
+            </span>{" "}
+            <span className="whitespace-nowrap">
+              → AE ÷ EC = <b>{fmtNum(AE / EC)}</b>
+            </span>
           </span>
           <span className="inline-block whitespace-nowrap">
             DE = {len(DE)}, BC = {len(BC)}

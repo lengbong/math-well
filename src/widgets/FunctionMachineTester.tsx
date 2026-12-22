@@ -244,7 +244,7 @@ export default function FunctionMachineTester({ params, onState }: WidgetProps<P
           </span>
         </div>
         <Arrow />
-        <div className="flex min-h-24 min-w-24 max-w-44 flex-col items-center justify-center gap-1 rounded-card border-2 border-strand-function bg-strand-function-soft px-3 py-2 text-center">
+        <div className="flex min-h-24 min-w-24 max-w-44 max-[360px]:min-w-20 flex-col items-center justify-center gap-1 rounded-card border-2 border-strand-function bg-strand-function-soft px-3 py-2 text-center">
           <span className="text-xs text-ink-faint">{list.length > 1 ? `기계 ${ri + 1}` : "기계"}</span>
           <span className="text-sm font-semibold text-ink sm:text-base">{p.hidden ? "?" : ruleLabel(rule)}</span>
         </div>

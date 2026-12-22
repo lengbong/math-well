@@ -100,7 +100,7 @@ function WhyItem({
         <span className={`grid h-7 min-w-7 shrink-0 place-items-center rounded-full px-1.5 text-xs font-bold ${DOT[lvl]}`} aria-label={`깊이 ${depth}`}>
           왜{depth > 1 ? depth : ""}
         </span>
-        <span className="flex-1 font-medium text-ink"><MdInline>{node.question}</MdInline></span>
+        <span className="min-w-0 flex-1 font-medium wrap-break-word text-ink"><MdInline>{node.question}</MdInline></span>
         {seen.has(node.id) && !open && <span className="text-xs text-ink-faint">읽음</span>}
         <span className={`text-ink-faint transition-transform ${open ? "rotate-90" : ""}`} aria-hidden>
           ▸
