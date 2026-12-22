@@ -15,9 +15,13 @@
 // - 그림이 있는 도전 과제에 그림과 글 설명이 나오는가
 //
 // 그 밖의 흐름은 scripts/e2e/flows/*.ts 에 조각으로 있다(만드는 법은 flows/env.ts).
+// main에 올리면 배포 전에 GitHub에서도 모두 돈다(.github/workflows/deploy.yml). 실패하면 배포하지 않는다.
 //
 // 옵션: --port=3147  --headed  --only=core,이름(이 파일의 흐름은 core, 조각은 파일 이름)
-import { readdirSync } from "node:fs";
+//       --shard=1/3   조각을 셋으로 고르게 나눈 첫째만(GitHub에서 나눠 돌린다)
+//       --retry=1     실패한 점검만 한 번 더 해 본다(기본 0). 다시 해서 통과하면 "다시 해서 통과"라고 적는다
+//       --shots       실패한 순간의 화면을 찍는다  --out=<스크린샷 폴더>(기본 e2e-shots)
+import { mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { lessonLoaders } from "../../src/content/lessons/registry.gen";
@@ -30,17 +34,107 @@ type NumQ = Extract<Question, { kind: "numeric" }>;
 const args = parseArgs() as Record<string, string | boolean | undefined>;
 const tutorBuilt = !!process.env.NEXT_PUBLIC_TUTOR_URL;
 
-const results: { name: string; notes: string[] }[] = [];
-async function check(name: string, run: (notes: string[]) => Promise<void>) {
-  const notes: string[] = [];
-  try {
-    await run(notes);
-  } catch (e) {
-    notes.push(`멈춤: ${e instanceof Error ? e.message.split("\n")[0] : String(e)}`);
+const retries = Number(args.retry ?? 0) || 0;
+const shotsDir = args.shots ? String(args.out ?? "e2e-shots") : null;
+
+/** notes: 문제(비어 있으면 통과), before: 다시 해서 통과했을 때 처음에 있던 문제 */
+const results: { name: string; notes: string[]; before?: string[] }[] = [];
+
+/** 깃허브에서 돌면 실행 화면 맨 위에도 보이게 한다(로그를 열지 않아도 이유가 보인다) */
+function announce(kind: "error" | "warning", name: string, notes: string[]) {
+  if (process.env.GITHUB_ACTIONS) console.log(`::${kind} title=${name.replace(/[:,%]/g, " ")}::${notes.join("\n").replaceAll("%", "%25").replaceAll("\n", "%0A")}`);
+}
+
+/**
+ * 조각 하나를 돌린다. 실패한 점검이 있으면 조각을 처음부터 새로 열되 그 점검만 다시 한다(--retry).
+ * 다시 해서 통과한 것은 숨기지 않고 그렇게 적는다.
+ */
+async function runPiece(piece: string, run: (env: FlowEnv) => Promise<void>, env: Pick<FlowEnv, "browser" | "origin" | "shot">, camera: Camera | null) {
+  let again: Map<string, string[]> | null = null;
+  for (let round = 0; ; round++) {
+    const failed = new Map<string, string[]>();
+    const errors: string[] = [];
+    const newErrors = () => [...new Set(errors.splice(0))].map((e) => `콘솔·네트워크 오류: ${e}`);
+    const check: FlowEnv["check"] = async (name, go) => {
+      if (again && !again.has(name)) return;
+      const notes: string[] = [];
+      const others = new Set(env.browser.contexts());
+      camera?.watch(notes, name);
+      try {
+        await go(notes);
+      } catch (e) {
+        notes.push(`멈춤: ${e instanceof Error ? e.message.split("\n")[0] : String(e)}`);
+      }
+      notes.push(...newErrors());
+      await camera?.done();
+      // 멈춘 점검이 열어 둔 창은 닫는다(다음 점검을 느리게 하지 않게)
+      for (const c of env.browser.contexts()) if (!others.has(c)) await c.close();
+      if (notes.length && round < retries) {
+        failed.set(name, notes);
+        console.log(`↻ ${name} — 실패해서 한 번 더 해 본다`);
+      } else {
+        const before = again?.get(name);
+        results.push({ name, notes, before });
+        console.log(`${notes.length ? "✗" : "✓"} ${name}${before && !notes.length ? " — 다시 해서 통과(처음에는 실패)" : ""}`);
+        if (notes.length) announce("error", name, notes);
+        else if (before) announce("warning", `다시 해서 통과: ${name}`, before);
+      }
+      for (const n of notes) console.log(`    ${n}`);
+    };
+    await run({ ...env, check, errors });
+    const late = newErrors();
+    if (late.length) {
+      results.push({ name: `${piece}: 점검 사이에 난 오류`, notes: late });
+      for (const e of late) console.log(`    ${e}`);
+    }
+    if (!failed.size) return;
+    again = failed;
   }
-  results.push({ name, notes });
-  console.log(`${notes.length ? "✗" : "✓"} ${name}`);
-  for (const n of notes) console.log(`    ${n}`);
+}
+
+/**
+ * 창 묶음(context)을 닫기 전에 할 일을 붙인다: 찍던 화면을 마저 찍고, 아직 조각을 받고 있는 route 처리는 버린다.
+ * 버리지 않으면 닫힌 뒤에 난 오류("Response has been disposed")로 전체가 죽는다 — 느린 컴퓨터에서 실제로 그랬다.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Playwright는 전역 설치라 타입이 없다(env.ts와 같다)
+function closeGently(browser: any, camera: Camera | null) {
+  const open = browser.newContext.bind(browser);
+  browser.newContext = async (options: unknown) => {
+    const context = await open(options);
+    const close = context.close.bind(context);
+    context.close = async () => {
+      await camera?.done();
+      await Promise.all(context.pages().map((p: Page) => p.unrouteAll({ behavior: "ignoreErrors" })));
+      await close();
+    };
+    return context;
+  };
+}
+
+/** 실패한 순간의 화면을 찍는다(--shots): 문제를 적는 순간 열려 있는 화면을 모두 찍는다 */
+class Camera {
+  private taking: Promise<unknown>[] = [];
+  private n = 0;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Playwright는 전역 설치라 타입이 없다(env.ts와 같다)
+  constructor(private browser: any, private dir: string) {
+    mkdirSync(dir, { recursive: true });
+  }
+  shot(page: Page, name: string): Promise<unknown> {
+    const file = `${String(++this.n).padStart(3, "0")}-${name.replace(/[^가-힣\w]+/g, "-").slice(0, 50)}.png`;
+    const taking = page.screenshot({ path: join(this.dir, file), timeout: 5000 }).catch(() => {});
+    this.taking.push(taking);
+    return taking;
+  }
+  watch(notes: string[], name: string) {
+    let left = 8; // 점검 하나가 폴더를 채우지 않게
+    notes.push = (...more: string[]) => {
+      if (more.length) for (const c of this.browser.contexts()) for (const page of c.pages()) if (left-- > 0) this.shot(page, name);
+      return Array.prototype.push.apply(notes, more);
+    };
+  }
+  async done() {
+    await Promise.all(this.taking.splice(0));
+  }
 }
 
 const load = async (id: string) => (await lessonLoaders[id]()).default as Lesson;
@@ -72,43 +166,70 @@ async function typeAnswer(page: Page, card: ReturnType<Page["locator"]>, text: s
 }
 
 const FLOWS_DIR = join(dirname(fileURLToPath(import.meta.url)), "flows");
-/** flows/ 안의 조각 이름(env는 도구라 뺀다) */
-const pieces = () =>
-  readdirSync(FLOWS_DIR)
+/** core와 flows/ 안의 조각 이름(env는 도구라 뺀다) */
+const pieces = () => [
+  "core",
+  ...readdirSync(FLOWS_DIR)
     .filter((f) => f.endsWith(".ts") && f !== "env.ts")
     .map((f) => f.slice(0, -3))
-    .sort();
+    .sort(),
+];
 
-async function main() {
-  const only = typeof args.only === "string" ? args.only.split(",").map((s) => s.trim()) : null;
-  const names = pieces();
-  const unknown = (only ?? []).filter((n) => n !== "core" && !names.includes(n));
-  if (unknown.length) {
-    console.error(`없는 흐름: ${unknown.join(", ")} (있는 것: core, ${names.join(", ")})`);
+/** 조각마다 걸리는 시간(초, 어림). --shard가 묶음을 고르게 나누는 데만 쓴다. 여기 없는 새 조각은 20초로 친다 */
+const SECONDS: Record<string, number> = { narrow: 60, core: 25, header: 24, speed: 23, record: 17, cards: 12, guard: 11, share: 2 };
+
+/** "2/3" = 셋으로 나눈 것 가운데 둘째. 오래 걸리는 조각부터 덜 찬 묶음에 넣는다 */
+function shard(names: string[], spec: string): string[] {
+  const [k, n] = spec.split("/").map(Number);
+  if (!(Number.isInteger(k) && Number.isInteger(n) && k >= 1 && k <= n)) {
+    console.error(`--shard는 1/3처럼 적어요: ${spec}`);
     process.exit(2);
   }
+  const cost = (name: string) => SECONDS[name] ?? 20;
+  const boxes = Array.from({ length: n }, () => ({ sum: 0, names: [] as string[] }));
+  for (const name of [...names].sort((a, b) => cost(b) - cost(a))) {
+    const box = boxes.reduce((a, b) => (b.sum < a.sum ? b : a));
+    box.names.push(name);
+    box.sum += cost(name);
+  }
+  return names.filter((name) => boxes[k - 1].names.includes(name));
+}
+
+async function main() {
+  const all = pieces();
+  const only = typeof args.only === "string" ? args.only.split(",").map((s) => s.trim()) : null;
+  const unknown = (only ?? []).filter((n) => !all.includes(n));
+  if (unknown.length) {
+    console.error(`없는 흐름: ${unknown.join(", ")} (있는 것: ${all.join(", ")})`);
+    process.exit(2);
+  }
+  let names = only ? all.filter((n) => only.includes(n)) : all;
+  if (typeof args.shard === "string") names = shard(names, args.shard);
+
   const { server, origin } = await startServer(args.port);
   const { browser, context } = await newBrowser({ ...args, width: 390 });
   await context.close();
-  const errors: string[] = [];
+  const camera = shotsDir ? new Camera(browser, shotsDir) : null;
+  closeGently(browser, camera);
 
-  if (!only || only.includes("core")) await core({ browser, origin, check, errors });
   for (const name of names) {
-    if (only && !only.includes(name)) continue;
-    const piece = (await import(pathToFileURL(join(FLOWS_DIR, `${name}.ts`)).href)) as { default: (env: FlowEnv) => Promise<void> };
-    await piece.default({ browser, origin, check, errors });
+    const t = Date.now();
+    const run =
+      name === "core" ? core : ((await import(pathToFileURL(join(FLOWS_DIR, `${name}.ts`)).href)) as { default: (env: FlowEnv) => Promise<void> }).default;
+    await runPiece(name, run, { browser, origin, shot: async (page, label) => void (await camera?.shot(page, label)) }, camera);
+    console.log(`  (${name} ${Math.round((Date.now() - t) / 1000)}초)`);
   }
 
   await browser.close();
   server.close();
-  if (errors.length) results.push({ name: "콘솔·네트워크 오류", notes: [...new Set(errors)] });
   const bad = results.filter((r) => r.notes.length);
-  if (errors.length) for (const e of new Set(errors)) console.log(`    오류: ${e}`);
-  console.log(`\n흐름 ${results.length}개 중 ${bad.length}개에 문제`);
+  const second = results.filter((r) => r.before && !r.notes.length);
+  console.log(`\n흐름 ${results.length}개 중 ${bad.length}개에 문제${second.length ? ` · 다시 해서 통과 ${second.length}개` : ""}`);
+  for (const r of second) console.log(`  다시 해서 통과: ${r.name}\n${r.before!.map((n) => `    처음에는: ${n}`).join("\n")}`);
   process.exit(bad.length ? 1 : 0);
 }
 
-async function core({ browser, origin, errors }: FlowEnv) {
+async function core({ browser, origin, check, errors }: FlowEnv) {
   /* ── 첫 방문 등록 화면 ── */
   await check("첫 방문 등록 화면이 좁은 폭에서 넘치지 않고, 등록하면 홈이 열린다", async (notes) => {
     for (const width of [320, 360, 390]) {

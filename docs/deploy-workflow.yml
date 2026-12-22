@@ -1,6 +1,7 @@
 # 이 파일을 저장소의 .github/workflows/deploy.yml 로 넣으면 켜진다(GitHub 웹: Add file → Create new file → 내용 붙여 넣기).
 # Claude 세션의 GitHub 앱에는 workflows 권한이 없어 직접 올리지 못해 여기 둔다.
-# main에 올리면 검사 → 정적 사이트 빌드 → GitHub Pages에 바로 배포한다(gh-pages 브랜치를 쓰지 않는다).
+# main에 올리면 검사 → 정적 사이트 빌드 → 브라우저로 흐름 점검 → GitHub Pages에 바로 배포한다(gh-pages 브랜치를 쓰지 않는다).
+# 하나라도 실패하면 배포하지 않는다. 사이트는 앞서 배포한 그대로 남는다.
 # 처음 한 번만: 저장소 Settings → Pages → Build and deployment → Source를 "GitHub Actions"로 둔다.
 name: Deploy to GitHub Pages
 
@@ -44,8 +45,57 @@ jobs:
         with:
           path: out
 
-  deploy:
+  # 배포할 바로 그 파일을 받아 브라우저로 걸어 본다(다시 빌드하지 않는다). 셋으로 나눠 동시에 돈다.
+  flows:
     needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false # 한 묶음이 실패해도 나머지 문제까지 한 번에 본다
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages
+      - name: Unpack the site to be deployed
+        run: mkdir out && tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C out
+      # Playwright는 이 저장소의 의존성이 아니라 전역 설치본을 쓴다. 한글 글꼴은 --with-deps가 함께 깐다(fonts-wqy-zenhei).
+      - name: Install Playwright
+        timeout-minutes: 8
+        run: |
+          npm install --global playwright@1.63.0
+          playwright install --with-deps --only-shell chromium
+          echo "NODE_PATH=$(npm root --global)" >> "$GITHUB_ENV"
+      # 느린 러너에서 시간에 예민한 점검이 흔들릴 수 있어 한 번은 다시 해 본다. 다시 해서 통과한 것은 경고로 남는다.
+      - name: Walk through the site
+        timeout-minutes: 10
+        run: npm run e2e:flows -- --shard=${{ matrix.part }}/3 --retry=1 --shots --out=e2e-shots
+        env:
+          # 빌드할 때와 같은 값(하위 경로, 튜터가 있는 빌드인지)
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_TUTOR_URL: ${{ vars.TUTOR_URL }}
+      - name: Keep screenshots of failures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: flows-shots-${{ matrix.part }}
+          path: e2e-shots
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 7
+
+  deploy:
+    needs: [build, flows]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
