@@ -37,18 +37,18 @@ export function ProfileSwitcher() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`지금 공부하는 사람: ${active.name}. 바꾸기`}
-        className="flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface py-1 pr-2.5 pl-1 text-sm font-semibold text-ink hover:bg-sunken"
+        className="relative flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface py-1 pr-2.5 pl-1 text-sm font-semibold text-ink pointer-coarse:after:absolute pointer-coarse:after:-inset-[5px] hover:bg-sunken max-[229px]:pr-1"
       >
         <ProfileAvatar profile={active} size="sm" />
-        <span className="hidden max-w-24 truncate sm:inline">{active.name}</span>
-        <svg viewBox="0 0 12 12" className="h-3 w-3 text-ink-faint" aria-hidden>
+        <span className="hidden max-w-24 truncate md:inline">{active.name}</span>
+        <svg viewBox="0 0 12 12" className="h-3 w-3 text-ink-faint max-[229px]:hidden" aria-hidden>
           <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       </button>
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-60 rounded-card border border-line bg-surface p-1.5 shadow-card"
+          className="absolute right-0 z-50 mt-2 w-60 max-w-[calc(100vw-1.5rem)] rounded-card border border-line bg-surface p-1.5 shadow-card"
         >
           <p className="px-2.5 pt-1.5 pb-1 text-xs font-semibold text-ink-faint">지금 공부하는 사람</p>
           <div className="flex items-center gap-2.5 px-2.5 pb-2">

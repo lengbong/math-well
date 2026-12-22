@@ -103,7 +103,7 @@ export function WellSection({ model, className = "" }: { model: WellModel; class
           {gems.map((g) => {
             const k = g.focus ? 1.2 : 1;
             if (g.state === "none") {
-              return <circle key={g.id} cx={g.x} cy={g.y} r={1.25 * k} fill="var(--color-ink-faint)" opacity={0.45} />;
+              return <circle key={g.id} cx={g.x} cy={g.y} r={1.25 * k} fill="var(--color-ink-mute)" opacity={0.45} />;
             }
             if (g.state === "learning") {
               return (
@@ -141,7 +141,7 @@ export function WellSection({ model, className = "" }: { model: WellModel; class
         <g clipPath={`url(#${uid}-shaft)`}>
           {/* 두레박: 물 위에 떠 있다 */}
           <g className="mw-well-bob">
-            <path d={`M${SHAFT_MID} 41V${waterY - 13}`} stroke="var(--color-ink-faint)" strokeWidth="1.4" />
+            <path d={`M${SHAFT_MID} 41V${waterY - 13}`} stroke="var(--color-ink-mute)" strokeWidth="1.4" />
             <path d={`M${SHAFT_MID - 8} ${waterY - 8}Q${SHAFT_MID} ${waterY - 17} ${SHAFT_MID + 8} ${waterY - 8}`} fill="none" stroke="var(--color-gold)" strokeWidth="1.5" />
             <path d={`M${SHAFT_MID - 8.5} ${waterY - 8}H${SHAFT_MID + 8.5}L${SHAFT_MID + 6.5} ${waterY + 4}H${SHAFT_MID - 6.5}Z`} fill="var(--color-gold)" />
             <path d={`M${SHAFT_MID - 7.6} ${waterY - 3}H${SHAFT_MID + 7.6}`} stroke="var(--color-ink)" strokeOpacity=".18" strokeWidth="1.4" />
@@ -174,7 +174,7 @@ export function WellSection({ model, className = "" }: { model: WellModel; class
 
         <rect x={SHAFT.outerL + 2} y={22} width={4} height={rimTop - 26} rx={1.5} fill="var(--color-brand-deep)" />
         <rect x={SHAFT.outerR - 6} y={22} width={4} height={rimTop - 26} rx={1.5} fill="var(--color-brand-deep)" />
-        <path d={`M${SHAFT.outerL + 4} 36H${SHAFT.outerR - 4}`} stroke="var(--color-ink-faint)" strokeWidth="2" />
+        <path d={`M${SHAFT.outerL + 4} 36H${SHAFT.outerR - 4}`} stroke="var(--color-ink-mute)" strokeWidth="2" />
         <circle cx={SHAFT_MID} cy={36} r={5.5} fill="var(--color-surface)" stroke="var(--color-brand-deep)" strokeWidth="2" />
         <path
           d={`M${SHAFT.outerL - 16} 27L${SHAFT_MID} 7L${SHAFT.outerR + 16} 27Z`}

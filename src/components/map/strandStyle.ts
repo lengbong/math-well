@@ -3,17 +3,18 @@ import type { NodeState } from "@/lib/recommend";
 
 /**
  * 갈래 색 클래스. Tailwind가 소스에서 클래스 이름을 찾을 수 있도록 문자열을 통째로 적는다.
- * (색은 globals.css의 --color-strand-* 토큰)
+ * (색은 globals.css의 --color-strand-* 토큰. text는 글자용 진한 색, gem은 보석 아이콘의 원색)
  */
 export const STRAND_CLASS: Record<
   StrandId,
-  { fill: string; soft: string; border: string; text: string; stroke: string; dot: string; ring: string }
+  { fill: string; soft: string; border: string; text: string; gem: string; stroke: string; dot: string; ring: string }
 > = {
   number: {
     fill: "bg-strand-number",
     soft: "bg-strand-number-soft",
     border: "border-strand-number",
-    text: "text-strand-number",
+    text: "text-strand-number-deep",
+    gem: "text-strand-number",
     stroke: "stroke-strand-number",
     dot: "bg-strand-number",
     ring: "ring-strand-number",
@@ -22,7 +23,8 @@ export const STRAND_CLASS: Record<
     fill: "bg-strand-algebra",
     soft: "bg-strand-algebra-soft",
     border: "border-strand-algebra",
-    text: "text-strand-algebra",
+    text: "text-strand-algebra-deep",
+    gem: "text-strand-algebra",
     stroke: "stroke-strand-algebra",
     dot: "bg-strand-algebra",
     ring: "ring-strand-algebra",
@@ -31,7 +33,8 @@ export const STRAND_CLASS: Record<
     fill: "bg-strand-function",
     soft: "bg-strand-function-soft",
     border: "border-strand-function",
-    text: "text-strand-function",
+    text: "text-strand-function-deep",
+    gem: "text-strand-function",
     stroke: "stroke-strand-function",
     dot: "bg-strand-function",
     ring: "ring-strand-function",
@@ -40,7 +43,8 @@ export const STRAND_CLASS: Record<
     fill: "bg-strand-geometry",
     soft: "bg-strand-geometry-soft",
     border: "border-strand-geometry",
-    text: "text-strand-geometry",
+    text: "text-strand-geometry-deep",
+    gem: "text-strand-geometry",
     stroke: "stroke-strand-geometry",
     dot: "bg-strand-geometry",
     ring: "ring-strand-geometry",
@@ -49,7 +53,8 @@ export const STRAND_CLASS: Record<
     fill: "bg-strand-data",
     soft: "bg-strand-data-soft",
     border: "border-strand-data",
-    text: "text-strand-data",
+    text: "text-strand-data-deep",
+    gem: "text-strand-data",
     stroke: "stroke-strand-data",
     dot: "bg-strand-data",
     ring: "ring-strand-data",
@@ -80,8 +85,8 @@ export function nodeClass(strand: StrandId, state: NodeState): string {
     case "learning":
       return `bg-surface ${s.border} border-2 text-ink font-medium`;
     case "ready":
-      return "bg-surface border border-line text-ink hover:border-ink-faint";
+      return "bg-surface border border-line text-ink hover:border-ink-mute";
     case "soon":
-      return "bg-paper border border-dashed border-ink-faint/60 text-ink-soft";
+      return "bg-paper border border-dashed border-ink-mute/60 text-ink-soft";
   }
 }

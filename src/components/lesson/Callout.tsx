@@ -34,14 +34,14 @@ const TONE: Record<Tone, { label: string; box: string; tag: string; mark: ReactN
   story: {
     label: "생활 속 이야기",
     box: "border-gold bg-gold-soft",
-    tag: "text-gold",
+    tag: "text-gold-deep",
     mark: glyph(
       <path d="M2 3.5h4.5A1.5 1.5 0 0 1 8 5v8a1.5 1.5 0 0 0-1.5-1.5H2v-8Zm12 0H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14v-8Z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />,
     ),
   },
   history: {
     label: "수학사",
-    box: "border-ink-faint bg-sunken",
+    box: "border-ink-mute bg-sunken",
     tag: "text-ink-soft",
     mark: glyph(
       <path d="M3 13.5h10M4 13.5V7m8 6.5V7M6.7 13.5V7m2.6 6.5V7M2.5 7h11L8 2.5 2.5 7Z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />,

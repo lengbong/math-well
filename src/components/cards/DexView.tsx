@@ -129,7 +129,7 @@ export function DexView() {
               <li key={s.grade} className="shrink-0">
                 <a
                   href={`#${gradeAnchor(s.grade)}`}
-                  className="flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-ink-soft hover:border-ink-faint hover:text-ink pointer-coarse:h-11"
+                  className="flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-ink-soft hover:border-ink-mute hover:text-ink pointer-coarse:h-11"
                 >
                   {s.short}
                   <span className="text-ink-faint tabular-nums">
@@ -252,12 +252,12 @@ function FilterChip({ on, onClick, label, count, dot }: { on: boolean; onClick: 
       aria-pressed={on}
       onClick={onClick}
       className={`flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium pointer-coarse:h-11 ${
-        on ? "border-brand bg-brand text-white" : "border-line bg-surface text-ink-soft hover:border-ink-faint"
+        on ? "border-brand bg-brand text-white" : "border-line bg-surface text-ink-soft hover:border-ink-mute"
       }`}
     >
       {dot && <span className={`h-2 w-2 rounded-full ${dot} ${on ? "ring-2 ring-surface/80" : ""}`} aria-hidden />}
       {label}
-      <span className={`tabular-nums ${on ? "text-white/85" : "text-ink-faint"}`}>{count}</span>
+      <span className={`tabular-nums ${on ? "text-white" : "text-ink-faint"}`}>{count}</span>
     </button>
   );
 }

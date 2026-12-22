@@ -87,7 +87,7 @@ function FullCard({ concept, summary, collected, justCollected }: { concept: Con
 
       <div ref={footRef} className="flex min-h-12 items-center justify-between gap-3 border-t border-dashed border-line px-4 py-2.5">
         {collected ? (
-          <span className="mw-card-stamp inline-flex items-center gap-1.5 rounded-lg border-2 border-good px-2.5 py-1 text-xs font-bold text-good">
+          <span className="mw-card-stamp inline-flex items-center gap-1.5 rounded-lg border-2 border-good px-2.5 py-1 text-xs font-bold text-good-deep">
             <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden>
               <path d="M3.5 8.4 6.6 11.4 12.5 4.8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -144,7 +144,7 @@ function MiniCard({ concept, summary, collected }: { concept: Concept; summary: 
     <article
       data-summary-card={concept.id}
       data-variant="mini"
-      className={`flex h-full w-full flex-col overflow-hidden rounded-xl border bg-surface shadow-card ${collected ? "border-line" : "border-dashed border-ink-faint"}`}
+      className={`flex h-full w-full flex-col overflow-hidden rounded-xl border bg-surface shadow-card ${collected ? "border-line" : "border-dashed border-ink-mute"}`}
     >
       <div aria-hidden className={`${s.soft} p-2`}>
         <div className="aspect-[16/10] overflow-hidden rounded-lg">

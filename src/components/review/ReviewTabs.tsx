@@ -19,7 +19,7 @@ export function ReviewTabs() {
           key={t.href}
           href={t.href}
           aria-current={t.active ? "page" : undefined}
-          className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition-colors sm:flex-none ${
+          className={`flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition-colors sm:flex-none ${
             t.active ? "bg-surface text-brand-deep shadow-card" : "text-ink-soft hover:text-ink"
           }`}
         >

@@ -16,7 +16,7 @@ export function ProfileManager() {
   const [editing, setEditing] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [confirmDel, setConfirmDel] = useState<string | null>(null);
-  const btn = "flex h-9 items-center rounded-lg border border-line bg-surface px-3 text-sm font-medium text-ink hover:bg-sunken";
+  const btn = "flex h-9 items-center rounded-lg pointer-coarse:h-11 border border-line bg-surface px-3 text-sm font-medium text-ink hover:bg-sunken";
 
   return (
     <section id="profiles" className="scroll-mt-20 rounded-card border border-line bg-surface p-4 shadow-card sm:p-5">
@@ -77,7 +77,7 @@ export function ProfileManager() {
                     <div className="mt-2 flex gap-1.5">
                       <button
                         type="button"
-                        className="flex h-9 items-center rounded-lg bg-bad px-3 text-sm font-semibold text-white"
+                        className="flex h-9 items-center rounded-lg pointer-coarse:h-11 bg-bad px-3 text-sm font-semibold text-white"
                         onClick={() => {
                           setConfirmDel(null);
                           remove(p.id);

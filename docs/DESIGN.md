@@ -132,6 +132,11 @@ GitHub Pages(https://lengbong.github.io/math-well/). 브랜치는 `main` 하나�
 - 이 Next.js는 최신판이라 기억과 다를 수 있다. 코드를 쓰기 전에 `node_modules/next/dist/docs/`의 해당 안내를 읽는다(AGENTS.md).
 - 상호작용이 있는 컴포넌트는 `"use client"`. 기록에 의존하는 UI는 `useProgressReady()`가 true가 된 뒤 그린다.
 - 색·그림자·모서리는 토큰으로만. 외부 글꼴·이미지·CDN을 불러오지 않는다.
+- 글자 대비는 4.5:1 이상(24px 이상이나 굵은 19px 이상은 3:1). `src/app/tokens.test.ts`가 토큰 쌍을 지킨다.
+  - `ink` 본문, `ink-soft` 설명, `ink-faint` 가장 흐린 **글자**. `ink-mute`는 테두리·눈금·그림 선 같은 **장식 전용**이다.
+  - `good`·`gold`·갈래 색은 바탕·테두리·그림에 쓰고, 라벨·칩·작은 글자에는 `-deep`(`good-deep`, `gold-deep`, `strand-*-deep`)을 쓴다. 옅은 바탕(`-soft`)을 새로 만들면 그 위에서 읽히는 글자색도 함께 둔다.
+- 손가락 기기의 누름 대상은 44px 이상. 보이는 크기를 작게 두어야 하면 `pointer-coarse:`로 키우거나 누름 영역만 넓힌다.
+- 머리줄은 좁아지면 차례로 접는다: 390px 미만 여백·틈 줄임 → 360px 미만 로고 글자 → 300px 미만 연속일 칩 → 230px 미만 장식 아이콘. 접은 정보는 `aria-label`에 남긴다. 소리 단추는 430px부터, 프로필 이름과 레벨 막대는 768px부터 보인다.
 - 의존성을 새로 추가하지 않는다(react, next, tailwind, zustand, katex, @anthropic-ai/sdk로 충분).
   예외 하나: 3D 선생님(사용자 결정) — `three`, `@react-three/fiber`, `@react-three/drei`. `src/components/teacher3d/`에서만 쓰고, 수업을 시작할 때 `next/dynamic`으로 받는다.
 - 화면 글은 모두 한국어 해요체. 수학 용어는 한국 교과서(2022 개정 교육과정) 표기를 따른다.

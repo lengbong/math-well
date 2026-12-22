@@ -157,7 +157,7 @@ function DrawingCard({ concept }: { concept: Concept }) {
         <p className="mt-3 text-[0.95rem] text-ink-soft">{concept.summary}</p>
       </div>
       <div className="flex min-h-12 items-center justify-between gap-3 border-t border-dashed border-line px-4 py-2.5">
-        <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-good px-2.5 py-1 text-xs font-bold text-good">
+        <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-good px-2.5 py-1 text-xs font-bold text-good-deep">
           <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden>
             <path d="M3.5 8.4 6.6 11.4 12.5 4.8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

@@ -96,7 +96,7 @@ function MasteryToast({ note }: { note: MasteryNote }) {
               <Sparkles />
             </div>
             <div aria-hidden className="min-w-0">
-              <p className="text-xs font-semibold text-good">
+              <p className="text-xs font-semibold text-good-deep">
                 개념을 익혔어요 · +{XP.master} XP{note.level ? ` · Lv.${note.level}` : ""}
               </p>
               <p className="truncate text-xl leading-tight font-bold text-ink">{note.title}</p>

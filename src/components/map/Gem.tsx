@@ -25,7 +25,7 @@ export function Gem({
         viewBox="0 0 12 12"
         width={size}
         height={size}
-        className={`shrink-0 ${STRAND_CLASS[strand].text} ${className}`}
+        className={`shrink-0 ${STRAND_CLASS[strand].gem} ${className}`}
         style={{ filter: "drop-shadow(0 0 2.5px currentColor)" }}
         aria-hidden
       >
@@ -36,7 +36,7 @@ export function Gem({
     );
   }
   return (
-    <svg viewBox="0 0 12 12" width={size} height={size} className={`shrink-0 ${STRAND_CLASS[strand].text} ${className}`} aria-hidden>
+    <svg viewBox="0 0 12 12" width={size} height={size} className={`shrink-0 ${STRAND_CLASS[strand].gem} ${className}`} aria-hidden>
       <path d="M6 1.7 10.3 6 6 10.3 1.7 6Z" fill="var(--color-surface)" stroke="currentColor" strokeWidth={1.7} strokeLinejoin="round" />
     </svg>
   );

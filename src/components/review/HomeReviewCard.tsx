@@ -16,7 +16,7 @@ export function HomeReviewCard() {
         href="/review/notes"
         className="group flex items-center gap-3 rounded-card border border-line bg-surface px-4 py-3 transition-shadow hover:shadow-card"
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold-deep">
           <NoteIcon className="h-5 w-5" />
         </span>
         <span className="min-w-0 flex-1 text-sm">

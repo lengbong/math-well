@@ -1,7 +1,7 @@
 "use client";
 import { saveSoundSettings, sfx, useSoundSettings } from "@/lib/sound";
 
-/** 내비의 소리 켬/끔 단추. 음량은 "내 기록"에서 고른다. 폭 400px 미만에서는 자리가 없어 숨기고, "내 기록"의 소리 설정을 쓴다. */
+/** 내비의 소리 켬/끔 단추. 음량은 "내 기록"에서 고른다. 폭 430px 미만에서는 자리가 없어 숨기고, "내 기록"의 소리 설정을 쓴다. */
 export function SoundToggle() {
   const { on } = useSoundSettings();
   return (
@@ -14,7 +14,7 @@ export function SoundToggle() {
         saveSoundSettings({ on: !on });
         if (!on) sfx.preview();
       }}
-      className={`hidden size-8 shrink-0 place-items-center min-[400px]:grid rounded-full border border-line bg-surface transition-colors hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand ${
+      className={`relative hidden size-8 shrink-0 place-items-center min-[430px]:grid pointer-coarse:after:absolute pointer-coarse:after:-inset-[7px] rounded-full border border-line bg-surface transition-colors hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand ${
         on ? "text-brand-deep" : "text-ink-faint"
       }`}
     >

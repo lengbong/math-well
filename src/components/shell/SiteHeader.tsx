@@ -12,10 +12,11 @@ export function SiteHeader() {
   const pathname = usePathname();
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2 rounded-lg" aria-label="수학우물 홈">
+      {/* 좁은 화면(작은 휴대폰·크게 확대한 화면)에서는 틈 → 로고 글자 → 연속일 칩 → 장식 아이콘 순으로 접어 옆으로 넘치지 않게 한다 */}
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 min-[390px]:px-4 sm:gap-4 sm:px-6">
+        <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg" aria-label="수학우물 홈">
           <WellMark className="h-7 w-7" />
-          <span className="text-[1.05rem] font-bold tracking-tight text-ink">수학우물</span>
+          <span className="text-[1.05rem] font-bold tracking-tight text-ink max-[359px]:hidden">수학우물</span>
         </Link>
         <nav aria-label="주 메뉴" className="hidden sm:block">
           <ul className="flex items-center gap-1">
@@ -27,7 +28,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex min-w-0 items-center gap-1.5 min-[390px]:gap-2">
           <ProgressChips />
           <SoundToggle />
           <ProfileSwitcher />

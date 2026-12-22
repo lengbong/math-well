@@ -225,7 +225,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-semibold text-gold">도입</p>
+                        <p className="text-xs font-semibold text-gold-deep">도입</p>
                         <h2 id="hook-title" className="mt-1 text-xl font-bold text-ink">
                           {lesson.hook.title}
                         </h2>
@@ -256,7 +256,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                     onClick={() => (sfx.fold(true), setHookOpen(true))}
                     className="flex min-h-11 w-full items-center gap-2 rounded-card border border-line bg-surface px-4 py-2 text-left text-sm text-ink-soft hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
                   >
-                    <span className="font-semibold text-gold">도입</span>
+                    <span className="font-semibold text-gold-deep">도입</span>
                     <span id="hook-title" className="flex-1">
                       {lesson.hook.title}
                     </span>

@@ -247,7 +247,7 @@ function MapInner({ initialId }: { initialId?: string }) {
                 type="button"
                 aria-pressed={view === v}
                 onClick={() => changeView(v)}
-                className={`h-8 rounded-lg px-3 font-medium pointer-coarse:h-10 ${view === v ? "bg-brand-soft text-brand-deep" : "text-ink-soft hover:text-ink"}`}
+                className={`h-8 rounded-lg px-3 font-medium pointer-coarse:h-11 ${view === v ? "bg-brand-soft text-brand-deep" : "text-ink-soft hover:text-ink"}`}
               >
                 {v === "map" ? "지도" : "목록"}
               </button>
@@ -264,8 +264,8 @@ function MapInner({ initialId }: { initialId?: string }) {
               data-grade={g.id}
               aria-pressed={grade === g.id}
               onClick={() => setGrade(g.id)}
-              className={`h-8 shrink-0 rounded-full border px-3 text-xs font-medium pointer-coarse:h-11 ${
-                grade === g.id ? "border-brand bg-brand text-white" : "border-line bg-surface text-ink-soft hover:border-ink-faint"
+              className={`h-8 shrink-0 rounded-full border px-3 text-xs font-medium pointer-coarse:h-11 pointer-coarse:min-w-11 ${
+                grade === g.id ? "border-brand bg-brand text-white" : "border-line bg-surface text-ink-soft hover:border-ink-mute"
               }`}
             >
               {g.short}
@@ -318,7 +318,7 @@ function MapInner({ initialId }: { initialId?: string }) {
               type="button"
               onClick={toMyPlace}
               style={{ right: 12 + occludeRight }}
-              className="pointer-events-auto absolute bottom-3 flex h-11 items-center gap-1 rounded-full border border-line bg-surface pr-4 pl-2 text-sm font-semibold text-brand-deep shadow-card hover:border-ink-faint"
+              className="pointer-events-auto absolute bottom-3 flex h-11 items-center gap-1 rounded-full border border-line bg-surface pr-4 pl-2 text-sm font-semibold text-brand-deep shadow-card hover:border-ink-mute"
             >
               <Pago size={28} mood="happy" pose="point" className="shrink-0" />
               내 자리로

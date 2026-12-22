@@ -54,13 +54,13 @@ export function NotesView() {
           힌트 없이(하나까지는 괜찮아요) <b className="text-ink">두 번 연달아</b> 맞히면 노트에서 빠져요.
         </p>
         {cleared > 0 && (
-          <p className="rounded-full bg-good-soft px-3 py-1 text-sm font-semibold text-good">지금까지 {cleared}문제 정복</p>
+          <p className="rounded-full bg-good-soft px-3 py-1 text-sm font-semibold text-good-deep">지금까지 {cleared}문제 정복</p>
         )}
       </div>
 
       {resolved.length === 0 ? (
         <section className="rounded-card border border-line bg-surface p-6 text-center sm:p-10">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-good-soft text-good">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-good-soft text-good-deep">
             <NoteIcon className="h-7 w-7" />
           </span>
           <h2 className="mt-4 text-xl font-bold text-ink">오답 노트가 비어 있어요</h2>
@@ -152,7 +152,7 @@ function NoteRow({
           <MdInline>{source}</MdInline>
         </span>
         {conquered ? (
-          <span className="shrink-0 rounded-full bg-good-soft px-2 py-0.5 text-xs font-semibold text-good">✓ 정복했어요</span>
+          <span className="shrink-0 rounded-full bg-good-soft px-2 py-0.5 text-xs font-semibold text-good-deep">✓ 정복했어요</span>
         ) : (
           <span className="flex shrink-0 items-center gap-1 text-xs text-ink-faint" aria-label={`연달아 ${run}번 맞힘, 2번이면 빠져요`}>
             {[0, 1].map((i) => (

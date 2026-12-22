@@ -76,7 +76,7 @@ export function StepFlow({
                   onClick={() => togglePeek(s.id)}
                   className="flex min-h-11 w-full items-center gap-3 rounded-card px-4 py-2 text-left text-ink-soft transition hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
                 >
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-good-soft text-xs font-bold text-good">✓</span>
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-good-soft text-xs font-bold text-good-deep">✓</span>
                   <span className="flex-1">
                     {i + 1}. {s.title}
                   </span>

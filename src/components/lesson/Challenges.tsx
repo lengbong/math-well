@@ -8,9 +8,9 @@ import { MdInline } from "@/components/common/Md";
 import { sfx } from "@/lib/sound";
 
 const LEVEL_STYLE = {
-  1: "bg-good-soft text-good",
+  1: "bg-good-soft text-good-deep",
   2: "bg-brand-soft text-brand-deep",
-  3: "bg-gold-soft text-gold",
+  3: "bg-gold-soft text-gold-deep",
 } as const;
 
 export function Challenges({
@@ -59,7 +59,7 @@ export function Challenges({
                 </span>
                 <span className="flex-1 font-medium text-ink"><MdInline>{ch.title}</MdInline></span>
                 {isDone ? (
-                  <span className="shrink-0 rounded-full bg-good-soft px-2 py-0.5 text-xs font-semibold text-good">✓ +{XP.challenge[ch.level]} XP</span>
+                  <span className="shrink-0 rounded-full bg-good-soft px-2 py-0.5 text-xs font-semibold text-good-deep">✓ +{XP.challenge[ch.level]} XP</span>
                 ) : (
                   <span className="shrink-0 text-xs tabular-nums text-ink-faint">+{XP.challenge[ch.level]} XP</span>
                 )}

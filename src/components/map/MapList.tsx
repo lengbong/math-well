@@ -95,7 +95,7 @@ export function MapList({ concepts, grades, strands, states, selected, rootIds, 
           >
             <h2 id={`grade-${g.id}`} className="flex items-baseline gap-2 text-base font-bold text-ink">
               {g.label}
-              <span className="text-xs font-normal text-ink-soft">
+              <span className="text-xs font-normal text-ink">
                 {inGrade.length}개 중 {mastered}개 익힘
               </span>
             </h2>
@@ -105,7 +105,7 @@ export function MapList({ concepts, grades, strands, states, selected, rootIds, 
                 if (!list.length) return null;
                 return (
                   <div key={s.id}>
-                    <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
+                    <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ink">
                       <span className={`h-2 w-2 rounded-full ${STRAND_CLASS[s.id].dot}`} aria-hidden />
                       {s.label}
                     </p>

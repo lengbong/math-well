@@ -17,7 +17,7 @@ export function Trail({ trail, current }: { trail: string[]; current: Concept })
       {back && (
         <Link
           href={`/concept/${back.id}`}
-          className="inline-flex min-h-9 items-center gap-1 rounded-full bg-brand-soft px-3 font-medium text-brand-deep transition hover:bg-brand hover:text-surface focus-visible:outline-2 focus-visible:outline-brand"
+          className="inline-flex min-h-11 items-center gap-1 rounded-full bg-brand-soft px-3 font-medium text-brand-deep transition hover:bg-brand hover:text-surface focus-visible:outline-2 focus-visible:outline-brand"
         >
           ↑ ‘{back.title}’로 돌아가기
         </Link>
@@ -28,7 +28,7 @@ export function Trail({ trail, current }: { trail: string[]; current: Concept })
           if (!c) return null;
           return (
             <li key={id} className="flex items-center gap-1">
-              <Link href={`/concept/${id}`} className="rounded px-1 underline-offset-2 hover:text-ink hover:underline">
+              <Link href={`/concept/${id}`} className="rounded px-1 underline-offset-2 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:items-center pointer-coarse:justify-center hover:text-ink hover:underline">
                 {c.title}
               </Link>
               <span aria-hidden>›</span>
@@ -97,7 +97,7 @@ export function RootChips({ id, roots }: { id: string; roots: Concept[] }) {
             key={r.id}
             href={digHref(r.id, id)}
             onClick={() => sfx.dig()}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm text-ink transition hover:border-brand hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-brand"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm text-ink transition hover:border-brand hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-brand"
           >
             <span className={`size-2 rounded-full ${STRAND_STYLE[r.strand].bg}`} aria-hidden />
             {r.title}

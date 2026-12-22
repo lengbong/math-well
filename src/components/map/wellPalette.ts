@@ -6,7 +6,7 @@ const mix = (a: string, pct: number, b: string) => `color-mix(in oklab, ${a} ${p
 
 export const WELL_PALETTE = {
   /** 돌벽 */
-  stone: mix("var(--color-line)", 62, "var(--color-ink-faint)"),
+  stone: mix("var(--color-line)", 62, "var(--color-ink-mute)"),
   /** 돌 사이 줄눈 */
   mortar: mix("var(--color-line)", 55, "var(--color-surface)"),
   /** 우물 안의 빈 곳(빛이 덜 드는 아래쪽) */
@@ -17,7 +17,7 @@ export const WELL_PALETTE = {
   waterDeep: mix("var(--color-brand-deep)", 82, "var(--color-brand)"),
   waterLine: mix("var(--color-brand-soft)", 70, "var(--color-surface)"),
   /** 바닥(고3 아래의 단단한 바위) */
-  bedrock: mix("var(--color-brand-deep)", 55, "var(--color-ink-faint)"),
+  bedrock: mix("var(--color-brand-deep)", 55, "var(--color-ink-mute)"),
   /** 파고 헤드램프의 빛 */
   lamp: mix("var(--color-gold)", 55, "var(--color-surface)"),
   lampRing: mix("var(--color-gold)", 38, "var(--color-surface)"),

@@ -49,7 +49,7 @@ export function Mastery({
     >
       <div className="flex items-center gap-3 sm:gap-5">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-good">{celebrate ? `익혔어요! +${XP.master} XP` : "익힌 개념이에요"}</p>
+          <p className="text-sm font-semibold text-good-deep">{celebrate ? `익혔어요! +${XP.master} XP` : "익힌 개념이에요"}</p>
           <h2 id="mastery-title" className="mt-1 text-xl font-bold text-ink">
             {celebrate ? "우물 하나를 바닥까지 팠어요" : "언제든 다시 와서 만져 봐도 좋아요"}
           </h2>
@@ -135,7 +135,7 @@ export function Mastery({
 /** 작은 카드 모양(갈래 색 띠가 있는 카드) */
 function CardGlyph({ line }: { line: string }) {
   return (
-    <span className="relative inline-block h-4 w-3 shrink-0 overflow-hidden rounded-[3px] border border-ink-faint bg-surface" aria-hidden>
+    <span className="relative inline-block h-4 w-3 shrink-0 overflow-hidden rounded-[3px] border border-ink-mute bg-surface" aria-hidden>
       <span className={`absolute inset-x-0 top-0 h-1 ${line}`} />
     </span>
   );

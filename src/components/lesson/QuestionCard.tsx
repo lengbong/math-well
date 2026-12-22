@@ -156,7 +156,7 @@ export function QuestionCard({
       <div className="flex items-start gap-2">
         <span
           className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
-            solved ? "bg-good-soft text-good" : revealed ? "bg-sunken text-ink-soft" : "bg-brand-soft text-brand-deep"
+            solved ? "bg-good-soft text-good-deep" : revealed ? "bg-sunken text-ink-soft" : "bg-brand-soft text-brand-deep"
           }`}
         >
           {solved ? "맞았어요" : revealed ? "풀이를 봤어요" : question.kind === "puzzle" ? "퍼즐" : "생각해 봐요"}
@@ -250,7 +250,7 @@ export function QuestionCard({
 
       {solved && (
         <div className="mt-3 rounded-xl bg-good-soft px-3 py-2 text-sm text-ink" role="status">
-          <p className="mb-1 text-xs font-semibold text-good">풀이</p>
+          <p className="mb-1 text-xs font-semibold text-good-deep">풀이</p>
           <Md>{question.explain}</Md>
         </div>
       )}
@@ -334,7 +334,7 @@ function Choice({
             <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sunken text-xs font-semibold text-ink-soft">
               {right ? "✓" : String.fromCharCode(0x2460 + i)}
             </span>
-            <Md className={crossed ? "line-through decoration-ink-faint" : ""}>{c}</Md>
+            <Md className={crossed ? "line-through decoration-ink-mute" : ""}>{c}</Md>
             {shownAnswer && <span className="ml-auto shrink-0 text-xs font-semibold text-ink-soft">정답</span>}
           </button>
         );
@@ -394,7 +394,7 @@ function Numeric({
           // 답이 자연수·정수인 문제(각도·개수·넓이…)에는 분수 예시를 보이지 않는다
           placeholder={Number.isInteger(q.answer) ? "답을 써요" : "예: 3/4 또는 0.75"}
           aria-describedby={describedBy}
-          className={`h-11 w-40 rounded-xl bg-transparent px-3 text-base tabular-nums outline-none placeholder:text-ink-faint ${revealed ? "text-ink-faint" : "disabled:text-good"}`}
+          className={`h-11 w-40 rounded-xl bg-transparent px-3 text-base tabular-nums outline-none placeholder:text-ink-faint ${revealed ? "text-ink-faint" : "disabled:text-good-deep"}`}
         />
         {q.unit && <span className="pr-3 text-ink-soft">{q.unit}</span>}
       </div>

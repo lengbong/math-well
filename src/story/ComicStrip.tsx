@@ -118,7 +118,7 @@ function Strip({ panels, grade, label, className, stack = false }: ComicStripPro
               onClick={() => go(i)}
               aria-label={`${n}칸 중 ${i + 1}번째 칸 보기`}
               aria-current={i === at ? "true" : undefined}
-              className="grid h-11 w-9 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-brand"
+              className="grid h-11 w-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-brand"
             >
               <span aria-hidden className={`h-2 rounded-full transition-[width,background-color] ${i === at ? "w-5 bg-ink-soft" : "w-2 bg-line"}`} />
             </button>

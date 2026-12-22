@@ -27,7 +27,7 @@ export function TutorSettingsPanel() {
   const [msg, setMsg] = useState<Msg>(null);
   const [editing, setEditing] = useState(false);
 
-  const btn = "flex h-10 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-ink hover:bg-sunken disabled:opacity-40";
+  const btn = "flex h-11 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-ink hover:bg-sunken disabled:opacity-40";
   const showForm = !settings || editing;
 
   const connect = async () => {
@@ -74,7 +74,7 @@ export function TutorSettingsPanel() {
 
       {settings && !editing && (
         <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-good-soft px-3 py-2.5 text-sm">
-          <span className="font-semibold text-good">● 연결됨</span>
+          <span className="font-semibold text-good-deep">● 연결됨</span>
           <span className="text-ink">
             키 <code className="rounded bg-surface px-1">{maskKey(settings.apiKey)}</code> · {TUTOR_MODELS.find((m) => m.id === settings.model)?.label}
           </span>
@@ -85,7 +85,7 @@ export function TutorSettingsPanel() {
         <legend className="mb-1.5 text-sm font-semibold text-ink">모델</legend>
         <div className="flex flex-col gap-1.5">
           {TUTOR_MODELS.map((m) => (
-            <label key={m.id} className="flex cursor-pointer items-center gap-2 text-sm">
+            <label key={m.id} className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
               <input
                 type="radio"
                 name="tutor-model"
@@ -124,10 +124,10 @@ export function TutorSettingsPanel() {
               value={key}
               onChange={(e) => setKey(e.target.value)}
               placeholder="sk-ant-..."
-              className="h-10 w-full rounded-xl border border-line bg-surface px-3 font-mono text-sm text-ink outline-none focus:border-brand"
+              className="h-11 w-full rounded-xl border border-line bg-surface px-3 font-mono text-sm text-ink outline-none focus:border-brand"
             />
           </label>
-          <button type="submit" disabled={busy || !key.trim()} className="flex h-10 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-deep disabled:opacity-40">
+          <button type="submit" disabled={busy || !key.trim()} className="flex h-11 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-deep disabled:opacity-40">
             연결 확인 후 저장
           </button>
           {editing && (
@@ -160,7 +160,7 @@ export function TutorSettingsPanel() {
       {msg && (
         <p
           role="status"
-          className={`mt-3 text-sm ${msg.tone === "good" ? "text-good" : msg.tone === "bad" ? "text-bad" : "text-ink-soft"}`}
+          className={`mt-3 text-sm ${msg.tone === "good" ? "text-good-deep" : msg.tone === "bad" ? "text-bad" : "text-ink-soft"}`}
         >
           {msg.text}
         </p>

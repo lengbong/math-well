@@ -65,7 +65,7 @@ export function Heatmap({ days }: { days: Record<string, number> }) {
                           aria-label={label2}
                           role="img"
                           className={`block h-[clamp(0.75rem,3.2vw,1rem)] w-[clamp(0.75rem,3.2vw,1rem)] rounded-[3px] ${LEVEL_CLASS[levelOfXp(cell.xp)]} ${
-                            key(cell.date) === key(today) ? "outline outline-1 outline-offset-1 outline-ink-faint" : ""
+                            key(cell.date) === key(today) ? "outline outline-1 outline-offset-1 outline-ink-mute" : ""
                           }`}
                         />
                       )}

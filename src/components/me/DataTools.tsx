@@ -58,7 +58,7 @@ export function DataTools() {
     }
   };
 
-  const btn = "flex h-10 items-center rounded-xl border px-4 text-sm font-semibold";
+  const btn = "flex h-11 items-center rounded-xl border px-4 text-sm font-semibold";
 
   return (
     <div className="flex flex-col gap-3">
@@ -144,7 +144,7 @@ export function DataTools() {
         </div>
       )}
 
-      <p role="status" className={`min-h-5 text-sm ${msg?.tone === "bad" ? "text-bad" : "text-good"}`}>
+      <p role="status" className={`min-h-5 text-sm ${msg?.tone === "bad" ? "text-bad" : "text-good-deep"}`}>
         {msg?.text}
       </p>
     </div>

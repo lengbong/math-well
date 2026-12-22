@@ -10,7 +10,7 @@ const LEVELS = [
 /** 내 기록 화면의 "소리" — 켬/끔, 음량, 그리고 이 소리가 어떻게 만들어지는지. */
 export function SoundSettingsPanel() {
   const { on, volume } = useSoundSettings();
-  const btn = "flex h-10 items-center rounded-xl border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-brand";
+  const btn = "flex h-11 items-center rounded-xl border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-brand";
   const idle = "border-line bg-surface text-ink hover:bg-sunken";
   const picked = "border-brand bg-brand-soft text-brand-deep";
   return (
@@ -50,7 +50,7 @@ export function SoundSettingsPanel() {
         </div>
       </div>
       <details className="mt-4 text-sm text-ink-soft">
-        <summary className="cursor-pointer font-medium text-ink">이 소리는 어떻게 만들었을까요?</summary>
+        <summary className="cursor-pointer py-3 font-medium text-ink">이 소리는 어떻게 만들었을까요?</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>수학우물의 모든 소리는 1초에 110번 떨리는 음 하나와, 그 <b className="text-ink">2배·3배·4배…</b>로 떨리는 음(배음)만으로 만들어요.</li>
           <li>정답을 맞히면 4배, 5배 음이 함께 울려요. 연달아 맞히면 6배, 7배…가 하나씩 더 쌓여요. 떨림 수의 비가 4:5:6처럼 간단한 정수비일수록 잘 어울려 들려요.</li>

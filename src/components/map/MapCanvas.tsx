@@ -180,7 +180,7 @@ export function MapCanvas({
       {layout.lanes.slice(1).map((l) => (
         <div
           key={l.strand}
-          className="absolute border-l border-dashed border-ink-faint/30"
+          className="absolute border-l border-dashed border-ink-mute/30"
           style={{ left: l.x, top: header, height: H - header - foot }}
           aria-hidden
         />
@@ -197,13 +197,13 @@ export function MapCanvas({
         <path d={footWave(W, foot)} fill="url(#mw-map-foot)" />
       </svg>
       {/* 오른쪽 돌벽 */}
-      <div className="absolute border-l border-ink-faint/40" style={{ left: W - wall, top: header, width: wall, height: H - header }} aria-hidden>
+      <div className="absolute border-l border-ink-mute/40" style={{ left: W - wall, top: header, width: wall, height: H - header }} aria-hidden>
         <StoneWall className="block" />
       </div>
 
       <svg className="pointer-events-none absolute top-0 left-0" width={W} height={H} aria-hidden>
         {edgeMode === "all" && (
-          <g fill="none" className={selected || matchIds ? "stroke-line" : "stroke-ink-faint"} strokeWidth={1} opacity={selected || matchIds ? 0.6 : 0.4}>
+          <g fill="none" className={selected || matchIds ? "stroke-line" : "stroke-ink-mute"} strokeWidth={1} opacity={selected || matchIds ? 0.6 : 0.4}>
             {normal.map((e) => (
               <path key={e.key} d={e.d} />
             ))}
@@ -245,7 +245,7 @@ export function MapCanvas({
       </div>
 
       {/* 왼쪽 돌벽과 학년 이름(왼쪽에 붙어 있음) */}
-      <div className="sticky left-0 z-[15] border-r border-ink-faint/40" style={{ width: gutter, height: H - header }} aria-hidden>
+      <div className="sticky left-0 z-[15] border-r border-ink-mute/40" style={{ width: gutter, height: H - header }} aria-hidden>
         <StoneWall className="absolute inset-0 block" />
         {layout.bands.map((b) => {
           const g = gradeOf(b.grade);

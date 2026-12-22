@@ -174,7 +174,7 @@ function RunSet({ items, onAgain, onClose }: { items: ReviewItem[]; onAgain: () 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <ConceptTag id={item.conceptId} />
           {item.inNote && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-gold-soft px-2 py-0.5 text-xs font-semibold text-gold">
+            <span className="inline-flex items-center gap-1 rounded-full bg-gold-soft px-2 py-0.5 text-xs font-semibold text-gold-deep">
               <NoteIcon className="h-3.5 w-3.5" />
               오답 노트
             </span>
@@ -243,7 +243,7 @@ function Summary({
   const today = todayKey();
   return (
     <section aria-labelledby="sum-h" className="mw-rise rounded-card border border-good bg-good-soft p-5 sm:p-7" role="status">
-      <p className="text-sm font-semibold text-good">복습을 마쳤어요 · +{solved * XP.review} XP</p>
+      <p className="text-sm font-semibold text-good-deep">복습을 마쳤어요 · +{solved * XP.review} XP</p>
       <h2 id="sum-h" className="mt-1 text-2xl font-bold tracking-tight text-ink">
         {items.length}문제 중 {solved}문제를 맞혔어요
       </h2>
@@ -362,7 +362,7 @@ function Empty({ next, notes }: { next: string | null; notes: number }) {
           href="/review/notes"
           className="group flex items-center gap-4 rounded-card border border-line bg-surface p-5 transition-shadow hover:shadow-card"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold-deep">
             <NoteIcon className="h-6 w-6" />
           </span>
           <span className="flex-1">
