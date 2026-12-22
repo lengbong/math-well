@@ -27,7 +27,7 @@ const lesson: Lesson = {
         scene: "home",
         actors: [{ who: "minseo", mood: "neutral" }],
         prop: { item: "ruler" },
-        lines: [{ who: "minseo", text: "재 보니 가는 가로 4, 세로 3, 높이 2\u00a0cm. 나는 셋 다 3\u00a0cm야." }],
+        lines: [{ who: "minseo", text: "재 보니 상자 가는 가로 4, 세로 3, 높이 2\u00a0cm, 상자 나는 셋 다 3\u00a0cm야." }],
       },
       {
         scene: "home",

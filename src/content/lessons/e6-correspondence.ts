@@ -41,7 +41,7 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "minseo", mood: "worried" }],
-        lines: [{ who: "harin", text: "왜 8명이 아니지? 20명이 한\u00a0줄로 앉으려면 몇\u00a0개를 붙여야 해?" }],
+        lines: [{ who: "harin", text: "왜 8명이 아니지? 한\u00a0줄로 붙인 탁자에 20명이 앉으려면 몇\u00a0개가 필요해?" }],
       },
     ],
     md: "아래에서 탁자 수를 바꿔 보며, 탁자를 하나 붙일 때마다 의자가 몇 개씩 늘어나는지 세어 보세요.",
@@ -172,7 +172,7 @@ const lesson: Lesson = {
         },
         {
           type: "text",
-          md: "도입의 문제로 돌아가요. 탁자를 이어 붙이면 붙는 곳의 의자 자리가 사라져요. 그림을 보면 **파란 의자는 탁자마다 위아래 2개씩**, **주황 의자는 양 끝에 늘 2개**예요. 그래서 계산을 두 번 해야 해요. '한 번 더 계산'을 켜고 식을 세워 보세요.",
+          md: "탁자를 이어 붙이면 붙는 곳의 의자 자리가 사라져요. **파란 의자는 탁자마다 위아래 2개씩**, **주황 의자는 양 끝에 늘 2개**라서 계산을 두 번 해요. 이 단계 맨 위 판에서 '한 번 더 계산'을 켜고, 방금 찾은 식 **○ = □ × 2 + 2**가 표의 모든 칸에 맞는지 확인해 보세요.",
         },
         {
           type: "callout",
@@ -397,7 +397,7 @@ const lesson: Lesson = {
       actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy" }],
       lines: [
         { who: "minseo", text: "붙일 때마다 2개씩 빠지니까 5개로는 12명밖에 못 앉네." },
-        { who: "doyun", text: "탁자 9개면 위아래 18명에 양 끝 2명, 딱 20명!" },
+        { who: "doyun", text: "탁자 9개면 $9 \\times 2 + 2 = 20$, 딱 20명이네!" },
       ],
     },
     {

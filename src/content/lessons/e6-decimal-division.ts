@@ -28,7 +28,7 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
           { who: "doyun", text: "$15 \\div 3 = 5$인데 소수니까 0.5컵 아닐까?" },
-          { who: "minseo", text: "난 5컵일 것 같은데?" },
+          { who: "minseo", text: "주스가 1.5 L인데 0.3 L 컵 하나도 못 채운다고?" },
         ],
       },
       {

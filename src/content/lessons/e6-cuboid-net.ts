@@ -29,20 +29,20 @@ const lesson: Lesson = {
         prop: { item: "box" },
         lines: [
           { who: "minseo", text: "상자는 납작하게 펼쳐서 내놓아야 해." },
-          { who: "doyun", text: "그럼 모서리를 자르면 되겠다. 모두 12개지?" },
+          { who: "doyun", text: "그럼 모서리를 가위로 자르면 되겠다!" },
         ],
       },
       {
         scene: "home",
         actors: [{ who: "doyun", mood: "proud" }, { who: "junho", mood: "happy", pose: "cheer" }],
         lines: [
-          { who: "doyun", text: "12개를 다 자르자. 그래야 한 번에 쫙 펼쳐지지!" },
+          { who: "doyun", text: "모서리를 전부 자르자. 그래야 한 번에 쫙 펼쳐지지!" },
           { who: "junho", text: "좋아, 싹둑싹둑!" },
         ],
       },
       {
         scene: "home",
-        narration: "12개를 모두 잘랐더니",
+        narration: "모서리를 모두 잘랐더니",
         actors: [{ who: "doyun", mood: "surprised" }],
         prop: { anim: "E6BoxSixPieces" },
         lines: [{ who: "doyun", text: "어? 6조각으로 다 흩어졌네!" }],
