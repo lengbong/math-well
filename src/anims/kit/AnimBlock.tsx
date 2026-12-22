@@ -125,7 +125,8 @@ function Player({ name, mod, params, caption }: { name: string; mod: AnimModule;
     let raf = 0;
     let last = performance.now();
     const tick = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.1);
+      // now는 이 화면이 그려지기 시작한 시각이라 느린 기기에서는 last보다 앞설 수 있다. 음수로 두면 방금 넘어온 장면에서 되돌아가 다시 멈춘다
+      const dt = clamp((now - last) / 1000, 0, 0.1);
       last = now;
       let nt = Math.min(D, tRef.current + dt);
       const i = chapterAt(chapters, tRef.current);

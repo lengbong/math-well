@@ -357,6 +357,8 @@ async function core({ browser, origin, check, errors }: FlowEnv) {
     }, profileSeed());
     const p3 = await c3.newPage();
     collectErrors(p3, errors);
+    // 느린 기기처럼: 재생 시계가 거꾸로 가면 '이어서 보기'가 앞 장면에서 다시 멈춘다
+    await (await c3.newCDPSession(p3)).send("Emulation.setCPUThrottlingRate", { rate: 6 });
     // e6-proportion: 첫 단계의 첫 블록이 움직이는 그림이다
     await p3.goto(`${origin}${BASE}/concept/e6-proportion/`);
     await p3.waitForSelector("#steps-title", { timeout: 20000 });
