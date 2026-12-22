@@ -66,6 +66,7 @@ describe("buildClassPlan (e6-ratio)", () => {
         "ratio-notation.5",
         "ratio-value.4",
         "same-ratio.2",
+        "same-ratio.4",
         "percent.4",
         ...lesson.challenges.map((c) => `c:${c.id}`),
       ].sort(),
