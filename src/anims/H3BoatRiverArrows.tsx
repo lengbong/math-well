@@ -7,7 +7,6 @@
  * 3) 두 움직임이 함께 일어나면 배는 처음부터 초록 a + b를 따라 비스듬히 간다.
  * 4) b를 먼저, a를 나중에 가도(점선) 같은 곳 — 초록은 평행사변형의 대각선.
  * 5) 직각삼각형이라 초록의 길이는 √(4² + 3²) = 5, 4 + 3 = 7이 아니다.
- * kit의 MathLabel에는 \vec이 없어서 벡터 이름은 글자 위에 작은 화살표를 직접 얹는다(VecName).
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
 import {
@@ -19,7 +18,6 @@ import {
   RightAngle,
   alpha,
   lerpPoint,
-  measureTex,
   mix,
   pts,
   r2,
@@ -77,71 +75,6 @@ const pAB = G(4, 3); // a + b의 끝
 const pB = G(0, 3); // b를 먼저 갔을 때
 const LEFT_BANK = OX;
 const RIGHT_BANK = OX + 4 * U;
-
-/* ───── 벡터 이름 ───── */
-
-const TALL = /[A-Zbdfhklt]/;
-
-/** 글자 위에 작은 화살표를 얹은 벡터 이름. parts의 글자 하나짜리 소문자에만 화살표를 얹는다 */
-function VecName({
-  parts,
-  x,
-  y,
-  color,
-  size = 24,
-  opacity,
-}: {
-  parts: string[];
-  x: number;
-  y: number;
-  color: string;
-  size?: number;
-  opacity?: number;
-}) {
-  const gap = size * 0.22;
-  const widths = parts.map((p) => measureTex(p, size).width);
-  const total =
-    widths.reduce((s, w) => s + w, 0) + gap * 2 * (parts.length - 1);
-  const start = x - total / 2;
-  const items = parts.map((p, i) => ({
-    p,
-    left: start + widths.slice(0, i).reduce((s, w) => s + w, 0) + gap * 2 * i,
-    w: widths[i],
-  }));
-  return (
-    <g opacity={opacity}>
-      {items.map(({ p, left, w }, i) => {
-        const isVec = /^[a-z]$/.test(p);
-        const top = y + 0.25 * size - (TALL.test(p) ? 0.7 : 0.45) * size;
-        const ay = top - 4;
-        const shift = size * 0.08; // 기울임 글자라 화살표를 조금 오른쪽으로
-        return (
-          <g key={i}>
-            <MathLabel
-              tex={p}
-              x={left}
-              y={y}
-              size={size}
-              anchor="start"
-              color={color}
-              halo
-            />
-            {isVec && (
-              <Arrow
-                from={[left + shift - 1, ay]}
-                to={[left + w + shift + 3, ay]}
-                color={color}
-                width={1.6}
-                headSize={6}
-                halo
-              />
-            )}
-          </g>
-        );
-      })}
-    </g>
-  );
-}
 
 /* ───── 배 ───── */
 
@@ -313,18 +246,20 @@ export default function H3BoatRiverArrows({ t }: AnimProps) {
         dashed
         progress={aSecond}
       />
-      <VecName
-        parts={["b"]}
+      <MathLabel
+        tex="\vec{b}"
         x={40}
         y={168}
         color={C.number}
+        halo
         opacity={seg(t, 11.6, 12.0)}
       />
-      <VecName
-        parts={["a"]}
+      <MathLabel
+        tex="\vec{a}"
         x={(pB[0] + pAB[0]) / 2}
         y={62}
         color={C.function}
+        halo
         opacity={seg(t, 12.8, 13.2)}
       />
 
@@ -340,25 +275,28 @@ export default function H3BoatRiverArrows({ t }: AnimProps) {
       {/* 3장: a + b */}
       <Arrow from={pO} to={pAB} color={C.geometry} width={4} progress={realP} />
 
-      <VecName
-        parts={["a"]}
+      <MathLabel
+        tex="\vec{a}"
         x={(pO[0] + pA[0]) / 2}
         y={OY + 24}
         color={C.function}
+        halo
         opacity={aName}
       />
-      <VecName
-        parts={["b"]}
+      <MathLabel
+        tex="\vec{b}"
         x={RIGHT_BANK + 22}
         y={168}
         color={C.number}
+        halo
         opacity={bName}
       />
-      <VecName
-        parts={["a", "+", "b"]}
+      <MathLabel
+        tex="\vec{a} + \vec{b}"
         x={142}
         y={140}
         color={C.geometry}
+        halo
         opacity={gName}
       />
 

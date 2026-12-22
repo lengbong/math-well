@@ -7,10 +7,9 @@
  * 4) t에 모든 실수 → 빈틈없이 이어져 직선.
  * 5) p = a + t u (t는 실수).
  * 화면은 x ≤ 3.5까지만 — 다음 확인 문제의 점(4, 2)은 보이지 않게 했다.
- * kit의 MathLabel에는 \vec이 없어서 벡터 이름 위의 화살표는 직접 그린다(VecLine).
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
-import { Arrow, C, Dot, Fade, MathLabel, alpha, lerp, measureTex, seg, stagger, type Pt } from "@/anims/kit";
+import { Arrow, C, Dot, Fade, MathLabel, alpha, lerp, seg, stagger, type Pt } from "@/anims/kit";
 
 /** 장면 시각(초) */
 const T = { step: 0, back: 3.5, half: 7, fill: 10.5, eq: 14.5, end: 18.5 };
@@ -57,52 +56,6 @@ const X_RANGE = [-5, 3.5] as const;
 const Y_RANGE = [-3.2, 2.5] as const;
 const T_MIN = -1.5; // x = −5
 const T_MAX = 2.75; // x = 3.5
-
-/* ───── 벡터 이름 ───── */
-
-const TALL = /[A-Zbdfhklt]/;
-
-/** 수식 조각을 한 줄로 잇고, vec인 조각(글자 하나)에만 위에 작은 화살표를 얹는다 */
-function VecLine({
-  parts,
-  x,
-  y,
-  size = 22,
-  color = C.ink,
-  anchor = "middle",
-  opacity,
-}: {
-  parts: { tex: string; vec?: boolean; color?: string }[];
-  x: number;
-  y: number;
-  size?: number;
-  color?: string;
-  anchor?: "start" | "middle" | "end";
-  opacity?: number;
-}) {
-  if (opacity !== undefined && opacity <= 0.001) return null;
-  const gap = size * 0.04;
-  const widths = parts.map((p) => measureTex(p.tex, size).width);
-  const total = widths.reduce((s, w) => s + w, 0) + gap * 2 * (parts.length - 1);
-  const start = anchor === "middle" ? x - total / 2 : anchor === "end" ? x - total : x;
-  return (
-    <g opacity={opacity}>
-      {parts.map((p, i) => {
-        const left = start + widths.slice(0, i).reduce((s, w) => s + w, 0) + gap * 2 * i;
-        const c = p.color ?? color;
-        const top = y + 0.25 * size - (TALL.test(p.tex) ? 0.7 : 0.45) * size;
-        return (
-          <g key={i}>
-            <MathLabel tex={p.tex} x={left} y={y} size={size} anchor="start" color={c} halo />
-            {p.vec && (
-              <Arrow from={[left + size * 0.1 - 1, top - 4]} to={[left + widths[i] + size * 0.1 + 3, top - 4]} color={c} width={1.6} headSize={6} halo />
-            )}
-          </g>
-        );
-      })}
-    </g>
-  );
-}
 
 /* ───── 드론 ───── */
 
@@ -205,7 +158,7 @@ export default function H3DroneTrailLine({ t }: AnimProps) {
 
       {/* 이름표 */}
       <MathLabel tex="A(-2, -1)" x={pA[0] - 26} y={pA[1] - 4} size={20} anchor="end" color={C.ink} halo />
-      <VecLine parts={[{ tex: "u", vec: true }]} x={(at(0)[0] + at(1)[0]) / 2 + 10} y={(at(0)[1] + at(1)[1]) / 2 + 18} color={C.function} opacity={uName} />
+      <MathLabel tex="\vec{u}" x={(at(0)[0] + at(1)[0]) / 2 + 10} y={(at(0)[1] + at(1)[1]) / 2 + 18} size={22} color={C.function} halo opacity={uName} />
       <TTag t="0" show={tag0} />
       <TTag t="1" show={foot1} />
       <TTag t="2" show={foot2} />
@@ -215,18 +168,7 @@ export default function H3DroneTrailLine({ t }: AnimProps) {
       {/* 5장: 벡터방정식 */}
       <g opacity={eq}>
         <rect x={300} y={206} width={168} height={78} rx={10} style={{ fill: alpha(C.surface, 0.92), stroke: C.line, strokeWidth: 1.5 }} />
-        <VecLine
-          parts={[
-            { tex: "p", vec: true, color: C.geometry },
-            { tex: "\\;=\\;" },
-            { tex: "a", vec: true },
-            { tex: "\\;+\\;" },
-            { tex: "t", color: C.geometry },
-            { tex: "u", vec: true, color: C.function },
-          ]}
-          x={384}
-          y={236}
-        />
+        <MathLabel tex="\textcolor{geometry}{\vec{p}} = \vec{a} + \textcolor{geometry}{t}\textcolor{function}{\vec{u}}" x={384} y={236} size={22} halo />
         <MathLabel tex="(t\text{는 실수})" x={384} y={266} size={20} color={C.inkSoft} />
       </g>
     </g>

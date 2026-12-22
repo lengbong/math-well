@@ -42,7 +42,7 @@ npm run validate
 **장면 코드**
 - ✔ **t만으로 그리는 순수 함수.** 같은 t면 늘 같은 그림. `useState`·`useEffect`·`useRef`·`Math.random`·`Date`·`window` 금지
   (검사가 같은 시각을 두 번 그려 비교한다. 서버에서도 그린다).
-- `@/anims/kit`과 `@/content/types`만 import한다. **`className`(Tailwind)을 쓰지 않는다** — 색은 `style`과 팔레트 `C`로.
+- `@/anims/kit`과 `@/content/types`만 import한다(입체는 `@/anims/kit/solid`도 — 6.7). **`className`(Tailwind)을 쓰지 않는다** — 색은 `style`과 팔레트 `C`로.
 - SVG의 `id`·`<defs>`·`<filter>`·`<linearGradient>`·`<clipPath>`·`<mask>`·`<image>`·`<foreignObject>`·`<text>`를 쓰지 않는다.
   (같은 장면이 한 페이지에 두 번 나오면 id가 부딪친다. 글자는 `Label`·`MathLabel`로.)
 - 장면은 1초에 60번 다시 그려진다. 고정된 좌표·모양은 **파일 맨 위 상수로** 한 번만 계산한다.
@@ -371,6 +371,52 @@ SVG에서는 **`style`로** 칠한다: `<rect style={{ fill: C.numberSoft, strok
 
 선 굵기: 주인공 도형 2.5~3, 그래프 3, 보조선 1.2~1.8. 1.2보다 가늘면 휴대폰에서 사라진다.
 
+### 6.7 입체 — `@/anims/kit/solid`
+
+공간의 점을 화면으로 옮기고 가려진 것을 골라 준다. 그리는 것은 장면이 한다(`<polygon>`·`Line`).
+**`@/anims/kit`에는 없다** — 입체 그림만 내려받게 `@/anims/kit/solid`에서 따로 가져온다.
+공간 좌표 `V3 = [x, y, z]`는 x 오른쪽, y 뒤쪽, **z 위**. 원근 없는 평행 투영이라 나란한 모서리는 화면에서도 나란하다.
+
+| 이름 | 뜻 |
+|---|---|
+| `camera({ yaw, pitch, scale, at, center })` | 카메라. `yaw`(옆으로 돌아간 각: + 오른쪽 옆면, − 왼쪽 옆면이 보인다), `pitch`(내려다보는 각: 0 정면, 90° 바로 위) — 라디안이라 `25 * DEG`처럼. `scale`은 길이 1의 화면 크기, `at`은 `center`(기본 원점)가 놓이는 화면의 점. 움직이는 카메라는 t마다 새로 만든다 |
+| `cam.project(p)` | 공간의 점 → 화면의 점 `[x, y]` |
+| `cam.sees(n)` | 바깥쪽 법선이 `n`인 면이 보이나 |
+| `cam.depth(p)` · `cam.view` | 가까운 정도(클수록 가깝다) · 보는 사람 쪽 단위벡터 |
+| `backToFront(cam, items, pointsOf)` | 먼 것부터 늘어놓기. 쌓기나무·떨어진 조각·펼친 면처럼 서로 가릴 때 이 차례로 그린다 |
+| `convexSolid(cam, 꼭짓점들, 면들)` | **볼록한** 입체(각기둥·각뿔·상자)의 `faces: { points, seen }[]`(적은 차례)와 `edges: { i, j, from, to, hidden }[]`(숨은 것이 먼저). 면은 꼭짓점 번호를 둘레를 따라 적는다. `hidden`이면 점선 |
+
+각기둥 하나 — 숨은 모서리는 점선, 높이 치수 하나:
+
+```tsx
+import { C, Dim, Line, mix, pts } from "@/anims/kit";
+import { DEG, camera, convexSolid, type V3 } from "@/anims/kit/solid";
+
+const H = 2.8; // 높이
+const BASE = [[0, 0], [3.6, 0], [4.4, 2.2], [0.8, 2.6]]; // 밑면을 위에서 본 꼭짓점 [x, y]
+const cam = camera({ yaw: 25 * DEG, pitch: 22 * DEG, scale: 52, at: [240, 150], center: [2.2, 1.2, H / 2] });
+export const PRISM = convexSolid(
+  cam,
+  [...BASE.map(([x, y]): V3 => [x, y, 0]), ...BASE.map(([x, y]): V3 => [x, y, H])], // 꼭짓점 0~3 아래, 4~7 위
+  [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]], // 두 밑면, 옆면 넷
+);
+
+export default function Prism() {
+  return (
+    <g>
+      {PRISM.faces.map((f, i) => f.seen && <polygon key={i} points={pts(f.points)} style={{ fill: mix(C.geometrySoft, C.geometry, i < 2 ? 0 : 0.15) }} />)}
+      {PRISM.edges.map((e) => (
+        <Line key={`${e.i}-${e.j}`} from={e.from} to={e.to} dashed={e.hidden} color={e.hidden ? C.inkFaint : C.ink} width={e.hidden ? 1.6 : 2.5} />
+      ))}
+      <Dim from={cam.project([0, 0, 0])} to={cam.project([0, 0, H])} offset={-30} label="높이" />
+    </g>
+  );
+}
+```
+
+특정 모서리에만 색을 줄 때는 꼭짓점 번호 `i`, `j`(i < j)로 고른다. 직각 표시는 `RightAngle` 대신 공간에서 잰 점으로 그린다(비스듬히 보면 정사각형이 아니다).
+각뿔대처럼 볼록하면 다 되고, 오목한 입체는 `convexSolid` 대신 면마다 `cam.sees`와 `backToFront`로 그린다. 겨냥도식 비스듬한 그림(앞면이 직사각형 그대로)은 이 카메라로 나오지 않는다.
+
 ---
 
 ## 7. 좌표 창·그래프·수직선
@@ -409,19 +455,20 @@ const L = numberLine({ min: -5, max: 5, x0: 40, x1: 440, y: 200 });
 - 글자: 영문자는 기울인 변수, 수·`.`·연산은 바로 선 글자. 한글은 그대로(한글 옆 공백은 남는다).
 - 기호 그대로: `+ - = < > : , ; ( ) [ ] ! ? | / ' ~`, 유니코드 `× ÷ · ± ≤ ≥ ≠ ≈ → ∞ ∠ △ ° π θ α β` 등. `-`는 빼기 기호(−)로 그린다.
 - 첨자: `x^2`, `a_{n+1}`, `f'(x)`, `x^{2}_{1}`
-- 분수 `\frac{a}{b}`(`\dfrac`·`\tfrac`도 같은 크기) · 제곱근 `\sqrt{2}` · 거듭제곱근 `\sqrt[3]{64}`(지수는 근호 왼쪽 위에 작게) · 윗줄 `\overline{AB}`(`\bar`) · 괄호 늘이기 `\left( … \right)`(`( ) [ ] | \{ \} \|`, 빈 쪽은 `.`)
+- 분수 `\frac{a}{b}`(`\dfrac`·`\tfrac`도 같은 크기) · 제곱근 `\sqrt{2}` · 거듭제곱근 `\sqrt[3]{64}`(지수는 근호 왼쪽 위에 작게) · 윗줄 `\overline{AB}`(`\bar`) · 벡터 `\vec{a}`(글자 위 작은 화살표) `\overrightarrow{AB}`(글자 전체를 덮는 화살표) · 괄호 늘이기 `\left( … \right)`(`( ) [ ] | \{ \} \|`, 빈 쪽은 `.`)
 - 연산·관계: `\times \div \cdot \pm \circ \cup \cap \land \lor \le \leq \ge \geq \ne \neq \approx \equiv \sim \propto \to \rightarrow \leftarrow \leftrightarrow \Rightarrow \Leftrightarrow \implies \iff \in \subset \subseteq \supset \supseteq \perp \parallel \mid`
 - 기타: `\infty \emptyset \varnothing(∅) \angle \triangle \degree \prime \partial \nabla \forall \exists \vert \| \cdots \ldots \dots \int \colon \{ \} \lbrace \rbrace \% \& \# \_`
 - 빈칸·도형·비스듬한 화살표: `\square`(□, `\Box`도) `\bigcirc`(○) `\nearrow \searrow \nwarrow \swarrow` — 한글만큼 넓게 잰다(`\;`로 띄우지 않아도 된다)
 - 그리스 문자: `\alpha`~`\omega`(`\varepsilon \vartheta \varpi \varrho \varsigma \varphi` 포함), `\Gamma \Delta \Theta \Lambda \Xi \Pi \Sigma \Upsilon \Phi \Psi \Omega`
 - 함수 이름: `\sin \cos \tan \cot \sec \csc \log \ln \exp \lim \max \min \det \arcsin \arccos \arctan`, 그 밖은 `\operatorname{이름}`
 - 보통 글: `\text{…}`(`\textrm`·`\mathrm`·`\textup`) — 안에 한글 가능, **명령은 못 쓴다**(수식 부분은 `\text` 밖에)
+- 벡터 이름의 색은 화살표까지 함께: `\textcolor{function}{\vec{a}}`(`\vec{\textcolor{…}{a}}`는 글자만). 높이가 커지니 바로 위의 선과는 `measureTex`로 재서 띄운다
 - 색: `\textcolor{팔레트 이름}{…}`, `\color{팔레트 이름}`(그 묶음의 나머지). 팔레트 이름은 6.6의 `C` 이름(`geometry`, `bad`, `gold` …)
 - 띄우기: `\,` `\:` `\>` `\;` `\!` `\ ` `~` `\quad` `\qquad` `\enspace`
 - 무시하는 명령: `\displaystyle \textstyle \limits \nolimits \mathit \mathnormal`
 
-**안 되는 것**(쓰면 오류): `$`, `\sum`·`\prod`, `\vec`·`\hat`·`\dot`·`\overrightarrow`, `\underline`, `\binom`, `\begin{…}`(행렬·여러 줄), 그 밖의 모르는 명령.
-필요하면 그림으로 그린다(예: 벡터 화살표는 `Arrow`, 여러 줄은 `MathLabel` 여러 개).
+**안 되는 것**(쓰면 오류): `$`, `\sum`·`\prod`, `\hat`·`\dot`, `\underline`, `\binom`, `\begin{…}`(행렬·여러 줄), 그 밖의 모르는 명령.
+필요하면 그림으로 그린다(예: 여러 줄은 `MathLabel` 여러 개).
 
 ---
 

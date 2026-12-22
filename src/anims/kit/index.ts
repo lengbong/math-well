@@ -1,5 +1,6 @@
 /**
  * 움직이는 그림(anim) kit. 장면 모듈(src/anims/<이름>.tsx)은 이것만 import한다.
+ * 입체 도우미만 따로다(./solid) — 여기서 내보내면 그림이 있는 모든 레슨이 내려받는다.
  * 쓰는 법·예시·규칙은 src/anims/kit/README.md, 작가 안내는 docs/VISUALS.md 3장.
  */
 

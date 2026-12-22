@@ -143,6 +143,7 @@ summary: {
 - 안 나오는 그림은 그 자리만 안내로 바뀐다. `AnimStill`은 단추를 둘 수 있는 넓은 자리에서만 `retry`를 켠다(작은 카드·만화 소품은 링크·단추 안이라 끈다).
 - 시간 `seg` `ease` `lerp` `stagger` `restTime` …, 색 `C` `mix` `alpha`, 기하 `polar` `rotate` `polygonArea` …,
   부품 `Label` `MathLabel` `Arrow` `Line` `Brace` `Dim` `Dot` `RightAngle` `Panel` `Fade` `Appear`, 좌표 `coordWindow` `Axes` `Plot` `NumberLine`.
+  `MathLabel`은 벡터 `\vec{a}`·`\overrightarrow{AB}`도 그린다. 입체(각기둥·각뿔·쌓기나무)는 `@/anims/kit/solid`의 `camera` `convexSolid` `backToFront`(README 6.7).
 
 **이야기 kit** `@/story` — 레슨 데이터만 쓰면 `ComicStrip`이 그린다. 다른 화면에서 쓸 때:
 - `ComicStrip { panels, grade, label? }` · `Pago { mood?, pose?, size?, label? }` · `Actor { who, look?, mood?, pose?, name? }` · `Prop { item, count? }`.
