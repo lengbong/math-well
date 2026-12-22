@@ -87,7 +87,7 @@ export function NotesView() {
               <section key={cid} aria-label={getConcept(cid)?.title}>
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <ConceptTag id={cid} className="text-sm" />
-                  <Link href={`/concept/${cid}`} className="shrink-0 text-xs font-medium text-brand-deep hover:underline">
+                  <Link href={`/concept/${cid}`} className="-my-2 inline-flex min-h-11 shrink-0 items-center text-xs font-medium text-brand-deep hover:underline">
                     레슨 다시 보기
                   </Link>
                 </div>

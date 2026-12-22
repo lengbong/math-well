@@ -83,9 +83,12 @@ export default async function note({ browser, origin, check, errors }: FlowEnv) 
   await check("레슨에서 한 번 틀리고 바로 맞힌 문제는 오답 노트에 없고, 두 번 틀리고 맞힌 문제·틀린 채 둔 문제는 있다", async (notes) => {
     const { context, page } = await start();
     await go(page, `concept/${LESSON}/`);
-    await answer(await challenge(page, FIRST), FIRST, 1);
+    // 같은 오답을 두 번 눌러도 한 번 틀린 것이다(잘못 눌러 두 번 닿음)
+    const first = await challenge(page, FIRST);
+    await answer(first, FIRST, 1, false);
+    await answer(first, FIRST, 1);
     let got = await titles(page);
-    if (got.length) notes.push(`한 번 틀리고 바로 맞혔는데 노트에 있음: ${got.join(" / ")}`);
+    if (got.length) notes.push(`같은 오답을 두 번 누르고 바로 맞혔는데 노트에 있음: ${got.join(" / ")}`);
 
     await go(page, `concept/${LESSON}/`);
     await answer(await challenge(page, SECOND), SECOND, 2);

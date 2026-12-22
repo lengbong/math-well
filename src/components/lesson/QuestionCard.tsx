@@ -90,7 +90,7 @@ export function QuestionCard({
   const fbId = useId();
   const pagoSize = compact ? 32 : 36;
   // 맞힌 순간의 틀린 수·힌트 수를 기록하려고 최신 값을 따로 들고 있는다(퍼즐 타이머가 옛 콜백을 부를 수 있어서)
-  const tally = useRef({ wrong: 0, hints: 0, solved: false });
+  const tally = useRef({ wrong: 0, hints: 0, solved: false, tried: new Set<string>() });
   const revealedRef = useRef(false);
   useEffect(() => {
     revealedRef.current = revealed;
@@ -120,12 +120,17 @@ export function QuestionCard({
     return n;
   };
 
-  const fail = () => {
+  /** answer = 낸 답. 같은 오답을 또 낸 것(두 번 누름)은 기록에 한 번 틀린 것으로 센다 */
+  const fail = (answer: string) => {
     const tries = triedAfterHints();
     setFeedback({ text: nudgeFor(wrong, hints.length - hintsShown, tries, hints.length), tone: "nudge" });
     setWrong((w) => w + 1);
     sfx.wrong();
-    if (tally.current.wrong++ === 0) attemptRef.current?.({ t: "miss" });
+    const t = tally.current;
+    if (!t.tried.has(answer)) {
+      t.tried.add(answer);
+      if (t.wrong++ === 0) attemptRef.current?.({ t: "miss" });
+    }
     onWrong?.();
   };
 
@@ -294,7 +299,7 @@ function Choice({
   /** 풀이를 펼쳤으면 더 고르지 않고 정답 자리만 알려 준다 */
   revealed: boolean;
   onRight: () => void;
-  onWrong: () => void;
+  onWrong: (answer: string) => void;
   describedBy: string;
 }) {
   const [tried, setTried] = useState<number[]>([]);
@@ -314,7 +319,7 @@ function Choice({
               if (isAnswer) onRight();
               else {
                 if (!tried.includes(i)) setTried((t) => [...t, i]);
-                onWrong();
+                onWrong(String(i));
               }
             }}
             className={[
@@ -359,7 +364,7 @@ function Numeric({
   solved: boolean;
   revealed: boolean;
   onRight: () => void;
-  onWrong: () => void;
+  onWrong: (answer: string) => void;
   /** 틀린 게 아닌 안내: 쓰는 법이 다르거나(near=false) 어림한 값(near=true) */
   onInform: (msg: string, near: boolean) => void;
   describedBy: string;
@@ -370,7 +375,7 @@ function Numeric({
   const submit = () => {
     const v = checkNumeric(value, q);
     if (v.kind === "right") onRight();
-    else if (v.kind === "wrong") onWrong();
+    else if (v.kind === "wrong") onWrong(value.trim());
     else onInform(v.msg, v.kind === "near");
   };
   return (
