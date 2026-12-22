@@ -201,10 +201,8 @@ export async function inspect(page, scope = "main") {
       if (t.includes("$")) out.push(`렌더링 안 된 $: "${short(t)}"`);
       else if (/\\(frac|times|div|cdot|le|ge|neq|pi|sqrt|text|left|right|quad|dfrac)\b/.test(t)) out.push(`렌더링 안 된 TeX 명령: "${short(t)}"`);
     }
-    for (const el of root.querySelectorAll("div")) {
-      const t = el.textContent ?? "";
-      if (/위젯 “.+”을 찾지 못했어요/.test(t) && el.children.length === 0) out.push(`없는 위젯: ${short(t)}`);
-    }
+    for (const el of root.querySelectorAll("[data-missing]")) out.push(`없는 위젯·그림: ${el.getAttribute("data-missing")}`);
+    for (const el of root.querySelectorAll("[data-fail]:not([data-missing])")) out.push(`위젯·그림을 보여 주지 못함: ${short(el.textContent || el.getAttribute("aria-label") || "")}`);
     if (/레슨을 불러오지 못했어요/.test(root.textContent ?? "")) out.push("레슨을 불러오지 못함");
     const de = document.documentElement;
     if (de.scrollWidth > de.clientWidth + 1) {

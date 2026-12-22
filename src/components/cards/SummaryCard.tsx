@@ -69,7 +69,7 @@ function FullCard({ concept, summary, collected, justCollected }: { concept: Con
 
       <div className={`${s.soft} px-3 pt-3 pb-2.5`}>
         <div className="overflow-hidden rounded-xl">
-          <AnimStill anim={summary.picture.anim} t={summary.picture.t} params={summary.picture.params} className="block h-auto w-full" />
+          <AnimStill anim={summary.picture.anim} t={summary.picture.t} params={summary.picture.params} className="block h-auto w-full" retry />
         </div>
       </div>
 

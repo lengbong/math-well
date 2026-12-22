@@ -83,7 +83,9 @@ export function QuestionCard({
   const revealed = !solved && (revealedSelf || forceReveal);
   const hints = question.hints ?? [];
   const allHints = hintsShown >= hints.length;
-  const canReveal = !solved && !revealed && allHints && triesAfterHints >= revealAfter(hints.length);
+  // 퍼즐 위젯이 안 나오면 "해 볼" 수가 없으니, 힌트를 다 열면 바로 풀이를 볼 수 있게 한다
+  const [broken, setBroken] = useState(false);
+  const canReveal = !solved && !revealed && allHints && (broken || triesAfterHints >= revealAfter(hints.length));
   const fbId = useId();
   const pagoSize = compact ? 32 : 36;
   // 맞힌 순간의 틀린 수·힌트 수를 기록하려고 최신 값을 따로 들고 있는다(퍼즐 타이머가 옛 콜백을 부를 수 있어서)
@@ -172,7 +174,7 @@ export function QuestionCard({
           <Numeric q={question} solved={solved} revealed={revealed} onRight={succeed} onWrong={fail} onInform={inform} describedBy={fbId} />
         )}
         {question.kind === "puzzle" && (
-          <Puzzle q={question} solved={solved} revealed={revealed} onRight={succeed} onTry={allHints ? () => void triedAfterHints() : undefined} />
+          <Puzzle q={question} solved={solved} revealed={revealed} onRight={succeed} onTry={allHints ? () => void triedAfterHints() : undefined} onFail={setBroken} broken={broken} />
         )}
       </div>
 
@@ -271,7 +273,7 @@ export function QuestionCard({
 function Figure({ figure }: { figure: QuestionFigure }) {
   return (
     <div className="mx-auto mt-3 w-full max-w-[360px] overflow-hidden rounded-xl border border-line bg-paper" data-question-figure={figure.anim}>
-      <AnimStill anim={figure.anim} t={figure.t} params={figure.params} label={figure.alt} />
+      <AnimStill anim={figure.anim} t={figure.t} params={figure.params} label={figure.alt} retry />
     </div>
   );
 }
@@ -417,6 +419,8 @@ function Puzzle({
   revealed,
   onRight,
   onTry,
+  onFail,
+  broken,
 }: {
   q: Extract<Question, { kind: "puzzle" }>;
   solved: boolean;
@@ -424,6 +428,8 @@ function Puzzle({
   onRight: () => void;
   /** 위젯을 새로 만지기 시작할 때마다(힌트를 다 연 뒤 "다시 해 봤다"로 센다) */
   onTry?: () => void;
+  onFail: (failed: boolean) => void;
+  broken: boolean;
 }) {
   // 아이가 직접 만지기 전의 상태(처음 값)로는 성공하지 않는다
   const touched = useRef(false);
@@ -467,10 +473,14 @@ function Puzzle({
       className={solved || revealed ? "pointer-events-none opacity-90" : ""}
       inert={revealed || undefined}
     >
-      <WidgetHost widget={q.widget} params={q.params} onState={onState} />
+      <WidgetHost widget={q.widget} params={q.params} onState={onState} onFail={onFail} />
       {!solved && !revealed && (
         <p className="mt-2 text-xs text-ink-faint" aria-live="polite">
-          {near ? "오, 거의 다 됐어요…" : "위젯을 직접 움직여 목표를 만들어 보세요. 맞으면 저절로 알려 줄게요."}
+          {broken
+            ? "지금은 직접 해 볼 수 없어요. 힌트를 열어 보면 풀이도 같이 볼 수 있어요."
+            : near
+              ? "오, 거의 다 됐어요…"
+              : "위젯을 직접 움직여 목표를 만들어 보세요. 맞으면 저절로 알려 줄게요."}
         </p>
       )}
     </div>

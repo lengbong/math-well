@@ -14,9 +14,11 @@
  */
 import { memo, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import type { AnimModule } from "@/content/types";
+import { FAIL_TEXT, FailNote } from "@/components/common/Fail";
+import { Guard } from "@/components/common/Guard";
 import { Md } from "@/components/common/Md";
 import { useReducedMotion } from "@/widgets/kit/hooks";
-import { animSize, useAnimModule } from "./load";
+import { animSize, retryAnim, useAnim } from "./load";
 import { saveAnimStep, useAnimStep } from "./prefs";
 import { chapterAt, chapterEnd, clamp, readSeconds, restTime } from "./time";
 
@@ -26,24 +28,31 @@ const HOLD_MIN = 4;
 const PREV_GRACE = 1.5;
 
 export function AnimBlock({ anim, params, caption }: { anim: string; params?: Record<string, unknown>; caption?: string }) {
-  const mod = useAnimModule(anim);
-  if (mod === null)
+  const { status, mod } = useAnim(anim);
+  const data = { "data-anim-player": anim };
+  // 그림 자리만큼 비워 두어 아래 내용이 덜 움직이게
+  const box = "mx-auto my-4 aspect-[16/11] w-full max-w-[560px]";
+  if (status === "missing")
+    return <FailNote key="missing" message={FAIL_TEXT.missing} name={anim} data={{ ...data, "data-missing": anim }} className="my-4 min-h-24" />;
+  if (status === "failed")
     return (
-      <div className="my-4 rounded-card border border-dashed border-line p-6 text-sm text-ink-faint" data-anim-player={anim}>
-        그림 “{anim}”을 찾지 못했어요.
-      </div>
-    );
-  if (!mod)
-    return (
-      <div
-        className="mx-auto my-4 aspect-[16/11] max-w-[560px] animate-pulse rounded-card bg-sunken"
-        role="img"
-        aria-label="불러오는 중"
-        aria-busy="true"
-        data-anim-player={anim}
+      <FailNote
+        key={`failed:${anim}`}
+        message={FAIL_TEXT.offline}
+        hint={FAIL_TEXT.offlineHint}
+        name={anim}
+        onRetry={() => retryAnim(anim)}
+        data={data}
+        className={box}
       />
     );
-  return <Player key={anim} name={anim} mod={mod} params={params} caption={caption} />;
+  if (!mod)
+    return <div className={`${box} animate-pulse rounded-card bg-sunken`} role="img" aria-label="불러오는 중" aria-busy="true" {...data} />;
+  return (
+    <Guard resetKey={anim} fallback={(retry) => <FailNote message={FAIL_TEXT.broken} name={anim} onRetry={retry} data={data} className={box} />}>
+      <Player key={anim} name={anim} mod={mod} params={params} caption={caption} />
+    </Guard>
+  );
 }
 
 const subscribeVisibility = (cb: () => void) => {

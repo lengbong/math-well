@@ -139,7 +139,8 @@ summary: {
 새 레슨을 쓰기 전에 이 셋의 `hook.comic` · `outro` · `summary`와 그림 장면 파일을 먼저 읽는다.
 
 **움직이는 그림 kit** `@/anims/kit` — 장면 짜는 법은 `src/anims/kit/README.md`(빠른 시작 · 꼭 지킬 것 · 시간 도구 · 그리기 부품 · 좌표 · 예시 둘).
-- 플레이어 `AnimBlock`(본문 블록이 자동으로 쓴다), 정지 그림 `AnimStill { anim, t?, params? }`.
+- 플레이어 `AnimBlock`(본문 블록이 자동으로 쓴다), 정지 그림 `AnimStill { anim, t?, params?, retry? }`.
+- 안 나오는 그림은 그 자리만 안내로 바뀐다. `AnimStill`은 단추를 둘 수 있는 넓은 자리에서만 `retry`를 켠다(작은 카드·만화 소품은 링크·단추 안이라 끈다).
 - 시간 `seg` `ease` `lerp` `stagger` `restTime` …, 색 `C` `mix` `alpha`, 기하 `polar` `rotate` `polygonArea` …,
   부품 `Label` `MathLabel` `Arrow` `Line` `Brace` `Dim` `Dot` `RightAngle` `Panel` `Fade` `Appear`, 좌표 `coordWindow` `Axes` `Plot` `NumberLine`.
 

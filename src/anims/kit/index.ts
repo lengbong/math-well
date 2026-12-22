@@ -6,7 +6,7 @@
 // 플레이어·정지 그림·불러오기(레슨·카드 화면이 쓴다)
 export { AnimBlock } from "./AnimBlock";
 export { AnimStill } from "./AnimStill";
-export { useAnimModule, animSize, stillTime, primeAnim, primeAnims, primeAnimsFromRegistry, loadAnim, cachedAnim } from "./load";
+export { useAnimModule, useAnim, retryAnim, animSize, stillTime, primeAnim, primeAnims, primeAnimsFromRegistry, loadAnim, cachedAnim } from "./load";
 
 // 시간
 export { seg, ease, lerp, lerpPoint, lerpPoints, stagger, pulse, clamp, clamp01, chapterAt, chapterEnd, restTime, REST_LEAD } from "./time";

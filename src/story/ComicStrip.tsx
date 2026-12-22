@@ -13,6 +13,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { ActorId, ComicLine, ComicPanel, ComicProp, GradeId } from "@/content/types";
 import { AnimStill } from "@/anims/kit";
+import { FAIL_TEXT, FailNote } from "@/components/common/Fail";
+import { Guard } from "@/components/common/Guard";
 import { MdInline } from "@/components/common/Md";
 import { ActorFigure } from "./Actor";
 import { lookOf, type Look } from "./cast";
@@ -32,7 +34,16 @@ export interface ComicStripProps {
   stack?: boolean;
 }
 
-export function ComicStrip({ panels, grade, label, className, stack = false }: ComicStripProps) {
+/** 칸 하나가 오류를 내면 그 칸만, 틀(넘기기·점)이 내면 만화 자리만 안내로 바뀐다 */
+export function ComicStrip(props: ComicStripProps) {
+  return (
+    <Guard resetKey={props.panels} fallback={(retry) => <FailNote message={FAIL_TEXT.broken} onRetry={retry} className={`min-h-40 ${props.className ?? ""}`} />}>
+      <Strip {...props} />
+    </Guard>
+  );
+}
+
+function Strip({ panels, grade, label, className, stack = false }: ComicStripProps) {
   const listRef = useRef<HTMLOListElement>(null);
   const [at, setAt] = useState(0);
   const n = panels?.length ?? 0;
@@ -89,9 +100,14 @@ export function ComicStrip({ panels, grade, label, className, stack = false }: C
             : `grid gap-3 ${cols}`
         }
       >
-        {panels.map((p, i) => (
-          <Panel key={i} panel={p} look={look} className={many ? "w-[86%] shrink-0 snap-center sm:w-auto sm:shrink" : undefined} />
-        ))}
+        {panels.map((p, i) => {
+          const size = many ? "w-[86%] shrink-0 snap-center sm:w-auto sm:shrink" : "";
+          return (
+            <Guard key={i} resetKey={p} fallback={(retry) => <FailNote as="li" message={FAIL_TEXT.broken} onRetry={retry} className={`min-h-40 ${size}`} />}>
+              <Panel panel={p} look={look} className={size} />
+            </Guard>
+          );
+        })}
       </ol>
       {many && (
         <div className="mt-1 flex items-center justify-center sm:hidden" data-comic-dots>

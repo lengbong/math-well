@@ -8,17 +8,16 @@
  *   renderToStaticMarkup(<AnimStill anim="E6RatioSameTaste" />)
  * 처럼 하면 그림이 그대로 나온다(effect를 기다리지 않는다).
  */
-import { useEffect, useState } from "react";
 import type { AnimModule } from "@/content/types";
 import { animLoaders } from "@/anims/registry.gen";
+import { useLazy } from "@/components/common/useLazy";
+import { lazyModules } from "@/lib/lazyModules";
 
-const cache = new Map<string, AnimModule>();
-const failed = new Set<string>();
+const anims = lazyModules<AnimModule>(animLoaders);
 
 /** 모듈을 미리 넣어 둔다. 이후 useAnimModule(name)은 렌더 중에 바로 이 모듈을 돌려준다 */
 export function primeAnim(name: string, mod: AnimModule): void {
-  cache.set(name, mod);
-  failed.delete(name);
+  anims.prime(name, mod);
 }
 
 /** 여러 모듈을 한꺼번에 미리 넣는다: primeAnims({ E6RatioSameTaste: mod, … }) */
@@ -28,12 +27,12 @@ export function primeAnims(mods: Record<string, AnimModule>): void {
 
 /** 레지스트리에서 불러와 기억해 둔다(없는 이름이면 null) */
 export async function loadAnim(name: string): Promise<AnimModule | null> {
-  const hit = cache.get(name);
+  const hit = anims.peek(name);
   if (hit) return hit;
   const load = animLoaders[name];
   if (!load) return null;
   const mod = await load();
-  cache.set(name, mod);
+  anims.prime(name, mod);
   return mod;
 }
 
@@ -49,32 +48,17 @@ export async function primeAnimsFromRegistry(names: Iterable<string>): Promise<s
 }
 
 /** 이미 불러온 모듈(없으면 undefined) — 렌더 중에 써도 된다 */
-export const cachedAnim = (name: string): AnimModule | undefined => cache.get(name);
+export const cachedAnim = (name: string): AnimModule | undefined => anims.peek(name);
+
+/** 지금 상태: ready(mod) · loading · failed(받지 못함) · missing(없는 이름) */
+export const useAnim = (name: string) => useLazy(anims, name);
+/** 받지 못한 그림을 다시 받는다 */
+export const retryAnim = (name: string) => anims.fetch(name);
 
 /** undefined = 불러오는 중, null = 없는 그림(또는 불러오기 실패) */
 export function useAnimModule(name: string): AnimModule | null | undefined {
-  const hit = cache.get(name);
-  const [, bump] = useState(0);
-  useEffect(() => {
-    if (cache.has(name) || failed.has(name) || !animLoaders[name]) return;
-    let alive = true;
-    animLoaders[name]().then(
-      (m) => {
-        cache.set(name, m);
-        if (alive) bump((n) => n + 1);
-      },
-      () => {
-        failed.add(name);
-        if (alive) bump((n) => n + 1);
-      },
-    );
-    return () => {
-      alive = false;
-    };
-  }, [name]);
-  if (hit) return hit;
-  if (!animLoaders[name] || failed.has(name)) return null;
-  return undefined;
+  const { status, mod } = useAnim(name);
+  return status === "loading" ? undefined : (mod ?? null);
 }
 
 /** 논리 크기 [가로, 세로] */
