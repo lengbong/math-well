@@ -26,25 +26,25 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "캠핑장 안내 지도 앞",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
         prop: { item: "map", label: "지도 2 cm = 실제 3 km" },
         lines: [
           { who: "doyun", text: "지도에서 매점까지 재어 보니 **10\u00a0cm**야." },
-          { who: "minseo", text: "지도의 2\u00a0cm가 실제로 3\u00a0km래. 그럼 실제로는 몇\u00a0km지?" },
+          { who: "harin", text: "지도의 2\u00a0cm가 실제로 3\u00a0km래." },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "2\u00a0cm가 3\u00a0km면 늘 1 더 크잖아. 10\u00a0cm면 **11\u00a0km**!" },
-          { who: "harin", text: "지도 거리가 훨씬 길어져도 실제 거리와의 차이는 그대로 1이야?" },
+          { who: "minseo", text: "2에 1을 더하면 3이니까, 10\u00a0cm는 **11\u00a0km**야." },
+          { who: "junho", text: "어? 그것보다 훨씬 멀 것 같은데…" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "지도의 10\u00a0cm는 실제로 몇\u00a0km일까요? 정말 11\u00a0km일까요?" }],
+        actors: [{ who: "doyun", mood: "worried" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "doyun", text: "걸어갈 건데, 매점까지 실제로는 몇\u00a0km일까?" }],
       },
     ],
     md: "지도 거리와 실제 거리의 비는 어디서나 같아요. 아래 저울에서 넷째 항을 움직여 $2 : 3$과 비율이 같은 $10 : □$를 찾아보세요.",
@@ -63,6 +63,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "E6MapScaleWalk",
           caption: "지도의 2 cm가 실제로 3 km예요. 지도의 10 cm 안에 2 cm가 몇 개 들어가는지 세어 보세요.",
+        },
+        {
+          type: "check",
+          key: "what-is-proportion.see",
+          question: {
+            kind: "numeric",
+            prompt: "같은 지도에서 캠핑장 입구까지 8 cm예요. 실제 거리는 몇 km일까요?",
+            answer: 12,
+            unit: "km",
+            hints: ["8 cm 안에 2 cm가 몇 개 들어갈까요?", "2 cm가 4개예요. 실제로는 3 km가 몇 개일까요?"],
+            explain: "8 cm는 2 cm가 4개이니 실제 거리도 3 km가 4개, 곧 **12 km**예요. 6 cm가 늘었다고 $3 + 6 = 9$ km로 더하면 안 돼요.",
+          },
         },
         {
           type: "widget",
@@ -417,19 +429,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       prop: { item: "map", label: "10 cm → 15 km" },
       lines: [
-        { who: "harin", text: "10\u00a0cm는 2\u00a0cm가 5개야. 그러니 실제도 3\u00a0km가 5개!" },
-        { who: "junho", text: "1씩 더하는 게 아니라 둘 다 5배였구나. 매점까지 15\u00a0km!" },
+        { who: "minseo", text: "2\u00a0cm가 5개니까 3\u00a0km도 5개, 15\u00a0km! 1을 더하는 게 아니었어." },
+        { who: "junho", text: "거봐, 훨씬 멀었지!" },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "doyun", mood: "worried" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "worried", pose: "think" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "doyun", text: "15\u00a0km면 걸어가긴 너무 먼데… 자전거를 빌려야겠다." },
-        { who: "pago", text: "$2 : 3 = 10 : 15$처럼 비율이 같은 두 비를 등호로 이은 식이 비례식이에요." },
+        { who: "doyun", text: "15\u00a0km면 걸어가긴 무리야. 자전거 빌리자!" },
+        { who: "harin", text: "$2 : 3 = 10 : 15$처럼 쓴 식이 비례식이래." },
       ],
     },
   ],

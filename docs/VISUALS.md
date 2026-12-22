@@ -47,8 +47,10 @@ hook: {
     { scene: "kitchen", actors: [{ who: "minseo", mood: "happy" }], prop: { item: "cup", count: 5, label: "원액 2 · 물 3" },
       lines: [{ who: "minseo", text: "원액 2컵에 물 3컵! 딱 좋은 맛이야." }] },
     { scene: "kitchen", actors: [{ who: "harin" }, { who: "doyun" }], lines: [{ who: "harin", text: "우리도 마실래! 물은 6컵 쓰자." }] },
-    { scene: "kitchen", actors: [{ who: "junho", pose: "point" }, { who: "pago", pose: "peek", mood: "surprised" }],
-      lines: [{ who: "junho", text: "물을 3컵 더 넣었으니 원액도 3컵 더!" }, { who: "pago", text: "정말 그럴까요?" }] },
+    { scene: "kitchen", actors: [{ who: "doyun", pose: "point" }, { who: "junho", mood: "worried" }],
+      lines: [{ who: "doyun", text: "물을 3컵 더 넣으니까 원액도 3컵 더!" }, { who: "junho", text: "진짜? 너무 진할 것 같은데…" }] },
+    { scene: "kitchen", actors: [{ who: "harin" }, { who: "pago", pose: "peek", mood: "thinking" }],
+      lines: [{ who: "pago", text: "원액을 5컵 넣으면 정말 같은 맛일까요?" }] },
   ],
   md: "직접 섞어 보면서 맛을 비교해 봐요.",   // 만화 아래·위젯 위 안내 한두 문장(이야기를 되풀이하지 않는다)
   widget: { widget: "RatioMixer" },

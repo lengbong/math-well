@@ -29,7 +29,7 @@ const lesson: Lesson = {
       {
         scene: "kitchen",
         narration: "주말 요리 시간",
-        actors: [{ who: "doyun", mood: "thinking" }, { who: "minseo", mood: "worried" }],
+        actors: [{ who: "minseo", mood: "worried" }, { who: "doyun", mood: "thinking" }],
         prop: { item: "book", label: "간장 : 물 = 0.4 : 1.2" },
         lines: [
           { who: "doyun", text: "요리책에 간장과 물을 $0.4 : 1.2$로 섞으래." },
@@ -38,16 +38,16 @@ const lesson: Lesson = {
       },
       {
         scene: "kitchen",
-        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "worried" }],
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "worried" }],
         lines: [
           { who: "minseo", text: "10을 곱하면 $4 : 12$, 4로 나누면 $1 : 3$. 간장 1컵에 물 3컵!" },
-          { who: "junho", text: "수가 다 바뀌었는데 맛이 그대로일 리 없어!" },
+          { who: "doyun", text: "수가 다 바뀌었는데 맛이 그대로일 리 없어." },
         ],
       },
       {
         scene: "kitchen",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "$0.4 : 1.2$를 $1 : 3$으로 바꿔 섞어도 맛이 그대로일까요?" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [{ who: "junho", text: "얼른 맛보고 싶다! 근데 $1 : 3$도 요리책 맛이 날까?" }],
       },
     ],
     md: "아래 **주황 띠**는 간장, **파란 띠**는 물, 맨 아래 **섞으면** 띠는 둘을 섞었을 때 저마다 차지하는 몫이에요. 두 양에 똑같이 곱하거나 나누어 보며 '섞으면' 띠를 지켜보세요.",
@@ -155,6 +155,18 @@ $2 : 3$처럼 두 항을 **함께 나눌 수 있는 수가 1뿐인** 자연수�
           type: "anim",
           anim: "E6SoyRatioPour",
           caption: "요리책 한 번 분량을 10번 부어 모으고, 다시 4그릇에 나누어 봐요. '섞으면' 띠는 어떻게 되나요?",
+        },
+        {
+          type: "check",
+          key: "decimal-ratio.see",
+          question: {
+            kind: "choice",
+            prompt: "이번엔 간장 0.2컵, 물 0.7컵이 한 번 분량이에요. 그림처럼 10번 부어 모으면 간장 : 물은 어느 것일까요?",
+            choices: ["$2 : 0.7$", "$10.2 : 10.7$", "$2 : 7$", "$7 : 2$"],
+            answer: 2,
+            hints: ["10번 부으면 간장도 물도 10번 들어가요.", "0.2컵을 10번, 0.7컵을 10번 모으면 각각 몇 컵일까요?"],
+            explain: "간장은 $0.2 \\times 10 = 2$컵, 물은 $0.7 \\times 10 = 7$컵이라 $2 : 7$이에요. 10을 더하거나 한쪽만 10배 하면 맛이 달라져요.",
+          },
         },
         {
           type: "text",
@@ -407,20 +419,17 @@ $2 : 3$처럼 두 항을 **함께 나눌 수 있는 수가 1뿐인** 자연수�
   outro: [
     {
       scene: "kitchen",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       prop: { item: "cup", count: 4, label: "간장 1 · 물 3" },
       lines: [
-        { who: "minseo", text: "한\u00a0번 분량을 10번 부으면 $4 : 12$, 그걸 4그릇에 나누면 $1 : 3$이야." },
-        { who: "junho", text: "더 붓고 똑같이 나눈 것뿐이라 맛이 그대로구나!" },
+        { who: "doyun", text: "10번 붓고 4그릇에 똑같이 나눴을 뿐이라 $1 : 3$도 같은 맛이네!" },
+        { who: "minseo", text: "두 항에 같은 수를 곱하거나 나눠도 비율은 그대로야." },
       ],
     },
     {
       scene: "kitchen",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [
-        { who: "doyun", text: "이제 1컵 계량컵으로도 만들 수 있겠다." },
-        { who: "pago", text: "두 항에 0이 아닌 같은 수를 곱하거나 나누어도 비율은 그대로예요." },
-      ],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "harin", mood: "happy" }],
+      lines: [{ who: "junho", text: "1컵 계량컵으로 만들 수 있다! 내가 첫 입!" }],
     },
   ],
 
