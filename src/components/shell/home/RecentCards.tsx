@@ -32,7 +32,8 @@ export function RecentCards({ concepts }: { concepts: Record<string, ConceptProg
           도감 보기
         </Link>
       </div>
-      <ul className="mw-scroll -mx-4 mt-2.5 flex gap-3 overflow-x-auto px-4 pt-0.5 pb-3 sm:mx-0 sm:px-0.5">
+      {/* relative: 카드 속 화면 낭독용 글(absolute)이 이 상자 밖으로 새어 나가 좁은 화면을 옆으로 밀지 않게 */}
+      <ul className="mw-scroll relative -mx-4 mt-2.5 flex gap-3 overflow-x-auto px-4 pt-0.5 pb-3 sm:mx-0 sm:px-0.5">
         {recent.map((c) => (
           <li key={c.id} className="flex w-[10.5rem] shrink-0">
             <Link href={`/concept/${c.id}`} className="flex w-full rounded-xl" aria-label={`${c.title} 카드. 다시 보러 가기`}>
