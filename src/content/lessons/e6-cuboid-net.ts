@@ -5,6 +5,7 @@
  * 색: 모서리 방향 = 파란 가로, 분홍 세로, 주황 높이. 전개도에서 마주 보는 면 = 같은 색.
  * 움직이는 그림: E6BoxCutUnfold(도입의 택배 상자(가로 4·세로 3·높이 2)를 모서리 7개만 잘라 펼치면 십자 모양 전개도 —
  * 자르지 않은 5개는 접는 선, 자른 모서리는 같은 번호의 변 7쌍. 위젯의 십자 전개도와 같은 모양·같은 크기).
+ * 정지 그림: E6BoxSixPieces(도입 3컷의 흩어진 6조각). 문제 그림: E6FigNetCross(십자 전개도의 길이), E6FigCubeNets(정사각형 6칸 네 모양), E6FigCuboid(겨냥도).
  */
 import type { Lesson } from "@/content/types";
 import type { BoxNetFolderState } from "@/widgets/BoxNetFolder";
@@ -24,25 +25,32 @@ const lesson: Lesson = {
       {
         scene: "home",
         narration: "택배 상자를 내놓는 날",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "doyun", mood: "happy" }],
         prop: { item: "box" },
         lines: [
-          { who: "doyun", text: "상자는 납작하게 펼쳐서 내놓아야 해." },
-          { who: "minseo", text: "모서리를 잘라야겠네. 모서리는 모두 12개야." },
+          { who: "minseo", text: "상자는 납작하게 펼쳐서 내놓아야 해." },
+          { who: "doyun", text: "그럼 모서리를 자르면 되겠다. 모두 12개지?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "worried" }],
+        actors: [{ who: "doyun", mood: "proud" }, { who: "junho", mood: "happy", pose: "cheer" }],
         lines: [
-          { who: "junho", text: "12개를 전부 자르면 제일 쉽게 펼쳐지지!" },
-          { who: "harin", text: "그러면 상자가 직사각형 6조각으로 흩어지잖아." },
+          { who: "doyun", text: "12개를 다 자르자. 그래야 한 번에 쫙 펼쳐지지!" },
+          { who: "junho", text: "좋아, 싹둑싹둑!" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "한 장으로 펼치려면 모서리를 몇 개만 자르면 될까요?" }],
+        narration: "12개를 모두 잘랐더니",
+        actors: [{ who: "doyun", mood: "surprised" }],
+        prop: { anim: "E6BoxSixPieces" },
+        lines: [{ who: "doyun", text: "어? 6조각으로 다 흩어졌네!" }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "thinking" }],
+        lines: [{ who: "junho", text: "다음 상자는 한 장으로 펼치고 싶어. 모서리를 몇\u00a0개만 자르면 될까?" }],
       },
     ],
     md: "아래 상자를 **펼치기** 버튼이나 슬라이더로 펼쳐 보고, 펼친 종이가 어떻게 이어져 있는지 보세요. 입체 그림은 좌우로 끌면 돌아가요.",
@@ -193,10 +201,6 @@ const lesson: Lesson = {
           caption: "도입의 택배 상자예요. 어느 모서리를 자르는지, 자른 모서리가 펼친 뒤 어떻게 되는지 보세요.",
         },
         {
-          type: "text",
-          md: "직육면체의 모서리를 잘라 펼친 그림을 **전개도**라고 해요. 접으면 따로 떨어져 있던 같은 번호의 두 모서리가 만나서 한 모서리가 돼요. 전개도 모양(가, 나, 다)을 바꿔도 이런 짝은 늘 같은 수만큼 있어요.",
-        },
-        {
           type: "check",
           key: "net-edges.2",
           question: {
@@ -207,6 +211,10 @@ const lesson: Lesson = {
             hints: ["같은 번호가 붙은 두 모서리의 길이를 비교해 봐요."],
             explain: "접으면 두 모서리가 한 모서리로 겹치니 **길이가 같아야** 해요. 위젯의 전개도에서는 늘 7쌍이 짝을 이뤄요.",
           },
+        },
+        {
+          type: "text",
+          md: "직육면체의 모서리를 잘라 펼친 그림을 **전개도**라고 해요. 접으면 따로 떨어져 있던 같은 번호의 두 모서리가 만나서 한 모서리가 돼요. 전개도 모양(가, 나, 다)을 바꿔도 이런 짝은 늘 같은 수만큼 있어요.",
         },
         {
           type: "callout",
@@ -239,6 +247,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "가로 5 cm, 세로 3 cm, 높이 2 cm인 직육면체를 위젯처럼 십자 모양으로 펼쳤어요. 전개도의 세로 방향 전체 길이(윗면부터 앞면 끝까지)는 몇 cm일까요?",
+            figure: {
+              anim: "E6FigNetCross",
+              params: { w: 5, d: 3, h: 2, labels: { w: "5 cm", d: "3 cm", h: "2 cm" } },
+              alt: "십자 모양 전개도예요. 위에서부터 윗면, 뒷면, 아랫면, 앞면이 세로로 이어지고 아랫면의 양옆에 옆면이 하나씩 붙어 있어요. 가로 5 cm, 세로 3 cm, 높이 2 cm가 한 군데씩 적혀 있고, 세로 방향 전체 길이에 물음표가 있어요.",
+            },
             answer: 10,
             unit: "cm",
             hints: ["세로로 이어진 면은 윗면, 뒷면, 아랫면, 앞면이에요.", "윗면과 아랫면은 세로 3 cm, 뒷면과 앞면은 높이 2 cm만큼이에요."],
@@ -271,6 +284,10 @@ const lesson: Lesson = {
           question: {
             kind: "choice",
             prompt: "정사각형 6칸을 다음처럼 붙였어요. 접어서 정육면체가 되는 것은 어느 것일까요?",
+            figure: {
+              anim: "E6FigCubeNets",
+              alt: "정사각형 6칸을 붙인 모양 네 가지예요. 1번은 2칸씩 3줄로 붙인 직사각형, 2번은 한 줄에 5칸을 붙이고 둘째 칸 위에 1칸을 붙인 모양, 3번은 2칸, 2칸, 2칸을 한 칸씩 오른쪽으로 어긋나게 내려 붙인 계단 모양, 4번은 2칸씩 두 줄로 붙인 정사각형의 아랫줄 오른쪽에 2칸을 더 이어 붙인 모양이에요.",
+            },
             choices: ["2칸씩 3줄로 붙인 직사각형 모양", "한 줄에 5칸을 붙이고 1칸을 옆에 붙인 모양", "계단처럼 2칸, 2칸, 2칸을 한 칸씩 어긋나게 붙인 모양", "4칸을 2칸씩 두 줄로 붙인 정사각형에 2칸을 더 붙인 모양"],
             answer: 2,
             hints: ["위젯에 직접 만들어 접어 보세요.", "한 꼭짓점에는 면이 3개까지만 모여요. 2칸씩 두 줄로 된 정사각형이 있으면 어떻게 될까요?"],
@@ -486,6 +503,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "가로 6 cm, 세로 4 cm, 높이 3 cm인 직육면체를 십자 모양으로 펼쳤어요(위에서부터 윗면, 뒷면, 아랫면, 앞면이 세로로 이어짐). 전개도의 세로 방향 전체 길이는 몇 cm일까요?",
+        figure: {
+          anim: "E6FigNetCross",
+          params: { w: 6, d: 4, h: 3, labels: { w: "6 cm", d: "4 cm", h: "3 cm" } },
+          alt: "십자 모양 전개도예요. 위에서부터 윗면, 뒷면, 아랫면, 앞면이 세로로 이어지고 아랫면의 양옆에 옆면이 하나씩 붙어 있어요. 가로 6 cm, 세로 4 cm, 높이 3 cm가 한 군데씩 적혀 있고, 세로 방향 전체 길이에 물음표가 있어요.",
+        },
         answer: 14,
         unit: "cm",
         hints: ["윗면과 아랫면은 세로 길이만큼, 뒷면과 앞면은 높이만큼이에요."],
@@ -516,6 +538,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "가로 5 cm, 세로 4 cm, 높이 3 cm인 직육면체의 모든 모서리 길이를 더하면 몇 cm일까요?",
+        figure: {
+          anim: "E6FigCuboid",
+          params: { w: 5, d: 4, h: 3, labels: { w: "5 cm", d: "4 cm", h: "3 cm" } },
+          alt: "직육면체의 겨냥도예요. 가로 5 cm, 세로 4 cm, 높이 3 cm가 모서리 하나씩에 적혀 있고, 보이지 않는 모서리는 점선이에요.",
+        },
         answer: 48,
         unit: "cm",
         hints: ["가로와 길이가 같은 모서리는 몇 개인가요?", "가로·세로·높이 방향으로 모서리가 4개씩 있어요."],
@@ -527,18 +554,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "junho", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "7개만 잘랐는데 흩어지지 않고 펼쳐졌어!" },
-        { who: "minseo", text: "안 자른 5개는 접는 선이 됐네. 합하면 12개야." },
+        { who: "doyun", text: "이번엔 7개만 잘랐더니 한 장으로 펼쳐졌어!" },
+        { who: "junho", text: "안 자른 5개가 면들을 꼭 붙잡고 있네." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "neutral" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "doyun", text: "다시 접으면 같은 번호끼리 만나서 상자가 돼." },
-        { who: "pago", text: "자른 모서리 하나가 전개도에서 변 두 개가 돼요." },
+        { who: "doyun", text: "다 자르면 이어 줄 모서리가 안 남는 거였구나." },
+        { who: "minseo", text: "그 5개가 접는 선이야. 접으면 다시 상자가 돼." },
       ],
     },
   ],

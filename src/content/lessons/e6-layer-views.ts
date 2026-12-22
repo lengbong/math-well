@@ -3,6 +3,7 @@
  * 한 가지 그림을 끝까지 쓴다: 층별 모양 = 건물의 층별 안내도(층마다 잘라 위에서 본 그림).
  * 색: 1층 주황, 2층 파랑, 3층 초록(위젯의 colorByLayer와 같다).
  * 층마다 떼어 위에서 내려다보면 층별 모양이 되고, 밖에서 안 보이던 쌓기나무도 칸으로 나온다는 것은 E6LayerSlices(도입과 같은 모양: 보이는 것 9개, 모두 11개).
+ * 문제 그림: E6FigStackPlan(위에서 본 모양에 쓴 수, 층별 모양).
  */
 import type { Lesson } from "@/content/types";
 import type { StackBlockState } from "@/widgets/StackBlockBuilder";
@@ -24,28 +25,28 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "백화점 입구에서",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "doyun", mood: "happy", pose: "point" }],
         prop: { item: "map", label: "층별 안내도" },
         lines: [
-          { who: "doyun", text: "층별 안내도는 층마다 위에서 본 그림이야. 안쪽 가게까지 다 보여!" },
-          { who: "harin", text: "건물 안은 밖에서 안 보이니까 층마다 그렸구나." },
+          { who: "harin", text: "밖에서는 안 보이는 안쪽 가게도 다 나와 있네. 왜 그럴까?" },
+          { who: "doyun", text: "층마다 위에서 본 그림이라 그래." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
         prop: { anim: "E6LayerSlices", t: 0, params: { closeup: true } },
         lines: [
-          { who: "junho", text: "이 쌓기나무는 보이는\u00a0것만 세면 돼. 9개야!" },
-          { who: "minseo", text: "가운데 탑 밑은 안\u00a0보이잖아. 거기에도 있을걸?" },
+          { who: "junho", text: "하나, 둘, 셋… 보이는\u00a0것만 세니까 금방이네. 9개!" },
+          { who: "minseo", text: "가운데 탑 밑은 안\u00a0보이는데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        actors: [{ who: "harin", mood: "surprised" }, { who: "pago", mood: "happy" }],
         lines: [
-          { who: "harin", text: "백화점 안내도처럼 층마다 잘라 보면 어떨까?" },
-          { who: "pago", text: "층마다 잘라 위에서 보면, 쌓기나무는 모두 몇\u00a0개일까요?" },
+          { who: "harin", text: "아까 본 층별 안내도처럼 층마다 떼어 보면 되지 않아?" },
+          { who: "pago", text: "좋아요! 층마다 떼어 위에서 보면 쌓기나무는 모두 몇\u00a0개일까요?" },
         ],
       },
     ],
@@ -108,6 +109,19 @@ const lesson: Lesson = {
           type: "anim",
           anim: "E6LayerSlices",
           caption: "층마다 떼어 옆으로 옮긴 다음 위에서 내려다봐요. 밖에서 안 보이던 쌓기나무 2개도 1층 모양의 칸이 돼요.",
+        },
+        {
+          type: "check",
+          key: "slice-layers.see",
+          question: {
+            kind: "numeric",
+            // 실제로 쌓을 수 있는 모양: 뒷줄부터 [2,3,2] [2,1,1] [1,1,0]을 그림과 같은 쪽에서 보면 10개가 보인다
+            prompt: "다른 쌓기나무를 밖에서 보니 **10개**가 보였어요. 층마다 떼어 위에서 보니 1층은 8칸, 2층은 4칸, 3층은 1칸이에요. 밖에서 안 보이던 쌓기나무는 몇 개일까요?",
+            answer: 3,
+            unit: "개",
+            hints: ["칸 하나가 쌓기나무 하나예요. 세 층의 칸을 더하면 모두 몇 개인가요?", "모두 센 수에서 밖에서 보이던 10개를 빼요."],
+            explain: "쌓기나무는 모두 $8 + 4 + 1 = 13$(개)예요. 밖에서는 10개만 보였으니 숨어 있던 것은 $13 - 10 = 3$(개)예요.",
+          },
         },
         {
           type: "callout",
@@ -180,6 +194,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "위에서 본 모양의 칸에 3, 2, 1, 1, 2가 쓰여 있어요. 2층에 있는 쌓기나무는 몇 개일까요?",
+            figure: {
+              anim: "E6FigStackPlan",
+              params: { plans: [{ title: "위에서 본 모양", rows: [[3, 2, 0], [1, 1, 2]], numbers: true }], front: true },
+              alt: "위에서 본 모양이에요. 뒷줄에는 왼쪽부터 3, 2가 쓰인 두 칸이 있고, 앞줄에는 왼쪽부터 1, 1, 2가 쓰인 세 칸이 있어요.",
+            },
             answer: 3,
             unit: "개",
             hints: ["수가 2 이상인 자리에는 2층 쌓기나무가 있어요."],
@@ -323,6 +342,17 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "층별로 나타낸 모양에서 1층은 6칸, 2층은 3칸, 3층은 1칸이 칠해져 있어요. 쌓기나무는 모두 몇 개일까요?",
+        figure: {
+          anim: "E6FigStackPlan",
+          params: {
+            plans: [
+              { title: "1층", rows: [[1, 1, 1], [1, 1, 0], [1, 0, 0]], tone: "number" },
+              { title: "2층", rows: [[1, 1, 0], [1, 0, 0], [0, 0, 0]], tone: "function" },
+              { title: "3층", rows: [[1, 0, 0], [0, 0, 0], [0, 0, 0]], tone: "geometry" },
+            ],
+          },
+          alt: "3칸씩 3줄인 모눈에 그린 층별 모양 세 개예요. 1층은 뒷줄 3칸, 가운데 줄 2칸, 앞줄 1칸이 칠해져 있고, 2층은 뒷줄 2칸과 가운데 줄 1칸, 3층은 뒷줄 왼쪽 1칸이 칠해져 있어요.",
+        },
         answer: 10,
         unit: "개",
         hints: ["칠해진 칸 하나가 쌓기나무 하나예요."],
@@ -411,19 +441,16 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "junho", text: "층마다 세어 보니 ${7+3+1}$, 모두 11개였어!" },
-        { who: "minseo", text: "탑 밑에 숨은 2개도 1층\u00a0모양에 칸으로 나왔어." },
+        { who: "junho", text: "층마다 세니까 ${7+3+1}$, 11개야. 9개에는 숨은 2개가 빠졌었네!" },
+        { who: "harin", text: "숨은 것도 1층\u00a0모양에는 칸으로 다 나와." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [
-        { who: "doyun", text: "백화점 안내도처럼 안쪽까지 다 보이네." },
-        { who: "pago", text: "층별 모양의 칸을 모두 더하면 쌓기나무의 수예요." },
-      ],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "proud" }],
+      lines: [{ who: "doyun", text: "백화점 안내도랑 똑같네. 층마다 그리면 안쪽까지 빠짐없이 셀 수 있어." }],
     },
   ],
 
