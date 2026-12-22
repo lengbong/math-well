@@ -4,6 +4,7 @@
  * (E6SolidSightLine: 줄마다 색을 맞춰 위에서 본 칸 ↔ 앞에서 본 모양 ↔ 줄을 돌려 본 그림을 잇는다).
  * 쌓기·돌려 보기·그려 보기·목표 맞추기는 StackBlockBuilder.
  * 사진 한 장(한 방향)으로는 개수를 알 수 없다는 것은 E6SolidSamePhoto: 같은 사진의 두 모양을 돌려 보고 위에서 세면 7개와 8개.
+ * 문제 그림: E6FigStackPlan(위·앞·옆 모양), E6FigTowerRow(앞뒤로 늘어선 탑).
  */
 import type { Lesson } from "@/content/types";
 import type { StackBlockState } from "@/widgets/StackBlockBuilder";
@@ -34,19 +35,17 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "neutral" }, { who: "junho", mood: "neutral" }],
+        prop: { item: "phone" },
         lines: [
-          { who: "junho", text: "사진에 보이는 건 7개야. 7개로 만들면 돼!" },
-          { who: "minseo", text: "3층 탑 뒤쪽은 사진에 안 보이잖아." },
+          { who: "harin", text: "왜 고민해? 보이는\u00a0게 7개니까 7개로 만들면 되지." },
+          { who: "junho", text: "3층 탑 뒤에 숨었을 수도 있지!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "뒤에 숨은 게 있는지 사진만 봐선 모르겠어." },
-          { who: "pago", text: "도윤이의 모양은 쌓기나무 몇\u00a0개일까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking" }, { who: "doyun", mood: "happy" }, { who: "junho", mood: "thinking" }],
+        lines: [{ who: "doyun", text: "내가 쓴 쌓기나무는 모두 몇\u00a0개일까?" }],
       },
     ],
     md: "아래 모양을 처음 보이는 그대로 세어 본 다음, 끌어서 돌려 보며 다시 세어 보세요. 개수가 달라지나요?",
@@ -107,6 +106,18 @@ const lesson: Lesson = {
           caption: "모양 가와 나는 같은 쪽에서 찍은 사진이 똑같아요. 함께 돌려 보고 위에서 내려다보며 개수를 견주어 보세요.",
         },
         {
+          type: "check",
+          key: "hidden.see",
+          question: {
+            kind: "choice",
+            prompt: "다른 쌓기나무 사진 한 장에는 9개가 보여요. 이 모양을 만든 쌓기나무는 몇 개라고 할 수 있을까요?",
+            choices: ["꼭 9개예요", "꼭 10개예요", "9개이거나 9개보다 많아요", "9개보다 적을 수도 있어요"],
+            answer: 2,
+            hints: ["그림의 가와 나는 사진에서 7개씩 보였어요. 실제로는 몇 개씩이었나요?", "보이는 9개는 분명히 있어요. 가려진 것은 없을 수도, 있을 수도 있어요."],
+            explain: "사진에 보이는 9개는 분명히 있으니 9개보다 적을 수는 없어요. 하지만 뒤에 몇 개가 숨어 있는지는 사진 한 장으로 알 수 없어요. 그래서 9개이거나 9개보다 많다고만 말할 수 있어요.",
+          },
+        },
+        {
           type: "callout",
           tone: "idea",
           md: "한 방향에서 본 모습만으로는 개수를 정확히 알 수 없어요. 여러 방향에서 본 모양이 필요해요.",
@@ -144,6 +155,11 @@ const lesson: Lesson = {
           question: {
             kind: "choice",
             prompt: "위에서 본 모양의 칸이 6개예요. 이것으로 확실히 알 수 있는 것은 무엇일까요?",
+            figure: {
+              anim: "E6FigStackPlan",
+              params: { plans: [{ title: "위에서 본 모양", rows: [[1, 1, 0], [1, 1, 1], [0, 1, 0]] }], front: true },
+              alt: "위에서 본 모양이에요. 뒷줄에 왼쪽부터 2칸, 가운데 줄에 3칸, 앞줄 가운데에 1칸이 칠해져 있어요. 칸마다 몇 층인지는 적혀 있지 않아요.",
+            },
             choices: ["쌓기나무가 모두 6개예요", "1층에 쌓기나무가 6개 있어요", "가장 높은 곳이 6층이에요", "앞에서 본 모양도 6칸이에요"],
             answer: 1,
             hints: ["위에서 내려다보면 높이 쌓인 쌓기나무도 한 칸으로 보여요."],
@@ -179,6 +195,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "한 줄에 앞에서부터 1층, 3층, 2층인 탑이 늘어서 있어요. 앞에서 보면 이 줄은 몇 층까지 칠해질까요?",
+            figure: {
+              anim: "E6FigTowerRow",
+              params: { heights: [1, 3, 2] },
+              alt: "쌓기나무 탑 세 개가 앞에서 뒤로 한 줄로 늘어선 모습을 비스듬히 본 그림이에요. 앞에서부터 1층, 3층, 2층이고, 앞에서 보는 방향이 화살표로 그려져 있어요. 옆에는 앞에서 본 모양을 그릴 빈칸 한 줄과 물음표가 있어요.",
+            },
             answer: 3,
             unit: "층",
             hints: ["위젯의 오른쪽 그림처럼 세 탑을 한 칸에 겹쳐 그려 보세요.", "겹치면 가장 높은 탑만큼 보여요."],
@@ -456,6 +477,17 @@ const lesson: Lesson = {
         kind: "numeric",
         prompt:
           "어떤 모양을 위에서 보면 2칸 × 2칸 정사각형이고, 앞에서 보아도 옆에서 보아도 가로 2칸, 2층인 정사각형이에요. 쌓기나무가 **가장 많을 때** 몇 개일까요?",
+        figure: {
+          anim: "E6FigStackPlan",
+          params: {
+            plans: [
+              { title: "위", rows: [[1, 1], [1, 1]] },
+              { title: "앞", rows: [[1, 1], [1, 1]] },
+              { title: "옆", rows: [[1, 1], [1, 1]] },
+            ],
+          },
+          alt: "위, 앞, 옆에서 본 모양 세 개예요. 셋 다 2칸씩 2줄인 정사각형으로 똑같이 칠해져 있어요.",
+        },
         answer: 8,
         unit: "개",
         hints: ["한 자리에 쌓을 수 있는 높이는 앞 모양과 옆 모양 가운데 낮은 쪽까지예요.", "네 자리 모두 2층까지 쌓을 수 있어요."],
@@ -487,18 +519,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "cheer" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "harin", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "돌려 보니 3층 탑 뒤에 하나가 숨어 있었어. 8개야!" },
-        { who: "doyun", text: "맞아, 8개로 만들었어." },
+        { who: "doyun", text: "내가 쓴 쌓기나무는 모두 8개야!" },
+        { who: "harin", text: "돌려 보니 탑 뒤에 하나가 숨어 있었어. 보이는 것만 믿었네." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "neutral" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "사진 한 장으로는 숨은 쌓기나무가 안 보여." },
-        { who: "pago", text: "그래서 위, 앞, 옆에서 본 모양을 함께 봐요." },
+        { who: "junho", text: "사진 한 장으로는 뒤쪽을 알 수 없잖아." },
+        { who: "doyun", text: "다음엔 위, 앞, 옆에서 본 모양을 함께 보낼게." },
       ],
     },
   ],

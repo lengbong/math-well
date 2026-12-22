@@ -3,6 +3,7 @@
  * 위젯: CuboidSurfacePainter(면 칠하기, 마주 보는 면 짝, 전개도로 펼치기).
  * 색: 앞·뒤 = 초록(가로 × 높이), 위·아래 = 파랑(가로 × 세로), 오른쪽·왼쪽 = 주황(세로 × 높이).
  * 움직이는 그림 E6CuboidSurfacePairs(pairs): 보이는 세 면과 숨은 세 면을 떼어 펼쳐 같은 면끼리 세 쌍임을 보인다.
+ * 정지 그림: E6GiftBareBack(도입 3컷, 세 면만 싼 상자를 돌려 본 모습). 문제 그림: E6FigCuboid(치수가 적힌 겨냥도).
  */
 import type { Lesson } from "@/content/types";
 import type { CuboidSurfaceState } from "@/widgets/CuboidSurfacePainter";
@@ -20,20 +21,27 @@ const lesson: Lesson = {
         narration: "친구 생일 선물을 싸는 날",
         actors: [{ who: "harin", mood: "happy", pose: "point" }],
         prop: { item: "box", label: "선물 상자" },
-        lines: [{ who: "harin", text: "상자는 가로 4, 세로 3, 높이 2\u00a0cm야. 포장지를 얼마나 자를까?" }],
+        lines: [{ who: "harin", text: "상자를 재 보니 가로 4, 세로 3, 높이 2\u00a0cm야. 포장지로 예쁘게 싸자!" }],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "happy" }, { who: "harin", mood: "neutral" }],
         lines: [
-          { who: "junho", text: "보이는 면은 세 개뿐이야. ${12+8+6=26},$ 26\u00a0cm²면 돼!" },
-          { who: "minseo", text: "상자를 뒤집으면 안 보이던 면도 나오잖아." },
+          { who: "junho", text: "보이는 면이 세 개네. ${12+8+6=26},$ 26\u00a0cm²만 자르면 돼!" },
+          { who: "harin", text: "좋아, 그만큼만 잘라서 싸 보자." },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", mood: "thinking", pose: "peek" }],
-        lines: [{ who: "pago", text: "상자의 겉을 빈틈없이 싸려면 포장지가 몇\u00a0cm² 있어야 할까요?" }],
+        narration: "다 싼 상자를 돌려 보니",
+        actors: [{ who: "junho", mood: "surprised" }],
+        prop: { anim: "E6GiftBareBack" },
+        lines: [{ who: "junho", text: "앗, 뒤쪽이 훤히 비었어!" }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "junho", mood: "worried" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [{ who: "harin", text: "빈틈없이 다 싸려면 포장지가 몇\u00a0cm² 있어야 할까?" }],
       },
     ],
     md: "아래 상자를 끌어 돌려 가며 면을 하나씩 눌러 칠해 보세요. 면은 모두 몇 개이고, 칠한 넓이는 어떻게 늘어나나요?",
@@ -93,6 +101,19 @@ const lesson: Lesson = {
           caption: "도입의 선물 상자예요. 보이는 세 면과 숨은 세 면을 떼어 펼쳐서 넓이를 견주어 보세요.",
         },
         {
+          type: "check",
+          key: "pairs.see",
+          question: {
+            kind: "choice",
+            // 예: 3, 3, 2 상자(9 + 6 + 6 = 21)
+            prompt: "다른 상자에서 보이는 세 면의 넓이를 더했더니 21 cm²였어요. 이 상자의 겉넓이는 몇 cm²일까요?",
+            choices: ["21 cm²", "42 cm²", "126 cm²", "숨은 면을 재기 전에는 알 수 없어요"],
+            answer: 1,
+            hints: ["그림에서 숨은 세 면은 보이는 세 면과 어떻게 짝을 이뤘나요?", "보이는 면마다 넓이가 같은 짝이 하나씩 더 있어요."],
+            explain: "숨은 세 면은 보이는 세 면과 하나씩 짝을 이뤄 넓이가 같아요. 숨은 면도 모두 21 cm²이니 겉넓이는 $21 \\times 2 = 42$(cm²)예요. 숨은 면을 따로 재지 않아도 돼요.",
+          },
+        },
+        {
           type: "text",
           md: "마주 보는 두 면은 같은 색으로 칠해져 있고, 넓이도 같아요. 모양과 크기가 같은 **합동**이기 때문이에요. 그래서 여섯 면은 **세 쌍**이에요.\n\n- **파란 면**(위·아래): 가로 × 세로\n- **초록 면**(앞·뒤): 가로 × 높이\n- **주황 면**(오른쪽·왼쪽): 세로 × 높이",
         },
@@ -106,6 +127,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "가로 5 cm, 세로 3 cm, 높이 2 cm인 직육면체의 겉넓이는 몇 cm²일까요?",
+            figure: {
+              anim: "E6FigCuboid",
+              params: { w: 5, d: 3, h: 2, labels: { w: "5 cm", d: "3 cm", h: "2 cm" } },
+              alt: "직육면체의 겨냥도예요. 가로 5 cm, 세로 3 cm, 높이 2 cm가 모서리 하나씩에 적혀 있고, 보이지 않는 모서리는 점선이에요.",
+            },
             answer: 62,
             unit: "cm²",
             hints: ["파랑·초록·주황 세 면의 넓이를 먼저 구해요: $5 \\times 3$, $5 \\times 2$, $3 \\times 2$.", "세 넓이의 합에 2를 곱해요."],
@@ -177,6 +203,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "한 모서리가 4 cm인 정육면체의 겉넓이는 몇 cm²일까요?",
+            figure: {
+              anim: "E6FigCuboid",
+              params: { w: 4, d: 4, h: 4, labels: { w: "4 cm" } },
+              alt: "정육면체의 겨냥도예요. 모서리 하나에 4 cm가 적혀 있고, 보이지 않는 모서리는 점선이에요.",
+            },
             answer: 96,
             unit: "cm²",
             hints: ["한 면의 넓이는 $4 \\times 4$예요."],
@@ -312,6 +343,11 @@ const lesson: Lesson = {
         kind: "numeric",
         // 도입·마무리의 선물 상자(4, 3, 2 → 52)와 다른 상자
         prompt: "가로 5 cm, 세로 4 cm, 높이 2 cm인 직육면체의 겉넓이는 몇 cm²일까요?",
+        figure: {
+          anim: "E6FigCuboid",
+          params: { w: 5, d: 4, h: 2, labels: { w: "5 cm", d: "4 cm", h: "2 cm" } },
+          alt: "직육면체의 겨냥도예요. 가로 5 cm, 세로 4 cm, 높이 2 cm가 모서리 하나씩에 적혀 있고, 보이지 않는 모서리는 점선이에요.",
+        },
         answer: 76,
         unit: "cm²",
         hints: ["세 면의 넓이: $5 \\times 4$, $4 \\times 2$, $5 \\times 2$", "세 넓이를 더해 2를 곱해요."],
@@ -346,6 +382,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "겉넓이가 150 cm²인 정육면체의 한 모서리는 몇 cm일까요?",
+        figure: {
+          anim: "E6FigCuboid",
+          params: { w: 1, d: 1, h: 1, labels: { w: "?" }, note: "겉넓이 150 cm²" },
+          alt: "정육면체의 겨냥도예요. 아래에 겉넓이 150 cm²가 적혀 있고, 모서리 하나에 물음표가 있어요.",
+        },
         answer: 5,
         unit: "cm",
         hints: ["정육면체의 여섯 면은 넓이가 모두 같아요. 한 면의 넓이는?", "한 면이 25 cm²인 정사각형의 한 변은?"],
@@ -378,16 +419,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "숨은 면까지 여섯 면이야. 26의 두 배, 52\u00a0cm²가 필요해!" },
-        { who: "harin", text: "마주 보는 면끼리 넓이가 같아서 두 배구나." },
+        { who: "harin", text: "이번엔 뒤쪽까지 딱 맞게 쌌어!" },
+        { who: "junho", text: "숨은 세 면을 빼먹었던 거네. 26의 두 배, 52\u00a0cm²였어." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "보이는 세 면을 더해 2배. 선물\u00a0상자의 겉넓이는 52\u00a0cm²예요." }],
+      actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "pago", mood: "happy" }],
+      prop: { item: "box" },
+      lines: [
+        { who: "junho", text: "마주 보는 면끼리 같으니까 세 면만 재서 2배!" },
+        { who: "pago", text: "그게 바로 상자의 겉넓이예요." },
+      ],
     },
   ],
 
