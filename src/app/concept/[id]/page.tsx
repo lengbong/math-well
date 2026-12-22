@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CONCEPTS } from "@/content/concepts";
+import { gradeOf } from "@/content/curriculum";
 import { getConcept } from "@/content/graph";
 import { READY_IDS } from "@/content/lessons/registry.gen";
 import { ConceptBody } from "@/components/lesson/ConceptBody";
+import { pageMetadata, SITE_NAME } from "@/lib/site";
 
 /** 정적 사이트: 모든 개념의 페이지를 빌드 때 만든다(목록에 없는 id는 404). */
 export const dynamicParams = false;
@@ -15,7 +17,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/concept/[id]">): Promise<Metadata> {
   const { id } = await params;
   const c = getConcept(decodeURIComponent(id));
-  return c ? { title: c.title, description: c.summary } : { title: "찾을 수 없는 개념" };
+  if (!c) return { title: "찾을 수 없는 개념" };
+  return pageMetadata({
+    title: c.title,
+    // 링크를 받은 사람이 눌러 볼 까닭이 먼저 보이게
+    description: c.why ?? c.summary,
+    path: `concept/${c.id}/`,
+    image: { file: `og-${c.grade}.png`, alt: `${SITE_NAME} — ${gradeOf(c.grade).label} 수학` },
+  });
 }
 
 export default async function ConceptPage({ params }: PageProps<"/concept/[id]">) {

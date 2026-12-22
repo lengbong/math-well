@@ -1,6 +1,6 @@
 /**
  * 수학우물 위젯 kit. 위젯은 이것만 import한다:  import { Stage, DragPoint, Slider, … } from "@/widgets/kit";
- * 사용법은 src/widgets/kit/README.md, 살아 있는 예는 /kit-demo.
+ * 사용법은 src/widgets/kit/README.md, 살아 있는 예는 개발 서버의 /kit-demo.
  */
 
 // 좌표 무대

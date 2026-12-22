@@ -6,7 +6,7 @@
 import { Stage, DragPoint, Slider, WidgetFrame, Readout, useReportState } from "@/widgets/kit";
 ```
 
-살아 있는 예: 개발 서버(`npm run dev`)에서만 열리는 **`/kit-demo`** (`src/app/kit-demo/KitDemo.tsx`). 본보기 위젯: `NumberLineExplorer`, `BalanceScale`, `GraphPlotter`.
+살아 있는 예: 개발 서버(`npm run dev`)에서만 열리는 **`/kit-demo`** (`src/app/kit-demo/KitDemo.tsx`, 화면 파일은 `page.dev.tsx`라 배포본에는 없다). 본보기 위젯: `NumberLineExplorer`, `BalanceScale`, `GraphPlotter`.
 
 ## 0. 위젯 파일의 뼈대
 

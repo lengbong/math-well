@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ReviewTabs } from "@/components/review/ReviewTabs";
 import { ReviewView } from "@/components/review/ReviewView";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "복습" };
+export const metadata: Metadata = pageMetadata({
+  title: "복습",
+  description: "익힌 개념을 잊기 전에 몇 문제로 다시 떠올려 봐요.",
+  path: "review/",
+  noindex: true,
+});
 
 /** `/review?start=1`(홈의 "바로 시작")이면 세트를 곧바로 시작한다. 쿼리는 브라우저에서 읽는다. */
 export default function ReviewPage() {

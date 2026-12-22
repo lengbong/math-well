@@ -6,7 +6,7 @@
 - `docs/DESIGN.md` — 원칙(1장), 레슨의 구조(3장), 위젯 규칙(5장), 코드 규칙(9장)
 - `src/content/types.ts` — 콘텐츠 계약(수정 금지)
 - `src/components/lesson/README.md` — 블록·문제·퍼즐 쓰는 법과 흔한 실수
-- `src/widgets/kit/README.md` — 위젯 공용 도구. 살아 있는 예는 `src/app/kit-demo/KitDemo.tsx`(개발 서버의 `/kit-demo`, 배포본에서는 안내만 나온다)
+- `src/widgets/kit/README.md` — 위젯 공용 도구. 살아 있는 예는 `src/app/kit-demo/KitDemo.tsx`(개발 서버의 `/kit-demo`, 배포본에는 그 주소가 없다)
 - 본보기: `src/content/lessons/e6-ratio.ts`, `src/widgets/RatioMixer.tsx`, 그리고 kit으로 만든 `NumberLineExplorer`, `BalanceScale`, `GraphPlotter`
 - 맡은 개념의 정의: `src/content/concepts/<학년>.ts` (title, summary, why, prereqs)
 

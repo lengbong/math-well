@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ConceptMapFromQuery } from "@/components/map/ConceptMap";
 import { MapIntro } from "@/components/map/MapIntro";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "개념 지도" };
+export const metadata: Metadata = pageMetadata({
+  title: "개념 지도",
+  description: "초6부터 고3까지 수학 개념이 어떻게 이어지는지 한눈에 보고, 막힌 곳의 아래 단계를 찾아요.",
+  path: "map/",
+});
 
 /** `/map?c=<개념 id>` 로 오면 그 개념을 골라 둔 채로 연다(레슨 화면의 "지도에서 보기"용). */
 export default function MapPage() {

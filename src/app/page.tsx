@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import { HomeView } from "@/components/shell/home/HomeView";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({ path: "" });
 
 export default function Home() {
   return (

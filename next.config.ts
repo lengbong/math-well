@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   basePath,
+  // `page.dev.tsx`(개발용 화면: /kit-demo)는 개발 서버에서만 화면으로 친다
+  pageExtensions: [...(process.env.NODE_ENV === "development" ? ["dev.tsx"] : []), "tsx", "ts", "jsx", "js"],
   images: { unoptimized: true },
   turbopack: {
     rules: {

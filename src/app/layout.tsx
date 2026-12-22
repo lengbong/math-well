@@ -4,12 +4,15 @@ import { LevelUpCelebration } from "@/components/shell/LevelUpCelebration";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SoundBridge } from "@/components/shell/SoundBridge";
 import { TabBar, TabBarSpacer } from "@/components/shell/TabBar";
+import { assetPath, pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "수학우물", template: "%s · 수학우물" },
-  description: "만지고, 보고, 끝까지 파고드는 수학. 초6부터 고3까지.",
-  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon.svg` },
+  // 여기 값은 따로 정하지 않은 화면(없는 주소 등)이 물려받는다. 대표 주소는 화면마다 적는다
+  ...pageMetadata(),
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  icons: { icon: assetPath("icon.svg"), apple: assetPath("apple-touch-icon.png") },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#faf8f3" };

@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { MeView } from "@/components/me/MeView";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "내 기록" };
+export const metadata: Metadata = pageMetadata({
+  title: "내 기록",
+  description: "익힌 개념과 학습 달력, 배지를 모아 보는 곳이에요.",
+  path: "me/",
+  noindex: true,
+});
 
 export default function MePage() {
   return (
