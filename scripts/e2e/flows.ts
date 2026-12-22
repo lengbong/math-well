@@ -14,10 +14,16 @@
 // - 고학년이 휴대폰에서 지도를 열면 내 자리에서 시작하고, "내 자리로" 단추가 그 자리로 데려가는가
 // - 그림이 있는 도전 과제에 그림과 글 설명이 나오는가
 //
-// 옵션: --port=3147  --headed
+// 그 밖의 흐름은 scripts/e2e/flows/*.ts 에 조각으로 있다(만드는 법은 flows/env.ts).
+//
+// 옵션: --port=3147  --headed  --only=core,이름(이 파일의 흐름은 core, 조각은 파일 이름)
+import { readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { lessonLoaders } from "../../src/content/lessons/registry.gen";
 import type { Lesson, Question } from "../../src/content/types";
 import { BASE, collectErrors, newBrowser, newContext, parseArgs, profileSeed, settle, startServer } from "./lib.mjs";
+import { overflowX, type FlowEnv } from "./flows/env";
 import type { Page } from "./recipes";
 
 type NumQ = Extract<Question, { kind: "numeric" }>;
@@ -65,15 +71,44 @@ async function typeAnswer(page: Page, card: ReturnType<Page["locator"]>, text: s
   await page.waitForTimeout(150);
 }
 
-/** 문서가 화면보다 넓어 옆으로 밀리는지(px) */
-const overflowX = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+const FLOWS_DIR = join(dirname(fileURLToPath(import.meta.url)), "flows");
+/** flows/ 안의 조각 이름(env는 도구라 뺀다) */
+const pieces = () =>
+  readdirSync(FLOWS_DIR)
+    .filter((f) => f.endsWith(".ts") && f !== "env.ts")
+    .map((f) => f.slice(0, -3))
+    .sort();
 
 async function main() {
+  const only = typeof args.only === "string" ? args.only.split(",").map((s) => s.trim()) : null;
+  const names = pieces();
+  const unknown = (only ?? []).filter((n) => n !== "core" && !names.includes(n));
+  if (unknown.length) {
+    console.error(`없는 흐름: ${unknown.join(", ")} (있는 것: core, ${names.join(", ")})`);
+    process.exit(2);
+  }
   const { server, origin } = await startServer(args.port);
   const { browser, context } = await newBrowser({ ...args, width: 390 });
   await context.close();
   const errors: string[] = [];
 
+  if (!only || only.includes("core")) await core({ browser, origin, check, errors });
+  for (const name of names) {
+    if (only && !only.includes(name)) continue;
+    const piece = (await import(pathToFileURL(join(FLOWS_DIR, `${name}.ts`)).href)) as { default: (env: FlowEnv) => Promise<void> };
+    await piece.default({ browser, origin, check, errors });
+  }
+
+  await browser.close();
+  server.close();
+  if (errors.length) results.push({ name: "콘솔·네트워크 오류", notes: [...new Set(errors)] });
+  const bad = results.filter((r) => r.notes.length);
+  if (errors.length) for (const e of new Set(errors)) console.log(`    오류: ${e}`);
+  console.log(`\n흐름 ${results.length}개 중 ${bad.length}개에 문제`);
+  process.exit(bad.length ? 1 : 0);
+}
+
+async function core({ browser, origin, errors }: FlowEnv) {
   /* ── 첫 방문 등록 화면 ── */
   await check("첫 방문 등록 화면이 좁은 폭에서 넘치지 않고, 등록하면 홈이 열린다", async (notes) => {
     for (const width of [320, 360, 390]) {
@@ -427,13 +462,6 @@ async function main() {
   });
 
   await ctx.close();
-  await browser.close();
-  server.close();
-  if (errors.length) results.push({ name: "콘솔·네트워크 오류", notes: [...new Set(errors)] });
-  const bad = results.filter((r) => r.notes.length);
-  if (errors.length) for (const e of new Set(errors)) console.log(`    오류: ${e}`);
-  console.log(`\n흐름 ${results.length}개 중 ${bad.length}개에 문제`);
-  process.exit(bad.length ? 1 : 0);
 }
 
 main().catch((e) => {
