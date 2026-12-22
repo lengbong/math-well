@@ -1,5 +1,5 @@
-# 이 파일을 저장소의 .github/workflows/deploy.yml 로 넣으면 켜진다(GitHub 웹: Add file → Create new file → 내용 붙여 넣기).
-# Claude 세션의 GitHub 앱에는 workflows 권한이 없어 직접 올리지 못해 여기 둔다.
+# 이 파일의 내용을 저장소의 .github/workflows/deploy.yml 에 넣으면 켜진다(GitHub 웹에서 그 파일을 열고 연필 단추 → 전체를 이 내용으로 바꾸기 → Commit changes).
+# Claude 세션의 GitHub 앱에는 workflows 권한이 없어 직접 올리지 못해 여기 둔다. 이 파일을 고치면 위의 파일에도 다시 붙여 넣는다.
 # main에 올리면 검사 → 정적 사이트 빌드 → 브라우저로 흐름 점검 → GitHub Pages에 바로 배포한다(gh-pages 브랜치를 쓰지 않는다).
 # 하나라도 실패하면 배포하지 않는다. 사이트는 앞서 배포한 그대로 남는다.
 # 처음 한 번만: 저장소 Settings → Pages → Build and deployment → Source를 "GitHub Actions"로 둔다.

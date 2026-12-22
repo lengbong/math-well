@@ -24,6 +24,8 @@ AI 튜터: 사이트의 **내 기록 → AI 튜터 설정**에 Anthropic API 키
 
 `main` 브랜치 하나만 씁니다. `main`에 올리면 `.github/workflows/deploy.yml`(원본: `docs/deploy-workflow.yml`)이 검사(타입·린트·콘텐츠·테스트)를 통과한 뒤 정적 사이트(`out/`)를 만들고, 그 사이트를 브라우저로 걸어 본 다음(`npm run e2e:flows`) GitHub Pages에 바로 배포합니다. 빌드 결과를 담는 브랜치(`gh-pages`)는 쓰지 않습니다.
 
+브라우저로 걸어 보는 단계는 `.github/workflows/deploy.yml`의 내용이 `docs/deploy-workflow.yml`과 같을 때 돕니다(다르면 GitHub 웹에서 붙여 넣습니다).
+
 하나라도 실패하면 배포하지 않고, 사이트는 앞서 배포한 그대로 남습니다. 브라우저 점검이 실패하면 **Actions**의 그 실행 화면에 이유가 적히고, 실패한 순간의 화면은 맨 아래 Artifacts의 `flows-shots-*`에 있습니다. "다시 해서 통과"라는 경고는 처음에 실패했다가 한 번 더 해서 통과했다는 뜻입니다(자주 나오면 고칠 것). 실패가 우연 같으면 **Re-run failed jobs**로 그 묶음만 다시 돌립니다.
 
 처음 한 번만:
