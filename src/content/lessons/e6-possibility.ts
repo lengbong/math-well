@@ -29,16 +29,16 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "kid", name: "민준", mood: "worried" }, { who: "doyun", mood: "thinking", pose: "point" }],
         lines: [
-          { who: "junho", text: "청소 아니면 쉬기,\n둘 중 하나니까 반반이지!" },
-          { who: "harin", text: "1칸이랑 3칸인데,\n그래도 반반일까?" },
+          { who: "kid", text: "청소 아니면 쉬기, 둘 중 하나니까 반반이잖아…" },
+          { who: "doyun", text: "청소는 4칸 중 1칸인데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "kid", name: "민준", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "청소가 나올 것 같나요,\n안 나올 것 같나요?" }],
+        actors: [{ who: "pago", mood: "neutral", pose: "point" }, { who: "kid", name: "민준", mood: "thinking", pose: "think" }],
+        lines: [{ who: "pago", text: "청소가 나올 가능성은 정말 반반일까요?" }],
       },
     ],
     md: "아래 회전판을 직접 몇 번 돌려 보며, 청소가 얼마나 자주 나오는지 짐작해 보세요.",
@@ -123,6 +123,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "E6SpinnerRoll",
           caption: "도입의 청소 당번 회전판을 줄 위에서 한 바퀴 굴려요. 청소 칸은 줄의 어디까지 찍히는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "numbers.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림의 청소 당번 회전판에서 바늘이 **쉬기** 칸에 멈출 가능성을 수로 나타내 보세요.",
+            answer: 3 / 4,
+            hints: ["줄 전체가 회전판 한 바퀴예요. 쉬기는 크기가 같은 4칸 중 몇 칸인가요?", "쉬기는 4칸 중 3칸이에요."],
+            explain: "크기가 같은 4칸 중 쉬기가 3칸이라 줄의 $\\frac{3}{4}$을 차지해요. 가운데 $\\frac{1}{2}$보다 오른쪽이라 '~일 것 같다'예요.",
+          },
         },
         {
           type: "text",
@@ -526,18 +537,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "kid", name: "민준", mood: "surprised" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "junho", text: "청소 칸은 판의 $\\frac{1}{4}$뿐이네. 반반이 아니었어!" },
-        { who: "minseo", text: "줄에 놓으면 반보다 왼쪽이라 '~아닐 것 같다'야." },
+        { who: "kid", text: "청소 칸은 판의 $\\frac{1}{4}$뿐이네. 반반이 아니었어!" },
+        { who: "doyun", text: "줄에 놓으면 반보다 왼쪽이라 '~아닐 것 같다'야." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "kid", name: "민준", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "kid", name: "민준", mood: "happy" }],
       lines: [
-        { who: "kid", text: "휴, 청소는 잘 안 나오겠다!" },
-        { who: "pago", text: "그래도 0은 아니니까 나올 수는 있어요." },
+        { who: "minseo", text: "그래도 0은 아니니까 나올 수는 있어." },
+        { who: "kid", text: "그래도 휴, 걱정이 좀 줄었어!" },
       ],
     },
   ],

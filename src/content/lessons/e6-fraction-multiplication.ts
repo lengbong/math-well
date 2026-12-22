@@ -31,16 +31,11 @@ const lesson: Lesson = {
       },
       {
         scene: "kitchen",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "harin", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "그럼 가족은 케이크의 $\\frac{2}{3}$를 먹는 거네!" },
-          { who: "minseo", text: "한 판이 아니라 남은 것의 $\\frac{2}{3}$인데?" },
+          { who: "doyun", text: "그럼 케이크의 $\\frac{2}{3}$를 먹는 거네.", kind: "think" },
+          { who: "harin", text: "남은\u00a0것의 $\\frac{2}{3}$면 한\u00a0판의 얼마일까?" },
         ],
-      },
-      {
-        scene: "kitchen",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "가족이 먹는 건 한\u00a0판의 얼마일까요? $\\frac{2}{3}$보다 많을까요, 적을까요?" }],
       },
     ],
     md: "아래 정사각형이 케이크 한 판, **주황**이 남은 $\\frac{3}{4}$이에요. ②를 눌러 주황만 다시 3층으로 잘라 2층(**보라**)을 먹으면, 보라는 한 판의 얼마쯤일까요?",
@@ -128,11 +123,6 @@ const lesson: Lesson = {
         },
         { type: "anim", anim: "E6CakeCutTwice", caption: "도입의 케이크(남은 $\\frac{3}{4}$의 $\\frac{2}{3}$)예요. 가로 선을 판 전체로 늘리면 몇 칸이 되는지 보세요." },
         {
-          type: "text",
-          md: "위젯의 케이크도 같은 방법으로 세어 봐요. 한 판이 세로로 3조각, 가로로 4층이라 $3 \\times 4 = 12$칸이에요. 보라는 주황 2조각 안의 3층이라 $2 \\times 3 = 6$칸이에요. 도입의 케이크와 자르는 순서가 반대여도 먹은 것은 똑같이 한 판의 $\\frac{6}{12}$이에요.",
-        },
-        { type: "math", tex: "\\frac{2}{3} \\times \\frac{3}{4} = \\frac{2 \\times 3}{3 \\times 4} = \\frac{6}{12} = \\frac{1}{2}" },
-        {
           type: "check",
           key: "frac-times-frac.4",
           question: {
@@ -143,6 +133,11 @@ const lesson: Lesson = {
             explain: "$\\frac{2}{5} \\times \\frac{3}{4} = \\frac{2 \\times 3}{5 \\times 4} = \\frac{6}{20} = \\frac{3}{10}$이에요.",
           },
         },
+        {
+          type: "text",
+          md: "위젯의 케이크도 같은 방법으로 세어 봐요. 한 판이 세로로 3조각, 가로로 4층이라 $3 \\times 4 = 12$칸이에요. 보라는 주황 2조각 안의 3층이라 $2 \\times 3 = 6$칸이에요. 도입의 케이크와 자르는 순서가 반대여도 먹은 것은 똑같이 한 판의 $\\frac{6}{12}$이에요.",
+        },
+        { type: "math", tex: "\\frac{2}{3} \\times \\frac{3}{4} = \\frac{2 \\times 3}{3 \\times 4} = \\frac{6}{12} = \\frac{1}{2}" },
         {
           type: "callout",
           tone: "idea",
@@ -389,18 +384,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "kitchen",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "junho", text: "한 판의 $\\frac{2}{3}$가 아니라 $\\frac{1}{2}$이었네!" },
-        { who: "doyun", text: "12칸 중 6칸, 딱 절반이야." },
+        { who: "doyun", text: "12칸 중 6칸! 한\u00a0판의 $\\frac{2}{3}$가 아니라 $\\frac{1}{2}$이었네." },
+        { who: "harin", text: "남은\u00a0것만 나눴으니까 더 작아진 거구나." },
       ],
     },
     {
       scene: "kitchen",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "parent", name: "아빠", mood: "happy" }],
       lines: [
-        { who: "harin", text: "분모끼리, 분자끼리 곱한 거랑 똑같아." },
-        { who: "pago", text: "'~의'는 곱셈이에요. 남은\u00a0것의 일부라서 작아졌어요." },
+        { who: "minseo", text: "'~의'는 곱셈이야. 분자끼리, 분모끼리 곱하면 돼." },
+        { who: "parent", text: "자, 그럼 그 절반을 나눠 먹자!" },
       ],
     },
   ],
