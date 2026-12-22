@@ -3,6 +3,7 @@
  * 한 가지 그림을 끝까지 쓴다: 각뿔 = 각기둥 종이 탑의 위쪽을 점점 작게 줄여 한 점으로 오므린 것(E6SolidStackPrism).
  * 색: 밑면 초록, 옆면 파랑. 모서리는 초록(밑면 둘레)·보라(위 밑면 둘레 — 각뿔에서는 사라짐)·주황(옆 모서리).
  * 돌려 보기·세어 보기는 PrismPyramidViewer. 높이와 옆 모서리를 꺼내 견주는 움직이는 그림은 E6PyramidHeightSlant(apex-height).
+ * 문제 그림: E6FigSolid(높이를 재는 네 가지 방법 — 번호 ①~④가 보기 차례와 짝이다. 보기 차례를 바꾸지 않는다).
  */
 import type { Lesson } from "@/content/types";
 import type { PrismPyramidState } from "@/widgets/PrismPyramidViewer";
@@ -18,22 +19,24 @@ const lesson: Lesson = {
       {
         scene: "home",
         narration: "책에서 찾은 쿠푸 왕의 피라미드",
-        actors: [{ who: "harin", mood: "happy", pose: "point" }],
+        actors: [{ who: "minseo", mood: "surprised" }],
         prop: { item: "book", label: "4500년 전 피라미드" },
-        lines: [{ who: "harin", text: "4500년이나 버텼대! 바닥은 정사각형이고 삼각형 벽이 네 개야." }],
+        lines: [{ who: "minseo", text: "4500년이나 버텼대! 바닥은 정사각형이고 삼각형 벽이 네 개야." }],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "neutral", pose: "point" }, { who: "junho", mood: "neutral" }],
+        prop: { item: "book", label: "피라미드" },
         lines: [
-          { who: "junho", text: "바닥이 정사각형이니까 사각기둥이지!" },
-          { who: "minseo", text: "기둥은 위아래가 똑같잖아. 이건 위가 한 점인데?" },
+          { who: "harin", text: "이름은 밑면이 정하잖아. 바닥이 정사각형이니 사각기둥이지?" },
+          { who: "junho", text: "기둥은 위도 네모잖아. 이건 위가 뾰족해!" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", mood: "thinking", pose: "peek" }],
-        lines: [{ who: "pago", text: "사각기둥의 위 밑면을 점점 오므려 한 점으로 모으면 어떤 모양이 될까요?" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "point" }],
+        prop: { item: "box", label: "사각기둥" },
+        lines: [{ who: "minseo", text: "사각기둥의 위쪽을 한\u00a0점으로 오므려도 여전히 기둥일까?" }],
       },
     ],
     md: "아래는 정사각형 종이로 쌓은 사각기둥이에요. '위\u00a0밑면 오므리기'를 끝까지 밀어 맨 위가 어떻게 되는지 보세요.",
@@ -134,6 +137,11 @@ const lesson: Lesson = {
           question: {
             kind: "choice",
             prompt: "각뿔의 높이를 바르게 잰 것은 무엇일까요?",
+            figure: {
+              anim: "E6FigSolid",
+              params: { kind: "pyramid", n: 4, side: 2, height: 1.7, show: "ways" },
+              alt: "사각뿔에 보기의 네 가지 길이가 번호로 표시돼 있어요. 1번은 밑면의 앞쪽 변, 2번은 왼쪽 옆 모서리, 3번은 각뿔의 꼭짓점에서 밑면까지 내려 직각 표시를 한 점선, 4번은 오른쪽 옆면의 둘레예요.",
+            },
             choices: ["밑면의 한 변의 길이", "옆 모서리 하나의 길이", "각뿔의 꼭짓점에서 밑면에 수직으로 내린 선분의 길이", "옆면 삼각형의 둘레"],
             answer: 2,
             hints: ["높이는 '얼마나 높이 솟았는지'예요. 비스듬한 길이로 재면 어떻게 될까요?"],
@@ -144,6 +152,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "E6PyramidHeightSlant",
           caption: "높이(빨간 점선)와 옆 모서리(주황)를 꺼내 나란히 세워 보세요. 어느 쪽이 더 길까요?",
+        },
+        {
+          type: "check",
+          key: "apex-height.see",
+          question: {
+            kind: "choice",
+            prompt: "옆 모서리가 모두 10 cm인 사각뿔이 있어요. 이 사각뿔의 높이는 어떨까요?",
+            choices: ["10 cm보다 짧아요", "10 cm와 같아요", "10 cm보다 길어요"],
+            answer: 0,
+            hints: ["두 선의 위 끝을 맞춰 세웠을 때, 어느 선이 더 아래까지 내려왔나요?", "옆 모서리가 더 길었어요. 그러면 높이는 옆 모서리보다 어떨까요?"],
+            explain: "옆 모서리는 비스듬히 내려가서, 곧장 내려간 높이보다 길어요. 옆 모서리가 10 cm이면 높이는 10 cm보다 **짧아요**.",
+          },
         },
         {
           type: "callout",
@@ -396,16 +416,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "junho", text: "위를 한 점으로 모으니까 기둥이 아니라 피라미드 모양이 됐어!" },
-        { who: "harin", text: "옆면은 전부 삼각형이고, 밑면은 하나뿐이야." },
+        { who: "harin", text: "위 밑면이 한 점으로 모이니까, 이제 기둥이 아니네!" },
+        { who: "minseo", text: "옆면도 직사각형이 아니라 모두 삼각형이 됐어." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "정사각형 밑면 하나에 삼각형 옆면 넷. 피라미드는 사각뿔이에요." }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "harin", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "그럼 이름은 피라미드뿔?" },
+        { who: "harin", text: "이름은 밑면을 따라가지. 밑면이 사각형이니까 사각뿔!" },
+      ],
     },
   ],
 

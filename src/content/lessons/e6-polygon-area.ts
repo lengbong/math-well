@@ -3,6 +3,7 @@
  * 직사각형에서 출발해 잘라 옮기기(평행사변형), 두 개 붙이기(삼각형·사다리꼴), 바깥 조각 접어 넣기(마름모)로
  * 공식이 어디서 오는지 손으로 확인한다. 위젯: AreaRearranger.
  * 움직이는 그림: E6SlantedBed(도입의 직사각형 꽃밭을 줄마다 옆으로 밀어 평행사변형 꽃밭으로 — 가로 6 m·높이 4 m 그대로라 넓이도 그대로)
+ * 문제 그림: E6FigPolygon(도형 하나에 밑변·높이 또는 두 대각선 — 확인 문제 셋과 도전 과제 넷이 params로 나눠 쓴다)
  * 도입의 두 꽃밭(밑변 6 m, 높이 4 m, 평행사변형의 옆변 5 m)은 만화·위젯·그림이 같은 수를 쓴다(위젯은 1 m를 1 cm로 줄인 그림).
  */
 import type { Lesson } from "@/content/types";
@@ -21,24 +22,24 @@ const lesson: Lesson = {
         scene: "park",
         narration: "학교 뒤뜰에 만들 꽃밭 두 개",
         actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "neutral" }],
-        prop: { item: "ruler", label: "밑변 6 m · 높이 4 m" },
+        prop: { item: "ruler", label: "둘 다 밑변 6 m · 높이 4 m" },
         lines: [
-          { who: "minseo", text: "직사각형도 평행사변형도 밑변 6 m, 높이 4 m야." },
-          { who: "doyun", text: "비스듬한 꽃밭은 옆변이 5 m나 되네." },
+          { who: "minseo", text: "하나는 직사각형, 하나는 그걸 옆으로 민 평행사변형이야." },
+          { who: "doyun", text: "비스듬한 쪽은 옆변이 5 m나 되네." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "neutral", pose: "point" }, { who: "harin", mood: "neutral" }],
         lines: [
-          { who: "junho", text: "넓이는 두 변을 곱하잖아. $6 \\times 5 = 30$, 비스듬한\u00a0게 더 넓어!" },
-          { who: "harin", text: "직사각형은 $6 \\times 4$인데, 왜 이건 옆변을 곱해?" },
+          { who: "junho", text: "옆변이 더 기니까 비스듬한\u00a0게 더\u00a0넓어. $6 \\times 5 = 30$!" },
+          { who: "harin", text: "옆으로 밀기만 했는데 넓이가 바뀌어? 난\u00a0똑같을 것 같아." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "두 꽃밭 중 꽃을 더 많이 심을 수 있는 곳은 어디일까요?" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", mood: "neutral", pose: "point" }],
+        lines: [{ who: "pago", text: "옆변은 길어졌어요. 그럼 꽃을 심을 넓이도 늘어났을까요?" }],
       },
     ],
     md: "아래 그림은 비스듬한 꽃밭의 1 m를 1 cm로 줄여 그린 거예요. 위쪽 꼭짓점을 옆으로 끌어 보고 버튼을 눌러 잘라 옮기며, 넓이가 바뀌는지 짐작해 보세요.",
@@ -118,6 +119,18 @@ const lesson: Lesson = {
           caption: "도입의 직사각형 꽃밭을 줄마다 옆으로 밀어요. 무엇이 그대로인지 보세요.",
         },
         {
+          type: "check",
+          key: "parallelogram.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 가로 7 m, 세로 3 m인 직사각형 꽃밭을 줄마다 옆으로 밀어, 옆변이 5 m인 평행사변형 꽃밭을 만들었어요. 넓이는 몇 m²일까요?",
+            answer: 21,
+            unit: "m²",
+            hints: ["줄을 옆으로 밀면 한 줄에 든 칸 수가 바뀌나요?", "한 줄에 7칸씩, 3줄이 그대로 있어요."],
+            explain: "옆으로 밀어도 한 줄은 그대로 7칸이고 3줄이에요. $7 \\times 3 = 21$이니 넓이는 21 m²예요. 옆변 5 m는 넓이를 구할 때 쓰지 않아요.",
+          },
+        },
+        {
           type: "callout",
           tone: "idea",
           md: "(평행사변형의 넓이) = (밑변) × (높이)",
@@ -153,6 +166,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "밑변이 10 cm, 높이가 7 cm인 삼각형의 넓이는 몇 cm²일까요?",
+            figure: {
+              anim: "E6FigPolygon",
+              params: { shape: "triangle", base: 10, height: 7, offset: 4 },
+              alt: "아래에 밑변이 놓인 삼각형이에요. 밑변에 10 cm, 위쪽 꼭짓점에서 밑변에 수직으로 내린 점선에 7 cm라고 적혀 있어요. 넓이 자리에는 물음표가 있어요.",
+            },
             answer: 35,
             unit: "cm²",
             hints: ["똑같은 삼각형 두 개로 만든 평행사변형의 넓이부터 구해 봐요.", "평행사변형은 $10 \\times 7 = 70$ cm²예요. 삼각형은 그중 얼마일까요?"],
@@ -195,6 +213,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "윗변이 4 cm, 아랫변이 8 cm, 높이가 5 cm인 사다리꼴의 넓이는 몇 cm²일까요?",
+            figure: {
+              anim: "E6FigPolygon",
+              params: { shape: "trapezoid", top: 4, base: 8, height: 5, offset: 1.5 },
+              alt: "위와 아래의 변이 평행한 사다리꼴이에요. 윗변에 4 cm, 아랫변에 8 cm라고 적혀 있고, 두 변 사이에 수직으로 그은 점선에 5 cm라고 적혀 있어요. 넓이 자리에는 물음표가 있어요.",
+            },
             answer: 30,
             unit: "cm²",
             hints: ["두 개 붙인 평행사변형의 밑변은 $4 + 8$이에요.", "평행사변형의 넓이를 구한 뒤 절반으로 나눠요."],
@@ -231,6 +254,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "두 대각선의 길이가 8 cm와 6 cm인 마름모의 넓이는 몇 cm²일까요?",
+            figure: {
+              anim: "E6FigPolygon",
+              params: { shape: "rhombus", base: 8, height: 6 },
+              alt: "대각선 두 개가 가로와 세로로 그어진 마름모예요. 가로 대각선은 8 cm, 세로 대각선은 6 cm이고, 두 대각선이 만나는 곳에 직각 표시가 있어요. 넓이 자리에는 물음표가 있어요.",
+            },
             answer: 24,
             unit: "cm²",
             hints: ["마름모를 감싼 직사각형의 가로와 세로는 얼마인가요?", "직사각형은 $8 \\times 6$ cm²이고, 마름모는 그 절반이에요."],
@@ -415,6 +443,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "밑변이 9 cm, 높이가 4 cm인 평행사변형의 넓이는 몇 cm²일까요?",
+        figure: {
+          anim: "E6FigPolygon",
+          params: { shape: "parallelogram", base: 9, height: 4, offset: 2 },
+          alt: "오른쪽으로 기울어진 평행사변형이에요. 밑변에 9 cm, 밑변과 윗변 사이에 수직으로 그은 점선에 4 cm라고 적혀 있어요. 넓이 자리에는 물음표가 있어요.",
+        },
         answer: 36,
         unit: "cm²",
         hints: ["(평행사변형의 넓이) = (밑변) × (높이)"],
@@ -428,6 +461,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "밑변이 8 cm, 높이가 5 cm인 삼각형의 넓이는 몇 cm²일까요?",
+        figure: {
+          anim: "E6FigPolygon",
+          params: { shape: "triangle", base: 8, height: 5, offset: 5.5 },
+          alt: "위쪽 꼭짓점이 오른쪽으로 치우친 삼각형이에요. 밑변에 8 cm, 위쪽 꼭짓점에서 밑변에 수직으로 내린 점선에 5 cm라고 적혀 있어요. 넓이 자리에는 물음표가 있어요.",
+        },
         answer: 20,
         unit: "cm²",
         hints: ["두 개 붙인 평행사변형의 넓이를 먼저 생각해 봐요."],
@@ -458,6 +496,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "윗변이 5 cm, 아랫변이 9 cm, 높이가 6 cm인 사다리꼴의 넓이는 몇 cm²일까요?",
+        figure: {
+          anim: "E6FigPolygon",
+          params: { shape: "trapezoid", top: 5, base: 9, height: 6, offset: 3 },
+          alt: "위와 아래의 변이 평행한 사다리꼴이에요. 윗변에 5 cm, 아랫변에 9 cm라고 적혀 있고, 두 변 사이에 수직으로 그은 점선에 6 cm라고 적혀 있어요. 넓이 자리에는 물음표가 있어요.",
+        },
         answer: 42,
         unit: "cm²",
         hints: ["똑같은 사다리꼴 두 개를 붙인 평행사변형의 밑변은 얼마일까요?", "$(5 + 9) \\times 6$을 구한 뒤 절반으로 나눠요."],
@@ -471,6 +514,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "넓이가 35 cm²인 마름모의 한 대각선이 10 cm예요. 다른 대각선은 몇 cm일까요?",
+        figure: {
+          anim: "E6FigPolygon",
+          params: { shape: "rhombus", base: 10, height: 7, area: 35 },
+          alt: "대각선 두 개가 가로와 세로로 그어진 마름모예요. 넓이는 35 cm², 가로 대각선은 10 cm라고 적혀 있고, 세로 대각선에는 물음표가 있어요. 두 대각선이 만나는 곳에 직각 표시가 있어요.",
+        },
         answer: 7,
         unit: "cm",
         hints: ["마름모를 감싼 직사각형의 넓이는 마름모 넓이의 몇 배인가요?", "감싼 직사각형은 70 cm²이고, 한 변이 10 cm예요."],
@@ -499,18 +547,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "줄을 옆으로 밀었을 뿐이라 넓이는 그대로 24 m²야!" },
-        { who: "doyun", text: "두 꽃밭에 꽃을 똑같이 심을 수 있겠다." },
+        { who: "harin", text: "줄마다 옆으로 밀어도 한\u00a0줄은 그대로 6칸, 4줄이야." },
+        { who: "junho", text: "둘 다 24 m²네! 난 높이 대신 옆변을 곱했구나." },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "harin", text: "옆변 5 m는 넓이랑 상관없었네." },
-        { who: "pago", text: "넓이는 밑변과 높이로 구해요." },
+        { who: "doyun", text: "그럼 꽃도 양쪽에 똑같이 심자!" },
+        { who: "minseo", text: "평행사변형의 넓이는 밑변과 높이가 정하는 거였어." },
       ],
     },
   ],
