@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-export const BASE = "/math-well";
+/** 앱이 놓인 하위 경로. 빌드할 때와 같은 값을 쓴다 */
+export const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "/math-well";
 const OUT = join(ROOT, "out");
 
 export function loadPlaywright() {

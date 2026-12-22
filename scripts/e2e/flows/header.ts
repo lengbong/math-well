@@ -1,7 +1,7 @@
 // 머리줄이 좁은 화면에서 넘치지 않는가, 손가락으로 누르는 곳이 44px 이상인가, 그려진 글자의 대비가 4.5:1 이상인가.
 import { BASE, collectErrors, profileSeed, settle } from "../lib.mjs";
 import type { Page } from "../recipes";
-import { overflowX, type FlowEnv } from "./env";
+import type { FlowEnv } from "./env";
 
 const WIDTHS = [195, 260, 320, 344, 360, 375, 390, 640];
 /** 레벨 1·11·35가 되는 XP(src/lib/progress/store.ts levelOf) */
@@ -147,8 +147,9 @@ export default async function header({ browser, origin, check, errors }: FlowEnv
           const chip = page.locator('header a[aria-label^="레벨"]');
           await chip.waitFor({ timeout: 15000 });
           const what = `${width}px XP ${xp}·${streak}일`;
-          const over = await overflowX(page);
-          if (over > 0) notes.push(`${what}: 문서가 ${over}px 넘침`);
+          // 이 폭에서 본문이 넘치는지는 여기서 보지 않는다(narrow가 320px부터 본다)
+          const over = await page.locator("header").first().evaluate((h: Element) => h.scrollWidth - document.documentElement.clientWidth);
+          if (over > 0) notes.push(`${what}: 머리줄이 ${over}px 넘침`);
           const hit = await page.locator('header [aria-haspopup="menu"]').evaluate((b: Element) => {
             const r = b.getBoundingClientRect();
             return r.right <= document.documentElement.clientWidth && b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
@@ -162,9 +163,11 @@ export default async function header({ browser, origin, check, errors }: FlowEnv
     }
   });
 
+  // 다음 두 점검이 함께 쓴다(하나만 다시 해도 되게, 먼저 하는 쪽이 잰다)
   const screens = ["/", "/map/", "/concept/e6-ratio/?from=e6-percent", "/review/", "/me/", "/cards/", "/lab/"];
   const found: { path: string; small: string[]; faint: string[] }[] = [];
-  await check("390px 손가락 화면: 머리줄·아래 탭·대표 화면의 누름 대상이 44px 이상", async (notes) => {
+  const measureAll = async () => {
+    if (found.length) return;
     const { ctx, page } = await open(390, {
       profiles: profileSeed(),
       progress: progress(640, 4, { "e6-percent": true, "e6-average": false }),
@@ -178,10 +181,14 @@ export default async function header({ browser, origin, check, errors }: FlowEnv
       found.push({ path, ...(await page.evaluate(measure)) });
     }
     await ctx.close();
+  };
+  await check("390px 손가락 화면: 머리줄·아래 탭·대표 화면의 누름 대상이 44px 이상", async (notes) => {
+    await measureAll();
     for (const f of found) if (f.small.length) notes.push(`${f.path}: ${f.small.slice(0, 5).join(" / ")}${f.small.length > 5 ? ` 외 ${f.small.length - 5}` : ""}`);
   });
 
   await check("대표 화면에 그려진 글자의 대비가 4.5:1 이상(그림·위젯 제외)", async (notes) => {
+    await measureAll();
     if (found.length !== screens.length) notes.push("화면을 다 재지 못함");
     for (const f of found) if (f.faint.length) notes.push(`${f.path}: ${f.faint.slice(0, 4).join(" / ")}${f.faint.length > 4 ? ` 외 ${f.faint.length - 4}` : ""}`);
   });

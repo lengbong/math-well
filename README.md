@@ -22,7 +22,9 @@ AI 튜터: 사이트의 **내 기록 → AI 튜터 설정**에 Anthropic API 키
 
 주소: **https://lengbong.github.io/math-well/** (예: `.../math-well/map/`, `.../math-well/concept/e6-ratio/`)
 
-`main` 브랜치 하나만 씁니다. `main`에 올리면 `.github/workflows/deploy.yml`(원본: `docs/deploy-workflow.yml`)이 검사(타입·린트·콘텐츠·테스트)를 통과한 뒤 정적 사이트(`out/`)를 만들어 GitHub Pages에 바로 배포합니다. 빌드 결과를 담는 브랜치(`gh-pages`)는 쓰지 않습니다.
+`main` 브랜치 하나만 씁니다. `main`에 올리면 `.github/workflows/deploy.yml`(원본: `docs/deploy-workflow.yml`)이 검사(타입·린트·콘텐츠·테스트)를 통과한 뒤 정적 사이트(`out/`)를 만들고, 그 사이트를 브라우저로 걸어 본 다음(`npm run e2e:flows`) GitHub Pages에 바로 배포합니다. 빌드 결과를 담는 브랜치(`gh-pages`)는 쓰지 않습니다.
+
+하나라도 실패하면 배포하지 않고, 사이트는 앞서 배포한 그대로 남습니다. 브라우저 점검이 실패하면 **Actions**의 그 실행 화면에 이유가 적히고, 실패한 순간의 화면은 맨 아래 Artifacts의 `flows-shots-*`에 있습니다. "다시 해서 통과"라는 경고는 처음에 실패했다가 한 번 더 해서 통과했다는 뜻입니다(자주 나오면 고칠 것). 실패가 우연 같으면 **Re-run failed jobs**로 그 묶음만 다시 돌립니다.
 
 처음 한 번만:
 
@@ -40,6 +42,17 @@ npm run validate
 npm test          # 단위 테스트(Vitest). 테스트 파일은 대상 옆의 *.test.ts
 npm run build
 ```
+
+브라우저 점검(전역에 Playwright가 있어야 합니다: `npm i -g playwright && playwright install chromium`):
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/math-well npm run build
+npm run e2e:flows                    # 화면 흐름과 좁은 폭(3분쯤). 배포 전에 GitHub에서도 돕니다
+npm run e2e:flows -- --only=narrow   # 폭 320px에서 모든 레슨의 첫 화면만(1분쯤)
+npm run e2e -- --width=320           # 레슨마다 단계·왜?·도전 과제를 모두 펼쳐 봅니다(20분쯤)
+```
+
+나머지(퍼즐·수 입력)와 옵션은 `docs/AUTHORING.md`의 "검증"에 있습니다.
 
 ## 문서
 
