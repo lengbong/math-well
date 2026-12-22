@@ -32,10 +32,10 @@ export function parseArgs(argv = process.argv.slice(2)) {
   return o;
 }
 
-/** 레슨 파일 목록 = 점검할 개념 id */
+/** 레슨 파일 목록 = 점검할 개념 id(이름에 점이 없다 — registry.gen.ts·summaries.test.ts는 레슨이 아니다) */
 export function lessonIds(only) {
   const ids = readdirSync(join(ROOT, "src/content/lessons"))
-    .filter((f) => f.endsWith(".ts") && !f.endsWith(".gen.ts"))
+    .filter((f) => /^[^.]+\.ts$/.test(f))
     .map((f) => f.replace(/\.ts$/, ""))
     .sort();
   if (!only || only === true) return ids;
