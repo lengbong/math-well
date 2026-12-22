@@ -398,8 +398,8 @@ const lesson: Lesson = {
           const m = meas(s);
           return !!m && m.a === 3 && m.b === 4 && m.copies === 9 && m.exact;
         },
-        hints: ["$\\frac{3}{4} \\div \\square = 9$이 되어야 해요. 컵은 $\\frac{1}{4}$ L보다 커야 할까요, 작아야 할까요?", "$\\frac{3}{4}$을 9조각으로 똑같이 나누려면, $\\frac{3}{4}$을 분자가 9인 분수로 바꿔 보세요."],
-        explain: "$\\frac{3}{4} = \\frac{9}{12}$이니 $\\frac{1}{12}$ L 컵으로 9번이에요. 확인하면 $\\frac{3}{4} \\div \\frac{1}{12} = \\frac{9}{12} \\div \\frac{1}{12} = 9$이에요.",
+        hints: ["$\\frac{3}{4} \\div \\square = 9$가 되어야 해요. 컵은 $\\frac{1}{4}$ L보다 커야 할까요, 작아야 할까요?", "$\\frac{3}{4}$을 9조각으로 똑같이 나누려면, $\\frac{3}{4}$을 분자가 9인 분수로 바꿔 보세요."],
+        explain: "$\\frac{3}{4} = \\frac{9}{12}$이니 $\\frac{1}{12}$ L 컵으로 9번이에요. 확인하면 $\\frac{3}{4} \\div \\frac{1}{12} = \\frac{9}{12} \\div \\frac{1}{12} = 9$예요.",
       },
     },
     {
@@ -429,7 +429,7 @@ const lesson: Lesson = {
       prop: { item: "cup", count: 6, label: "6컵" },
       lines: [
         { who: "harin", text: "$\\frac{3}{4} = \\frac{6}{8}$이라 $\\frac{1}{8}$ L씩 6번, 6컵이야!" },
-        { who: "junho", text: "거 봐, 여러 번 나온다니까." },
+        { who: "junho", text: "작은 컵이라 여러 번 나왔네!" },
       ],
     },
     {

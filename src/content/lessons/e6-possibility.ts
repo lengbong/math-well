@@ -547,8 +547,8 @@ const lesson: Lesson = {
       scene: "classroom",
       actors: [{ who: "minseo", mood: "happy" }, { who: "kid", name: "민준", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "그래도 0은 아니니까 나올 수는 있어." },
-        { who: "kid", text: "그래도 휴, 걱정이 좀 줄었어!" },
+        { who: "minseo", text: "0은 아니니까 나올 수는 있어." },
+        { who: "kid", text: "휴, 그래도 걱정이 좀 줄었어!" },
       ],
     },
   ],

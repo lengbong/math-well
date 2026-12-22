@@ -217,7 +217,7 @@ Object.assign(RECIPES, {
   // 분수의 나눗셈·곱셈
   "e6-fraction-div-natural c:four-fifths-three": (c) => stepTo(c, "한 조각을 몇 개로 자를까", (s) => s.k, 3),
   "e6-fraction-division c:pour-twelfths": (c) => stepTo(c, "덜어 낸 횟수", (s) => s.copies, 10),
-  "e6-fraction-division c:cup-size": (c) => stepTo(c, "나누는 수 분모", (s) => s.d, 8),
+  "e6-fraction-division c:cup-size": (c) => stepTo(c, "나누는 수 분모", (s) => s.d, 12),
   "e6-fraction-multiplication c:make-half": async (c) => {
     await stepTo(c, "세로 분모", (s) => s.d, 4);
     await stepTo(c, "세로 분자", (s) => s.c, 3);

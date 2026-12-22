@@ -430,7 +430,7 @@ const lesson: Lesson = {
       prop: { item: "pizza", count: 3, label: "한 판에 4조각" },
       lines: [
         { who: "minseo", text: "판마다 한\u00a0조각씩, 3조각이면 $\\frac{3}{4}$판이네!" },
-        { who: "junho", text: "거 봐, 자르면 된다니까!" },
+        { who: "junho", text: "조각으로 자르니까 넷이 다 먹잖아!" },
       ],
     },
     {

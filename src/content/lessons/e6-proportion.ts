@@ -433,7 +433,7 @@ const lesson: Lesson = {
       prop: { item: "map", label: "10 cm → 15 km" },
       lines: [
         { who: "minseo", text: "2\u00a0cm가 5개니까 3\u00a0km도 5개, 15\u00a0km! 1을 더하는 게 아니었어." },
-        { who: "junho", text: "거봐, 훨씬 멀었지!" },
+        { who: "junho", text: "11 km보다 훨씬 멀구나!" },
       ],
     },
     {
