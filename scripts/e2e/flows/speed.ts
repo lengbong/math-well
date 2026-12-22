@@ -179,27 +179,30 @@ export default async function speed({ browser, origin, check, errors }: FlowEnv)
   });
 
   await check("파고들어 온 길이 나타날 때 레슨이 아래로 밀리지 않는다", async (notes) => {
-    const { context } = await newContext(browser, { width: 390 });
-    const page = await context.newPage();
-    collectErrors(page, errors);
-    let release = () => {};
-    const gate = new Promise<void>((r) => (release = r));
-    await page.route(CHUNKS, async (route: { request: () => { url: () => string }; continue: () => Promise<void> }) => {
-      if (route.request().url().endsWith(".js")) await gate;
-      await route.continue();
-    });
-    // 코드가 오기 전 제목의 자리와 다 온 뒤의 자리를 견준다
-    await page.goto(url("/concept/e6-ratio/?from=e6-proportion"), { waitUntil: "domcontentloaded" });
-    const top = async () => (await page.locator("main h1").boundingBox())?.y ?? -1;
-    const early = await top();
-    release();
-    await page.getByRole("navigation", { name: "지나온 길" }).waitFor({ timeout: 15000 });
-    await settle(page);
-    const late = await top();
-    if (Math.abs(late - early) > 6) notes.push(`제목이 ${Math.round(early)}px에서 ${Math.round(late)}px로 밀림`);
-    const back = await page.getByRole("link", { name: /로 돌아가기/ }).getAttribute("href");
-    if (!back?.includes("/concept/e6-proportion")) notes.push(`돌아가기 주소가 ${back}`);
-    await context.close();
+    // 손가락 화면(두 줄, 누름 대상이 크다)과 마우스 화면(한 줄)
+    for (const width of [390, 1280]) {
+      const { context } = await newContext(browser, { width });
+      const page = await context.newPage();
+      collectErrors(page, errors);
+      let release = () => {};
+      const gate = new Promise<void>((r) => (release = r));
+      await page.route(CHUNKS, async (route: { request: () => { url: () => string }; continue: () => Promise<void> }) => {
+        if (route.request().url().endsWith(".js")) await gate;
+        await route.continue();
+      });
+      // 코드가 오기 전 제목의 자리와 다 온 뒤의 자리를 견준다
+      await page.goto(url("/concept/e6-ratio/?from=e6-proportion"), { waitUntil: "domcontentloaded" });
+      const top = async () => (await page.locator("main h1").boundingBox())?.y ?? -1;
+      const early = await top();
+      release();
+      await page.getByRole("navigation", { name: "지나온 길" }).waitFor({ timeout: 15000 });
+      await settle(page);
+      const late = await top();
+      if (Math.abs(late - early) > 6) notes.push(`${width}px 화면: 제목이 ${Math.round(early)}px에서 ${Math.round(late)}px로 밀림`);
+      const back = await page.getByRole("link", { name: /로 돌아가기/ }).getAttribute("href");
+      if (!back?.includes("/concept/e6-proportion")) notes.push(`돌아가기 주소가 ${back}`);
+      await context.close();
+    }
   });
 
   await check("기록이 있는 학생에게 홈의 첫 방문 화면이나 0이 번쩍이지 않는다", async (notes) => {

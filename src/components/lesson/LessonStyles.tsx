@@ -19,9 +19,10 @@ const CSS = `
 .mw-hook-closed { display: none }
 [data-mw-hook="closed"] .mw-hook-closed { display: flex }
 [data-mw-hook="closed"] .mw-hook-open { display: none }
-/* 지나온 길이 나올 주소면 그 자리(좁은 화면은 두 줄)를 미리 비워 둔다 */
-[data-mw-trail] .mw-trail-room { height: 4.75rem }
-@media (min-width: 40rem) { [data-mw-trail] .mw-trail-room { height: 3.25rem } }
+/* 지나온 길이 나올 주소면 그 자리(좁은 화면은 두 줄, 손가락으로 쓰는 화면은 줄이 더 높다)를 미리 비워 둔다. 높이는 LessonHeader의 Trail과 같다 */
+[data-mw-trail] .mw-trail-room { height: 5.25rem }
+@media (pointer: coarse) { [data-mw-trail] .mw-trail-room { height: 6.75rem } }
+@media (min-width: 40rem) { [data-mw-trail] .mw-trail-room { height: 3.75rem } }
 .mw-teacher-point { outline: 3px solid var(--color-gold); outline-offset: 6px; border-radius: 0.75rem }
 `;
 

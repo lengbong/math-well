@@ -24,6 +24,20 @@ const PREVIEW = 3;
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
+/** 실험실에 놓을 위젯을 모두 받는다. 받지 못한 것은 몇 개인지 센다(다시 부르면 그것만 새로 받는다) */
+async function loadAll() {
+  let lost = 0;
+  const all = await Promise.all(
+    Object.entries(widgetLoaders).map(([name, load]) =>
+      load().then(
+        (m): LabItem | null => (m.meta && m.meta.lab !== false ? { name, meta: m.meta, grade: WIDGET_GRADE[name] } : null),
+        () => (lost++, null),
+      ),
+    ),
+  );
+  return { list: all.filter((x): x is LabItem => !!x), lost };
+}
+
 export function LabView() {
   const [items, setItems] = useState<LabItem[] | null>(null);
   const [open, setOpen] = useState<LabItem | null>(null);
@@ -40,40 +54,31 @@ export function LabView() {
   const profile = useActiveProfile();
   const myGrade = profile ? contentGrade(currentGrade(profile)) : undefined;
 
-  /** 위젯을 모두 받는다. 받지 못한 것이 있으면 몇 개인지 남긴다(다시 부르면 그것까지 다시 받는다) */
-  const load = useCallback(async () => {
-    const all = await Promise.all(
-      Object.entries(widgetLoaders).map(([name, get]) =>
-        get().then(
-          (m): LabItem | null => (m.meta ? { name, meta: m.meta, grade: WIDGET_GRADE[name] } : null),
-          () => "failed" as const,
-        ),
-      ),
-    );
-    const list = all.filter((x): x is LabItem => !!x && x !== "failed" && x.meta.lab !== false);
-    setLost(all.filter((x) => x === "failed").length);
+  const take = useCallback(({ list, lost }: { list: LabItem[]; lost: number }) => {
     setItems(list);
-    return list;
+    setLost(lost);
   }, []);
 
   useEffect(() => {
     let alive = true;
-    void load().then((list) => {
+    loadAll().then((got) => {
+      if (!alive) return;
+      take(got);
       const hash = decodeURIComponent(location.hash.slice(1));
-      const hit = list.find((x) => x.name === hash);
-      if (alive && hit) setOpen(hit);
+      const hit = got.list.find((x) => x.name === hash);
+      if (hit) setOpen(hit);
     });
     return () => {
       alive = false;
     };
-  }, [load]);
+  }, [take]);
 
   useEffect(() => {
     if (!lost) return;
-    const again = () => void load();
+    const again = () => void loadAll().then(take);
     window.addEventListener("online", again);
     return () => window.removeEventListener("online", again);
-  }, [lost, load]);
+  }, [lost, take]);
 
   // 주소의 #위젯이름이 바뀌면 그 위젯을 연다(접힌 학년의 위젯이어도)
   useEffect(() => {
@@ -164,7 +169,7 @@ export function LabView() {
         <FailNote
           message={items?.length ? `위젯 ${lost}개를 불러오지 못했어요` : "위젯을 불러오지 못했어요"}
           hint={FAIL_TEXT.offlineHint}
-          onRetry={load}
+          onRetry={() => loadAll().then(take)}
           className="mb-6"
         />
       )}
