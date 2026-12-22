@@ -34,16 +34,16 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "neutral" }, { who: "junho", mood: "surprised", pose: "point" }],
         lines: [
-          { who: "junho", text: "25가 24보다 크잖아. 태오네 모둠이 이겼네!" },
-          { who: "harin", text: "그런데 태오네는 한 명 더 많잖아. 그래도 이긴 거야?" },
+          { who: "harin", text: "25가 24보다 크니까 태오네가 이긴 거지?" },
+          { who: "junho", text: "잠깐, 태오네는 한 명 더 많잖아!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "사람 수가 다른 두\u00a0모둠, 누가 더 많이 읽었다고 해야 할까요?" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "kid", name: "태오", mood: "worried" }],
+        lines: [{ who: "minseo", text: "사람 수가 다른 두\u00a0모둠, 누가 더 많이 읽었다고 해야 할까?" }],
       },
     ],
     md: "먼저 민서네 모둠의 막대를 만져 보세요. 높은 막대의 칸을 낮은 막대로 옮겨서 **모두 같은 높이**로 만들 수 있을까요?",
@@ -154,6 +154,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "E6BooksPerPerson",
           caption: "두 모둠의 책을 한 줄로 모았다가 한 사람에 한 권씩 나눠요. 어느 쪽 막대가 더 높아지나요?",
+        },
+        {
+          type: "check",
+          key: "compare-groups.see",
+          question: {
+            kind: "choice",
+            prompt: "3명이 모두 21권을 읽은 새 모둠도 견주어요. 한 사람당 가장 많이 읽은 모둠은 어디일까요?",
+            choices: ["우리 모둠(4명, 24권)", "옆 모둠(5명, 25권)", "새 모둠(3명, 21권)"],
+            answer: 2,
+            hints: ["그림처럼 모둠마다 책을 사람 수만큼 똑같이 나눠 보세요.", "새 모둠은 $21 \\div 3$이에요."],
+            explain: "한 사람당 우리 모둠은 6권, 옆 모둠은 5권, 새 모둠은 $21 \\div 3 = 7$(권)이에요. 합계가 가장 적은 새 모둠이 한 사람당은 가장 많아요.",
+          },
         },
         {
           type: "callout",
@@ -448,18 +460,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "kid", name: "태오", mood: "worried" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "kid", name: "태오", mood: "neutral" }],
       lines: [
-        { who: "junho", text: "고르게 나누면 민서네는 한\u00a0사람당 6권, 태오네는 5권이네!" },
-        { who: "kid", text: "합계는 우리가 많은데, 한 사람당은 1권 적구나." },
+        { who: "harin", text: "고르게 나누니 민서네는 한\u00a0사람당 6권, 태오네는 5권이네!" },
+        { who: "kid", text: "합계는 우리가 많아도, 한 사람당은 1권 적구나." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "proud" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "harin", text: "사람 수가 다르니까 합계로 견주면 안 됐던 거야." },
-        { who: "pago", text: "평균은 한\u00a0사람당 몇\u00a0권꼴인지 알려 줘요." },
+        { who: "junho", text: "거 봐, 사람 수를 따져야 한다니까!" },
+        { who: "minseo", text: "평균은 한\u00a0사람당 몇\u00a0권꼴인지 알려 줘." },
       ],
     },
   ],

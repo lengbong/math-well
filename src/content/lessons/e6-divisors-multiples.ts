@@ -30,19 +30,19 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "junho", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "12는 짝수니까 짝수\u00a0명이면 다 돼. 8명도!" },
-          { who: "minseo", text: "8명이면 몇\u00a0개씩 받는데?" },
+          { who: "minseo", text: "12는 짝수니까 짝수\u00a0명이면 다 돼. 8명도!" },
+          { who: "junho", text: "어? 난 홀수인 3명도 되던데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "남김없이 나눌 수 있는 사람\u00a0수는 모두 몇 가지일까요?" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }],
+        lines: [{ who: "harin", text: "남김없이 나눌 수 있는 사람\u00a0수는 모두 몇 가지일까?" }],
       },
     ],
-    md: "아래는 준호 말대로 8명에게 나눈 모습이에요. 한 줄이 한 명이 받은 **주황 사탕**, 오른쪽 **빨간 사탕**은 남은 사탕이에요. 사람 수를 바꿔 보며 먼저 짐작해 보세요.",
+    md: "아래는 민서 말대로 8명에게 나눈 모습이에요. 한 줄이 한 명이 받은 **주황 사탕**, 오른쪽 **빨간 사탕**은 남은 사탕이에요. 사람 수를 바꿔 보며 먼저 짐작해 보세요.",
     widget: { widget: "DivisorRectangles", params: { n: 12, people: 8, lock: ["n"] } },
   },
 
@@ -100,11 +100,6 @@ const lesson: Lesson = {
           caption: "직사각형을 돌리면 무엇이 보이나요? 짝이 어디에서 만나는지도 보세요.",
         },
         {
-          type: "text",
-          md: "사탕 24개를 3명에게 나누면 **3줄 × 8개**로 놓여요. 8명이면 **8줄 × 3개**예요. 같은 직사각형을 눕힌 것뿐이라, 3을 찾으면 짝인 8도 함께 찾아져요. 초록 글 '3 × 8 = 24 → 3과 8은 24의 약수'가 바로 그 뜻이에요.",
-        },
-        { type: "math", tex: "\\begin{aligned} 24 &= 1 \\times 24 = 2 \\times 12 \\\\ &= 3 \\times 8 = 4 \\times 6 \\end{aligned}" },
-        {
           type: "check",
           key: "divisor-pairs.3",
           question: {
@@ -116,6 +111,11 @@ const lesson: Lesson = {
             explain: "$18 = 1 \\times 18 = 2 \\times 9 = 3 \\times 6$이에요. 18의 약수는 1, 2, 3, 6, 9, 18로 **6개**예요.",
           },
         },
+        {
+          type: "text",
+          md: "사탕 24개를 3명에게 나누면 **3줄 × 8개**로 놓여요. 8명이면 **8줄 × 3개**예요. 같은 직사각형을 눕힌 것뿐이라, 3을 찾으면 짝인 8도 함께 찾아져요. 초록 글 '3 × 8 = 24 → 3과 8은 24의 약수'가 바로 그 뜻이에요.",
+        },
+        { type: "math", tex: "\\begin{aligned} 24 &= 1 \\times 24 = 2 \\times 12 \\\\ &= 3 \\times 8 = 4 \\times 6 \\end{aligned}" },
         {
           type: "callout",
           tone: "idea",
@@ -454,16 +454,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "1과 12, 2와 6, 3과 4. 짝으로 찾으니 **6가지**야." },
-        { who: "junho", text: "8명이면 4개가 남네. 짝수라고 다 되진 않구나!" },
+        { who: "minseo", text: "8명이면 4개가 남네. 짝수라고 다 되는 게 아니었어." },
+        { who: "junho", text: "홀수인 3명은 딱 됐고!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "나누어떨어지게 하는 수가 약수예요. 짝을 지어 찾으면 빠짐없어요." }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "1과 12, 2와 6, 3과 4. 짝으로 찾으니 **6가지**야." },
+        { who: "pago", text: "나누어떨어지게 하는 수가 약수예요." },
+      ],
     },
   ],
   summary: {

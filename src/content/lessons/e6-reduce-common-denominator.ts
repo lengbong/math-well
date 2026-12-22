@@ -31,17 +31,17 @@ const lesson: Lesson = {
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "surprised", pose: "point" }],
         lines: [
-          { who: "junho", text: "둘 다 딱 한 조각씩 남았네. 똑같이 먹은 거야!" },
-          { who: "minseo", text: "남은 조각 크기가 서로 다른데?" },
+          { who: "doyun", text: "둘 다 딱 한 조각씩 남았네. 똑같이 먹은 거야!" },
+          { who: "junho", text: "어? 남은 조각 크기가 서로 다른데?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "neutral", pose: "point" }],
         lines: [
-          { who: "harin", text: "조각 크기가 다르면 개수로는 못 견주잖아." },
+          { who: "harin", text: "크기가 다르면 개수로는 못 견주잖아." },
           { who: "pago", text: "그럼 누가 더 많이 먹었을까요?" },
         ],
       },
@@ -145,6 +145,18 @@ const lesson: Lesson = {
           caption: "두 막대가 같은 조각 수로 딱 맞는 경우를 찾아보세요. 하나만 있을까요?",
         },
         { type: "anim", anim: "E6CommonCuts", caption: "도입의 두 초콜릿이에요. 두 막대의 자른 선이 언제 딱 맞는지 보세요." },
+        {
+          type: "check",
+          key: "common-denominator.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림의 두 막대를 이번에는 **24조각**씩으로 맞추면, 도윤이가 먹은 $\\frac{3}{4}$은 몇 조각일까요?",
+            answer: 18,
+            unit: "조각",
+            hints: ["24조각이 되려면 4조각 하나하나를 몇 개로 잘라야 할까요?", "$4 \\times 6 = 24$예요. 칠한 3조각도 똑같이 6개씩으로 잘려요."],
+            explain: "조각마다 6개로 자르면 칠한 조각은 $3 \\times 6 = 18$(조각)이에요. 하린이의 $\\frac{2}{3}$는 16조각이라, 24조각으로 맞춰도 도윤이가 더 많이 먹었어요.",
+          },
+        },
         {
           type: "text",
           md: "분수의 분모를 같게 하는 것을 **통분**한다고 하고, 같게 한 분모를 **공통분모**라고 해요. $\\frac{3}{4} = \\frac{9}{12}$, $\\frac{5}{6} = \\frac{10}{12}$처럼 12로 통분할 수 있고, 24로도 할 수 있어요.",
@@ -440,10 +452,10 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "proud" }],
       lines: [
-        { who: "junho", text: "12조각으로 자르니 8조각이랑 9조각! 똑같지 않았네." },
-        { who: "doyun", text: "내가 한 조각 더 먹었어. 남은 조각이 더 작았구나." },
+        { who: "doyun", text: "12조각으로 맞추니 나는 9조각, 하린이는 8조각! 똑같지 않았네." },
+        { who: "junho", text: "남은 조각도 네\u00a0게 더 작았잖아." },
       ],
     },
     {
