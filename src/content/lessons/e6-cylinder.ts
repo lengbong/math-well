@@ -26,19 +26,24 @@ const lesson: Lesson = {
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "think" }, { who: "doyun", mood: "happy" }],
         lines: [
-          { who: "junho", text: "둘레는 지름의 3배쯤이니까 ${4 \\times 3}$, 12 cm로 자르면 돼!" },
-          { who: "minseo", text: "3배쯤이면 딱 맞을까? 조금 모자랄 수도 있어." },
+          { who: "minseo", text: "캔의 둘레는 지름의 3배쯤이니까 ${4 \\times 3}$, 12\u00a0cm로 자르면 돼." },
+          { who: "doyun", text: "좋아, 잘라서 바로 감아 보자!" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "라벨을 감았다가 펴면 어떤 모양이 될까?" },
-          { who: "pago", text: "캔을 꼭 맞게 감싸려면 라벨의 가로는 몇\u00a0cm여야 할까요?" },
-        ],
+        narration: "캔에 감아 보니",
+        actors: [{ who: "minseo", mood: "surprised" }],
+        // 지름 4 cm인 캔에 12 cm 라벨을 감은 모습(틈도 실제 비율)
+        prop: { anim: "E6FigCylinder", params: { view: "gap", r: 2, h: 4 } },
+        lines: [{ who: "minseo", text: "어? 양\u00a0끝이 안 만나. 틈이 남았어!" }],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        lines: [{ who: "doyun", text: "그럼 캔을 꼭 맞게 감싸려면 라벨의 가로는 몇\u00a0cm여야 할까?" }],
       },
     ],
     md: "아래 원기둥을 **펼치기** 해 보세요. 파란 선 두 개를 잘 지켜보세요.",
@@ -207,6 +212,18 @@ const lesson: Lesson = {
           caption: "옆면에 물감을 바른 캔을 한 바퀴 굴리면 옆면이 그대로 찍혀요. 찍힌 직사각형의 가로를 지름으로 재어 보세요.",
         },
         {
+          type: "check",
+          key: "side-width.see",
+          question: {
+            kind: "choice",
+            prompt: "밑면의 크기는 같고 **높이만 2배**인 캔도 옆면에 물감을 발라 한 바퀴 굴렸어요. 찍힌 직사각형은 처음 것과 어떻게 다를까요?",
+            choices: ["가로만 2배로 길어요", "세로만 2배로 길어요", "가로와 세로가 모두 2배로 길어요", "크기가 똑같아요"],
+            answer: 1,
+            hints: ["찍힌 직사각형의 세로는 캔의 어디였나요?", "가로는 한 바퀴 구른 거리예요. 밑면의 크기가 같으면 한 바퀴에 가는 거리도 같아요."],
+            explain: "세로는 캔의 높이라서 2배가 되고, 가로는 밑면의 둘레라서 그대로예요. 그래서 세로만 2배로 길어요.",
+          },
+        },
+        {
           type: "text",
           md: "펼친 옆면은 바로 앞에서 감았던 **라벨**이에요. 말려 있을 때 옆면의 윗모서리는 밑면의 둘레를 꼭 맞게 한 바퀴 감쌌어요(**파란 선**). 펴도 길이는 그대로니까 옆면의 **가로는 밑면의 둘레, 곧 원주**예요. 세로는 캔의 높이 그대로예요.",
         },
@@ -220,6 +237,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "밑면의 반지름이 3 cm인 원기둥의 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+            figure: {
+              anim: "E6FigCylinder",
+              params: { r: 3, h: 4, lineLabel: "3 cm", ask: "width" },
+              alt: "왼쪽에 밑면의 반지름이 3 cm인 원기둥이 있고, 오른쪽에 그 전개도가 있어요. 전개도는 직사각형 하나와 위아래에 붙은 원 두 개이고, 직사각형의 가로에 물음표가 있어요.",
+            },
             answer: 18.84,
             unit: "cm",
             hints: ["옆면의 가로는 밑면의 둘레예요.", "반지름이 3 cm이면 지름은 6 cm예요. 6 × 3.14"],
@@ -381,6 +403,11 @@ const lesson: Lesson = {
         kind: "numeric",
         // 도입·마무리의 캔(지름 4 cm → 12.56)과 다른 원기둥
         prompt: "밑면의 반지름이 4 cm인 원기둥의 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+        figure: {
+          anim: "E6FigCylinder",
+          params: { r: 4, h: 7, lineLabel: "4 cm", ask: "width" },
+          alt: "왼쪽에 밑면의 반지름이 4 cm인 원기둥이 있고, 오른쪽에 그 전개도가 있어요. 전개도는 직사각형 하나와 위아래에 붙은 원 두 개이고, 직사각형의 가로에 물음표가 있어요.",
+        },
         answer: 25.12,
         unit: "cm",
         hints: ["옆면의 가로는 캔을 한 바퀴 감는 라벨의 길이와 같아요.", "옆면의 가로 = 밑면의 둘레 = 지름 × 원주율. 반지름 4 cm면 지름은 8 cm예요."],
@@ -411,6 +438,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "원기둥의 전개도에서 옆면의 가로가 37.68 cm예요. 밑면의 반지름은 몇 cm일까요? (원주율: 3.14)",
+        figure: {
+          anim: "E6FigCylinder",
+          params: { r: 6, h: 9, wLabel: "37.68 cm", ask: "line" },
+          alt: "왼쪽에 원기둥이 있고 밑면의 반지름에 물음표가 있어요. 오른쪽에는 그 전개도가 있고, 옆면인 직사각형의 가로에 37.68 cm라고 적혀 있어요.",
+        },
         answer: 6,
         unit: "cm",
         hints: ["옆면의 가로는 밑면의 둘레예요.", "먼저 지름 $37.68 \\div 3.14$를 구해요."],
@@ -424,6 +456,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "지름 7 cm, 높이 12 cm인 캔에 라벨을 한 바퀴 감아 붙이려고 해요. 풀칠할 곳으로 1 cm를 더 겹친다면 라벨의 가로는 몇 cm여야 할까요? (원주율: 3.14)",
+        figure: {
+          anim: "E6FigCylinder",
+          params: { view: "label", r: 3.5, h: 12, line: "d", lineLabel: "7 cm", hLabel: "12 cm", glue: 1, ask: "width" },
+          alt: "왼쪽에 지름 7 cm, 높이 12 cm인 캔이 있어요. 오른쪽에는 캔에 감을 직사각형 라벨이 있고, 라벨의 오른쪽 끝에 겹치는 곳 1 cm가 따로 칠해져 있어요. 겹치는 곳까지 더한 라벨의 가로 전체에 물음표가 있어요.",
+        },
         answer: 22.98,
         unit: "cm",
         hints: ["라벨의 가로는 캔 밑면의 둘레보다 1 cm 길어요.", "밑면의 둘레는 $7 \\times 3.14$예요."],
@@ -437,6 +474,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "밑면의 반지름이 5 cm, 높이가 10 cm인 원기둥이 있어요. 전개도에서 옆면(직사각형)의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+        figure: {
+          anim: "E6FigCylinder",
+          params: { r: 5, h: 10, lineLabel: "5 cm", hLabel: "10 cm", ask: "area" },
+          alt: "왼쪽에 밑면의 반지름이 5 cm, 높이가 10 cm인 원기둥이 있고, 오른쪽에 그 전개도가 있어요. 전개도에서 옆면인 직사각형이 칠해져 있고 그 넓이에 물음표가 있어요.",
+        },
         answer: 314,
         unit: "cm²",
         hints: ["옆면은 가로가 밑면의 둘레, 세로가 높이인 직사각형이에요.", "가로는 $10 \\times 3.14 = 31.4$ cm예요."],
@@ -448,18 +490,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "junho", text: "12 cm는 틈이 남았어. 지름\u00a03개와 조금 더가 필요해!" },
-        { who: "minseo", text: "${4 \\times 3.14 = 12.56}$, 12.56 cm로 자르면 딱 맞아." },
+        { who: "minseo", text: "3배가 아니라 약 3.14배였어. ${4 \\times 3.14 = 12.56}$, 12.56\u00a0cm야!" },
+        { who: "doyun", text: "이번엔 틈도 없고, 겹치지도 않고 딱 맞아." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "doyun", text: "라벨을 펴면 직사각형이고, 가로가 캔의 둘레구나." },
-        { who: "pago", text: "옆면의 가로는 밑면의\u00a0둘레, 곧 지름 × 3.14예요." },
+        { who: "junho", text: "감았던 라벨을 펴니까 반듯한 직사각형이네!" },
+        { who: "harin", text: "가로는 밑면의\u00a0둘레, 세로는\u00a0캔의\u00a0높이였구나." },
       ],
     },
   ],

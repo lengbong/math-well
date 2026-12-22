@@ -19,25 +19,27 @@ const lesson: Lesson = {
       {
         scene: "sports",
         narration: "운동장 금 긋는 날",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
         prop: { item: "ruler", label: "바퀴 달린 줄자" },
         lines: [
           { who: "doyun", text: "이 줄자는 바퀴를 굴리기만 하면 거리를 알려 줘!" },
-          { who: "minseo", text: "바퀴가 한\u00a0바퀴 구르면 얼마나 가는 걸까?" },
+          { who: "junho", text: "바퀴가 한\u00a0바퀴 구르면 얼마나 가길래?" },
         ],
       },
       {
+        // 두 친구의 서로 다른 답 — 표정으로 어느 쪽이 맞는지 티 내지 않는다
         scene: "sports",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "neutral", pose: "think" }, { who: "junho", mood: "neutral", pose: "point" }],
         lines: [
-          { who: "junho", text: "바퀴 **지름만큼** 가겠지! 바퀴 키가 딱 그만큼이니까." },
-          { who: "harin", text: "한\u00a0바퀴 도는 동안 둘레가 다 땅에 닿는데, 지름만큼일까?" },
+          { who: "doyun", text: "바퀴 키가 지름이니까, 한\u00a0바퀴면 **지름만큼** 가겠지." },
+          { who: "junho", text: "둘레가 다 땅에 닿잖아. 지름보다는 더 갈걸?" },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "바퀴가 한\u00a0바퀴 구르면 지름의 몇 배만큼 갈까요?" }],
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }],
+        prop: { anim: "E6FigCircle", params: { groups: [{ circles: [{ d: 10, line: "d" }] }], ask: "edge", text: 40 } },
+        lines: [{ who: "minseo", text: "직접 굴려서 재 보자. 한\u00a0바퀴에 지름의 몇 배만큼 갈까?" }],
       },
     ],
     md: "아래 바퀴를 끌어 한 바퀴 굴려 보세요. 바퀴 둘레의 파란 선이 바닥에 쭉 펴져요.",
@@ -123,6 +125,18 @@ const lesson: Lesson = {
           caption: "작은 바퀴와 지름이 2배인 바퀴를 한 바퀴씩 굴려, 펴진 원주에 지름을 대어 보세요.",
         },
         {
+          type: "check",
+          key: "pi-ratio.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 지름이 처음 바퀴의 **10배**인 커다란 바퀴를 한 바퀴 굴렸어요. 펴진 원주에 그 바퀴의 지름을 대어 보면 어떻게 될까요?",
+            choices: ["지름 1개와 길이가 꼭 같아요", "지름 3개보다 조금 더 길어요", "지름 10개와 길이가 꼭 같아요", "지름 30개보다 조금 더 길어요"],
+            answer: 1,
+            hints: ["그림에서 작은 바퀴와 지름이 2배인 바퀴에는 지름이 각각 몇 개 들어갔나요?", "커다란 바퀴는 원주도 길지만, 대어 보는 지름도 똑같이 길어요."],
+            explain: "바퀴가 커지면 원주와 지름이 함께 길어져요. 그래서 커다란 바퀴도 원주에 지름을 대어 보면 3개를 놓고 조금 남아요.",
+          },
+        },
+        {
           type: "text",
           md: "이제 지름을 여러 가지로 바꿔 한 바퀴씩 굴려 보세요. 아래 지름 자와 견주어 보면 원주는 늘 **지름 3개보다 조금 더** 길어요. 한 바퀴가 되면 원주 ÷ 지름을 계산해 보여 줘요.",
         },
@@ -139,7 +153,7 @@ const lesson: Lesson = {
         { type: "math", tex: "(\\text{원주율}) = (\\text{원주}) \\div (\\text{지름})" },
         {
           type: "check",
-          // 앞에 움직이는 그림이 들어와 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          // 앞에 움직이는 그림과 그 확인 문제가 들어와 자리가 밀렸다. 기록 키는 옛 자리 그대로
           key: "pi-ratio.4",
           question: {
             kind: "numeric",
@@ -209,6 +223,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "지름이 5 cm인 원의 원주는 몇 cm일까요? (원주율: 3.14)",
+            figure: {
+              anim: "E6FigCircle",
+              params: { groups: [{ circles: [{ d: 5, line: "d", label: "5 cm" }] }], ask: "edge" },
+              alt: "원이 하나 있어요. 원의 중심을 지나 원의 양 끝을 잇는 지름에 5 cm라고 적혀 있고, 굵게 칠한 원의 둘레에 물음표가 있어요.",
+            },
             answer: 15.7,
             unit: "cm",
             hints: ["(원주) = (지름) × (원주율)"],
@@ -374,6 +393,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "반지름이 4 cm인 원의 원주는 몇 cm일까요? (원주율: 3.14)",
+        figure: {
+          anim: "E6FigCircle",
+          params: { groups: [{ circles: [{ d: 8, line: "r", label: "4 cm" }] }], ask: "edge" },
+          alt: "원이 하나 있어요. 원의 중심에서 둘레까지 이은 반지름에 4 cm라고 적혀 있고, 굵게 칠한 원의 둘레에 물음표가 있어요.",
+        },
         answer: 25.12,
         unit: "cm",
         hints: ["반지름을 지름으로 바꿔요."],
@@ -430,6 +454,11 @@ const lesson: Lesson = {
       question: {
         kind: "choice",
         prompt: "원 ㉯의 지름은 원 ㉮의 지름의 2배예요. ㉯의 원주는 ㉮의 원주의 몇 배일까요?",
+        figure: {
+          anim: "E6FigCircle",
+          params: { groups: [{ name: "㉮", circles: [{ d: 1, line: "d" }] }, { name: "㉯", circles: [{ d: 2, line: "d" }] }], ask: "edge", askText: "몇 배?" },
+          alt: "작은 원 ㉮와 큰 원 ㉯가 나란히 있고, 두 원에 지름이 그어져 있어요. ㉯의 지름은 ㉮의 지름의 2배예요. 굵게 칠한 ㉯의 둘레에 '몇 배?'라고 적혀 있어요.",
+        },
         choices: ["2배", "3.14배", "4배", "6.28배"],
         answer: 0,
         hints: ["(원주) = (지름) × (원주율)에서 원주율은 두 원이 같아요."],
@@ -441,19 +470,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy" }],
       prop: { item: "paper", label: "원주 ÷ 지름 = 약 3.14" },
       lines: [
-        { who: "harin", text: "펴진 원주에 지름을 대 보니 3개를 놓고도 조금 남았어." },
-        { who: "junho", text: "지름만큼이 아니라 지름의 3배보다 조금 더 가는구나!" },
+        { who: "doyun", text: "지름만큼이 아니네! 펴진 둘레에 지름을 3개 놓고도 조금 남아." },
+        { who: "minseo", text: "지름의 약 3.14배야. 큰\u00a0바퀴도 작은\u00a0바퀴도 똑같아." },
       ],
     },
     {
       scene: "sports",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "proud" }, { who: "doyun", mood: "happy", pose: "think" }],
       lines: [
-        { who: "doyun", text: "한\u00a0바퀴에 원주만큼 가니까, 줄자는 몇 바퀴 돌았는지만 세면 되는구나." },
-        { who: "pago", text: "원주 ÷ 지름은 늘 약 3.14, 이 비율이 원주율이에요." },
+        { who: "junho", text: "둘레가 다 땅에 닿으니까, 한\u00a0바퀴에 꼭 원주만큼 가는 거지!" },
+        { who: "doyun", text: "그래서 이 줄자는 몇 바퀴 돌았는지만 세면 되는구나." },
       ],
     },
   ],

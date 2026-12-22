@@ -26,17 +26,17 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "doyun", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "세모 종이를 돌리니까 삼각뿔이 되겠지! 꼭대기가 뾰족하잖아." },
-          { who: "minseo", text: "삼각뿔이면 밑면이 삼각형이어야\u00a0하는데, 정말 그럴까?" },
+          { who: "harin", text: "꼭대기가 뾰족해! 세모를 돌렸으니까 삼각뿔이 되는 거지?" },
+          { who: "doyun", text: "삼각뿔이면 바닥도 세모여야 하는데, 정말 세모가 될까?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "neutral" }],
         lines: [
-          { who: "harin", text: "반원 종이를 돌리면 또 뭐가 될까?" },
+          { who: "junho", text: "나는 반원 종이도 돌려 볼래!" },
           { who: "pago", text: "직각삼각형과 반원이 한\u00a0바퀴 돌며 지나간 자리는 어떤 입체가 될까요?" },
         ],
       },
@@ -92,6 +92,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "E6ConeSpinSlant",
           caption: "종이의 세 변이 원뿔의 어디가 되는지 보고, 모선 하나를 똑바로 세워 꼭짓점의 높이와 견줘 보세요.",
+        },
+        {
+          type: "check",
+          key: "cone-parts.see",
+          question: {
+            kind: "choice",
+            prompt: "그림과 똑같은 종이를 이번에는 **3 cm인 변**을 막대에 붙여 한 바퀴 돌렸어요. 어떤 원뿔이 될까요?",
+            choices: ["높이 4 cm, 밑면의 반지름 3 cm", "높이 3 cm, 밑면의 반지름 4 cm", "높이 3 cm, 밑면의 반지름 5 cm", "높이 5 cm, 밑면의 반지름 4 cm"],
+            answer: 1,
+            hints: ["그림에서 막대에 붙인 변은 원뿔의 무엇이 되었나요?", "이번에는 4 cm인 변이 바닥 변이에요. 5 cm인 빗변은 그대로 모선이 돼요."],
+            explain: "막대에 붙인 3 cm 변이 높이, 바닥 변이 된 4 cm 변이 밑면의 반지름이 돼요. 빗변 5 cm는 이번에도 모선이에요. 처음 원뿔보다 낮고 넓어요.",
+          },
         },
         {
           type: "text",
@@ -194,6 +206,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "반지름이 6 cm인 반원을 지름을 축으로 한 바퀴 돌려 구를 만들었어요. 이 구의 지름은 몇 cm일까요?",
+            figure: {
+              anim: "E6FigSpinPaper",
+              params: { paper: "semicircle", radius: 6 },
+              alt: "왼쪽에 반지름이 6 cm인 반원 종이가 지름을 축으로 막대에 붙어 있고, 막대가 돌아가는 방향이 화살표로 그려져 있어요. 오른쪽에는 돌려서 만든 구가 있고, 구의 지름에 물음표가 있어요.",
+            },
             answer: 12,
             unit: "cm",
             hints: ["구의 반지름은 반원의 반지름과 같아요."],
@@ -412,6 +429,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "직각을 낀 두 변이 8 cm와 6 cm인 직각삼각형을 8 cm인 변을 축으로 한 바퀴 돌렸어요. 생긴 원뿔의 밑면의 지름은 몇 cm일까요?",
+        figure: {
+          anim: "E6FigSpinPaper",
+          params: { paper: "triangle", height: 8, radius: 6 },
+          alt: "직각삼각형 종이가 막대에 붙어 있어요. 직각을 낀 두 변 가운데 막대에 붙은 세로 변이 8 cm, 바닥 쪽 가로 변이 6 cm이고, 막대가 돌아가는 방향이 화살표로 그려져 있어요.",
+        },
         answer: 12,
         unit: "cm",
         hints: ["축이 된 변은 원뿔의 높이가 돼요. 다른 변은?", "6 cm인 변은 밑면의 반지름이 돼요."],
@@ -438,6 +460,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "반지름이 5 cm인 공을 원기둥 모양 통에 넣었더니 옆면과 위아래 밑면에 꼭 맞았어요. 통의 높이는 몇 cm일까요?",
+        figure: {
+          anim: "E6FigCylinder",
+          params: { view: "ball", r: 5, h: 10, lineLabel: "5 cm" },
+          alt: "원기둥 모양 통 안에 공이 옆면과 위아래 밑면에 꼭 닿게 들어 있어요. 공의 반지름에 5 cm라고 적혀 있고, 통의 높이에 물음표가 있어요.",
+        },
         answer: 10,
         unit: "cm",
         hints: ["공이 위아래 밑면에 꼭 닿으니 통의 높이는 공의 무엇과 같을까요?"],
@@ -449,18 +476,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "모서리가 하나도 없어! 삼각뿔이 아니라 원뿔이네." },
-        { who: "minseo", text: "바닥 변의 끝이 원을 그려서 밑면이 원이 됐어." },
+        { who: "doyun", text: "봐, 바닥 변의 끝이 빙\u00a0돌면서 원을 그렸어." },
+        { who: "harin", text: "바닥이 세모가 아니라 원이네! 삼각뿔이 아니라 **원뿔**이구나." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy", pose: "think" }],
       lines: [
-        { who: "harin", text: "반원은 돌리니까 공 모양, 구가 됐어!" },
-        { who: "pago", text: "빗변은 원뿔의 모선이 돼요. 모선은 늘 높이보다 길어요." },
+        { who: "junho", text: "내 반원은 공처럼 둥근 구가 됐어!" },
+        { who: "minseo", text: "빗변은 원뿔의 모선이 됐네. 재 보니까 높이보다 길어." },
       ],
     },
   ],
