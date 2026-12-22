@@ -1,4 +1,5 @@
 "use client";
+import { josaTail } from "@/widgets/kit/format";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "@/components/common/Link";
@@ -36,7 +37,7 @@ function TrailFromAddress({ current }: { current: Concept }) {
           href={`/concept/${back.id}`}
           className="inline-flex min-h-11 items-center gap-1 rounded-full bg-brand-soft px-3 font-medium text-brand-deep transition hover:bg-brand hover:text-surface focus-visible:outline-2 focus-visible:outline-brand"
         >
-          ↑ ‘{back.title}’로 돌아가기
+          ↑ ‘{back.title}’{josaTail(back.title, "으로/로")} 돌아가기
         </Link>
       )}
       {/* 좁은 화면에서는 늘 제 줄을 차지한다 — 몇 줄이 될지 알아야 자리를 미리 비워 둘 수 있다(LessonStyles의 mw-trail-room) */}

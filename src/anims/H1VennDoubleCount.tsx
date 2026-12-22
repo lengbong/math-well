@@ -1,8 +1,8 @@
 /**
  * 고1 집합의 연산 — 원소의 개수: 두 원을 따로 세면 겹친 칸을 두 번 센다.
- * 레슨(count)과 같은 카드 1~10, A = 2의 배수(보라), B = 3의 배수(파랑).
- * 카드를 벤 다이어그램에 나눠 담기 → 보라 원을 세며 칩을 한 줄에 → 파란 원을 세며 칩을 한 줄에
- * → 칩은 8개인데 원 안의 카드는 7장, 6의 칩 둘이 카드 하나로 이어진다 → 한 번 빼서 5 + 3 − 1 = 7.
+ * 레슨(count)과 같은 구슬 1~10, A = 2의 배수(보라), B = 3의 배수(파랑).
+ * 구슬을 벤 다이어그램에 나눠 담기 → 보라 원을 세며 칩을 한 줄에 → 파란 원을 세며 칩을 한 줄에
+ * → 칩은 8개인데 원 안의 구슬은 7개, 6의 칩 둘이 구슬 하나로 이어진다 → 한 번 빼서 5 + 3 − 1 = 7.
  * 색은 레슨 위젯(SetLogicRegionPainter)과 같다: A 보라, B 파랑, 겹친 칸 강조는 노랑.
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
@@ -13,15 +13,15 @@ import type { Pt } from "@/anims/kit";
 const T = { sort: 0, countA: 3.5, countB: 7.5, total: 11.5, fix: 15.5, end: 19.5 };
 
 export const meta: AnimMeta = {
-  title: "두 원을 따로 세면 겹친 칸의 6을 두 번 세서, 한 번 빼야 원 안의 카드 수 5 + 3 − 1 = 7이 돼요",
+  title: "두 원을 따로 세면 겹친 칸의 6을 두 번 세서, 한 번 빼야 원 안의 구슬 수 5 + 3 − 1 = 7이 돼요",
   strand: "algebra",
   duration: T.end,
   chapters: [
-    { at: T.sort, caption: "카드 1~10을 나눠 담아요. 보라 원은 2의 배수, 파란 원은 3의 배수예요." },
-    { at: T.countA, caption: "보라 원의 카드를 세어 칩을 놓아요. 2, 4, 6, 8, 10으로 $n(A) = 5$예요." },
+    { at: T.sort, caption: "구슬 1~10을 나눠 담아요. 보라 원은 2의 배수, 파란 원은 3의 배수예요." },
+    { at: T.countA, caption: "보라 원의 구슬을 세어 칩을 놓아요. 2, 4, 6, 8, 10으로 $n(A) = 5$예요." },
     { at: T.countB, caption: "파란 원도 세어요. 3, 6, 9로 $n(B) = 3$이에요. 6은 테가 두 겹이 됐어요." },
-    { at: T.total, caption: "칩은 $5 + 3 = 8$개인데 원 안의 카드는 7장이에요. 6의 칩이 둘이에요." },
-    { at: T.fix, caption: "두 번 센 겹친 칸을 한 번 빼면 $5 + 3 - 1 = 7$, 카드 수와 같아요." },
+    { at: T.total, caption: "칩은 $5 + 3 = 8$개인데 원 안의 구슬은 7개예요. 6의 칩이 둘이에요." },
+    { at: T.fix, caption: "두 번 센 겹친 칸을 한 번 빼면 $5 + 3 - 1 = 7$, 구슬 수와 같아요." },
   ],
   still: T.end,
 };
@@ -34,7 +34,7 @@ const CA: Pt = [106, 150];
 const CB: Pt = [170, 150];
 const CHIP_R = 14;
 
-/** 카드가 놓이는 칸 */
+/** 구슬이 놓이는 칸 */
 const HOME: Record<number, Pt> = {
   2: [56, 126],
   4: [84, 126],
@@ -95,7 +95,7 @@ function fly(from: Pt, to: Pt, p: number): Pt {
 }
 
 export default function H1VennDoubleCount({ t }: AnimProps) {
-  // 1. 카드가 줄에서 칸으로
+  // 1. 구슬이 줄에서 칸으로
   const place = NUMS.map((n, i) => seg(t, 0.3 + 0.18 * i, 1.3 + 0.18 * i, ease.inOut));
 
   // 2·3. 세기: 테 + 칩
@@ -109,7 +109,7 @@ export default function H1VennDoubleCount({ t }: AnimProps) {
   const totalB = seg(t, B_AT(2) + 0.7, B_AT(2) + 1.0);
   const twice = pulse(t, B_AT(1) + 0.2, 0.8);
 
-  // 4. 따로 센 수 8 ↔ 원 안의 카드 7, 6의 칩 둘
+  // 4. 따로 센 수 8 ↔ 원 안의 구슬 7, 6의 칩 둘
   const sum = seg(t, T.total + 0.2, T.total + 0.5);
   const unionFill = seg(t, T.total + 0.6, T.total + 1.0);
   const cardGlow = UNION.map((_, k) => pulse(t, T.total + 0.9 + 0.3 * k, 0.45));
@@ -125,7 +125,7 @@ export default function H1VennDoubleCount({ t }: AnimProps) {
   const six = HOME[6];
   const sixA = chipA(2);
   const sixB = chipB(1);
-  // 위 칩에서 카드 6으로(파란 칸의 카드를 피해 위로 돈다)
+  // 위 칩에서 구슬 6으로(파란 칸의 구슬을 피해 위로 돈다)
   const linkA = `M ${sixA[0] - 12} ${sixA[1] - 8} Q 250 44 ${six[0] + 10} ${six[1] - 14}`;
   const linkB = `M ${sixB[0] - 15} ${sixB[1] - 1} L ${six[0] + 16} ${six[1]}`;
   const dash = (p: number) => ({ strokeDasharray: "6 5", opacity: r2(p) });
@@ -165,7 +165,7 @@ export default function H1VennDoubleCount({ t }: AnimProps) {
         </g>
       )}
 
-      {/* 카드 */}
+      {/* 구슬 */}
       {NUMS.map((n, i) => {
         const p = place[i];
         const at: Pt = [lerp(rowOf(n)[0], HOME[n][0], p), lerp(rowOf(n)[1], HOME[n][1], p) - 30 * Math.sin(Math.PI * p)];
@@ -237,7 +237,7 @@ export default function H1VennDoubleCount({ t }: AnimProps) {
       <MathLabel tex="5 + 3 = 8" x={470} y={SUM_Y} size={22} anchor="end" color={C.ink} opacity={sum} />
       <Fade show={real}>
         <Label x={PANEL_X} y={REAL_Y} size={18} color={C.inkSoft} anchor="start">
-          원 안의 카드
+          원 안의 구슬
         </Label>
         <MathLabel tex="7" x={470} y={REAL_Y} size={22} anchor="end" color={C.ink} />
       </Fade>

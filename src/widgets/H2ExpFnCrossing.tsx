@@ -30,6 +30,8 @@ import {
   useReportState,
   useStage,
   withDefaults,
+  josa,
+  josaTail,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -233,7 +235,7 @@ export default function H2ExpFnCrossing({ params, onState }: WidgetProps<Params,
           )}
           {cross == null && kind === "exp" && (
             <Readout tone="bad">
-              곡선은 늘 x축 위에 있어서 <Tex>{`y = ${texFrac(k)}`}</Tex>과 만나지 않아요
+              곡선은 늘 x축 위에 있어서 <Tex>{`y = ${texFrac(k)}`}</Tex>{josaTail(texFrac(k), "과/와")} 만나지 않아요
             </Readout>
           )}
           {ineq !== "none" && !p.answer && (
@@ -299,7 +301,7 @@ export default function H2ExpFnCrossing({ params, onState }: WidgetProps<Params,
         </>
       }
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.68} grid axes label={`좌표평면 위의 곡선 y = ${lhs}와 가로선 y = ${texFrac(k)}`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.68} grid axes label={`좌표평면 위의 곡선 y = ${josa(lhs, "과/와")} 가로선 y = ${texFrac(k)}`}>
         {kind === "log" && m >= xMin && m <= xMax && <Segment from={[m, yMin]} to={[m, yMax]} tone="faint" weight={1.5} dashed />}
         {showBand && vHi > vLo && <Band lo={vLo} hi={vHi} tone={p.answer ? "brand" : "good"} />}
         {k >= yMin && k <= yMax && (

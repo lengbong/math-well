@@ -34,6 +34,7 @@ import {
   tone,
   useReportState,
   withDefaults,
+  josa,
 } from "@/widgets/kit";
 import { isPoly, pAbsIntegral, pEval, pInt, pIntegral, type Poly } from "./H2IntegralPoly";
 
@@ -216,7 +217,7 @@ export default function H2IntegralStripArea({ params, onState }: WidgetProps<Par
       }
     >
       <div className="flex flex-col gap-2">
-        <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={acc ? 0.5 : 0.7} grid axes label={`곡선 y = ${fTex}와 x축 사이, x = ${fmtFrac(a)}부터 ${fmtFrac(b)}까지`}>
+        <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={acc ? 0.5 : 0.7} grid axes label={`곡선 y = ${josa(fTex, "과/와")} x축 사이, x = ${fmtFrac(a)}부터 ${fmtFrac(b)}까지`}>
           {(r.exact || acc) && (
             <>
               <FillBetween f={(x) => Math.max(fx(x), 0)} from={Math.min(a, b)} to={Math.max(a, b)} tone="function" opacity={0.28} />

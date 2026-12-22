@@ -23,6 +23,7 @@ import {
   useStage,
   withDefaults,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -115,9 +116,9 @@ export default function SimilarTriangleMaker({ params, onState }: WidgetProps<Pa
   ];
   const given =
     mode === "SSS"
-      ? `세 쌍의 변의 길이의 비를 모두 ${ratioText}로`
+      ? `세 쌍의 변의 길이의 비를 모두 ${josa(ratioText, "으로/로")}`
       : mode === "SAS"
-        ? `두 쌍의 변의 길이의 비를 ${ratioText}로, 그 끼인각 ∠E를 ∠B와 같게`
+        ? `두 쌍의 변의 길이의 비를 ${josa(ratioText, "으로/로")}, 그 끼인각 ∠E를 ∠B와 같게`
         : mode === "AA"
           ? "두 각 ∠E, ∠F를 ∠B, ∠C와 같게"
           : "한 각 ∠E만 ∠B와 같게";

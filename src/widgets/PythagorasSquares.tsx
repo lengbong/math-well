@@ -25,6 +25,7 @@ import {
   type Constraint,
   type Tone,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -150,7 +151,7 @@ export default function PythagorasSquares({ params, onState }: WidgetProps<Param
     (which === "a" ? setA : setB)(v);
     setTs([0, 0, 0]);
   };
-  const cText = cNatural ? `c = ${cNatural}` : `c는 제곱하면 ${sum}이 되는 수`;
+  const cText = cNatural ? `c = ${cNatural}` : `c는 제곱하면 ${josa(sum, "이/가")} 되는 수`;
 
   if (mode === "rearrange") {
     const tri: { pts: Vec2[]; path: Vec2; label: string; tone: Tone }[] = [

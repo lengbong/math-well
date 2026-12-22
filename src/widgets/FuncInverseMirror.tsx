@@ -30,6 +30,7 @@ import {
   useReportState,
   useStage,
   withDefaults,
+  josaTail,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -201,7 +202,7 @@ export default function FuncInverseMirror({ params, onState }: WidgetProps<Param
         </>
       }
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes label={`좌표평면 위의 ${fTex}와 직선 y = x`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes label={`좌표평면 위의 ${fTex}${josaTail(fTex.replace(/\\ \(.*\)$/, ""), "과/와")} 직선 y = x`}>
         <MirrorLine />
         {/* 처음 자리(흐린 점선)와 접히는 곡선 */}
         {fold > 0 && <FunctionPlot f={f} domain={[Math.max(lo, xMin), xMax]} tone="faint" weight={2} dashed />}

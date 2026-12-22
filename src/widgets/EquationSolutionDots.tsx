@@ -20,6 +20,7 @@ import {
   useReportState,
   withDefaults,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -168,7 +169,7 @@ export default function EquationSolutionDots({ params, onState }: WidgetProps<Pa
           <Readout label="방정식" tone="algebra">
             <Tex>{eqTex(e, p.rhs)}</Tex>
           </Readout>
-          <Readout label={`${fmtCoord(probe)}를 넣으면`} tone={onSolution ? "good" : "bad"} emphasis>
+          <Readout label={`${josa(fmtCoord(probe), "을/를")} 넣으면`} tone={onSolution ? "good" : "bad"} emphasis>
             <Tex>{subst}</Tex>
             {onSolution ? " 해예요!" : ""}
           </Readout>

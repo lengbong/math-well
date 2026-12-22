@@ -105,7 +105,7 @@ function Grids({ a, b, k, kMax }: { a: number; b: number; k: number; kMax: numbe
       viewBox={`0 0 ${W} ${H}`}
       className="mx-auto block h-auto w-full max-w-[34rem]"
       role="img"
-      aria-label={`외항의 곱 ${a} 곱하기 ${b * k}는 ${a}줄 ${b * k}칸, 내항의 곱 ${b} 곱하기 ${a * k}는 ${b}줄 ${a * k}칸. 둘 다 ${a * b * k}칸`}
+      aria-label={`외항의 곱 ${a} 곱하기 ${josa(b * k, "은/는")} ${a}줄 ${b * k}칸, 내항의 곱 ${b} 곱하기 ${josa(a * k, "은/는")} ${b}줄 ${a * k}칸. 둘 다 ${a * b * k}칸`}
     >
       <Block
         top={outerTop}

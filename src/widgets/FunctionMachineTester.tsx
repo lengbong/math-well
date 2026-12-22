@@ -1,7 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import type { WidgetMeta, WidgetProps } from "@/content/types";
-import { Readout, Segmented, Stepper, Tex, WidgetFrame, clamp, cleanFloat, fmtFrac, isLocked, texFrac, texLinear, useReportState, withDefaults } from "@/widgets/kit";
+import { Readout, Segmented, Stepper, Tex, WidgetFrame, clamp, cleanFloat, fmtFrac, isLocked, texFrac, texLinear, useReportState, withDefaults, josa } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
   title: "함수 기계 시험기",
@@ -84,7 +84,7 @@ function ruleLabel(r: Rule): ReactNode {
     case "remainder":
       return (
         <>
-          <Tex>x</Tex>를 {Math.max(2, Math.round(num(r.m, 3)))}으로 나눈 나머지
+          <Tex>x</Tex>를 {josa(Math.max(2, Math.round(num(r.m, 3))), "으로/로")} 나눈 나머지
         </>
       );
     case "divisorCount":
@@ -236,7 +236,7 @@ export default function FunctionMachineTester({ params, onState }: WidgetProps<P
         </div>
       }
     >
-      <div className="flex items-center justify-center gap-1.5 px-1 py-4 sm:gap-3" role="img" aria-label={`기계에 ${x}을 넣으면 ${outputs.length ? outputs.join(", ") : "아무것도 안"} 나와요`}>
+      <div className="flex items-center justify-center gap-1.5 px-1 py-4 sm:gap-3" role="img" aria-label={`기계에 ${josa(x, "을/를")} 넣으면 ${outputs.length ? outputs.join(", ") : "아무것도 안"} 나와요`}>
         <div className="flex flex-col items-center gap-1">
           <span className="text-xs text-ink-faint">넣는 수</span>
           <span className={`${chip} bg-gold-soft text-ink`}>

@@ -31,6 +31,7 @@ import {
   useReportState,
   withDefaults,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -229,7 +230,7 @@ function Param({ name, t0, showSpeed, showAccel, onState }: { name: string; t0?:
           (<Tex>{`t = ${tTex}`}</Tex>)
         </span>
       </div>
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes label={`점 P(${fmtNum(x)}, ${fmtNum(y)})가 곡선 위를 움직여요`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes label={`점 ${josa(`P(${fmtNum(x)}, ${fmtNum(y)})`, "이/가")} 곡선 위를 움직여요`}>
         <ParametricPlot xy={(s) => [C.X(s), C.Y(s)]} t={[lo, hi]} tone="soft" weight={2} />
         <ParametricPlot xy={(s) => [C.X(s), C.Y(s)]} t={[lo, Math.max(lo + 1e-6, t)]} tone="geometry" weight={3} />
         {slope !== null && <Line from={P} to={[x + 1, y + slope]} tone="function" dashed weight={1.5} opacity={0.7} />}

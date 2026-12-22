@@ -25,6 +25,7 @@ import {
   roundTo,
   useReportState,
   withDefaults,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -212,7 +213,7 @@ export default function H3DiffMethodConcavity({ params, onState }: WidgetProps<P
         <Tex>{F.tex}</Tex>
         {!p.chord && <span className="ml-2 text-ink-soft">(x = {xs})</span>}
       </div>
-      <Stage xMin={lo - pad} xMax={hi + pad} yMin={F.y[0]} yMax={F.y[1]} aspect={0.5} grid axes label={p.chord ? `곡선 위의 두 점 P(${xs}, ${fmtNum(y)}), Q(${qs}, ${fmtNum(qy)})와 선분 PQ` : `곡선 위의 점 P(${xs}, ${fmtNum(y)})와 접선`}>
+      <Stage xMin={lo - pad} xMax={hi + pad} yMin={F.y[0]} yMax={F.y[1]} aspect={0.5} grid axes label={p.chord ? `곡선 위의 두 점 P(${xs}, ${fmtNum(y)}), ${josa(`Q(${qs}, ${fmtNum(qy)})`, "과/와")} 선분 PQ` : `곡선 위의 점 ${josa(`P(${xs}, ${fmtNum(y)})`, "과/와")} 접선`}>
         {p.colors ? (
           <>
             <FunctionPlot f={up} domain={[lo, hi]} tone="geometry" weight={3.5} />

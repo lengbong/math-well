@@ -21,6 +21,7 @@ import {
   withDefaults,
   type Constraint,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 import type { ReactNode } from "react";
 
@@ -112,7 +113,7 @@ export default function TrigTriangleMeasure({ params, onState }: WidgetProps<Par
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {mode === "area" && <Toggle label="높이 AH 보기" checked={showH} onChange={setShowH} tone="function" />}
             <p className="text-sm text-ink-soft">
-              AB = {n(c)}, BC = {n(a)}은 그대로예요
+              AB = {n(c)}, BC = {josa(n(a), "은/는")} 그대로예요
             </p>
           </div>
         </div>

@@ -35,6 +35,7 @@ import {
   useReportState,
   useStage,
   withDefaults,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -306,7 +307,7 @@ export default function H2ExpLogCurve({ params, onState }: WidgetProps<H2ExpLogC
                 ]}
               />
             )}
-            {P.chord && <Toggle label={`(0, 1)과 (1, ${base})를 곧은 선으로 이어 보기`} checked={chordOn} onChange={setChordOn} />}
+            {P.chord && <Toggle label={`(0, 1)과 ${josa(`(1, ${base})`, "을/를")} 곧은 선으로 이어 보기`} checked={chordOn} onChange={setChordOn} />}
           </>
         }
       >

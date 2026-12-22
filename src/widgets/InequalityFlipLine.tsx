@@ -26,6 +26,7 @@ import {
   useStage,
   withDefaults,
   type Vec2,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -163,7 +164,7 @@ export default function InequalityFlipLine({ params, onState }: WidgetProps<Para
         yMax={10}
         height={236}
         padding={{ left: 8, right: 8, top: 0, bottom: 0 }}
-        label={`위 수직선에 ${fmtNum(a)}와 ${fmtNum(b)}, 아래 수직선에 계산한 결과`}
+        label={`위 수직선에 ${josa(fmtNum(a), "과/와")} ${fmtNum(b)}, 아래 수직선에 계산한 결과`}
       >
         <Lines a={a} b={b} ra={ra} rb={rb} />
         <DragPoint

@@ -32,6 +32,7 @@ import {
   SvgLabelAt,
   useStage,
   withDefaults,
+  josa,
 } from "@/widgets/kit";
 
 export const meta: WidgetMeta = {
@@ -271,7 +272,7 @@ export default function H2ExpFnLogMirror({ params, onState }: WidgetProps<Params
         </>
       }
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes maxHeight={460} label={`좌표평면 위의 ${showExp ? `${expEq}와 ` : ""}${logEq}의 그래프`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} grid axes maxHeight={460} label={`좌표평면 위의 ${showExp ? `${josa(expEq, "과/와")} ` : ""}${logEq}의 그래프`}>
         {showExp && <MirrorLine />}
         {showAsym && m >= xMin && m <= xMax && <Segment from={[m, yMin]} to={[m, yMax]} tone="gold" weight={2} dashed />}
         {p.shift && moved && <FunctionPlot f={(x) => (x > 0 ? Math.log(x) / Math.log(a) : NaN)} tone="faint" weight={2} dashed />}

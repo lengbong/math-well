@@ -265,7 +265,8 @@ isLocked(p.lock, "a");   // lock이 true거나 ["a", …]에 있으면 true
 | `fmtParen(x)` / `texParen(x, {frac})` | −3 → "(−3)" (식 안에서) |
 | `fmtCoord([x, y])` / `texCoord` | "(2, −1)" |
 | `josa(word, "으로/로" \| "을/를" \| "이/가" \| "은/는" \| "과/와" \| "이에요/예요")` | `josa(3, "으로/로")` → "3으로", `josa("3/4", "을/를")` → "3/4을"(4분의 3), `josa("5 kg", "을/를")` → "5 kg을" |
-| `finalSound(word)` | 끝소리 `"none" \| "rieul" \| "other"` (수는 한자어로, 분수는 분자, 단위는 읽는 소리로) |
+| `josaTail(word, pair)` | 조사만. `<Tex>`나 따옴표 뒤에 따로 붙일 때: `josaTail("x^{2}", "과/와")` → "과" |
+| `finalSound(word)` | 끝소리 `"none" \| "rieul" \| "other"` (수는 한자어로, 분수는 분자, 거듭제곱은 "제곱", 단위는 읽는 소리로) |
 | `texNum`, `texFrac(x)` | "\frac{3}{4}" |
 | `texPoly(coeffs, { variable, frac })` | `[-3, 2]` → "2x - 3", `[0,0,-1]` → "-x^{2}" |
 | `texLinear(a, b, { frac, lhs })` | "y = \frac{1}{2}x - 1" |

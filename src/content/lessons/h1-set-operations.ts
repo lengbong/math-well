@@ -1,6 +1,7 @@
 /**
  * 집합의 연산(고1 공통수학2).
  * 한 가지 그림을 끝까지 쓴다: 벤 다이어그램 칠하기(SetLogicRegionPainter).
+ * 원소는 앞 레슨(h1-set)처럼 구슬이라고 부른다(화면에도 둥근 구슬로 보인다). 세는 말은 '개'.
  * 전체 U = 큰 상자, A = 보라 원(2의 배수), B = 파란 원(3의 배수), 칠한 곳 = 노랑.
  * 합집합·교집합·여집합·차집합은 '어느 칸을 칠하느냐'일 뿐이고, 같은 칸에 이름이 둘 나오면 두 식이 같은 집합이다.
  */
@@ -21,30 +22,30 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "proud", pose: "cheer" }],
-        prop: { item: "cards", label: "1 ~ 10" },
+        prop: { anim: "H1SetMarbles" },
         lines: [
-          { who: "doyun", text: "1부터 10까지 카드 중에 2의 배수나 3의 배수를 모두 골라 봐." },
-          { who: "junho", text: "2의 배수 5장, 3의 배수 3장. $5 + 3 = 8$장이지!" },
+          { who: "doyun", text: "1부터 10까지 번호 구슬 중에 2의 배수나 3의 배수를 모두 골라 봐." },
+          { who: "junho", text: "2의 배수 5개, 3의 배수 3개. $5 + 3 = 8$개지!" },
         ],
       },
       {
         scene: "classroom",
         actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "junho", mood: "surprised" }],
         lines: [
-          { who: "minseo", text: "직접 골라 보니 7장밖에 없는데?" },
-          { who: "junho", text: "어? 분명히 8장이었는데!" },
+          { who: "minseo", text: "직접 골라 보니 7개밖에 없는데?" },
+          { who: "junho", text: "어? 분명히 8개였는데!" },
         ],
       },
       {
         scene: "classroom",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [
-          { who: "harin", text: "5장도 3장도 맞게 셌는데…" },
-          { who: "pago", text: "더하면 8장인데, 왜 카드는 7장뿐일까요?" },
+          { who: "harin", text: "5개도 3개도 맞게 셌는데…" },
+          { who: "pago", text: "더하면 8개인데, 왜 구슬은 7개뿐일까요?" },
         ],
       },
     ],
-    md: "아래 그림에서 보라 원은 2의 배수, 파란 원은 3의 배수예요. 칸을 눌러 칠하며 **2의 배수 또는 3의 배수**인 카드를 세어 보세요.",
+    md: "아래 그림에서 보라 원은 2의 배수, 파란 원은 3의 배수예요. 칸을 눌러 칠하며 **2의 배수 또는 3의 배수**인 구슬을 세어 보세요.",
     widget: { widget: "SetLogicRegionPainter", params: BASE },
   },
 
@@ -63,7 +64,7 @@ const lesson: Lesson = {
           type: "text",
           md: `A 또는 B에 속하는 원소를 모두 모은 집합을 A와 B의 **합집합**이라 하고 $A \\cup B$로 써요. 그림에서는 **두 원을 통째로** 칠한 곳이에요.
 
-2의 배수 또는 3의 배수인 카드는 $\\{2, 3, 4, 6, 8, 9, 10\\}$으로 7장이에요. 8장이 아닌 이유는 마지막 단계에서 알아봐요.`,
+2의 배수 또는 3의 배수인 구슬은 $\\{2, 3, 4, 6, 8, 9, 10\\}$으로 7개예요. 8개가 아닌 이유는 마지막 단계에서 알아봐요.`,
         },
         { type: "math", tex: "A \\cup B = \\{x \\mid x \\in A \\text{ 또는 } x \\in B\\}" },
         {
@@ -92,11 +93,11 @@ const lesson: Lesson = {
           type: "widget",
           widget: "SetLogicRegionPainter",
           params: BASE,
-          caption: "두 원이 겹친 칸만 칠해 보세요. 어떤 카드가 칠해지나요?",
+          caption: "두 원이 겹친 칸만 칠해 보세요. 어떤 구슬이 칠해지나요?",
         },
         {
           type: "text",
-          md: `A에도 속하고 B에도 속하는 원소의 집합을 **교집합**이라 하고 $A \\cap B$로 써요. 그림에서는 **두 원이 겹친 칸**이에요. 2의 배수이면서 3의 배수인 카드는 $\\{6\\}$이에요.
+          md: `A에도 속하고 B에도 속하는 원소의 집합을 **교집합**이라 하고 $A \\cap B$로 써요. 그림에서는 **두 원이 겹친 칸**이에요. 2의 배수이면서 3의 배수인 구슬은 $\\{6\\}$이에요.
 
 겹친 칸이 텅 빈 경우도 있어요. 아래 그림처럼 홀수와 짝수는 겹치는 원소가 없어서 두 원이 떨어져 있어요. 이렇게 $A \\cap B = \\varnothing$일 때 A와 B는 **서로소**라고 해요.`,
         },
@@ -253,7 +254,7 @@ $U$의 원소 가운데 A에 속하지 않는 것의 집합을 A의 **여집합*
         {
           type: "anim",
           anim: "H1VennDoubleCount",
-          caption: "두 원의 카드를 따로 세어 칩을 놓아 봐요. 칩 수와 카드 수는 같나요?",
+          caption: "두 원의 구슬을 따로 세어 칩을 놓아 봐요. 칩 수와 구슬 수는 같나요?",
         },
         {
           type: "text",
@@ -483,7 +484,7 @@ $U$의 원소 가운데 A에 속하지 않는 것의 집합을 A의 **여집합*
       actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
       lines: [
         { who: "minseo", text: "6은 2의 배수이면서 3의 배수라서 두 번 셌어." },
-        { who: "junho", text: "그래서\n$5 + 3 - 1 = 7$장이구나!" },
+        { who: "junho", text: "그래서\n$5 + 3 - 1 = 7$개구나!" },
       ],
     },
     {

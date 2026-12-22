@@ -29,6 +29,7 @@ import {
   texPoly,
   useReportState,
   withDefaults,
+  josa,
 } from "@/widgets/kit";
 import { isPoly, pAbsIntegral, pDer, pEval, pIntegral, pRoots, pSub, type Poly } from "./H2IntegralPoly";
 
@@ -168,7 +169,7 @@ export default function H2IntegralBetween({ params, onState }: WidgetProps<Param
         </>
       }
     >
-      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.75} grid axes label={`곡선 y = ${fTex}와 ${gIsAxis ? "x축" : `곡선 y = ${gTex}`} 사이, x = ${fmtFrac(a)}부터 ${fmtFrac(b)}까지`}>
+      <Stage xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} aspect={0.75} grid axes label={`곡선 y = ${josa(fTex, "과/와")} ${gIsAxis ? "x축" : `곡선 y = ${gTex}`} 사이, x = ${fmtFrac(a)}부터 ${fmtFrac(b)}까지`}>
         <FillBetween f={(x) => Math.max(fx(x), gx(x))} g={gx} from={lo} to={hi} tone="gold" opacity={0.35} />
         <FillBetween f={(x) => Math.min(fx(x), gx(x))} g={gx} from={lo} to={hi} tone="bad" opacity={0.3} />
         <Segment from={[a, cy(Math.min(0, fx(a), gx(a)))]} to={[a, cy(Math.max(0, fx(a), gx(a)))]} tone="soft" dashed weight={1.5} />
