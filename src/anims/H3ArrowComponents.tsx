@@ -7,7 +7,6 @@
  * 3) 화살표를 원점으로 옮기면 끝이 (5, 2) — 성분.
  * 4) 위치벡터: OA + AB = OB.
  * 5) 어디서 출발해도 성분 = (끝점) − (시작점).
- * kit의 MathLabel에는 \overrightarrow가 없어서 벡터 이름 위의 화살표는 직접 그린다(VecName).
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
 import {
@@ -18,7 +17,6 @@ import {
   Label,
   MathLabel,
   lerp,
-  measureTex,
   seg,
   type Pt,
 } from "@/anims/kit";
@@ -75,66 +73,6 @@ const SHIFT: Pt = [pO[0] - pA[0], pO[1] - pA[1]]; // A → O
 
 const X_RANGE = [-3.5, 6.5] as const;
 const Y_RANGE = [-1, 3.6] as const;
-
-/* ───── 벡터 이름 ───── */
-
-/** 글자 위에 화살표를 얹은 벡터 이름과 수식을 한 줄로. vec이 참인 조각에만 화살표 */
-function VecLine({
-  parts,
-  x,
-  y,
-  size = 22,
-  color = C.ink,
-  anchor = "start",
-  opacity,
-}: {
-  parts: { tex: string; vec?: boolean; color?: string }[];
-  x: number;
-  y: number;
-  size?: number;
-  color?: string;
-  anchor?: "start" | "middle";
-  opacity?: number;
-}) {
-  const gap = size * 0.24;
-  const widths = parts.map((p) => measureTex(p.tex, size).width);
-  const total =
-    widths.reduce((s, w) => s + w, 0) + gap * 2 * (parts.length - 1);
-  const start = anchor === "middle" ? x - total / 2 : x;
-  const top = y + 0.25 * size - 0.7 * size; // 대문자 윗선
-  return (
-    <g opacity={opacity}>
-      {parts.map((p, i) => {
-        const left =
-          start + widths.slice(0, i).reduce((s, w) => s + w, 0) + gap * 2 * i;
-        const c = p.color ?? color;
-        return (
-          <g key={i}>
-            <MathLabel
-              tex={p.tex}
-              x={left}
-              y={y}
-              size={size}
-              anchor="start"
-              color={c}
-              halo
-            />
-            {p.vec && (
-              <Arrow
-                from={[left + size * 0.08, top - 4]}
-                to={[left + widths[i] + size * 0.08 + 2, top - 4]}
-                color={c}
-                width={1.6}
-                headSize={6}
-                halo
-              />
-            )}
-          </g>
-        );
-      })}
-    </g>
-  );
-}
 
 const move = (p: Pt, k: number): Pt => [
   p[0] + SHIFT[0] * k,
@@ -279,12 +217,13 @@ export default function H3ArrowComponents({ t }: AnimProps) {
             halo
           />
         </Fade>
-        <VecLine
-          parts={[{ tex: "AB", vec: true }]}
-          x={abMid[0] - 10}
+        <MathLabel
+          tex="\overrightarrow{AB}"
+          x={abMid[0] - 1}
           y={abMid[1] - 22}
-          anchor="middle"
+          size={22}
           color={C.function}
+          halo
           opacity={abName}
         />
         <Fade show={tipLab}>
@@ -324,29 +263,23 @@ export default function H3ArrowComponents({ t }: AnimProps) {
       />
 
       {/* 4장: OA + AB = OB */}
-      <VecLine
-        parts={[
-          { tex: "OA", vec: true, color: C.inkSoft },
-          { tex: "+" },
-          { tex: "AB", vec: true, color: C.function },
-          { tex: "=" },
-          { tex: "OB", vec: true, color: C.inkSoft },
-        ]}
+      <MathLabel
+        tex="\textcolor{inkSoft}{\overrightarrow{OA}} + \textcolor{function}{\overrightarrow{AB}} = \textcolor{inkSoft}{\overrightarrow{OB}}"
         x={20}
         y={28}
+        size={22}
+        anchor="start"
+        halo
         opacity={chain * (1 - chainOut)}
       />
       {/* 5장: 끝점 − 시작점 */}
-      <VecLine
-        parts={[
-          { tex: "AB", vec: true, color: C.function },
-          { tex: "=" },
-          { tex: "OB", vec: true, color: C.inkSoft },
-          { tex: "-" },
-          { tex: "OA", vec: true, color: C.inkSoft },
-        ]}
+      <MathLabel
+        tex="\textcolor{function}{\overrightarrow{AB}} = \textcolor{inkSoft}{\overrightarrow{OB}} - \textcolor{inkSoft}{\overrightarrow{OA}}"
         x={20}
         y={28}
+        size={22}
+        anchor="start"
+        halo
         opacity={rule1}
       />
       <Fade show={rule2}>

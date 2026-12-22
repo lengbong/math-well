@@ -7,7 +7,6 @@
  * 3) 직각삼각형: 그림자 = 빗변 × cos = 5 × 3/5 = 3.
  * 4) 줄을 눕히면 그림자가 길어지고, 세우면 짧아진다.
  * 5) 내적 a · b = |a| × (그림자) = 4 × 3 = 12.
- * kit의 MathLabel에는 \vec이 없어서 벡터 이름 위의 화살표는 직접 그린다(VecLine).
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
 import {
@@ -19,7 +18,6 @@ import {
   alpha,
   arcPath,
   lerp,
-  measureTex,
   mix,
   seg,
   type Pt,
@@ -73,70 +71,6 @@ const B_LEN = 5;
 const TH0 = Math.atan2(4, 3); // b = (3, 4)
 const DEG = Math.PI / 180;
 const pAtip: Pt = [O[0] + U * A_LEN, GY];
-
-/* ───── 벡터 이름 ───── */
-
-const TALL = /[A-Zbdfhklt]/;
-
-/** 수식 조각을 한 줄로 잇고, vec인 조각(글자 하나)에만 위에 작은 화살표를 얹는다 */
-function VecLine({
-  parts,
-  x,
-  y,
-  size = 22,
-  color = C.ink,
-  anchor = "middle",
-  opacity,
-}: {
-  parts: { tex: string; vec?: boolean; color?: string }[];
-  x: number;
-  y: number;
-  size?: number;
-  color?: string;
-  anchor?: "start" | "middle" | "end";
-  opacity?: number;
-}) {
-  if (opacity !== undefined && opacity <= 0.001) return null;
-  const gap = size * 0.04;
-  const widths = parts.map((p) => measureTex(p.tex, size).width);
-  const total =
-    widths.reduce((s, w) => s + w, 0) + gap * 2 * (parts.length - 1);
-  const start =
-    anchor === "middle" ? x - total / 2 : anchor === "end" ? x - total : x;
-  return (
-    <g opacity={opacity}>
-      {parts.map((p, i) => {
-        const left =
-          start + widths.slice(0, i).reduce((s, w) => s + w, 0) + gap * 2 * i;
-        const c = p.color ?? color;
-        const top = y + 0.25 * size - (TALL.test(p.tex) ? 0.7 : 0.45) * size;
-        return (
-          <g key={i}>
-            <MathLabel
-              tex={p.tex}
-              x={left}
-              y={y}
-              size={size}
-              anchor="start"
-              color={c}
-              halo
-            />
-            {p.vec && (
-              <Arrow
-                from={[left + size * 0.1 - 1, top - 4]}
-                to={[left + widths[i] + size * 0.1 + 3, top - 4]}
-                color={c}
-                width={1.6}
-                headSize={6}
-                halo
-              />
-            )}
-          </g>
-        );
-      })}
-    </g>
-  );
-}
 
 /* ───── 썰매 ───── */
 
@@ -305,59 +239,63 @@ export default function H3SledShadowDot({ t }: AnimProps) {
         />
       </g>
 
-      {/* 이름표 */}
-      <VecLine
-        parts={[{ tex: "a", vec: true }]}
-        x={pAtip[0] + 10}
-        y={GY - 2}
+      {/* 이름표 — a는 땅선 아래에(줄을 눕히면 수선의 발이 화살 끝을 지난다) */}
+      <MathLabel
+        tex="\vec{a}"
+        x={pAtip[0] - 2}
+        y={GY + 21}
+        size={22}
         anchor="start"
         color={C.function}
+        halo
         opacity={aName}
       />
-      <VecLine
-        parts={[{ tex: "b", vec: true }]}
+      <MathLabel
+        tex="\vec{b}"
         x={bMid[0] + nrm[0] * 22}
         y={bMid[1] + nrm[1] * 22}
+        size={22}
         color={C.number}
+        halo
         opacity={bName * (1 - bLen)}
       />
-      <VecLine
-        parts={[{ tex: "|" }, { tex: "b", vec: true }, { tex: "| = 5" }]}
+      <MathLabel
+        tex="|\vec{b}| = 5"
         x={bMid[0] + nrm[0] * 18}
         y={bMid[1] + nrm[1] * 18}
+        size={22}
         anchor="end"
         color={C.number}
+        halo
         opacity={bLen}
       />
-      <VecLine
-        parts={[
-          { tex: "|" },
-          { tex: "b", vec: true },
-          { tex: "|\\cos\\theta" },
-        ]}
+      <MathLabel
+        tex="|\vec{b}|\cos\theta"
         x={greenX}
         y={GY + 26}
+        size={22}
         color={C.geometry}
+        halo
         opacity={generic}
       />
-      <VecLine
-        parts={[
-          { tex: "|" },
-          { tex: "b", vec: true },
-          { tex: "|\\cos\\theta = 3" },
-        ]}
+      <MathLabel
+        tex="|\vec{b}|\cos\theta = 3"
         x={greenX}
         y={GY + 26}
+        size={22}
         color={C.geometry}
+        halo
         opacity={withNum}
       />
 
       {/* 5장: |a| = 4, 내적 */}
-      <VecLine
-        parts={[{ tex: "|" }, { tex: "a", vec: true }, { tex: "| = 4" }]}
+      <MathLabel
+        tex="|\vec{a}| = 4"
         x={(O[0] + pAtip[0]) / 2}
         y={GY + 62}
+        size={22}
         color={C.function}
+        halo
         opacity={aLen}
       />
       <g opacity={eq1}>
@@ -373,18 +311,12 @@ export default function H3SledShadowDot({ t }: AnimProps) {
             strokeWidth: 1.5,
           }}
         />
-        <VecLine
-          parts={[
-            { tex: "a", vec: true, color: C.function },
-            { tex: "\\;\\cdot\\;" },
-            { tex: "b", vec: true, color: C.number },
-            { tex: "\\;= |" },
-            { tex: "a", vec: true, color: C.function },
-            { tex: "| \\times\\;" },
-            { tex: "3", color: C.geometry },
-          ]}
+        <MathLabel
+          tex="\textcolor{function}{\vec{a}} \cdot \textcolor{number}{\vec{b}} = |\textcolor{function}{\vec{a}}| \times \textcolor{geometry}{3}"
           x={376}
           y={64}
+          size={22}
+          halo
         />
       </g>
       <Fade show={eq2}>

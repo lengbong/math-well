@@ -7,10 +7,9 @@
  * 4) 깃대와 수직이 아닌 AR은 판에서 떠오른다(R에서 판까지 회색 선).
  * 5) 깃대를 기울이면 판도 함께 기운다 — 한 점과 깃대 방향이면 판이 하나.
  * 투영: 수학 좌표(z가 위)를 수평으로 돌리고 위에서 내려다본 평행 투영. 판·화살표·직각 표시는 모두 3차원에서 계산한다.
- * kit의 MathLabel에는 \vec, \overrightarrow가 없어서 벡터 이름 위의 화살표는 직접 그린다(VecLine).
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
-import { Arrow, C, Dot, Fade, MathLabel, alpha, lerp, measureTex, pts, r2, seg, type Pt } from "@/anims/kit";
+import { Arrow, C, Dot, Fade, MathLabel, alpha, lerp, pts, r2, seg, type Pt } from "@/anims/kit";
 
 /** 장면 시각(초) */
 const T = { one: 0, spin: 3.5, plane: 7.5, off: 11, tilt: 14.5, end: 18.5 };
@@ -95,52 +94,6 @@ const GHOSTS = [45, 90, 135, 180, 225, 270, 315].map((d) => d * DEG);
 const OFF_DIR = -90 * DEG; // AR이 판 위로 기울기 전의 방향(왼쪽 앞)
 const OFF_UP = 42 * DEG;
 const OFF_LEN = 1.7;
-
-/* ───── 벡터 이름 ───── */
-
-const TALL = /[A-Zbdfhklt]/;
-
-/** 수식 조각을 한 줄로 잇고, vec인 조각에만 위에 작은 화살표를 얹는다 */
-function VecLine({
-  parts,
-  x,
-  y,
-  size = 22,
-  color = C.ink,
-  anchor = "middle",
-  opacity,
-}: {
-  parts: { tex: string; vec?: boolean; color?: string }[];
-  x: number;
-  y: number;
-  size?: number;
-  color?: string;
-  anchor?: "start" | "middle" | "end";
-  opacity?: number;
-}) {
-  if (opacity !== undefined && opacity <= 0.001) return null;
-  const gap = size * 0.04;
-  const widths = parts.map((p) => measureTex(p.tex, size).width);
-  const total = widths.reduce((s, w) => s + w, 0) + gap * 2 * (parts.length - 1);
-  const start = anchor === "middle" ? x - total / 2 : anchor === "end" ? x - total : x;
-  return (
-    <g opacity={opacity}>
-      {parts.map((p, i) => {
-        const left = start + widths.slice(0, i).reduce((s, w) => s + w, 0) + gap * 2 * i;
-        const c = p.color ?? color;
-        const top = y + 0.25 * size - (TALL.test(p.tex) ? 0.7 : 0.45) * size;
-        return (
-          <g key={i}>
-            <MathLabel tex={p.tex} x={left} y={y} size={size} anchor="start" color={c} halo />
-            {p.vec && (
-              <Arrow from={[left + size * 0.1 - 1, top - 4]} to={[left + widths[i] + size * 0.1 + 3, top - 4]} color={c} width={1.6} headSize={6} halo />
-            )}
-          </g>
-        );
-      })}
-    </g>
-  );
-}
 
 /* ───── 3차원 직각 표시 ───── */
 
@@ -247,7 +200,7 @@ export default function H3FlagpolePlane({ t }: AnimProps) {
 
       {/* 이름표 */}
       <MathLabel tex="A" x={aLabel[0]} y={aLabel[1] + 4} size={20} color={C.ink} halo />
-      <VecLine parts={[{ tex: "n", vec: true }]} x={pN[0] + 20} y={pN[1] + 6} color={C.algebra} />
+      <MathLabel tex="\vec{n}" x={pN[0] + 20} y={pN[1] + 6} size={22} color={C.algebra} halo />
       <Fade show={qName}>
         <MathLabel tex="Q" x={pQ[0]} y={pQ[1]} size={20} color={C.geometry} halo />
       </Fade>
@@ -255,11 +208,7 @@ export default function H3FlagpolePlane({ t }: AnimProps) {
       {/* n · AQ = 0 */}
       <g opacity={eq}>
         <rect x={330} y={22} width={138} height={52} rx={10} style={{ fill: alpha(C.surface, 0.92), stroke: C.line, strokeWidth: 1.5 }} />
-        <VecLine
-          parts={[{ tex: "n", vec: true, color: C.algebra }, { tex: "\\;\\cdot\\;" }, { tex: "AQ", vec: true, color: C.geometry }, { tex: "\\;= 0" }]}
-          x={399}
-          y={52}
-        />
+        <MathLabel tex="\textcolor{algebra}{\vec{n}} \cdot \textcolor{geometry}{\overrightarrow{AQ}} = 0" x={399} y={52} size={22} halo />
       </g>
     </g>
   );

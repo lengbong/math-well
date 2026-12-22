@@ -3,6 +3,7 @@
  * (foreignObject 없이 그려서 서버 렌더·정지 그림·모든 브라우저에서 같은 모습이 나온다.)
  *
  * 되는 것: 글자(변수는 기울임, 수·연산은 바로), ^ _ ' , \frac \dfrac, \sqrt, \sqrt[n], \overline, \left( \right),
+ * 벡터 \vec{a}(작은 화살표) \overrightarrow{AB}(글자 전체를 덮는 화살표),
  * 그리스 문자, \sin \cos \tan \log …, \times \div \cdot \pm \le \ge \ne \approx \to \infty \emptyset \angle \triangle \circ …,
  * 빈칸·도형 \square(□) \bigcirc(○), 비스듬한 화살표 \nearrow \searrow,
  * \text{…}(한글 가능), \textcolor{팔레트 이름}{…}, 띄우기 \, \: \; \! \quad.
@@ -33,7 +34,7 @@ export interface TexRule {
   w: number;
   color?: string;
 }
-/** 꺾은선(근호) */
+/** 꺾은선(근호·벡터 화살표) */
 export interface TexPoly {
   k: "poly";
   points: [number, number][];
@@ -47,7 +48,7 @@ export interface TexBox {
   h: number;
   d: number;
   items: TexItem[];
-  /** 마지막 글자의 기울임 보정(위첨자 자리) */
+  /** 위첨자를 오른쪽으로 미는 양: 마지막 글자의 기울임 보정, 또는 글자 밖으로 나온 벡터 화살표 끝까지 */
   ic?: number;
 }
 
@@ -70,6 +71,8 @@ type Node =
   | { k: "frac"; num: Node; den: Node }
   | { k: "sqrt"; body: Node; index?: Node }
   | { k: "over"; body: Node }
+  | { k: "vec"; body: Node }
+  | { k: "arrow"; body: Node }
   | { k: "scripts"; base: Node | null; sup?: Node; sub?: Node }
   | { k: "color"; color: string; body: Node }
   | { k: "space"; em: number }
@@ -380,6 +383,10 @@ class Parser {
       case "overline":
       case "bar":
         return { k: "over", body: this.arg() };
+      case "vec":
+        return { k: "vec", body: this.arg() };
+      case "overrightarrow":
+        return { k: "arrow", body: this.arg() };
       case "ne":
       case "neq":
         return { k: "neq" };
@@ -452,6 +459,28 @@ function clsOf(n: Node): Cls {
     default:
       return "ord";
   }
+}
+
+/** 하나만 든 묶음({a})과 색을 벗긴 마디 */
+function bare(n: Node): Node {
+  if (n.k === "color") return bare(n.body);
+  return n.k === "list" && n.items.length === 1 ? bare(n.items[0]) : n;
+}
+/** 글자 하나 위의 \vec인지 */
+const isVecChar = (n: Node) => n.k === "vec" && bare(n.body).k === "sym";
+
+/**
+ * 위에 얹는 화살표 — 비율(em)은 자막의 KaTeX와 같다. 선만 조금 굵다(휴대폰에서 흐려지지 않게).
+ * barb: 끝에서 위 날개까지 [뒤로, 위·아래로], [휜 가운데 점]. 아래 날개는 lower만큼 더 뒤로 간다.
+ */
+const ARROW_W = 0.05;
+const VEC_HEAD = { barb: [[0.075, 0.075], [0.052, 0.027]], lower: 0.04 } as const;
+const OVER_HEAD = { barb: [[0.225, 0.236], [0.14, 0.09]], lower: 0 } as const;
+function arrowItem(x1: number, x2: number, up: number, head: typeof VEC_HEAD | typeof OVER_HEAD, size: number, color?: string): TexPoly {
+  const at = (back: number, dy: number): [number, number] => [x2 - back * size, -up - dy * size];
+  const [[bx, by], [mx, my]] = head.barb;
+  // 위 날개 → 끝 → 몸통 → 끝 → 아래 날개를 한 붓으로(요소 하나)
+  return { k: "poly", w: ARROW_W * size, color, points: [at(bx, by), at(mx, my), [x2, -up], [x1, -up], [x2, -up], at(mx + head.lower / 2, -my), at(bx + head.lower, -by)] };
 }
 
 const empty = (): TexBox => ({ w: 0, h: 0, d: 0, items: [] });
@@ -621,6 +650,34 @@ function lay(n: Node, size: number, level: number, color?: string): TexBox {
       const y = body.h + 0.12 * size;
       return { w: body.w, h: y + sw, d: body.d, items: [{ k: "rule", x1: 0, x2: body.w, y: -y, w: sw, color }, ...body.items] };
     }
+    case "vec": {
+      const body = lay(n.body, size, level, color);
+      const ch = bare(n.body);
+      const skew = ch.k === "sym" && ch.font === "math" ? (MATH[ch.ch]?.[4] ?? 0) : 0;
+      const mid = body.w / 2 + skew * size;
+      const half = 0.21 * size;
+      const up = Math.max(0, body.h - 0.431 * size) + 0.615 * size; // 소문자 높이(0.431)보다 큰 만큼 올린다
+      const tip = mid + half;
+      return {
+        w: body.w,
+        h: up + (0.075 + ARROW_W / 2) * size,
+        d: body.d,
+        ic: Math.max(body.ic ?? 0, tip + 0.06 * size - body.w),
+        items: [arrowItem(mid - half, tip, up, VEC_HEAD, size, color), ...body.items],
+      };
+    }
+    case "arrow": {
+      const body = lay(n.body, size, level, color);
+      const w = Math.max(body.w, 0.888 * size);
+      const up = body.h + 0.261 * size;
+      const end = (ARROW_W / 2) * size;
+      return {
+        w,
+        h: up + 0.261 * size,
+        d: body.d,
+        items: [arrowItem(end, w - end, up, OVER_HEAD, size, color), ...shifted(body.items, (w - body.w) / 2, 0)],
+      };
+    }
     case "lr": {
       const body = lay(n.body, size, level, color);
       const axis = AXIS * size;
@@ -647,7 +704,8 @@ function lay(n: Node, size: number, level: number, color?: string): TexBox {
       const ss = size * (level === 0 ? SCRIPT : SCRIPT2 / SCRIPT);
       const sup = n.sup ? lay(n.sup, ss, level + 1, color) : null;
       const sub = n.sub ? lay(n.sub, ss, level + 1, color) : null;
-      const isChar = n.base?.k === "sym";
+      // \vec{a}의 첨자는 화살표가 없는 a에 붙인 자리 그대로(화살표 높이만큼 올라가지 않게)
+      const isChar = !!n.base && (n.base.k === "sym" || isVecChar(bare(n.base)));
       let u = 0;
       let v = 0;
       if (sup) u = Math.max(0.413 * size, isChar ? 0 : base.h - 0.386 * ss, sup.d + 0.108 * size);
