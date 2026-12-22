@@ -3,6 +3,7 @@
  * 한 가지 그림을 끝까지 쓴다: 각기둥 = 같은 다각형 종이를 똑바로 쌓아 올린 탑(E6SolidStackPrism).
  * 색: 밑면 초록, 옆면 파랑. 모서리 세 무리는 초록(아래 밑면 둘레)·보라(위 밑면 둘레)·주황(옆 모서리).
  * 돌려 보기·세어 보기·펼치기는 PrismPyramidViewer. 세 무리를 빼내 줄 세워 세는 움직이는 그림은 E6PrismCountRows(count-parts).
+ * 문제 그림: E6FigSolid(보기의 모서리 ①·② / 모서리 길이의 합), E6FigPrismNet(전개도의 가로).
  */
 import type { Lesson } from "@/content/types";
 import type { PrismPyramidState } from "@/widgets/PrismPyramidViewer";
@@ -18,27 +19,27 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "미술 시간, 살짝 기울어진 책상",
-        actors: [{ who: "doyun", mood: "surprised" }],
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }],
         prop: { item: "pencil", count: 2, label: "둥근 연필 · 모난 연필" },
-        lines: [{ who: "doyun", text: "둥근 연필은 굴러떨어졌는데, 모난 연필은 조금 구르다 멈췄어!" }],
+        lines: [{ who: "junho", text: "둥근 연필은 굴러떨어졌는데, 모난 연필은 조금 구르다 멈췄어!" }],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "point" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }],
         prop: { item: "paper", label: "자른 면: 육각형" },
         lines: [{ who: "minseo", text: "모난 연필은 어디를 잘라도 똑같은 육각형이 나와." }],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "그럼 모난 연필은 육각형이네! 모가 나서 멈춘 거야." },
-          { who: "harin", text: "연필이 종이처럼 납작하지는 않잖아?" },
+          { who: "doyun", text: "그럼 모난 연필은 육각형이네! 모가 나서 멈춘 거야." },
+          { who: "harin", kind: "think", text: "육각형은 종이처럼 납작한데, 연필은…?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "pago", mood: "thinking", pose: "point" }],
+        actors: [{ who: "pago", mood: "happy" }],
         prop: { item: "paper", count: 3, label: "육각형 종이" },
         lines: [{ who: "pago", text: "육각형 종이를 똑바로 차곡차곡 쌓아 올리면 어떤 모양이 될까요?" }],
       },
@@ -145,6 +146,11 @@ const lesson: Lesson = {
           question: {
             kind: "choice",
             prompt: "각기둥에서 높이와 길이가 같은 모서리는 어느 것일까요?",
+            figure: {
+              anim: "E6FigSolid",
+              params: { kind: "prism", n: 6, side: 4, height: 6.5, show: "edges" },
+              alt: "육각기둥이에요. 앞쪽 아래 밑면의 모서리 하나에 1번, 아래 밑면과 위 밑면을 잇는 앞쪽 모서리 하나에 2번이 붙어 있어요. 보기 1번과 2번이 말하는 모서리예요.",
+            },
             choices: ["밑면의 모서리", "두 밑면을 잇는 옆면의 모서리", "모든 모서리", "높이와 같은 모서리는 없어요"],
             answer: 1,
             hints: ["높이는 두 밑면 사이의 거리예요.", "옆면은 직사각형이고, 그 세로 변이 두 밑면을 이어요."],
@@ -179,7 +185,13 @@ const lesson: Lesson = {
           caption: "밑면 모양을 삼각형 → 사각형 → 오각형으로 바꿔 보세요. 세 색의 모서리는 늘 몇 개씩인가요?",
         },
         {
+          type: "anim",
+          anim: "E6PrismCountRows",
+          caption: "오각기둥의 모서리를 세 무리로 나눠 줄 세워요. 줄마다 몇 개씩인지 보세요.",
+        },
+        {
           type: "check",
+          key: "count-parts.3",
           question: {
             kind: "numeric",
             prompt: "육각기둥의 모서리는 모두 몇 개일까요?",
@@ -188,11 +200,6 @@ const lesson: Lesson = {
             hints: ["위젯에서 밑면 모양을 육각형으로 바꾸고 초록·보라·주황 모서리를 따로 세어 보세요.", "세 색 모두 밑면의 변의 수만큼, 곧 6개씩 있어요."],
             explain: "아래 밑면 둘레(초록) 6개, 위 밑면 둘레(보라) 6개, 두 밑면을 잇는 옆 모서리(주황) 6개. 모두 $6 \\times 3 = 18$(개)예요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "E6PrismCountRows",
-          caption: "오각기둥의 모서리를 세 무리로 나눠 줄 세워요. 줄마다 몇 개씩인지 보세요.",
         },
         {
           type: "callout",
@@ -227,6 +234,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "밑면이 한 변 3 cm인 정오각형이고 높이가 7 cm인 오각기둥이 있어요. 전개도에서 옆면이 이어져 만든 큰 직사각형의 가로는 몇 cm일까요?",
+            figure: {
+              anim: "E6FigPrismNet",
+              params: { n: 5, side: 3, height: 7 },
+              alt: "오각기둥의 전개도예요. 옆면들이 한 줄로 이어져 큰 직사각형이 되고, 그 위와 아래에 정오각형 밑면이 하나씩 붙어 있어요. 정오각형의 한 변에 3 cm, 큰 직사각형의 세로에 7 cm라고 적혀 있고, 큰 직사각형의 가로에는 물음표가 있어요.",
+            },
             answer: 15,
             unit: "cm",
             hints: ["큰 직사각형의 가로는 옆면 5개의 가로를 이은 길이예요.", "옆면의 가로는 밑면의 한 변과 같아요."],
@@ -444,6 +456,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "밑면이 한 변 3 cm인 정오각형이고 높이가 7 cm인 오각기둥이 있어요. 모든 모서리의 길이를 더하면 몇 cm일까요?",
+        figure: {
+          anim: "E6FigSolid",
+          params: { kind: "prism", n: 5, side: 3, height: 7, show: "lengths" },
+          alt: "똑바로 서 있는 오각기둥이에요. 아래 밑면의 앞쪽 변에 3 cm, 높이에 7 cm라고 적혀 있어요. 뒤에 가려진 모서리는 점선이에요.",
+        },
         answer: 65,
         unit: "cm",
         hints: [
@@ -459,16 +476,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "junho", text: "연필은 육각형이 아니라, 육각형을 쌓은 기둥이었어!" },
-        { who: "minseo", text: "옆은 평평한 직사각형 6개야. 그래서 누우면 멈춰." },
+        { who: "doyun", text: "육각형은 자른 면이고, 연필은 그 육각형을 쌓은 기둥이었어!" },
+        { who: "junho", text: "옆이 평평한 직사각형 6개라서 구르다 멈췄구나." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "똑같은 육각형 밑면이 위아래로 2개, 옆면은 직사각형. 육각기둥이에요." }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "위아래 밑면이 똑같은 육각형이니까, 육각기둥!" },
+        { who: "pago", text: "이름은 밑면의 모양이 정해요." },
+      ],
     },
   ],
 
