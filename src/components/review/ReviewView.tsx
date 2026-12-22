@@ -2,7 +2,8 @@
 /**
  * 오늘의 복습(/review). 복습할 때가 된 개념에서 문제를 골라 짧은 세트로 푼다.
  * 세트는 "시작하기"를 누를 때 한 번 정해지고(풀면서 기록이 바뀌어도 그대로), 개념의 문제를 다 풀면
- * 그 개념의 다음 복습일이 정해진다. 틀려도 벌점은 없고, 놓친 문제는 오답 노트로 간다.
+ * 그 개념의 다음 복습일이 정해진다. 틀려도 벌점은 없다. 오답 노트에 담는다는 말은 저장된 기록을 보고 한다
+ * (한 번 틀리고 바로 맞힌 문제는 담지 않는다 — lib/review/note.ts).
  */
 import Link from "@/components/common/Link";
 import { useSearchParams } from "next/navigation";
@@ -18,7 +19,8 @@ import { REVIEW_INTERVALS, XP, useProgress, type AttemptEvent } from "@/lib/prog
 import { recommend } from "@/lib/recommend";
 import { dayLabel, relativeDay, todayKey } from "@/lib/review/dates";
 import { buildSet, conceptsInFirstSet, perConcept, type ReviewItem } from "@/lib/review/pick";
-import { scheduleOf } from "@/lib/review/schedule";
+import { isClean } from "@/lib/review/note";
+import { inNotes, scheduleOf } from "@/lib/review/schedule";
 import { sfx } from "@/lib/sound";
 import { ConceptTag } from "./ConceptTag";
 import { useLessons, useReviewStatus } from "./hooks";
@@ -27,6 +29,7 @@ const READY = new Set(READY_IDS);
 
 interface Result {
   solved: boolean;
+  /** 틀리지 않고 힌트 1개 이하로 맞힘(기억하고 있다). 아니면 복습 간격을 처음으로 */
   clean: boolean;
 }
 
@@ -71,7 +74,7 @@ export function ReviewView() {
       </h2>
       <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
         익힌 것도 시간이 지나면 흐려져요. 잊을 때쯤 한 번씩 꺼내 보면 오래 남아요. 개념마다 {perConcept(status.due.length)}문제씩, 짧게 풀어 봐요.
-        틀려도 괜찮아요. 놓친 문제는 오답 노트에 모아 둘게요.
+        틀려도 괜찮아요. 더 봐 두면 좋은 문제만 오답 노트에 모아 둘게요.
       </p>
       <ul className="mt-5 flex flex-wrap gap-2">
         {setIds.map((id) => (
@@ -111,6 +114,7 @@ function RunSet({ items, onAgain, onClose }: { items: ReviewItem[]; onAgain: () 
   const topRef = useRef<HTMLDivElement>(null);
   const item = items[idx];
   const done = idx >= items.length;
+  const kept = useProgress((s) => !!item && inNotes(s.concepts, item));
 
   const record = (it: ReviewItem, r: Result) => {
     const next = { ...results, [itemId(it)]: r };
@@ -127,7 +131,7 @@ function RunSet({ items, onAgain, onClose }: { items: ReviewItem[]; onAgain: () 
 
   const onAttempt = (it: ReviewItem) => (ev: AttemptEvent) => {
     useProgress.getState().recordAttempt(it.conceptId, it.key, ev, { xp: XP.review });
-    if (ev.t === "solved") record(it, { solved: true, clean: ev.wrong === 0 && ev.hints < 2 });
+    if (ev.t === "solved") record(it, { solved: true, clean: isClean(ev) });
     // 힌트를 다 쓰고 "풀이 같이 보기"를 열었다 — 놓친 것으로 보고 "다음 문제"를 연다
     if (ev.t === "reveal") record(it, { solved: false, clean: false });
   };
@@ -193,7 +197,9 @@ function RunSet({ items, onAgain, onClose }: { items: ReviewItem[]; onAgain: () 
                 ? "풀이를 읽고 넘어가요 · 오답 노트에 담아 둘게요"
                 : r.clean
                   ? `좋아요, 잘 기억하고 있어요! +${XP.review} XP`
-                  : `맞혔어요! +${XP.review} XP · 오답 노트에 담아 둘게요`}
+                  : kept
+                    ? `맞혔어요! +${XP.review} XP · 오답 노트에 담아 둘게요`
+                    : `바로 고쳐서 맞혔어요! +${XP.review} XP`}
             </p>
           ) : (
             <button
@@ -238,7 +244,8 @@ function Summary({
   const concepts = useProgress((s) => s.concepts);
   const { due } = useReviewStatus();
   const solved = items.filter((it) => results[itemId(it)]?.solved).length;
-  const toNote = items.filter((it) => !results[itemId(it)]?.clean).length;
+  const missed = items.filter((it) => !results[itemId(it)]?.clean);
+  const kept = missed.filter((it) => inNotes(concepts, it)).length;
   const conceptIds = [...new Set(items.filter((x) => !x.extra).map((x) => x.conceptId))];
   const today = todayKey();
   return (
@@ -248,9 +255,11 @@ function Summary({
         {items.length}문제 중 {solved}문제를 맞혔어요
       </h2>
       <p className="mt-1 text-sm text-ink-soft">
-        {toNote === 0
+        {missed.length === 0
           ? "모두 깨끗하게 기억하고 있었어요. 다음 복습은 조금 더 멀리 잡아 둘게요."
-          : `헷갈렸던 ${toNote}문제는 오답 노트에 담아 두었어요. 다시 풀어 두 번 연달아 맞히면 빠져요.`}
+          : kept === 0
+            ? "헷갈린 문제도 바로 고쳐서 맞혔어요. 잊지 않게 그 개념은 조금 일찍 다시 만나요."
+            : `헷갈렸던 ${kept}문제는 오답 노트에 담아 두었어요. 다시 풀어 두 번 연달아 맞히면 빠져요.`}
       </p>
 
       <ul className="mt-5 grid gap-2">
@@ -299,7 +308,7 @@ function Summary({
             <ArrowRightIcon />
           </Link>
         )}
-        {toNote > 0 && (
+        {kept > 0 && (
           <Link
             href="/review/notes"
             className="flex h-12 items-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-ink hover:bg-sunken"

@@ -121,6 +121,26 @@ describe("문제 기록(qs)과 복습 일정", () => {
     expect(mergeProgress(withQs({ "c:1": { ok: "2026-03-15", hints: 1 } }), withQs({ "c:1": newer })).concepts.a.qs).toEqual({ "c:1": newer });
   });
 
+  it("막 틀린 문제(fresh)는 빠진 쪽에 그대로 채워지고, 바로 고쳐 노트에서 뺀 것이 나중이면 되살아나지 않는다", () => {
+    const missed = { miss: 1, note: 1, fresh: 1 } as const;
+    const fixed = { miss: 1, ok: "2026-03-15" } as const;
+    expect(mergeProgress(withQs({ "c:1": missed }), withQs({})).concepts.a.qs).toEqual({ "c:1": missed });
+    expect(mergeProgress(withQs({ "c:1": fixed }), withQs({ "c:1": missed })).concepts.a.qs).toEqual({ "c:1": fixed });
+    const theirs = withQs({ "c:1": fixed });
+    expect(mergeProgress(withQs({ "c:1": missed }), theirs)).toBe(theirs);
+  });
+
+  it("두 탭이 거의 동시에 틀렸을 때 한쪽이라도 전부터 노트에 있던 문제로 보았으면 그렇게 남는다", () => {
+    const fresh = { miss: 1, note: 1, fresh: 1 } as const;
+    const old = { miss: 1, note: 1 } as const;
+    for (const both of [mergeProgress(withQs({ "c:1": old }), withQs({ "c:1": fresh })), mergeProgress(withQs({ "c:1": fresh }), withQs({ "c:1": old }))]) {
+      expect(both.concepts.a.qs).toEqual({ "c:1": old });
+    }
+    // 그 사이 정복했다가 다시 막 틀린 것이면 저장된 쪽이 나중이다
+    const again = withQs({ "c:1": { ...fresh, cleared: "2026-03-15", ok: "2026-03-15" } });
+    expect(mergeProgress(withQs({ "c:1": { ...old, ok: "2026-03-15" } }), again)).toBe(again);
+  });
+
   it("복습 일정은 나중에 복습한 쪽", () => {
     const first = { stage: 0, due: "2026-03-11" };
     const later = { stage: 1, due: "2026-03-14", last: "2026-03-11", log: ["2026-03-11"] };

@@ -99,6 +99,25 @@ describe("같은 아이의 탭 두 개: 기록", () => {
     expect(rec(a).concepts.a.qs!["c:1"].note).toBeUndefined();
   });
 
+  it("푸는 사이 다른 탭이 저장해도 한 번 틀리고 바로 맞힌 문제는 노트에서 빠진다", async () => {
+    const { a, b, key } = await twoTabs();
+    rec(a).recordAttempt("a", "c:1", { t: "miss" });
+    rec(b).completeStep("a", "s1");
+    browser.fire("storage", { key });
+    rec(a).recordAttempt("a", "c:1", { t: "solved", wrong: 1, hints: 0 });
+    expect(slot(key).state.concepts.a.qs["c:1"]).toEqual({ miss: 1, ok: expect.any(String) });
+    browser.fire("storage", { key });
+    expect(rec(b).concepts.a.qs!["c:1"].note).toBeUndefined();
+  });
+
+  it("같은 문제를 두 탭에서 한 번씩 틀리면 두 번 틀린 것이라 노트에 남는다", async () => {
+    const { a, b } = await twoTabs();
+    rec(a).recordAttempt("a", "c:1", { t: "miss" });
+    rec(b).recordAttempt("a", "c:1", { t: "miss" });
+    rec(a).recordAttempt("a", "c:1", { t: "solved", wrong: 1, hints: 0 });
+    expect(rec(a).concepts.a.qs!["c:1"]).toMatchObject({ miss: 1, note: 1 });
+  });
+
   it("같은 복습을 두 탭에서 마쳐도 간격은 한 칸만 는다", async () => {
     const { a, b } = await twoTabs();
     rec(a).markMastered("a");
@@ -275,6 +294,30 @@ describe("저장하지 못할 때", () => {
     expect(useStorageProblem.getState().problem).toBeNull();
   });
 
+  it("저장하지 못한 채 한 번 틀리고 바로 맞힌 문제도, 다른 탭의 기록 위에 다시 하면 노트에 없다", async () => {
+    const { a, b, key } = await twoTabs();
+    rec(a).completeStep("a", "s1");
+    const free = fill();
+    rec(b).recordAttempt("a", "c:1", { t: "miss" });
+    rec(b).recordAttempt("a", "c:1", { t: "solved", wrong: 1, hints: 0 });
+    free();
+    rec(a).completeStep("a", "s2");
+    browser.fire("storage", { key });
+    expect(slot(key).state.concepts.a.qs["c:1"]).toEqual({ miss: 1, ok: expect.any(String) });
+  });
+
+  it("그 사이 다른 탭에서 노트에 들어간 문제면, 다시 해도 노트에 남는다", async () => {
+    const { a, b, key } = await twoTabs();
+    rec(a).completeStep("a", "s1");
+    const free = fill();
+    rec(b).recordAttempt("a", "c:1", { t: "miss" });
+    rec(b).recordAttempt("a", "c:1", { t: "solved", wrong: 1, hints: 0 });
+    free();
+    rec(a).recordAttempt("a", "c:1", { t: "skip" });
+    browser.fire("storage", { key });
+    expect(slot(key).state.concepts.a.qs["c:1"]).toMatchObject({ miss: 1, note: 1 });
+  });
+
   it("막힌 브라우저는 열자마자 안다", async () => {
     for (const k of ["getItem", "setItem", "removeItem"] as const) {
       browser.local[k] = () => {
@@ -323,6 +366,16 @@ describe("손님(이름을 정하지 않고 공유받은 레슨 보기)", () => 
     expect(browser.local.getItem("mathwell:progress")).toBeNull();
     expect(browser.local.getItem(page.tutorKey(p.id, "a"))).toBe("대화");
     expect(browser.local.getItem(page.tutorKey(page.GUEST_ID, "a"))).toBeNull();
+  });
+
+  it("한 번 틀린 뒤 이름을 정하고 바로 맞혀도 그 문제는 오답 노트에 없다", async () => {
+    const page = await guest();
+    rec(page).completeStep("a", "s1");
+    rec(page).recordAttempt("a", "c:1", { t: "miss" });
+    const p = await who(page).add(child);
+    await who(page).choose(p.id);
+    rec(page).recordAttempt("a", "c:1", { t: "solved", wrong: 1, hints: 0 });
+    expect(slot(page.progressKey(p.id)).state.concepts.a.qs["c:1"]).toEqual({ miss: 1, ok: expect.any(String) });
   });
 
   it("레슨 밖으로 나가면 등록부터지만 한 것은 그대로 이어진다", async () => {
