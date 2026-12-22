@@ -2,6 +2,12 @@
   "name": "math-well",
   "version": "0.1.0",
   "private": true,
+  "imports": {
+    "#katex-engine": {
+      "browser": "./src/lib/katex/engine.browser.ts",
+      "default": "./src/lib/katex/engine.ts"
+    }
+  },
   "scripts": {
     "gen": "node scripts/gen-registry.mjs",
     "predev": "npm run gen",

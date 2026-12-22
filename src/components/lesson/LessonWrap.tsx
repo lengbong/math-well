@@ -3,7 +3,7 @@
  * 마무리: 단계를 모두 마치면 도입 만화의 질문이 풀리는 마무리 컷 + 한 장 정리 카드 + 파고의 한마디.
  * 이번 방문에서 방금 익혔으면(justMastered) 카드가 화면에 들어올 때 "도감에 모였어요" 도장이 찍힌다.
  */
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import type { Concept, Lesson } from "@/content/types";
 import { ComicStrip, Pago } from "@/story";
 import { SummaryCard } from "@/components/cards/SummaryCard";

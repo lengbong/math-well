@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Md } from "@/components/common/Md";
 import { getConcept } from "@/content/graph";

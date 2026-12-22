@@ -1,10 +1,11 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useMemo } from "react";
 import { CONCEPTS } from "@/content/concepts";
 import { GRADES, STRANDS, gradeOf, strandOf } from "@/content/curriculum";
 import { READY_IDS } from "@/content/lessons/registry.gen";
 import type { GradeId } from "@/content/types";
+import { Bone } from "@/components/common/Bones";
 import { Md } from "@/components/common/Md";
 import { HomeReviewCard } from "@/components/review/HomeReviewCard";
 import { pagoPick, type PagoPick } from "@/components/map/pagoPick";
@@ -33,12 +34,32 @@ export function HomeView() {
   const profile = useActiveProfile();
   const grade = profile ? contentGrade(currentGrade(profile)) : undefined;
 
-  if (!ready) return <div className="min-h-[70vh]" aria-busy="true" />;
+  if (!ready) return <Opening />;
   const returning = Object.keys(concepts).length > 0 || xp > 0;
   return returning ? (
     <Returning concepts={concepts} days={days} name={profile?.name} grade={grade} />
   ) : (
     <Welcome grade={grade} />
+  );
+}
+
+/** 기록을 읽기 전. 처음 온 학생인지 다시 온 학생인지 아직 몰라서, 어느 쪽이든 맞는 틀(파고·말풍선·우물 자리)만 그린다 */
+function Opening() {
+  return (
+    <div className="min-h-[70vh]" role="status" aria-busy="true">
+      <PagoHero model={null} caption={"\u00a0"}>
+        <p className="text-sm text-ink-soft">우물 뚜껑을 여는 중이에요…</p>
+        <div className="mt-3 space-y-3" aria-hidden>
+          <Bone className="h-8 w-11/12" />
+          <Bone className="h-8 w-3/5" />
+          <Bone className="h-5 w-4/5" />
+        </div>
+        <div className="mt-14 flex gap-2" aria-hidden>
+          <Bone className="h-12 w-36 rounded-full" />
+          <Bone className="h-12 w-28 rounded-full" />
+        </div>
+      </PagoHero>
+    </div>
   );
 }
 

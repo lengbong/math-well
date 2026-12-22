@@ -3,7 +3,7 @@
  * 공부한 기록이 저장되지 않는 브라우저(비공개 창, 저장할 자리가 가득 참)에서 그 사실을 알린다.
  * 말없이 넘어가면 학생은 창을 닫은 뒤에야 다 사라진 것을 안다. 공부는 막지 않는다.
  */
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useState } from "react";
 import { tabStore, useStorageProblem, type StorageProblem } from "@/lib/progress/storage";
 

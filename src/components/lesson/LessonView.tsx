@@ -2,14 +2,17 @@
 /**
  * 레슨 화면의 몸통. 개념(concept)은 서버에서 받은 id로 그래프에서 찾고,
  * 레슨은 함수(퍼즐 goal)를 품고 있어서 브라우저에서 lessonLoaders로 불러온다.
+ * 머리말과 도입(hook)은 함수가 없어 빌드 때 HTML에 그려 둔다 — 느린 망에서도 이야기부터 읽을 수 있다.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Challenge, Lesson, WhyNode } from "@/content/types";
 import { CONCEPTS } from "@/content/concepts";
 import { getConcept, nextOf } from "@/content/graph";
 import { READY_IDS, lessonLoaders } from "@/content/lessons/registry.gen";
+import { Bone } from "@/components/common/Bones";
 import { Md } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
+import { engine } from "#katex-engine";
 import { bringIntoView, teacherSpot } from "@/components/teacher/scroll";
 import { TeacherAside, TeacherDock } from "@/components/teacher/TeacherPanel";
 import { useTeacherClass } from "@/components/teacher/useTeacherClass";
@@ -29,7 +32,6 @@ import { LessonStyles } from "./LessonStyles";
 import { Mastery } from "./Mastery";
 import { StepFlow } from "./StepFlow";
 import { TutorAside, TutorOpenButton, TutorSheet, useIsDesktop } from "./TutorDock";
-import { useTrail } from "./useTrail";
 import { WhyTree } from "./WhyTree";
 import { LessonWrap } from "./LessonWrap";
 import { ComicStrip } from "@/story";
@@ -44,24 +46,39 @@ export function meetsMastery(lesson: Lesson, stepsDone: string[], challengesDone
   return allSteps && solved >= Math.ceil(lesson.challenges.length / 2);
 }
 
-export function LessonView({ id, from }: { id: string; from: string | null }) {
-  const concept = getConcept(id)!;
-  const trail = useTrail(id, from);
-  const ready = useProgressReady();
+/** 레슨 글과 수식 그리는 도구를 나란히 받는다. 못 받으면 failed — retry로 다시 받고, 인터넷이 다시 이어지면 저절로 다시 받는다 */
+function useLesson(id: string) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
-  const [loadError, setLoadError] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [turn, setTurn] = useState(0);
+  const retry = useCallback(() => {
+    setFailed(false);
+    setTurn((n) => n + 1);
+  }, []);
 
   useEffect(() => {
     let alive = true;
-    const load = lessonLoaders[id];
-    if (!load) return;
-    load()
-      .then((m) => alive && setLesson(m.default))
-      .catch(() => alive && setLoadError(true));
+    Promise.all([lessonLoaders[id](), engine.load()])
+      .then(([m]) => alive && setLesson(m.default))
+      .catch(() => alive && setFailed(true));
     return () => {
       alive = false;
     };
-  }, [id]);
+  }, [id, turn]);
+
+  useEffect(() => {
+    if (!failed) return;
+    window.addEventListener("online", retry);
+    return () => window.removeEventListener("online", retry);
+  }, [failed, retry]);
+
+  return { lesson, failed, retry };
+}
+
+export function LessonView({ id, hook }: { id: string; hook: Lesson["hook"] }) {
+  const concept = getConcept(id)!;
+  const ready = useProgressReady();
+  const { lesson, failed, retry } = useLesson(id);
 
   // 선생님과 함께(대본이 있는 개념만) — 아래 단계·도전 과제 처리가 선생님에게도 알린다
   const teacher = useTeacherClass(id, lesson, concept.title);
@@ -204,67 +221,74 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
       <LessonStyles />
       <main className="mx-auto flex w-full max-w-6xl flex-1 gap-6 px-4 pt-6 pb-28 sm:px-6 lg:pb-12">
         <div className="mx-auto w-full max-w-3xl min-w-0 flex-1">
-          <Trail trail={trail} current={concept} />
+          <Trail current={concept} />
           <LessonHeader concept={concept} finished={!!lesson && ready && current >= lesson.steps.length} />
 
-          {loadError && <p className="rounded-card bg-bad-soft p-4 text-sm text-ink">레슨을 불러오지 못했어요. 새로고침해 볼까요?</p>}
-          {!loadError && (!lesson || !ready) && <Skeleton />}
+          {(teacher.available || teacher.pending) && !teaching && (
+            <TeacherStart
+              again={!!lesson && current >= lesson.steps.length}
+              resume={!!lesson && current > 0 && current < lesson.steps.length}
+              onStart={startTeacher}
+              waiting={!teacher.available || !ready}
+            />
+          )}
+
+          <section aria-labelledby="hook-title" className="mb-8">
+            {/* 기록을 읽기 전(HTML만 온 때)에는 펼친 것과 접은 것을 둘 다 그려 두고, 이 레슨을 하던 학생이면 접은 것만 보인다(BeforePaint) */}
+            {(!ready || showHook) && (
+              <div
+                // 선생님은 도입의 그림을 가리킨다(그림이 없으면 도입 전체)
+                data-teacher-at={hook.widget ? undefined : "hook"}
+                className={`rounded-card border border-gold bg-gold-soft p-4 sm:p-6 ${teacherAt === "hook" && !hook.widget ? "mw-teacher-point" : ""} ${ready ? "" : "mw-hook-open"}`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-gold-deep">도입</p>
+                    <h2 id="hook-title" className="mt-1 text-xl font-bold text-ink">
+                      {hook.title}
+                    </h2>
+                  </div>
+                  {stepsDone.length > 0 && teacherAt !== "hook" && (
+                    <button type="button" onClick={() => (sfx.fold(false), setHookOpen(false))} className="min-h-11 rounded-full px-3 text-sm text-ink-soft hover:bg-surface">
+                      접기
+                    </button>
+                  )}
+                </div>
+                {hook.comic?.length ? (
+                  <div className="mt-3">
+                    <ComicStrip panels={hook.comic} grade={concept.grade} label="도입 만화" />
+                  </div>
+                ) : null}
+                <Md className="mt-3 text-[1.02rem] text-ink" linkFrom={id}>{hook.md}</Md>
+                {hook.widget && (
+                  <div data-teacher-at="hook" className={`mt-4 rounded-card ${teacherAt === "hook" ? "mw-teacher-point" : ""}`}>
+                    <TeacherTouch at="hook">
+                      {/* 기록을 읽기 전에는 자리만 둔다 — 접어 둘 도입의 위젯까지 받지 않게 */}
+                      {ready ? <WidgetHost widget={hook.widget.widget} params={hook.widget.params} /> : <Bone className="h-56" />}
+                    </TeacherTouch>
+                  </div>
+                )}
+              </div>
+            )}
+            {(!ready || !showHook) && (
+              <button
+                type="button"
+                onClick={() => (sfx.fold(true), setHookOpen(true))}
+                className={`flex min-h-11 w-full items-center gap-2 rounded-card border border-line bg-surface px-4 py-2 text-left text-sm text-ink-soft hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand ${ready ? "" : "mw-hook-closed"}`}
+              >
+                <span className="font-semibold text-gold-deep">도입</span>
+                <span id={ready ? "hook-title" : undefined} className="flex-1">
+                  {hook.title}
+                </span>
+                <span className="text-xs text-ink-faint">다시 보기</span>
+              </button>
+            )}
+          </section>
+
+          {failed ? <LoadFailed onRetry={retry} /> : (!lesson || !ready) && <Skeleton />}
 
           {lesson && ready && (
             <>
-              {teacher.available && !teaching && (
-                <TeacherStart again={current >= lesson.steps.length} resume={current > 0 && current < lesson.steps.length} onStart={startTeacher} />
-              )}
-
-              <section aria-labelledby="hook-title" className="mb-8">
-                {showHook ? (
-                  <div
-                    // 선생님은 도입의 그림을 가리킨다(그림이 없으면 도입 전체)
-                    data-teacher-at={lesson.hook.widget ? undefined : "hook"}
-                    className={`rounded-card border border-gold bg-gold-soft p-4 sm:p-6 ${teacherAt === "hook" && !lesson.hook.widget ? "mw-teacher-point" : ""}`}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <p className="text-xs font-semibold text-gold-deep">도입</p>
-                        <h2 id="hook-title" className="mt-1 text-xl font-bold text-ink">
-                          {lesson.hook.title}
-                        </h2>
-                      </div>
-                      {stepsDone.length > 0 && teacherAt !== "hook" && (
-                        <button type="button" onClick={() => (sfx.fold(false), setHookOpen(false))} className="min-h-11 rounded-full px-3 text-sm text-ink-soft hover:bg-surface">
-                          접기
-                        </button>
-                      )}
-                    </div>
-                    {lesson.hook.comic?.length ? (
-                      <div className="mt-3">
-                        <ComicStrip panels={lesson.hook.comic} grade={concept.grade} label="도입 만화" />
-                      </div>
-                    ) : null}
-                    <Md className="mt-3 text-[1.02rem] text-ink" linkFrom={id}>{lesson.hook.md}</Md>
-                    {lesson.hook.widget && (
-                      <div data-teacher-at="hook" className={`mt-4 rounded-card ${teacherAt === "hook" ? "mw-teacher-point" : ""}`}>
-                        <TeacherTouch at="hook">
-                          <WidgetHost widget={lesson.hook.widget.widget} params={lesson.hook.widget.params} />
-                        </TeacherTouch>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => (sfx.fold(true), setHookOpen(true))}
-                    className="flex min-h-11 w-full items-center gap-2 rounded-card border border-line bg-surface px-4 py-2 text-left text-sm text-ink-soft hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand"
-                  >
-                    <span className="font-semibold text-gold-deep">도입</span>
-                    <span id="hook-title" className="flex-1">
-                      {lesson.hook.title}
-                    </span>
-                    <span className="text-xs text-ink-faint">다시 보기</span>
-                  </button>
-                )}
-              </section>
-
               <section aria-labelledby="steps-title" className="mb-10">
                 <h2 id="steps-title" className="mb-3 text-lg font-bold text-ink">
                   탐구하기
@@ -318,7 +342,7 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
 }
 
 /** 선생님과 함께 시작하기 — 대본이 있는 개념에만. 누르기 전에는 3D·소리를 하나도 받지 않는다 */
-function TeacherStart({ again, resume, onStart }: { again: boolean; resume: boolean; onStart: () => void }) {
+function TeacherStart({ again, resume, waiting, onStart }: { again: boolean; resume: boolean; waiting: boolean; onStart: () => void }) {
   return (
     <div className="mb-6 flex items-center gap-3 rounded-card border border-brand-soft bg-surface p-3 shadow-card sm:p-4">
       <svg viewBox="0 0 40 40" className="size-9 shrink-0 text-brand sm:size-10" aria-hidden>
@@ -338,9 +362,29 @@ function TeacherStart({ again, resume, onStart }: { again: boolean; resume: bool
       <button
         type="button"
         onClick={onStart}
-        className="min-h-11 shrink-0 rounded-full bg-brand px-4 font-semibold text-surface transition hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:px-5"
+        // 대본을 받는 동안에도 자리를 지킨다(늦게 끼어들면 아래 도입이 밀린다)
+        disabled={waiting}
+        className="min-h-11 shrink-0 rounded-full bg-brand px-4 font-semibold text-surface transition hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-50 sm:px-5"
       >
         {again ? "처음부터 다시 듣기" : resume ? "이어서 수업 듣기" : "선생님과 시작하기"}
+      </button>
+    </div>
+  );
+}
+
+/** 레슨 글을 못 받았을 때. 위의 머리말과 도입은 그대로 읽을 수 있다 */
+function LoadFailed({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div role="alert" className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-card bg-bad-soft p-4 text-ink">
+      <p className="min-w-0 flex-1 basis-56 text-sm leading-relaxed">
+        <span className="font-semibold">레슨을 불러오지 못했어요.</span> 인터넷이 끊겼거나 느릴 수 있어요. 다시 이어지면 저절로 열려요.
+      </p>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="min-h-11 rounded-full bg-brand px-5 font-semibold text-surface transition hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        다시 시도
       </button>
     </div>
   );

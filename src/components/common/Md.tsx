@@ -1,20 +1,43 @@
-import katex from "katex";
-import { Fragment, type ReactNode } from "react";
+"use client";
+import { engine } from "#katex-engine";
+import { Fragment, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { ConceptLink } from "@/components/lesson/ConceptLink";
 import { READY_IDS } from "@/content/lessons/registry.gen";
 import { linkify } from "@/lib/conceptLinks";
 import { tuckPunct } from "@/lib/mathPunct";
-import { textWidth } from "@/lib/textWidth";
+import { mathWidth, textWidth } from "@/lib/textWidth";
 
-const tex = (src: string, display: boolean) =>
-  katex.renderToString(src, { displayMode: display, throwOnError: false, strict: false });
+/**
+ * KaTeX가 아직 없을 때의 빈 자리. 원문(\frac{…})은 보여 주지 않고, 그려질 식과 비슷한 크기로 비워 둔다.
+ * 글자 크기 1.21배·줄 높이 1.2는 .katex와 같은 값이다 — 식이 들어올 때 줄 높이가 달라지지 않게.
+ */
+const SCALE = 1.21;
+function gap(src: string, block: boolean) {
+  const tall = /\\\\|\\begin|\\[dt]?frac|\\sum|\\int|\\binom/.test(src);
+  const box = `display:inline-block;max-width:100%;width:${(mathWidth(src) / SCALE).toFixed(1)}em;height:${tall ? (block ? 2.4 : 1.4) : 1}em;vertical-align:${tall ? -0.5 : -0.25}em`;
+  return `<span style="font-size:${SCALE}em;line-height:1.2"><span style="${box}"></span></span>`;
+}
 
-/** 블록 수식 */
+/**
+ * 수식. 서버·테스트·사진첩에서는 바로 그리고, 브라우저에서는 KaTeX를 받은 뒤에 그린다(받는 일은 #katex-engine).
+ * 서버가 그려 보낸 식은 KaTeX가 올 때까지 그대로 남는다: React는 수화할 때 innerHTML을 고치지 않고,
+ * 다음에 그릴 때도 앞서 넘긴 값(빈 자리)과 같으면 손대지 않는다.
+ */
 export function Tex({ children, block = false }: { children: string; block?: boolean }) {
+  const katex = useSyncExternalStore(engine.subscribe, engine.now, engine.now);
+  useEffect(() => {
+    if (!katex) engine.want();
+  }, [katex]);
+  const html = useMemo(
+    () => ({
+      __html: katex ? katex.renderToString(children, { displayMode: block, throwOnError: false, strict: false }) : gap(children, block),
+    }),
+    [katex, children, block],
+  );
   return block ? (
-    <div className="my-3 overflow-x-auto text-center" dangerouslySetInnerHTML={{ __html: tex(children, true) }} />
+    <div className="my-3 overflow-x-auto text-center" dangerouslySetInnerHTML={html} suppressHydrationWarning />
   ) : (
-    <span dangerouslySetInnerHTML={{ __html: tex(children, false) }} />
+    <span dangerouslySetInnerHTML={html} suppressHydrationWarning />
   );
 }
 

@@ -132,7 +132,12 @@ scripts/                  gen-registry, validate-content
 GitHub Pages(https://lengbong.github.io/math-well/). 브랜치는 `main` 하나만 쓴다. `main`에 올리면 `.github/workflows/deploy.yml`(원본은 `docs/deploy-workflow.yml`. Claude 세션은 workflows 권한이 없어 직접 넣지 못한다)이 검사 뒤 `next.config.ts`의 `output: "export"`로 `out/`에 정적 파일을 만들어 Pages에 바로 배포한다(Pages 설정: Source → GitHub Actions). 결과물을 담는 `gh-pages` 브랜치는 쓰지 않는다.
 
 - 서버 기능을 쓰지 않는다: Route Handler, 서버에서 `searchParams` 읽기, cookies/headers, 이미지 최적화.
-- 주소의 쿼리(`?from=`, `?c=`)는 클라이언트에서 `useSearchParams`로 읽고 `<Suspense>`로 감싼다.
+- 주소의 쿼리(`?from=`, `?c=`)는 클라이언트에서 `useSearchParams`로 읽고 `<Suspense>`로 감싼다. 감싼 안쪽은 HTML에 담기지 않으니, 쿼리를 읽는 작은 부분만 감싼다(레슨은 `Trail`만).
+- 느린 망에서 빈 종이를 보지 않게(흐름 점검 `scripts/e2e/flows/speed.ts`):
+  - 레슨의 머리말과 도입(hook)은 HTML에 담는다. 나머지는 레슨 글을 받아 그리고, 못 받으면 [다시 시도]를 낸다.
+  - 기록을 읽어야 아는 자리는 뼈대(`common/Bones.tsx`)로 둔다. 처음 온 사람의 화면이나 0을 먼저 그리지 않는다. 첫 그림 전에 꼭 갈라야 하는 자리만 `lib/beforePaint.ts`가 `<html>`에 표시한다.
+  - KaTeX는 `#katex-engine`(package.json의 imports)을 거쳐서만 쓴다. 서버·테스트·사진첩은 바로 그리고, 브라우저는 수식이 있는 화면에서 받는다. `katex`를 화면 코드에서 바로 import하면 모든 화면에 82KB가 실린다.
+  - 앱 안의 링크는 `common/Link.tsx`를 쓴다. 첫 화면이 다 온 뒤나 손이 닿았을 때 다음 화면을 미리 받는다.
 - 동적 경로는 `generateStaticParams` + `dynamicParams = false`.
 - 사이트는 `/<저장소>/` 아래에 놓인다(`NEXT_PUBLIC_BASE_PATH`). `next/link`는 알아서 붙지만, `public/` 파일이나 직접 쓰는 주소는 이 값을 앞에 붙인다.
 

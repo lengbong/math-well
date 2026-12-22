@@ -4,7 +4,7 @@
  * 다시 풀어 깨끗하게(틀리지 않고 힌트 1개 이하) 연달아 두 번 맞히면 노트에서 빠진다.
  * 이 화면에서 연 문제는 빠진 뒤에도 화면을 떠날 때까지 목록에 남겨 "정복했어요"를 보여 준다.
  */
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useState } from "react";
 import { getConcept } from "@/content/graph";
 import { MdInline } from "@/components/common/Md";

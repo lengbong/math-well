@@ -1,5 +1,7 @@
 "use client";
-import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "@/components/common/Link";
 import type { Concept } from "@/content/types";
 import { getConcept, prereqsOf } from "@/content/graph";
 import { gradeOf, strandOf } from "@/content/curriculum";
@@ -7,9 +9,24 @@ import { READY_IDS } from "@/content/lessons/registry.gen";
 import { digHref, STRAND_STYLE } from "./strand";
 import { sfx } from "@/lib/sound";
 import { MdInline } from "@/components/common/Md";
+import { useTrail } from "./useTrail";
 
-/** 지나온 길(빵부스러기)과 돌아가기 */
-export function Trail({ trail, current }: { trail: string[]; current: Concept }) {
+/**
+ * 지나온 길(빵부스러기)과 돌아가기.
+ * 주소의 ?from=(어느 개념에서 파고들어 왔는지)은 브라우저만 알아서, 그것을 읽는 이 자리만 Suspense로 떼어 둔다 —
+ * 레슨 화면 전체를 감싸면 HTML에 아무것도 담기지 않는다. 길이 나올 주소면 그 자리를 미리 비워 둔다(BeforePaint).
+ */
+export function Trail({ current }: { current: Concept }) {
+  return (
+    <Suspense fallback={<div className="mw-trail-room" aria-hidden />}>
+      <TrailFromAddress current={current} />
+    </Suspense>
+  );
+}
+
+function TrailFromAddress({ current }: { current: Concept }) {
+  const f = useSearchParams().get("from");
+  const trail = useTrail(current.id, f && getConcept(f) ? f : null);
   if (trail.length === 0) return null;
   const back = getConcept(trail[trail.length - 1]);
   return (
@@ -22,7 +39,8 @@ export function Trail({ trail, current }: { trail: string[]; current: Concept })
           ↑ ‘{back.title}’로 돌아가기
         </Link>
       )}
-      <ol className="flex flex-wrap items-center gap-1 text-ink-faint">
+      {/* 좁은 화면에서는 늘 제 줄을 차지한다 — 몇 줄이 될지 알아야 자리를 미리 비워 둘 수 있다(LessonStyles의 mw-trail-room) */}
+      <ol className="flex w-full flex-wrap items-center gap-1 text-ink-faint sm:w-auto">
         {trail.map((id) => {
           const c = getConcept(id);
           if (!c) return null;

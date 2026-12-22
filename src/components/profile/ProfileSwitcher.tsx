@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useEffect, useRef, useState } from "react";
 import { MAX_PROFILES, currentGrade, gradeInfo, useActiveProfile, useProfiles } from "@/lib/progress/profiles";
 import { GuestButton } from "./GuestRegister";

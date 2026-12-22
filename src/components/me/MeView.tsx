@@ -1,6 +1,7 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useMemo } from "react";
+import { PageBones } from "@/components/common/Bones";
 import { STRAND_CLASS } from "@/components/map/strandStyle";
 import { StrandGlyph } from "@/components/shell/StrandGlyph";
 import { FlameIcon, LevelIcon } from "@/components/shell/icons";
@@ -39,7 +40,7 @@ export function MeView() {
     [concepts, xp, days, widgetsTried, tutorAsks, tutorConnected],
   );
 
-  if (!ready) return <div className="min-h-[70vh]" aria-busy="true" />;
+  if (!ready) return <PageBones label="기록을 읽는 중" />;
 
   const { level, into, span } = levelOf(xp);
   const streak = streakOf(days);

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { getConcept } from "@/content/graph";
 import { ArrowRightIcon, NoteIcon, ReviewIcon } from "@/components/shell/icons";
 import { conceptsInFirstSet, perConcept, SET_MAX } from "@/lib/review/pick";

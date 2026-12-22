@@ -159,4 +159,17 @@ export default async function guard({ browser, origin, check }: FlowEnv) {
     }
     await ctx.close();
   });
+
+  await check("실험실은 못 받은 위젯이 있으면 몇 개인지 알리고, 다시 받는다", async (notes) => {
+    const { ctx, page } = await open("/lab/", block(widgetChunk));
+    const note = page.locator("main [data-fail]");
+    await note.waitFor({ timeout: 30000 });
+    if (!/위젯 1개를 불러오지 못했어요/.test(await note.innerText())) notes.push(`안내가 다름: ${await note.innerText()}`);
+    await page.unroute(`**/${widgetChunk}`);
+    await note.getByRole("button", { name: "다시 시도" }).click();
+    await note.waitFor({ state: "detached", timeout: 20000 });
+    await page.locator("#lab-q").fill("원액");
+    await page.getByRole("region", { name: "찾은 위젯" }).locator("li").first().waitFor({ timeout: 5000 });
+    await ctx.close();
+  });
 }

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { Md } from "@/components/common/Md";
 import { Pago } from "@/story";
 import { ArrowRightIcon, CloseIcon } from "@/components/shell/icons";

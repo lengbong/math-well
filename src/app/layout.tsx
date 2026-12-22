@@ -4,6 +4,7 @@ import { LevelUpCelebration } from "@/components/shell/LevelUpCelebration";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SoundBridge } from "@/components/shell/SoundBridge";
 import { TabBar, TabBarSpacer } from "@/components/shell/TabBar";
+import { BEFORE_PAINT } from "@/lib/beforePaint";
 import { assetPath, pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -19,8 +20,10 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className="h-full antialiased">
+    // BEFORE_PAINT가 <html>에 표시를 더해 서버의 HTML과 달라진다
+    <html lang="ko" className="h-full antialiased" suppressHydrationWarning>
       <body className="flex min-h-full flex-col bg-paper text-ink">
+        <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
         <a
           href="#main"
           className="sr-only z-50 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"

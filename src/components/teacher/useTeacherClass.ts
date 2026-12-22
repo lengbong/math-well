@@ -19,6 +19,8 @@ const noSnapshot = () => null;
 export interface TeacherClass {
   /** 이 개념에 선생님 대본이 있고 불러왔다 */
   available: boolean;
+  /** 대본이 있는 개념인데 아직 받는 중이다(못 받으면 false — 혼자 공부하기만) */
+  pending: boolean;
   /** 수업 중 */
   session: ClassSession | null;
   snap: SessionSnapshot | null;
@@ -35,14 +37,13 @@ export interface TeacherClass {
 export function useTeacherClass(conceptId: string, lesson: Lesson | null, fallbackTitle: string): TeacherClass {
   const hasScript = TEACHER_IDS.includes(conceptId);
   const [loaded, setLoaded] = useState<TeacherScript | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!hasScript) return;
     let alive = true;
     teacherLoaders[conceptId]()
       .then((m) => alive && setLoaded(m.default))
-      .catch(() => {
-        /* 대본을 못 불러오면 혼자 공부하기만 */
-      });
+      .catch(() => alive && setFailed(true)); // 대본을 못 불러오면 혼자 공부하기만
     return () => {
       alive = false;
     };
@@ -86,5 +87,5 @@ export function useTeacherClass(conceptId: string, lesson: Lesson | null, fallba
 
   const board = useMemo(() => script?.board ?? [fallbackTitle], [script, fallbackTitle]);
 
-  return { available: !!plan, session, snap, view, board, start, end, send };
+  return { available: !!plan, pending: hasScript && !plan && !failed, session, snap, view, board, start, end, send };
 }

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useMemo } from "react";
 import { CONCEPTS } from "@/content/concepts";
 import type { Concept, GradeId, LessonSummary } from "@/content/types";

@@ -7,7 +7,8 @@
  * - 주소 끝 #<개념 id>로 오면(레슨 마무리의 "도감 보기") 그 카드를 화면 가운데로 가져와 잠깐 표시한다.
  * 모은 카드는 저장하지 않는다 — 기록의 익힘에서 다시 센다(docs/DESIGN.md 4장).
  */
-import Link from "next/link";
+import Link from "@/components/common/Link";
+import { PageBones } from "@/components/common/Bones";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { GemCard } from "@/components/map/CardPreview";
 import { STRAND_CLASS } from "@/components/map/strandStyle";
@@ -61,7 +62,7 @@ export function DexView() {
     };
   }, [ready]);
 
-  if (!ready) return <div className="min-h-[70vh]" aria-busy="true" aria-label="도감을 펼치는 중" />;
+  if (!ready) return <PageBones label="도감을 펼치는 중" />;
 
   if (!profile) {
     // 프로필 고르기 화면이 먼저 나오므로 보통은 오지 않는다

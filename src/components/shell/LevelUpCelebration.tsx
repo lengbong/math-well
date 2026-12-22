@@ -10,7 +10,7 @@
  * - 움직임 줄이기를 켜 두면 뛰거나 반짝이지 않고 그냥 나타난다.
  */
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { usePathname } from "next/navigation";
 import {
   dismissLevelUp,

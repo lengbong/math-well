@@ -3,7 +3,7 @@
  * "왜?" 파고들기. 질문을 열면 답이 펼쳐지고, 그 아래로 더 깊은 질문이 이어진다.
  * 깊이가 깊어질수록 물빛이 짙어지는 "우물"처럼 보이게 한다.
  */
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useState } from "react";
 import type { WhyNode } from "@/content/types";
 import { getConcept } from "@/content/graph";

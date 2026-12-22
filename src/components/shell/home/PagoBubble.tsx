@@ -3,6 +3,7 @@ import { Pago, pagoViewBox } from "@/story";
 import type { Mood, Pose } from "@/content/types";
 import { GROUND_Y, PAGO_X, WELL_VIEW, type WellModel } from "./well";
 import { WellSection } from "./WellSection";
+import { Bone } from "@/components/common/Bones";
 
 /**
  * 홈 첫 화면: 길잡이 파고의 말풍선 + 우물 그림.
@@ -21,7 +22,8 @@ export function PagoHero({
   below,
 }: {
   children: ReactNode;
-  model: WellModel;
+  /** 아직 기록을 읽기 전이면 null — 우물 자리만 비워 둔다 */
+  model: WellModel | null;
   caption: ReactNode;
   mood?: Mood;
   pose?: Pose;
@@ -46,7 +48,13 @@ export function PagoHero({
 
       <figure className="mx-auto w-full max-w-[20rem] sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:max-w-none">
         <div className="relative">
-          <WellSection model={model} />
+          {model ? (
+            <WellSection model={model} />
+          ) : (
+            <div style={{ aspectRatio: `${WELL_VIEW.w} / ${WELL_VIEW.h}`, paddingTop: top }}>
+              <Bone className="h-full" />
+            </div>
+          )}
           <div className="pointer-events-none absolute" style={{ left, top, transform: anchor }} aria-hidden>
             <Pago size={52} mood={mood} pose={pose} className="block sm:hidden" />
             <Pago size={46} mood={mood} pose={pose} className="hidden sm:block lg:hidden" />

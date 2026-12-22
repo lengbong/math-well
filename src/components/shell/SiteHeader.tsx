@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { usePathname } from "next/navigation";
 import { NAV, WIDE_NAV, isActive, type NavItem } from "./nav";
 import { ProfileSwitcher } from "@/components/profile/ProfileSwitcher";

@@ -5,7 +5,7 @@
  * - ←/→ 키나 단추로 앞뒤 카드를 넘겨 본다.
  * - 레슨에 한 장 정리가 아직 없으면 같은 크기의 "그리는 중" 카드를 보여 준다.
  */
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useEffect, useRef } from "react";
 import { Gem } from "@/components/map/Gem";
 import { StrandGlyph } from "@/components/shell/StrandGlyph";

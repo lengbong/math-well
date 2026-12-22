@@ -3,7 +3,7 @@
  * 내 기록의 "한 장 정리 도감": 최근 모은 카드 몇 장(누르면 크게 본다) + 도감으로 가는 길.
  * 아직 모은 카드가 없으면 파고가 한마디 하고 도감(빈 자리에 개념 이름이 적혀 있다)으로 잇는다.
  */
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useMemo, useRef, useState } from "react";
 import { CardDialog } from "@/components/cards/CardDialog";
 import { CardPreview, DEX_HREF } from "@/components/map/CardPreview";

@@ -1,17 +1,15 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { getConcept, nextOf } from "@/content/graph";
 import { LessonHeader, Trail } from "./LessonHeader";
-import { useTrail } from "./useTrail";
 
 /** 레슨 파일이 아직 없는 개념 */
-export function ComingSoon({ id, from }: { id: string; from: string | null }) {
+export function ComingSoon({ id }: { id: string }) {
   const concept = getConcept(id)!;
-  const trail = useTrail(id, from);
   const ups = nextOf(id);
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-6 pb-28 sm:px-6 lg:pb-12">
-      <Trail trail={trail} current={concept} />
+      <Trail current={concept} />
       <LessonHeader concept={concept} />
       <section className="rounded-card border border-dashed border-line bg-surface p-6 text-center">
         <svg viewBox="0 0 64 64" className="mx-auto size-16 text-brand" aria-hidden>

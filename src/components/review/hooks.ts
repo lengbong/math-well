@@ -1,4 +1,5 @@
 "use client";
+import { engine } from "#katex-engine";
 import { useEffect, useMemo, useState } from "react";
 import type { Lesson } from "@/content/types";
 import { READY_IDS, lessonLoaders } from "@/content/lessons/registry.gen";
@@ -28,13 +29,16 @@ export function useLessons(ids: string[]) {
   useEffect(() => {
     let alive = true;
     const list = key ? key.split("|") : [];
+    // 문제의 수식이 빈 자리로 먼저 보이지 않게 KaTeX도 함께 기다린다(못 받아도 문제는 보여 주고, 식은 Tex가 다시 받는다)
+    const math = list.length ? engine.load().catch(() => {}) : null;
     Promise.all(
       list.map((id) =>
         (lessonLoaders[id]?.() ?? Promise.reject(new Error("no lesson")))
           .then((m) => [id, m.default] as const)
           .catch(() => null),
       ),
-    ).then((rows) => {
+    ).then(async (rows) => {
+      await math;
       if (!alive) return;
       const lessons: Record<string, Lesson> = {};
       for (const r of rows) if (r) lessons[r[0]] = r[1];

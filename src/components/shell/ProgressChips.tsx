@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { levelOf, streakOf, useProgress, useProgressReady } from "@/lib/progress/store";
 import { FlameIcon, LevelIcon } from "./icons";
 

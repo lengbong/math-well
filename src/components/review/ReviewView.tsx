@@ -4,7 +4,7 @@
  * 세트는 "시작하기"를 누를 때 한 번 정해지고(풀면서 기록이 바뀌어도 그대로), 개념의 문제를 다 풀면
  * 그 개념의 다음 복습일이 정해진다. 틀려도 벌점은 없고, 놓친 문제는 오답 노트로 간다.
  */
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import { CONCEPTS } from "@/content/concepts";

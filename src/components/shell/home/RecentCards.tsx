@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useMemo } from "react";
 import { CardPreview, DEX_HREF } from "@/components/map/CardPreview";
 import { getConcept } from "@/content/graph";

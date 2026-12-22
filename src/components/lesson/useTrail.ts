@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
 const KEY = "mathwell:trail";
 
@@ -21,7 +21,8 @@ const read = (): string[] => {
  */
 export function useTrail(id: string, from: string | null) {
   const [trail, setTrail] = useState<string[]>([]);
-  useEffect(() => {
+  // 길이 한 박자 늦게 나타나 아래 글을 밀지 않도록, 화면에 칠하기 전에 맞춘다
+  useLayoutEffect(() => {
     const prev = read();
     let next: string[];
     const here = prev.indexOf(id);
@@ -36,7 +37,7 @@ export function useTrail(id: string, from: string | null) {
     } catch {
       /* 저장 못 해도 화면은 그린다 */
     }
-    // sessionStorage는 브라우저에서만 읽을 수 있어 그린 뒤에 맞춘다
+    // sessionStorage는 브라우저에서만 읽을 수 있어 그리고 나서 맞춘다
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTrail(next.slice(0, -1));
   }, [id, from]);

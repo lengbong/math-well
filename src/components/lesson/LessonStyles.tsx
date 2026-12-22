@@ -15,6 +15,13 @@ const CSS = `
 .mw-say { animation: mw-rise .3s ease-out both }
 /* 선생님과 함께: 칠판에 새로 꺼낸 블록, 선생님이 가리키는 블록 */
 .mw-reveal { animation: mw-rise .45s ease-out both }
+/* 기록을 읽기 전: 이 레슨을 하던 학생에게는 접은 도입을 보인다(<html data-mw-hook>은 BeforePaint가 적는다) */
+.mw-hook-closed { display: none }
+[data-mw-hook="closed"] .mw-hook-closed { display: flex }
+[data-mw-hook="closed"] .mw-hook-open { display: none }
+/* 지나온 길이 나올 주소면 그 자리(좁은 화면은 두 줄)를 미리 비워 둔다 */
+[data-mw-trail] .mw-trail-room { height: 4.75rem }
+@media (min-width: 40rem) { [data-mw-trail] .mw-trail-room { height: 3.25rem } }
 .mw-teacher-point { outline: 3px solid var(--color-gold); outline-offset: 6px; border-radius: 0.75rem }
 `;
 

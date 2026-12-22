@@ -4,11 +4,16 @@
  * widgetLoaders의 위젯을 모두 불러 meta.lab !== false 인 것만 보여 준다.
  * 내 학년 묶음을 먼저 펼치고 다른 학년은 접어 둔다. 찾는 말을 적으면 학년에 상관없이 맞는 것을 모두 보여 준다.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { gradeOf, strandOf } from "@/content/curriculum";
 import { widgetLoaders } from "@/widgets/registry.gen";
 import { WIDGET_GRADE } from "@/widgets/grades.gen";
+import { FAIL_TEXT, FailNote } from "@/components/common/Fail";
 import { WidgetHost } from "@/components/common/WidgetHost";
+// 위젯들이 함께 쓰는 것(글·수식 그리기, 움직임 훅)을 이 화면에도 실어 둔다. 레슨과 실험실이 모두 갖고 있어야
+// 위젯 조각에서 빠진다 — 한 곳이라도 없으면 빌드 도구가 위젯 조각 280여 개에 하나씩 넣는다.
+import "@/components/common/Md";
+import "@/widgets/kit/hooks";
 import { contentGrade, currentGrade, useActiveProfile } from "@/lib/progress/profiles";
 import { useProgress, useProgressReady } from "@/lib/progress/store";
 import { STRAND_STYLE } from "@/components/lesson/strand";
@@ -22,6 +27,8 @@ const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-
 export function LabView() {
   const [items, setItems] = useState<LabItem[] | null>(null);
   const [open, setOpen] = useState<LabItem | null>(null);
+  /** 연결이 끊겨 받지 못한 위젯 수 */
+  const [lost, setLost] = useState(0);
   const [query, setQuery] = useState("");
   /** 아이가 직접 펼치거나 접은 학년 묶음(없으면 기본값: 내 학년만 펼침) */
   const [toggled, setToggled] = useState<Partial<Record<BucketId, boolean>>>({});
@@ -33,26 +40,40 @@ export function LabView() {
   const profile = useActiveProfile();
   const myGrade = profile ? contentGrade(currentGrade(profile)) : undefined;
 
+  /** 위젯을 모두 받는다. 받지 못한 것이 있으면 몇 개인지 남긴다(다시 부르면 그것까지 다시 받는다) */
+  const load = useCallback(async () => {
+    const all = await Promise.all(
+      Object.entries(widgetLoaders).map(([name, get]) =>
+        get().then(
+          (m): LabItem | null => (m.meta ? { name, meta: m.meta, grade: WIDGET_GRADE[name] } : null),
+          () => "failed" as const,
+        ),
+      ),
+    );
+    const list = all.filter((x): x is LabItem => !!x && x !== "failed" && x.meta.lab !== false);
+    setLost(all.filter((x) => x === "failed").length);
+    setItems(list);
+    return list;
+  }, []);
+
   useEffect(() => {
     let alive = true;
-    Promise.all(
-      Object.entries(widgetLoaders).map(([name, load]) =>
-        load()
-          .then((m): LabItem | null => (m.meta ? { name, meta: m.meta, grade: WIDGET_GRADE[name] } : null))
-          .catch(() => null),
-      ),
-    ).then((all) => {
-      if (!alive) return;
-      const list = all.filter((x): x is LabItem => !!x && x.meta.lab !== false);
-      setItems(list);
+    void load().then((list) => {
       const hash = decodeURIComponent(location.hash.slice(1));
       const hit = list.find((x) => x.name === hash);
-      if (hit) setOpen(hit);
+      if (alive && hit) setOpen(hit);
     });
     return () => {
       alive = false;
     };
-  }, []);
+  }, [load]);
+
+  useEffect(() => {
+    if (!lost) return;
+    const again = () => void load();
+    window.addEventListener("online", again);
+    return () => window.removeEventListener("online", again);
+  }, [lost, load]);
 
   // 주소의 #위젯이름이 바뀌면 그 위젯을 연다(접힌 학년의 위젯이어도)
   useEffect(() => {
@@ -139,7 +160,15 @@ export function LabView() {
           ))}
         </div>
       )}
-      {items && items.length === 0 && <p className="rounded-card bg-sunken p-6 text-center text-ink-soft">아직 실험실에 놓인 위젯이 없어요.</p>}
+      {lost > 0 && (
+        <FailNote
+          message={items?.length ? `위젯 ${lost}개를 불러오지 못했어요` : "위젯을 불러오지 못했어요"}
+          hint={FAIL_TEXT.offlineHint}
+          onRetry={load}
+          className="mb-6"
+        />
+      )}
+      {items && items.length === 0 && !lost && <p className="rounded-card bg-sunken p-6 text-center text-ink-soft">아직 실험실에 놓인 위젯이 없어요.</p>}
 
       {/* 찾는 중: 학년에 상관없이 맞는 것 모두 */}
       {items && items.length > 0 && searching && (
