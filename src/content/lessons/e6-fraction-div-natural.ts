@@ -28,19 +28,16 @@ const lesson: Lesson = {
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
+        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "junho", mood: "happy", pose: "point" }],
         lines: [
-          { who: "junho", text: "$3 \\div 4$는 몫 0, 나머지 3! 한 사람 몫은 0판이야." },
-          { who: "minseo", text: "그럼 아무도 못 먹잖아." },
+          { who: "minseo", text: "$3 \\div 4$는 몫 0, 나머지 3… 한\u00a0사람은 0판?" },
+          { who: "junho", text: "에이, 피자는 자르면 되잖아!" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "피자는 자를 수 있잖아." },
-          { who: "pago", text: "그럼 한\u00a0사람은 몇\u00a0판을 먹게 될까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "잘라서 나누면 한\u00a0사람은 몇\u00a0판을 먹게 될까요?" }],
       },
     ],
     md: "넷이 남김없이 똑같이 나누려면 한 판을 몇 조각으로 잘라야 할까요? 아래에서 '한 조각을 몇 개로 자를까'를 바꿔 보세요.",
@@ -64,7 +61,13 @@ const lesson: Lesson = {
         },
         { type: "math", tex: `1 \\div 4 = \\frac{1}{4} \\qquad 3 \\div 4 = ${O("\\frac{3}{4}")}` },
         {
+          type: "anim",
+          anim: "E6PizzaShare",
+          caption: "판마다 한 조각씩 받은 세 조각을 한 접시에 모으면 몇 판인지 보세요.",
+        },
+        {
           type: "check",
+          key: "natural-quotient.3",
           question: {
             kind: "numeric",
             prompt: "$5 \\div 7$의 몫을 분수로 나타내 보세요.",
@@ -72,11 +75,6 @@ const lesson: Lesson = {
             hints: ["$1 \\div 7$은 얼마인가요?", "$5 \\div 7$은 $1 \\div 7$이 5개예요."],
             explain: "$1 \\div 7 = \\frac{1}{7}$이고, $5 \\div 7$은 그것이 5개이니 $\\frac{5}{7}$이에요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "E6PizzaShare",
-          caption: "판마다 한 조각씩 받은 세 조각을 한 접시에 모으면 몇 판인지 보세요.",
         },
         {
           type: "callout",
@@ -428,17 +426,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised", pose: "point" }, { who: "junho", mood: "proud" }],
       prop: { item: "pizza", count: 3, label: "한 판에 4조각" },
       lines: [
-        { who: "harin", text: "판마다 4조각으로 잘라 한\u00a0조각씩 받으면 3조각씩이야." },
-        { who: "junho", text: "0판이 아니라 $\\frac{3}{4}$판이었구나!" },
+        { who: "minseo", text: "판마다 한\u00a0조각씩, 3조각이면 $\\frac{3}{4}$판이네!" },
+        { who: "junho", text: "거 봐, 자르면 된다니까!" },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "$3 \\div 4 = \\frac{3}{4}$. 나누어떨어지지 않아도 몫을 분수로 쓸 수 있어요." }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "happy", pose: "cheer" }],
+      lines: [{ who: "minseo", text: "$3 \\div 4 = \\frac{3}{4}$. 몫은 분수로도 쓸 수 있구나." }],
     },
   ],
   summary: {

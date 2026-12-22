@@ -19,23 +19,23 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "만들기 시간",
-        actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "happy" }, { who: "harin", mood: "happy" }],
         prop: { item: "ruler", label: "리본 2.4 m" },
-        lines: [{ who: "harin", text: "모둠 리본 2.4 m, 셋이 똑같이 나눠 갖자!" }],
+        lines: [{ who: "minseo", text: "모둠 리본 2.4 m, 셋이 똑같이 나눠 갖자!" }],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "junho", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "$24 \\div 3 = 8$이니까 한 사람에 8 m씩!" },
-          { who: "minseo", text: "2.4 m를 나눴는데 한\u00a0사람이 8 m를 갖는다고?" },
+          { who: "harin", text: "$24 \\div 3 = 8$이니까 한\u00a0사람에 8 m씩!" },
+          { who: "junho", text: "전체가 2.4 m인데 8 m를 어떻게 가져?" },
         ],
       },
       {
         scene: "classroom",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [
-          { who: "harin", text: "그 8은 대체 무엇이 8개라는 거야?" },
+          { who: "harin", text: "어? 그럼 내 8은 무엇이 8개였던 거지?" },
           { who: "pago", text: "한 사람은 리본을 몇 m 받게 될까요?" },
         ],
       },
@@ -100,6 +100,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "E6RibbonTenths",
           caption: "리본을 0.1 m 조각으로 잘라 나누어 주어요. 한 사람이 받은 8은 무엇이 8개일까요?",
+        },
+        {
+          type: "check",
+          key: "break-down.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 리본 1.6 m를 4명이 똑같이 나눠요. 0.1 m 조각으로 자른다면, 한 사람은 몇 m를 받을까요?",
+            answer: 0.4,
+            unit: "m",
+            hints: ["1.6 m는 0.1 m 조각이 몇 개일까요?", "16조각을 4명이 나눈 다음, 그 조각 하나가 몇 m인지 떠올려 보세요."],
+            explain: "1.6 m는 0.1 m 조각 16개예요. $16 \\div 4 = 4$이니 0.1 m가 4개, 곧 **0.4 m**예요.",
+          },
         },
         {
           type: "text",
@@ -455,17 +467,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "happy" }],
       prop: { item: "paper", label: "$2.4 \\div 3 = 0.8$" },
       lines: [
-        { who: "harin", text: "0.1 m 조각 24개를 8개씩, 한 사람에 0.8 m야." },
-        { who: "junho", text: "8 m가 아니라 0.1 m가 8개였구나!" },
+        { who: "harin", text: "알았다! 8은 0.1 m가 8개, 그러니까 0.8 m야." },
+        { who: "junho", text: "8 m일 리가 없었지." },
       ],
     },
     {
       scene: "classroom",
       actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "모자라면 한 자리 아래 단위로 쪼개서 계속 나눠요." }],
+      lines: [{ who: "minseo", text: "모자라면 한 자리 아래 단위로 쪼개서 계속 나누면 돼." }],
     },
   ],
   summary: {

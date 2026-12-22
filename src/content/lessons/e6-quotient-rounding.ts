@@ -23,25 +23,18 @@ const lesson: Lesson = {
       {
         scene: "sports",
         narration: "축구 끝!",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "happy", pose: "cheer" }],
         prop: { item: "bottle", label: "물 1 L" },
-        lines: [{ who: "doyun", text: "물 1 L, 세 컵에 똑같이 나눠 마시자." }],
-      },
-      {
-        scene: "sports",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
         lines: [
-          { who: "junho", text: "$10 \\div 3$은 3이니까 한\u00a0컵에 0.3 L씩이면 끝!" },
-          { who: "minseo", text: "0.3 L씩 세\u00a0컵이면 0.9 L야. 0.1 L가 남잖아." },
+          { who: "doyun", text: "물 1 L, 세\u00a0컵에 똑같이 나눠 마시자." },
+          { who: "junho", text: "$10 \\div 3$은 3이니까 0.3 L씩이면 끝!" },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "남은 0.1 L를 또 셋으로 나누면 이번엔 끝나?" },
-          { who: "pago", text: "계속 쪼개서 나누면 언젠가 딱 끝날까요?" },
-        ],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "surprised" }],
+        prop: { item: "cup", count: 3, label: "0.3 L씩" },
+        lines: [{ who: "minseo", text: "0.1 L가 남아. 또 셋으로 나누면 언젠가 딱 끝날까?" }],
       },
     ],
     md: "앞에서 배운 나눠 주기 판으로 해 봐요. '똑같이 나눠 주기'와 '남은 것 쪼개기'를 번갈아 눌러 보세요.",
@@ -68,7 +61,13 @@ const lesson: Lesson = {
           md: "파란 0.1 막대 20개를 6개씩 주면 **2개**가 남고, 그 2개를 쪼갠 초록 0.01 칸 20개를 6개씩 주면 또 **2개**가 남아요. 몇 번을 쪼개도 '20개를 6개씩, 2개 남음'이 되풀이돼요. 그래서 몫은 $2 \\div 3 = 0.666\\cdots$처럼 6이 **끝없이 이어져요.**",
         },
         {
+          type: "anim",
+          anim: "E6WaterThirdsZoom",
+          caption: "남은 조각을 10배로 크게 보면 처음과 같은 모양이에요. 쪼갤 때마다 몇 개가 남나요?",
+        },
+        {
           type: "check",
+          key: "endless-quotient.3",
           question: {
             kind: "choice",
             prompt: "$2 \\div 3$의 몫에서 소수 다섯째 자리 숫자는 무엇일까요?",
@@ -77,11 +76,6 @@ const lesson: Lesson = {
             hints: ["남은 수가 계속 같다면 몫의 숫자도 계속 같아요.", "소수 첫째, 둘째, 셋째 자리 숫자가 모두 무엇이었나요?"],
             explain: "$2 \\div 3 = 0.66666\\cdots$으로 6이 끝없이 되풀이되니 소수 다섯째 자리 숫자도 **6**이에요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "E6WaterThirdsZoom",
-          caption: "남은 조각을 10배로 크게 보면 처음과 같은 모양이에요. 쪼갤 때마다 몇 개가 남나요?",
         },
         {
           type: "callout",
@@ -398,17 +392,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
       prop: { item: "cup", count: 3, label: "$0.333\\cdots$ L씩" },
       lines: [
-        { who: "minseo", text: "쪼개서 나눠 줘도 또 1개가 남아. 계속 그래." },
-        { who: "junho", text: "0.3이 아니라 $0.333\\cdots$, 3이 끝없이 이어지는구나!" },
+        { who: "junho", text: "쪼개서 또 나눠도 1개가 남아. 3이 끝없이 이어져!" },
+        { who: "minseo", text: "0.3 L에서 끝난 게 아니었지." },
       ],
     },
     {
       scene: "sports",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "끝나지 않는 몫은 필요한 자리까지 반올림해서 나타내요." }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [{ who: "minseo", text: "끝나지 않는 몫은 필요한 자리까지 반올림해서 써." }],
     },
   ],
   summary: {
