@@ -29,16 +29,16 @@ const lesson: Lesson = {
       },
       {
         scene: "lab",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "neutral", pose: "point" }, { who: "doyun", mood: "neutral", pose: "think" }],
         lines: [
-          { who: "junho", text: "그럼 3분 전도 $-6$이야. 음수 곱하기 음수도 음수니까!" },
-          { who: "harin", text: "왜? 물이 빠지는 중인데 3분 전에 더 낮았다고?" },
+          { who: "junho", text: "3분 전도 $-6$이야. 음수끼리 곱해도 음수겠지." },
+          { who: "doyun", text: "물이 빠지는 중이면 3분 전엔 더 높았을 텐데?" },
         ],
       },
       {
         scene: "lab",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "3분 전의 물 높이는 지금보다 높았을까요, 낮았을까요?" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [{ who: "minseo", text: "3분 전은 $(-2) \\times (-3)$이야. 값은 얼마가 되어야 할까?" }],
       },
     ],
     md: "아래에서 곱하는 수를 3, 2, 1, 0으로 줄여 가며 곱이 어떻게 바뀌는지 보세요. 표의 물음표 칸은 먼저 짐작한 뒤에 열어 봐요.",
@@ -143,6 +143,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M1IntTankRewind",
           caption: "도입의 수조를 영상처럼 앞으로, 또 거꾸로 돌려 보세요. 3분 전의 물 높이는 지금과 어떻게 다른가요?",
+        },
+        {
+          type: "check",
+          key: "neg-times-neg.see",
+          question: {
+            kind: "numeric",
+            prompt: "다른 수조는 물이 1분에 3 cm씩 낮아져요. 지금 높이를 0으로 하면 5분 전의 물 높이는 $(-3) \\times (-5)$ cm예요. 값을 구해 보세요. (양수는 + 없이 써요.)",
+            answer: 15,
+            hints: ["5분 전에는 지금보다 높았을까요, 낮았을까요?", "1분 거슬러 갈 때마다 3 cm씩 높아져요."],
+            explain: "거슬러 갈수록 물이 차올라요. $(-3) \\times (-5) = +15$라서 5분 전에는 지금보다 15 cm 높았어요.",
+          },
         },
         {
           type: "callout",
@@ -511,17 +522,17 @@ $(-2) \\times 3 = -6$이니, 여기에 더해 0이 되는 $(-2) \\times (-3)$은
   outro: [
     {
       scene: "lab",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       prop: { item: "clock", label: "$(-2) \\times (-3) = +6$" },
       lines: [
-        { who: "junho", text: "거꾸로 돌리면 물이 차오르니까, 3분 전엔 6 cm 높았구나!" },
-        { who: "harin", text: "음수 곱하기 음수는 양수였네." },
+        { who: "junho", text: "거꾸로 돌리니 물이 차올라! 3분 전은 $-6$이 아니라 $+6$이네." },
+        { who: "doyun", text: "지금보다 6 cm 높았던 거야." },
       ],
     },
     {
       scene: "lab",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "맞아요. 두 수의 부호가 같으면 곱은 양수예요." }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "happy" }],
+      lines: [{ who: "minseo", text: "두 수의 부호가 같으면 곱은 양수, 다르면 음수구나." }],
     },
   ],
   summary: {

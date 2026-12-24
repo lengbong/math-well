@@ -22,24 +22,16 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "어느 겨울 아침",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
-        prop: { item: "phone", label: "$-5$ ℃ · $-2$ ℃" },
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+        prop: { item: "phone", label: "철원 $-5$ ℃ · 서울 $-2$ ℃" },
         lines: [
-          { who: "doyun", text: "오늘 아침 철원은 $-5$도래. 서울은 $-2$도고." },
-          { who: "minseo", text: "철원이 서울보다 3도 더 춥네." },
+          { who: "harin", text: "5가 2보다 크니까 $-5$가 $-2$보다 큰 수 아니야?" },
+          { who: "junho", text: "철원이 더 추운데, 더 큰 수라고?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
-        lines: [
-          { who: "junho", text: "5가 2보다 크니까 $-5$가 $-2$보다 큰 수야!" },
-          { who: "harin", text: "왜? 더 추운 $-5$도가 더 큰 수라고?" },
-        ],
-      },
-      {
-        scene: "street",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [{ who: "pago", text: "$-5$와 $-2$ 가운데 어느 쪽이 더 큰 수일까요?" }],
       },
     ],
@@ -132,6 +124,18 @@ const lesson: Lesson = {
           caption: "철원이 1 ℃씩 따뜻해지는 모습과, 두 막대를 0 너머로 뒤집은 모습을 견주어 보세요.",
         },
         {
+          type: "check",
+          key: "compare.see",
+          question: {
+            kind: "choice",
+            prompt: "$-9$, $-4$, $1$ 가운데 **가장 작은** 수는 어느 것일까요?",
+            choices: ["$-4$", "$-9$", "$1$"],
+            answer: 1,
+            hints: ["수직선에서 가장 왼쪽에 놓이는 수를 찾아요.", "음수는 0에서 멀수록 어떻게 될까요?"],
+            explain: "$-9$는 0에서 왼쪽으로 가장 멀리 있어요. 작은 수부터 쓰면 $-9 < -4 < 1$이에요.",
+          },
+        },
+        {
           type: "text",
           md: "온도계를 눕히면 수직선이었죠. 위(더 따뜻한 쪽)가 오른쪽이 되었으니, 수직선에서는 **오른쪽에 있는 수가 더 커요.** 막대 길이(절댓값)가 아니라 **어느 쪽에 있는지**로 대소를 정해요.",
         },
@@ -158,7 +162,7 @@ const lesson: Lesson = {
         {
           type: "callout",
           tone: "warn",
-          md: "준호처럼 부호를 떼고 비교하면 음수에서 거꾸로 돼요. 음수를 비교할 때는 '0에서 왼쪽으로 **더 멀리 간 쪽이 더 작다**'를 떠올려요. 더 추운 −5 ℃가 더 낮은 온도인 것과 같아요.",
+          md: "하린처럼 부호를 떼고 비교하면 음수에서 거꾸로 돼요. 음수를 비교할 때는 '0에서 왼쪽으로 **더 멀리 간 쪽이 더 작다**'를 떠올려요. 더 추운 −5 ℃가 더 낮은 온도인 것과 같아요.",
         },
       ],
     },
@@ -403,16 +407,16 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       prop: { item: "thermometer", label: "$-5 < -2$" },
       lines: [
-        { who: "junho", text: "$-5$도에서 3도 올라야 $-2$도니까, $-5$가 더 작은 수구나!" },
-        { who: "harin", text: "음수는 0에서 멀리 갈수록 더 작아지는 거네." },
+        { who: "harin", text: "$-5$도에서 3도 올라야 $-2$도네. $-5$가 더 작은 수였어!" },
+        { who: "junho", text: "음수는 0에서 멀리 갈수록 더 작아지는구나." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [{ who: "pago", text: "맞아요. 수직선에서는 오른쪽에 있는 수가 더 커요." }],
     },
   ],

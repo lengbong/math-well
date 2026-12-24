@@ -21,25 +21,25 @@ const lesson: Lesson = {
       {
         scene: "park",
         narration: "어느 겨울날 아침",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun", mood: "neutral" }],
         prop: { item: "thermometer", label: "$-3$ ℃" },
         lines: [
-          { who: "doyun", text: "지금은 $-3$도인데, 낮에는 8도나 오른대." },
-          { who: "minseo", text: "저녁에는 낮보다 다시 6도 내려간대." },
+          { who: "harin", text: "지금은 $-3$도인데, 낮에는 8도나 오른대." },
+          { who: "doyun", text: "저녁에는 낮보다 다시 6도 내려간대." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "point" }, { who: "doyun", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "3 더하기 8은 11이니까, 낮엔 $-11$도야!" },
-          { who: "harin", text: "왜? 8도나 오르는데 더 추워져?" },
+          { who: "minseo", text: "3 더하기 8은 11. 영하에서 시작했으니 낮엔 $-11$도야." },
+          { who: "doyun", text: "8도나 오르는데 더 추워져?" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "$-3$도에서 8도 오르면 낮 기온은 몇 도일까요?" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "minseo", mood: "worried" }],
+        lines: [{ who: "junho", text: "눈금을 직접 세어 보자. $-3$도에서 8도 오르면 몇 도지?" }],
       },
     ],
     md: "아래 수직선에서 시작점과 도착점을 끌어 가며 기온의 변화를 따라가 보세요. 오르면 어느 쪽으로, 내리면 어느 쪽으로 가나요?",
@@ -179,6 +179,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M1IntSubtractUndo",
           caption: "수직선에서 −3을 더했다가 되돌리는 모습을 보세요. −3을 빼면 어느 쪽으로 가나요?",
+        },
+        {
+          type: "check",
+          key: "subtract-negative.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 음수에서 출발해요. $(-5) - (-2)$를 계산해 보세요. (음수는 앞에 - 를 붙여 써요.)",
+            answer: -3,
+            hints: ["$-2$를 빼는 것은 어떤 수를 더하는 것과 같을까요?", "$-5$에서 어느 쪽으로 몇 칸 가나요?"],
+            explain: "$(-5) - (-2) = (-5) + (+2) = -3$이에요. $-5$에서 오른쪽으로 2칸 가요.",
+          },
         },
         {
           type: "math",
@@ -497,17 +508,17 @@ $-3$을 더하면 왼쪽으로 3칸 가니까, 2에 닿으려면 2보다 **오�
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       prop: { item: "thermometer", label: "$5$ ℃" },
       lines: [
-        { who: "junho", text: "$-3$에서 오른쪽으로 8칸 가면 5! 낮에는 5도구나." },
-        { who: "harin", text: "저녁엔 거기서 왼쪽으로 6칸, $-1$도네." },
+        { who: "minseo", text: "$-3$에서 오른쪽으로 8칸이면 5! 수만 더하면 안 됐네." },
+        { who: "doyun", text: "저녁엔 거기서 왼쪽으로 6칸, $-1$도야." },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "맞아요. 오르면 오른쪽, 내리면 왼쪽으로 움직여요." }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "harin", mood: "happy" }],
+      lines: [{ who: "junho", text: "오르면 오른쪽, 내리면 왼쪽! 출발한 곳에서 세면 되네." }],
     },
   ],
   summary: {
