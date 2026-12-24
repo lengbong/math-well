@@ -19,28 +19,32 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "학교 앞 길",
-        actors: [{ who: "doyun", mood: "thinking" }, { who: "harin", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "minseo", mood: "neutral", pose: "point" }],
         lines: [
           { who: "doyun", text: "저 건물 높이가 궁금한데, 줄자를 들고 꼭대기까지 올라갈 순 없잖아." },
-          { who: "harin", text: "땅에서 잴 수 있는 걸로 알아낼 수 없을까?" },
+          { who: "minseo", text: "꼭대기를 올려다본 각은 여기서도 각도기로 잴 수 있어." },
         ],
         prop: { item: "building" },
       },
       {
         scene: "street",
-        actors: [{ who: "minseo", mood: "neutral" }, { who: "junho", mood: "proud", pose: "point" }],
-        lines: [
-          { who: "minseo", text: "여기서 꼭대기를 올려다본 각은 각도기로 잴 수 있어." },
-          { who: "junho", text: "그럼 각만 알면 끝! 각이 크면 높은 건물이야." },
-        ],
+        actors: [{ who: "harin", mood: "happy", pose: "cheer" }],
+        lines: [{ who: "harin", text: "아, 각이 클수록 높은 건물인 거지? 그럼 각만 재면 되겠네!" }],
         prop: { item: "protractor" },
       },
       {
         scene: "street",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        narration: "길가의 낮은 집도 재 보니",
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }],
+        lines: [{ who: "junho", text: "이상한데? 바로 앞 낮은 집이 저 높은 건물보다 각이 더 커!" }],
+        prop: { anim: "M3TrigNearLowHouse" },
+      },
+      {
+        scene: "street",
+        actors: [{ who: "harin", mood: "worried" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "harin", text: "가까이 가면 낮은 집도 크게 올려다보이잖아." },
-          { who: "pago", text: "건물까지의 거리와 올려다본 각, 두 값으로 높이를 구할 수 있을까요?" },
+          { who: "harin", text: "어? 각만으로는 높이를 모르는 거야?" },
+          { who: "minseo", text: "건물까지의 거리도 재서 각과 함께 쓰면, 높이를 구할 수 있을까?" },
         ],
       },
     ],
@@ -93,6 +97,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3TrigSightTriangle",
           caption: "같은 각이라도 거리가 다르면 시선이 닿는 높이가 달라요. 거리와 각을 함께 써서 높이를 구해 봐요.",
+        },
+        {
+          type: "check",
+          key: "elevation.see",
+          question: {
+            kind: "choice",
+            prompt: "그림의 사람이 이번에는 다른 건물에서 $40\\text{ m}$ 떨어져 섰어요. 꼭대기를 올려본각은 똑같이 $30^\\circ$예요. 이 건물의 높이는 약 몇 m일까요?",
+            choices: ["약 $23.1\\text{ m}$", "약 $24.6\\text{ m}$", "약 $26.1\\text{ m}$"],
+            answer: 1,
+            hints: ["눈높이 위의 높이만 거리에 따라 달라져요. 거리가 2배면 그 부분도 2배예요.", "눈높이 $1.5\\text{ m}$는 그대로 한 번만 더해요."],
+            explain: "눈높이 위의 높이는 $40 \\tan 30^\\circ \\approx 40 \\times 0.5774 = 23.096$이에요. 눈높이 $1.5\\text{ m}$를 더하면 약 $24.6\\text{ m}$예요. 사람의 눈높이는 그대로라서 건물 전체의 높이가 2배가 되지는 않아요.",
+          },
         },
         {
           type: "text",
@@ -360,6 +376,10 @@ const lesson: Lesson = {
       question: {
         kind: "choice",
         prompt: "높이가 50 m인 등대 꼭대기에서 바다 위의 배를 내려다본 내려본각이 30°였어요. 등대의 밑에서 배까지의 거리는 얼마일까요? (눈높이는 생각하지 않아요)",
+        figure: {
+          anim: "M3FigTrigLighthouse",
+          alt: "바다 왼쪽에 높이 50미터인 등대가 서 있고 오른쪽에 배가 떠 있어요. 등대 꼭대기에서 오른쪽으로 수평선이 점선으로 그어져 있고, 수평선과 배를 내려다보는 시선이 이루는 각에 30도가 적혀 있어요. 등대의 밑에서 배까지의 거리에 물음표가 있어요.",
+        },
         choices: ["$25\\text{ m}$", "$\\dfrac{50\\sqrt{3}}{3}\\text{ m}$", "$50\\sqrt{3}\\text{ m}$", "$100\\text{ m}$"],
         answer: 2,
         hints: ["수평선과 시선이 이루는 내려본각은, 배에서 등대 꼭대기를 올려본각과 엇각으로 같아요.", "배를 꼭짓점으로 하는 각이 30°인 직각삼각형에서 등대의 높이는 30°와 마주 보는 변이에요."],
@@ -390,6 +410,10 @@ const lesson: Lesson = {
       question: {
         kind: "choice",
         prompt: "$\\triangle ABC$에서 $\\overline{BC} = 10$, $\\angle B = 45^\\circ$, $\\angle C = 60^\\circ$예요. 꼭짓점 A에서 변 BC에 내린 수선의 길이 $\\overline{AH}$는 얼마일까요?",
+        figure: {
+          anim: "M3FigTrigTwoBaseAngles",
+          alt: "변 BC가 아래에 놓인 삼각형 ABC예요. 변 BC에 10, 각 B에 45도, 각 C에 60도가 적혀 있어요. 꼭짓점 A에서 변 BC에 수선 AH를 내렸고, AH에 물음표가 있어요.",
+        },
         choices: ["$5(\\sqrt{3} - 1)$", "$15 - 5\\sqrt{3}$", "$5\\sqrt{3}$", "$10 - \\sqrt{3}$"],
         answer: 1,
         hints: ["$\\overline{AH} = h$라 하고 $\\overline{BH}$와 $\\overline{CH}$를 각각 $h$로 나타내 보세요.", "$\\overline{BH} = \\dfrac{h}{\\tan 45^\\circ} = h$, $\\overline{CH} = \\dfrac{h}{\\tan 60^\\circ} = \\dfrac{h}{\\sqrt{3}}$이고, 둘을 더하면 10이에요."],
@@ -401,18 +425,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "가까이 가서 각이 커져도, 계산한 높이는 거의 그대로네!" },
         { who: "minseo", text: "거리 $d$에 $\\tan \\theta$를 곱하고 눈높이를 더하면 높이가 나와." },
+        { who: "harin", text: "가까이 가서 각이 커져도, 그렇게 구한 높이는 거의 그대로네!" },
       ],
+      prop: { item: "building" },
     },
     {
       scene: "street",
-      actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "pago", mood: "neutral" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "harin", text: "그럼 각만으로는 왜 안 됐던 거야?" },
         { who: "pago", text: "각은 삼각형의 모양만 정해요. 크기는 거리가 정해 줘요." },
+        { who: "junho", text: "낮은 집은 바로 앞에서 봐서 각만 컸던 거구나." },
       ],
     },
   ],

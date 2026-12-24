@@ -15,27 +15,22 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        narration: "수학 시간",
-        actors: [{ who: "harin", mood: "thinking" }, { who: "minseo", mood: "worried" }],
+        narration: "며칠 뒤 수학 시간",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "doyun", mood: "neutral", pose: "point" }],
         lines: [
           { who: "harin", text: "$30^\\circ$, $45^\\circ$, $60^\\circ$는 삼각자로 구했는데, $\\sin 40^\\circ$는 어떻게 구해?" },
-          { who: "minseo", text: "$40^\\circ$가 생기는 깔끔한 도형은 없는데…" },
+          { who: "doyun", text: "그려서 재면 돼. 비탈이 가팔라지듯, 각이 커지면 sin, cos, tan 다 커질걸." },
         ],
         prop: { item: "protractor" },
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "junho", mood: "worried" }],
         lines: [
-          { who: "junho", text: "그려서 재면 되지! 각이 커지면 sin, cos, tan 다 커질 거야." },
-          { who: "doyun", text: "잴 때마다 빗변으로 나눠야 하잖아. 귀찮겠다." },
+          { who: "minseo", text: "정말 셋 다 커질까? 각마다 재서 빗변으로 나눠 봐야 알아." },
+          { who: "junho", text: "나누기 귀찮은데, 빗변이 $1$이 되게 그리면 삼각비는 어떤 길이가 될까?" },
         ],
         prop: { item: "ruler" },
-      },
-      {
-        scene: "classroom",
-        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "빗변을 $1$로 정해 두면, 삼각비는 어떤 길이가 될까요?" }],
       },
     ],
     md: "아래 사분원은 반지름이 $1$이에요. 점 P를 끌어 각 x를 바꾸면서 어느 선분이 길어지고 어느 선분이 짧아지는지 보세요.",
@@ -55,6 +50,22 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3TrigUnitQuarter",
           caption: "빗변을 1로 정하면 sin x와 cos x는 어느 선분의 길이가 되나요?",
+        },
+        {
+          type: "check",
+          key: "unit-radius.see",
+          question: {
+            kind: "choice",
+            prompt: "반지름이 $1$인 이 사분원에서 P를 다른 자리로 옮겼더니 $\\overline{OH} = 0.28$, $\\overline{PH} = 0.96$이 됐어요. 이때 $\\cos x$의 값은 얼마일까요?",
+            choices: ["$\\dfrac{0.28}{0.96}$", "$0.96$", "$0.28$", "$\\dfrac{0.96}{0.28}$"],
+            answer: 2,
+            hints: ["P를 옮겨도 빗변 $\\overline{OP}$는 늘 반지름이라 $1$이에요.", "$\\cos x$는 (각 x를 낀 변) ÷ (빗변)이에요."],
+            explain: "빗변 $\\overline{OP}$가 $1$이라서 $\\cos x = \\overline{OH} \\div 1 = 0.28$이에요. $0.96$은 각 x와 마주 보는 변 $\\overline{PH}$, 곧 $\\sin x$의 값이에요.",
+          },
+        },
+        {
+          type: "text",
+          md: "그림에서 본 것을 식으로 써 봐요. 분모가 되는 빗변이 늘 $1$이라서 나눗셈이 사라져요.",
         },
         {
           type: "math",
@@ -117,6 +128,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3TrigTangentRise",
           caption: "x를 40°에서 45°, 60°, 80°로 키워요. 선분 AT는 어떻게 되나요?",
+        },
+        {
+          type: "check",
+          key: "tangent.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 P를 옮겨 $\\overline{AT}$의 길이가 꼭 $3$이 되게 했어요. 이때 x의 크기로 알맞은 것은 무엇일까요?",
+            choices: ["$45^\\circ$보다 작아요", "$45^\\circ$와 $60^\\circ$ 사이예요", "$60^\\circ$와 $80^\\circ$ 사이예요", "$80^\\circ$보다 커요"],
+            answer: 2,
+            hints: ["$\\overline{AT}$의 길이가 곧 $\\tan x$의 값이에요.", "$3$은 그림에 적힌 어느 두 값 사이에 있나요?"],
+            explain: "$x = 60^\\circ$일 때 $\\overline{AT}$는 약 $1.7321$, $x = 80^\\circ$일 때는 약 $5.6713$이에요. x가 커질수록 $\\overline{AT}$도 길어지니, 길이가 $3$이 되는 각은 그 사이에 있어요.",
+          },
         },
         {
           type: "callout",
@@ -394,6 +417,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "반지름이 10인 사분원에서 $\\angle AOP = 40^\\circ$일 때, P에서 x축에 내린 수선 $\\overline{PH}$의 길이를 구해 보세요. ($\\sin 40^\\circ = 0.6428$, $\\cos 40^\\circ = 0.7660$, $\\tan 40^\\circ = 0.8391$)",
+        figure: {
+          anim: "M3FigTrigQuarterTen",
+          alt: "점 O를 중심으로 하는 사분원이에요. x축 위에 점 A, 사분원 위에 점 P가 있어요. 반지름 OP에 10, 각 AOP에 40도가 적혀 있고, P에서 x축에 내린 수선 PH에 물음표가 있어요.",
+        },
         answer: 6.428,
         tolerance: 0.005,
         hints: ["빗변 $\\overline{OP}$가 10인 직각삼각형 POH에서 $\\overline{PH}$는 40°와 마주 보는 변이에요."],
@@ -425,6 +452,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "길이가 10 m인 사다리를 벽에 기대었더니 땅과 이루는 각이 72°였어요($\\cos 72^\\circ = 0.3090$). 사다리의 아래 끝을 벽에서 1 m 더 멀리 옮기면, 사다리가 땅과 이루는 각은 몇 도에 가장 가까울까요? 아래 표의 값을 쓰세요.\n\n$\\cos 64^\\circ = 0.4384$, $\\cos 65^\\circ = 0.4226$, $\\cos 66^\\circ = 0.4067$, $\\cos 67^\\circ = 0.3907$",
+        figure: {
+          anim: "M3FigTrigLadder",
+          alt: "그림이 두 개예요. 왼쪽은 처음으로, 벽에 기댄 10미터 사다리가 땅과 72도를 이루고 있어요. 오른쪽은 옮긴 뒤로, 같은 10미터 사다리의 아래 끝이 벽에서 1미터 더 멀어졌고, 땅과 이루는 각에 물음표가 있어요.",
+        },
         answer: 66,
         unit: "°",
         hints: ["처음 사다리 아래 끝과 벽 사이의 거리는 $10 \\cos 72^\\circ$예요.", "옮긴 뒤의 거리를 10으로 나눈 값이 새 각의 cos예요. 표에서 가장 가까운 값을 찾아요."],
@@ -436,18 +467,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "junho", text: "$x$가 커지면 $\\sin x$는 커지는데 $\\cos x$는 작아지네!" },
-        { who: "minseo", text: "빗변이 $1$이라 $\\overline{PH}$의 길이가 곧 $\\sin 40^\\circ$, 약 $0.6428$이야." },
+        { who: "doyun", text: "다 커지는 게 아니네. $\\cos x$는 $x$가 커지면 오히려 작아져." },
+        { who: "junho", text: "빗변이 $1$이니까 나눌 것도 없이 $\\overline{PH}$가 바로 $\\sin x$네!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "neutral", pose: "point" }],
       lines: [
-        { who: "harin", text: "$\\tan x$는 접선 위의 $\\overline{AT}$라서 $x$가 $90^\\circ$에 가까워지면 한없이 길어지고." },
-        { who: "pago", text: "맞아요. 이렇게 구한 값을 모은 것이 삼각비의 표예요." },
+        { who: "harin", text: "$\\tan x$는 접선 위의 $\\overline{AT}$야. $90^\\circ$에 가까워지면 한없이 길어져." },
+        { who: "minseo", text: "그 값을 $1^\\circ$마다 모아 둔 게 삼각비의 표야. $\\sin 40^\\circ$도 거기서 읽으면 돼." },
       ],
     },
   ],

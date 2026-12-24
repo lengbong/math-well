@@ -17,26 +17,29 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "수학 시간",
-        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "thinking" }],
         lines: [
           { who: "minseo", text: "삼각자 하나는 $45^\\circ$, $45^\\circ$, $90^\\circ$이고 다른 하나는 $30^\\circ$, $60^\\circ$, $90^\\circ$야." },
-          { who: "harin", text: "각은 딱 떨어지는데, 세 변의 길이는 어떤 비일까?" },
+          { who: "doyun", text: "각은 딱 떨어지는데, 세\u00a0변의 길이는 어떤 비일까?" },
         ],
         prop: { anim: "M3TrigHalfEquilateral", t: 0, params: { closeup: true } },
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "happy" }, { who: "harin", mood: "thinking", pose: "point" }],
         lines: [
           { who: "junho", text: "각이 $1 : 2 : 3$이니까 변도 $1 : 2 : 3$이겠지!" },
-          { who: "doyun", text: "자로 재 보니 짧은 변이 $5\\text{ cm}$일 때 가운데 변은 $8.7\\text{ cm}$쯤인데?" },
+          { who: "harin", text: "재 보면 짧은 변이 $5\\text{ cm}$, 가운데 변은 $8.7\\text{ cm}$쯤이야. 왜 2배가 아니지?" },
         ],
         prop: { item: "ruler" },
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "똑같은 삼각자 두 개를 붙이면 어떤 도형이 될까요?" }],
+        actors: [{ who: "pago", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised", pose: "think" }],
+        lines: [
+          { who: "junho", kind: "think", text: "2배가 아니면 몇 배지?" },
+          { who: "pago", text: "똑같은 삼각자 두 개를 붙이면 어떤 도형이 될까요?" },
+        ],
       },
     ],
     md: "먼저 $45^\\circ$ 삼각자부터 볼까요? 정사각형의 윗변 위의 점 P를 끌어 $\\overline{AB} = \\overline{AP}$가 되는 곳을 찾고, 그때 $\\angle ABP$를 확인해 보세요.",
@@ -73,6 +76,22 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3TrigHalfSquare",
           caption: "정사각형을 대각선으로 잘라 볼게요. 45°와 세 변의 길이는 어디서 나오나요?",
+        },
+        {
+          type: "check",
+          key: "deg45.see",
+          question: {
+            kind: "choice",
+            prompt: "그림과 모양이 같은 $45^\\circ$ 삼각자가 있어요. 빗변의 길이가 $6$일 때, 직각을 낀 한 변의 길이는 얼마일까요?",
+            choices: ["$3$", "$2\\sqrt{3}$", "$3\\sqrt{2}$", "$6\\sqrt{2}$"],
+            answer: 2,
+            hints: ["세 변의 길이의 비가 $1 : 1 : \\sqrt{2}$이니 빗변은 직각을 낀 변의 $\\sqrt{2}$배예요.", "직각을 낀 변은 $6 \\div \\sqrt{2}$예요. 분모를 유리화해 보세요."],
+            explain: "빗변은 직각을 낀 변의 $\\sqrt{2}$배이므로, 직각을 낀 한 변은 $\\dfrac{6}{\\sqrt{2}} = \\dfrac{6\\sqrt{2}}{2} = 3\\sqrt{2}$예요. 빗변의 절반인 $3$이 아니에요.",
+          },
+        },
+        {
+          type: "text",
+          md: "이제 세 변이 $1$, $1$, $\\sqrt{2}$인 삼각자에서 $45^\\circ$의 삼각비를 구해 봐요. $45^\\circ$와 마주 보는 변도, 낀 변도 $1$이에요.",
         },
         {
           type: "math",
@@ -115,6 +134,22 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3TrigHalfEquilateral",
           caption: "삼각자 두 개를 붙여 볼게요. 세 변의 비가 각의 비 1 : 2 : 3과 같은가요?",
+        },
+        {
+          type: "check",
+          key: "deg30-60.see",
+          question: {
+            kind: "choice",
+            prompt: "그림과 모양이 같은 $30^\\circ$, $60^\\circ$, $90^\\circ$ 삼각자가 있어요. 빗변의 길이가 $12$일 때, $60^\\circ$와 마주 보는 변의 길이는 얼마일까요?",
+            choices: ["$6$", "$8$", "$6\\sqrt{3}$", "$12\\sqrt{3}$"],
+            answer: 2,
+            hints: ["빗변이 $2$에서 $12$로 커졌어요. 나머지 두 변도 같은 배로 커져요.", "$60^\\circ$와 마주 보는 변은 그림에서 어느 변인가요?"],
+            explain: "빗변이 $2$의 6배이니, $60^\\circ$와 마주 보는 변도 $\\sqrt{3}$의 6배인 $6\\sqrt{3}$이에요. $6$은 $30^\\circ$와 마주 보는 변이고, $8$은 변의 비도 $1 : 2 : 3$이라고 여겼을 때 나오는 값이에요.",
+          },
+        },
+        {
+          type: "text",
+          md: "이 비로 $30^\\circ$와 $60^\\circ$의 삼각비를 한꺼번에 구할 수 있어요. 어느 각을 보느냐에 따라 마주 보는 변이 $1$도 되고 $\\sqrt{3}$도 돼요.",
         },
         {
           type: "math",
@@ -371,6 +406,10 @@ const lesson: Lesson = {
       question: {
         kind: "choice",
         prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\angle B = 30^\\circ$, $\\overline{AC} = 3$이에요. 변 BC 위의 점 D에 대하여 $\\angle ADC = 45^\\circ$일 때 $\\overline{BD}$의 길이는 얼마일까요?",
+        figure: {
+          anim: "M3FigTrigTwoRight",
+          alt: "각 C가 직각인 직각삼각형 ABC예요. 변 BC가 아래에 놓여 있고, 각 B에 30도, 변 AC에 3이 적혀 있어요. 변 BC 위의 점 D와 꼭짓점 A를 선분으로 이었고, 각 ADC에 45도가 적혀 있어요. 선분 BD에 물음표가 있어요.",
+        },
         choices: ["$3$", "$3\\sqrt{3}$", "$3\\sqrt{3} - 3$", "$3 - \\sqrt{3}$"],
         answer: 2,
         hints: ["$\\triangle ADC$에서 $\\tan 45^\\circ = \\dfrac{\\overline{AC}}{\\overline{DC}}$로 $\\overline{DC}$를 구해요.", "$\\triangle ABC$에서 $\\tan 30^\\circ = \\dfrac{\\overline{AC}}{\\overline{BC}}$로 $\\overline{BC}$를 구해요."],
@@ -382,18 +421,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "두 개를 붙이니 정삼각형이네! 짧은 변이 빗변의 딱 절반이야." },
-        { who: "doyun", text: "가운데 변은 짧은 변의 $\\sqrt{3}$배라서 $5\\text{ cm}$면 $8.7\\text{ cm}$쯤이구나." },
+        { who: "harin", text: "두 개를 붙이니 정삼각형이야. 그래서 짧은 변이 빗변의 절반이네." },
+        { who: "junho", text: "가운데 변은 2배가 아니라 $\\sqrt{3}$배! $5\\text{ cm}$면 $8.7\\text{ cm}$쯤 맞네." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "neutral" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "$30^\\circ$ 삼각자는 $1 : \\sqrt{3} : 2$, $45^\\circ$ 삼각자는 $1 : 1 : \\sqrt{2}$야." },
-        { who: "pago", text: "맞아요. 각이 2배여도 마주 보는 변이 2배가 되지는 않아요." },
+        { who: "minseo", text: "$30^\\circ$ 삼각자는 $1 : \\sqrt{3} : 2$, $45^\\circ$ 삼각자는 $1 : 1 : \\sqrt{2}$야." },
+        { who: "pago", text: "각이 2배여도 마주 보는 변이 2배가 되지는 않아요." },
       ],
     },
   ],
