@@ -23,19 +23,16 @@ const lesson: Lesson = {
       },
       {
         scene: "lab",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy", pose: "point" }],
         lines: [
-          { who: "junho", text: "9에서 3을 빼면 6, 상자는 6 g!", kind: "shout" },
-          { who: "harin", text: "왜 6이야? 상자는 2개인데?" },
+          { who: "junho", text: "9에서 3을 빼면 6이네. 상자는 6 g!" },
+          { who: "doyun", text: "아니지, 9를 반으로 나눠서 4.5 g 아니야?" },
         ],
       },
       {
         scene: "lab",
-        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "junho", text: "저울로 생각하니 헷갈려…", kind: "think" },
-          { who: "pago", text: "균형을 지키면서 상자 하나만 남기려면 어떻게 할까요?" },
-        ],
+        actors: [{ who: "junho", mood: "thinking" }, { who: "harin", mood: "thinking", pose: "think" }, { who: "doyun", mood: "thinking" }],
+        lines: [{ who: "harin", text: "왜 서로 다르지? 균형을 지키면서 상자 하나만 남기려면 어떻게 해야 해?" }],
       },
     ],
     md: "아래 저울의 접시 위 물건을 눌러 내려 보세요. 균형을 지키면서 상자 하나만 남길 수 있나요?",
@@ -134,6 +131,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M1BalanceSameBoth",
           caption: "한쪽만 바꿀 때와 양쪽에 똑같이 할 때 저울이 어떻게 되는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "balance-properties.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번엔 상자 $x$ 3개와 1 g 추 2개가 1 g 추 14개와 균형이에요. 상자 하나는 몇 g일까요?",
+            answer: 4,
+            unit: "g",
+            hints: ["먼저 양쪽에서 추를 똑같이 2개씩 내려요.", "상자 3개와 추 12개가 균형이에요. 양쪽을 똑같이 셋으로 나눠요."],
+            explain: "양쪽에서 2 g씩 내리면 $3x = 12$, 양쪽을 3으로 나누면 $x = 4$예요. 확인: $3 \\times 4 + 2 = 14$.",
+          },
         },
         {
           type: "text",
@@ -446,17 +455,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "lab",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$x = 3$" },
       lines: [
-        { who: "minseo", text: "양쪽에서 추 3개씩 빼고, 양쪽을 반으로 나누면 $x = 3$!" },
-        { who: "junho", text: "6 g은 상자 2개의 무게였구나. 하나는 3 g!" },
+        { who: "junho", text: "6 g은 상자 2개를 합친 무게였네. 하나는 3 g!" },
+        { who: "doyun", text: "난 추 3개를 안 내리고 반으로 나눴어. 3개씩 먼저 내려야 해." },
       ],
     },
     {
       scene: "lab",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "양쪽에 똑같이 하면 균형, 곧 등식은 그대로예요." }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "happy", pose: "point" }],
+      lines: [{ who: "minseo", text: "양쪽에 똑같이 하면 균형, 곧 등식은 그대로야." }],
     },
   ],
   summary: {

@@ -23,36 +23,31 @@ const lesson: Lesson = {
         scene: "park",
         narration: "보물찾기",
         actors: [
-          { who: "minseo", mood: "happy", pose: "point" },
-          { who: "junho", mood: "surprised" },
+          { who: "doyun", mood: "happy", pose: "point" },
+          { who: "minseo", mood: "happy" },
         ],
-        lines: [
-          { who: "minseo", text: "보물 지도에 $(4, 2)$라고 적혀 있어!" },
-          { who: "junho", text: "내가 먼저 찾을래!" },
-        ],
+        lines: [{ who: "doyun", text: "보물 지도에 $(4, 2)$라고 적혀 있어!" }],
         prop: { item: "map", label: "(4, 2)" },
       },
       {
         scene: "park",
         actors: [
-          { who: "junho", mood: "proud", pose: "cheer" },
-          { who: "harin", mood: "thinking", pose: "think" },
+          { who: "minseo", mood: "happy", pose: "point" },
+          { who: "junho", mood: "happy", pose: "point" },
         ],
         lines: [
-          { who: "junho", text: "위로 4칸, 오른쪽으로 2칸! 여기를 파자!" },
-          { who: "harin", text: "난 오른쪽으로 4칸, 위로 2칸 간 곳을 팠는데?" },
+          { who: "minseo", text: "차례대로 가면 돼. 위로 4칸, 그다음 오른쪽으로 2칸!" },
+          { who: "junho", text: "난 벌써 오른쪽으로 4칸, 위로 2칸 뛰어갔는데?" },
         ],
       },
       {
         scene: "park",
         actors: [
-          { who: "junho", mood: "worried" },
-          { who: "pago", mood: "happy", pose: "peek" },
+          { who: "minseo", mood: "thinking" },
+          { who: "doyun", mood: "thinking", pose: "think" },
+          { who: "junho", mood: "thinking" },
         ],
-        lines: [
-          { who: "junho", text: "둘 다 4와 2인데 왜 서로 다른 곳이지?" },
-          { who: "pago", text: "같은 두 수인데, 보물은 어느 쪽에 있을까요?" },
-        ],
+        lines: [{ who: "doyun", text: "둘 다 4랑 2를 썼는데 자리가 달라. 앞의 4는 어느 쪽 걸음일까?" }],
       },
     ],
     md: "아래 지도에서 점 P를 끌어 보물을 찾아보세요. 주황 화살표(오른쪽 걸음)와 파란 화살표(위쪽 걸음)를 서로 바꿔 가 보면 어떻게 될까요?",
@@ -111,8 +106,20 @@ const lesson: Lesson = {
           caption: "수직선에서 평면으로 넓혀 갈 때, 점 하나를 정하려면 수가 몇 개 필요한지 보세요.",
         },
         {
+          type: "check",
+          key: "ordered-pair.see",
+          question: {
+            kind: "choice",
+            prompt: "원점에서 오른쪽으로 1칸, 위로 5칸 간 점 R를 그림처럼 나타내면 무엇일까요?",
+            choices: ["$\\text{R}(5, 1)$", "$\\text{R}(1, 5)$", "$\\text{R}(6, 0)$"],
+            answer: 1,
+            hints: ["그림에서는 두 수를 어떤 순서로 썼나요?", "가로 걸음을 먼저, 세로 걸음을 나중에 써요."],
+            explain: "(가로, 세로) 순서이니 오른쪽 1이 앞, 위로 5가 뒤예요. $\\text{R}(1, 5)$예요.",
+          },
+        },
+        {
           type: "text",
-          md: `방금 P는 원점 O에서 **가로로 몇 걸음(주황)**, 그다음 **세로로 몇 걸음(파랑)** 갔어요. 평면에서는 이렇게 **두 수**가 있어야 위치가 하나로 정해져요.
+          md: `그림의 점 P는 원점 O에서 **가로로 몇 걸음(주황)**, 그다음 **세로로 몇 걸음(파랑)** 갔어요. 평면에서는 이렇게 **두 수**가 있어야 위치가 하나로 정해져요.
 그래서 가로 수직선(**x축**)과 세로 수직선(**y축**)을 원점 O에서 수직으로 만나게 그려요. 주황 걸음은 x축을 따라, 파란 걸음은 y축 방향으로 재요.`,
         },
         {
@@ -504,24 +511,24 @@ x축과 y축을 통틀어 **좌표축**, 두 축이 만나는 점을 **원점** 
     {
       scene: "park",
       actors: [
-        { who: "junho", mood: "surprised" },
-        { who: "harin", mood: "happy" },
+        { who: "minseo", mood: "surprised" },
+        { who: "junho", mood: "happy", pose: "cheer" },
       ],
       lines: [
-        { who: "junho", text: "앞의 수가 가로, 뒤의 수가 세로구나. 내가 판 곳은 $(2, 4)$였어!" },
-        { who: "harin", text: "오른쪽으로 4, 위로 2. 보물은 여기 있었네." },
+        { who: "minseo", text: "앞의 수가 가로, 뒤의 수가 세로구나. 난 $(2, 4)$로 갔어." },
+        { who: "junho", text: "오른쪽으로 4, 위로 2. 보물 여기 있다!" },
       ],
       prop: { item: "map", label: "(4, 2)" },
     },
     {
       scene: "park",
       actors: [
-        { who: "minseo", mood: "happy" },
-        { who: "pago", mood: "proud", pose: "point" },
+        { who: "doyun", mood: "happy" },
+        { who: "minseo", mood: "happy", pose: "point" },
       ],
       lines: [
-        { who: "minseo", text: "같은 4와 2라도 순서가 바뀌면 다른 점이야." },
-        { who: "pago", text: "그래서 (가로, 세로) 순서를 정한 두 수, 순서쌍으로 써요." },
+        { who: "doyun", text: "같은 4랑 2라도 순서가 바뀌면 다른 점이네." },
+        { who: "minseo", text: "그래서 (가로, 세로) 순서를 정해 순서쌍으로 쓰는 거야." },
       ],
     },
   ],

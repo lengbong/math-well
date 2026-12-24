@@ -19,35 +19,35 @@ const lesson: Lesson = {
         scene: "classroom",
         narration: "쉬는 시간",
         actors: [
-          { who: "junho", mood: "happy", pose: "point" },
+          { who: "doyun", mood: "happy", pose: "point" },
           { who: "minseo", mood: "neutral" },
         ],
         lines: [
-          { who: "junho", text: "선배가 알려 줬어. 항을 등호 건너편으로 넘기면 된대!" },
-          { who: "minseo", text: "그럼 $2x + 3 = 9$로 해 보자." },
+          { who: "doyun", text: "형이 알려 줬어. 항을 등호 건너편으로 넘기면 된대!" },
+          { who: "minseo", text: "그럼 $2x + 3 = 9$로 차근차근 해 볼게." },
         ],
         prop: { item: "paper", label: "$2x + 3 = 9$" },
       },
       {
         scene: "classroom",
         actors: [
-          { who: "junho", mood: "proud", pose: "cheer" },
-          { who: "minseo", mood: "thinking", pose: "think" },
+          { who: "minseo", mood: "happy", pose: "point" },
+          { who: "junho", mood: "surprised" },
         ],
         lines: [
-          { who: "junho", text: "3을 넘기면 $2x = 9 + 3$, 그러니까 $x = 6$!" },
-          { who: "minseo", text: "$x = 6$이면 좌변은 15야. 9가 아닌데?" },
+          { who: "minseo", text: "3을 넘기면 $2x = 9 + 3$, 그러니까 $x = 6$이야." },
+          { who: "junho", text: "넣어 보니까 15인데? 9가 아니잖아!" },
         ],
       },
       {
         scene: "classroom",
         actors: [
-          { who: "harin", mood: "thinking", pose: "think" },
-          { who: "pago", mood: "happy", pose: "peek" },
+          { who: "doyun", mood: "worried", pose: "think" },
+          { who: "harin", mood: "thinking" },
         ],
         lines: [
-          { who: "harin", text: "선배는 부호도 바꾸랬어. 그런데 왜 바꿔야 해?" },
-          { who: "pago", text: "건너간 $+3$은 왜 $-3$이 될까요?" },
+          { who: "doyun", text: "아, 맞다. 형이 부호도 바꾸라고 했어!" },
+          { who: "harin", text: "넘어가기만 하는데 왜 $+3$이 $-3$이 돼야 해?" },
         ],
       },
     ],
@@ -86,10 +86,6 @@ const lesson: Lesson = {
           caption: "양변에서 3을 뺀 식을 처음 식과 견주며, +3이 어디로 가서 무엇이 되는지 보세요.",
         },
         {
-          type: "math",
-          tex: "\\begin{aligned} 2x + 3 &= 9 \\\\ 2x + \\underbrace{3 - 3}_{0} &= 9 - 3 \\\\ 2x &= 9 - 3 \\end{aligned}",
-        },
-        {
           type: "check",
           key: "transpose-why.5",
           question: {
@@ -100,6 +96,14 @@ const lesson: Lesson = {
             hints: ["$-4$를 없애려면 양변에 무엇을 더해야 할까요?"],
             explain: "양변에 4를 더하면 $x - 4 + 4 = 7 + 4$, 곧 $x = 7 + 4$예요. $-4$가 우변으로 건너가며 $+4$가 됐어요. 그래서 $x = 11$이에요.",
           },
+        },
+        {
+          type: "text",
+          md: "그림에서 $2x + 3 = 9$에 한 일을 식으로 적으면 이래요.",
+        },
+        {
+          type: "math",
+          tex: "\\begin{aligned} 2x + 3 &= 9 \\\\ 2x + \\underbrace{3 - 3}_{0} &= 9 - 3 \\\\ 2x &= 9 - 3 \\end{aligned}",
         },
         {
           type: "callout",
@@ -480,24 +484,24 @@ const lesson: Lesson = {
     {
       scene: "classroom",
       actors: [
-        { who: "junho", mood: "surprised" },
-        { who: "minseo", mood: "happy" },
+        { who: "minseo", mood: "surprised" },
+        { who: "junho", mood: "happy" },
       ],
       lines: [
-        { who: "junho", text: "양변에서 3을 빼면 왼쪽 $+3$은 사라지고, 오른쪽에 $-3$이 생기네!" },
-        { who: "minseo", text: "그래서 $2x = 6$, $x = 3$이야. 넣어 보면 9로 딱 맞아." },
+        { who: "minseo", text: "그냥 넘기는 게 아니라 양변에서 3을 뺀 거였어. $x = 3$!" },
+        { who: "junho", text: "이번엔 넣어 보니까 딱 9야!" },
       ],
       prop: { item: "paper", label: "$2x + 3 - 3 = 9 - 3$" },
     },
     {
       scene: "classroom",
       actors: [
-        { who: "pago", mood: "proud", pose: "point" },
-        { who: "junho", mood: "happy", pose: "cheer" },
+        { who: "harin", mood: "happy", pose: "point" },
+        { who: "doyun", mood: "happy" },
       ],
       lines: [
-        { who: "pago", text: "맞아요. 이항은 양변에서 같은 수를 빼는 일을 줄여 쓴 거예요." },
-        { who: "junho", text: "이유를 아니까 이제 외울 필요가 없겠다!" },
+        { who: "harin", text: "왼쪽 $+3$은 사라지고 오른쪽에 $-3$이 생겨서 부호가 바뀌는구나." },
+        { who: "doyun", text: "형 말은 그걸 짧게 줄인 거였네." },
       ],
     },
   ],

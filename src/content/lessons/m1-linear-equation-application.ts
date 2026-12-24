@@ -20,35 +20,37 @@ const lesson: Lesson = {
         narration: "선물 포장",
         actors: [
           { who: "doyun", mood: "happy", pose: "point" },
-          { who: "junho", mood: "neutral" },
+          { who: "minseo", mood: "neutral" },
         ],
-        lines: [
-          { who: "doyun", text: "리본 30 cm를 두 도막으로 자를 거야. 긴 쪽이 4 cm 더 길게!" },
-          { who: "junho", text: "쉽지! 내가 해 볼게." },
-        ],
+        lines: [{ who: "doyun", text: "리본 30 cm를 두 도막으로 자를 거야. 긴 쪽이 4 cm 더 길게!" }],
         prop: { item: "ruler", label: "리본 30 cm" },
       },
       {
         scene: "home",
         actors: [
-          { who: "junho", mood: "proud", pose: "cheer" },
+          { who: "doyun", mood: "proud", pose: "cheer" },
+          { who: "junho", mood: "happy" },
+        ],
+        lines: [{ who: "doyun", text: "일단 반으로 15 cm씩 싹둑! 긴 쪽에는 4 cm를 더 붙이면 돼." }],
+      },
+      {
+        scene: "home",
+        actors: [
           { who: "minseo", mood: "thinking", pose: "think" },
+          { who: "doyun", mood: "worried" },
         ],
         lines: [
-          { who: "junho", text: "반으로 15 cm씩 자르고, 긴 쪽에 4 cm를 더하면 19 cm!" },
-          { who: "minseo", text: "그럼 합이 34 cm야. 리본은 30 cm뿐인데?" },
+          { who: "minseo", text: "그러면 합이 34 cm여야 해. 리본은 30 cm뿐인걸." },
+          { who: "doyun", text: "어, 붙일 4 cm가 없네!" },
         ],
       },
       {
         scene: "home",
         actors: [
-          { who: "doyun", mood: "worried" },
-          { who: "pago", mood: "happy", pose: "peek" },
+          { who: "junho", mood: "surprised", pose: "point" },
+          { who: "doyun", mood: "thinking" },
         ],
-        lines: [
-          { who: "doyun", text: "더 줄 4 cm는 어디서 가져오지?" },
-          { who: "pago", text: "짧은 도막은 몇 cm로 잘라야 할까요?" },
-        ],
+        lines: [{ who: "junho", text: "새 리본 가져왔어! 이번엔 짧은 도막을 몇 cm로 잘라야 해?" }],
       },
     ],
     md: "아래 그림에서 위 막대는 두 도막을 이은 길이, 아래 막대는 처음 리본이에요. 짧은 도막의 길이 $x$를 바꿔 두 막대의 끝을 맞춰 보세요.",
@@ -100,6 +102,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M1RibbonBarModel",
           caption: "처음의 리본 문제를 막대로 풀어요. 막대 두 줄이 어떻게 식이 되고 답이 되는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "sentence-to-picture.see",
+          question: {
+            kind: "numeric",
+            prompt: "리본이 50 cm이고 긴 도막이 8 cm 더 길다면, 짧은 도막은 몇 cm일까요?",
+            answer: 21,
+            unit: "cm",
+            hints: ["짧은 도막을 $x$ cm라 하면 긴 도막은 $(x + 8)$ cm예요.", "두 막대에서 8 cm를 먼저 떼면 $x$ 두 개가 남아요."],
+            explain: "$x + (x + 8) = 50$에서 $2x = 42$, $x = 21$이에요. 확인: $21 + 29 = 50$.",
+          },
         },
         {
           type: "callout",
@@ -519,12 +533,12 @@ const lesson: Lesson = {
     {
       scene: "home",
       actors: [
-        { who: "junho", mood: "surprised" },
-        { who: "doyun", mood: "happy" },
+        { who: "doyun", mood: "surprised" },
+        { who: "junho", mood: "happy", pose: "cheer" },
       ],
       lines: [
-        { who: "junho", text: "4 cm를 먼저 떼면 26 cm, 반으로 나누면 짧은 도막은 13 cm구나!" },
-        { who: "doyun", text: "긴 도막은 17 cm. 합이 딱 30 cm야." },
+        { who: "doyun", text: "4 cm를 먼저 떼고 반으로 나눠야 했어. 짧은 도막은 13 cm!" },
+        { who: "junho", text: "긴 도막 17 cm까지, 새 리본이 딱 맞게 잘렸다!" },
       ],
       prop: { item: "paper", label: "$x + (x + 4) = 30$" },
     },
@@ -535,7 +549,7 @@ const lesson: Lesson = {
         { who: "pago", mood: "proud", pose: "point" },
       ],
       lines: [
-        { who: "minseo", text: "차도 $17 - 13 = 4$ cm로 맞아." },
+        { who: "minseo", text: "합은 30 cm, 차는 $17 - 13 = 4$ cm로 맞아." },
         { who: "pago", text: "같은 양을 막대 두 줄로 그리면 방정식이 보여요." },
       ],
     },
