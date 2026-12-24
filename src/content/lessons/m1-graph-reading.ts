@@ -31,19 +31,16 @@ const lesson: Lesson = {
       },
       {
         scene: "home",
-        actors: [{ who: "junho", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy", pose: "point" }],
         lines: [
-          { who: "junho", text: "쭉 올라갔다가 내려왔네? 언덕을 넘어갔다 온 거구나!" },
-          { who: "minseo", text: "그런데 세로축에 '집에서 떨어진 거리'라고 쓰여 있어." },
+          { who: "junho", text: "쭉 올라갔다가 내려왔네. 언덕을 넘은 거구나!" },
+          { who: "doyun", text: "세로축이 '집에서 떨어진 거리'라던데?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "그럼 평평한 곳은 뭐야? 두 군데나 있는데." },
-          { who: "pago", text: "그래프만 보고 민지가 언제 걷고, 쉬고, 서둘렀는지 알 수 있을까요?" },
-        ],
+        actors: [{ who: "kid", name: "민지", mood: "happy", pose: "point" }, { who: "junho", mood: "thinking" }, { who: "doyun", mood: "thinking" }],
+        lines: [{ who: "kid", text: "내가 언제 걷고, 쉬고, 서둘렀는지 그래프만 보고 알 수 있겠어?" }],
       },
     ],
     md: "가로는 **집을 나선 뒤 흐른 시간**, 세로는 **집에서 떨어진 거리**예요. ▶를 누르거나 시간 막대를 움직여, 점이 오른쪽으로 걸어가며 남기는 발자국(선)을 따라가 보세요.",
@@ -103,6 +100,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M1WalkDistanceGraph",
           caption: "민지가 공원에 다녀와요. 평평한 길과 그래프를 나란히 놓고, 멀어질 때·쉴 때·돌아올 때 점이 어디로 가는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "up-flat-down.see",
+          question: {
+            kind: "choice",
+            prompt: "세로축을 **공원**에서 떨어진 거리로 바꿨어요. 민지가 공원에서 집으로 걸어오는 동안 그래프는 어떤 모양일까요?",
+            choices: ["오른쪽 위로 올라가요", "가로로 평평해요", "오른쪽 아래로 내려가요"],
+            answer: 0,
+            hints: ["이번에 재는 거리는 어디에서부터인가요?", "집으로 걸어올수록 공원에서는 가까워질까요, 멀어질까요?"],
+            explain: "집으로 올수록 공원에서는 멀어져요. 거리가 늘어나니 그래프는 **오른쪽 위로 올라가요**.",
+          },
         },
         {
           type: "callout",
@@ -472,12 +481,12 @@ const lesson: Lesson = {
     {
       scene: "home",
       actors: [
-        { who: "minseo", mood: "happy" },
-        { who: "pago", mood: "proud", pose: "point" },
+        { who: "doyun", mood: "happy" },
+        { who: "harin", mood: "happy", pose: "point" },
       ],
       lines: [
-        { who: "minseo", text: "걷고, 쉬고, 뛰고, 쉬고, 뛰어서 돌아왔네. 7분 이야기가 다 보여." },
-        { who: "pago", text: "축이 무엇인지 먼저 읽으면, 그래프가 이야기를 들려줘요." },
+        { who: "doyun", text: "걷고, 쉬고, 뛰고, 쉬고, 뛰어서 돌아왔네." },
+        { who: "harin", text: "축이 무엇인지 먼저 읽으니까 7분 이야기가 다 들려!" },
       ],
     },
   ],
