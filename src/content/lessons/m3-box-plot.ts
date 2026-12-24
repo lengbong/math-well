@@ -49,18 +49,18 @@ const lesson: Lesson = {
       },
       {
         scene: "sports",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "반마다 평균 하나씩만 적으면 끝이죠!" },
-          { who: "minseo", text: "평균만으로는 기록이 어떻게 퍼졌는지 모르잖아." },
+          { who: "doyun", text: "반마다 평균 하나만 적으면 한눈에 보이겠지!" },
+          { who: "junho", text: "어? 그럼 45회 한 친구는 티도 안 나잖아." },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "harin", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [
-          { who: "harin", text: "그래프 여덟\u00a0장은 너무 많고, 수\u00a0하나는 너무 적고…" },
-          { who: "pago", text: "기록 11개를 수\u00a0몇\u00a0개로 줄이면, 퍼진 모양까지 한\u00a0줄로 그릴 수 있을까요?" },
+          { who: "junho", text: "그렇다고 11개를 다 적으면 여덟\u00a0반은 너무 많고…" },
+          { who: "pago", text: "수 몇 개로 퍼진 모양까지 한\u00a0줄에 그릴 수 있을까요?" },
         ],
       },
     ],
@@ -165,8 +165,20 @@ const lesson: Lesson = {
           caption: "다섯 개의 수만 수직선으로 내려 상자그림을 그리고, 네 부분에 몇 명씩 있는지 세어 보세요.",
         },
         {
+          type: "check",
+          key: "draw.see",
+          question: {
+            kind: "choice",
+            prompt: "다른 모둠의 다섯 수는 차례로 $5,\\ 8,\\ 17,\\ 20,\\ 22$(회)예요. 네 부분 가운데 기록이 가장 **촘촘히** 모여 있는 곳은 어디일까요?",
+            choices: ["5회부터 8회까지", "8회부터 17회까지", "17회부터 20회까지", "20회부터 22회까지"],
+            answer: 3,
+            hints: ["네 부분에는 사람이 거의 같은 수만큼 있어요.", "같은 수의 사람이 좁은 곳에 있을수록 촘촘해요. 네 부분의 길이를 구해 봐요."],
+            explain: "네 부분의 길이는 차례로 $3$, $9$, $3$, $2$회예요. 사람 수는 거의 같으니 길이가 가장 짧은 **20회부터 22회까지**가 가장 촘촘해요.",
+          },
+        },
+        {
           type: "text",
-          md: `최솟값, 제1사분위수, 제2사분위수, 제3사분위수, 최댓값 다섯 개의 수로 **상자그림**을 그려요.
+          md: `정리하면, 최솟값, 제1사분위수, 제2사분위수, 제3사분위수, 최댓값 다섯 개의 수로 **상자그림**을 그려요.
 
 - 제1사분위수에서 제3사분위수까지 **상자**를 그려요.
 - 상자 안 제2사분위수(중앙값) 자리에 **세로선**을 그어요.
@@ -473,10 +485,10 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       lines: [
-        { who: "minseo", text: "12,\u00a020,\u00a027,\u00a033,\u00a045. 다섯\u00a0개의 수면 한\u00a0줄로 그려져." },
-        { who: "junho", text: "그럼 여덟\u00a0반도 상자그림 여덟\u00a0줄이면 한눈에 보이겠다!" },
+        { who: "doyun", text: "평균 하나보다 다섯\u00a0수가 훨씬 잘 보이네." },
+        { who: "junho", text: "여덟\u00a0반도 상자그림 여덟\u00a0줄이면 한눈에 보이겠다!" },
       ],
     },
     {

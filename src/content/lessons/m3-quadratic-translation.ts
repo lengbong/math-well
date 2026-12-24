@@ -26,20 +26,17 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "$y = -(x + 2)^2$" },
         lines: [
-          { who: "junho", text: "오른쪽으로 2니까 $x$에 2를 더하면 끝!" },
-          { who: "harin", text: "오른쪽이면 꼭\u00a0더하기야? 왜?" },
+          { who: "harin", text: "오른쪽은 수가 커지는 쪽이잖아. $x$에 2를 더하면 돼!" },
+          { who: "junho", text: "어? 새 꼭대기 $x = 2$를 넣으니까 $-16$인데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "minseo", text: "새 꼭대기는 $x = 2$야. 거기서 $y$가\u00a0$0$이 나와야 해." },
-          { who: "pago", text: "그럼 괄호\u00a0안은 $x + 2$일까요, $x - 2$일까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "harin", mood: "worried" }],
+        lines: [{ who: "doyun", text: "괄호\u00a0안을 어떻게 써야 $x = 2$가 꼭대기가 될까?" }],
       },
     ],
     md: "아래에서 파란 꼭짓점을 오른쪽으로 2만큼 끌어 보세요. 식의 괄호 안은 어떻게 바뀌나요?",
@@ -110,6 +107,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3ParabolaShiftTable",
           caption: "새 그래프의 높이는 원래 그래프의 어느 $x$에서 왔나요? 표의 두 $x$ 칸을 견줘 보세요.",
+        },
+        {
+          type: "check",
+          key: "shift-x.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 $y = x^2$의 그래프를 **왼쪽**으로 3만큼 옮겼어요. 새 그래프의 $x = 4$에서의 높이는, 원래 그래프의 $x$가 얼마일 때의 높이와 같을까요?",
+            answer: 7,
+            hints: ["새 그래프의 점은 원래 그래프의 점이 왼쪽으로 3만큼 간 거예요.", "거꾸로 원래 자리로 돌아가려면 어느 쪽으로 몇 칸 가야 하나요?"],
+            explain: "새 그래프의 점은 원래 점에서 왼쪽으로 3만큼 간 것이에요. 그러니 $x = 4$의 높이는 오른쪽으로 3만큼 되돌아간 원래 그래프의 $x = 7$에서 왔어요.",
+          },
         },
         {
           type: "callout",
@@ -377,11 +385,11 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$y = -(x - 2)^2$" },
       lines: [
-        { who: "junho", text: "내 식에 $x = 2$를 넣으면 $-16$이네. 꼭대기가 아니잖아!" },
-        { who: "minseo", text: "빼야 해. 그래야 $x = 2$에서 괄호 안이 $0$이 돼." },
+        { who: "harin", text: "빼야 했구나! 그래야 $x = 2$에서 괄호 안이 $0$이 돼." },
+        { who: "junho", text: "아까 $-16$이 나온 까닭을 알겠다." },
       ],
     },
     {
