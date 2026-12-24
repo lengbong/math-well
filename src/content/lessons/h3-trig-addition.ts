@@ -28,25 +28,25 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "neutral" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "thinking" }, { who: "junho", mood: "happy" }],
         lines: [
-          { who: "minseo", text: "$\\sin 30^\\circ$와 $\\sin 45^\\circ$는 외웠어. 그럼 $\\sin 75^\\circ$는 얼마일까?" },
-          { who: "harin", text: "$75^\\circ$는 외운 표에 없는데…" },
+          { who: "harin", text: "$\\sin 30^\\circ$와 $\\sin 45^\\circ$는 외웠는데, $\\sin 75^\\circ$는 표에 없네." },
+          { who: "junho", text: "$75^\\circ$면 $45^\\circ$ 돌리고 $30^\\circ$ 더 돌린 거잖아." },
         ],
-        prop: { item: "paper", label: "$\\sin 30^\\circ = \\frac{1}{2},\\ \\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$" },
+        prop: { item: "paper", label: "$\\frac{1}{2},\\ \\frac{\\sqrt{2}}{2}$" },
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "$75^\\circ = 45^\\circ + 30^\\circ$니까 두\u00a0값을 더하면 돼. 약\u00a0$1.207$!" },
-          { who: "doyun", text: "어? 사인값은 높이라서 반지름 1을 못 넘잖아." },
+          { who: "doyun", text: "계단 오르듯 두\u00a0높이를 더하면 되지. 약\u00a0$1.207$이야." },
+          { who: "minseo", text: "사인값은 반지름이 1인 원 위의 높이인데, 1을 넘을 수 있어?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "worried" }, { who: "pago", mood: "happy", pose: "point" }],
-        lines: [{ who: "pago", text: "두 각을 이어서 돌리면, 사인값은 어떻게 계산해야 할까요?" }],
+        actors: [{ who: "junho", mood: "surprised", pose: "cheer" }, { who: "doyun", mood: "surprised" }],
+        lines: [{ who: "junho", text: "팔을 $45^\\circ$ 들고 $30^\\circ$ 더 들어도 팔\u00a0길이보단 낮아. 그럼 높이는 어떻게 구해?" }],
       },
     ],
     md: "아래는 $45^\\circ$만큼 돌리고 다시 $30^\\circ$만큼 돌린 그림이에요. 빨간 '그냥 더한 값'과 점의 진짜 높이를 비교해 보세요.",
@@ -146,8 +146,20 @@ const lesson: Lesson = {
           caption: "빗변 1인 직각삼각형을 통째로 돌리면 높이가 어떻게 두 조각으로 나뉘는지 지켜보세요.",
         },
         {
+          type: "check",
+          key: "sin-addition.see",
+          question: {
+            kind: "choice",
+            prompt: "$\\beta$는 그대로 두고, 그림의 삼각형을 더 돌려 $\\alpha$가 $90^\\circ$가 되게 했어요. 이때 P의 높이는 얼마일까요?",
+            choices: ["$\\cos\\beta + \\sin\\beta$", "$1$", "$\\sin\\beta$", "$\\cos\\beta$"],
+            answer: 3,
+            hints: ["파랑 조각이 똑바로 서요. 그러면 초록 조각은 어떻게 놓이나요?", "초록 조각은 파랑 조각과 직각이라 가로로 누워요. 누운 조각의 높이는 얼마인가요?"],
+            explain: "파랑 조각은 똑바로 서서 높이가 길이 그대로 $\\cos\\beta$예요. 초록 조각은 가로로 누워 높이가 0이에요. 쌓은 높이는 $\\cos\\beta + 0 = \\cos\\beta$예요.",
+          },
+        },
+        {
           type: "text",
-          md: `O에서 각 α 방향으로 $\\textcolor{${B}}{\\cos\\beta}$만큼 가서 Q, 거기서 직각으로 $\\textcolor{${G}}{\\sin\\beta}$만큼 가면 각 $\\alpha + \\beta$의 점 P에 닿아요(빗변 1인 직각삼각형 OQP).\n\n**파랑 조각의 높이**는 빗변 $\\textcolor{${B}}{\\cos\\beta}$에 $\\sin\\alpha$를 곱한 것이에요. **초록 조각**은 세로선과 각 α를 이루니 높이가 $\\textcolor{${G}}{\\sin\\beta}$에 $\\cos\\alpha$를 곱한 것이에요. 두 높이를 쌓으면 P의 높이예요.`,
+          md: `다시 각 α가 예각인 그림으로 돌아와 정리해요. O에서 각 α 방향으로 $\\textcolor{${B}}{\\cos\\beta}$만큼 가서 Q, 거기서 직각으로 $\\textcolor{${G}}{\\sin\\beta}$만큼 가면 각 $\\alpha + \\beta$의 점 P에 닿아요(빗변 1인 직각삼각형 OQP).\n\n**파랑 조각의 높이**는 빗변 $\\textcolor{${B}}{\\cos\\beta}$에 $\\sin\\alpha$를 곱한 것이에요. **초록 조각**은 세로선과 각 α를 이루니 높이가 $\\textcolor{${G}}{\\sin\\beta}$에 $\\cos\\alpha$를 곱한 것이에요. 두 높이를 쌓으면 P의 높이예요.`,
         },
         {
           type: "callout",
@@ -414,17 +426,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "$\\sin 75^\\circ$는 약 $0.966$이었어. 그냥 더한 값이 아니네." },
+        { who: "doyun", text: "$\\sin 75^\\circ$는 약 $0.966$이었어. 계단처럼 쌓으면 안 됐네." },
         { who: "minseo", text: "높이가 두 조각이야. 조각마다 한 각의 $\\sin$에 다른 각의 $\\cos$이 곱해져." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "그래서 1을 넘지 않는구나." },
+        { who: "junho", text: "팔로 해 본 대로네. 아무리 더 돌려도 1을 안 넘어!" },
         { who: "pago", text: "각을 더할 때는 덧셈정리로 계산해요." },
       ],
     },

@@ -24,27 +24,27 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "park",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho" }],
         lines: [
-          { who: "doyun", text: "내 드론은 A에서 1초마다 오른쪽으로 2칸, 위로 1칸씩 똑같이 날아." },
-          { who: "minseo", text: "1초, 2초 뒤에 어디 있는지 모눈에 적어 볼게." },
+          { who: "doyun", text: "드론이 방금 A를 지났어. 1초마다 오른쪽 2칸, 위로 1칸씩 똑같이 날아." },
+          { who: "junho", text: "1초, 2초, 3초! 지나는 자리마다 점을 찍을게." },
         ],
         prop: { item: "phone" },
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "happy" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "1초, 2초, 3초 자리만 찍히니까 점이 띄엄띄엄 놓이겠지. 출발 전은 없고!" },
+          { who: "junho", text: "다 모아도 띄엄띄엄 점\u00a0몇\u00a0개뿐이겠네. A보다 전은 없고!" },
           { who: "minseo", text: "그럼 1.5초일 때 드론은 어디에도 없는\u00a0걸까?" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", mood: "happy", pose: "point" }],
         lines: [
-          { who: "harin", text: "왜 1초 전은 없어? 그때도 드론은 날고 있었잖아." },
-          { who: "pago", text: "2초 뒤, 3.5초 뒤, 1초 전까지, 드론이 지나는 자리를 모두 모으면 어떤 모양일까요?" },
+          { who: "doyun", text: "A에 오기 1초 전에도 드론은 날고 있었는데." },
+          { who: "pago", text: "3.5초 뒤도, 1초 전도 빠짐없이 자리를 모두 모으면 어떤 모양일까요?" },
         ],
       },
     ],
@@ -102,12 +102,6 @@ const lesson: Lesson = {
           caption: "드론의 발자국을 t가 음수일 때, 분수일 때까지 하나씩 모으면 어떤 모양이 되는지 보세요.",
         },
         {
-          type: "text",
-          md: `$t$가 음수면 뒤로 걸어요. $t$가 0.5처럼 분수이면 반걸음이에요. $t$에 **모든 실수**를 넣어 생긴 점을 다 모으면, A를 지나고 $${U("\\vec{u}")}$ 방향으로 뻗은 **직선**이 돼요.
-
-그래서 $\\vec{p} = \\vec{a} + t\\vec{u}$ ($t$는 실수)를 이 직선의 **벡터방정식**이라고 해요. 직선 위의 점마다 $t$가 딱 하나씩 정해져요.`,
-        },
-        {
           type: "check",
           key: "trail.2",
           question: {
@@ -118,6 +112,12 @@ const lesson: Lesson = {
             answer: 0,
             explain: "$(4, 2) - (-2, -1) = (6, 3) = 3\\vec{u}$이니 $t = 3$인 점이에요. 다른 점들은 A에서의 화살표가 $(2, 1)$의 실수배가 아니에요.",
           },
+        },
+        {
+          type: "text",
+          md: `발자국을 말로 정리해 볼게요. $t$가 음수면 뒤로 걸어요. $t$가 0.5처럼 분수이면 반걸음이에요. $t$에 **모든 실수**를 넣어 생긴 점을 다 모으면, A를 지나고 $${U("\\vec{u}")}$ 방향으로 뻗은 **직선**이 돼요.
+
+그래서 $\\vec{p} = \\vec{a} + t\\vec{u}$ ($t$는 실수)를 이 직선의 **벡터방정식**이라고 해요. 직선 위의 점마다 $t$가 딱 하나씩 정해져요.`,
         },
         {
           type: "callout",
@@ -439,16 +439,16 @@ $x$, $y$, $z$마다 $t$를 구해 등호로 이으면 공간의 직선의 방정
       scene: "park",
       actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "junho", text: "띄엄띄엄이 아니었어! 1.5초에도, 1초 전에도 드론은 같은 직선 위에 있었네." },
+        { who: "junho", text: "점 몇\u00a0개가 아니라 직선이네! 1.5초도, 1초 전도 다 그\u00a0위에 있어." },
         { who: "minseo", text: "$t$에 모든 실수를 넣으니까 발자국이 빈틈없이 이어졌어." },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", pose: "peek" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "doyun", text: "그럼 드론이 날아간 길은 $\\vec{p} = \\vec{a} + t\\vec{u}$ 한\u00a0줄로 적으면 되겠다." },
-        { who: "pago", text: "맞아요. 그게 직선의 벡터방정식이에요." },
+        { who: "doyun", text: "내 드론이 날아간 길을 $\\vec{p} = \\vec{a} + t\\vec{u}$ 한\u00a0줄로 적을 수 있겠다." },
+        { who: "harin", text: "그 한\u00a0줄이 직선의 벡터방정식이구나." },
       ],
     },
   ],

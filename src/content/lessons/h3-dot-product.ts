@@ -25,28 +25,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "outdoors",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin" }],
+        narration: "눈 쌓인 들판",
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "harin" }],
         lines: [
-          { who: "doyun", text: "썰매에 짐을 싣고 줄로 끌고 가자!" },
+          { who: "junho", text: "썰매에 짐도 실었겠다, 줄로 끌고 간다! 영차!" },
           { who: "harin", text: "썰매는 땅을 따라 가는데, 줄은 비스듬히 위로 당기네." },
         ],
         prop: { item: "box" },
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "neutral", pose: "think" }],
         lines: [
-          { who: "junho", text: "당기는 힘은 전부 썰매를 앞으로 보내는 데 쓰여. 세게만 당기면 돼!" },
-          { who: "minseo", text: "줄은 위로도 당기는데, 그\u00a0몫도 앞으로 가는 데 쓰일까?" },
+          { who: "minseo", text: "당긴 힘은 줄을 타고 다 썰매로\u00a0가. 전부 앞으로 보내는 데 쓰여." },
+          { who: "doyun", text: "위로 들리는 힘도 있잖아. 앞으로는 딱 절반 아닐까?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "그럼 앞으로 가는 데 쓰이는 건 얼마만큼이야?" },
-          { who: "pago", text: "비스듬히 당기는 힘 가운데 썰매를 앞으로 보내는 몫은 얼마일까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "surprised" }],
+        lines: [{ who: "harin", text: "비스듬히 당긴 힘 가운데 썰매를 앞으로 보내는 몫은 어떻게 잴까?" }],
       },
     ],
   },
@@ -68,8 +66,20 @@ const lesson: Lesson = {
           caption: "썰매를 끄는 줄의 그림자가 어떻게 생기고, 줄의 각에 따라 어떻게 달라지는지 보세요.",
         },
         {
+          type: "check",
+          key: "shadow.see",
+          question: {
+            kind: "choice",
+            prompt: "그림의 $\\vec{b}$에서 끝점만 **똑바로 위로** 더 끌어 올렸어요. 화살표는 더 길어지고 더 세워졌어요. 내적 $\\vec{a} \\cdot \\vec{b}$는 어떻게 될까요?",
+            choices: ["커져요", "작아져요", "그대로예요"],
+            answer: 2,
+            hints: ["빛은 위에서 똑바로 내려와요. 끝점이 똑바로 위로 올라가면 초록 그림자의 끝은 어디인가요?", "내적은 $|\\vec{a}|$에 그림자 길이를 곱한 수예요. 둘 가운데 달라진 것이 있나요?"],
+            explain: "끝점이 똑바로 위로 올라가면 그림자는 그대로예요. $|\\vec{a}|$도 그대로이니 내적도 그대로예요. 위로 더 당긴 몫은 그림자에 나타나지 않아요.",
+          },
+        },
+        {
           type: "text",
-          md: `주황 화살표 $${vb}$를 파란 화살표 $${va}$의 직선 위로 수직으로 비추면 초록 그림자가 생겨요. 그 길이는 직각삼각형에서 **빗변 × cos**이라 $${G("|\\vec{b}|\\cos\\theta")}$예요($\\theta$는 두 화살표가 벌어진 각).
+          md: `그림자를 식으로 써 볼게요. 주황 화살표 $${vb}$를 파란 화살표 $${va}$의 직선 위로 수직으로 비추면 초록 그림자가 생겨요. 그 길이는 직각삼각형에서 **빗변 × cos**이라 $${G("|\\vec{b}|\\cos\\theta")}$예요($\\theta$는 두 화살표가 벌어진 각).
 
 이 그림자 길이에 파란 화살표의 길이를 곱한 수를 $${va}$와 $${vb}$의 **내적**이라 하고 $\\vec{a} \\cdot \\vec{b}$로 써요. '두 화살표가 같은 쪽을 얼마나 함께 가는지'를 재는 수예요.`,
         },
@@ -410,18 +420,18 @@ $\\vec{a} = (3, 1)$, $\\vec{b} = (1, 2)$이면 내적은 $3 + 2 = 5$, 길이는 
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "힘이 다 쓰이는 게 아니었어. 그림자 3칸만큼만 앞으로 가는 데 쓰여!" },
-        { who: "minseo", text: "줄을 눕힐수록 그림자가 길어져서 더 많이 쓰이고." },
+        { who: "minseo", text: "전부가 아니었네. 위에서 비춘 그림자만큼만 앞으로 가는 데 쓰여." },
+        { who: "doyun", text: "늘 절반인 것도 아니야. 줄을 눕힐수록 그림자가 길어지거든." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "harin", text: "그림자 길이에 가는 쪽 화살표의 길이를 곱하면 수 하나가 나오네." },
-        { who: "pago", text: "맞아요. 그 수가 두 벡터의 내적이에요." },
+        { who: "harin", text: "그림자 길이에 가는 쪽 화살표의 길이를 곱한 수, 그게 내적이구나." },
+        { who: "junho", text: "그럼 난 줄을 더 눕혀서 끌래!" },
       ],
     },
   ],

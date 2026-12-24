@@ -26,28 +26,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "outdoors",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin" }],
+        narration: "강가에서",
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "harin" }],
         lines: [
-          { who: "doyun", text: "보트로 강 건너편까지 오른쪽으로 4칸만 저어 가면 돼!" },
+          { who: "junho", text: "내가 저을게! 강 건너편까지 오른쪽으로 4칸이야." },
           { who: "harin", text: "그동안 강물이 배를 위로 3칸 떠밀 텐데?" },
         ],
         prop: { anim: "H3BoatRiverArrows", t: 0 },
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "neutral", pose: "think" }, { who: "harin", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "젓는 4칸에 떠밀리는 3칸, 합쳐서 7칸 간 거지!" },
-          { who: "minseo", text: "배는 비스듬히 갔는데 그냥 더해도 될까?" },
+          { who: "doyun", text: "만보기처럼 세면 되지. 4칸에\u00a03칸, 합쳐서 7칸 가는 거네." },
+          { who: "harin", text: "배는 꺾지 않고 비스듬히 가는데, 그래도 7칸일까?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "두 움직임이 한꺼번에 일어나면 어떻게 합쳐?" },
-          { who: "pago", text: "배가 실제로 움직인 길은 어떤 화살표이고, 길이는 몇 칸일까요?" },
-        ],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        lines: [{ who: "junho", text: "일단 건너 보자! 내가 간\u00a0길을 화살표로 그리면, 길이는 몇\u00a0칸일까?" }],
       },
     ],
   },
@@ -105,15 +103,6 @@ const lesson: Lesson = {
           caption: "배가 젓는 화살표와 물이 미는 화살표를 어떻게 합치는지, 순서를 바꾸면 어떻게 되는지 보세요.",
         },
         {
-          type: "text",
-          md: `파란 화살표 $${va}$만큼 간 다음, **그 끝에서** 주황 화살표 $${vb}$만큼 더 가요. 처음 자리에서 마지막 자리로 가는 초록 화살표가 $${G("\\vec{a} + \\vec{b}")}$예요.
-
-순서를 바꿔 $${vb}$를 먼저 가도 같은 곳에 닿아요(점선). 두 길이 평행사변형의 두 변을 따라가니까요. 그래서 $${va} + ${vb} = ${vb} + ${va}$예요.
-
-화살표를 점 이름으로 쓰면 더 짧아요. A에서 B로 간 다음 B에서 C로 가면, 결국 A에서 C로 간 것이에요.`,
-        },
-        { type: "math", tex: "\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}" },
-        {
           type: "check",
           key: "add.3",
           question: {
@@ -125,6 +114,15 @@ const lesson: Lesson = {
             explain: "가로는 오른쪽 $2 + 1 = 3$칸, 세로는 위로 1칸 갔다가 아래로 3칸이라 결국 아래로 2칸이에요.",
           },
         },
+        {
+          type: "text",
+          md: `그림에서 한 일을 정리해 볼게요. 파란 화살표 $${va}$만큼 간 다음, **그 끝에서** 주황 화살표 $${vb}$만큼 더 가요. 처음 자리에서 마지막 자리로 가는 초록 화살표가 $${G("\\vec{a} + \\vec{b}")}$예요.
+
+순서를 바꿔 $${vb}$를 먼저 가도 같은 곳에 닿아요(점선). 두 길이 평행사변형의 두 변을 따라가니까요. 그래서 $${va} + ${vb} = ${vb} + ${va}$예요.
+
+화살표를 점 이름으로 쓰면 더 짧아요. A에서 B로 간 다음 B에서 C로 가면, 결국 A에서 C로 간 것이에요.`,
+        },
+        { type: "math", tex: "\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}" },
         {
           type: "callout",
           tone: "idea",
@@ -400,6 +398,10 @@ $${va}$와 $${vb}$가 **평행하지 않으면**, $m$과 $n$에 분수 같은 �
       question: {
         kind: "choice",
         prompt: "평행사변형 ABCD에서 $\\overrightarrow{AB} = \\vec{a}$, $\\overrightarrow{AD} = \\vec{b}$예요. 변 CD의 중점을 M이라 할 때, $\\overrightarrow{AM}$을 $\\vec{a}$, $\\vec{b}$로 나타내면 무엇일까요?",
+        figure: {
+          anim: "H3FigMidpointArrow",
+          alt: "평행사변형 ABCD예요. A는 왼쪽 아래, B는 오른쪽 아래, C는 오른쪽 위, D는 왼쪽 위에 있어요. A에서 B로 가는 화살표에 벡터 a, A에서 D로 가는 화살표에 벡터 b라고 적혀 있어요. 변 CD의 가운데에 점 M이 있고, A에서 M으로 가는 화살표에 물음표가 있어요.",
+        },
         choices: ["$\\vec{b} + \\frac{1}{2}\\vec{a}$", "$\\vec{a} + \\frac{1}{2}\\vec{b}$", "$\\frac{1}{2}\\vec{a} + \\frac{1}{2}\\vec{b}$", "$\\vec{b} - \\frac{1}{2}\\vec{a}$"],
         answer: 0,
         hints: ["A에서 M까지 화살표를 이어 붙여 가요. 먼저 A → D, 그다음 D → M이에요.", "$\\overrightarrow{DC}$는 $\\overrightarrow{AB}$와 같은 벡터예요. M은 그 절반 지점이에요."],
@@ -413,6 +415,11 @@ $${va}$와 $${vb}$가 **평행하지 않으면**, $m$과 $n$에 분수 같은 �
       question: {
         kind: "numeric",
         prompt: "$|\\vec{a}| = 2$, $|\\vec{b}| = 3$이고, 두 벡터를 같은 점에서 출발시켰을 때 벌어진 각이 $60^\\circ$예요. $|\\vec{a} + \\vec{b}|^2$의 값은 얼마일까요?",
+        figure: {
+          anim: "H3FigTwoArrows",
+          params: { a: 2, b: 3, deg: 60 },
+          alt: "한 점에서 출발하는 두 화살표예요. 벡터 a의 크기는 2, 벡터 b의 크기는 3이고, 두 화살표 사이의 각이 60도예요.",
+        },
         answer: 19,
         hints: [
           "비스듬한 $\\vec{a}$를 가로와 세로로 나눠 보면 어떨까요? $\\vec{b}$는 가로로 놓고, $\\vec{a}$는 그 위로 $60^\\circ$ 세워 그려요.",
@@ -426,10 +433,10 @@ $${va}$와 $${vb}$가 **평행하지 않으면**, $m$과 $n$에 분수 같은 �
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "junho", text: "7칸이 아니라 5칸이었어! 화살표 셋이 직각삼각형이 되네." },
-        { who: "minseo", text: "파란 화살표 끝에 주황 화살표를 이어 붙인 게 초록이야." },
+        { who: "doyun", text: "7칸이 아니라 5칸이네. 만보기처럼 더하는 게 아니었어." },
+        { who: "junho", text: "건너 보니 비스듬히 곧장 갔어. 화살표 셋이 직각삼각형이야!" },
       ],
     },
     {
@@ -437,7 +444,7 @@ $${va}$와 $${vb}$가 **평행하지 않으면**, $m$과 $n$에 분수 같은 �
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
       lines: [
         { who: "harin", text: "움직임을 합칠 땐 길이가 아니라 화살표를 이어 붙이는구나." },
-        { who: "pago", text: "맞아요. 그게 벡터의 덧셈이에요." },
+        { who: "pago", text: "그게 벡터의 덧셈이에요." },
       ],
     },
   ],
