@@ -430,7 +430,7 @@ const lesson: Lesson = {
       scene: "street",
       actors: [{ who: "junho", mood: "happy" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "junho", text: "뒷바퀴 3바퀴가 저마다 2\u00a0m씩이니까 $3 \\times 2 = 6$\u00a0m였네." },
+        { who: "junho", text: "뒷바퀴가 1바퀴에 2\u00a0m씩 3바퀴 도니까 $3 \\times 2 = 6$\u00a0m였네." },
         { who: "doyun", text: "기어를 바꿔 3이 바뀌면, 곱도 그만큼 바뀌겠다." },
       ],
       prop: { item: "flag", label: "6 m" },

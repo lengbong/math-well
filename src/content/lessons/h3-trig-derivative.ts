@@ -27,7 +27,7 @@ const lesson: Lesson = {
         scene: "park",
         actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral", pose: "point" }],
         lines: [
-          { who: "doyun", text: "관람차의 높이는 사인 그래프처럼 오르내린대. 언제 가장 빨리 올라갈까?" },
+          { who: "doyun", text: "관람차에 탄 사람 높이는 사인 그래프처럼 오르내린대. 언제 가장 빨리 올라갈까?" },
           { who: "minseo", text: "꼭대기에 가까울수록 높이가 크니까, 빠르기도 그\u00a0근처에서 가장 커." },
         ],
         prop: { anim: "H3TrigWheelRise", t: 0 },

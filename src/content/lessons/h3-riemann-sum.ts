@@ -486,7 +486,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "H3RiemannRedTower" },
-    tex: "\\begin{gathered}\\lim_{n\\to\\infty}\\sum_{k=1}^{n} f(x_k)\\,\\Delta x \\\\ = \\int_{a}^{b} f(x)\\,dx \\\\ \\left(\\Delta x = \\frac{b - a}{n},\\ x_k = a + k\\Delta x\\right)\\end{gathered}",
+    tex: "\\begin{gathered}\\lim_{n\\to\\infty}\\sum_{k=1}^{n} f(x_k)\\,\\Delta x \\\\ = \\int_{a}^{b} f(x)\\,dx \\\\ \\Delta x = \\tfrac{b - a}{n},\\ x_k = a + k\\Delta x\\end{gathered}",
     line: "막대를 한없이 가늘게 하면 막대 넓이의 합이 넓이로 모이고, 그 극한이 정적분이에요.",
   },
 };

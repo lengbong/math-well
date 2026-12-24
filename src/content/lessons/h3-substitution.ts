@@ -449,7 +449,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "H3SubstStripMove" },
-    tex: "\\begin{gathered} \\int_a^b f(g(x))\\,g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(t)\\,dt \\\\ (t = g(x),\\ dt = g'(x)\\,dx) \\end{gathered}",
+    tex: "\\begin{gathered} \\int_a^b f(g(x))\\,g'(x)\\,dx \\\\ = \\int_{g(a)}^{g(b)} f(t)\\,dt \\\\ (t = g(x),\\ dt = g'(x)\\,dx) \\end{gathered}",
     line: "$t = g(x)$로 옮기면 폭이 $g'(x)$배가 되고, 높이의 $g'(x)$가 그만큼 갚아 넓이가 같아요.",
   },
 };

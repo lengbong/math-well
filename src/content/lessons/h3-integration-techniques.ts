@@ -21,7 +21,7 @@ const lesson: Lesson = {
         scene: "outdoors",
         narration: "안개 낀 산길",
         actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "junho", mood: "surprised" }],
-        prop: { item: "map", label: "기울기 $e^{x}$" },
+        prop: { item: "paper", label: "기울기 $e^{x}$" },
         lines: [
           { who: "doyun", text: "안개 때문에 길은 지워지고 기울기 표지판만 남았어." },
           { who: "junho", text: "표지판마다 기울기가 $e^{x}$래! $x = 0$에서는 $1$이고." },
