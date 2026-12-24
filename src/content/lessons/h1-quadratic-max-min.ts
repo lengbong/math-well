@@ -22,28 +22,32 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "outdoors",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "neutral" }],
         prop: { item: "ruler", label: "울타리 12 m" },
+        lines: [{ who: "doyun", text: "할머니 텃밭에 울타리 12 m로 직사각형을 두를 거야." }],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "junho", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "doyun", text: "할머니 텃밭에 울타리 12 m로 직사각형을 두를 거야." },
-          { who: "minseo", text: "가로를 늘리면 세로가 줄어들겠네." },
+          { who: "doyun", text: "어떻게 둘러도 12 m니까 밭 넓이는 똑같아. 아무렇게나 하자!" },
+          { who: "junho", text: "그런가? 길쭉한 밭은 왠지 좁아 보이는데?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        narration: "바닥에 1 m 칸을 그려 봤어요",
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        prop: { item: "paper", label: "$1 \\times 5$, $2 \\times 4$" },
         lines: [
-          { who: "junho", text: "둘레가 12 m로 같으니까 넓이도 다 똑같지!" },
-          { who: "harin", text: "가로세로 $1 \\times 5$랑 $2 \\times 4$도 넓이가 같아?" },
+          { who: "junho", text: "하나는 5칸, 하나는 8칸이야!" },
+          { who: "doyun", text: "어? 둘 다 12 m를 둘렀는데?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "minseo", mood: "surprised" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "minseo", text: "5 m²랑 8 m²야. 둘레가 같아도 넓이가 달라!" },
-          { who: "pago", text: "그럼 가로를 몇 m로 하면 가장 넓을까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "그럼 가로를 몇\u00a0m로 하면 가장 넓을까요?" }],
       },
     ],
     md: "슬라이더로 가로를 바꾸며 초록 타일의 수를 세어 보고, 아래 그래프에 찍히는 점이 어떤 모양으로 늘어서는지 보세요.",
@@ -106,15 +110,6 @@ const lesson: Lesson = {
           caption: "점이 창문 안을 걸어요. 가장 높은 곳과 낮은 곳이 왜 세 후보 중에 있는지 보세요.",
         },
         {
-          type: "text",
-          md: "후보(세로 막대)는 많아야 세 개예요. 창문의 **왼쪽 끝**, **오른쪽 끝**, 그리고 창문 안에 들어온 **꼭짓점**. 포물선은 꼭짓점의 한쪽에서는 계속 올라가거나 계속 내려가기만 하니, 가장 높은 곳과 가장 낮은 곳은 이 세 후보 중에 있어요.",
-        },
-        {
-          type: "callout",
-          tone: "idea",
-          md: "꼭짓점이 범위 안에 있고 $a > 0$이면\n\n- 최솟값 = 꼭짓점의 $y$좌표\n- 최댓값 = 양 끝의 함숫값 중 큰 것(축에서 **더 먼** 끝)",
-        },
-        {
           type: "check",
           key: "vertex-inside.4",
           question: {
@@ -124,6 +119,15 @@ const lesson: Lesson = {
             hints: ["후보는 $x = -2$, $x = 2$, 그리고 범위 안의 꼭짓점 $x = 1$이에요.", "양 끝 중 축 $x = 1$에서 더 먼 끝은 어느 쪽인가요?"],
             explain: "꼭짓점 $(1, -2)$는 범위 안에 있어 최솟값은 $-2$예요. 양 끝을 넣으면 $x = -2$일 때 $9 - 2 = 7$, $x = 2$일 때 $1 - 2 = -1$이에요. 그래서 최댓값은 축에서 더 먼 $x = -2$에서의 7이에요.",
           },
+        },
+        {
+          type: "text",
+          md: "후보(세로 막대)는 많아야 세 개예요. 창문의 **왼쪽 끝**, **오른쪽 끝**, 그리고 창문 안에 들어온 **꼭짓점**. 포물선은 꼭짓점의 한쪽에서는 계속 올라가거나 계속 내려가기만 하니, 가장 높은 곳과 가장 낮은 곳은 이 세 후보 중에 있어요.",
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          md: "꼭짓점이 범위 안에 있고 $a > 0$이면\n\n- 최솟값 = 꼭짓점의 $y$좌표\n- 최댓값 = 양 끝의 함숫값 중 큰 것(축에서 **더 먼** 끝)",
         },
       ],
     },
@@ -429,11 +433,11 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "surprised", pose: "point" }, { who: "junho", mood: "happy" }],
       prop: { item: "paper", label: "$-(x - 3)^{2} + 9$" },
       lines: [
-        { who: "minseo", text: "넓이 $x(6 - x)$를 완전제곱식으로 고치면 꼭짓점이 $x = 3$이야." },
-        { who: "junho", text: "그럼 3 m × 3 m, 정사각형일 때 9 m²로 제일 넓구나!" },
+        { who: "doyun", text: "똑같지 않았어. $x(6 - x)$를 고치니 $x = 3$에서 제일 커!" },
+        { who: "junho", text: "3 m × 3 m, 정사각형일 때 9 m²구나!" },
       ],
     },
     {
@@ -445,7 +449,6 @@ const lesson: Lesson = {
       ],
     },
   ],
-
   summary: {
     picture: { anim: "H1WindowCandidates" },
     line: "범위가 정해지면 양 끝과 범위 안의 꼭짓점, 세 후보의 값만 비교하면 돼요.",

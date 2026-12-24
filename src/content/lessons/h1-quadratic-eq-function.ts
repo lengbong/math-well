@@ -19,28 +19,17 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "park",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "thinking", pose: "think" }],
         prop: { item: "ball", label: "$y = -x^{2} + 4x$" },
         lines: [
-          { who: "doyun", text: "던진 공의 높이는 포물선을 그려." },
-          { who: "minseo", text: "내 드론은 같은 높이로 옆으로만 날아가." },
+          { who: "junho", text: "공은 올라갔다 내려와. 옆으로만 나는 내 드론이랑 늘 두 번 만나!" },
+          { who: "minseo", text: "드론이 5 m로 날아도? 공이 거기까지 올라가?" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
-        lines: [
-          { who: "junho", text: "공은 올라갔다 내려오니까 드론이랑 늘 두 번 마주치지!" },
-          { who: "harin", text: "드론이 5 m로 날아도? 공이 거기까지 올라가?" },
-        ],
-      },
-      {
-        scene: "park",
-        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "minseo", text: "높이를 바꿀 때마다 그려 보긴 힘들어." },
-          { who: "pago", text: "그리지 않고 식만으로 마주치는 횟수를 알 수 있을까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "point" }, { who: "junho", mood: "worried" }],
+        lines: [{ who: "harin", text: "그리지 않고 식만으로 몇 번 마주치는지 알 수는 없을까?" }],
       },
     ],
     md: "보라 점을 위아래로 끌어 드론의 높이를 3 m, 4 m, 5 m로 바꿔 보세요. 공의 길과 몇 번 마주치나요?",
@@ -199,16 +188,6 @@ const lesson: Lesson = {
           caption: "직선이 x축에 눕도록 금색 막대를 내려요. 초록 점은 어디로 가나요?",
         },
         {
-          type: "text",
-          md: "위의 경우 차이 포물선은 $(x^2 - 1) - (x + 1)$, 곧 $y = x^2 - x - 2$예요. 그래서 '포물선과 직선이 몇 번 만나나'는 '차이 포물선이 $x$축과 몇 번 만나나'와 같은 질문이 되고, 앞에서 본 판별식으로 답할 수 있어요.\n\n어떤 포물선 $y = ax^2 + bx + c$와 직선 $y = mx + n$이라도 똑같아요. 포물선의 식에서 직선의 식을 빼면 차이 포물선이 되고, 그것이 $x$축과 만나는 곳은 아래 방정식의 해예요.",
-        },
-        { type: "math", tex: "ax^2 + (b - m)x + (c - n) = 0" },
-        {
-          type: "callout",
-          tone: "idea",
-          md: "위 방정식의 판별식을 $D$라 하면\n\n- $D > 0$: 서로 다른 두 점에서 만나요.\n- $D = 0$: 한 점에서 만나요(직선이 포물선에 **접해요**).\n- $D < 0$: 만나지 않아요.",
-        },
-        {
           type: "check",
           key: "diff-parabola.5",
           question: {
@@ -219,6 +198,16 @@ const lesson: Lesson = {
             hints: ["$x^2 = 2x - 1$을 정리해 판별식을 구해 보세요."],
             explain: "$x^2 - 2x + 1 = 0$의 판별식은 $D = (-2)^2 - 4 \\times 1 \\times 1 = 0$이에요. 그래서 한 점에서 만나요. 실제로 $(x - 1)^2 = 0$이라 접점은 $(1, 1)$이에요.",
           },
+        },
+        {
+          type: "text",
+          md: "그림의 경우 차이 포물선은 $(x^2 - 1) - (x + 1)$, 곧 $y = x^2 - x - 2$예요. 그래서 '포물선과 직선이 몇 번 만나나'는 '차이 포물선이 $x$축과 몇 번 만나나'와 같은 질문이 되고, 앞에서 본 판별식으로 답할 수 있어요.\n\n어떤 포물선 $y = ax^2 + bx + c$와 직선 $y = mx + n$이라도 똑같아요. 포물선의 식에서 직선의 식을 빼면 차이 포물선이 되고, 그것이 $x$축과 만나는 곳은 아래 방정식의 해예요.",
+        },
+        { type: "math", tex: "ax^2 + (b - m)x + (c - n) = 0" },
+        {
+          type: "callout",
+          tone: "idea",
+          md: "위 방정식의 판별식을 $D$라 하면\n\n- $D > 0$: 서로 다른 두 점에서 만나요.\n- $D = 0$: 한 점에서 만나요(직선이 포물선에 **접해요**).\n- $D < 0$: 만나지 않아요.",
         },
       ],
     },
@@ -473,10 +462,10 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "$-x^{2} + 4x = 5$로 놓고 정리하면 $D < 0$이야." },
-        { who: "junho", text: "그럼 5 m에서는 아예 안 마주치는구나!" },
+        { who: "junho", text: "$-x^{2} + 4x = 5$를 정리하니 $D < 0$이야. 5 m에선 안 만나!" },
+        { who: "minseo", text: "‘늘 두 번’은 아니었던 거네." },
       ],
     },
     {

@@ -20,26 +20,26 @@ const lesson: Lesson = {
       {
         scene: "home",
         narration: "도윤이네 욕실 바닥 공사",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
         prop: { item: "ruler" },
         lines: [
-          { who: "doyun", text: "바닥이 가로 $x + 3$, 세로 $x + 2$ 미터래. $x$는 아직 몰라." },
-          { who: "minseo", text: "그래도 어떤 타일이 몇\u00a0장 드는지는 셀 수 있겠다." },
+          { who: "doyun", text: "우리 욕실 바닥이 가로 $x + 3$, 세로 $x + 2$ 미터래." },
+          { who: "harin", text: "$x$를 모르는데 타일은 어떻게 주문해?" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "$x^2 + 6$" },
         lines: [
-          { who: "junho", text: "쉽지! 큰 정사각형 1장, 작은 네모 $3 \\times 2 = 6$장이면 끝!" },
-          { who: "harin", text: "막대 타일은 왜 안 사? 빈 데가 생기잖아." },
+          { who: "doyun", text: "큰 건 $x$끼리, 작은 건 $3 \\times 2 = 6$장. 이러면 끝이지!" },
+          { who: "harin", text: "그 두 가지만으로 네모 바닥이 꽉 차?" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "surprised" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "막대 타일은 어디에 몇\u00a0장 들까요?" }],
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        lines: [{ who: "pago", text: "타일을 종류마다 몇\u00a0장씩 주문해야 꽉 찰까요?" }],
       },
     ],
     md: "아래 판이 도윤이네 욕실 바닥이에요. 보라 큰 정사각형, 파란 막대, 주황 작은 네모가 몇 장씩인지 세고, 가로나 세로의 1 개수도 바꿔 보세요.",
@@ -267,6 +267,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H1LongDivisionTiles",
           caption: "앞에서 한 타일 쌓기를 세로셈으로 옮겨 적어요. 줄을 쌓을 때마다 세로셈에 무엇이 생기는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "long-division.see",
+          question: {
+            kind: "numeric",
+            prompt: "$x^2 + 7x + 14$를 $x + 3$으로 나눠요. 그림처럼 세로셈을 더 못 뺄 때까지 하면 나머지는 얼마일까요?",
+            answer: 2,
+            hints: ["몫의 첫 항은 $x$예요. $x(x + 3)$을 빼면 무엇이 남나요?", "남은 $4x + 14$에서 $x + 3$을 몇 번 뺄 수 있는지 봐요."],
+            explain: "$x(x + 3) = x^2 + 3x$를 빼면 $4x + 14$, $4(x + 3) = 4x + 12$를 빼면 2가 남아요. 몫은 $x + 4$, 나머지는 2예요.",
+          },
         },
         {
           type: "text",
@@ -517,10 +528,10 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
       prop: { item: "paper", label: "$x^2 + 5x + 6$" },
       lines: [
-        { who: "junho", text: "막대가 오른쪽에 3장, 아래에 2장. 모두 5장이었네!" },
+        { who: "doyun", text: "아, 막대가 오른쪽에 3장, 아래에 2장. 5장을 빼먹었네!" },
         { who: "harin", text: "그래서 $x^2 + 6$이 아니라 $x^2 + 5x + 6$이구나." },
       ],
     },

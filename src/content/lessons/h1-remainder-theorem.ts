@@ -20,24 +20,24 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "junho", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "harin", mood: "neutral" }],
         prop: { item: "paper", label: "$x^{100} \\div (x - 1)$" },
         lines: [
-          { who: "minseo", text: "숙제가 $x^{100}$을 $x - 1$로 나눈 나머지래. 세로셈이 100줄이야." },
+          { who: "doyun", text: "숙제가 $x^{100}$을 $x - 1$로 나눈 나머지래. 세로셈이 100줄이야." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "$x^{100}$은 $x$로 딱 나누어떨어지잖아. 그러니까 나머지는 0!" },
-          { who: "harin", text: "$x$로 나누는 거랑 $x - 1$로 나누는 게 같아?" },
+          { who: "harin", text: "$x^{100}$은 $x$를 100번 곱한 거잖아? 그럼 나머지는 0이지!" },
+          { who: "junho", text: "어? 나누는 건 $x$가 아니라 $x - 1$인데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "세로셈 100줄을 쓰지 않고 나머지만 알아낼 수 있을까요?" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "doyun", text: "세로셈 100줄을 쓰지 않고 나머지만 알아낼 수는 없을까?" }],
       },
     ],
     md: "아래 주황 막대는 $f(x) = x^3 - 3x + 1$에 $x = a$를 넣은 값 $f(a)$, 곧 $x = a$에서의 높이예요. 점 $a$를 끌며 막대 높이와 '나눗셈' 줄의 주황 나머지를 비교해 보세요.",
@@ -154,8 +154,19 @@ const lesson: Lesson = {
           caption: "같은 나눗셈 등식을 넓이로 그렸어요. $x$에 4, 3, 2를 차례로 넣을 때 무엇이 달라지는지 보세요.",
         },
         {
+          type: "check",
+          key: "division-is-identity.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 $g(x) = (x - 4)(x^2 + 5) + 7$이에요. 그림처럼 직사각형이 납작해지는 $x$를 넣으면 $g(x)$의 값은 얼마일까요?",
+            answer: 7,
+            hints: ["직사각형의 세로는 $x - 4$예요. 이것이 0이 되는 $x$는 무엇일까요?", "납작해진 직사각형의 넓이는 0이에요. 무엇이 남나요?"],
+            explain: "$x = 4$를 넣으면 세로 $x - 4$가 0이라 직사각형의 넓이가 0이에요. 그래서 $g(4) = 0 + 7 = 7$이에요. 가로 $4^2 + 5 = 21$이 얼마든 상관없어요.",
+          },
+        },
+        {
           type: "text",
-          md: `점선은 파란 그래프에서 나머지 3을 뺀 $(x - 2)(x^2 + 2x + 1)$이에요. $x = 2$를 넣으면 $(2 - 2) \\times (\\cdots) = 0$이라 점선은 $x = 2$에서 $x$축을 지나요. 파란 그래프는 점선을 어디서나 똑같이 3만큼 올린 것이니, $x = 2$에서 파란 그래프의 높이가 바로 나머지 3이에요.
+          md: `앞의 그래프로 돌아가면, 점선은 파란 그래프에서 나머지 3을 뺀 $(x - 2)(x^2 + 2x + 1)$이에요. $x = 2$를 넣으면 $(2 - 2) \\times (\\cdots) = 0$이라 점선은 $x = 2$에서 $x$축을 지나요. 파란 그래프는 점선을 어디서나 똑같이 3만큼 올린 것이니, $x = 2$에서 파란 그래프의 높이가 바로 나머지 3이에요.
 
 이름을 붙이면: $f(x)$를 $x - a$로 나눈 몫을 $Q(x)$, 나머지를 $R$라 할 때 $f(x) = (x - a)Q(x) + R$이고, $x = a$에서의 높이 $f(a)$가 $R$이에요. 점 a를 옮겨도 늘 그런지 위에서 확인해 보세요.`,
         },
@@ -463,18 +474,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
       prop: { item: "paper", label: "$1^{100} = 1$" },
       lines: [
-        { who: "junho", text: "$x$가 아니라 $x - 1$이니까 $x = 1$을 넣어야지. 나머지는 1이야!" },
-        { who: "minseo", text: "100줄짜리 세로셈이 한 줄로 끝났네." },
+        { who: "harin", text: "$x - 1$로 나누니까 $x = 1$을 넣었어야 해. 나머지는 1이야!" },
+        { who: "doyun", text: "100줄짜리 세로셈이 한 줄로 끝났네." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "몫이 뭐든 0이 곱해지니까 나머지만 남는 거구나." },
+        { who: "junho", text: "몫이 뭐든 0이 곱해지니까 나머지만 남는 거네." },
         { who: "pago", text: "맞아요. 나누는 식을 0으로 만드는 수를 넣으면 돼요." },
       ],
     },
