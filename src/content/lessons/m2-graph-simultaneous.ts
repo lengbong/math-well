@@ -32,23 +32,23 @@ const lesson: Lesson = {
       {
         scene: "street",
         actors: [
-          { who: "junho", mood: "proud", pose: "point" },
-          { who: "minseo", mood: "thinking" },
+          { who: "doyun", mood: "neutral", pose: "point" },
+          { who: "minseo", mood: "neutral" },
         ],
         lines: [
-          { who: "junho", text: "가입비가 있으니까 ①이 무조건 비싸!" },
-          { who: "minseo", text: "3시간 타면 ①은 5천 원, ②는 6천 원인데?" },
+          { who: "doyun", text: "②로 가자. 가입비를 내는 ①이 당연히 더 비싸지." },
+          { who: "minseo", text: "난 ②가 더 비쌀 것 같아. 1시간 요금이 두 배잖아." },
         ],
       },
       {
         scene: "street",
         actors: [
           { who: "harin", mood: "thinking", pose: "think" },
-          { who: "pago", pose: "peek" },
+          { who: "junho", mood: "surprised" },
         ],
         lines: [
-          { who: "harin", text: "1시간이면 ②가, 3시간이면 ①이 싸네. 왜 뒤바뀌지?" },
-          { who: "pago", text: "두 가게의 요금이 똑같아지는 때가 있을까요?" },
+          { who: "harin", text: "1시간이면 ②가 싸고, 3시간이면 ①이 싸던데?" },
+          { who: "junho", text: "그럼 두 요금이 딱 같아지는 때도 있는 거야?" },
         ],
       },
     ],
@@ -88,6 +88,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M2BikeRentalCross",
           caption: "도입의 두 자전거 대여점이에요. 요금이 같아지는 점은 두 식 중 어느 식을 참이 되게 하나요?",
+        },
+        {
+          type: "check",
+          key: "both-true.see",
+          question: {
+            kind: "choice",
+            prompt: "새 대여점 ③은 가입비 없이 1시간마다 3천 원이라 $y = 3x$예요. ①의 직선 $y = x + 2$와 ③의 직선이 만나는 점은 무엇일까요?",
+            choices: ["$(2, 4)$", "$(2, 6)$", "$(1, 3)$", "$(3, 1)$"],
+            answer: 2,
+            hints: ["만나는 점은 두 식을 모두 참이 되게 해요.", "보기의 좌표를 $y = x + 2$와 $y = 3x$에 차례로 넣어 봐요."],
+            explain: "$(1, 3)$을 넣으면 $3 = 1 + 2$, $3 = 3 \\times 1$로 둘 다 참이에요. $(2, 4)$는 ①만, $(2, 6)$은 ③만 참이에요.",
+          },
         },
         {
           type: "callout",
@@ -351,12 +363,12 @@ const lesson: Lesson = {
     {
       scene: "street",
       actors: [
-        { who: "junho", mood: "surprised", pose: "point" },
-        { who: "doyun", mood: "happy" },
+        { who: "doyun", mood: "surprised", pose: "point" },
+        { who: "junho", mood: "happy" },
       ],
       lines: [
-        { who: "junho", text: "2시간이면 두 가게 다 4천 원이네! ①이 무조건 비싼 게 아니었어." },
-        { who: "doyun", text: "②가 1시간마다 1천 원씩 더 비싸서 2시간이면 가입비 2천 원을 따라잡아." },
+        { who: "doyun", text: "2시간이면 둘 다 4천 원이네! ①이 늘 비싼 건 아니었어." },
+        { who: "junho", text: "②도 늘 비싼 건 아니고. 2시간보다 짧으면 ②가 싸!" },
       ],
     },
     {
@@ -366,7 +378,7 @@ const lesson: Lesson = {
         { who: "pago", mood: "proud" },
       ],
       lines: [
-        { who: "harin", text: "교점은 두 직선 위에 다 있으니까 두 식을 모두 참이 되게 하는구나." },
+        { who: "harin", text: "두 직선이 만나는 점에서 두 식이 모두 참이 되는구나." },
         { who: "pago", text: "연립방정식의 해는 두 그래프의 교점의 좌표예요." },
       ],
       prop: { item: "paper", label: "$x = 2,\\; y = 4$" },

@@ -18,28 +18,25 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "학교 앞 자판기",
-        actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "harin", mood: "surprised" }],
+        actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "minseo", mood: "surprised" }],
         prop: { item: "bottle" },
         lines: [
           { who: "doyun", text: "어제는 3번을 누르니 물이 나왔는데, 오늘은 주스가 나왔어." },
-          { who: "harin", text: "같은 버튼인데 나오는 게 달라?" },
+          { who: "minseo", text: "같은 버튼인데 나온 게 다르다고?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "3번이랑 4번이 둘 다 물인 것도 고장이야. 버튼마다 달라야지!" },
-          { who: "minseo", text: "그 둘이 정말 같은 문제일까?" },
+          { who: "junho", text: "어, 4번도 물이네? 두 버튼에서 같은 게 나오니까 이것도 고장이야!" },
+          { who: "harin", text: "왜? 주스가 나온 거랑 똑같은 고장이야?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "어떤 게 진짜 고장인지 헷갈려." },
-          { who: "pago", text: "어떤 자판기라야 믿을 수 있을까요?" },
-        ],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "worried" }],
+        lines: [{ who: "minseo", text: "그럼 어떤 것만 지켜지면 믿고 누를 수 있는 걸까?" }],
       },
     ],
     md: "자판기 대신 수를 넣으면 수가 나오는 기계가 두 대 있어요. $x$를 바꿔 넣으며 두 기계가 무엇이 다른지 보세요.",
@@ -95,7 +92,13 @@ const lesson: Lesson = {
           caption: "'3으로 나눈 나머지' 기계는 x = 1과 x = 4에서 같은 y가 나와요. 그래도 함수일까요?",
         },
         {
+          type: "anim",
+          anim: "M2FunctionArrows",
+          caption: "세 기계에 1, 2, 3, 4를 넣고 나오는 수로 화살표를 그려요. $x$에서 나가는 화살표를 세어 보세요.",
+        },
+        {
           type: "check",
+          key: "function-or-not.2",
           question: {
             kind: "choice",
             prompt: "다음 중 $y$가 $x$의 함수가 **아닌** 것은 무엇일까요? ($x$는 자연수)",
@@ -104,11 +107,6 @@ const lesson: Lesson = {
             hints: ["$x = 4$를 넣었을 때 $y$가 몇 개인지 하나씩 따져 봐요."],
             explain: "4보다 작은 자연수는 1, 2, 3으로 3개예요. $y$가 하나로 정해지지 않으니 함수가 아니에요. 나머지 셋은 $x$를 정하면 $y$가 하나씩 정해져요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "M2FunctionArrows",
-          caption: "세 기계에 1, 2, 3, 4를 넣고 나오는 수로 화살표를 그려요. $x$에서 나가는 화살표를 세어 보세요.",
         },
         {
           type: "callout",
@@ -360,19 +358,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
       prop: { item: "bottle", count: 2 },
       lines: [
-        { who: "junho", text: "3번, 4번이 둘 다 물이어도 괜찮구나. 누를 때마다 물 하나니까!" },
-        { who: "doyun", text: "곤란한 건 한 버튼에서 나오는 게 그때그때 달라지는 거야." },
+        { who: "junho", text: "4번은 고장이 아니었어. 누를 때마다 물 하나로 정해지잖아!" },
+        { who: "harin", text: "곤란한 건 3번처럼 같은 버튼에서 나오는 게 달라지는 거네." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "proud" }],
       lines: [
-        { who: "harin", text: "버튼 하나에 음료가 하나로 정해져야 믿을 수 있구나." },
-        { who: "pago", text: "$x$ 하나에 $y$가 하나씩 정해지면 $y$는 $x$의 함수예요." },
+        { who: "minseo", text: "$x$ 하나에 $y$가 하나씩 정해지면 $y$는 $x$의 함수야." },
+        { who: "doyun", text: "$x$가 달라도 $y$는 같을 수 있고!" },
       ],
     },
   ],

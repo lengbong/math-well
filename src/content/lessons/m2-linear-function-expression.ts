@@ -43,12 +43,12 @@ const lesson: Lesson = {
       {
         scene: "lab",
         actors: [
-          { who: "junho", mood: "proud", pose: "point" },
-          { who: "minseo", mood: "thinking" },
+          { who: "minseo", mood: "happy", pose: "think" },
+          { who: "doyun", mood: "thinking" },
         ],
         lines: [
-          { who: "junho", text: "6분에 12 cm 탔으니까 22에 12를 더하면 처음 길이야!" },
-          { who: "minseo", text: "22 cm를 잰 건 불을 붙이고 4분 뒤였는데?" },
+          { who: "minseo", text: "적어 보니 12 cm 탔어. 22에 도로 더하면 처음은 34 cm야." },
+          { who: "doyun", text: "22 cm를 잰 건 불 붙이고 4분밖에 안 됐을 때잖아?" },
         ],
         prop: { item: "paper", label: "$22 + 12 = 34$" },
       },
@@ -56,12 +56,9 @@ const lesson: Lesson = {
         scene: "lab",
         actors: [
           { who: "harin", mood: "thinking", pose: "think" },
-          { who: "pago", pose: "peek" },
+          { who: "minseo", mood: "worried" },
         ],
-        lines: [
-          { who: "harin", text: "안 잰 길이를 정말 알아낼 수 있을까?" },
-          { who: "pago", text: "불을 붙인 0분에는 몇 cm였을까요?" },
-        ],
+        lines: [{ who: "harin", text: "그럼 불을 붙인 0분에는 몇 cm였을까?" }],
       },
     ],
     md: "그래프의 두 점이 두 번 잰 길이예요. 점 P에서 $y$축(0분) 쪽으로 한 걸음씩 걸어가 보세요.",
@@ -156,14 +153,6 @@ $4 = 2 \\times 3 + b$, $b = -2$
           caption: "도입의 양초예요. 두 번 잰 길이로 기울기와 처음 길이를 어떤 순서로 구하나요?",
         },
         {
-          type: "callout",
-          tone: "idea",
-          md: `서로 다른 두 점을 지나는 직선을 그래프로 하는 일차함수의 식은 두 단계로 구해요.
-
-- ① 두 점으로 **기울기**를 구해요.
-- ② 한 점의 좌표를 넣어 **$y$절편**을 구해요.`,
-        },
-        {
           type: "check",
           key: "two-points.3",
           question: {
@@ -173,6 +162,14 @@ $4 = 2 \\times 3 + b$, $b = -2$
             hints: ["먼저 기울기 $\\frac{8 - 2}{3 - 1}$을 구해요.", "$y = 3x + b$에 점 $(1, 2)$를 넣어요."],
             explain: "기울기는 $\\frac{8 - 2}{3 - 1} = 3$이에요. $y = 3x + b$에 $(1, 2)$를 넣으면 $2 = 3 + b$, $b = -1$이에요. 식은 $y = 3x - 1$이고, $(3, 8)$을 넣어도 $8 = 9 - 1$로 맞아요.",
           },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          md: `서로 다른 두 점을 지나는 직선을 그래프로 하는 일차함수의 식은 두 단계로 구해요.
+
+- ① 두 점으로 **기울기**를 구해요.
+- ② 한 점의 좌표를 넣어 **$y$절편**을 구해요.`,
         },
       ],
     },
@@ -406,12 +403,12 @@ $4 = 2 \\times 3 + b$, $b = -2$
     {
       scene: "lab",
       actors: [
-        { who: "junho", mood: "surprised", pose: "point" },
+        { who: "minseo", mood: "surprised", pose: "point" },
         { who: "doyun", mood: "happy" },
       ],
       lines: [
-        { who: "junho", text: "22 cm는 4분 뒤였지! 6분이 아니라 4분만 거슬러 가면 돼." },
-        { who: "doyun", text: "1분에 2 cm씩 타니까 4분이면 8 cm, 처음엔 30 cm야." },
+        { who: "minseo", text: "내가 더한 12 cm는 6분 치였어. 4분 치만 거슬러 가야 해." },
+        { who: "doyun", text: "1분에 2 cm씩 타니까 8 cm, 처음엔 30 cm야." },
       ],
       prop: { item: "paper", label: "$22 + 2 \\times 4 = 30$" },
     },
@@ -422,7 +419,7 @@ $4 = 2 \\times 3 + b$, $b = -2$
         { who: "pago", mood: "proud" },
       ],
       lines: [
-        { who: "harin", text: "두 점으로 기울기를 구하고, 한 점에서 거슬러 가면 식이 나오는구나." },
+        { who: "harin", text: "두 번만 쟀는데 안 잰 처음 길이까지 나오네!" },
         { who: "pago", text: "두 점만 알아도 일차함수의 식을 구할 수 있어요." },
       ],
       prop: { item: "paper", label: "$y = -2x + 30$" },

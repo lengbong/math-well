@@ -36,24 +36,21 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         actors: [
-          { who: "junho", mood: "proud", pose: "point" },
-          { who: "minseo", mood: "thinking" },
+          { who: "junho", mood: "proud", pose: "cheer" },
+          { who: "harin", mood: "thinking", pose: "think" },
         ],
         lines: [
-          { who: "junho", text: "0과 4, 4와 0까지 다섯 쌍이 끝이야!" },
-          { who: "minseo", text: "6이랑 $-2$도 더하면 4인데?" },
+          { who: "junho", text: "0과 4부터 4와 0까지, 다섯 쌍 다 찾았다!" },
+          { who: "harin", text: "왜 다섯 쌍뿐이야? 6이랑 $-2$도 더하면 4인데." },
         ],
       },
       {
         scene: "classroom",
         actors: [
-          { who: "harin", mood: "thinking", pose: "think" },
+          { who: "junho", mood: "surprised" },
           { who: "pago", pose: "peek" },
         ],
-        lines: [
-          { who: "harin", text: "왜 다섯 쌍뿐이야? 0.5와 3.5도 되잖아." },
-          { who: "pago", text: "이런 쌍을 모두 점으로 찍으면 어떤 모양이 될까요?" },
-        ],
+        lines: [{ who: "pago", text: "이런 쌍을 모두 점으로 찍으면 어떤 모양이 될까요?" }],
       },
     ],
     md: "금색 점을 끌어 방정식 $x + y = 4$가 참이 되는 자리를 찾아보세요. 찾은 자리에는 초록 점이 남아요.",
@@ -89,6 +86,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M2SolutionDotsLine",
           caption: "도입의 $x + y = 4$예요. 해를 점점 촘촘히 찍어 가면 점들은 어떤 모양이 되나요?",
+        },
+        {
+          type: "check",
+          key: "solutions-make-line.see",
+          question: {
+            kind: "choice",
+            prompt: "그림의 직선을 화면 밖까지 길게 늘였어요. 다음 중 이 직선 위에 있지 **않은** 점은 무엇일까요?",
+            choices: ["$(10, -6)$", "$(2.25, 1.75)$", "$(-5, 9)$", "$(7, 3)$"],
+            answer: 3,
+            hints: ["직선 위의 점은 $x + y = 4$를 참이 되게 해요.", "점마다 두 좌표를 더해 봐요."],
+            explain: "$(7, 3)$은 $7 + 3 = 10$이라 해가 아니에요. 나머지는 두 좌표의 합이 4예요.",
+          },
         },
         {
           type: "callout",
@@ -388,21 +397,21 @@ const lesson: Lesson = {
       scene: "classroom",
       actors: [
         { who: "junho", mood: "surprised", pose: "point" },
-        { who: "minseo", mood: "happy" },
+        { who: "harin", mood: "happy" },
       ],
       lines: [
-        { who: "junho", text: "다섯 쌍이 끝이 아니었네! 점과 점 사이에도 해가 있어." },
-        { who: "minseo", text: "한 수가 1 커지면 다른 수는 1 작아지니까 모두 한 줄 위에 있어." },
+        { who: "junho", text: "음수랑 소수까지 넣으니까 끝이 없어. 점 사이에도 해가 있네!" },
+        { who: "harin", text: "$x$가 1 커지면 $y$가 1 작아지니까 모두 한 줄 위에 있구나." },
       ],
     },
     {
       scene: "classroom",
       actors: [
-        { who: "harin", mood: "happy" },
+        { who: "doyun", mood: "happy" },
         { who: "pago", mood: "proud" },
       ],
       lines: [
-        { who: "harin", text: "해를 모두 찍으면 빈틈없는 직선이 되는구나." },
+        { who: "doyun", text: "해를 다 찍으면 빈틈없는 직선이 되는 거였어." },
         { who: "pago", text: "그 직선이 일차방정식 $x + y = 4$의 그래프예요." },
       ],
       prop: { item: "paper", label: "$x + y = 4$" },

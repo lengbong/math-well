@@ -18,28 +18,25 @@ const lesson: Lesson = {
       {
         scene: "park",
         narration: "학교 텃밭",
-        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "happy" }],
         lines: [
-          { who: "harin", text: "물통 두 개에 1분에 1 L씩 물을 받자." },
-          { who: "doyun", text: "이쪽 물통엔 아까 받은 물이 2 L 남아 있어." },
+          { who: "minseo", text: "물통 두 개에 1분에 1 L씩 물을 받자." },
+          { who: "junho", text: "이쪽 물통엔 아까 받은 물이 2 L 남아 있는데?" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "2 L 더 있으니까 그래프도 더 가파르겠지!" },
-          { who: "minseo", text: "물이 들어오는 빠르기는 똑같은데?" },
+          { who: "doyun", text: "2 L 앞서서 출발하니까 그래프도 더 가파르게 올라가겠네." },
+          { who: "harin", text: "앞서 있으면 왜 더 빨리 늘어? 둘 다 1분에 1 L인데." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "neutral" }, { who: "pago", mood: "thinking", pose: "point" }],
         prop: { item: "paper", label: "$y = x \\qquad y = x + 2$" },
-        lines: [
-          { who: "harin", text: "식으로 쓰면 뒤에 2가 붙는 것만 달라." },
-          { who: "pago", text: "두 물통의 그래프는 어떤 사이일까요?" },
-        ],
+        lines: [{ who: "pago", text: "두 물통의 그래프는 서로 어떤 사이일까요?" }],
       },
     ],
     md: "$x$분 뒤 물의 양을 $y$ L라고 해요. 점선은 빈 물통의 그래프 $y = x$예요. $y$축 위의 점을 위로 끌어 물을 미리 채워 보세요.",
@@ -98,6 +95,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M2WaterTankShift",
           caption: "도입의 두 물통이에요. 어느 때든 2 L 차이 나는 두 물통의 그래프는 어떤 사이일까요?",
+        },
+        {
+          type: "check",
+          key: "shift-up-down.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 한 물통에 1 L, 다른 물통에 4 L를 미리 넣고 똑같이 1분에 1 L씩 받아요. 두 그래프에서 $x = 10$인 두 점의 $y$좌표의 차는 얼마일까요?",
+            answer: 3,
+            hints: ["처음에 두 물통은 몇 L 차이가 났나요?", "10분 동안 두 물통에 늘어난 양을 견주어 봐요."],
+            explain: "10분 뒤 두 물통에는 $1 + 10 = 11$(L), $4 + 10 = 14$(L)가 있어요. 똑같이 늘었으니 처음의 차 3이 그대로예요.",
+          },
         },
         {
           type: "callout",
@@ -363,18 +371,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
       prop: { item: "paper", label: "$y = x + 2$" },
       lines: [
-        { who: "junho", text: "더 가파른 게 아니었네! 언제나 2 L 많으니까 통째로 2만큼 위야." },
-        { who: "doyun", text: "그래서 두 직선이 나란하구나." },
+        { who: "doyun", text: "앞서 있어도 더 가파르진 않네! 1분에 느는 양이 같으니까." },
+        { who: "harin", text: "어느 때든 2 L 많으니까 직선이 통째로 2만큼 위에 있어." },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "물이 미리 있으면 출발하는 높이만 달라지는구나." },
+        { who: "minseo", text: "미리 있던 물은 출발하는 높이를 바꾼 거구나." },
         { who: "pago", text: "$y$축의 방향으로 $2$만큼 평행이동한 거예요." },
       ],
     },
