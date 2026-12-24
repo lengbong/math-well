@@ -124,14 +124,14 @@ export default function H3ExpTriangleStretch({ t }: AnimProps) {
 
       {/* 정리 */}
       <Fade show={panel}>
-        <Panel x={40} y={22} w={262} h={104} />
-        <Label x={54} y={44} size={18} anchor="start" color={C.number} weight="bold">
+        <Panel x={14} y={14} w={260} h={104} />
+        <Label x={26} y={36} size={18} anchor="start" color={C.number} weight="bold">
           밑변은 어디서나 약 1.44
         </Label>
-        <Label x={54} y={74} size={18} anchor="start">
+        <Label x={26} y={66} size={18} anchor="start">
           x = 0: 높이 1 → 기울기 0.693
         </Label>
-        <Label x={54} y={104} size={18} anchor="start">
+        <Label x={26} y={96} size={18} anchor="start">
           x = 1: 높이 2 → 기울기 1.39
         </Label>
       </Fade>
