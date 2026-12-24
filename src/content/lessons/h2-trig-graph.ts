@@ -32,16 +32,16 @@ const lesson: Lesson = {
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "올라갔다 내려가니까 뾰족한 삼각형 모양이겠지." },
-          { who: "doyun", text: "꼭대기에선 높이가 거의 안 변하던데?" },
+          { who: "junho", text: "똑같은 빠르기로 도니까 높이도 곧게 올랐다 곧게 내려와. 뾰족한 산 모양!" },
+          { who: "minseo", text: "꼭대기\u00a0근처에서는 적어\u00a0둔 높이가 거의 같은데…" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "직접 돌리며 찍어 보면, 어떤 모양이 될까요?" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "neutral" }],
+        lines: [{ who: "harin", text: "그럼 점을 촘촘히 찍어서 이으면, 정말 어떤 모양이 될까?" }],
       },
     ],
     md: "아래에서 관람차를 돌려 보세요. 왼쪽 칸의 파란 높이가 오른쪽 그래프로 그대로 옮겨 적혀요.",
@@ -100,12 +100,6 @@ const lesson: Lesson = {
           caption: "관람차가 두 바퀴 도는 동안 그래프가 어떻게 되풀이되는지 보세요.",
         },
         {
-          type: "text",
-          md: `한 바퀴($2\\pi$)를 돌면 칸은 처음 자리로 돌아와요. 그래서 그 뒤의 높이는 처음과 똑같이 되풀이돼요. 식으로 쓰면 $\\sin(x + 2\\pi) = \\sin x$예요.
-
-이렇게 같은 모양이 일정한 간격으로 되풀이되는 함수를 **주기함수**, 그 가장 짧은 간격을 **주기**라고 해요. $y = \\sin x$의 주기는 $2\\pi$예요.`,
-        },
-        {
           type: "check",
           key: "period.2",
           question: {
@@ -116,6 +110,12 @@ const lesson: Lesson = {
             hints: ["$\\frac{13}{6}\\pi = 2\\pi + \\frac{\\pi}{6}$이에요. 한 바퀴를 빼면?"],
             explain: "$\\sin\\frac{13}{6}\\pi = \\sin\\left(2\\pi + \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{6} = \\frac{1}{2}$이에요. 주기가 $2\\pi$라서 한 바퀴를 떼어 내도 값이 같아요.",
           },
+        },
+        {
+          type: "text",
+          md: `한 바퀴($2\\pi$)를 돌면 칸은 처음 자리로 돌아와요. 그래서 그 뒤의 높이는 처음과 똑같이 되풀이돼요. 식으로 쓰면 $\\sin(x + 2\\pi) = \\sin x$예요.
+
+이렇게 같은 모양이 일정한 간격으로 되풀이되는 함수를 **주기함수**, 그 가장 짧은 간격을 **주기**라고 해요. $y = \\sin x$의 주기는 $2\\pi$예요.`,
         },
         {
           type: "callout",
@@ -398,6 +398,10 @@ $b$를 바꿔도 초록 점선(최댓값·최솟값)은 그대로예요. $b$는 
       question: {
         kind: "numeric",
         prompt: "$a > 0$, $b > 0$일 때 함수 $y = a\\sin bx + d$의 최댓값이 5, 최솟값이 1, 주기가 $\\pi$예요. $a + b + d$의 값은 얼마일까요?",
+        figure: {
+          anim: "H2FigSineGraph",
+          alt: "좌표평면에 사인 곡선이 그려져 있어요. 가장 높은 곳을 지나는 점선은 y축의 5에, 가장 낮은 곳을 지나는 점선은 y축의 1에 닿아요. 꼭대기에서 다음 꼭대기까지의 가로 길이에 주기 파이라고 적혀 있어요.",
+        },
         answer: 7,
         hints: ["최댓값 $a + d = 5$, 최솟값 $-a + d = 1$이에요.", "주기 $\\frac{2\\pi}{b} = \\pi$예요."],
         explain: "두 식을 더하면 $2d = 6$, $d = 3$, 그래서 $a = 2$예요. $\\frac{2\\pi}{b} = \\pi$이니 $b = 2$예요. $a + b + d = 2 + 2 + 3 = 7$이에요.",
@@ -453,16 +457,19 @@ $b$를 바꿔도 초록 점선(최댓값·최솟값)은 그대로예요. $b$는 
   outro: [
     {
       scene: "night",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "minseo", text: "뾰족한 삼각형이 아니라 부드러운 파도, **사인 곡선**이야." },
-        { who: "junho", text: "한 바퀴 $2\\pi$마다 같은 모양이 되풀이되네!" },
+        { who: "junho", text: "산이 아니라 둥근 파도네! 꼭대기에서는 옆으로 가느라 높이가 거의 그대로였어." },
+        { who: "minseo", text: "이렇게 그린 모양이 **사인 곡선**이야." },
       ],
     },
     {
       scene: "night",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "높이는 $-1$과 $1$ 사이를 오가고, 주기는 $2\\pi$예요." }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "doyun", mood: "happy", pose: "cheer" }],
+      lines: [
+        { who: "harin", text: "한 바퀴 더 돌면 칸이 같은 자리를 또 지나니까 파도도 되풀이돼." },
+        { who: "doyun", text: "관람차가 도는 한, 파도도 계속 이어지겠다!" },
+      ],
     },
   ],
   summary: {
