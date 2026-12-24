@@ -20,29 +20,26 @@ const lesson: Lesson = {
       {
         scene: "park",
         narration: "체험 농장에서",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
         prop: { item: "flag", label: "말뚝" },
         lines: [
           { who: "doyun", text: "저 염소는 말뚝에 5 m 줄로 묶여 있대." },
-          { who: "minseo", text: "줄을 팽팽하게 당긴 채로 빙 돌고 있네." },
+          { who: "junho", text: "멀리 있는 풀이 더 맛있나? 줄을 끝까지 팽팽하게 당겨!" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
-        prop: { item: "paper", label: "가로 + 세로 = 5" },
+        actors: [{ who: "harin", pose: "point" }, { who: "minseo" }],
+        prop: { item: "paper", label: "가로 3 m, 세로 2 m" },
         lines: [
-          { who: "junho", text: "가로랑 세로를 더해서 5 m인 곳을 이으면 마름모야!" },
-          { who: "harin", text: "줄은 비스듬히 곧게 뻗는데, 가로랑 세로를 그냥 더해도 돼?" },
+          { who: "harin", text: "가로랑 세로를 더해 5 m면 팽팽하겠지? 다 이으면 마름모야." },
+          { who: "minseo", text: "난 거기 서면 줄이 남을 것 같은데. 비스듬히 가잖아." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "minseo", text: "줄이 딱 팽팽한 자리를 하나씩 찾아봐야겠어." },
-          { who: "pago", text: "그런 자리를 모두 모으면 어떤 모양이 될까요?" },
-        ],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "junho", text: "내가 염소 해 볼게! 팽팽한 자리를 다 찍으면 무슨 모양일까?" }],
       },
     ],
     md: "아래 그림에서 점 P가 염소이고, 격자 한 칸은 1 m예요. 줄이 딱 팽팽한 자리를 찾을 때마다 초록 발자국이 남으니, 여러 개 찍어 모양을 짐작해 보세요.",
@@ -142,8 +139,20 @@ const lesson: Lesson = {
           caption: "계단이 말뚝에서 시작할 때, 점의 좌표에서 무엇을 빼야 가로와 세로가 되는지 보세요.",
         },
         {
+          type: "check",
+          key: "move-stake.see",
+          question: {
+            kind: "choice",
+            prompt: "줄은 5 그대로 두고 말뚝만 $(4, 2)$로 옮겨 박았어요. 이제 줄이 딱 팽팽해지는 점은 어느 것일까요?",
+            choices: ["$(3, 4)$", "$(7, 4)$", "$(9, 7)$", "$(8, 5)$"],
+            answer: 3,
+            hints: ["점의 좌표에서 말뚝의 좌표를 빼면 계단의 가로와 세로예요.", "가로와 세로를 제곱해 더해서 $5^2$이 되는 점을 찾아요."],
+            explain: "말뚝에서 $(8, 5)$까지 가로 $8 - 4 = 4$, 세로 $5 - 2 = 3$이고 $4^2 + 3^2 = 5^2$이에요. $(3, 4)$는 말뚝이 원점에 있을 때 팽팽한 자리예요. $(7, 4)$까지는 가로 3, 세로 2라 줄이 남아요.",
+          },
+        },
+        {
           type: "text",
-          md: `말뚝이 C$(2, 1)$에 있으면 계단은 원점이 아니라 **말뚝에서** 시작해요. P$(x, y)$까지 주황 가로는 $x - 2$칸, 보라 세로는 $y - 1$칸이에요. 값 표시줄의 $(5 - 2)^2$, $(5 - 1)^2$이 바로 그거예요.
+          md: `다시 말뚝이 C$(2, 1)$에 있는 그림이에요. 계단은 원점이 아니라 **말뚝에서** 시작하니까, P$(x, y)$까지 주황 가로는 $x - 2$칸, 보라 세로는 $y - 1$칸이에요. 값 표시줄의 $(5 - 2)^2$, $(5 - 1)^2$이 바로 그거예요.
 
 그래서 중심이 $(a, b)$, 반지름이 $r$인 원은 이렇게 써요. 주황 덩이 $(x - a)^2$, 보라 덩이 $(y - b)^2$, 초록 $r^2$이에요.`,
         },
@@ -433,6 +442,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "중심이 $x$축 위에 있고 두 점 A$(1, 3)$, B$(5, 1)$을 지나는 원이 있어요. 이 원의 반지름의 **제곱**은 얼마일까요?",
+        figure: {
+          anim: "H1FigCircleLines",
+          params: { mode: "centerOnAxis" },
+          alt: "가로로 놓인 x축 위에 중심이 있는 원이에요. 원의 위쪽에 점 A(1, 3), 오른쪽에 점 B(5, 1)이 있고, 중심에서 왼쪽 아래로 그은 반지름에 r이라고 적혀 있어요.",
+        },
         answer: 10,
         hints: [
           "중심을 $(c, 0)$이라 하면, 중심에서 A까지의 줄과 B까지의 줄은 길이가 같아요.",
@@ -461,19 +475,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
-      prop: { item: "flag", label: "말뚝" },
+      actors: [{ who: "harin", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "가로² + 세로² = 줄²" },
       lines: [
-        { who: "junho", text: "가로 3 m, 세로 4 m인 곳에서 줄이 딱 팽팽했어!" },
-        { who: "minseo", text: "더하는 게 아니라 $3^2 + 4^2 = 5^2$이라서 그래." },
+        { who: "harin", text: "가로 3 m, 세로 2 m에서는 줄이 남았어. 그냥 더하는 게 아니네!" },
+        { who: "minseo", text: "줄은 계단의 빗변이니까, 제곱해서 더해야 해." },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "doyun", mood: "proud" }],
+      prop: { item: "flag", label: "말뚝" },
       lines: [
-        { who: "harin", text: "발자국을 모두 모으니 말뚝이 중심인 원이야!" },
-        { who: "pago", text: "말뚝을 원점에 두면 이 원은 $x^2 + y^2 = 5^2$이에요." },
+        { who: "junho", text: "내 발자국을 다 모으니까 말뚝이 중심인 원이야!" },
+        { who: "doyun", text: "말뚝을 원점에 두면 식은 $x^2 + y^2 = 5^2$이네." },
       ],
     },
   ],

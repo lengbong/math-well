@@ -18,29 +18,20 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "park",
-        narration: "호수 공원 설계도 앞에서",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
-        prop: { item: "map", label: "호수와 도로" },
+        narration: "호숫가에 곧은 도로를 새로 내요",
+        actors: [{ who: "minseo", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        prop: { item: "map", label: "위로 5칸, 반지름 3칸" },
         lines: [
-          { who: "doyun", text: "둥근 호수 옆으로 곧은 도로를 새로 낸대." },
-          { who: "minseo", text: "호수를 가로지르면 다리를, 스치면 전망대를 짓는대." },
+          { who: "minseo", text: "호수 중심에서 도로까지 위로 5칸, 반지름은 3칸. 2칸 떨어졌네." },
+          { who: "doyun", text: "비스듬한 도로인데, 위로 잰 길이가 떨어진 거리 맞아?" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
-        prop: { item: "paper", label: "위로 5칸, 반지름 3칸" },
+        actors: [{ who: "doyun", mood: "neutral" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "도로는 중심에서 위로\u00a05칸, 반지름은 3칸이니까 2칸이나 떨어졌어!" },
-          { who: "harin", text: "도로가 비스듬한데, 위로 잰 길이가 정말 떨어진 거리야?" },
-        ],
-      },
-      {
-        scene: "park",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "minseo", text: "도로를 옮기면 만나는 점이 2개, 1개, 0개로 바뀌겠네." },
-          { who: "pago", text: "개수가 바뀌는 순간, 무엇과 무엇을 비교하면 될까요?" },
+          { who: "doyun", text: "호수를 가로지르면 다리를, 스치면 전망대를 짓는대." },
+          { who: "harin", text: "가로지를지 스칠지, 무엇과 무엇을 비교하면 알 수 있을까?" },
         ],
       },
     ],
@@ -142,8 +133,19 @@ const lesson: Lesson = {
           caption: "직선 위의 점 Q를 원의 식에 넣은 값을 아래에 찍었어요. 값이 0인 곳과 가장 낮은 곳이 위 그림의 어디인지 보세요.",
         },
         {
+          type: "check",
+          key: "substitute.see",
+          question: {
+            kind: "numeric",
+            prompt: "반지름 $r = 3$은 그대로 두고 직선을 다시 중심 쪽으로 밀어, 중심에서 직선까지의 거리가 $d = 2$가 됐어요. 이때 포물선의 꼭짓점의 높이는 얼마일까요?",
+            answer: -5,
+            hints: ["꼭짓점은 $\\overline{OQ}$가 가장 짧을 때, 곧 Q가 수선의 발에 있을 때 찍혀요.", "그때 $\\overline{OQ} = 2$예요. 넣은 값 $\\overline{OQ}^2 - 3^2$을 계산해요."],
+            explain: "수선의 발에서 $\\overline{OQ} = d = 2$이니 넣은 값은 $2^2 - 3^2 = -5$예요. 꼭짓점이 $x$축보다 아래에 있으니 포물선은 $x$축과 두 번 만나고, 직선도 원과 두 점에서 만나요.",
+          },
+        },
+        {
           type: "text",
-          md: `$2x(x + 3) = 0$이니 $x = 0$ 또는 $x = -3$이고, 교점은 $(0, 3)$, $(-3, 0)$이에요. 이 이차방정식의 **실근이 곧 교점의 $x$좌표**예요. 아래 포물선이 $x$축과 만나는 분홍 점이 위 그림의 교점과 같은 세로줄에 있는 까닭이에요.
+          md: `처음 직선 $y = x + 3$으로 돌아가 $2x^2 + 6x = 0$을 풀어 봐요. $2x(x + 3) = 0$이니 $x = 0$ 또는 $x = -3$이고, 교점은 $(0, 3)$, $(-3, 0)$이에요. 이 이차방정식의 **실근이 곧 교점의 $x$좌표**예요. 아래 포물선이 $x$축과 만나는 분홍 점이 위 그림의 교점과 같은 세로줄에 있는 까닭이에요.
 
 그래서 교점의 개수는 이차방정식의 **판별식** $D$로도 알 수 있어요. 판별식, 곧 $ax^2 + bx + c = 0$의 실근이 몇 개인지 알려 주는 수 $D = b^2 - 4ac$예요. 포물선이 $x$축을 두 번 지나면($D > 0$) 두 점, 스치면($D = 0$) 한 점, 떠 있으면($D < 0$) 0개예요.`,
         },
@@ -430,6 +432,11 @@ T를 지나고 기울기가 $-\\dfrac{x_1}{y_1}$인 직선을 정리하면, 놀�
       question: {
         kind: "numeric",
         prompt: "원 $x^2 + y^2 = 25$와 직선 $3x - 4y + 15 = 0$이 두 점 A, B에서 만나요. 선분 AB의 길이는 얼마일까요?",
+        figure: {
+          anim: "H1FigCircleLines",
+          params: { mode: "chord" },
+          alt: "중심이 O인 원을 오른쪽 위로 올라가는 직선 3x − 4y + 15 = 0이 가로질러 두 점 A, B에서 만나요. 원 안쪽의 선분 AB에 물음표가 있어요.",
+        },
         answer: 8,
         hints: [
           "먼저 파란 틈 $d$를 구해요. 공식에 $(0, 0)$을 넣어요.",
@@ -445,6 +452,11 @@ T를 지나고 기울기가 $-\\dfrac{x_1}{y_1}$인 직선을 정리하면, 놀�
       question: {
         kind: "numeric",
         prompt: "점 $(0, 5)$에서 원 $x^2 + y^2 = 5$에 그은 두 접선의 기울기를 곱하면 얼마일까요?",
+        figure: {
+          anim: "H1FigCircleLines",
+          params: { mode: "tangents" },
+          alt: "좌표평면에 중심이 원점인 원이 있고, 원 위쪽 y축 위의 점 (0, 5)에서 두 직선이 왼쪽 아래와 오른쪽 아래로 뻗어 원의 양옆에 닿아요. 두 직선 옆에 물음표가 하나씩 있어요.",
+        },
         answer: -4,
         hints: [
           "점 $(0, 5)$를 지나는 직선을 $y = mx + 5$, 곧 $mx - y + 5 = 0$으로 놓아요.",
@@ -458,18 +470,18 @@ T를 지나고 기울기가 $-\\dfrac{x_1}{y_1}$인 직선을 정리하면, 놀�
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       prop: { item: "map", label: "호수와 도로" },
       lines: [
-        { who: "junho", text: "위로 잰 5칸이 아니라 도로에 수직으로 잰 틈이 진짜 거리였구나!" },
-        { who: "harin", text: "그 틈 $d$가 반지름 $r$보다 짧으면 다리, 같으면 전망대 자리야." },
+        { who: "minseo", text: "재는 방향이 틀렸구나. 도로에 수직으로 잰 틈이 진짜 거리야." },
+        { who: "doyun", text: "그 틈 $d$가 반지름 $r$보다 짧으면 다리, 같으면 전망대네." },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "minseo", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "minseo", text: "도로의 식을 호수의 식에 넣고 판별식을 봐도 같은 답이야!" },
+        { who: "harin", text: "도로의 식을 호수의 식에 넣고 판별식을 봐도 답이 같아!" },
         { who: "pago", text: "넣은 값의 꼭짓점 높이가 $d^2 - r^2$이라서 그래요." },
       ],
     },

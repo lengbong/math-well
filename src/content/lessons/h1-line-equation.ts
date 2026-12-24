@@ -18,27 +18,24 @@ const lesson: Lesson = {
       {
         scene: "shop",
         narration: "쇼핑몰의 긴 에스컬레이터",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
         lines: [
-          { who: "doyun", text: "에스컬레이터는 처음부터 끝까지 같은 기울기로 올라가." },
-          { who: "minseo", text: "그럼 타는 곳이랑 기울기만 알면 길\u00a0전체가 정해지겠네." },
+          { who: "doyun", text: "이거 하나면 3층까지 쭉 곧게 올라가!" },
+          { who: "harin", text: "그럼 타는 곳이랑 기울기, 둘만 알면 길이 다\u00a0정해지는 걸까?" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "surprised" }],
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "멀리 갈수록 올라간 높이가 커지니까 점점 가팔라지는 거야!" },
-          { who: "harin", text: "정말? 똑같은 경사로 보이는데?" },
+          { who: "junho", text: "근데 멀리 갈수록 높이가 쑥쑥 커지네. 기울기도 점점 커지겠다!" },
+          { who: "minseo", text: "높이만 커졌을까? 앞으로 간 거리도 봐야지." },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "minseo", text: "높이도 커지지만 앞으로 간 거리도 같이 커지잖아." },
-          { who: "pago", text: "계단이 커져도 바뀌지 않는 것은 무엇일까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "neutral", pose: "think" }],
+        lines: [{ who: "doyun", text: "높이도 거리도 자꾸 커지는데, 끝까지 그대로인 건 뭘까?" }],
       },
     ],
     md: "아래 파란 직선은 점 A를 지나요. 청록 점 Q를 직선을 따라 끌어 보며 A에서 Q까지의 계단(주황 가로, 보라 세로)이 어떻게 바뀌는지 보세요.",
@@ -96,6 +93,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H1LinePointSlope",
           caption: "직선 위의 점과 직선 밖의 점에서 계단의 세로와 가로를 견주어 보세요.",
+        },
+        {
+          type: "check",
+          key: "point-slope.see",
+          question: {
+            kind: "choice",
+            prompt: "그림의 파란 직선을 위쪽으로 더 길게 늘였어요. 이 직선 위에 있는 점은 어느 것일까요?",
+            choices: ["$(7, 10)$", "$(7, 6)$", "$(7, 11)$", "$(7, 14)$"],
+            answer: 2,
+            hints: ["A$(2, 1)$에서 이 점들까지 가로는 모두 몇 칸인가요?", "세로는 가로의 2배예요. A의 높이에서 그만큼 올라가요."],
+            explain: "A에서 가로 $7 - 2 = 5$칸이니 세로는 $2 \\times 5 = 10$칸이어야 해요. A의 높이 $1$에서 $10$칸 올라가면 $11$이라 $(7, 11)$이에요. $(7, 10)$은 A의 높이를 빠뜨린 점이에요.",
+          },
         },
         {
           type: "text",
@@ -408,6 +417,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "세 점 A$(1, 2)$, B$(3, 6)$, C$(k, -4)$가 한 직선 위에 있을 때, $k$의 값은 얼마일까요?",
+        figure: {
+          anim: "H1FigLinePoints",
+          params: { mode: "collinear" },
+          alt: "오른쪽 위로 올라가는 직선 위에 세 점이 있어요. 아래에서부터 C(k, 마이너스 4), A(1, 2), B(3, 6) 차례예요.",
+        },
         answer: -2,
         hints: ["한 직선 위에 있으면 A에서 B로 가는 계단과 A에서 C로 가는 계단의 기울기가 같아요.", "직선 AB의 식을 먼저 구하고 C를 넣어도 돼요."],
         explain: "직선 AB의 기울기는 $\\frac{6 - 2}{3 - 1} = 2$이고, 식은 $y - 2 = 2(x - 1)$, 곧 $y = 2x$예요. C가 이 위에 있으려면 $-4 = 2k$, $k = -2$예요.",
@@ -418,19 +432,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
       prop: { item: "paper", label: "세로 ÷ 가로 = 기울기" },
       lines: [
-        { who: "harin", text: "계단이 커져도 세로\u00a0÷\u00a0가로는 늘 같은 기울기야!" },
-        { who: "junho", text: "높이만 보고 가팔라진다고 했구나." },
+        { who: "doyun", text: "끝까지 그대로인 건 세로\u00a0÷\u00a0가로, 기울기였어." },
+        { who: "junho", text: "난 높이만 봤네. 앞으로도 그만큼 갔는데!" },
       ],
     },
     {
       scene: "shop",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "proud", pose: "point" }],
       lines: [
-        { who: "minseo", text: "세로 = 기울기 × 가로라는 거구나!" },
-        { who: "pago", text: "$y - y_1 = m(x - x_1)$, 그\u00a0관계를 그대로 쓴 식이에요." },
+        { who: "harin", text: "그래서 타는 곳이랑 기울기만 알면 길이 정해지는구나." },
+        { who: "minseo", text: "세로 = 기울기 × 가로, 식으로는 $y - y_1 = m(x - x_1)$이야." },
       ],
     },
   ],
