@@ -18,25 +18,35 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "surprised" }],
         prop: { item: "paper", label: "0.1mm" },
         lines: [
-          { who: "doyun", text: "두께 0.1mm 종이는 반으로 접을 때마다 두께가 2배가 돼." },
-          { who: "minseo", text: "그럼 42번 접으면 얼마나 두꺼워질까?" },
+          { who: "doyun", text: "두께 0.1mm 종이는 접을 때마다 두께가 2배가 돼." },
+          { who: "harin", text: "그럼 42번 접으면 얼마나 두꺼워져?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "junho", mood: "neutral" }],
         lines: [
-          { who: "junho", text: "2배씩 42번이니까 $42 \\times 2 = 84$배, 겨우 8.4mm지!" },
-          { who: "harin", text: "세 번 접으면 6배가 아니라 8배였는데?" },
+          { who: "harin", text: "2배씩 42번이니까 $42 \\times 2 = 84$배. 겨우 8.4mm네!" },
+          { who: "junho", text: "그렇게 얇다고? 직접 접어 볼게." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "접을 때마다 2배라면, 42번 접은 두께는 처음의 몇 배일까요?" }],
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "worried" }],
+        prop: { item: "paper", label: "3번 → 8겹" },
+        lines: [
+          { who: "junho", text: "세 번 접었더니 8겹이야. $3 \\times 2 = 6$이 아닌데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "harin", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "접을 때마다 2배면, 42번 접은 두께는 몇 배일까?" },
+        ],
       },
     ],
     md: `아래 막대는 접은 횟수마다의 두께예요(처음 두께를 1로). 한 칸 갈 때마다 막대가 어떻게 자라나요?`,
@@ -92,16 +102,6 @@ const lesson: Lesson = {
           caption: "반 칸, 반의반 칸에도 '한 칸마다 2배' 규칙이 지켜지게 막대를 채워 가요. 막대 끝이 어떤 모양이 되는지 보세요.",
         },
         {
-          type: "text",
-          md: "$x = 0.5$이면 $2^{0.5} = \\sqrt{2} \\approx 1.41$이에요. '반 칸'만큼 가면 1과 2 사이, 막대 꼭대기를 잇는 곡선 위에 놓여요. 지수가 실수 전체로 넓혀졌으니 **$x$에 어떤 실수를 넣어도** 값이 하나 정해져요.\n\n왼쪽으로 갈수록 높이는 반, 또 반이 되어 0에 끝없이 가까워지지만 **0이 되거나 음수가 되지는 않아요.** 그래서 곡선은 주황 점선인 $x$축에 닿지 않고 다가가기만 해요. 이런 직선을 **점근선**이라고 해요.",
-        },
-        {
-          type: "callout",
-          tone: "idea",
-          title: "y = aˣ의 그래프",
-          md: "정의역은 실수 전체, 치역은 양의 실수 전체 $\\{y \\mid y > 0\\}$이에요. 그래프는 늘 점 $(0, 1)$을 지나고, $x$축이 점근선이에요.",
-        },
-        {
           type: "check",
           key: "fill-between.3",
           question: {
@@ -112,6 +112,16 @@ const lesson: Lesson = {
             hints: ["$x = 1$에서 2, $x = 2$에서 4예요. 그 사이 어디쯤일까요?", "$2^{1.5} = 2^1 \\times 2^{0.5}$이에요."],
             explain: "$2^{1.5} = 2 \\times 2^{0.5} = 2\\sqrt{2} \\approx 2.83$이에요. 2와 4의 한가운데인 3보다 조금 작아요. 곡선이 두 막대 꼭대기 $(1, 2)$, $(2, 4)$를 잇는 직선보다 아래로 처져 있기 때문이에요.",
           },
+        },
+        {
+          type: "text",
+          md: "$x = 0.5$이면 $2^{0.5} = \\sqrt{2} \\approx 1.41$이에요. '반 칸'만큼 가면 1과 2 사이, 막대 꼭대기를 잇는 곡선 위에 놓여요. 지수가 실수 전체로 넓혀졌으니 **$x$에 어떤 실수를 넣어도** 값이 하나 정해져요.\n\n왼쪽으로 갈수록 높이는 반, 또 반이 되어 0에 끝없이 가까워지지만 **0이 되거나 음수가 되지는 않아요.** 그래서 곡선은 주황 점선인 $x$축에 닿지 않고 다가가기만 해요. 이런 직선을 **점근선**이라고 해요.",
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          title: "y = aˣ의 그래프",
+          md: "정의역은 실수 전체, 치역은 양의 실수 전체 $\\{y \\mid y > 0\\}$이에요. 그래프는 늘 점 $(0, 1)$을 지나고, $x$축이 점근선이에요.",
         },
       ],
     },
@@ -407,18 +417,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "84배가 아니라 2를 42번 곱한 $2^{42}$배였어!" },
+        { who: "harin", text: "2에 42를 곱하는 게 아니라 2를 42번 곱한 $2^{42}$배였어!" },
         { who: "minseo", text: "약 44만 km! 달까지 거리보다 두꺼워." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "harin", text: "접은 횟수가 $x$면 두께는 $2^{x}$배, 이게 지수함수구나." },
-        { who: "pago", text: "한 칸마다 곱해지니 이렇게 빨리 커져요." },
+        { who: "junho", text: "접은 횟수가 $x$면 두께는 $2^{x}$배, 이게 지수함수구나." },
+        { who: "harin", text: "한 칸마다 곱해지니 이렇게 빨리 커지는구나." },
       ],
     },
   ],

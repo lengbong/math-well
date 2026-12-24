@@ -23,22 +23,16 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "2배, 4배, 8배" },
         lines: [
-          { who: "doyun", text: "종이를 한 번 접으면 두께가 2배, 두 번이면 4배, 세 번이면 8배야." },
-          { who: "minseo", text: "그럼 몇 번 접어야 처음 두께의 1024배가 될까?" },
+          { who: "doyun", text: "접을 때마다 두께가 2배니까, 1024배는 512번 접으면 돼." },
+          { who: "minseo", text: "세 번만 접어도 벌써 8배인데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "doyun", mood: "worried" }],
         lines: [
-          { who: "junho", text: "2배씩 커지니까 1024를 2로 나눠서 512번 접으면 되지!" },
-          { who: "harin", text: "세 번만 접어도 8배인데, 왜 512번이나 필요해?" },
+          { who: "junho", text: "그럼 2를 몇 번 곱해야 1024가 되는 거야?" },
         ],
-      },
-      {
-        scene: "classroom",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "2를 몇 번 곱해야 1024가 될까요?" }],
       },
     ],
     md: `아래에서 **1**부터 ×2 타일을 한 장씩 놓아 보세요. 몇 장째에 1024가 되나요?`,
@@ -129,6 +123,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2LogTableMultiply",
           caption: "곱셈을 하지 않고 2의 거듭제곱 표만으로 $32 \\times 64$를 구해요. 곱셈이 무엇으로 바뀌는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "product.see",
+          question: {
+            kind: "choice",
+            prompt: "같은 표로 **$8 \\times 64$**를 곱셈 없이 구하려고 해요. $n$이 몇인 줄을 찾아야 할까요?",
+            choices: ["$n = 18$", "$n = 9$", "$n = 72$"],
+            answer: 1,
+            hints: ["8과 64는 각각 $n$이 몇인 줄에 있나요?", "두 줄을 이어 붙이면 타일 수는 어떻게 되나요?"],
+            explain: "8은 $n = 3$, 64는 $n = 6$인 줄이에요. 이어서 곱하면 횟수는 $3 + 6 = 9$이고, 그 줄의 값 512가 $8 \\times 64$예요. 횟수끼리 **곱하는** 것이 아니라 더해요.",
+          },
         },
         {
           type: "text",
@@ -442,17 +448,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "2를 10번 곱하면 1024! 512번이 아니라 10번만 접으면 돼." },
+        { who: "doyun", text: "접은 횟수만큼 2를 곱하는 거였네. 512번이 아니라 10번!" },
         { who: "minseo", text: "그래서 $\\log_{2} 1024$가 10이구나." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "거기서 5번 더 접으면 또 32배, $1024 \\times 32$배야. 접은\u00a0횟수는 $10 + 5 = 15$번!" },
+        { who: "junho", text: "5번 더 접으면 $1024 \\times 32$배, 접은\u00a0횟수는 $10 + 5 = 15$번!" },
         { who: "pago", text: "두께의 배수는 곱해지고, 접은 횟수는 더해져요." },
       ],
     },

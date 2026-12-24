@@ -19,25 +19,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "neutral" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin" }, { who: "doyun", mood: "thinking" }],
         prop: { item: "paper", label: "8, 4, 2, ?" },
         lines: [
           { who: "harin", text: "$2^{3} = 8$, $2^{2} = 4$, $2^{1} = 2$. 그다음 $2^{0}$은?" },
-          { who: "minseo", text: "'2를 0번 곱하기'라니, 뜻이 이상한데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "0번 곱했으면 아무것도 없으니까 0이지! $2^{-1}$은 −2고." },
-          { who: "doyun", text: "8, 4, 2 다음에 갑자기 0이 와?" },
+          { who: "junho", text: "0번 곱했으니 0! $2^{-1}$은 −2겠지." },
+          { who: "minseo", text: "난 0번 곱한다는 말이 안\u00a0되니까 못 정한다고 봐." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "지수가 하나 줄 때마다 값은 어떻게 변했나요?" }],
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "neutral", pose: "peek" }],
+        lines: [
+          { who: "pago", text: "지수가 3, 2, 1로 줄 때 값은 어떻게 변했나요?" },
+        ],
       },
     ],
     md: `아래 줄은 **1에서 출발**해 ×2 타일을 붙여 나가요. 지수를 하나씩 줄여 보며, 타일이 빠질 때마다 값이 어떻게 되는지 보세요.`,
@@ -61,8 +62,20 @@ const lesson: Lesson = {
           caption: "지수가 하나 줄 때마다 막대가 어떻게 변하는지, 왼쪽 빈자리에 무엇이 오는지 보세요.",
         },
         {
+          type: "check",
+          key: "zero.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 $5^{3} = 125$, $5^{2} = 25$, $5^{1} = 5$를 막대로 세워요. 지수가 1 줄 때마다 값은 어떻게 되나요?",
+            choices: ["2로 나눠요", "5를 빼요", "5로 나눠요"],
+            answer: 2,
+            hints: ["125에서 25로, 25에서 5로 갈 때 무슨 계산을 했나요?", "타일 하나가 빠지면 그 타일의 수로 어떻게 하나요?"],
+            explain: "$125 \\div 5 = 25$, $25 \\div 5 = 5$예요. 그림에서 $\\div 2$였던 것은 밑이 2였기 때문이에요. 지수가 1 줄면 **밑으로 나눠요**.",
+          },
+        },
+        {
           type: "text",
-          md: "$2^{3} = 1 \\times 2 \\times 2 \\times 2$로 보면, 지수는 **1 뒤에 붙인 ×2 타일의 수**예요. 타일이 하나 빠지면 값은 **÷2**가 돼요.\n\n8 → 4 → 2 → **1**. 한 칸마다 반이 되니, $2^{1} = 2$의 반인 $2^{0}$은 1이에요. 타일이 하나도 없으면 출발점 **1**만 남아요.",
+          md: "다시 밑이 2인 줄이에요. $2^{3} = 1 \\times 2 \\times 2 \\times 2$로 보면, 지수는 **1 뒤에 붙인 ×2 타일의 수**예요. 타일이 하나 빠지면 값은 **÷2**가 돼요.\n\n8 → 4 → 2 → **1**. 한 칸마다 반이 되니, $2^{1} = 2$의 반인 $2^{0}$은 1이에요. 타일이 하나도 없으면 출발점 **1**만 남아요.",
         },
         {
           type: "check",
@@ -422,10 +435,10 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "한 칸마다 반이니까 $2^{0} = 1$, $2^{-1} = \\frac{1}{2}$이었어!" },
-        { who: "minseo", text: "0도 아니고, 음수도 아니었네." },
+        { who: "minseo", text: "못 정하는 게 아니었어. 규칙이 이어지게 $2^{0} = 1$로 정하는 거네." },
+        { who: "junho", text: "0도 −2도 아니었구나. 0\u00a0아래는 음수가 아니라 분수야!" },
       ],
     },
     {

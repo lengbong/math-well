@@ -23,21 +23,23 @@ const lesson: Lesson = {
         prop: { item: "paper", label: "3번 → 8겹" },
         lines: [
           { who: "doyun", text: "종이를 3번 접으면 $2^{3} = 8$겹이야." },
-          { who: "minseo", text: "거꾸로, 겹 수를 넣으면 접은 횟수가 나오는 함수는 뭘까?" },
+          { who: "minseo", text: "거꾸로, 겹 수를 넣으면 접은 횟수가 나오는 함수는?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "거꾸로니까 뒤집어서 $y = \\frac{1}{2^{x}}$이지!" },
-          { who: "harin", text: "8을 넣으면 $\\frac{1}{256}$인데, 그게 접은 횟수야?" },
+          { who: "minseo", text: "거꾸로니까 역수지. $y = \\frac{1}{2^{x}}$이면 돼." },
+          { who: "doyun", text: "8겹을 넣으면 $\\frac{1}{256}$번 접었다고?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "겹 수를 넣으면 접은 횟수가 나오는 그래프는 어떻게 생겼을까요?" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "harin", text: "겹 수를 넣으면 횟수가 나오는 그래프는 어떤 모양일까?" },
+        ],
       },
     ],
     md: `아래 파란 점 P를 끌어 보세요. 거울에 비친 초록 점 P′이 무엇을 알려 주나요?`,
@@ -61,16 +63,6 @@ const lesson: Lesson = {
           caption: "접은 횟수와 겹 수의 표에서 두 칸을 맞바꿔요. 그래프의 점들이 어디로 옮겨 가는지 보세요.",
         },
         {
-          type: "text",
-          md: "P(3, 8)은 '2를 3번 곱하면 8'이라는 뜻이에요. 거울에 비친 P′(8, 3)은 좌표를 맞바꿔 **'8이 되려면 2를 3번 곱한다'**, 곧 $\\log_2 8 = 3$을 알려 줘요.\n\n$y = 2^x$는 오르기만 하는 함수라 높이 하나에 $x$가 딱 하나 있어요(일대일대응). 그래서 거꾸로 되돌리는 함수, 곧 **역함수**가 있어요.",
-        },
-        {
-          type: "callout",
-          tone: "idea",
-          title: "로그함수",
-          md: "지수함수 $y = a^x$ ($a > 0$, $a \\ne 1$)의 역함수 $y = \\log_a x$를 $a$를 밑으로 하는 **로그함수**라고 해요. $y = \\log_a x \\iff x = a^y$예요.",
-        },
-        {
           type: "check",
           key: "ask-backwards.3",
           question: {
@@ -80,6 +72,16 @@ const lesson: Lesson = {
             hints: ["16이 되려면 2를 몇 번 곱해야 할까요?", "$2^k = 16$이에요."],
             explain: "$k = \\log_2 16$이고 $2^4 = 16$이니 $k = 4$예요. 거울 건너편 $y = 2^x$에는 점 $(4, 16)$이 있어요.",
           },
+        },
+        {
+          type: "text",
+          md: "다시 그림의 점을 볼게요. P(3, 8)은 '2를 3번 곱하면 8'이라는 뜻이에요. 거울에 비친 P′(8, 3)은 좌표를 맞바꿔 **'8이 되려면 2를 3번 곱한다'**, 곧 $\\log_2 8 = 3$을 알려 줘요.\n\n$y = 2^x$는 오르기만 하는 함수라 높이 하나에 $x$가 딱 하나 있어요(일대일대응). 그래서 거꾸로 되돌리는 함수, 곧 **역함수**가 있어요.",
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          title: "로그함수",
+          md: "지수함수 $y = a^x$ ($a > 0$, $a \\ne 1$)의 역함수 $y = \\log_a x$를 $a$를 밑으로 하는 **로그함수**라고 해요. $y = \\log_a x \\iff x = a^y$예요.",
         },
       ],
     },
@@ -389,18 +391,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "뒤집는 게 아니라 거울에 비춘 $y = \\log_{2} x$였어!" },
-        { who: "minseo", text: "8을 넣으면 $\\log_{2} 8 = 3$, 3번 접으면 돼." },
+        { who: "minseo", text: "역수가 아니라, 넣는 값과 나오는 값을 맞바꾸는 거였네." },
+        { who: "doyun", text: "그럼 32겹은 $\\log_{2} 32 = 5$, 5번 접은 거야." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "doyun", text: "1024겹이면 $\\log_{2} 1024$, 10번이네." },
-        { who: "pago", text: "좌표를 맞바꾸면 역함수, 그게 로그함수예요." },
+        { who: "harin", text: "좌표를 맞바꾼 $y = \\log_{2} x$, 지수함수의 역함수구나." },
       ],
     },
   ],
