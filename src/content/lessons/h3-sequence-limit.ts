@@ -19,26 +19,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        narration: "민서가 적은 수들",
-        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking" }],
+        narration: "준호가 적어 가는 수들",
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
         prop: { item: "paper", label: "$0.9,\\ 0.99,\\ 0.999,\\ \\ldots$" },
         lines: [
-          { who: "minseo", text: "9를 하나씩 끝없이 붙여 가는 수들이야." },
+          { who: "junho", text: "9를 하나씩 끝없이 붙여 갈 거야. 종이가 다 찰 때까지!" },
           { who: "harin", text: "점점 커지는데, 끝없이 커지는 걸까?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "think" }, { who: "doyun", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "1은 절대 못 넘지. 그러니 $0.999\\cdots$는 1보다 아주 조금 작은 수야!" },
-          { who: "doyun", text: "그 '아주 조금'은 대체 얼마인데?" },
+          { who: "minseo", text: "몇 개를 붙여 봐도 1보다 작아. 그러니 $0.999\\cdots$도 1보다 아주 조금 작은 수야." },
+          { who: "doyun", text: "그 ‘아주 조금’은 얼마인데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "9를 끝없이 붙이면, 이\u00a0수들은 어디로 다가갈까요?" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "point" }, { who: "junho", mood: "surprised" }],
+        lines: [{ who: "harin", text: "9를 끝없이 붙이면, 이\u00a0수들은 결국 어디로 다가가는 거야?" }],
       },
     ],
     md: "아래 그림은 이 수들을 차례로 점으로 찍은 거예요. 아래쪽 ◆를 오른쪽으로 끌면 그 자리의 수가 보여요.",
@@ -99,8 +99,20 @@ const lesson: Lesson = {
           caption: "도입의 $0.9$, $0.99$, $0.999$, …를 $1$ 둘레에서 10배씩 확대해 가며 지켜보세요.",
         },
         {
+          type: "check",
+          key: "band.see",
+          question: {
+            kind: "choice",
+            prompt: "마지막 그림의 띠에서 반폭(가운데에서 띠 끝까지의 거리)은 $0.00005$ 그대로 두고, 가운데만 $1$에서 $0.9999$로 옮겨요. 다섯째 항 $0.99999$부터 뒤의 점들은 어떻게 될까요?",
+            choices: ["모두 띠 안에 있어요", "모두 띠 밖에 있어요", "처음 몇 개만 밖이고, 뒤로 가면 띠 안에 들어와요", "띠 안과 밖을 번갈아 오가요"],
+            answer: 1,
+            hints: ["옮긴 띠의 오른쪽 끝은 $0.9999 + 0.00005 = 0.99995$예요.", "$0.99999$는 그 끝보다 큰가요, 작은가요? 그다음 항들은요?"],
+            explain: "옮긴 띠의 오른쪽 끝은 $0.99995$예요. $0.99999$도, 그 뒤의 더 큰 항들도 모두 이 끝을 넘어가서 띠 밖이에요. 띠의 가운데가 $1$보다 조금이라도 작으면, 띠를 충분히 좁혔을 때 뒤의 점들을 가둘 수 없어요.",
+          },
+        },
+        {
           type: "text",
-          md: "'한없이 가까워진다'를 그림으로 확인하는 방법이에요. 극한값 0을 가운데로 **주황 띠**를 깔아요. **반폭**은 가운데 점선에서 띠 끝까지의 거리예요. **문지기 ◆**는 '이 항부터 뒤쪽만 볼게요'라는 표시예요.\n\n띠의 반폭이 $0.5$이면 3번째 항부터, $0.1$이면 11번째 항부터 모두 띠 안이에요.\n\n띠를 좁히면 문지기는 뒤로 물러나야 하지만, **어떤 띠를 깔아도 문지기 자리는 늘 있어요.** 이것이 '0에 한없이 가까워진다'의 정확한 뜻이에요.",
+          md: "맨 위 그림의 수열 $\\frac{1}{n}$로 돌아가, '한없이 가까워진다'를 그림으로 확인하는 방법을 정리해 봐요. 극한값 0을 가운데로 **주황 띠**를 깔아요. **반폭**은 가운데 점선에서 띠 끝까지의 거리예요. **문지기 ◆**는 '이 항부터 뒤쪽만 볼게요'라는 표시예요.\n\n띠의 반폭이 $0.5$이면 3번째 항부터, $0.1$이면 11번째 항부터 모두 띠 안이에요.\n\n띠를 좁히면 문지기는 뒤로 물러나야 하지만, **어떤 띠를 깔아도 문지기 자리는 늘 있어요.** 이것이 '0에 한없이 가까워진다'의 정확한 뜻이에요.",
         },
         {
           type: "check",
@@ -465,18 +477,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "확대할 때마다 같은 그림이야. 1까지 남은 거리가 한없이 줄어." },
-        { who: "minseo", text: "아무리 좁은 띠에도 결국 다 들어가. 극한값은 1이야." },
+        { who: "minseo", text: "‘아주 조금’을 얼마로 잡아도, 뒤의 항들은 1에 그보다 더 가까워지네." },
+        { who: "doyun", text: "띠를 아무리 좁혀도 어느 항부터는 다 들어가. 그러니 극한값은 1이야." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "proud" }],
       lines: [
-        { who: "harin", text: "그럼 $0.999\\cdots$는 1보다 아주 조금 작은 수가 아니야?" },
-        { who: "pago", text: "$0.999\\cdots$는 이 수열의 극한값을 뜻해요. 그래서 꼭 1이에요." },
+        { who: "harin", text: "$0.999\\cdots$는 그\u00a0극한값을 뜻하는 거지?" },
+        { who: "minseo", text: "응. 1보다 조금 작은 수가 아니라, 꼭 1이었어." },
       ],
     },
   ],
