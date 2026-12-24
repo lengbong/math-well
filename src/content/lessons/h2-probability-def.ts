@@ -29,28 +29,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "home",
-        narration: "주사위 두 개로 내기",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "proud" }],
+        narration: "합 10 이상은 도윤, 7은 준호",
+        actors: [
+          { who: "doyun", mood: "happy", pose: "point" },
+          { who: "harin", mood: "thinking", pose: "point" },
+          { who: "minseo", mood: "thinking" },
+        ],
         prop: { item: "dice", count: 2 },
         lines: [
-          { who: "doyun", text: "두 눈의 합이 10\u00a0이상이면 내가 1점이야." },
-          { who: "junho", text: "그럼 난 합이 딱 7일 때 1점!" },
-        ],
-      },
-      {
-        scene: "home",
-        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "minseo", mood: "thinking" }],
-        lines: [
-          { who: "junho", text: "합은 2부터 12까지 11가지. 10 이상은 셋, 7은\u00a0하나니까 내가 불리해!" },
+          { who: "harin", text: "합은 2부터 12까지 11가지. 10 이상은 셋, 7은 하나니까 도윤이가 유리해!" },
           { who: "minseo", text: "11가지 합이 다 똑같이 잘 나올까?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [
+          { who: "junho", mood: "thinking", pose: "think" },
+          { who: "harin", mood: "thinking" },
+        ],
         lines: [
-          { who: "harin", text: "그러고 보니 합 7은 꽤 자주 나오던데…" },
-          { who: "pago", text: "두 주사위의 결과를 빠짐없이 늘어놓으면, 어느 쪽이 더 많을까요?" },
+          { who: "junho", text: "내 7이랑 도윤이의 10\u00a0이상, 주사위 결과로 따지면 어느 쪽이 더 많아?" },
         ],
       },
     ],
@@ -107,8 +105,19 @@ const lesson: Lesson = {
           caption: "36칸을 합이 같은 칸끼리 쌓아 보면 합 7과 합 10 이상은 각각 몇 칸인지 보세요.",
         },
         {
+          type: "check",
+          key: "math-prob.see",
+          question: {
+            kind: "numeric",
+            prompt: "도윤의 조건이 '합이 **9 이상**'이었다면, 도윤이 1점을 얻을 확률은 얼마일까요?",
+            answer: 5 / 18,
+            hints: ["쌓은 기둥에서 합 9, 10, 11, 12의 칸을 세어요.", "칸 수를 전체 36칸으로 나눠요."],
+            explain: "합 9는 4칸, 10은 3칸, 11은 2칸, 12는 1칸이라 모두 10칸이에요. $\\dfrac{10}{36} = \\dfrac{5}{18}$이에요.",
+          },
+        },
+        {
           type: "text",
-          md: "처음 내기의 답: '합이 7'도 '합이 10 이상'도 파란 칸이 **6칸**씩이라 둘은 똑같이 유리해요. 주사위가 고르게 만들어졌다면 36칸이 모두 **같은 정도로** 나올 거라고 기대할 수 있어요. 이럴 때 사건 $A$가 일어날 확률은 칠한 칸의 수를 전체 칸의 수로 나눈 값이에요. 이것을 **수학적 확률**이라고 해요.",
+          md: "다시 처음 내기로 돌아오면, '합이 7'도 '합이 10 이상'도 파란 칸이 **6칸**씩이라 둘은 똑같이 유리해요. 주사위가 고르게 만들어졌다면 36칸이 모두 **같은 정도로** 나올 거라고 기대할 수 있어요. 이럴 때 사건 $A$가 일어날 확률은 칠한 칸의 수를 전체 칸의 수로 나눈 값이에요. 이것을 **수학적 확률**이라고 해요.",
         },
         { type: "math", tex: "P(A) = \\frac{n(A)}{n(S)}" },
         {
@@ -430,16 +439,23 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }],
+      actors: [
+        { who: "harin", mood: "surprised", pose: "point" },
+      ],
       prop: { anim: "H2ProbSumStacks" },
-      lines: [{ who: "junho", text: "합 7도, 합 10\u00a0이상도 36칸 중 6칸씩! 도윤이랑 나랑 똑같이 유리했네." }],
+      lines: [
+        { who: "harin", text: "합 7도, 10\u00a0이상도 36칸 중 6칸씩! 둘이 똑같이 유리했네." },
+      ],
     },
     {
       scene: "home",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [
+        { who: "harin", mood: "happy" },
+        { who: "junho", mood: "happy", pose: "cheer" },
+      ],
       lines: [
-        { who: "minseo", text: "같은 정도로 나오는 건 11가지 합이 아니라 36칸이었어." },
-        { who: "pago", text: "그 칸들 중 몇 칸인지 세어 전체 칸 수로 나누면 확률이에요." },
+        { who: "harin", text: "같은 정도로 나오는 건 11가지 합이 아니라 36칸이었구나." },
+        { who: "junho", text: "그 칸 수를 36으로 나눈\u00a0게 확률이고!" },
       ],
     },
   ],

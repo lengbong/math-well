@@ -47,23 +47,22 @@ const lesson: Lesson = {
       {
         scene: "street",
         actors: [
-          { who: "junho", mood: "proud", pose: "cheer" },
-          { who: "minseo", mood: "worried" },
+          { who: "junho", mood: "happy", pose: "cheer" },
+          { who: "harin", mood: "surprised", pose: "point" },
         ],
         lines: [
-          { who: "junho", text: "1000원 받으면 400원이 남아! 여러 판 하면 언젠가는 이득이지." },
-          { who: "minseo", text: "앞면이 0개면 600원을 그냥 잃는데…" },
+          { who: "junho", text: "앞면 2개면 400원 남아! 많이 하면 그게 쌓여서 결국 이득이지." },
+          { who: "harin", text: "잠깐, 앞면이 없으면 600원 잃는 판도 쌓이잖아?" },
         ],
       },
       {
         scene: "street",
         actors: [
           { who: "harin", mood: "thinking", pose: "think" },
-          { who: "pago", pose: "peek" },
+          { who: "pago", mood: "neutral", pose: "point" },
         ],
         lines: [
-          { who: "harin", text: "이길 때도 질 때도 있으면, 여러 판 하면 어떻게 돼?" },
-          { who: "pago", text: "그럼 한 판에 상금을 평균 얼마씩 받는 셈일까요?" },
+          { who: "pago", text: "남는 판도 잃는 판도 있다면, 한 판에 상금을 평균 얼마씩 받는\u00a0셈일까요?" },
         ],
       },
     ],
@@ -167,8 +166,19 @@ const lesson: Lesson = {
           caption: "결과 10개를 쌓은 시소에서, 결과의 평균과 값 × 확률의 합이 왜 같은지 보세요.",
         },
         {
+          type: "check",
+          key: "balance-point.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 같은 정도로 나오는 결과 10개 중 1이 2개, 2가 5개, 3이 2개, 4가 1개예요. 시소가 수평이 되는 받침점은 어디일까요?",
+            answer: 2.2,
+            hints: ["블록 하나는 확률 $\\frac{1}{10}$이에요.", "값 × 확률을 모두 더해요."],
+            explain: "$1 \\times \\frac{2}{10} + 2 \\times \\frac{5}{10} + 3 \\times \\frac{2}{10} + 4 \\times \\frac{1}{10} = \\frac{22}{10} = 2.2$예요.",
+          },
+        },
+        {
           type: "text",
-          md: "시소가 수평이 되는 받침점이 $X$의 **평균**이에요. 기댓값이라고도 하고 $\\mathrm{E}(X)$로 써요. 계산은 '**값(파랑) × 확률(분홍)**'을 모두 더하면 돼요.",
+          md: "이렇게 시소가 수평이 되는 받침점이 $X$의 **평균**이에요. 기댓값이라고도 하고 $\\mathrm{E}(X)$로 써요. 계산은 '**값(파랑) × 확률(분홍)**'을 모두 더하면 돼요.",
         },
         {
           type: "math",
@@ -474,22 +484,22 @@ const lesson: Lesson = {
     {
       scene: "street",
       actors: [
-        { who: "junho", mood: "worried" },
-        { who: "doyun", mood: "thinking", pose: "think" },
+        { who: "junho", mood: "worried", pose: "think" },
+        { who: "harin", mood: "thinking", pose: "point" },
       ],
       lines: [
-        { who: "junho", text: "받침점이 1이니까 앞면은 평균\u00a01개, 상금은 평균 500원…" },
-        { who: "doyun", text: "참가비가 600원이니 한\u00a0판에 평균 100원씩 손해네." },
+        { who: "junho", text: "받침점이 1이니까 앞면은 평균\u00a01개, 상금은 평균\u00a0500원…" },
+        { who: "harin", text: "참가비가 600원이니 한\u00a0판에 평균 100원씩 손해네." },
       ],
     },
     {
       scene: "street",
       actors: [
-        { who: "minseo", mood: "happy" },
+        { who: "junho", mood: "surprised" },
         { who: "pago", mood: "proud" },
       ],
       lines: [
-        { who: "minseo", text: "1000원 받는 판만 보면 안\u00a0되고, 확률만큼 무게를 줘야 해." },
+        { who: "junho", text: "1000원 받는 판만 봤어. 확률만큼 무게를 줘야 하는구나." },
         { who: "pago", text: "맞아요. 값 × 확률을 모두 더한 기댓값이 여러 판의 평균이에요." },
       ],
     },

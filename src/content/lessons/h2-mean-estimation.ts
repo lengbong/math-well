@@ -39,35 +39,24 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
+        narration: "카드로도 해 보기",
         actors: [
-          { who: "harin", mood: "neutral", pose: "point" },
-          { who: "junho", mood: "proud", pose: "cheer" },
+          { who: "minseo", mood: "proud", pose: "point" },
+          { who: "junho", mood: "worried", pose: "think" },
         ],
         lines: [
-          { who: "harin", text: "1부터 6까지 카드 주머니에서 한\u00a0국자로 4장을 떴어. 평균이 4.25야." },
-          { who: "junho", text: "그럼 주머니의 평균도 딱 4.25야!" },
+          { who: "minseo", text: "1~6 카드에서 4장 떠서 계산하니 4.25. 주머니 평균도 4.25야." },
+          { who: "junho", text: "이상한데? 내가 떠 보니까 2.75가 나왔어." },
         ],
       },
       {
         scene: "classroom",
         actors: [
-          { who: "harin", mood: "thinking", pose: "think" },
-          { who: "junho", mood: "worried" },
+          { who: "doyun", mood: "thinking", pose: "think" },
+          { who: "minseo", mood: "thinking" },
         ],
         lines: [
-          { who: "harin", text: "한 번 더 떴더니 이번엔 2.75가 나왔어." },
-          { who: "junho", text: "어? 뜰 때마다 평균이 다르잖아. 한 국자로는 아무것도 모르겠네." },
-        ],
-      },
-      {
-        scene: "classroom",
-        actors: [
-          { who: "minseo", mood: "thinking", pose: "think" },
-          { who: "pago", pose: "peek" },
-        ],
-        lines: [
-          { who: "minseo", text: "그래도 할머니는 한\u00a0국자로 국 맛을 아시는데…" },
-          { who: "pago", text: "한 국자의 평균으로 주머니의 평균을 얼마나 믿고 짐작할\u00a0수 있을까요?" },
+          { who: "doyun", text: "한 국자의 평균으로 주머니의 평균을 얼마나 믿고 짐작할\u00a0수 있을까?" },
         ],
       },
     ],
@@ -184,6 +173,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2StatsRingCatch",
           caption: "점(표본평균)이 어디에 떨어질 때 고리가 기둥에 걸리는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "ring-toss.see",
+          question: {
+            kind: "choice",
+            prompt: "그림처럼 기둥이 $m = 50$이고 고리를 양쪽으로 3.92씩 만들어요. 다음 표본평균 중 고리가 기둥에 **걸리지 않는** 것은?",
+            choices: ["46.5", "53", "45.5", "51"],
+            answer: 2,
+            hints: ["점과 기둥 사이의 거리를 구해 보세요.", "거리가 3.92보다 크면 빗나가요."],
+            explain: "45.5는 기둥에서 4.5 떨어져 있어 3.92보다 멀어요. 고리의 오른쪽 끝이 $45.5 + 3.92 = 49.42$라 50에 닿지 않아요.",
+          },
         },
         {
           type: "text",
@@ -446,19 +447,19 @@ const lesson: Lesson = {
         { who: "junho", mood: "surprised" },
       ],
       lines: [
-        { who: "minseo", text: "한 국자의 평균에서 양쪽으로 $1.96 \\times \\frac{\\sigma}{\\sqrt{n}}$씩 고리를 만들면 돼." },
-        { who: "junho", text: "그렇게 던진 고리는 약 95%가 기둥에 걸리니까, 그만큼 믿을 수 있구나!" },
+        { who: "minseo", text: "4.25는 내 국자의 평균이었어. 거기서 $1.96 \\times \\frac{\\sigma}{\\sqrt{n}}$씩 고리를 만들어야 해." },
+        { who: "junho", text: "그런 고리 100개면 95개쯤은 기둥에 걸리는구나!" },
       ],
     },
     {
       scene: "classroom",
       actors: [
-        { who: "harin", mood: "happy", pose: "cheer" },
-        { who: "pago", mood: "proud" },
+        { who: "doyun", mood: "happy", pose: "cheer" },
+        { who: "minseo", mood: "happy" },
       ],
       lines: [
-        { who: "harin", text: "국자를 4배로 키우면 고리가 반으로 짧아지고." },
-        { who: "pago", text: "맞아요. 그\u00a0고리가 신뢰구간이에요." },
+        { who: "doyun", text: "국자를 크게 할수록 고리가 짧아지고." },
+        { who: "minseo", text: "그\u00a0고리가 신뢰구간이었어." },
       ],
     },
   ],

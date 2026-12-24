@@ -32,29 +32,39 @@ const lesson: Lesson = {
         prop: { item: "paper", label: "30명" },
         lines: [
           { who: "minseo", text: "30명 중 지각해 본 사람은 15명, 안경 쓴 사람은 10명이야." },
-          { who: "doyun", text: "아무나 한 명 뽑으면 지각해 본 사람일 확률은 $\\frac{1}{2}$이네." },
+          { who: "doyun", text: "그럼 아무나 뽑으면 지각해 본 사람일 확률은 $\\frac{1}{2}$이네." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "doyun", mood: "thinking", pose: "think" },
+          { who: "minseo", mood: "proud", pose: "point" },
+        ],
+        lines: [
+          { who: "doyun", text: "뽑힌 애가 안경을 썼대. 그럼 지각해 봤을 확률은?" },
+          { who: "minseo", text: "안경 쓰고 지각해 본 사람은 6명. $\\frac{6}{30}$이니까 $\\frac{1}{5}$이야." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "doyun", mood: "surprised", pose: "point" },
+          { who: "minseo", mood: "worried", pose: "think" },
+        ],
+        lines: [
+          { who: "doyun", text: "안경 쓴 애들만 모았더니 지각해 본 애가 반도 넘는데?" },
+          { who: "minseo", text: "$\\frac{1}{5}$이면 5명에 1명꼴이어야 하는데…" },
         ],
       },
       {
         scene: "classroom",
         actors: [
           { who: "harin", mood: "thinking", pose: "think" },
-          { who: "junho", mood: "proud", pose: "point" },
+          { who: "minseo", mood: "thinking" },
         ],
         lines: [
-          { who: "harin", text: "그런데 뽑힌 사람이 안경을 썼다는 걸 알면?" },
-          { who: "junho", text: "안경 쓰고 지각해 본 사람은 6명. $\\frac{6}{30}$이니까 확 줄어!" },
-        ],
-      },
-      {
-        scene: "classroom",
-        actors: [
-          { who: "minseo", mood: "thinking", pose: "think" },
-          { who: "pago", pose: "peek" },
-        ],
-        lines: [
-          { who: "minseo", text: "안경 안 쓴 20명은 이제 뽑혔을 리가 없는데…" },
-          { who: "pago", text: "안경을 썼다는 걸 알면, 몇\u00a0명 중에서 뽑은 셈일까요?" },
+          { who: "harin", text: "안경을 썼다는 걸 알면, 몇\u00a0명 중에서 뽑은 셈일까?" },
         ],
       },
     ],
@@ -144,13 +154,6 @@ const lesson: Lesson = {
           caption: "20가지를 칸으로 늘어놓고 첫째가 빨강인 줄만 남겨요. 둘 다 빨강인 주황 칸이 전체의 얼마인지 보세요.",
         },
         {
-          type: "text",
-          md: `첫째가 빨강인 줄은 $6 + 6 = 12$가지라서 $P(B) = \\frac{12}{20} = \\frac{3}{5}$이에요. 그 줄만 남기면 둘째도 빨강인 주황 칸이 6가지라서 $P(A \\mid B) = \\frac{6}{12} = \\frac{1}{2}$이에요. 빨간 공 하나가 빠져서 4개 중 2개가 빨강이니 당연해요.
-
-둘 다 빨강일 확률은 주황 칸 $\\frac{6}{20} = \\frac{3}{10}$인데, 이것은 $\\frac{3}{5} \\times \\frac{1}{2}$과 같아요. 조건부확률의 식을 거꾸로 쓴 **확률의 곱셈정리**예요.`,
-        },
-        { type: "math", tex: "P(A \\cap B) = P(B)\\,P(A \\mid B)" },
-        {
           type: "check",
           key: "multiplication-rule.3",
           question: {
@@ -161,6 +164,13 @@ const lesson: Lesson = {
             explain: "$\\dfrac{2}{5} \\times \\dfrac{1}{4} = \\dfrac{1}{10}$이에요. 표에서도 오른쪽 아래 칸 2가지 ÷ 20가지 $= \\dfrac{1}{10}$이에요.",
           },
         },
+        {
+          type: "text",
+          md: `다시 첫째가 빨강인 줄을 볼게요. 이 줄은 $6 + 6 = 12$가지라서 $P(B) = \\frac{12}{20} = \\frac{3}{5}$이에요. 그 줄만 남기면 둘째도 빨강인 주황 칸이 6가지라서 $P(A \\mid B) = \\frac{6}{12} = \\frac{1}{2}$이에요. 빨간 공 하나가 빠져서 4개 중 2개가 빨강이니 당연해요.
+
+둘 다 빨강일 확률은 주황 칸 $\\frac{6}{20} = \\frac{3}{10}$인데, 이것은 $\\frac{3}{5} \\times \\frac{1}{2}$과 같아요. 조건부확률의 식을 거꾸로 쓴 **확률의 곱셈정리**예요.`,
+        },
+        { type: "math", tex: "P(A \\cap B) = P(B)\\,P(A \\mid B)" },
         {
           type: "callout",
           tone: "idea",
@@ -439,12 +449,12 @@ const lesson: Lesson = {
     {
       scene: "classroom",
       actors: [
-        { who: "minseo", mood: "happy", pose: "point" },
-        { who: "junho", mood: "surprised" },
+        { who: "minseo", mood: "surprised", pose: "point" },
+        { who: "doyun", mood: "happy" },
       ],
       lines: [
-        { who: "minseo", text: "안경 쓴 10명 중에서 뽑은\u00a0거야. 그중 6명이니까 $\\frac{6}{10} = \\frac{3}{5}$!" },
-        { who: "junho", text: "30으로 나누면 안 됐네. 오히려 $\\frac{1}{2}$보다 커졌어." },
+        { who: "minseo", text: "안경 안 쓴 애까지 분모에 넣었구나. 10명 중 6명, $\\frac{3}{5}$이야!" },
+        { who: "doyun", text: "$\\frac{1}{2}$보다 오히려 커졌네." },
       ],
     },
     {

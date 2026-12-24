@@ -29,30 +29,40 @@ const lesson: Lesson = {
           { who: "harin", mood: "thinking", pose: "think" },
         ],
         lines: [
-          { who: "doyun", text: "핀이 8줄이야. 구슬은 핀을 만날 때마다 왼쪽이나 오른쪽으로 반반씩 튕긴대." },
-          { who: "harin", text: "바닥 칸은 9개네. 구슬은 어느 칸으로 갈까?" },
+          { who: "doyun", text: "핀이 8줄이야. 구슬은 핀마다 왼쪽이나 오른쪽으로 반반씩\u00a0튕긴대." },
+          { who: "harin", text: "바닥 칸은 9개네." },
         ],
       },
       {
         scene: "lab",
         actors: [
-          { who: "junho", mood: "proud", pose: "point" },
-          { who: "minseo", mood: "thinking", pose: "think" },
+          { who: "harin", mood: "happy", pose: "point" },
+          { who: "junho", mood: "neutral" },
         ],
         lines: [
-          { who: "junho", text: "반반이니까 어느 칸이든 똑같이 잘 가겠지. 9칸에 고르게 쌓여서 평평해질 거야!" },
-          { who: "minseo", text: "끝 칸으로 가려면 8번 내리 한쪽으로만 튕겨야 하는데…" },
+          { who: "harin", text: "반반이면 치우칠 까닭이 없잖아? 9칸에 고르게 쌓여서 평평해지겠다!" },
+          { who: "junho", text: "일단 떨어뜨려 볼게." },
+        ],
+      },
+      {
+        scene: "lab",
+        actors: [
+          { who: "junho", mood: "surprised", pose: "point" },
+          { who: "harin", mood: "worried" },
+        ],
+        lines: [
+          { who: "junho", text: "구슬 몇십\u00a0개를 넣었는데 양 끝 칸은 거의 비었어." },
+          { who: "harin", text: "우연일까? 더 넣으면 골고루 차지 않을까?" },
         ],
       },
       {
         scene: "lab",
         actors: [
           { who: "harin", mood: "thinking", pose: "think" },
-          { who: "pago", pose: "peek" },
+          { who: "pago", mood: "neutral", pose: "peek" },
         ],
         lines: [
-          { who: "harin", text: "구슬 하나가 어디로 갈지는 아무도 모르잖아." },
-          { who: "pago", text: "구슬 수백 개를 떨어뜨리면, 바닥에 어떤 모양이 생길까요?" },
+          { who: "pago", text: "구슬 수백\u00a0개를 떨어뜨리면, 바닥에 어떤 모양이 생길까요?" },
         ],
       },
     ],
@@ -216,8 +226,19 @@ const lesson: Lesson = {
           caption: "눈금에서 평균을 빼고 σ로 나눌 때 무엇이 바뀌고 무엇이 그대로인지 보세요.",
         },
         {
+          type: "check",
+          key: "standardize.see",
+          question: {
+            kind: "numeric",
+            prompt: "통학 시간 $X$(분)가 $\\mathrm{N}(40, 4^2)$을 따라요. $\\mathrm{P}(40 \\le X \\le 50) = \\mathrm{P}(0 \\le Z \\le \\square)$에서 $\\square$에 알맞은 수는?",
+            answer: 2.5,
+            hints: ["먼저 50에서 평균을 빼요.", "그 값을 표준편차로 나눠요."],
+            explain: "$\\dfrac{50 - 40}{4} = 2.5$예요. 평균에서 $\\sigma$ 2.5칸이에요.",
+          },
+        },
+        {
           type: "text",
-          md: "$x$를 '평균에서 $\\sigma$ 몇 칸 떨어졌는지'로 바꾸는 것을 **표준화**라고 해요. 180 cm는 $\\frac{180 - 170}{5} = 2$칸이에요. 표준화한 $Z$는 평균 0, 표준편차 1인 정규분포 $\\mathrm{N}(0, 1)$을 따르고, 이것을 **표준정규분포**라고 해요.",
+          md: "방금처럼 $x$를 '평균에서 $\\sigma$ 몇 칸 떨어졌는지'로 바꾸는 것을 **표준화**라고 해요. 180 cm는 $\\frac{180 - 170}{5} = 2$칸이에요. 표준화한 $Z$는 평균 0, 표준편차 1인 정규분포 $\\mathrm{N}(0, 1)$을 따르고, 이것을 **표준정규분포**라고 해요.",
         },
         {
           type: "math",
@@ -442,12 +463,12 @@ const lesson: Lesson = {
     {
       scene: "lab",
       actors: [
-        { who: "junho", mood: "surprised" },
-        { who: "minseo", mood: "happy", pose: "point" },
+        { who: "harin", mood: "surprised", pose: "point" },
+        { who: "junho", mood: "happy" },
       ],
       lines: [
-        { who: "junho", text: "평평하긴커녕 가운데 칸이 제일 높아!" },
-        { who: "minseo", text: "끝 칸으로 가는 길은 딱 하나라서 양 끝이 가장 낮아." },
+        { who: "harin", text: "평평해지긴커녕 가운데 칸이 제일 높아!" },
+        { who: "junho", text: "끝 칸으로 가는 길은 딱\u00a0하나라 잘 안 갔던 거야." },
       ],
     },
     {
@@ -457,8 +478,8 @@ const lesson: Lesson = {
         { who: "pago", mood: "proud" },
       ],
       lines: [
-        { who: "harin", text: "가운데가 높고 좌우가 대칭인 종 모양이야. 구슬 하나는 몰라도 모양은 늘 비슷하네." },
-        { who: "pago", text: "맞아요. 핀의 줄이 늘수록 더미가 가까워지는 그 종 모양 곡선이 정규분포예요." },
+        { who: "harin", text: "좌우가 대칭인 종 모양이네. 구슬 하나는 몰라도 모양은 늘 비슷해." },
+        { who: "pago", text: "맞아요. 핀의 줄이 늘수록 가까워지는 그\u00a0곡선이 정규분포예요." },
       ],
     },
   ],
