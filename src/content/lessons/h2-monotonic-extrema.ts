@@ -24,26 +24,21 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "outdoors",
-        narration: "주말 등산, 등산 앱의 고도 그래프",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
-        prop: { item: "graph" },
+        narration: "주말 등산, 고도 그래프를 보며",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "junho", mood: "happy" }],
+        prop: { item: "phone", label: "고도 그래프" },
         lines: [
-          { who: "doyun", text: "앱 그래프를 보면 꼭대기랑 골짜기가 한눈에 보여!" },
-          { who: "minseo", text: "그래프 없이 산길의 식만 있으면 꼭대기를 어떻게 찾지?" },
+          { who: "minseo", text: "꼭대기에서는 고도 그래프가 평평해. 기울기가 $0$이야." },
+          { who: "junho", text: "그럼 산길의 식에서 기울기가 $0$인\u00a0곳만 찾으면, 거기가 다 꼭대기네!" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "쉽지! 기울기가 $0$인 곳은 무조건 꼭대기야!" },
-          { who: "harin", text: "왜 꼭대기야? 골짜기\u00a0바닥도 평평하잖아." },
+          { who: "minseo", text: "아까 건너온 골짜기\u00a0바닥도 평평했어." },
+          { who: "doyun", text: "그럼 평평한 곳이 꼭대기인지 골짜기인지, 뭘 보면 알 수 있을까?" },
         ],
-      },
-      {
-        scene: "outdoors",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "평평한 곳이 꼭대기인지 골짜기인지, 무엇을 보면 알 수 있을까요?" }],
       },
     ],
     md: "주황 점(걷는 사람)을 산길을 따라 끌어 보세요. 손에 든 보라 자는 오르막, 꼭대기, 내리막에서 각각 어떻게 기우나요?",
@@ -143,8 +138,20 @@ const lesson: Lesson = {
           caption: "걷는 사람이 지나는 곳마다 자의 기울기 부호를 아래에 적어요. 꼭대기와 골짜기 앞뒤의 부호를 견주어 보세요.",
         },
         {
+          type: "check",
+          key: "peak-valley.see",
+          question: {
+            kind: "choice",
+            prompt: "이번 산길은 $f(x) = 3x - x^3$이에요. 이 산길도 $x = 1$에서 자가 평평해요($f'(1) = 0$). 이곳은 어떤 곳일까요?",
+            choices: ["골짜기", "꼭대기", "평평하지만 꼭대기도 골짜기도 아닌 곳"],
+            answer: 1,
+            hints: ["$f'(x) = 3 - 3x^2$이에요. $x = 1$의 앞($x = 0$)과 뒤($x = 2$)에서 자가 어느 쪽으로 기우는지 보세요.", "$f'(0) = 3$이고 $f'(2) = -9$예요."],
+            explain: "$f'(0) = 3$이라 앞은 오르막, $f'(2) = -9$라 뒤는 내리막이에요. 오르막이 내리막으로 바뀌니 꼭대기예요. 그림의 산길을 위아래로 뒤집은 모양이라, 골짜기였던 $x = 1$이 꼭대기가 됐어요.",
+          },
+        },
+        {
           type: "text",
-          md: "$x = -1$에서는 오르막(초록)이 내리막(빨강)으로 바뀌어 그 **근처에서 가장 높아요.** 이런 곳에서 $f(x)$는 **극대**라고 하고, 그때의 값 $f(-1) = 2$를 **극댓값**이라고 해요. 반대로 $x = 1$처럼 내리막이 오르막으로 바뀌어 근처에서 가장 낮은 곳은 **극소**, 그 값 $f(1) = -2$는 **극솟값**이에요. 극댓값과 극솟값을 통틀어 **극값**이라고 해요.",
+          md: "다시 산길 $f(x) = x^3 - 3x$예요. $x = -1$에서는 오르막(초록)이 내리막(빨강)으로 바뀌어 그 **근처에서 가장 높아요.** 이런 곳에서 $f(x)$는 **극대**라고 하고, 그때의 값 $f(-1) = 2$를 **극댓값**이라고 해요. 반대로 $x = 1$처럼 내리막이 오르막으로 바뀌어 근처에서 가장 낮은 곳은 **극소**, 그 값 $f(1) = -2$는 **극솟값**이에요. 극댓값과 극솟값을 통틀어 **극값**이라고 해요.",
         },
         {
           type: "callout",
@@ -453,16 +460,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "surprised", pose: "think" }],
       lines: [
-        { who: "junho", text: "골짜기도 기울기 $0$이고, $y = x^3$처럼 그냥 지나가는 곳도 있네." },
-        { who: "harin", text: "평평한 곳 앞뒤에서 기울기 부호가 바뀌는지 보면 돼!" },
+        { who: "doyun", text: "평평한 곳 앞뒤에서 기울기의 부호가 바뀌는지 보면 되네!" },
+        { who: "junho", text: "$y = x^3$은 잠깐 평평해도 계속 오르더라. 평평하다고 다 꼭대기가 아니었어." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "$f'$의 부호가 $+$에서 $-$로 바뀌면 극대, $-$에서 $+$로 바뀌면 극소예요." }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "junho", mood: "happy", pose: "cheer" }],
+      lines: [
+        { who: "minseo", text: "$+$에서 $-$로 바뀌면 극대, $-$에서 $+$로 바뀌면 극소야." },
+        { who: "junho", text: "좋아, 다음 산은 식만\u00a0보고 꼭대기부터 찾는다!" },
+      ],
     },
   ],
   summary: {

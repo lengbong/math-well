@@ -21,25 +21,25 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "등산 동아리 답사",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "worried" }, { who: "harin", mood: "neutral", pose: "point" }],
         prop: { item: "map" },
         lines: [
           { who: "doyun", text: "산길 지도를 받았는데 높이가 하나도 안 적혀 있어." },
-          { who: "minseo", text: "대신 '여기선 이만큼 기울어요' 표지판만 잔뜩 있네." },
+          { who: "harin", text: "'여기선 이만큼 기울어요' 표지판만 잔뜩 있네. 왜 높이는 안 적었지?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "표지판만 따라 걸으면 길은 딱 하나로 정해지지!" },
-          { who: "harin", text: "왜 하나뿐이야? 어디서 출발하는지는 안 적혀 있는데." },
+          { who: "harin", text: "아, 표지판만 따라 걸으면 길이 하나로 정해지니까 필요 없나 봐!" },
+          { who: "minseo", text: "어디서 출발하는지는 안 적혀 있는데…" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "출발 높이를 바꿔도 표지판을 따라 걸을 수 있을까요? 그런 길은 몇 개일까요?" }],
+        actors: [{ who: "junho", mood: "neutral", pose: "point" }, { who: "harin", mood: "surprised" }],
+        lines: [{ who: "junho", text: "더 높은 데서 출발해도 표지판대로 걸을 수 있나? 그런 길은 몇\u00a0개야?" }],
       },
     ],
     md: "아래 파란 짧은 선이 표지판이고, 보라 곡선은 표지판을 따라 걸은 길이에요. 주황 출발점을 위아래로 끌어 보세요.",
@@ -105,6 +105,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2AntiderivParallelTrails",
           caption: "높이가 다른 두 점에서 같은 표지판을 따라 걸어요. 두 길과 한 세로줄의 표지판을 견주어 보세요.",
+        },
+        {
+          type: "check",
+          key: "plus-c.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 점 $(-2, 9)$에서 출발해 같은 표지판을 따라 걸어요. $x = 0$을 지날 때 길의 높이는 얼마일까요?",
+            answer: 5,
+            hints: ["그림에서 $(-2, 4)$에서 출발한 길은 $x = 0$을 지날 때 높이가 얼마였나요?", "출발점이 높아진 만큼 길도 통째로 올라가요."],
+            explain: "$(-2, 4)$에서 출발한 길 $y = x^2$은 $x = 0$에서 높이가 0이에요. 출발점이 4에서 9로 5만큼 높아졌으니 길 전체가 5만큼 올라가요. 그래서 이 길은 $y = x^2 + 5$이고, $x = 0$에서 높이는 5예요.",
+          },
         },
         {
           type: "text",
@@ -446,19 +457,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
-      prop: { item: "map" },
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "junho", text: "출발 높이만 바꾸면 길이 끝도 없이 많네! 모양은 다 똑같고." },
-        { who: "minseo", text: "같은 세로줄의 표지판이 다 평행해서, 길을 위아래로 옮겨도 따라가." },
+        { who: "harin", text: "같은 세로줄의 표지판이 다 평행하니까, 길이 하나가 아니라 끝없이 많네!" },
+        { who: "junho", text: "높은 데서 출발하든 낮은 데서 출발하든 모양은 똑같아." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
+      prop: { item: "map" },
       lines: [
-        { who: "harin", text: "그래서 부정적분 끝에 $+ C$를 붙이는구나." },
-        { who: "pago", text: "지나는 점 하나만 알면 그중 한 길이 정해져요." },
+        { who: "minseo", text: "그래서 끝에 $+ C$를 붙여. 지나는 점 하나만 알면 $C$가 정해지고." },
+        { who: "doyun", text: "그럼 지도에 높이 하나만 적어\u00a0두면 되겠다!" },
       ],
     },
   ],

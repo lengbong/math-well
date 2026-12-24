@@ -25,28 +25,38 @@ const lesson: Lesson = {
       {
         scene: "workshop",
         narration: "동아리 바자회 준비",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "neutral" }],
         prop: { item: "paper", label: "$12\\text{ cm} \\times 12\\text{ cm}$" },
         lines: [
           { who: "doyun", text: "이 $12\\text{ cm}$ 정사각형 종이로 뚜껑 없는 사탕 상자를 접자!" },
-          { who: "minseo", text: "귀퉁이를 조금 자르면 납작하고, 많이 자르면 바닥이 좁아져." },
+          { who: "junho", text: "네 귀퉁이를 잘라야 접히는데, 몇\u00a0cm씩 잘라?" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "think" }, { who: "doyun", mood: "happy" }],
         lines: [
-          { who: "junho", text: "자를 수 있는 건 $6\\text{ cm}$ 미만이니까, 딱 중간인 $3\\text{ cm}$가 제일 크겠지!" },
-          { who: "harin", text: "왜 중간이 제일 커? 높이와 바닥이 똑같은 빠르기로 변해?" },
+          { who: "minseo", text: "조금 자르면 납작하고, 많이\u00a0자르면 바닥이 좁아져." },
+          { who: "doyun", text: "$6\\text{ cm}$면 바닥이 없어지니까, 딱 중간인 $3\\text{ cm}$가 제일 크겠네." },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "몇 cm씩 잘라\u00a0내야 상자에 가장 많이 담길까요?" }],
+        narration: "두 상자에 사탕을 담아 보니",
+        actors: [{ who: "minseo", mood: "surprised", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        prop: { item: "box", count: 2 },
+        lines: [
+          { who: "minseo", text: "$3\\text{ cm}$보다 조금 덜 자른 상자에 사탕이 더 들어가." },
+          { who: "doyun", kind: "think", text: "높이는 낮아졌는데 왜 더 담기지?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "pago", mood: "thinking" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        lines: [{ who: "pago", text: "몇\u00a0cm씩 잘라\u00a0내야 상자에 가장 많이 담길까요?" }],
       },
     ],
-    md: "슬라이더로 잘라 내는 길이(빨강)를 바꾸며 부피를 견주어 보세요. 정말 중간인 $3$ cm일 때 가장 클까요?",
+    md: "슬라이더로 잘라 내는 길이(빨강)를 바꾸며 부피를 견주어 보세요. 중간인 $3$ cm보다 덜 자르면 부피는 어떻게 달라지나요?",
     widget: { widget: "H2DerivUseBoxFold", params: { L: 12, x: 0.5, slope: false } },
   },
 
@@ -105,6 +115,22 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2DerivAppBoxFold",
           caption: "자르는 길이에 따라 상자와 부피 그래프가 함께 변해요. 곡선에 댄 보라 자가 평평해지는 곳은 어디인가요?",
+        },
+        {
+          type: "check",
+          key: "box.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 한 변이 18 cm인 종이로 똑같이 접어요. 부피는 $V(x) = x(18 - 2x)^2$이에요. 다음 중 부피가 가장 큰 상자는 몇 cm씩 잘라 낸 것일까요?",
+            choices: ["2 cm", "3 cm", "4.5 cm", "6 cm"],
+            answer: 1,
+            hints: ["2 cm씩 잘라 내면 부피는 $2 \\times 14 \\times 14 = 392$ cm³예요. 나머지도 구해 견주어 보세요.", "중간인 4.5 cm는 $4.5 \\times 9 \\times 9 = 364.5$ cm³예요. 2 cm보다 작아요."],
+            explain: "2 cm는 392, 3 cm는 $3 \\times 12 \\times 12 = 432$, 4.5 cm는 364.5, 6 cm는 $6 \\times 6 \\times 6 = 216$이라 3 cm일 때 가장 커요. 부피 곡선에 자를 대도 $x = 3$에서 평평해요($V'(3) = 0$). 종이가 달라져 꼭대기 자리는 바뀌었지만, 이번에도 중간(4.5 cm)보다 왼쪽이에요.",
+          },
+        },
+        {
+          type: "text",
+          md: "다시 한 변이 12 cm인 종이예요. 그림에서 자가 평평했던 $x = 2$를 이번에는 식으로 찾아봐요.",
         },
         { type: "math", tex: "V(x) = x(12 - 2x)^2" },
         {
@@ -445,17 +471,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "workshop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$V'(2) = 0$" },
       lines: [
-        { who: "junho", text: "중간인 $3\\text{ cm}$는 $108$이고, $2\\text{ cm}$일 때 $128$로 제일 컸어!" },
-        { who: "harin", text: "부피 곡선에 댄 자가 평평한 꼭대기가 $x = 2$였어." },
+        { who: "doyun", text: "$3\\text{ cm}$는 $108$, $2\\text{ cm}$는 $128$! 낮아져도 바닥이 넓어서 더 컸구나." },
+        { who: "minseo", text: "부피 곡선에 댄 자가 평평한 꼭대기도 $x = 2$였어." },
       ],
     },
     {
       scene: "workshop",
-      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "그럼 $2\\text{ cm}$씩 잘라서 $8 \\times 8 \\times 2$ 상자를 접자!" },
+        { who: "junho", text: "그럼 $2\\text{ cm}$씩 잘라서 $8 \\times 8 \\times 2$ 상자를 접자!" },
         { who: "pago", text: "부피를 식으로 세우고 $V'(x) = 0$인 곳을 찾으면 꼭대기가 보여요." },
       ],
     },

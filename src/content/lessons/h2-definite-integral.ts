@@ -21,25 +21,26 @@ const lesson: Lesson = {
       {
         scene: "park",
         narration: "학교 꽃밭 가꾸기",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "worried" }],
         prop: { item: "paper", label: "$y = x^2$" },
         lines: [
           { who: "doyun", text: "꽃밭에 깔 흙을 사려면 넓이를 알아야 해. 가로는 $3\\text{ m}$야." },
-          { who: "minseo", text: "근데 한 변이 $y = x^2$ 모양으로 휘어 있어서 공식이 없어." },
+          { who: "junho", text: "근데 한\u00a0변이 $y = x^2$ 모양으로 휘어서 넓이 공식이 없잖아!" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        prop: { item: "paper", label: "$3 \\times 9 \\div 2$" },
         lines: [
-          { who: "junho", text: "끝 높이가 $9\\text{ m}$니까 삼각형으로 치면 $3 \\times 9 \\div 2 = 13.5$지!" },
-          { who: "harin", text: "곡선은 빗변보다 안쪽으로 휘었는데, 왜 삼각형이랑 같아?" },
+          { who: "minseo", text: "끝 높이를 재니 $9\\text{ m}$야. 삼각형으로 보면 $3 \\times 9 \\div 2 = 13.5$가 돼." },
+          { who: "doyun", text: "곡선은 빗변보다 안쪽으로 휘었는데, 그만큼 사면 흙이 남지 않을까?" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "꽃밭을 얇은 막대로 잘게 잘라 더하면, 넓이는 어떤 수에 가까워질까요?" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "harin", mood: "happy" }],
+        lines: [{ who: "harin", text: "얇은 막대로 잘게 잘라 더하면 어때? 넓이는 어떤 수에 가까워질까?" }],
       },
     ],
     md: "주황 막대의 수를 늘리며 막대 넓이의 합을 지켜보세요. 정말 삼각형처럼 $13.5$가 될까요?",
@@ -176,9 +177,21 @@ const lesson: Lesson = {
           caption: "꽃밭 넓이가 쌓이는 모습과 아래 $F$의 그래프를 나란히 보세요. 무엇과 무엇이 같은 수로 자라나요?",
         },
         {
+          type: "check",
+          key: "ftc.see",
+          question: {
+            kind: "numeric",
+            prompt: "같은 꽃밭에서 $x = 1$부터 $x = 3$까지만 흙을 깔아요. 흙을 깔 넓이는 몇 ㎡일까요?",
+            answer: 26 / 3,
+            unit: "㎡",
+            hints: ["끝이 $x = 1$에서 $x = 3$까지 가는 동안 $F$는 얼마나 올랐을까요?", "$F(3) = 9$이고 $F(1) = \\frac{1}{3}$이에요."],
+            explain: "$F$가 $x = 1$에서 $x = 3$까지 오른 높이라서 $F(3) - F(1) = 9 - \\frac{1}{3} = \\frac{26}{3}$이에요. 전체 넓이 9에서 $x = 0$부터 $x = 1$까지의 넓이 $\\frac{1}{3}$을 뺀 것과 같아요.",
+          },
+        },
+        {
           type: "callout",
           tone: "idea",
-          md: "왜 이렇게 될까요? 넓이 함수 $S(x)$는 $f(x)$의 부정적분이라 $S(x) = F(x) + C$ 꼴이에요. 시작점에서는 넓이가 0, 곧 $S(a) = 0$이라 $C = -F(a)$이고, $x = b$까지의 넓이는 $S(b) = F(b) - F(a)$예요. 정리하면 $F(x)$가 $f(x)$의 한 부정적분일 때\n\n$\\int_a^b f(x)\\,dx = \\Big[F(x)\\Big]_a^b = F(b) - F(a)$\n\n어떤 부정적분을 골라도 $C$는 빼면서 사라지니 $C = 0$인 것을 쓰면 돼요. 막대를 끝없이 자르지 않고도 넓이가 정확히 나와요.",
+          md: "넓이는 왜 $F$가 오른 높이와 같을까요? 넓이 함수 $S(x)$는 $f(x)$의 부정적분이라 $S(x) = F(x) + C$ 꼴이에요. 시작점에서는 넓이가 0, 곧 $S(a) = 0$이라 $C = -F(a)$이고, $x = b$까지의 넓이는 $S(b) = F(b) - F(a)$예요. 정리하면 $F(x)$가 $f(x)$의 한 부정적분일 때\n\n$\\int_a^b f(x)\\,dx = \\Big[F(x)\\Big]_a^b = F(b) - F(a)$\n\n어떤 부정적분을 골라도 $C$는 빼면서 사라지니 $C = 0$인 것을 쓰면 돼요. 막대를 끝없이 자르지 않고도 넓이가 정확히 나와요.",
         },
         {
           type: "callout",
@@ -429,18 +442,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "$F(3) - F(0)$" },
       lines: [
-        { who: "junho", text: "막대를 잘게 자를수록 $13.5$가 아니라 $9$에 모였어!" },
-        { who: "minseo", text: "$F(x) = \\frac{1}{3}x^3$으로 $F(3) - F(0)$을 하니까 딱 $9$야." },
+        { who: "minseo", text: "잘게 자를수록 $13.5$가 아니라 $9$에 모였어. 안쪽으로 휜 만큼 작았구나." },
+        { who: "harin", text: "$F(x) = \\frac{1}{3}x^3$으로 구한 $F(3) - F(0)$도 딱 $9$야!" },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "happy" }],
       lines: [
         { who: "doyun", text: "그럼 흙은 $9$\u00a0㎡를 덮을 만큼 사면 되겠다!" },
-        { who: "pago", text: "넓이는 $f(x)$의 높이로 쌓이니, $F$가 오른 높이로 잴 수 있어요." },
+        { who: "minseo", text: "넓이가 $f(x)$의 높이로 쌓이니까, $F$가 오른 높이로 잴 수 있구나." },
       ],
     },
   ],

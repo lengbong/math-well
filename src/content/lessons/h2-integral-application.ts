@@ -26,26 +26,26 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "블랙박스 속 속도 기록",
-        actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "minseo", mood: "neutral", pose: "think" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "harin", mood: "neutral" }],
         prop: { item: "car" },
         lines: [
           { who: "doyun", text: "삼촌 차 블랙박스에 위치는 없고 속도 기록만 남았대." },
-          { who: "minseo", text: "초속 $4\\text{ m}$로 시작해서 2초에 멈추고, 그다음엔 뒤로 갔어." },
+          { who: "harin", text: "초속 $4\\text{ m}$로 시작해서 2초에 멈추고, 그다음엔 뒤로 갔네." },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
         prop: { anim: "H2IntAppTripSlices", t: 0 },
         lines: [
-          { who: "junho", text: "그래프 넓이가 위로 $4$, 아래로 $4$니까 더하면 $0$. 바퀴는 하나도 안 굴렀네!" },
-          { who: "harin", text: "앞으로 갔다가 뒤로 온 건 분명한데, 왜 $0$이야?" },
+          { who: "junho", text: "그래프 넓이가 위로\u00a0$4$, 아래로\u00a0$4$니까 더하면\u00a0$0$. 바퀴는 하나도 안 굴렀네!" },
+          { who: "minseo", text: "앞으로 갔다가 뒤로\u00a0왔는데, 안\u00a0굴렀다고?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "4초 뒤 차는 어디에 있고, 그동안 바퀴는 모두 몇 m를 굴렀을까요?" }],
+        actors: [{ who: "pago", mood: "neutral" }, { who: "junho", mood: "thinking", pose: "think" }],
+        lines: [{ who: "pago", text: "4초 뒤 차는 어디에 있고, 그동안 바퀴는 모두 몇\u00a0m를 굴렀을까요?" }],
       },
     ],
     md: "시각 $t$를 움직여 보세요. 위는 속도 그래프, 아래는 실제로 움직이는 점 P예요.",
@@ -189,6 +189,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2IntAppTripSlices",
           caption: "0.5초 조각이 막대로 바뀌어 수직선에 이어져요. 파란 막대와 빨간 막대는 각각 어느 쪽으로 이어지나요?",
+        },
+        {
+          type: "check",
+          key: "back-and-forth.see",
+          question: {
+            kind: "numeric",
+            prompt: "다른 차의 속도 기록은 $v = 6 - 2t$예요. 출발한 뒤 4초 동안 이 차의 바퀴가 구른 거리는 몇 m일까요?",
+            answer: 10,
+            unit: "m",
+            hints: ["속도가 0이 되는 때는 3초예요. 그 앞과 뒤의 삼각형 넓이를 따로 구해요.", "앞 삼각형은 밑변 3, 높이 6이고 뒤 삼각형은 밑변 1, 높이 2예요."],
+            explain: "3초까지 앞으로 $\\frac{1}{2} \\times 3 \\times 6 = 9$ m, 그 뒤 1초 동안 뒤로 $\\frac{1}{2} \\times 1 \\times 2 = 1$ m를 가요. 구른 거리는 둘을 모두 더한 10 m예요. 위치의 변화량은 뒤로 간 만큼을 뺀 8 m예요.",
+          },
         },
         {
           type: "callout",
@@ -416,17 +428,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "minseo", mood: "neutral", pose: "point" }],
+      prop: { anim: "H2IntAppTripSlices", t: 0 },
       lines: [
         { who: "junho", text: "차는 제자리로 왔는데, 바퀴는 앞으로 $4\\text{ m}$, 뒤로 $4\\text{ m}$를 굴렀구나!" },
-        { who: "minseo", text: "위치의 변화량은 $4 - 4 = 0$, 움직인 거리는 $4 + 4 = 8\\text{ m}$야." },
+        { who: "minseo", text: "거리를 잴 때는 뒤로 간 넓이도 뒤집어서 더해야 해." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      prop: { item: "car" },
       lines: [
-        { who: "harin", text: "거리를 잴 때는 뒤로 간 넓이도 뒤집어서 더하는 거구나." },
+        { who: "doyun", text: "그럼 삼촌 차 주행\u00a0거리계는 $8\\text{ m}$ 늘었겠네." },
         { who: "pago", text: "$v$를 적분하면 위치의 변화량, $|v|$를 적분하면 움직인 거리예요." },
       ],
     },
