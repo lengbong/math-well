@@ -29,16 +29,17 @@ const lesson: Lesson = {
       },
       {
         scene: "night",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        prop: { item: "map" },
         lines: [
-          { who: "junho", text: "그럼 번개 친 곳은 하린이 쪽 한\u00a0점으로 딱 정해지겠다!" },
-          { who: "minseo", text: "680 m 더 먼 곳이 정말 한 군데뿐일까?" },
+          { who: "junho", text: "거리의 차를 알았으니, 지도에 점 하나만 콕 찍으면 끝이네!" },
+          { who: "harin", text: "번개가 나한테서 1 km였는지 2 km였는지는 아직 모르잖아." },
         ],
       },
       {
         scene: "night",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "두 사람까지의 거리의 차가 680 m인 곳을 모두 모으면 어떤 모양일까요?" }],
+        actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "neutral", pose: "point" }],
+        lines: [{ who: "pago", text: "하린이와 도윤이까지의 거리의 차가 680 m인 곳을 다 모으면, 어떤 모양일까요?" }],
       },
     ],
     md: "아래에서 두 핀 F, F′을 두 친구라 생각하고 연필 P를 끌어 보세요. **두 줄의 길이의 차**는 어떻게 되나요?",
@@ -71,8 +72,19 @@ const lesson: Lesson = {
           caption: "F에서 $r$, F′에서 $r + 6$인 곳을 두 원으로 찾아가며 어떤 곡선이 생기는지 보세요.",
         },
         {
+          type: "check",
+          key: "difference.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림의 점 P를 **왼쪽 갈래**로 옮겼더니 주황 줄 PF′의 길이가 5가 됐어요. 파란 줄 PF의 길이는 얼마일까요?",
+            answer: 11,
+            hints: ["왼쪽 갈래에서는 P가 어느 핀에 더 가까운가요? 긴 줄은 어느 쪽인가요?", "긴 줄에서 짧은 줄을 빼면 여기서도 6이에요."],
+            explain: "왼쪽 갈래의 점은 F′에 더 가까워서 이번에는 파란 줄이 긴 줄이에요. $\\overline{PF} - 5 = 6$이니 $\\overline{PF} = 11$이에요.",
+          },
+        },
+        {
           type: "text",
-          md: `아래 막대는 두 줄의 왼쪽 끝을 맞춰 겹친 거예요. P를 움직이면 두 줄은 함께 길어지거나 짧아지지만, 긴 줄에서 짧은 줄을 빼고 남는 **보라 부분**은 늘 6이에요.
+          md: `그림 아래쪽의 막대는 두 줄의 왼쪽 끝을 맞춰 겹친 거예요. P를 움직이면 두 줄은 함께 길어지거나 짧아지지만, 긴 줄에서 짧은 줄을 빼고 남는 **보라 부분**은 늘 6이에요.
 
 어느 핀에 더 가까운지에 따라 갈래가 하나씩 생겨서, 곡선이 **두 갈래**예요. 그래서 이름도 '쌍(둘)'곡선이에요.`,
         },
@@ -394,6 +406,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "쌍곡선 $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$의 두 초점 F, F′과 쌍곡선 위의 점 P에 대해 $\\angle FPF' = 90^\\circ$예요. 삼각형 $PFF'$의 넓이는 얼마일까요?",
+        figure: {
+          anim: "H3FigFocalRightTriangle",
+          params: { curve: "hyperbola", a2: 9, b2: 16 },
+          alt: "좌우로 열린 쌍곡선의 두 초점 F와 F′이 x축 위에 있고, 오른쪽 갈래의 위쪽에 점 P가 있어요. P를 F, F′과 이은 두 선분이 P에서 직각을 이루고, 삼각형 PFF′ 안에 물음표가 있어요.",
+        },
         answer: 16,
         hints: [
           "$\\overline{PF} = s$, $\\overline{PF'} = t$로 놓아요. 정의에서 $|s - t|$, 피타고라스 정리에서 $s^2 + t^2$을 알 수 있어요.",
@@ -407,16 +424,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "night",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
+      prop: { anim: "H3HyperbolaTwoRipples" },
       lines: [
-        { who: "junho", text: "한\u00a0점이 아니라 곡선이었어. 그것도 두 갈래!" },
-        { who: "minseo", text: "먼저 들은 하린이 쪽 갈래 위 어딘가에 번개가 쳤겠네." },
+        { who: "junho", text: "점 하나 찍으려다 곡선을 그렸네. 그것도 두\u00a0갈래!" },
+        { who: "harin", text: "내가 먼저 들었으니까, 번개는 내 쪽 갈래 위 어딘가야." },
       ],
     },
     {
       scene: "night",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "두 초점까지의 거리의 차가 일정한 점들, 그게 쌍곡선이에요." }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "proud", pose: "point" }],
+      lines: [
+        { who: "minseo", text: "두 초점까지의 거리의 차가 일정한 점들, 그게 쌍곡선이구나." },
+        { who: "doyun", text: "한\u00a0명만 더 들었으면, 곡선끼리 만나는 데서 번개를 찾았겠다!" },
+      ],
     },
   ],
   summary: {

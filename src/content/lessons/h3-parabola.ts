@@ -19,25 +19,28 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "옥상의 위성 안테나",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "doyun", mood: "happy", pose: "point" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
         prop: { item: "building" },
         lines: [
-          { who: "harin", text: "안테나 접시는 왜 저렇게 오목하게 휘었을까?" },
-          { who: "doyun", text: "멀리서 온 전파를 한 점에 모으려고. 전조등 거울도 같은 모양이래." },
+          { who: "doyun", text: "저 안테나 접시는 멀리서\u00a0온 전파를 한\u00a0점에 모아. 전조등 거울도 그렇대." },
+          { who: "junho", text: "한\u00a0점에? 대체 어떻게 휘었길래?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun", mood: "neutral", pose: "think" }],
         lines: [
-          { who: "junho", text: "그럼 원을 잘라서 만들면 되겠네. 원이 제일 둥그니까!" },
-          { who: "minseo", text: "원이 아니래. 핀 하나와 자 하나만 있으면 그린대." },
+          { who: "harin", text: "원을 잘라 낸 모양이겠지? 원은 중심에서 어디나 똑같이 머니까." },
+          { who: "doyun", text: "전조등 안쪽은 가장자리로 갈수록 덜\u00a0휘던데. 원은 아닐걸." },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "harin", mood: "surprised" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "핀까지의 거리와 자까지의 거리가 같은 점을 모으면 어떤 모양일까요?" }],
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "junho", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "minseo", text: "핀 하나와 자 하나면 그린대. 핀까지와 자까지의 거리가 같은\u00a0점을 찍어서." },
+          { who: "junho", text: "그런 점을 잔뜩 찍어 이으면 원일까, 다른 모양일까?" },
+        ],
       },
     ],
     md: "아래에서 점 P를 끌어 보세요. 핀 F까지의 **파란 줄**과 자(준선)까지의 **주황 줄**이 똑같아지는 곳을 찾을 수 있나요?",
@@ -73,12 +76,6 @@ const lesson: Lesson = {
           caption: "핀까지의 길이와 자까지의 길이가 같은 곳을 하나씩 찾아 도장을 찍는 모습을 보세요.",
         },
         {
-          type: "text",
-          md: `파란 줄은 P에서 핀 F까지의 거리예요. 주황 줄은 P에서 자(직선)까지의 거리인데, 늘 **자에 수직으로** 재요. 점과 직선 사이의 거리는 수선의 길이니까요(고1).
-
-도장들은 자에서 먼 쪽으로 활짝 벌어진 곡선을 그려요. 중학교에서 본 이차함수의 그래프 모양, 바로 **포물선**이에요.`,
-        },
-        {
           type: "check",
           key: "stamp.2",
           question: {
@@ -88,6 +85,12 @@ const lesson: Lesson = {
             hints: ["파란 줄은 재기 어렵지만, 주황 줄은 가로 칸만 세면 돼요.", "$x = 5$에서 $x = -3$까지는 몇 칸인가요?"],
             explain: "주황 줄 PH는 자 $x = -3$에서 $x = 5$까지 $5 - (-3) = 8$이에요. 곡선 위에서는 두 줄이 같으니 $\\overline{PF} = 8$이에요.",
           },
+        },
+        {
+          type: "text",
+          md: `그림 속 두 줄을 다시 볼게요. 파란 줄은 P에서 핀 F까지의 거리예요. 주황 줄은 P에서 자(직선)까지의 거리인데, 늘 **자에 수직으로** 재요. 점과 직선 사이의 거리는 수선의 길이니까요(고1).
+
+도장들은 자에서 먼 쪽으로 활짝 벌어진 곡선을 그려요. 중학교에서 본 이차함수의 그래프 모양, 바로 **포물선**이에요.`,
         },
         {
           type: "callout",
@@ -383,6 +386,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "포물선 $y^2 = 4x$ 위를 움직이는 점 P와 초점 F, 점 $A(3, 1)$에 대해 $\\overline{PA} + \\overline{PF}$의 최솟값은 얼마일까요?",
+        figure: {
+          anim: "H3FigParabolaTwoStrings",
+          alt: "오른쪽으로 열린 포물선이 있고, 초점 F는 x축 위에, 점 A(3, 1)은 포물선의 안쪽에 있어요. 포물선 위쪽의 점 P가 A와 F에 선분으로 이어져 있어요.",
+        },
         answer: 4,
         hints: [
           "파란 줄 PF를 주황 줄 PH(준선까지)로 바꿔 생각해 봐요.",
@@ -396,16 +403,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      prop: { item: "building" },
       lines: [
-        { who: "junho", text: "원이 아니라 포물선이었어! 전파가 모이는 그 한 점이 핀이고." },
-        { who: "minseo", text: "도장마다 파란 줄과 주황 줄이 똑같았지." },
+        { who: "harin", text: "원은 핀 하나면 되는데, 이건 자까지 있어야 그려져. 포물선이었어!" },
+        { who: "doyun", text: "전파가 모이는 한\u00a0점이 바로 그 핀이고." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "핀이 초점, 자가 준선이에요. 둘에서 같은 거리인 점들이 포물선을 이뤄요." }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "내가 찍은 도장마다 파란\u00a0줄이랑 주황\u00a0줄이 똑같았어!" },
+        { who: "minseo", text: "초점과 준선에서 같은\u00a0거리인 점들을 모은 게 포물선이네." },
+      ],
     },
   ],
   summary: {

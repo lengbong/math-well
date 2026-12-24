@@ -29,16 +29,17 @@ const lesson: Lesson = {
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "줄을 묶고 돌리면 당연히 원이지. 반지름 5 m짜리!" },
-          { who: "minseo", text: "말뚝이 두 개인데도 원이 될까?" },
+          { who: "minseo", text: "10 m 줄을 둘로 나누면 5 m씩. 반지름 5 m인 원이 그려지겠네." },
+          { who: "doyun", text: "왼쪽 말뚝에 바짝 붙으면 왼쪽 줄은 짧아지는데, 계속 5 m씩일까?" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "도는 동안 두 줄의 길이는 계속 바뀌어요. 그래도 바뀌지 않는 건 무엇일까요?" }],
+        narration: "정원사가 돌기 시작해요",
+        actors: [{ who: "worker", name: "정원사", mood: "neutral" }, { who: "harin", mood: "surprised", pose: "point" }],
+        lines: [{ who: "harin", text: "도는 동안 두\u00a0줄의 길이가 계속 바뀌네요. 그럼 끝까지 안\u00a0바뀌는 건 뭘까요?" }],
       },
     ],
     md: "아래에서 연필 P를 끌어 한 바퀴 돌아보세요. 어떤 모양이 그려지나요? **파란 줄**과 **주황 줄**의 길이도 함께 지켜보세요.",
@@ -127,8 +128,19 @@ const lesson: Lesson = {
           caption: "줄 길이 $2a$에서 가로 반지름 $a$와 직각삼각형이 어떻게 나오는지 보세요.",
         },
         {
+          type: "check",
+          key: "equation.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 두 핀을 24만큼 떨어뜨려 꽂고 길이가 26인 줄을 묶었어요. 연필 P가 위쪽 끝에 왔을 때, 두 핀의 **한가운데에서 P까지**의 거리는 얼마일까요?",
+            answer: 5,
+            hints: ["위쪽 끝에서는 두 줄의 길이가 같아요. 한 줄은 얼마인가요?", "한가운데에서 핀까지는 24의 절반이에요. 직각삼각형에서 빗변과 가로를 알게 됐어요."],
+            explain: "두 줄은 각각 $26 \\div 2 = 13$이고, 한가운데에서 핀까지는 $24 \\div 2 = 12$예요. 직각삼각형에서 $13^2 - 12^2 = 25$이니 높이는 5예요.",
+          },
+        },
+        {
           type: "text",
-          md: `초점을 $F(c, 0)$, $F'(-c, 0)$에 두고 줄 길이를 $2a$라 해요. 연필이 오른쪽 끝 $(a, 0)$에 오면 두 줄은 $(a - c)$와 $(a + c)$라서 합이 $2a$예요. 그래서 줄 길이의 절반 $a$가 가로 반지름이에요.
+          md: `그림에서 본 것을 좌표로 옮겨요. 초점을 $F(c, 0)$, $F'(-c, 0)$에 두고 줄 길이를 $2a$라 해요. 연필이 오른쪽 끝 $(a, 0)$에 오면 두 줄은 $(a - c)$와 $(a + c)$라서 합이 $2a$예요. 그래서 줄 길이의 절반 $a$가 가로 반지름이에요.
 
 이름도 붙여 둬요. 두 초점의 한가운데(여기서는 원점)가 **중심**이에요. 타원이 $x$축과 만나는 두 점, $y$축과 만나는 두 점, 모두 네 점이 **꼭짓점**이고, 마주 보는 꼭짓점을 이은 선분 중 긴 것이 **장축**(길이 $2a$), 짧은 것이 **단축**(길이 $2b$)이에요.
 
@@ -383,6 +395,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "타원 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$의 두 초점 F, F′과 타원 위의 점 P에 대해 $\\angle FPF' = 90^\\circ$예요. 삼각형 $PFF'$의 넓이는 얼마일까요?",
+        figure: {
+          anim: "H3FigFocalRightTriangle",
+          params: { curve: "ellipse", a2: 25, b2: 9 },
+          alt: "가로로 긴 타원의 두 초점 F와 F′이 x축 위에 있고, 타원의 오른쪽 위에 점 P가 있어요. P를 F, F′과 이은 두 선분이 P에서 직각을 이루고, 삼각형 PFF′ 안에 물음표가 있어요.",
+        },
         answer: 9,
         hints: [
           "$\\overline{PF} = s$, $\\overline{PF'} = t$로 놓아요. 줄 길이로 $s + t$, 피타고라스 정리로 $s^2 + t^2$을 알 수 있어요.",
@@ -396,16 +413,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "원이 아니라 갸름한 타원이 그려졌어!" },
-        { who: "minseo", text: "두 줄을 더하면 언제나 줄 길이 10 m였거든." },
+        { who: "minseo", text: "5 m씩인 건 위아래\u00a0끝에서뿐이었어. 원이\u00a0아니라 갸름한 타원이네." },
+        { who: "doyun", text: "그래도 두\u00a0줄을 더하면 어디서나 10 m였지!" },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "두 말뚝(초점)까지의 거리의 합이 일정한 점들, 그게 타원이에요." }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "worker", name: "정원사", mood: "proud", pose: "point" }],
+      prop: { item: "flag", count: 2, label: "두 초점" },
+      lines: [
+        { who: "harin", text: "끝까지 안\u00a0바뀐 건 두\u00a0줄의 합이었네요." },
+        { who: "worker", text: "그래요. 두 초점까지의 거리의 합이 일정한 점들, 그게 타원이에요." },
+      ],
     },
   ],
   summary: {

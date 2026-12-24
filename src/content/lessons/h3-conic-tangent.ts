@@ -29,16 +29,16 @@ const lesson: Lesson = {
       },
       {
         scene: "sports",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "스치기만 해도 만나긴 하잖아. 그러니까 판별식은 양수겠지!" },
-          { who: "minseo", text: "두 점에서 만날 때도 양수인데, 그럼 둘이 어떻게 달라?" },
+          { who: "doyun", text: "살짝 스쳐도 닿은 건 닿은 거잖아. 만났으니까 판별식은 양수야." },
+          { who: "minseo", text: "두\u00a0점에서 만날 때도 양수인데, 그럼 둘은 어떻게 구별해?" },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "직선이 타원을 딱 한\u00a0점에서 스치는 순간, 판별식 $D$는 얼마일까요?" }],
+        actors: [{ who: "junho", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "junho", text: "직선을 슬슬 밀어 보자. 딱 한\u00a0점에서 스치는 순간, 판별식 $D$는 얼마일까?" }],
       },
     ],
     md: "아래에서 직선을 위아래로 밀어 보세요. 타원과 만나는 분홍 점이 2개에서 0개로 바뀌는 사이, 딱 **한 점**에서 스치는 순간을 찾아요.",
@@ -77,8 +77,20 @@ const lesson: Lesson = {
           caption: "직선을 위로 밀 때 타원과 만나는 점과 아래 이차식의 근이 함께 움직이는 모습을 보세요.",
         },
         {
+          type: "check",
+          key: "touch.see",
+          question: {
+            kind: "choice",
+            prompt: "스치던 직선을 다시 아래로 밀어 $k = 2$에서 멈췄어요. 이때 타원과 만나는 점의 $x$좌표를 **모두** 쓴 것은 어느 것일까요?",
+            choices: ["$x = -3$", "$x = -3$, $x = 0$", "$x = 0$, $x = 3$", "만나는 점이 없어요"],
+            answer: 1,
+            hints: ["만나는 점의 $x$좌표는 그림 바로 앞에 쓴 이차방정식의 근이에요. 그 식의 $k$에 2를 넣어 보세요.", "$4x^2 + 12x = 0$을 인수분해해요."],
+            explain: "$4x^2 + 6kx + 3k^2 - 12 = 0$에 $k = 2$를 넣으면 $4x^2 + 12x = 4x(x + 3) = 0$이에요. 근은 $-3$과 $0$이고, 직선은 타원과 $(-3, -1)$, $(0, 2)$ 두 점에서 만나요.",
+          },
+        },
+        {
           type: "text",
-          md: "이 방정식의 실근이 분홍 점의 $x$좌표예요. 두 점이 하나로 겹치는 순간은 실근이 하나(중근)인 순간, 곧 판별식이 0인 순간이에요. $\\dfrac{D}{4} = 9k^2 - 4(3k^2 - 12) = 48 - 3k^2 = 0$에서 $k = \\pm 4$예요.",
+          md: "직선의 식을 넣은 이차방정식의 실근이 분홍 점의 $x$좌표예요. 두 점이 하나로 겹치는 순간은 실근이 하나(중근)인 순간, 곧 판별식이 0인 순간이에요. $\\dfrac{D}{4} = 9k^2 - 4(3k^2 - 12) = 48 - 3k^2 = 0$에서 $k = \\pm 4$예요.",
         },
         {
           type: "callout",
@@ -371,16 +383,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "스치는 순간엔 판별식이 0이었어!" },
-        { who: "minseo", text: "두 교점이 한\u00a0점으로 겹쳐서 근이 하나, 중근이 되니까." },
+        { who: "junho", text: "밀어 보니까 두\u00a0점이 하나로 겹치는 순간에 $D = 0$이었어!" },
+        { who: "doyun", text: "닿았다고 다 양수가 아니었네. 양수면 두\u00a0점, 스치면 0." },
       ],
     },
     {
       scene: "sports",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "차가 트랙을 벗어나며 달린 그 직선이 바로 $D = 0$인 접선이에요." }],
+      prop: { item: "car" },
+      lines: [
+        { who: "harin", text: "그럼 저 차가 나간 길도 $D = 0$인 직선이겠네!" },
+        { who: "pago", text: "트랙을 벗어나며 달린 그 직선이 바로 타원의 접선이에요." },
+      ],
     },
   ],
   summary: {
