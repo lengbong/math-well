@@ -28,20 +28,19 @@ const lesson: Lesson = {
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
-        prop: { item: "paper", label: "$(x + 1)(x + 1)(x + 6)$" },
+        actors: [{ who: "minseo", mood: "proud", pose: "point" }, { who: "harin", mood: "proud", pose: "point" }],
         lines: [
-          { who: "junho", text: "상수항 6은 $1 \\times 1 \\times 6$이니까 딱 이거지!" },
-          { who: "harin", text: "$1 \\times 2 \\times 3$도 6이잖아. 왜 그건 아니야?" },
+          { who: "minseo", text: "상수항이 $1 \\times 1 \\times 6$이니까 ${(x + 1)^2(x + 6)}$!" },
+          { who: "harin", text: "$x^2$ 앞의 6이 $2 + 2 + 2$니까 $(x + 2)^3$ 아니야?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        prop: { item: "paper", label: "$x^3 + 8x^2 + 13x + 6$" },
+        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "minseo", mood: "thinking" }],
+        prop: { item: "paper", label: "$x^3 + 6x^2 + 11x + 6$" },
         lines: [
-          { who: "minseo", text: "준호 답을 전개하면 $8x^2$이 나와. 부피 식이 아니야." },
-          { who: "pago", text: "모두 전개해 보지 않고 진짜 모서리를 찾을 수 있을까요?" },
+          { who: "junho", text: "둘 다 전개하니까 부피 식이랑 달라." },
+          { who: "junho", text: "하나씩 전개해 보지 않고 진짜 모서리를 찾는 법은 없어?" },
         ],
       },
     ],
@@ -70,8 +69,20 @@ const lesson: Lesson = {
           caption: "막대 높이는 나머지예요. 막대가 0이 되는 곳에서 곡선과 식이 어떻게 되는지 보세요.",
         },
         {
+          type: "check",
+          key: "factor-theorem.see",
+          question: {
+            kind: "choice",
+            prompt: "다른 다항식 $g(x)$의 그래프가 $x$축과 $x = -4$, $x = 5$에서 만나요. 다음 중 $g(x)$의 인수인 것은 무엇일까요?",
+            choices: ["$x - 4$", "$x + 4$", "$x + 5$", "$x - 20$"],
+            answer: 1,
+            hints: ["$x$축과 만나는 곳에서는 높이 $g(a)$가 0이에요.", "인수 $x - a$에 $a$를 넣으면 0이 돼야 해요. 보기에 $-4$나 5를 넣어 봐요."],
+            explain: "$g(-4) = 0$이라 $x - (-4) = x + 4$가 인수예요. $x = 5$ 쪽의 인수는 $x - 5$예요.",
+          },
+        },
+        {
           type: "text",
-          md: "$a = 1$에서 막대가 사라지고 '나눗셈' 줄이 $f(x) = (x - 1)(x^2 + x - 6) + 0$이 돼요. 나머지가 0이니 $f(x) = (x - 1)(x^2 + x - 6)$, 곧 $x - 1$은 $f(x)$의 **인수**(곱해서 $f(x)$를 만드는 식)예요. $a = 2$, $a = -3$에서도 마찬가지예요.",
+          md: "앞의 $f(x) = x^3 - 7x + 6$으로 돌아가요. $a = 1$에서 막대가 사라지고 '나눗셈' 줄이 $f(x) = (x - 1)(x^2 + x - 6) + 0$이 돼요. 나머지가 0이니 $f(x) = (x - 1)(x^2 + x - 6)$, 곧 $x - 1$은 $f(x)$의 **인수**(곱해서 $f(x)$를 만드는 식)예요. $a = 2$, $a = -3$에서도 마찬가지예요.",
         },
         {
           type: "check",
@@ -446,10 +457,10 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
       prop: { item: "paper", label: "$(x + 1)(x + 2)(x + 3)$" },
       lines: [
-        { who: "junho", text: "높이가 0인 곳이 $-1$, $-2$, $-3$이라 $x + 1$, $x + 2$, $x + 3$이네!" },
+        { who: "minseo", text: "높이가 0인 곳이 $-1$, $-2$, $-3$이니까 $x + 1$, $x + 2$, $x + 3$이었어." },
         { who: "doyun", text: "곱해 보니 정말 부피 식이 나와." },
       ],
     },
@@ -457,7 +468,7 @@ const lesson: Lesson = {
       scene: "home",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "준호 답은 $x = -6$에서 높이가 0이 아니라서 틀렸구나." },
+        { who: "harin", text: "상수항이나 $x^2$ 하나만 맞춰선 안 되는 거였네." },
         { who: "pago", text: "맞아요. $x$축과 만나는 곳마다 인수가 하나씩 있어요." },
       ],
     },
