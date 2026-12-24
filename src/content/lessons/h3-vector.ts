@@ -27,7 +27,7 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "강가에서",
-        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "harin" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "harin" }],
         lines: [
           { who: "junho", text: "내가 저을게! 강 건너편까지 오른쪽으로 4칸이야." },
           { who: "harin", text: "그동안 강물이 배를 위로 3칸 떠밀 텐데?" },

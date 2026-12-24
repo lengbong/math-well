@@ -452,7 +452,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "H3PoleTwoRightAngles" },
-    tex: "\\begin{gathered} l \\perp m,\\ l \\perp n \\implies l \\perp \\alpha \\\\ (m,\\ n\\text{은 } \\alpha \\text{ 위에서 만나는 직선}) \\end{gathered}",
+    tex: "\\begin{gathered} l \\perp m,\\ l \\perp n \\implies l \\perp \\alpha \\\\ (m,\\ n\\text{은 } \\alpha \\text{ 위의 만나는 직선}) \\end{gathered}",
     line: "직선이 평면 위의 만나는 두 직선과 수직이면 그 평면에 수직이에요.",
   },
 };
