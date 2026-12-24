@@ -31,7 +31,7 @@ const lesson: Lesson = {
         actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "thinking", pose: "think" }],
         lines: [
           { who: "harin", text: "3개씩 10칸이니까 $2 + 3 \\times 10$, 32개야!" },
-          { who: "junho", text: "5번째 칸까지 쌓으니 14개던데? 두 배인 28개 아냐?" },
+          { who: "junho", text: "5번째 칸이 14개던데? 두 배인 28개 아냐?" },
         ],
       },
       {
