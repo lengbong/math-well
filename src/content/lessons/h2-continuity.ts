@@ -32,17 +32,17 @@ const lesson: Lesson = {
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "neutral", pose: "point" }, { who: "junho", mood: "surprised" }],
         prop: { item: "paper", label: "10 · 11 · 13 · 16 · 18 · 20℃" },
         lines: [
-          { who: "junho", text: "기록에 $15$℃는 없네. $15$℃였던 적은 없었던 거야!" },
-          { who: "harin", text: "기록과 기록 사이엔 어땠는지 모르잖아?" },
+          { who: "harin", text: "왜 $15$℃는 없지? 아, 한\u00a0번도 $15$℃인 적이 없었던 거네." },
+          { who: "junho", text: "어? 그럼 $13$℃에서 $16$℃로 순간\u00a0이동이라도 했어?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "그 사이에 딱 $15$℃였던 순간이 반드시 있었을까요?" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "doyun", text: "$13$℃에서 $16$℃가 되는 동안, 딱 $15$℃였던 순간이 반드시 있었을까?" }],
       },
     ],
     md: "아래 그래프를 '펜으로 그리기'로 왼쪽부터 따라 그려 보세요. 펜을 떼지 않고 끝까지 갈 수 있나요?",
@@ -174,6 +174,23 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2ContinuityTemperature",
           caption: "기록을 펜으로 이을 때와 펜을 떼고 뛰어넘을 때, 온도계가 15℃를 지나는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "ivt.see",
+          question: {
+            kind: "choice",
+            prompt: "모든 것이 기온처럼 변하지는 않아요. 다음 중 괄호 안의 값을 **건너뛸 수 있는** 것은 어느 것일까요?",
+            choices: [
+              "빗물 통의 물 높이가 10 cm에서 20 cm로 (15 cm)",
+              "교통카드를 충전해 잔액이 2000원에서 10000원으로 (6000원)",
+              "출발한 버스의 속력이 시속 0 km에서 60 km로 (시속 30 km)",
+              "식어 가는 차의 온도가 80℃에서 30℃로 (50℃)",
+            ],
+            answer: 1,
+            hints: ["그림에서 15℃를 건너뛴 것은 펜을 어떻게 했을 때였나요?", "조금씩 변하지 않고 한 번에 툭 바뀌는 것을 찾아요."],
+            explain: "충전하면 잔액은 2000원에서 10000원으로 한 번에 뛰어요. 그래프로 그리면 펜을 떼야 하니 6000원을 건너뛰어요. 물 높이, 속력, 온도는 끊기지 않고 변해서 괄호 안의 값을 꼭 지나요.",
+          },
         },
         {
           type: "callout",
@@ -412,16 +429,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "junho", text: "기온은 뛰어넘지 않으니까 $15$℃를 꼭 지나는구나!" },
-        { who: "doyun", text: "기록 사이에서 오르내렸어도 마찬가지야." },
+        { who: "harin", text: "기온은 끊기지 않고 변하니까, 기록에 없어도 $15$℃를 꼭 지났구나!" },
+        { who: "junho", text: "역시 순간\u00a0이동은 없었네." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "끊기지 않은 그래프는 사이의 높이를 모두 지나요." }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "minseo", text: "이어진 그래프는 두 높이 사이를 빠짐없이 지나가." },
+        { who: "doyun", text: "그럼 $17$℃였던 순간도 분명히 있었겠다." },
+      ],
     },
   ],
   summary: {

@@ -21,25 +21,31 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "눈 온 다음 날, 빙판 커브길",
-        actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "junho", mood: "surprised" }],
         prop: { item: "car" },
         lines: [
-          { who: "doyun", text: "어제 이 빙판 커브에서 차가 미끄러져 길\u00a0밖으로 나갔대." },
-          { who: "minseo", text: "길을 따라 계속 돌지 못했구나. 어느\u00a0쪽으로 나갔을까?" },
+          { who: "doyun", text: "어제 이 빙판 커브에서 차가 미끄러져 길\u00a0밖으로 나갔대. 다친 사람은 없고." },
+          { who: "junho", text: "다행이다. 근데 어느\u00a0쪽으로 나간 거야?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "neutral", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        lines: [{ who: "harin", text: "커브를 돌 때 몸이 바깥으로 쏠리잖아. 그러니 차는 길과 직각으로 튕겨 나갔을 거야." }],
+      },
+      {
+        scene: "street",
+        narration: "눈 위에 남은 바큇자국",
+        actors: [{ who: "doyun", mood: "neutral", pose: "point" }, { who: "harin", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "당연히 원심력이지! 길과 직각으로, 바깥쪽으로 튕겨 나가!" },
-          { who: "harin", text: "왜 직각이야? 차는 방금까지 길을 따라 앞으로 달렸잖아." },
+          { who: "doyun", text: "자국을 봐. 곧게 나가긴 했는데 길과 직각은 아니야." },
+          { who: "harin", text: "어? 왜 옆으로 튕겨 나가지 않았지?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "미끄러지는 그 순간, 차는 어느 방향으로 곧게 나갈까요?" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "neutral" }],
+        lines: [{ who: "minseo", text: "그럼 미끄러지는 그\u00a0순간, 차는 어느 방향으로 곧게 나간 걸까?" }],
       },
     ],
     md: "파란 곡선을 커브길이라 생각하고 주황 점을 끌어 보세요. 점마다 곡선에 살짝 댄 **보라 자**는 길과 직각인가요, 차가 달리던 방향인가요?",
@@ -65,6 +71,23 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2TangentCarSlide",
           caption: "빙판에서 미끄러진 차가 어느 쪽으로 곧게 나가는지, 오른쪽 기울기 숫자와 함께 보세요.",
+        },
+        {
+          type: "check",
+          key: "ruler.see",
+          question: {
+            kind: "choice",
+            prompt: "같은 길을 왼쪽에서 오른쪽으로 달리던 차가 이번에는 점 $(-2, 4)$에서 미끄러졌어요. 차는 어느 방향으로 곧게 나갈까요?",
+            choices: [
+              "오른쪽으로 1 가면 위로 4인 방향",
+              "오른쪽으로 1 가면 아래로 4인 방향",
+              "오른쪽으로 1 가면 아래로 2인 방향",
+              "길과 직각인 방향",
+            ],
+            answer: 1,
+            hints: ["차는 그 점에 살짝 댄 자를 따라가요. 자의 기울기는 $f'(x) = 2x$로 구해요.", "기울기가 음수이면 오른쪽으로 갈 때 아래로 가요."],
+            explain: "$f'(-2) = 2 \\times (-2) = -4$예요. 그래서 오른쪽으로 1 가면 아래로 4인 방향으로 곧게 나가요. 길과 직각이 아니라 그 순간 차가 향하던 방향이에요.",
+          },
         },
         {
           type: "text",
@@ -511,16 +534,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "직각이 아니었네! 미끄러진 순간 향하던 방향으로 곧게 나가." },
-        { who: "harin", text: "그 방향이 바로 곡선에 살짝 댄 자, 접선이구나." },
+        { who: "harin", text: "옆으로 튕긴 게 아니라, 미끄러진 순간 향하던 방향 그대로였구나!" },
+        { who: "doyun", text: "바큇자국이 꼭 커브에 살짝 댄 자 같았어." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "접선의 기울기는 $f'(a)$예요. 점\u00a0하나와 기울기 하나로 식을 세워요." }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "junho", mood: "happy", pose: "cheer" }],
+      lines: [
+        { who: "minseo", text: "그 자가 접선이고, 기울기는 $f'(a)$야." },
+        { who: "junho", text: "점\u00a0하나, 기울기 하나! 이러면 식도 바로 세우겠다." },
+      ],
     },
   ],
   summary: {

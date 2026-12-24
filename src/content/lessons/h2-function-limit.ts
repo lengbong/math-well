@@ -20,26 +20,27 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "$f(x) = \\frac{x^2 - 1}{x - 1}$의 값 구하기",
-        actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "neutral" }],
+        actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "neutral", pose: "point" }],
         prop: { item: "calculator", label: "$x = 1$ → 오류" },
         lines: [
-          { who: "minseo", text: "$x = 1$을 넣었더니 계산기가 '오류'래." },
-          { who: "doyun", text: "분모가 $1 - 1 = 0$이 돼서 그래." },
+          { who: "harin", text: "$x = 1$을 넣었더니 계산기가 '오류'래. 왜지?" },
+          { who: "junho", text: "분자도 $0$, 분모도 $0$이 되네. $\\frac{0}{0}$이야!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "thinking", pose: "point" }],
+        prop: { item: "calculator", label: "$0.999$ → $1.999$" },
         lines: [
-          { who: "junho", text: "$\\frac{0}{0}$은 같은 수끼리 나눈 거니까 $1$이지!" },
-          { who: "harin", text: "그럼 $1$ 바로 옆의 수를 넣어 보면 어때?" },
+          { who: "doyun", text: "귤 3개를 3명이 나누면 1개씩이잖아. $\\frac{0}{0}$도 같은 수끼리니까 $1$이겠지." },
+          { who: "minseo", text: "그런데 $1$ 바로 옆 $0.999$를 넣으면 $1.999$가 나와." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "thinking" }],
         lines: [
-          { who: "minseo", text: "$0.999$는 $1.999$, $1.001$은 $2.001$이 나와." },
+          { who: "junho", text: "그럼 $1$에 더 바짝 붙여 보자!" },
           { who: "pago", text: "$1$에 한없이 다가가면, 값은 어디로 모일까요?" },
         ],
       },
@@ -67,6 +68,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2LimitNumberLines",
           caption: "넣는 수와 나오는 값을 두 수직선에 놓고, 10배씩 확대하며 화살표 끝을 보세요.",
+        },
+        {
+          type: "check",
+          key: "hole.see",
+          question: {
+            kind: "choice",
+            prompt: "그림에서 $f(x)$와 2의 차이는 0.1, 0.01, 0.001로 줄었어요. 이 차이를 **0.0001보다 작게** 하려면 어느 $x$를 넣어야 할까요?",
+            choices: ["$x = 1.001$", "$x = 1$", "$x = 1.00005$", "$x = 0.9995$"],
+            answer: 2,
+            hints: ["화살표가 곧게 내려가니, $f(x)$와 2의 차이는 $x$와 1의 차이와 같아요.", "$x = 1$을 넣으면 어떻게 되었나요?"],
+            explain: "$x = 1.00005$를 넣으면 $2.00005$가 나와서 2와의 차이가 0.00005예요. $1.001$이면 차이가 0.001, $0.9995$이면 0.0005라 아직 커요. $x = 1$은 차이가 0이 되는 게 아니라 값이 아예 없어요.",
+          },
         },
         {
           type: "callout",
@@ -428,16 +441,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "$1$이 아니라 $2$로 모이네! $x = 1$에선 값이 없는데도." },
-        { who: "minseo", text: "아무리 확대해도 똑같이 $2$를 향해 가." },
+        { who: "doyun", text: "다가가 보니 $1$이 아니라 $2$로 모이네. $\\frac{0}{0}$을 $1$로 치면 안\u00a0됐어." },
+        { who: "harin", text: "$x = 1$에선 값이 없는데도 모이는 곳은 있구나!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "다가갈 때 모이는 값 $2$, 그게 극한값이에요." }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "왼쪽에서 가도, 오른쪽에서 가도 $2$야." },
+        { who: "pago", text: "다가갈 때 모이는 값 $2$, 그게 극한값이에요." },
+      ],
     },
   ],
   summary: {
