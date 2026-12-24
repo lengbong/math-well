@@ -20,25 +20,20 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "고가도로 아래에서",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "neutral", pose: "point" }, { who: "harin", mood: "happy" }],
         prop: { item: "car" },
         lines: [
           { who: "doyun", text: "위의 고가도로랑 이\u00a0아래 도로는 비스듬히 엇갈려\u00a0지나가." },
-          { who: "harin", text: "아무리 길게 뻗어도 둘은 안\u00a0만나겠네." },
+          { who: "harin", text: "아무리 길게 뻗어도 안\u00a0만나겠네. 그럼 둘은 평행 아니야?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "pago", mood: "happy" }],
         lines: [
-          { who: "junho", text: "안 만나면 평행이지! 기찻길처럼 말이야." },
-          { who: "minseo", text: "그런데 두 도로는 방향이 달라. 나란하지 않은데?" },
+          { who: "minseo", text: "그런데 두 도로는 방향이 다른걸. 나란하지 않잖아." },
+          { who: "pago", text: "만나지도\u00a0않고 나란하지도\u00a0않은 두\u00a0도로는 어떤\u00a0관계일까요?" },
         ],
-      },
-      {
-        scene: "street",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "만나지도\u00a0않고 나란하지도\u00a0않은 두\u00a0도로는 어떤\u00a0관계일까요?" }],
       },
     ],
     md: "아래 상자의 모서리 AB와 CG를 고가도로와 그 아래 도로라고 생각해 보세요. 상자를 돌려 보며 두 모서리가 만나는지, 평행한지 살펴보세요.",
@@ -130,6 +125,23 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M1SkewSheetTurn",
           caption: "종이 한 장을 대 보며 AB와 CD, AB와 CG를 견줘 봐요. 어느 쌍이 한 종이 위에 함께 눕나요?",
+        },
+        {
+          type: "check",
+          key: "skew-lines.see",
+          question: {
+            kind: "choice",
+            prompt: "그림의 상자에서 모서리 AD와 FG도 만나지 않아요. 이 둘에도 종이 한 장을 대 보세요. 두 모서리는 어떤 관계일까요?",
+            choices: [
+              "한 종이 위에 함께 놓여서 평행해요",
+              "상자의 같은 면에 있지 않아서 꼬인 위치에 있어요",
+              "종이 한 장에 함께 놓을 수 없어서 꼬인 위치에 있어요",
+              "길게 늘이면 한 점에서 만나요",
+            ],
+            answer: 0,
+            hints: ["두 모서리는 방향이 같나요, 다른가요?", "종이를 상자의 면에만 댈 필요는 없어요. 상자 속을 비스듬히 가르는 종이에 AD와 FG가 함께 놓이는지 떠올려 보세요."],
+            explain: "네 점 A, D, G, F를 지나도록 상자를 비스듬히 가르는 종이 위에 AD와 FG가 함께 놓여요. 한 평면 위에 있으면서 만나지 않으니 평행해요. 상자의 같은 면에 있지 않아도 평행할 수 있어요.",
+          },
         },
         {
           type: "text",
@@ -365,6 +377,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "직육면체 ABCD-EFGH에서 모서리 AE와 평행한 모서리는 몇 개일까요?",
+        figure: {
+          anim: "M1FigNamedSolid",
+          params: { solid: "cuboid", edge: "AE" },
+          alt: "직육면체의 겨냥도예요. 윗면의 꼭짓점은 앞 왼쪽부터 둘레를 따라 A, B, C, D이고, 그 바로 아래에 E, F, G, H가 차례로 있어요. 앞 왼쪽에 있는 모서리 AE가 굵은 초록 선으로 표시돼 있고, 뒤에 가려진 모서리는 점선이에요.",
+        },
         answer: 3,
         unit: "개",
         hints: ["AE는 세로로 선 모서리예요. 같은 방향의 모서리를 찾아보세요."],
@@ -411,6 +428,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "삼각기둥 ABC-DEF(점 D, E, F는 각각 A, B, C 바로 아래)에서 모서리 AB와 꼬인 위치에 있는 모서리는 몇 개일까요?",
+        figure: {
+          anim: "M1FigNamedSolid",
+          params: { solid: "prism", edge: "AB" },
+          alt: "세워 놓은 삼각기둥의 겨냥도예요. 윗면은 삼각형 ABC로 A가 앞 왼쪽, B가 앞 오른쪽, C가 뒤쪽이에요. A, B, C의 바로 아래에 D, E, F가 차례로 있어요. 윗면 앞쪽의 모서리 AB가 굵은 초록 선으로 표시돼 있고, 뒤에 가려진 모서리는 점선이에요.",
+        },
         answer: 3,
         unit: "개",
         hints: ["삼각기둥의 모서리는 9개예요.", "AB와 만나는 모서리와 평행한 모서리를 빼 보세요."],
@@ -435,16 +457,16 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "junho", text: "안 만나도 한\u00a0평면에 함께 못\u00a0놓이면 평행이 아니구나!" },
-        { who: "minseo", text: "그래서 고가도로와 아래\u00a0도로는 꼬인\u00a0위치야." },
+        { who: "harin", text: "안\u00a0만난다고 다 평행은 아니구나. 종이 한\u00a0장에 같이 놓을 수가 없어!" },
+        { who: "doyun", text: "그럼 고가도로랑 이\u00a0도로는 꼬인\u00a0위치네." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "맞아요. 공간에서는 만나지도, 평행하지도\u00a0않은 꼬인\u00a0위치가 있어요." }],
+      actors: [{ who: "pago", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy" }],
+      lines: [{ who: "pago", text: "만나지 않는 두\u00a0직선이 한\u00a0평면에 놓이면 평행, 못\u00a0놓이면 꼬인\u00a0위치예요." }],
     },
   ],
   summary: {

@@ -23,25 +23,25 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "미술 시간",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "happy" }],
         prop: { item: "paper" },
         lines: [
-          { who: "doyun", text: "가위를 벌리면 날\u00a0사이에도, 손잡이\u00a0사이에도 각이 생겨." },
-          { who: "minseo", text: "두 날이 가운데 나사에서 엇갈려\u00a0있어서 그래." },
+          { who: "minseo", text: "가위를 벌리면 날\u00a0사이에도, 손잡이\u00a0사이에도 각이 생기네." },
+          { who: "doyun", text: "정말이네! 종이 자를\u00a0땐 날\u00a0쪽만 봤는데." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "날이 손잡이보다 기니까 크게 벌리면 날\u00a0쪽\u00a0각이 더 커져!" },
-          { who: "harin", text: "왜? 날 끝이 더\u00a0멀리 벌어져서?" },
+          { who: "doyun", text: "날이 손잡이보다 기니까, 날\u00a0쪽\u00a0각이 더 크게 벌어지겠지." },
+          { who: "harin", text: "같은 나사를 축으로 같이 도는데, 다를까?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "가위를 벌리면 날\u00a0쪽\u00a0각과 손잡이\u00a0쪽\u00a0각, 어느\u00a0쪽이 더\u00a0커질까요?" }],
+        actors: [{ who: "minseo", mood: "thinking" }, { who: "doyun", mood: "neutral" }],
+        lines: [{ who: "minseo", text: "가위를 활짝 벌리면 날\u00a0쪽\u00a0각과 손잡이\u00a0쪽\u00a0각, 어느\u00a0쪽이 더\u00a0커질까?" }],
       },
     ],
     md: "아래 두 직선을 가위의 두 날이라고 생각하고 끝점을 끌어 돌려 보세요. 각의 크기는 숨겨 두었으니 먼저 눈으로 짐작해 보세요.",
@@ -154,6 +154,10 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "$\\overline{AB} = 10\\text{ cm}$이고 점 M은 선분 AB의 중점, 점 N은 선분 AM의 중점이에요. $\\overline{NB}$의 길이는 몇 cm일까요?",
+            figure: {
+              anim: "M1FigMidpoints",
+              alt: "가로로 놓인 선분 AB 위에 왼쪽부터 A, N, M, B가 차례로 있어요. 선분 AB의 길이에 10 cm라고 적혀 있고, 점 M은 선분 AB의 한가운데, 점 N은 선분 AM의 한가운데에 있어요. N에서 B까지의 길이에 물음표가 표시돼 있어요.",
+            },
             answer: 7.5,
             unit: "cm",
             hints: ["먼저 $\\overline{AM}$을 구해요.", "$\\overline{AN} = \\frac{1}{2}\\overline{AM}$이고, $\\overline{NB} = \\overline{AB} - \\overline{AN}$이에요."],
@@ -236,6 +240,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M1VerticalAnglesScissors",
           caption: "$\\angle a$와 $\\angle c$를 각각 $\\angle b$와 합쳐 보는 모습을 보세요. 가위를 더 벌리면 두 각은 어떻게 되나요?",
+        },
+        {
+          type: "check",
+          key: "vertical-angles.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림의 가위를 조금 더 벌렸더니, 마주 보는 $\\angle a$와 $\\angle c$를 **더한** 값이 100°가 됐어요. 이때 $\\angle b$는 몇 도일까요?",
+            answer: 130,
+            unit: "°",
+            hints: ["$\\angle a$와 $\\angle c$는 크기가 같아요. 하나는 몇 도일까요?", "$\\angle a$와 $\\angle b$를 합치면 직선 하나, 평각이 돼요."],
+            explain: "$\\angle a = \\angle c$이니 $\\angle a = 100° \\div 2 = 50°$예요. $\\angle a$와 $\\angle b$는 합쳐서 평각이므로 $\\angle b = 180° - 50° = 130°$예요.",
+          },
         },
         {
           type: "callout",
@@ -454,6 +470,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "두 직선이 한 점에서 만나 생긴 네 각 중 하나가 52°예요. 이 각과 **이웃한** 각의 크기는 몇 도일까요?",
+        figure: {
+          anim: "M1FigCrossAngles",
+          params: { given: 52 },
+          alt: "두 직선이 한 점에서 비스듬히 엇갈려 만나 각이 네 개 생겼어요. 오른쪽에 있는 각에 52도라고 적혀 있고, 바로 옆에 붙은 위쪽 각에 물음표가 표시돼 있어요.",
+        },
         answer: 128,
         unit: "°",
         hints: ["이웃한 두 각은 합쳐서 어떤 각이 되나요?"],
@@ -526,17 +547,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$\\angle a = \\angle c$" },
       lines: [
-        { who: "junho", text: "두 각 다 $180^\\circ$에서 같은\u00a0각을\u00a0뺀\u00a0거라서 똑같이 커지는구나!" },
-        { who: "minseo", text: "날이 길면 끝\u00a0사이만 멀어지지, 각은 똑같아." },
+        { who: "doyun", text: "날이 길면 끝\u00a0사이만 멀어지지, 각이 더 커지는 건 아니네." },
+        { who: "harin", text: "두 각 다 $180^\\circ$에서 같은\u00a0각을\u00a0뺀\u00a0거라서 그래!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "맞아요. 맞꼭지각은 언제나 크기가 같아요." }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "minseo", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "젓가락 두 개를 엇갈려 벌려도 똑같아!" },
+        { who: "minseo", text: "응, 맞꼭지각은 얼마나 벌려도 크기가 늘 같아." },
+      ],
     },
   ],
   summary: {

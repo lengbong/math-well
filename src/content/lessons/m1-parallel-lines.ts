@@ -31,16 +31,16 @@ const lesson: Lesson = {
       },
       {
         scene: "workshop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "그럼 위에서 하나, 아래에서 하나, 아무\u00a0각이나 재서 같으면 평행이지!" },
+          { who: "junho", text: "그럼 위에서 하나, 아래에서 하나, 아무\u00a0각이나 재서 같으면 평행이죠!" },
           { who: "minseo", text: "각이 여덟 개나 생기는데, 아무거나 괜찮을까?" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "여덟 각 가운데 어떤 두\u00a0각을 견줘야 평행인지 알\u00a0수\u00a0있을까요?" }],
+        actors: [{ who: "worker", name: "목수", mood: "neutral", pose: "think" }, { who: "junho", mood: "thinking" }],
+        lines: [{ who: "worker", text: "나도 아무\u00a0각이나 재지는 않지. 여덟\u00a0각 가운데 어떤\u00a0둘을 견줘야 할까?" }],
       },
     ],
     md: "아래에서 직선 l, m이 두 선반이고 직선 n이 막대예요. 각을 눌러 보고, 직선 m을 돌려 보세요.",
@@ -177,8 +177,20 @@ const lesson: Lesson = {
           caption: "$\\angle c$를 반 바퀴 돌리고, 다시 $n$을 따라 미끄러뜨려 봐요. 어느 각에 차례로 포개지나요?",
         },
         {
+          type: "check",
+          key: "why-alternate.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 다른 엇각 $\\angle d$(위 교점의 오른쪽 아래)와 $\\angle e$(아래 교점의 왼쪽 위)를 같은 방법으로 견줘요. $\\angle d$를 꼭짓점을 중심으로 반 바퀴 돌리면 어느 각에 포개질까요?",
+            choices: ["$\\angle a$ (위 교점의 왼쪽 위)", "$\\angle b$ (위 교점의 오른쪽 위)", "$\\angle c$ (위 교점의 왼쪽 아래)", "$\\angle h$ (아래 교점의 오른쪽 아래)"],
+            answer: 0,
+            hints: ["그림에서 왼쪽 아래에 있던 $\\angle c$는 반 바퀴 돌아 어느 쪽으로 갔나요?", "반 바퀴 돌면 꼭짓점을 사이에 두고 마주 보는 자리로 가요."],
+            explain: "오른쪽 아래에 있던 $\\angle d$는 반 바퀴 돌아 마주 보는 왼쪽 위, $\\angle a$에 포개져요. 여기서 $n$을 따라 미끄러뜨리면 같은 위치인 $\\angle e$에 닿아요. 그래서 엇각 $\\angle d$와 $\\angle e$도 같아요.",
+          },
+        },
+        {
           type: "text",
-          md: `$\\angle c$의 엇각은 $\\angle f$예요. $\\angle c$에서 $\\angle f$로 바로 가는 대신 **징검다리**를 하나 거쳐 볼게요.
+          md: `어느 엇각으로 해도 길은 같아요. 그림의 $\\angle c$와 $\\angle f$로 정리해 볼게요. $\\angle c$에서 $\\angle f$로 바로 가는 대신 **징검다리**를 하나 거쳐 볼게요.
 
 - $\\angle c$와 $\\angle b$는 마주 보는 **맞꼭지각**이라 같아요.
 - $\\angle b$와 $\\angle f$는 평행선의 **동위각**이라 같아요.`,
@@ -371,6 +383,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$l \\parallel m$이에요. 직선 n이 l, m과 만나서 생긴 엇각 중 하나가 125°일 때, 그 엇각과 짝을 이루는 다른 엇각의 크기는 몇 도일까요?",
+        figure: {
+          anim: "M1FigTransversal",
+          params: { n: 55, marks: { d: "125^\\circ", e: "?" } },
+          alt: "위쪽 직선 엘과 아래쪽 직선 엠이 나란히 가로로 놓여 있고, 직선 엔이 두 직선을 비스듬히 가로질러요. 위 교점의 오른쪽 아래 각에 125도라고 적혀 있고, 아래 교점의 왼쪽 위 각에 물음표가 표시돼 있어요.",
+        },
         answer: 125,
         unit: "°",
         hints: ["평행선에서 엇각의 크기는 어떤가요?"],
@@ -385,6 +402,11 @@ const lesson: Lesson = {
         kind: "choice",
         prompt: `두 직선 l(위), m(아래)이 직선 n과 만나요. 위 교점의 네 각을 왼쪽 위부터 $\\angle a$(왼쪽 위), $\\angle b$(오른쪽 위), $\\angle c$(왼쪽 아래), $\\angle d$(오른쪽 아래), 아래 교점도 같은 순서로 $\\angle e, \\angle f, \\angle g, \\angle h$라 해요.
 다음 중 **동위각**끼리 짝 지은 것은 무엇일까요?`,
+        figure: {
+          anim: "M1FigTransversal",
+          params: { names: true, n: 65, tilt: 8 },
+          alt: "위쪽 직선 엘과 아래쪽 직선 엠을 직선 엔이 비스듬히 가로질러 각이 여덟 개 생겼어요. 위 교점에는 왼쪽 위 a, 오른쪽 위 b, 왼쪽 아래 c, 오른쪽 아래 d, 아래 교점에는 왼쪽 위 e, 오른쪽 위 f, 왼쪽 아래 g, 오른쪽 아래 h라고 적혀 있어요. 두 직선 엘과 엠은 나란하지 않아요.",
+        },
         choices: ["$\\angle c$와 $\\angle f$", "$\\angle d$와 $\\angle h$", "$\\angle d$와 $\\angle e$", "$\\angle b$와 $\\angle c$"],
         answer: 1,
         hints: ["동위각은 두 교점에서 **같은 위치**에 있는 각이에요."],
@@ -458,16 +480,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "workshop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "worker", name: "목수", mood: "happy" }],
       lines: [
-        { who: "junho", text: "아무 각이나가 아니라 같은\u00a0위치의 동위각을 견줘야 하는구나!" },
-        { who: "minseo", text: "Z\u00a0모양의 엇각을 견줘도\u00a0돼. 같으면 평행이야." },
+        { who: "junho", text: "위에서 오른쪽\u00a0위를 쟀으면 아래에서도 오른쪽\u00a0위! 짝을 맞춰야 했네요." },
+        { who: "worker", text: "그렇지. 그 동위각이 같으면 두\u00a0선반은 평행해." },
       ],
     },
     {
       scene: "workshop",
-      actors: [{ who: "worker", name: "목수", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "맞아요. 동위각이나 엇각이 같으면 두\u00a0선반은 평행해요." }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "minseo", text: "Z\u00a0모양의 엇각을 견줘도\u00a0돼." },
+        { who: "doyun", text: "선반이 아무리 길어도 각\u00a0두\u00a0개면 되겠다." },
+      ],
     },
   ],
   summary: {

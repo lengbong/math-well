@@ -18,25 +18,20 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "수학 시간",
-        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "doyun", mood: "happy", pose: "point" }],
         prop: { item: "compass" },
         lines: [
           { who: "minseo", text: "눈금 없는 자와 컴퍼스로 선분 AB를 한\u00a0변으로 하는 정삼각형을 그리래." },
-          { who: "doyun", text: "길이를 못 재는데 세\u00a0변을 어떻게 똑같이 맞춰?" },
+          { who: "doyun", text: "자를 대고 AB랑 비슷하게 그으면 되지. 거의 같잖아." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "thinking" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "AB랑 비슷해 보이게 눈대중으로 그으면 되지! 거의 같잖아." },
-          { who: "harin", text: "거의 같은 거랑 꼭\u00a0같은\u00a0건 다르지 않아? 왜\u00a0같은지 어떻게\u00a0알아?" },
+          { who: "harin", text: "거의 같은 거랑 꼭\u00a0같은\u00a0건 다르잖아." },
+          { who: "minseo", text: "길이를 재지 않고 세\u00a0변을 꼭\u00a0같게 하려면, 컴퍼스로 무엇을 하면 될까?" },
         ],
-      },
-      {
-        scene: "classroom",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "재지 않고도 세\u00a0변이 꼭\u00a0같게 하려면, 컴퍼스로 무엇을 할\u00a0수 있을까요?" }],
       },
     ],
     md: "힌트: 원 위의 점은 모두 중심에서 같은 거리에 있어요. 아래 작도판에서 A를 중심으로 B를 지나는 원부터 그려 보세요.",
@@ -113,6 +108,23 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M1CompassEquilateral",
           caption: "같은 벌림을 두 번 옮기면 도입의 정삼각형이 생겨요. 세 변이 왜 꼭 같은지 지켜보세요.",
+        },
+        {
+          type: "check",
+          key: "copy-segment.see",
+          question: {
+            kind: "choice",
+            prompt: "컴퍼스를 A에서 B로 옮기다가 실수로 벌림이 **조금 더 벌어졌어요.** 그대로 두 원을 그려 만나는 점을 C라 하면, 삼각형 ABC의 세 변은 어떻게 될까요?",
+            choices: [
+              "그래도 세 변이 모두 같아요",
+              "$\\overline{CA}$는 $\\overline{AB}$와 같고, $\\overline{BC}$만 더 길어요",
+              "$\\overline{BC}$는 $\\overline{AB}$와 같고, $\\overline{CA}$만 더 길어요",
+              "세 변의 길이가 모두 달라요",
+            ],
+            answer: 1,
+            hints: ["점 C는 두 원 위에 모두 있어요. A를 중심으로 그린 원의 반지름은 얼마였나요?", "B를 중심으로 그린 원은 벌림이 더 벌어진 채로 그렸어요."],
+            explain: "C는 A를 중심으로 그린 원 위에 있으니 $\\overline{CA} = \\overline{AB}$예요. 하지만 B를 중심으로 그린 원은 반지름이 더 커서 $\\overline{BC}$는 $\\overline{AB}$보다 길어요. 벌림을 그대로 두어야 세 변이 꼭 같아져요.",
+          },
         },
         {
           type: "callout",
@@ -465,17 +477,20 @@ P를 지나는 직선을 하나 그어 l과 만나게 하면, 그 교점에 각�
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy" }],
       prop: { anim: "M1CompassEquilateral" },
       lines: [
-        { who: "junho", text: "벌림 그대로 원을 두\u00a0개 그리니까 C까지 거리가 둘\u00a0다 AB야!" },
-        { who: "minseo", text: "눈대중이 아니라 원이라서 세\u00a0변이 꼭 같아." },
+        { who: "doyun", text: "벌림 그대로 원을 두\u00a0개 그리니까 세\u00a0변이 다 AB네!" },
+        { who: "harin", text: "이제 ‘거의’가 아니라 ‘꼭’ 같아." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "맞아요. 컴퍼스는 재지 않고 길이를 옮겨 주는 도구예요." }],
+      actors: [{ who: "minseo", mood: "proud" }, { who: "junho", mood: "happy", pose: "cheer" }],
+      lines: [
+        { who: "minseo", text: "컴퍼스는 재지 않고도 길이를 그대로 옮겨 주는 도구야." },
+        { who: "junho", text: "큰 컴퍼스만 있으면 운동장에도 그리겠다!" },
+      ],
     },
   ],
   summary: {
