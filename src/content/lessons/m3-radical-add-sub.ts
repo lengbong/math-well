@@ -16,26 +16,17 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "neutral", pose: "point" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "$\\sqrt{2} \\times \\sqrt{3} = \\sqrt{6}$" },
-        lines: [{ who: "minseo", text: "곱셈은 근호 안끼리 곱하면 됐지." }],
-      },
-      {
-        scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "happy" }],
-        prop: { item: "paper", label: "$\\sqrt{2} + \\sqrt{3} = \\sqrt{5}$" },
         lines: [
-          { who: "junho", text: "덧셈도 근호 안끼리 더하면 끝!" },
-          { who: "doyun", text: "오, 곱셈이랑 규칙이 똑같아서 깔끔하네." },
+          { who: "harin", text: "$\\sqrt{2} + \\sqrt{3} = \\sqrt{5}$겠네. 곱셈처럼!" },
+          { who: "junho", text: "음, 왠지 이상한데? 막대로 이어 보고 싶어." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "곱셈에서 되는 게 덧셈에서도 될까?" },
-          { who: "pago", text: "$\\sqrt{2} + \\sqrt{3}$, 정말 $\\sqrt{5}$와 같을까요?" },
-        ],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [{ who: "minseo", text: "$\\sqrt{2} + \\sqrt{3}$의 길이는 정말 $\\sqrt{5}$와 같을까?" }],
       },
     ],
     md: "아래에 길이가 $\\sqrt{2}$인 막대와 $\\sqrt{3}$인 막대를 이어 붙여 두었어요. 위의 $\\sqrt{5}$ 막대와 길이를 견줘 보세요.",
@@ -93,13 +84,13 @@ const lesson: Lesson = {
           caption: "√2 + √3의 길이는 약 얼마인가요? √5는요?",
         },
         {
+          type: "math",
+          tex: "\\begin{gathered} \\sqrt{2} + \\sqrt{3} \\approx 1.414 + 1.732 = 3.146 \\\\ \\sqrt{5} \\approx 2.236 \\end{gathered}",
+        },
+        {
           type: "anim",
           anim: "M3RootSumTriangle",
           caption: "두 막대를 직각으로 세우면 빗변이 √5예요. 꺾인 길과 곧은 빗변을 견줘 보세요.",
-        },
-        {
-          type: "math",
-          tex: "\\begin{gathered} \\sqrt{2} + \\sqrt{3} \\approx 1.414 + 1.732 = 3.146 \\\\ \\sqrt{5} \\approx 2.236 \\end{gathered}",
         },
         {
           type: "check",
@@ -408,19 +399,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$\\sqrt{2} + \\sqrt{3} > \\sqrt{5}$" },
       lines: [
-        { who: "junho", text: "직각으로 세우니까 $\\sqrt{5}$는 곧은 빗변이었어!" },
-        { who: "minseo", text: "꺾인 길 $\\sqrt{2} + \\sqrt{3}$이 더 길어. 같을 수가 없지." },
+        { who: "harin", text: "$\\sqrt{5}$는 곧은 빗변이구나. 덧셈은 곱셈과 달라!" },
+        { who: "junho", text: "꺾인 길 $\\sqrt{2} + \\sqrt{3}$이 더 길었어." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "neutral" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "그럼 $2\\sqrt{2} + 3\\sqrt{2}$는 어떻게 해?" },
-        { who: "pago", text: "근호 안이 같으면 $x$처럼 모아서 $5\\sqrt{2}$예요. 다르면 그대로 둬요." },
+        { who: "minseo", text: "그럼 $2\\sqrt{2} + 3\\sqrt{2}$는 모아도 돼요?" },
+        { who: "pago", text: "네, 근호 안이 같으니 $x$처럼 모아 $5\\sqrt{2}$예요." },
       ],
     },
   ],

@@ -18,25 +18,22 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "색종이 접기 시간",
-        actors: [{ who: "minseo", mood: "happy", pose: "point" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }],
         prop: { item: "paper", label: "한 변 2 · 넓이 4" },
-        lines: [{ who: "minseo", text: "네 귀퉁이를 가운데로 접었더니 넓이가 절반인 2가 됐어!" }],
+        lines: [{ who: "doyun", text: "네 귀퉁이를 가운데로 접으면 넓이가 절반인 2야!" }],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "넓이가 절반이면 한 변도 절반이지. 2의 절반, 1!" },
-          { who: "minseo", text: "한 변이 1이면 넓이도 1이잖아." },
+          { who: "minseo", text: "넓이가 반이 됐으니 한\u00a0변도 반이야. 2의 반, 1!" },
+          { who: "harin", text: "왜? 한 변이 1이면 넓이도 1이잖아." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "1이면 넓이가\u00a01, 2면 넓이가\u00a04… 그\u00a0사이 어디쯤이지?" },
-          { who: "pago", text: "제곱해서 꼭 2가 되는 수가 있을까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "minseo", mood: "surprised" }],
+        lines: [{ who: "doyun", text: "그럼 제곱해서 딱 2가 되는 수는 대체 뭘까?" }],
       },
     ],
     md: "아래 모눈의 기울어진 정사각형도 넓이가 2예요. 점을 끌어 다른 정사각형도 만들어 보고, 한 변이 자연수가 되는 것은 어떤 때인지 찾아보세요.",
@@ -97,6 +94,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3SquareRootFold",
           caption: "색종이로 넓이가 2인 정사각형을 만들고, 그 한 변을 자에 대 봐요.",
+        },
+        {
+          type: "check",
+          key: "radical.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 한 변이 $4$인 색종이의 네 귀퉁이를 똑같은 방법으로 접었어요. 가운데 정사각형의 한 변을 $\\sqrt{\\square}$라고 쓸 때 $\\square$에 알맞은 수를 구해 보세요.",
+            answer: 8,
+            hints: ["가운데 정사각형의 넓이는 처음 색종이의 절반이에요.", "한 변은 제곱해서 그 넓이가 되는 양수예요."],
+            explain: "처음 넓이는 $4 \\times 4 = 16$이고 가운데 정사각형은 그 절반인 $8$이에요. 한 변은 제곱해서 $8$이 되는 양수이니 $\\sqrt{8}$이에요.",
+          },
         },
         {
           type: "text",
@@ -466,18 +474,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised", pose: "think" }, { who: "harin", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$1.4^2 < 2 < 1.5^2$" },
       lines: [
-        { who: "junho", text: "한 변이 1이 아니라 $\\sqrt{2}$였구나!" },
-        { who: "minseo", text: "$1.4$보다 길고 $1.5$보다 짧은 길이야." },
+        { who: "minseo", text: "한 변은 반인 1이 아니라 $\\sqrt{2}$였어." },
+        { who: "harin", text: "$1.4$보다 길고 $1.5$보다 짧은 길이네!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "$-\\sqrt{2}$도 제곱하면 2가 되네!" },
+        { who: "doyun", text: "$-\\sqrt{2}$도 제곱하면 2가 되잖아!" },
         { who: "pago", text: "그래서 2의 제곱근은 $\\pm\\sqrt{2}$, 두 개예요." },
       ],
     },

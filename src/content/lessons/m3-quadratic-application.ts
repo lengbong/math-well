@@ -21,29 +21,31 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "sports",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
         prop: { item: "ball" },
         lines: [
           { who: "doyun", text: "초속 30 m로 위로 던지면 $t$초 뒤 높이가 약 $(30t - 5t^2)$ m래." },
-          { who: "harin", text: "그럼 높이 40 m를 지나는 건 몇 초 뒤야?" },
+          { who: "minseo", text: "높이 40 m를 지나는 때를 구해 볼게." },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "proud", pose: "point" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }],
         prop: { item: "paper", label: "$30t - 5t^2 = 40$" },
+        lines: [{ who: "minseo", text: "공은 40 m를 한\u00a0번 지나가. 그러니 답도 하나야." }],
+      },
+      {
+        scene: "sports",
+        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "doyun", mood: "thinking" }],
         lines: [
-          { who: "minseo", text: "이차방정식이니까 근이 두\u00a0개일 수도 있어." },
-          { who: "junho", text: "공이 지나가는 건 한\u00a0번이니까, 하나는 버리면 돼!" },
+          { who: "minseo", text: "풀었더니 근이 두\u00a0개네. 하나는 틀렸나?" },
+          { who: "doyun", text: "둘 다 넣어 봤는데 40이 딱 나와." },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "근이 둘인데 왜 하나만 답이야?" },
-          { who: "pago", text: "공이 40 m 높이에 있는 순간은 정말 한 번뿐일까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }],
+        lines: [{ who: "harin", text: "공이 40 m 높이에 있는 순간은 정말 한\u00a0번뿐일까?" }],
       },
     ],
     md: "아래에서 시간을 움직여 공을 따라가 보세요. 공이 40 m 높이에 있는 순간을 모두 찾을 수 있나요?",
@@ -170,10 +172,6 @@ const lesson: Lesson = {
           caption: "두 근을 그림에 넣어 확인해 보세요. 폭이 32 m인 길을 이 땅에 낼 수 있나요?",
         },
         {
-          type: "text",
-          md: "길의 폭은 세로 15 m보다 좁아야 하니 $x = 32$는 답이 될 수 없어요. 그래서 길의 폭은 **3 m**예요. 확인: $17 \\times 12 = 204$.",
-        },
-        {
           type: "check",
           key: "garden-path.5",
           question: {
@@ -184,6 +182,10 @@ const lesson: Lesson = {
             hints: ["$(12 - x)(10 - x) = 80$이에요.", "정리하면 $x^2 - 22x + 40 = 0$이에요. 두 근 중 어느 것이 땅 안에 들어가나요?"],
             explain: "$x^2 - 22x + 40 = (x - 2)(x - 20) = 0$에서 $x = 2$ 또는 $x = 20$이에요. 폭이 20 m인 길은 세로 10 m인 땅에 낼 수 없으니 $x = 2$예요. 확인: $10 \\times 8 = 80$.",
           },
+        },
+        {
+          type: "text",
+          md: "처음의 가로 20 m, 세로 15 m인 땅으로 돌아가요. 길의 폭은 세로 15 m보다 좁아야 하니 $x = 32$는 답이 될 수 없어요. 그래서 길의 폭은 **3 m**예요. 확인: $17 \\times 12 = 204$.",
         },
         {
           type: "callout",
@@ -467,19 +469,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$(t - 2)(t - 4) = 0$" },
       lines: [
-        { who: "junho", text: "올라가며 2초에 한 번, 내려오며 4초에 또 한 번 지나!" },
-        { who: "harin", text: "그래서 근이 두\u00a0개였구나. 둘 다 답이야." },
+        { who: "minseo", text: "올라갈 때 2초, 내려올\u00a0때 4초. 둘 다 답이었어." },
+        { who: "doyun", text: "던진 공은 같은 높이를 오가며 지나니까!" },
       ],
     },
     {
       scene: "sports",
-      actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "minseo", text: "땅에 길을 낼 때는 $x = 32$를 버렸는데." },
-        { who: "pago", text: "근마다 상황에서 무슨 뜻인지 따져 보면 돼요." },
+        { who: "harin", text: "그런데 땅에 길을 낼 때는 왜 $x = 32$를 버렸어요?" },
+        { who: "pago", text: "땅보다 넓은 길은 없으니까요. 근마다 상황을 따져요." },
       ],
     },
   ],
