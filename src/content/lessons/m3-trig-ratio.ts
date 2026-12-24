@@ -33,7 +33,7 @@ const lesson: Lesson = {
       },
       {
         scene: "park",
-        actors: [{ who: "minseo", mood: "neutral" }, { who: "harin", mood: "surprised", pose: "point" }],
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "harin", mood: "surprised" }],
         lines: [
           { who: "minseo", text: "얼마나 달라지는지 보려고 작게, 크게 그려 봤어." },
           { who: "harin", text: "둘이 모양은 똑 닮았는데, 비는 왜 달라져?" },

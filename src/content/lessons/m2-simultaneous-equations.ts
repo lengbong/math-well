@@ -22,7 +22,7 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "shop",
-        narration: "낱개 값이 없는 과일 가게",
+        narration: "낱개 값은 안 적힌 과일 가게",
         actors: [{ who: "clerk", name: "가게 주인", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
         prop: { item: "apple", count: 1 },
         lines: [
@@ -34,7 +34,7 @@ const lesson: Lesson = {
         scene: "shop",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "thinking", pose: "point" }],
         lines: [
-          { who: "harin", text: "왜? 사과랑 배 값이 같다는 법은 없잖아." },
+          { who: "harin", text: "잠깐, 사과랑 배 값이 같다는 법은 없잖아." },
           { who: "junho", text: "그럼 사과 한 개 값은 어떻게 알아내?" },
         ],
       },

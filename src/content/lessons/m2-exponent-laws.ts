@@ -30,7 +30,7 @@ const lesson: Lesson = {
         prop: { item: "paper", label: "$2^{3} \\times 2^{2} = 2^{6}$ ?" },
         lines: [
           { who: "minseo", text: "곱셈이니까 지수도 $3 \\times 2$. 그럼 $2^{6}$겹이야." },
-          { who: "doyun", text: "접는 손은 3번 하고 2번 더 했는데, 6번이라고?" },
+          { who: "doyun", text: "접는 건 3번 하고 2번 더인데, 6번이라고?" },
         ],
       },
       {
@@ -452,7 +452,7 @@ const lesson: Lesson = {
       prop: { item: "paper", label: "$2 \\times 2 \\times 2 \\times 2 \\times 2$" },
       lines: [
         { who: "minseo", text: "낱개로 풀어 세니 2가 5개야. 지수를 곱할 게 아니었어." },
-        { who: "doyun", text: "3번에 2번 더, 접은 횟수대로 32겹이네." },
+        { who: "doyun", text: "3번에 2번 더, 5번 접었으니 $2^5$, 32겹이네." },
       ],
     },
     {

@@ -14,12 +14,12 @@ const lesson: Lesson = {
   conceptId: "m2-midpoint-centroid",
 
   hook: {
-    title: "삼각형 판을 손가락 하나로 받치려면",
+    title: "삼각형 판을 연필 끝 하나로 받치려면",
     comic: [
       {
         scene: "classroom",
         actors: [{ who: "doyun", mood: "worried" }, { who: "harin", mood: "neutral" }],
-        prop: { item: "paper", label: "삼각형 판" },
+        prop: { item: "paper", label: "두꺼운 종이" },
         lines: [{ who: "doyun", text: "두꺼운 종이 삼각형을 연필\u00a0끝 하나로 받치려는데, 자꾸 한쪽으로 떨어져." }],
       },
       {

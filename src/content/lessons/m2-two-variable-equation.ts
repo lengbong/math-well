@@ -22,8 +22,8 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "harin", mood: "happy" }],
         prop: { item: "ball" },
         lines: [
-          { who: "doyun", text: "나 오늘 9점! 2점 슛이랑 자유투, 둘 다 넣었어." },
-          { who: "harin", text: "각각 몇 개 넣었는데?" },
+          { who: "doyun", text: "나 오늘 9점! 2점 슛도 자유투도 넣었는데, 몇 개씩인지 까먹었어." },
+          { who: "harin", text: "각각 몇 개였을까?" },
         ],
       },
       {
@@ -142,7 +142,7 @@ const lesson: Lesson = {
           key: "table.see",
           question: {
             kind: "numeric",
-            prompt: "다른 경기에서는 2점 슛 $3$개와 자유투 $9$개로 $15$점을 넣었어요. 점수는 그대로 두고 2점 슛이 $5$개였다면 자유투는 몇 개일까요?",
+            prompt: "다른 경기에서는 2점 슛 $3$개와 자유투 $9$개로 $15$점을 넣었어요. 똑같이 $15$점인데 2점 슛이 $5$개였다면 자유투는 몇 개일까요?",
             answer: 5,
             unit: "개",
             hints: ["2점 슛이 $1$개 늘면 자유투는 몇 개 줄어야 점수가 그대로일까요?", "2점 슛이 $3$개에서 $5$개로 몇 개 늘었나요?"],

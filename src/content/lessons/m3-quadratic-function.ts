@@ -26,6 +26,7 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
+        narration: "교실로 돌아와서",
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
         prop: { item: "paper", label: "$y = x^2$" },
         lines: [
@@ -448,6 +449,7 @@ const lesson: Lesson = {
     },
     {
       scene: "park",
+      narration: "다시 분수대 앞에서",
       actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
       lines: [
         { who: "doyun", text: "분수 물줄기는 이런 곡선을 거꾸로 엎은 모양이구나." },

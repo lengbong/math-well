@@ -26,7 +26,7 @@ const lesson: Lesson = {
         scene: "workshop",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "doyun", mood: "neutral" }],
         lines: [
-          { who: "harin", kind: "think", text: "길이를 맞췄다고 각까지 맞진 않지. 각도기로 또 재실 거야." },
+          { who: "harin", text: "길이를 맞췄다고 각까지 맞진 않지. 각도기로 또 재실 거야." },
           { who: "doyun", text: "이상하다. 각도기는 보이지도 않는데?" },
         ],
       },

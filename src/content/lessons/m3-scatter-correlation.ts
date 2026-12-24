@@ -88,7 +88,7 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        narration: "건강 검사 날, 어느 반 10명의 기록",
+        narration: "건강 검사 날",
         actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "neutral" }],
         lines: [
           { who: "minseo", text: "우리 반 10명의 키와 몸무게를 모았어." },

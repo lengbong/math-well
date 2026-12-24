@@ -28,8 +28,8 @@ const lesson: Lesson = {
         scene: "park",
         actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "minseo", mood: "worried" }],
         lines: [
-          { who: "harin", text: "수학 답은 하나잖아. 탈 수 있는 키는 $120$\u00a0cm야!" },
-          { who: "minseo", text: "난 $135$\u00a0cm인데, 그럼 나는 못\u00a0타?" },
+          { who: "harin", text: "수학 답은 하나로 쓰잖아. 그럼 답은 $120$\u00a0cm지!" },
+          { who: "minseo", text: "난 $150$\u00a0cm인데, 그럼 내 키는 답이 아니야?" },
         ],
       },
       {
@@ -444,7 +444,7 @@ const lesson: Lesson = {
       actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "worried" }],
       prop: { item: "paper", label: "$x \\ge 120$" },
       lines: [
-        { who: "harin", text: "$135$\u00a0cm도, $121.5$\u00a0cm도 되네. 답이 하나가 아니었어!" },
+        { who: "harin", text: "$150$\u00a0cm도, $121.5$\u00a0cm도 되네. 답이 하나가 아니었어!" },
         { who: "junho", text: "다 적으려고 했는데 끝이 없어." },
       ],
     },

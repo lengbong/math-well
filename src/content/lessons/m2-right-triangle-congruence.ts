@@ -18,7 +18,7 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "outdoors",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
         prop: { item: "ladder", label: "5 m" },
         lines: [
           { who: "doyun", text: "5 m 사다리를 벽에서 3 m 떨어진 곳에 세웠어." },
@@ -154,6 +154,12 @@ const lesson: Lesson = {
 이 큰 삼각형은 두 빗변의 길이가 같으니 **이등변삼각형**이에요. 그래서 두 밑각의 크기가 같고, 처음의 두 직각삼각형은 빗변과 한 예각이 같아져요. RHA 합동이에요.`,
         },
         {
+          type: "callout",
+          tone: "idea",
+          title: "RHS 합동",
+          md: "두 직각삼각형에서 **빗변의 길이와 다른 한 변의 길이가 각각 같으면** 합동이에요. S는 변(Side)이에요. 사다리 길이와 발의 위치를 정하면 닿는 높이가 하나로 정해지는 까닭이에요.",
+        },
+        {
           type: "check",
           key: "rhs.3",
           question: {
@@ -175,12 +181,6 @@ const lesson: Lesson = {
           tone: "warn",
           title: "빗변이 꼭 들어가야 해요",
           md: "RHA와 RHS에는 모두 **빗변(H)** 이 들어 있어요. 빗변이 아닌 변의 길이만 같을 때는 이 두 조건을 쓸 수 없어요. 그럴 때는 중1의 SAS나 ASA 합동이 되는지 살펴봐요.",
-        },
-        {
-          type: "callout",
-          tone: "idea",
-          title: "RHS 합동",
-          md: "두 직각삼각형에서 **빗변의 길이와 다른 한 변의 길이가 각각 같으면** 합동이에요. S는 변(Side)이에요. 사다리 길이와 발의 위치를 정하면 닿는 높이가 하나로 정해지는 까닭이에요.",
         },
       ],
     },
@@ -439,7 +439,7 @@ const lesson: Lesson = {
       scene: "outdoors",
       actors: [{ who: "junho", mood: "surprised", pose: "point" }],
       prop: { anim: "M2RhsGlue" },
-      lines: [{ who: "junho", text: "직각끼리 맞대니 밑변이 곧게 이어져서 이등변삼각형이 돼. 높이는 하나뿐이네!" }],
+      lines: [{ who: "junho", text: "직각끼리 맞대니 밑변이 곧게 이어져서 이등변삼각형이 돼. 사다리가 닿는 높이도 하나뿐이네!" }],
     },
     {
       scene: "outdoors",

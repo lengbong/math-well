@@ -17,7 +17,7 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "수학 시간",
-        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "doyun", mood: "thinking" }],
         lines: [
           { who: "minseo", text: "삼각자 하나는 $45^\\circ$, $45^\\circ$, $90^\\circ$이고 다른 하나는 $30^\\circ$, $60^\\circ$, $90^\\circ$야." },
           { who: "doyun", text: "각은 딱 떨어지는데, 세\u00a0변의 길이는 어떤 비일까?" },
@@ -149,7 +149,7 @@ const lesson: Lesson = {
         },
         {
           type: "text",
-          md: "이 비로 $30^\\circ$와 $60^\\circ$의 삼각비를 한꺼번에 구할 수 있어요. 어느 각을 보느냐에 따라 마주 보는 변이 $1$도 되고 $\\sqrt{3}$도 돼요.",
+          md: "세 변의 비 $1 : \\sqrt{3} : 2$로 $30^\\circ$와 $60^\\circ$의 삼각비를 한꺼번에 구할 수 있어요. 어느 각을 보느냐에 따라 마주 보는 변이 $1$도 되고 $\\sqrt{3}$도 돼요.",
         },
         {
           type: "math",

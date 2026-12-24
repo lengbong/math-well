@@ -21,7 +21,7 @@ const lesson: Lesson = {
         prop: { item: "paper", label: "$1 \\div 3 = 0.333\\cdots$" },
         lines: [
           { who: "doyun", text: "1 나누기 3이 0.333…\u2060이니까, 0.333…\u2060은 $\\frac{1}{3}$이네." },
-          { who: "harin", text: "그럼 거꾸로, $0.\\dot{2}\\dot{7}$은 어떤 분수지?" },
+          { who: "harin", text: "그럼 $0.\\dot{2}\\dot{7}$은 어떤 분수지?" },
         ],
       },
       {
@@ -470,7 +470,7 @@ $0.\\dot{9}$는 움직이는 수가 아니에요. 9가 이미 끝없이 다 놓�
       actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
       prop: { item: "paper", label: "$100x - x = 99x = 27$" },
       lines: [
-        { who: "harin", text: "100배 하니까 꼬리가 똑같아져서, 빼니까 싹\u00a0사라졌어!" },
+        { who: "harin", text: "100배 하면 꼬리가 똑같아져. 그래서 빼니까 싹\u00a0사라졌어!" },
         { who: "doyun", text: "남은 건 $99x = 27$, 끝이 있는 식이네." },
       ],
     },

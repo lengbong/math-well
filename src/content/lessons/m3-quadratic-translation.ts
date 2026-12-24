@@ -26,11 +26,12 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
+        narration: "교실로 돌아와서",
         actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "$y = -(x + 2)^2$" },
         lines: [
           { who: "harin", text: "오른쪽은 수가 커지는 쪽이잖아. $x$에 2를 더하면 돼!" },
-          { who: "junho", text: "어? 새 꼭대기 $x = 2$를 넣으니까 $-16$인데?" },
+          { who: "junho", text: "어? 새 꼭대기 $x = 2$를 넣으니까 0이 아니라 $-16$인데?" },
         ],
       },
       {
@@ -394,6 +395,7 @@ const lesson: Lesson = {
     },
     {
       scene: "park",
+      narration: "다시 분수대 앞에서",
       actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
       lines: [
         { who: "doyun", text: "그럼 왼쪽으로 2\u00a0m 옮기면 $y = -(x + 2)^2$이겠네." },

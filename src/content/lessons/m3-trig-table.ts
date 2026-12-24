@@ -15,7 +15,7 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        narration: "며칠 뒤 수학 시간",
+        narration: "삼각자를 배운 다음 수학 시간",
         actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "doyun", mood: "neutral", pose: "point" }],
         lines: [
           { who: "harin", text: "$30^\\circ$, $45^\\circ$, $60^\\circ$는 삼각자로 구했는데, $\\sin 40^\\circ$는 어떻게 구해?" },
@@ -27,7 +27,7 @@ const lesson: Lesson = {
         scene: "classroom",
         actors: [{ who: "minseo", mood: "thinking" }, { who: "junho", mood: "worried" }],
         lines: [
-          { who: "minseo", text: "정말 셋 다 커질까? 각마다 재서 빗변으로 나눠 봐야 알아." },
+          { who: "minseo", text: "어? 삼각자로 구할 때는 $\\cos$이 작아졌잖아. 재서 빗변으로 나눠 보자." },
           { who: "junho", text: "나누기 귀찮은데, 빗변이 $1$이 되게 그리면 삼각비는 어떤 길이가 될까?" },
         ],
         prop: { item: "ruler" },

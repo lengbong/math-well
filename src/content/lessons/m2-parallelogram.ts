@@ -28,13 +28,13 @@ const lesson: Lesson = {
         actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
           { who: "minseo", text: "막대 길이는 그대로고 다 같이 기울지? 그러니 네 각은 늘 서로 같아." },
-          { who: "harin", text: "그런데 왜 납작해진 쪽은 더 뾰족해 보이지?" },
+          { who: "harin", text: "그런데 틀이 기울면 왜 어떤 각은 더 뾰족해 보이지?" },
         ],
       },
       {
         scene: "street",
         actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "thinking" }],
-        lines: [{ who: "doyun", text: "두 막대가 나란한 것 말고도, 아무리 기울여도 그대로인 게 있을까?" }],
+        lines: [{ who: "doyun", text: "네 각이 다 같은 게 아니라면, 기울여도 늘 같은 각은 어디와 어디일까?" }],
       },
     ],
     md: `아래는 **두 쌍의 대변이 각각 평행한 사각형**, 곧 평행사변형이에요. 꼭짓점을 끌어 이리저리 기울여 보며, 모양이 바뀌어도 변하지 않는 것을 찾아보세요.`,

@@ -44,7 +44,7 @@ const lesson: Lesson = {
         scene: "shop",
         actors: [{ who: "harin", mood: "neutral" }, { who: "pago", mood: "thinking", pose: "point" }],
         lines: [
-          { who: "pago", text: "두 사람 돈을 합친 식은 어디까지 줄일 수 있을까요?" },
+          { who: "pago", text: "두 사람이 낼 돈을 합친 식은 어디까지 줄일 수 있을까요?" },
         ],
       },
     ],
@@ -495,7 +495,7 @@ $-(5 - 2)$는 $(-1) \\times (5 - 2)$라서, 분배법칙으로 $-1$이 안의 �
       prop: { item: "paper", label: "$4x + 6y$" },
       lines: [
         { who: "doyun", text: "모아 놓고 보니 공책 4권, 펜 6자루. $4x + 6y$원이네." },
-        { who: "harin", text: "$x$랑 $y$는 다른 값이라 $10xy$로는 못\u00a0합치는\u00a0거였어." },
+        { who: "harin", text: "$x$랑 $y$는 서로 다른 문자라 $10xy$로는 못\u00a0합치는\u00a0거였어." },
       ],
     },
     {

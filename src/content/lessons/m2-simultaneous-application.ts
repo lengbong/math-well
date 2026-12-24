@@ -28,8 +28,8 @@ const lesson: Lesson = {
         scene: "outdoors",
         actors: [{ who: "harin", mood: "proud", pose: "point" }, { who: "junho", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "harin", text: "둘이 비슷해 보여. 그럼 5마리씩 아닐까?" },
-          { who: "junho", text: "좋아, 다리를 직접 세어 보자!" },
+          { who: "harin", text: "둘이 비슷할 것 같아. 그럼 5마리씩 아닐까?" },
+          { who: "junho", text: "좋아, 다리가 몇 개인지 따져 보자!" },
         ],
       },
       {
@@ -37,7 +37,7 @@ const lesson: Lesson = {
         actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "worried" }],
         prop: { item: "paper", label: "$10 + 20 = 30$" },
         lines: [
-          { who: "junho", text: "세어 보니 30개야. 28개보다 2개 많은데?" },
+          { who: "junho", text: "5마리씩이면 다리가 30개야. 28개보다 2개 많은데?" },
           { who: "harin", text: "머리 10개는 맞는데 다리가 안 맞네." },
         ],
       },
@@ -493,8 +493,8 @@ const lesson: Lesson = {
       scene: "outdoors",
       actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "머리로 식 하나, 다리로 식 하나. 조건마다 식이구나." },
-        { who: "pago", text: "두 식을 함께 맞추는 답은 이것 하나예요." },
+        { who: "doyun", text: "머리로 식 하나, 다리로 식 하나. 조건마다 식이 하나씩이구나." },
+        { who: "pago", text: "두 식에 모두 맞는 답은 이것 하나예요." },
       ],
     },
   ],

@@ -47,7 +47,7 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "neutral", pose: "point" }],
-        lines: [{ who: "pago", text: "두\u00a0장 중 적어도 한\u00a0번 당첨될 확률은 정말 $\\frac{1}{2}$일까요?" }],
+        lines: [{ who: "pago", text: "두\u00a0장으로 적어도 한\u00a0번 당첨될 확률은 정말 $\\frac{1}{2}$일까요?" }],
       },
     ],
     md: "아래 정사각형은 가로가 첫 번째, 세로가 두 번째 뽑기예요. **볼 영역**을 바꿔 가며 '적어도 한 번 당첨'이 16칸 중 몇 칸인지 세어 보세요.",
@@ -471,9 +471,9 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "neutral" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "think" }, { who: "doyun", mood: "neutral" }],
       lines: [
-        { who: "harin", text: "둘 다 당첨인 칸을 두\u00a0번 셌네. 16칸 중 7칸이야." },
+        { who: "harin", text: "내가 둘 다 당첨인 칸을 두\u00a0번 셌네. 16칸 중 7칸이야." },
         { who: "doyun", text: "$\\frac{7}{16}$이면 절반이 조금 안 되는구나." },
       ],
     },

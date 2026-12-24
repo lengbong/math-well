@@ -29,14 +29,14 @@ const lesson: Lesson = {
         scene: "street",
         actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "어, 4번도 물이네? 두 버튼에서 같은 게 나오니까 이것도 고장이야!" },
+          { who: "junho", text: "어, 4번도 물이네? 어제 3번이랑 같은 게 나오니까 이것도 고장이야!" },
           { who: "harin", text: "왜? 주스가 나온 거랑 똑같은 고장이야?" },
         ],
       },
       {
         scene: "street",
         actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "worried" }],
-        lines: [{ who: "minseo", text: "그럼 어떤 것만 지켜지면 믿고 누를 수 있는 걸까?" }],
+        lines: [{ who: "minseo", text: "그럼 무엇이 지켜져야 믿고 누를 수 있을까?" }],
       },
     ],
     md: "자판기 대신 수를 넣으면 수가 나오는 기계가 두 대 있어요. $x$를 바꿔 넣으며 두 기계가 무엇이 다른지 보세요.",
@@ -102,7 +102,7 @@ const lesson: Lesson = {
           question: {
             kind: "choice",
             prompt: "다음 중 $y$가 $x$의 함수가 **아닌** 것은 무엇일까요? ($x$는 자연수)",
-            choices: ["$x$를 3으로 나눈 나머지 $y$", "$x$보다 작은 자연수 $y$", "$x$의 약수의 개수 $y$", "한 변의 길이가 $x$ cm인 정사각형의 둘레의 길이 $y$ cm"],
+            choices: ["$x$를 5로 나눈 나머지 $y$", "$x$보다 작은 자연수 $y$", "$x$의 약수의 개수 $y$", "한 변의 길이가 $x$ cm인 정사각형의 둘레의 길이 $y$ cm"],
             answer: 1,
             hints: ["$x = 4$를 넣었을 때 $y$가 몇 개인지 하나씩 따져 봐요."],
             explain: "4보다 작은 자연수는 1, 2, 3으로 3개예요. $y$가 하나로 정해지지 않으니 함수가 아니에요. 나머지 셋은 $x$를 정하면 $y$가 하나씩 정해져요.",

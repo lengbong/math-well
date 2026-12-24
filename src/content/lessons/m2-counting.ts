@@ -180,7 +180,7 @@ const lesson: Lesson = {
             prompt: "상의 4벌, 하의 3벌이 있어요. 상의와 하의를 하나씩 골라 입는 경우의 수를 구해 보세요.",
             answer: 12,
             unit: "가지",
-            hints: ["상의 한 벌마다 하의를 몇 가지로 고를 수 있나요?", "위 수형도에서 상의 4가지, 하의 3가지, 펼친 단계 2로 맞춰 확인해 보세요."],
+            hints: ["상의 한 벌마다 하의를 몇 가지로 고를 수 있나요?", "그림 위쪽의 수형도에서 상의 4가지, 하의 3가지, 펼친 단계 2로 맞춰 확인해 보세요."],
             explain: "상의 4벌 **각각에 대해** 하의를 3가지로 고를 수 있어요. 3개짜리 가지 묶음이 4개이니 $4 \\times 3 = 12$가지예요.",
           },
         },
@@ -512,7 +512,7 @@ const lesson: Lesson = {
       scene: "home",
       actors: [{ who: "junho", mood: "surprised", pose: "cheer" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "junho", text: "상의 3벌마다 하의를 2가지씩 바꾸니까 6가지나 돼!" },
+        { who: "junho", text: "상의 한 벌마다 하의를 2가지씩 바꾸니까 6가지나 돼!" },
         { who: "minseo", text: "식으로는 $3 \\times 2 = 6$이야." },
       ],
     },

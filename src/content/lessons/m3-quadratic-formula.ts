@@ -29,7 +29,7 @@ const lesson: Lesson = {
         scene: "classroom",
         actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "doyun", text: "$x^2 + 10x = 39$지? 3 넣으니 딱 맞아! 골 들어갔으니 끝." },
+          { who: "doyun", text: "$x^2 + 10x = 39$지? 3 넣으니 딱 맞아! 답 찾았으니 끝." },
           { who: "minseo", text: "하나 맞았다고 다른 수가 안 되는 건 아니잖아." },
         ],
       },

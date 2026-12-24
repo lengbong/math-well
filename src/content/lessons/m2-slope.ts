@@ -29,7 +29,7 @@ const lesson: Lesson = {
         actors: [{ who: "harin", mood: "neutral", pose: "point" }, { who: "doyun", mood: "neutral" }],
         lines: [
           { who: "harin", text: "큰 게 더 가파르지. 1 m나 더 높이 올라가잖아." },
-          { who: "doyun", text: "난 작은 것 같아. 타 보면 그쪽이 더 아찔하던데?" },
+          { who: "doyun", text: "난 작은 쪽 같아. 타 보면 그게 더 아찔하던데?" },
         ],
       },
       {

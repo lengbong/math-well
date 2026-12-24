@@ -47,7 +47,7 @@ const lesson: Lesson = {
           { who: "doyun", mood: "thinking" },
         ],
         lines: [
-          { who: "minseo", text: "적어 보니 12 cm 탔어. 22에 도로 더하면 처음은 34 cm야." },
+          { who: "minseo", text: "22에서 10을 빼니 12 cm 탔네. 22에 도로 더하면 처음은 34 cm야." },
           { who: "doyun", text: "22 cm를 잰 건 불 붙이고 4분밖에 안 됐을 때잖아?" },
         ],
         prop: { item: "paper", label: "$22 + 12 = 34$" },

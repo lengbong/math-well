@@ -497,7 +497,7 @@ const lesson: Lesson = {
       scene: "park",
       actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
       lines: [
-        { who: "doyun", text: "오른쪽 띠 $2x$, 아래 띠 $3x$, 모서리 6까지 네 조각이야." },
+        { who: "doyun", text: "처음 $x^2$에 오른쪽 띠 $2x$, 아래 띠 $3x$, 모서리 6까지 네\u00a0조각이야." },
         { who: "junho", text: "난 모서리만 세고 띠 두 개를 빼먹었네!" },
       ],
     },

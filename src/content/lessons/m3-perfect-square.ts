@@ -22,7 +22,7 @@ const lesson: Lesson = {
         narration: "주말 농장",
         actors: [{ who: "grandparent", name: "할머니", mood: "happy" }, { who: "doyun", mood: "thinking" }],
         lines: [
-          { who: "grandparent", text: "한 변이 $x$ m인 정사각형 텃밭 옆에 긴 밭 6개를 붙이려고 해." },
+          { who: "grandparent", text: "한 변이 $x$ m인 텃밭에 긴 밭 6개를 붙여 큰\u00a0정사각형으로 만들려고 해." },
           { who: "doyun", text: "긴 밭은 폭 1 m, 길이 $x$ m니까 넓이를 다 더하면 $x^2 + 6x$예요." },
         ],
       },
@@ -31,7 +31,7 @@ const lesson: Lesson = {
         actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking" }],
         prop: { item: "paper", label: "$x^2 + 6x + 36$" },
         lines: [
-          { who: "minseo", text: "긴 밭이 6개니까 $(x + 6)^2$이지. 작은\u00a0밭은 $6 \\times 6 = 36$개야." },
+          { who: "minseo", text: "긴 밭이 6개니까 $(x + 6)^2$이지. 한\u00a0변\u00a01\u00a0m인 작은\u00a0밭 36개로 채우면 돼." },
           { who: "harin", text: "그럼 아래쪽에 붙일 긴 밭은 어디서 나와?" },
         ],
       },

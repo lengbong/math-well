@@ -17,7 +17,7 @@ const lesson: Lesson = {
         scene: "classroom",
         narration: "종이 띠를 삼등분하려고 해요",
         actors: [{ who: "harin", mood: "happy" }, { who: "doyun", mood: "neutral", pose: "point" }],
-        prop: { item: "paper", label: "종이 띠" },
+        prop: { item: "paper", label: "줄 공책" },
         lines: [
           { who: "harin", text: "줄 공책에 띠를 비스듬히 올려서 양\u00a0끝을 줄에 맞추면 똑같이 나뉜대!" },
           { who: "doyun", text: "비스듬히 놓으면 도막이 줄 간격보다 길어지잖아. 똑같이는 안 나뉠걸." },

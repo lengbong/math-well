@@ -31,6 +31,7 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
+        narration: "교실로 돌아와서",
         actors: [{ who: "minseo", mood: "thinking", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "$y = -x^2 + 4x + 1$" },
         lines: [
@@ -435,6 +436,7 @@ const lesson: Lesson = {
     },
     {
       scene: "classroom",
+      narration: "교실로 돌아와서",
       actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
       prop: { item: "paper", label: "$y = -(x - 2)^2 + 5$" },
       lines: [
