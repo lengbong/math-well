@@ -24,22 +24,22 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "축제 준비 회의",
-        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "junho", mood: "happy" }],
         prop: { item: "paper", label: "후보 4명 · 대표 2명" },
-        lines: [{ who: "harin", text: "축제에 나갈 대표 2명을 뽑자. 지민, 서준, 하윤, 도윤 중에서!" }],
+        lines: [{ who: "minseo", text: "지민, 서준, 하윤, 도윤 중에서 축제 대표 2명을 뽑아야 해." }],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "proud", pose: "point" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "worried", pose: "think" }],
         lines: [
-          { who: "minseo", text: "회장·부회장을 뽑을 때는 $4 \\times 3 = 12$가지였지?" },
-          { who: "junho", text: "대표 2명도 똑같이 12가지야!" },
+          { who: "harin", text: "회장·부회장이 $4 \\times 3 = 12$가지였으니\n이것도 12가지네!" },
+          { who: "junho", text: "적어 보는데, 아까\n그 두 명이 또 나오는 것 같아." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "'지민과 서준'과 '서준과 지민'은 서로 다른 대표일까요?" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "minseo", text: "회장·부회장 뽑기와 대표 뽑기는 무엇이 다를까?" }],
       },
     ],
     md: "두 사람을 바구니에 담아 보세요. 아래 줄 목록에서 **같은 두 사람의 줄이 몇 개씩** 빛나는지 보세요.",
@@ -96,8 +96,20 @@ const lesson: Lesson = {
           caption: "순서 있게 세운 24줄이 같은 세 사람끼리 모이는 것을 지켜보세요.",
         },
         {
+          type: "check",
+          key: "erase-order.see",
+          question: {
+            kind: "numeric",
+            prompt: "6명 중 3명을 순서 있게 세운 줄은 120줄이에요. 그림처럼 같은 세 사람끼리 모으면 묶음은 몇 개일까요?",
+            answer: 20,
+            unit: "묶음",
+            hints: ["한 묶음에 든 세 사람을 늘어놓는 줄은 몇 가지일까요?", "모든 묶음의 줄 수가 같으니 전체 줄 수를 그 수로 나눠요."],
+            explain: "세 사람 한 묶음에는 순서만 다른 줄이 $3! = 6$줄씩 있어요. 그래서 묶음은 $120 \\div 6 = 20$개예요.",
+          },
+        },
+        {
           type: "text",
-          md: `순서 있게 늘어놓은 줄은 \${}_{4}\\mathrm{P}_{3} = 24$줄(파랑 수)이에요. 한 묶음, 예를 들어 {지민, 서준, 하윤} 안에는 세 사람을 늘어놓는 $3! = 6$줄(분홍 수)이 들어 있어요.
+          md: `그림의 네 사람으로 돌아가면, 순서 있게 늘어놓은 줄은 \${}_{4}\\mathrm{P}_{3} = 24$줄(파랑 수)이에요. 한 묶음, 예를 들어 {지민, 서준, 하윤} 안에는 세 사람을 늘어놓는 $3! = 6$줄(분홍 수)이 들어 있어요.
 
 어느 묶음이든 똑같이 6줄씩이니, 묶음의 수는 $24 \\div 6 = 4$예요.
 
@@ -447,16 +459,16 @@ $n$개에서 $r$개를 택하는 조합의 수, 곧 묶음의 수를 기호 \${}
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "junho", text: "대표는 순서가 없으니까 두 줄이 한 묶음이었어!" },
-        { who: "minseo", text: "그래서 $12 \\div 2 = 6$가지야." },
+        { who: "harin", text: "대표는 순서가 없으니까 두 줄이 한 묶음이었어!" },
+        { who: "junho", text: "그럼 $12 \\div 2 = 6$가지!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "순서 있게 센 다음, 한 묶음 안의 순서의 수로 나눠요." }],
+      actors: [{ who: "minseo", mood: "proud" }, { who: "harin", mood: "happy" }],
+      lines: [{ who: "minseo", text: "순서 있게 센 다음, 한 묶음 안의 순서의 수로 나누면 돼." }],
     },
   ],
   summary: {

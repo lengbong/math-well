@@ -25,20 +25,20 @@ const lesson: Lesson = {
         narration: "분식집에서",
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
         prop: { item: "paper", label: "김밥 4가지 · 라면 3가지" },
-        lines: [{ who: "doyun", text: "김밥 4가지, 라면 3가지! 하나만 시키면 7가지 중에 고르는 거네." }],
+        lines: [{ who: "doyun", text: "김밥 4가지, 라면 3가지! 하나만 시키면 7가지 중 하나야." }],
       },
       {
         scene: "shop",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "junho", mood: "proud", pose: "point" }],
+        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "minseo", text: "김밥 하나랑 라면\u00a0하나를 같이 시키면?" },
-          { who: "junho", text: "그것도 4랑 3이니까 $4 + 3 = 7$가지지!" },
+          { who: "junho", text: "하나씩 같이 시켜도\n4랑 3이니까 $4 + 3 = 7$가지!" },
+          { who: "harin", text: "참치김밥을 골라도 라면은 또 골라야 하잖아?" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "김밥마다 라면을 짝지어 보면, 정말 7가지일까요?" }],
+        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", mood: "neutral", pose: "peek" }],
+        lines: [{ who: "pago", text: "'하나만'일 때와 '하나씩'일 때, 정말 똑같이 7가지일까요?" }],
       },
     ],
     md: "아래 판에서 '고르는 방식'을 바꿔 가며 칸이 어떻게 늘어서는지 보세요. 분홍은 김밥, 파랑은 라면이에요.",
@@ -105,12 +105,6 @@ const lesson: Lesson = {
           caption: "하나만 고를 때와 하나씩 짝지을 때, 칸이 어떻게 늘어서는지 지켜보세요.",
         },
         {
-          type: "text",
-          md: `김밥 하나 **그리고** 라면 하나를 고르면 '김밥과 라면의 짝'이 생겨요. 짝을 빠짐없이 늘어놓으면 **표**가 돼요. 분홍 줄이 4줄, 줄마다 파랑 칸이 3칸씩이에요.
-
-그래서 칸의 수는 $4 \\times 3 = 12$예요. 초등학교에서 배운 것처럼, 직사각형으로 늘어선 칸의 수는 (줄 수) × (한 줄의 칸 수)예요.`,
-        },
-        {
           type: "check",
           key: "and-table.2",
           question: {
@@ -121,6 +115,12 @@ const lesson: Lesson = {
             hints: ["필통 3줄, 줄마다 연필 6칸인 표를 떠올려 보세요."],
             explain: "필통 하나를 고를 때마다 연필을 6가지로 고를 수 있어요. 표의 칸은 $3 \\times 6 = 18$개예요.",
           },
+        },
+        {
+          type: "text",
+          md: `분식집 표로 돌아가 볼게요. 김밥 하나 **그리고** 라면 하나를 고르면 '김밥과 라면의 짝'이 생겨요. 짝을 빠짐없이 늘어놓으면 **표**가 돼요. 분홍 줄이 4줄, 줄마다 파랑 칸이 3칸씩이에요.
+
+그래서 칸의 수는 $4 \\times 3 = 12$예요. 초등학교에서 배운 것처럼, 직사각형으로 늘어선 칸의 수는 (줄 수) × (한 줄의 칸 수)예요.`,
         },
         {
           type: "callout",
@@ -521,16 +521,16 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "junho", text: "김밥마다 라면이 3가지씩 짝지어지니까 $4 \\times 3 = 12$가지였어!" },
-        { who: "doyun", text: "하나만 시킬 때는 그대로 7가지고." },
+        { who: "junho", text: "김밥마다 라면이 3가지씩이네. 그러면 $4 \\times 3$가지야!" },
+        { who: "harin", text: "하나만 시킬 때는 그대로 7가지고." },
       ],
     },
     {
       scene: "shop",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "'또는'은 한 줄로 이어 더하고, '그리고'는 표로 펼쳐 곱해요." }],
+      actors: [{ who: "harin", mood: "proud", pose: "point" }, { who: "pago", mood: "happy" }],
+      lines: [{ who: "harin", text: "'또는'은 이어서 더하고, '그리고'는 표로 펼쳐 곱하는구나." }],
     },
   ],
   summary: {

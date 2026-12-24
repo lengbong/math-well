@@ -23,22 +23,22 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "반장 선거 날",
-        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "junho", mood: "happy" }],
         prop: { item: "paper", label: "후보 5명 · 회장 · 부회장 · 서기" },
         lines: [{ who: "minseo", text: "후보가 다섯 명이야. 1등은 회장, 2등은 부회장, 3등은 서기래." }],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "proud", pose: "point" }],
+        actors: [{ who: "doyun", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "harin", text: "결과는 모두 몇 가지나 나올까?" },
-          { who: "junho", text: "5명에 자리가 3개니까 $5 \\times 3 = 15$가지지!" },
+          { who: "doyun", text: "자리가 3개고 후보가 5명이니까 $5 \\times 3 = 15$가지네!" },
+          { who: "minseo", text: "회장 한 명을 정해 놓고 적어 봐도 꽤 많던데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "회장이 정해지면, 부회장 후보는 몇 명 남을까요?" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "doyun", mood: "thinking" }],
+        lines: [{ who: "junho", text: "잠깐, 회장을 뽑고 나면 부회장은 몇 명 중에서 뽑는 거야?" }],
       },
     ],
     md: "아래 칸에 사람을 차례로 앉혀 보세요. **칸 아래의 수**가 칸마다 어떻게 달라지는지 눈여겨보세요.",
@@ -74,8 +74,20 @@ const lesson: Lesson = {
           caption: "첫째 칸부터 차례로 채우며 갈래가 몇 개씩 뻗는지 지켜보세요.",
         },
         {
+          type: "check",
+          key: "all-lines.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 **네 사람**이 한 줄로 서요. 그림처럼 갈래를 뻗으면, 첫째 칸부터 넷째 칸까지 갈래는 몇 개씩일까요?",
+            choices: ["4, 4, 4, 4", "4, 3, 2, 1", "4, 2, 1, 1", "3, 2, 1, 0"],
+            answer: 1,
+            hints: ["이미 줄에 선 사람은 다음 칸에 다시 설 수 없어요.", "한 칸을 채울 때마다 남은 사람이 몇 명인지 세어 보세요."],
+            explain: "첫째 칸은 4명 누구나, 둘째 칸은 남은 3명, 셋째 칸은 남은 2명, 넷째 칸은 남은 1명이에요. 그래서 4, 3, 2, 1갈래예요.",
+          },
+        },
+        {
           type: "text",
-          md: "칸 아래의 수를 보세요. 첫째 칸(분홍)은 **3가지**, 둘째 칸(파랑)은 한 명이 이미 앉았으니 **2가지**, 셋째 칸(초록)은 **1가지**예요. 앞 칸에서 누구를 골랐든 다음 칸의 가짓수는 똑같아요. 그래서 곱의 법칙을 쓸 수 있어요.",
+          md: "세 사람의 줄로 돌아가 칸 아래의 수를 보세요. 첫째 칸(분홍)은 **3가지**, 둘째 칸(파랑)은 한 명이 이미 앉았으니 **2가지**, 셋째 칸(초록)은 **1가지**예요. 앞 칸에서 누구를 골랐든 다음 칸의 가짓수는 똑같아요. 그래서 곱의 법칙을 쓸 수 있어요.",
         },
         {
           type: "callout",
@@ -438,16 +450,16 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "surprised", pose: "think" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "junho", text: "회장이 정해지면 부회장은 남은 4명, 서기는 3명 중에서였어!" },
-        { who: "minseo", text: "모두 $5 \\times 4 \\times 3 = 60$가지야." },
+        { who: "doyun", text: "부회장은 남은 4명, 서기는 남은 3명 중에서였구나." },
+        { who: "minseo", text: "그래서\n$5 \\times 4 \\times 3 = 60$가지야." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "칸을 하나 채울 때마다 고를 사람이 하나씩 줄어요." }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }],
+      lines: [{ who: "junho", text: "칸 하나 채울 때마다 고를 사람이 하나씩 줄어드네!" }],
     },
   ],
   summary: {

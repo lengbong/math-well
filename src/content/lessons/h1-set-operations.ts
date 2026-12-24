@@ -21,28 +21,22 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "proud", pose: "cheer" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }],
         prop: { anim: "H1SetMarbles" },
+        lines: [{ who: "doyun", text: "1부터 10까지 구슬에서 2의 배수나 3의 배수를 다 모으면 몇 개?" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "neutral", pose: "point" }],
         lines: [
-          { who: "doyun", text: "1부터 10까지 번호 구슬 중에 2의 배수나 3의 배수를 모두 골라 봐." },
-          { who: "junho", text: "2의 배수 5개, 3의 배수 3개. $5 + 3 = 8$개지!" },
+          { who: "minseo", text: "2의 배수 5개, 3의 배수 3개야.\n$5 + 3 = 8$개." },
+          { who: "harin", text: "나는 하나씩 짚어 봤는데 7개던데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "junho", mood: "surprised" }],
-        lines: [
-          { who: "minseo", text: "직접 골라 보니 7개밖에 없는데?" },
-          { who: "junho", text: "어? 분명히 8개였는데!" },
-        ],
-      },
-      {
-        scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "5개도 3개도 맞게 셌는데…" },
-          { who: "pago", text: "더하면 8개인데, 왜 구슬은 7개뿐일까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "minseo", mood: "thinking" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "doyun", text: "둘 다 꼼꼼히 셌잖아. 1개 차이는\n어디서 생겼지?" }],
       },
     ],
     md: "아래 그림에서 보라 원은 2의 배수, 파란 원은 3의 배수예요. 칸을 눌러 칠하며 **2의 배수 또는 3의 배수**인 구슬을 세어 보세요.",
@@ -257,13 +251,6 @@ $U$의 원소 가운데 A에 속하지 않는 것의 집합을 A의 **여집합*
           caption: "두 원의 구슬을 따로 세어 칩을 놓아 봐요. 칩 수와 구슬 수는 같나요?",
         },
         {
-          type: "text",
-          md: `$n(A) + n(B) = 5 + 3 = 8$인데, 칠한 $A \\cup B$에는 구슬이 7개예요. 겹친 칸의 6에는 **보라 테두리와 파란 테두리가 두 겹**으로 둘러져 있어요. 따로 세면 6을 두 번 세게 돼요.
-
-그래서 두 번 센 겹친 칸을 한 번 빼 줘요.`,
-        },
-        { type: "math", tex: "n(A \\cup B) = n(A) + n(B) - n(A \\cap B)" },
-        {
           type: "check",
           key: "count.3",
           question: {
@@ -275,6 +262,13 @@ $U$의 원소 가운데 A에 속하지 않는 것의 집합을 A의 **여집합*
             explain: "$n(A \\cup B) = 18 + 15 - 7 = 26$명이에요. 둘 다 좋아하는 7명을 두 번 세지 않도록 한 번 뺐어요.",
           },
         },
+        {
+          type: "text",
+          md: `다시 구슬 1~10의 그림을 보면, $n(A) + n(B) = 5 + 3 = 8$인데, 칠한 $A \\cup B$에는 구슬이 7개예요. 겹친 칸의 6에는 **보라 테두리와 파란 테두리가 두 겹**으로 둘러져 있어요. 따로 세면 6을 두 번 세게 돼요.
+
+그래서 두 번 센 겹친 칸을 한 번 빼 줘요.`,
+        },
+        { type: "math", tex: "n(A \\cup B) = n(A) + n(B) - n(A \\cap B)" },
         {
           type: "callout",
           tone: "idea",
@@ -481,18 +475,18 @@ $U$의 원소 가운데 A에 속하지 않는 것의 집합을 A의 **여집합*
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "minseo", mood: "surprised", pose: "think" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "6은 2의 배수이면서 3의 배수라서 두 번 셌어." },
-        { who: "junho", text: "그래서\n$5 + 3 - 1 = 7$개구나!" },
+        { who: "minseo", text: "6을 2의 배수에서도,\n3의 배수에서도 셌네. 두 번이야!" },
+        { who: "harin", text: "그래서\n$5 + 3 - 1 = 7$개구나." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "doyun", text: "축구랑 농구를 둘 다 좋아하는 친구도 한 번만 세야겠네." },
-        { who: "pago", text: "맞아요. 두 번 센 겹친 칸을 한 번 빼면 돼요." },
+        { who: "doyun", text: "축구랑 농구를 둘 다 좋아하는 친구도 한 번만 세야겠다." },
+        { who: "minseo", text: "응, 겹친 칸은\n한 번 빼 주면 돼." },
       ],
     },
   ],
