@@ -29,10 +29,11 @@ const lesson: Lesson = {
       },
       {
         scene: "shop",
+        narration: "타일 가게에서",
         actors: [{ who: "doyun", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "$x^2 + 6$" },
         lines: [
-          { who: "doyun", text: "큰 건 $x$끼리, 작은 건 $3 \\times 2 = 6$장. 이러면 끝이지!" },
+          { who: "doyun", text: "큰 건 $x \\times x$ 한\u00a0장, 작은 건 $3 \\times 2 = 6$장. 끝!" },
           { who: "harin", text: "그 두 가지만으로 네모 바닥이 꽉 차?" },
         ],
       },
@@ -273,10 +274,10 @@ const lesson: Lesson = {
           key: "long-division.see",
           question: {
             kind: "numeric",
-            prompt: "$x^2 + 7x + 14$를 $x + 3$으로 나눠요. 그림처럼 세로셈을 더 못 뺄 때까지 하면 나머지는 얼마일까요?",
-            answer: 2,
-            hints: ["몫의 첫 항은 $x$예요. $x(x + 3)$을 빼면 무엇이 남나요?", "남은 $4x + 14$에서 $x + 3$을 몇 번 뺄 수 있는지 봐요."],
-            explain: "$x(x + 3) = x^2 + 3x$를 빼면 $4x + 14$, $4(x + 3) = 4x + 12$를 빼면 2가 남아요. 몫은 $x + 4$, 나머지는 2예요.",
+            prompt: "$x^2 + 8x + 19$를 $x + 3$으로 나눠요. 그림처럼 세로셈을 더 못 뺄 때까지 하면 나머지는 얼마일까요?",
+            answer: 4,
+            hints: ["몫의 첫 항은 $x$예요. $x(x + 3)$을 빼면 무엇이 남나요?", "남은 $5x + 19$에서 $x + 3$을 몇 번 뺄 수 있는지 봐요."],
+            explain: "$x(x + 3) = x^2 + 3x$를 빼면 $5x + 19$, $5(x + 3) = 5x + 15$를 빼면 4가 남아요. 몫은 $x + 5$, 나머지는 4예요.",
           },
         },
         {
