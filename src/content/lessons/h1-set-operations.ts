@@ -27,7 +27,7 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "neutral", pose: "point" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "neutral" }],
         lines: [
           { who: "minseo", text: "2의 배수 5개, 3의 배수 3개야.\n$5 + 3 = 8$개." },
           { who: "harin", text: "나는 하나씩 짚어 봤는데 7개던데?" },
