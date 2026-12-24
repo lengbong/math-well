@@ -20,27 +20,27 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        narration: "수학 시간",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        narration: "72를 쪼개는 시간",
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "junho", mood: "happy", pose: "cheer" }],
+        prop: { item: "paper", label: "$72$" },
+        lines: [
+          { who: "minseo", text: "난 $8 \\times 9$부터 차근차근 쪼갤게." },
+          { who: "junho", text: "난 $2 \\times 36$! 누가 먼저 끝내나 보자." },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "thinking" }, { who: "doyun", mood: "thinking", pose: "think" }],
         prop: { item: "box", label: "레고 블록" },
         lines: [
-          { who: "doyun", text: "레고 성도 다 뜯으면 작은 블록만 남잖아." },
-          { who: "minseo", text: "72도 쪼개 볼게. $8 \\times 9$, 8은 $2 \\times 4$, 9는 $3 \\times 3$." },
+          { who: "harin", text: "시작이 이렇게 다르니까 끝에 남는 수도 다르겠지?" },
+          { who: "doyun", text: "음… 레고 성은 어디부터 뜯어도…?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
-        prop: { item: "paper", label: "$72 = 2 \\times 36$" },
-        lines: [
-          { who: "junho", text: "난 $2 \\times 36$으로 시작할래. 그럼 남는 수도 다르겠지!" },
-          { who: "harin", text: "왜? 쪼개는 수는 똑같이 72잖아." },
-        ],
-      },
-      {
-        scene: "classroom",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "끝까지 쪼개면 민서와 준호에게 남는 수는 서로 다를까요?" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "neutral" }],
+        lines: [{ who: "minseo", text: "끝까지 쪼개면 나랑 준호한테 남는 수가 정말 다를까?" }],
       },
     ],
     md: "아래 나무에서 72를 끝까지 쪼갠 뒤, 첫 갈래를 바꿔 한 번 더 쪼개 보세요.",
@@ -148,10 +148,6 @@ $2^{3}$에서 곱한 잎 2를 **밑**, 곱한 횟수 3을 **지수**라고 해�
           caption: "두 나무의 모양과 바구니에 모인 잎을 견주어 보세요.",
         },
         {
-          type: "text",
-          md: "다 끝낸 나무마다 주황 잎을 작은 수부터 늘어놓아 보세요. $8 \\times 9$로 시작해도, $2 \\times 36$으로 시작해도 잎은 늘 **2, 2, 2, 3, 3**이에요. 나무 모양은 달라도 바구니에 담기는 벽돌은 똑같아요.",
-        },
-        {
           type: "check",
           key: "unique.3",
           question: {
@@ -162,6 +158,10 @@ $2^{3}$에서 곱한 잎 2를 **밑**, 곱한 횟수 3을 **지수**라고 해�
             hints: ["두 사람의 나무를 끝까지 그려 보세요.", "$4 \\times 21 = 2 \\times 2 \\times 3 \\times 7$, $2 \\times 42 = 2 \\times 2 \\times 21 = \\cdots$"],
             explain: "두 사람 모두 $84 = 2^{2} \\times 3 \\times 7$에 닿아요. 소인수분해한 결과는 곱하는 순서를 생각하지 않으면 **오직 한 가지**예요.",
           },
+        },
+        {
+          type: "text",
+          md: "다 끝낸 나무마다 주황 잎을 작은 수부터 늘어놓아 보세요. $8 \\times 9$로 시작해도, $2 \\times 36$으로 시작해도 잎은 늘 **2, 2, 2, 3, 3**이에요. 나무 모양은 달라도 바구니에 담기는 벽돌은 똑같아요.",
         },
         {
           type: "callout",
@@ -487,17 +487,20 @@ $2^{3}$에서 곱한 잎 2를 **밑**, 곱한 횟수 3을 **지수**라고 해�
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "2, 2, 2, 3, 3" },
       lines: [
-        { who: "junho", text: "$2 \\times 36$으로 시작해도 2, 2, 2, 3, 3만 남았어!" },
-        { who: "minseo", text: "내 잎이랑 똑같아. 나무\u00a0모양만 다를 뿐이야." },
+        { who: "harin", text: "시작이 달라도 남는 수는 똑같네! 다를 줄 알았어." },
+        { who: "doyun", text: "레고처럼 뜯는 순서만 달랐던 거야." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "어떻게 쪼개도 $72 = 2^{3} \\times 3^{2}$, 소인수분해는 하나뿐이에요." }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "junho", mood: "proud", pose: "point" }],
+      lines: [
+        { who: "minseo", text: "$72 = 2^{3} \\times 3^{2}$, 소인수분해는 하나뿐이야." },
+        { who: "junho", text: "그럼 남은 승부는 누가 빨리 쪼갰나네!" },
+      ],
     },
   ],
   summary: {

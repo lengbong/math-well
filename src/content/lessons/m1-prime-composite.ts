@@ -30,17 +30,23 @@ const lesson: Lesson = {
       },
       {
         scene: "workshop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        narration: "타일이 한 장 더 생겼어요",
+        actors: [{ who: "doyun", mood: "happy", pose: "cheer" }],
         prop: { item: "box", label: "타일 13장" },
+        lines: [{ who: "doyun", text: "13장이면 한 장 늘었으니까 받침 모양도 늘겠지!" }],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "minseo", mood: "thinking", pose: "point" }, { who: "doyun", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "13장이면 하나 더 많으니까 모양도 더 많겠지!" },
-          { who: "harin", text: "하나 늘면 모양도 꼭 늘어나?" },
+          { who: "minseo", text: "2줄로 놓으니 한 장이 남아. 3줄로 놓아도 그래." },
+          { who: "doyun", text: "어? 왜 자꾸 남지?" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "13장으로는 직사각형을 몇 가지 만들 수 있을까요?" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "minseo", mood: "neutral" }],
+        lines: [{ who: "junho", text: "그럼 13장으로는 직사각형을 몇\u00a0가지나 만들 수 있는 거야?" }],
       },
     ],
     md: "아래에서 타일 개수를 12에서 13으로 바꿔 보며 직사각형이 몇 가지인지 견주어 보세요.",
@@ -68,10 +74,6 @@ const lesson: Lesson = {
           caption: "같은 줄 수로 놓을 때 12장과 13장이 어떻게 다른지, 남는 타일을 보세요.",
         },
         {
-          type: "text",
-          md: "12장을 3줄로 놓으면 한 줄에 4칸이에요. 3과 4는 모두 12를 나누어떨어지게 하는 수, 곧 12의 **약수**예요. 이렇게 직사각형의 줄 수와 칸 수는 언제나 타일 개수의 약수예요.\n\n그래서 13장처럼 한 줄(1 × 13)밖에 안 되는 수는 약수가 **1과 자기 자신, 두 개뿐**이에요.",
-        },
-        {
           type: "check",
           key: "one-rectangle.3",
           question: {
@@ -82,6 +84,10 @@ const lesson: Lesson = {
             hints: ["한 줄이 아닌 다른 모양이 되려면, 1과 자기 자신이 아닌 약수가 있어야 해요.", "21, 25, 27을 3이나 5로 나누어 보세요."],
             explain: "$21 = 3 \\times 7$, $25 = 5 \\times 5$, $27 = 3 \\times 9$라서 다른 모양도 만들 수 있어요. 23은 1과 23 말고는 약수가 없어서 1 × 23 한 가지뿐이에요.",
           },
+        },
+        {
+          type: "text",
+          md: "12장을 3줄로 놓으면 한 줄에 4칸이에요. 3과 4는 모두 12를 나누어떨어지게 하는 수, 곧 12의 **약수**예요. 이렇게 직사각형의 줄 수와 칸 수는 언제나 타일 개수의 약수예요.\n\n그래서 13장처럼 한 줄(1 × 13)밖에 안 되는 수는 약수가 **1과 자기 자신, 두 개뿐**이에요.",
         },
         {
           type: "callout",
@@ -461,17 +467,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "workshop",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       prop: { item: "box", label: "타일 13장" },
       lines: [
-        { who: "minseo", text: "13장은 2줄부터 12줄까지 다\u00a0남아. $1 \\times 13$ 한 가지뿐이야." },
-        { who: "junho", text: "많다고 모양이 많은 게 아니었네!" },
+        { who: "doyun", text: "한 장 늘었다고 모양이 느는 게 아니었네. $1 \\times 13$뿐이야." },
+        { who: "minseo", text: "2줄부터 12줄까지는 꼭\u00a0맞는 게 없었어." },
       ],
     },
     {
       scene: "workshop",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "약수가 1과 자기\u00a0자신뿐인\u00a0수를 **소수**라고 해요." }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "약수가 1과 자기\u00a0자신뿐이면 한 줄밖에 안 되는구나!" },
+        { who: "pago", text: "그런 수를 **소수**라고 해요." },
+      ],
     },
   ],
   summary: {

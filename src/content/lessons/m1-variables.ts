@@ -23,19 +23,16 @@ const lesson: Lesson = {
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "상자 3개에 낱개 2개, 합쳐서 과자 5개!", kind: "shout" },
-          { who: "minseo", text: "그건 상자랑 낱개를 센 거잖아. 상자 안에는 몇 개야?" },
+          { who: "harin", text: "상자 3개에 낱개 2개니까 과자는 5개네?" },
+          { who: "junho", text: "상자 안은 안 셌잖아! 얼른 열어 보자!", kind: "shout" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "junho", text: "열어 보기 전엔 모르지…", kind: "think" },
-          { who: "pago", text: "상자를 열지 않고도 과자 수를 말할 수 있을까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "doyun", text: "잠깐! 열지 않고도 과자가 몇\u00a0개인지 말할 수는 없을까?" }],
       },
     ],
     md: "아래 상자에 과자를 넣고 뚜껑을 닫으면 **x**라는 이름표만 보여요. 상자 속 수를 바꿔도 변하지 않는 것은 무엇일까요?",
@@ -62,12 +59,6 @@ const lesson: Lesson = {
           caption: "상자를 열 때마다 바뀌는 것과 그대로인 것을 찾아보세요.",
         },
         {
-          type: "text",
-          md: `보라 상자 3개와 주황 낱개 2개를 그대로 식으로 옮기면 "(상자 하나에 든 수) × 3 + 2"예요. 상자 하나에 든 수를 아직 모르니, 그 자리에 상자에 붙은 이름표 $x$를 써요. 이 이름표를 **문자**라고 해요.
-
-그러면 과자는 모두 $3 \\times x + 2$개예요. 상자에 4개가 들었든 7개가 들었든 이 식은 늘 맞아요. 뚜껑을 열면 그때 $x$ 자리에 수가 들어가요.`,
-        },
-        {
           type: "check",
           key: "letter-as-box.2",
           question: {
@@ -78,6 +69,12 @@ const lesson: Lesson = {
             hints: ["식 $3 \\times x + 2$의 $x$ 자리에 6을 넣어요.", "$3 \\times 6$을 먼저 계산하고 2를 더해요."],
             explain: "$x$에 6을 넣으면 $3 \\times 6 + 2 = 18 + 2 = 20$이에요. 상자 3개에 18개, 낱개 2개를 더해 20개예요.",
           },
+        },
+        {
+          type: "text",
+          md: `보라 상자 3개와 주황 낱개 2개를 그대로 식으로 옮기면 "(상자 하나에 든 수) × 3 + 2"예요. 상자 하나에 든 수를 아직 모르니, 그 자리에 상자에 붙은 이름표 $x$를 써요. 이 이름표를 **문자**라고 해요.
+
+그러면 과자는 모두 $3 \\times x + 2$개예요. 상자에 4개가 들었든 7개가 들었든 이 식은 늘 맞아요. 뚜껑을 열면 그때 $x$ 자리에 수가 들어가요.`,
         },
         {
           type: "callout",
@@ -446,17 +443,20 @@ $x^2$에 $x = -2$를 넣을 때도 $(-2)^2 = 4$예요. $-2^2$은 $-(2 \\times 2)
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "junho", mood: "happy" }],
       prop: { item: "paper", label: "$3 \\times x + 2$" },
       lines: [
-        { who: "junho", text: "상자 하나에 $x$개면 과자는 $3 \\times x + 2$개구나!" },
-        { who: "minseo", text: "4개씩이면 14개, 7개씩이면 23개야." },
+        { who: "harin", text: "상자 안을 빼먹었어. 하나에 $x$개면 $3 \\times x + 2$개야." },
+        { who: "junho", text: "4개씩이면 14개, 7개씩이면 23개!" },
       ],
     },
     {
       scene: "shop",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "모르는 수는 문자로 두고, 알게 되면 그 자리에 넣으면 돼요." }],
+      actors: [{ who: "doyun", mood: "proud" }, { who: "pago", mood: "happy" }],
+      lines: [
+        { who: "doyun", text: "모르는 수는 문자로 두면 안 열고도 말할 수 있네." },
+        { who: "pago", text: "수를 알게 되면 그 자리에 넣으면 돼요." },
+      ],
     },
   ],
   summary: {
