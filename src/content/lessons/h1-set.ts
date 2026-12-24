@@ -20,27 +20,21 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "teacher", mood: "neutral", pose: "point" }, { who: "junho", mood: "proud", pose: "cheer" }],
+        actors: [{ who: "teacher", mood: "neutral", pose: "point" }, { who: "doyun", mood: "neutral" }],
+        lines: [{ who: "teacher", text: "키가 큰 학생은 앞으로 나오세요." }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "teacher", text: "키가 큰 학생은 앞으로 나오세요." },
-          { who: "junho", text: "170 cm인 저는 당연히 나가야죠!" },
+          { who: "harin", text: "키 큰 애들은 분명히 있잖아. 그럼 나갈 사람도 정해진 거네!" },
+          { who: "doyun", text: "그럼 170 cm인 나는 나가, 말아?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "minseo", mood: "worried" }],
-        lines: [
-          { who: "doyun", text: "180 cm는 넘어야 큰 거 아냐?" },
-          { who: "minseo", text: "누가 나갈지 사람마다 다르네." },
-        ],
-      },
-      {
-        scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "왜 다들 고르는 사람이 다르지?" },
-          { who: "pago", text: "누가 골라도 똑같은 모임이 되려면 무엇이 필요할까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [{ who: "pago", text: "누가 골라도 똑같은 모임이 되려면 무엇이 필요할까요?" }],
       },
     ],
     md: "아래 구슬 가운데 **12의 약수**를 골라 주머니에 넣어 보세요. 몇 개가 들어가나요?",
@@ -256,13 +250,6 @@ $A \\subset B$이지만 $A \\neq B$일 때, 곧 작은 원이 큰 원 안에 들
           caption: "구슬 a, b, c를 하나씩 넣을지 뺄지 정해 봐요. 주머니 모양은 어떻게 늘어나나요?",
         },
         {
-          type: "text",
-          md: `$\\{a, b, c\\}$의 부분집합은 구슬마다 **넣을지, 뺄지** 정하면 하나씩 만들어져요.
-
-a를 넣을까 뺄까(2가지), b를 넣을까 뺄까(2가지), c를 넣을까 뺄까(2가지)를 차례로 정하니 곱의 법칙으로 $2 \\times 2 \\times 2 = 8$가지예요. 모음판의 칸 수와 같아요.`,
-        },
-        { type: "math", tex: "2 \\times 2 \\times 2 = 2^{3} = 8" },
-        {
           type: "check",
           key: "subset-count.3",
           question: {
@@ -274,6 +261,13 @@ a를 넣을까 뺄까(2가지), b를 넣을까 뺄까(2가지), c를 넣을까 �
             explain: "구슬 4개마다 2가지씩이라 $2^{4} = 16$개예요. $\\varnothing$과 $\\{1, 2, 3, 4\\}$ 자신도 들어 있어요.",
           },
         },
+        {
+          type: "text",
+          md: `그림의 $\\{a, b, c\\}$로 돌아가면, 부분집합은 구슬마다 **넣을지, 뺄지** 정하면 하나씩 만들어져요.
+
+a를 넣을까 뺄까(2가지), b를 넣을까 뺄까(2가지), c를 넣을까 뺄까(2가지)를 차례로 정하니 곱의 법칙으로 $2 \\times 2 \\times 2 = 8$가지예요. 모음판의 칸 수와 같아요.`,
+        },
+        { type: "math", tex: "2 \\times 2 \\times 2 = 2^{3} = 8" },
         {
           type: "callout",
           tone: "idea",
@@ -465,19 +459,16 @@ a를 넣을까 뺄까(2가지), b를 넣을까 뺄까(2가지), c를 넣을까 �
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "harin", text: "'170 cm 이상'이라고 하면 누가 골라도 똑같아." },
-        { who: "junho", text: "그럼 170 cm인 나는 확실히 나가는 거네!" },
+        { who: "harin", text: "있기만 해선 안 되고, '170 cm 이상'처럼 선이 있어야 했네!" },
+        { who: "doyun", text: "그럼 170 cm인 나는 나가는 거고." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [
-        { who: "minseo", text: "12의 약수처럼 기준이 분명해야 주머니에 담을 수 있구나." },
-        { who: "pago", text: "맞아요. 넣을지 말지 분명한 모임을 집합이라고 해요." },
-      ],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "harin", mood: "happy", pose: "cheer" }],
+      lines: [{ who: "minseo", text: "12의 약수처럼 넣을지 말지 분명한 모임, 그게 집합이야." }],
     },
   ],
   summary: {
