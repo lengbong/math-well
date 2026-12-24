@@ -21,25 +21,25 @@ const lesson: Lesson = {
       {
         scene: "night",
         narration: "밤, 구불구불한 길",
-        actors: [{ who: "harin", mood: "happy" }, { who: "doyun", mood: "neutral", pose: "point" }],
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "doyun", mood: "happy", pose: "point" }],
         prop: { item: "car" },
         lines: [
-          { who: "harin", text: "헤드라이트가 길을 따라 이리저리 돌아가." },
-          { who: "doyun", text: "불빛은 늘 차가 가는 쪽, 길의 접선 방향을 비추지." },
+          { who: "doyun", text: "저 차 좀 봐. 불빛은 늘 차가 가는 쪽을 비춰." },
+          { who: "minseo", text: "길의 접선 방향이네. 길이 굽으면 불빛도 따라 돌고." },
         ],
       },
       {
         scene: "night",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "내리막에선 불빛이 쭉 한쪽으로만 돌겠지. 내려가니까!" },
-          { who: "minseo", text: "내리막 한가운데서 도는 방향이 바뀌던데?" },
+          { who: "junho", text: "손전등으로 흉내 내 볼게! 내리막은 이쪽으로만 쭉, 오르막은 반대쪽으로만 쭉!" },
+          { who: "minseo", text: "저 차는 다 내려가기도 전에 벌써 반대로 돌던데?" },
         ],
       },
       {
         scene: "night",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "불빛이 도는 방향이 바뀌는 곳은 길의 어떤 자리일까요?" }],
+        actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        lines: [{ who: "doyun", text: "불빛이 도는 방향이 바뀌는 곳이 바닥이 아니면, 길의 어떤 자리일까?" }],
       },
     ],
     md: "점 P를 왼쪽 끝부터 천천히 옮기며 파란 접선(불빛)이 어느 쪽으로 도는지 보세요. 도는 방향이 바뀌는 곳이 있나요?",
@@ -96,8 +96,20 @@ const lesson: Lesson = {
           caption: "차가 달리는 동안 불빛이 어느 쪽으로 도는지, 기울기와 함께 지켜보세요.",
         },
         {
+          type: "check",
+          key: "turning-tangent.see",
+          question: {
+            kind: "choice",
+            prompt: "다른 내리막길에서는 앞으로 갈수록 불빛의 기울기가 $-1$, $-2$, $-5$로 바뀌었어요. 이 길은 어떤 모양일까요?",
+            choices: ["컵(아래로 볼록)", "뚜껑(위로 볼록)", "내리막이라 둘 다 아니에요"],
+            answer: 1,
+            hints: ["$-1$, $-2$, $-5$는 커지는 수일까요, 작아지는 수일까요?", "불빛이 점점 더 아래를 비춰요. 그림의 어느 구간과 같은가요?"],
+            explain: "$-1 > -2 > -5$이니 기울기는 **작아지고** 있어요. 불빛이 시계 방향으로 돌며 점점 더 아래를 비추는 뚜껑 모양이에요. 내리막에도 뚜껑과 컵이 둘 다 있을 수 있어요.",
+          },
+        },
+        {
           type: "text",
-          md: "초록(컵) 구간에서는 파란 접선이 **시계 반대 방향**으로 돌아요. 접선이 점점 더 들려서 기울기가 **커진다**는 뜻이에요. 그래서 아래 보라 그래프 $y = f'(x)$가 올라가요.\n\n주황(뚜껑) 구간에서는 반대로 접선이 시계 방향으로 돌고 기울기가 **작아져요.** 보라 그래프가 내려가요.\n\n접선과 견주면 선분과는 반대예요. 컵 구간에서는 곡선이 접선보다 **위**에, 뚜껑 구간에서는 접선보다 **아래**에 있어요. 그림에서 확인해 보세요.",
+          md: "처음 곡선으로 돌아가 정리해 볼게요. 초록(컵) 구간에서는 파란 접선이 **시계 반대 방향**으로 돌아요. 접선이 점점 더 들려서 기울기가 **커진다**는 뜻이에요. 그래서 아래 보라 그래프 $y = f'(x)$가 올라가요.\n\n주황(뚜껑) 구간에서는 반대로 접선이 시계 방향으로 돌고 기울기가 **작아져요.** 보라 그래프가 내려가요.\n\n접선과 견주면 선분과는 반대예요. 컵 구간에서는 곡선이 접선보다 **위**에, 뚜껑 구간에서는 접선보다 **아래**에 있어요. 그림에서 확인해 보세요.",
         },
         {
           type: "callout",
@@ -402,16 +414,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "night",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "surprised", pose: "think" }],
       lines: [
-        { who: "junho", text: "내리막인데도 $x = 1$에서 도는 방향이 바뀌었어!" },
-        { who: "minseo", text: "기울기가 작아지다가 거기서부터 커졌거든." },
+        { who: "junho", text: "내리막 한가운데 $x = 1$에서 벌써 반대로 돌았어. 내리막인지는 상관없었네." },
+        { who: "doyun", text: "기울기가 작아지다가 거기서부터 커지니까 불빛이 되돌아온 거지." },
       ],
     },
     {
       scene: "night",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "뚜껑이 컵으로 바뀌는 그 점이 변곡점이에요. $f''$의 부호가 바뀌어요." }],
+      actors: [{ who: "minseo", mood: "happy", pose: "think" }, { who: "junho", mood: "happy", pose: "cheer" }],
+      lines: [
+        { who: "minseo", text: "뚜껑이 컵으로 바뀌는 그 자리가 변곡점이야." },
+        { who: "junho", text: "이제 손전등 없이 $f''$의 부호만 보면 되겠다!" },
+      ],
     },
   ],
   summary: {

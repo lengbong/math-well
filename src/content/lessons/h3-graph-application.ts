@@ -21,24 +21,34 @@ const lesson: Lesson = {
       {
         scene: "home",
         narration: "감기약을 먹은 뒤",
-        actors: [{ who: "doyun", mood: "worried" }, { who: "harin", mood: "happy", pose: "point" }],
+        actors: [{ who: "doyun", mood: "neutral", pose: "point" }, { who: "harin", mood: "happy" }],
         prop: { anim: "H3MedicineDropBars", t: 3.3 },
         lines: [
-          { who: "doyun", text: "약은 언제 몸에 가장 많이 남아 있을까?" },
-          { who: "harin", text: "빠르게 늘었다가 서서히 준대. $y = xe^{-x}$ 같은 모양이래." },
+          { who: "harin", text: "이게 몸에 남은 약의 양이래. $y = xe^{-x}$ 같은 모양이야." },
+          { who: "doyun", text: "빠르게 늘었다가 꼭대기를 지나면 서서히 주네." },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "junho", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "가장 빠르게 줄어드는 건 꼭대기 바로 뒤겠지. 거기서 떨어지니까!" },
-          { who: "minseo", text: "꼭대기에선 접선이 가로선인데? 거의 안 줄 것 같아." },
+          { who: "minseo", text: "꼭대기를 지나면 기울기가 음수로 바뀌어. 그럼 가장 빠르게 주는 건 그 바로 뒤야." },
+          { who: "junho", text: "그런가? 왠지 거긴 평평해 보이는데. 재 볼래!" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        narration: "꼭대기부터 같은 간격으로",
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "worried" }],
+        prop: { anim: "H3MedicineDropBars", t: 8.6 },
+        lines: [
+          { who: "junho", text: "보라 막대가 줄어든 양이야. 둘째 칸이 더 많이 줄었어!" },
+          { who: "minseo", text: "어? 바로 뒤 칸이 가장 클 줄 알았는데…" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", mood: "happy", pose: "point" }],
         lines: [{ who: "pago", text: "약이 가장 많은 때와 가장 빠르게 줄어드는 때는 각각 언제일까요?" }],
       },
     ],
@@ -95,8 +105,20 @@ const lesson: Lesson = {
           caption: "약의 양 그래프에서 가장 많은 곳과 가장 빠르게 줄어드는 곳이 어디인지 지켜보세요.",
         },
         {
+          type: "check",
+          key: "with-exponential.6",
+          question: {
+            kind: "choice",
+            prompt: "$f(x) = xe^{-x}$의 극댓값은 무엇일까요?",
+            choices: ["$1$", "$\\frac{1}{e}$", "$\\frac{2}{e^2}$", "$e$"],
+            answer: 1,
+            hints: ["극대가 되는 곳은 $f'(x) = 0$인 $x = 1$이에요.", "$f(1) = 1 \\times e^{-1}$이에요."],
+            explain: "$x = 1$의 좌우에서 $f'$의 부호가 $+$에서 $-$로 바뀌니 극대이고, 극댓값은 $f(1) = e^{-1} = \\frac{1}{e}$이에요. $\\frac{2}{e^2}$은 변곡점의 $y$좌표예요.",
+          },
+        },
+        {
           type: "text",
-          md: "곱의 미분법과 $(e^{-x})' = -e^{-x}$(합성함수의 미분법)로 두 번 미분해요.",
+          md: "그림에서 본 두 곳, $x = 1$과 $x = 2$를 이제 식으로 찾아봐요. 곱의 미분법과 $(e^{-x})' = -e^{-x}$(합성함수의 미분법)로 두 번 미분해요.",
         },
         { type: "math", tex: "f'(x) = (1 - x)e^{-x}" },
         { type: "math", tex: "f''(x) = (x - 2)e^{-x}" },
@@ -108,18 +130,6 @@ const lesson: Lesson = {
           type: "callout",
           tone: "idea",
           md: "지수·로그·삼각함수가 섞여 있어도 방법은 같아요. **두 번 미분 → 부호 표 → 조각 잇기.** 늘 양수인 인수($e^{-x}$, $x^2 + 1$ 등)는 부호를 볼 때 빼고 봐도 돼요.",
-        },
-        {
-          type: "check",
-          key: "with-exponential.6",
-          question: {
-            kind: "choice",
-            prompt: "$f(x) = xe^{-x}$의 극댓값은 무엇일까요?",
-            choices: ["$1$", "$\\frac{1}{e}$", "$\\frac{2}{e^2}$", "$e$"],
-            answer: 1,
-            hints: ["극대가 되는 곳은 $f'(x) = 0$인 $x = 1$이에요.", "$f(1) = 1 \\times e^{-1}$이에요."],
-            explain: "$x = 1$의 좌우에서 $f'$의 부호가 $+$에서 $-$로 바뀌니 극대이고, 극댓값은 $f(1) = e^{-1} = \\frac{1}{e}$이에요. $\\frac{2}{e^2}$은 변곡점의 $y$좌표예요.",
-          },
         },
       ],
     },
@@ -396,16 +406,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised", pose: "think" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "junho", text: "꼭대기 바로 뒤가 아니라 $x = 2$에서 가장 빠르게 줄어드네!" },
-        { who: "minseo", text: "줄어든 양이 커지다가 거기서부터 작아졌거든." },
+        { who: "minseo", text: "꼭대기는 접선이 가로선이라, 바로 뒤에서는 아직 천천히 줄고 있었구나." },
+        { who: "junho", text: "내려갈수록 가팔라지다가 $x = 2$에서 제일 가팔랐어!" },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "가장 많은 때는 $f' = 0$인 $x = 1$, 가장 빠르게 줄어드는 때는 변곡점 $x = 2$예요." }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "가장 많은 때는 $f' = 0$인 $x = 1$이구나. 그럼 $x = 2$는 왜 특별해?" },
+        { who: "pago", text: "$f''$의 부호가 바뀌는 변곡점이거든요. 가장 빠르게 줄어드는 때예요." },
+      ],
     },
   ],
   summary: {

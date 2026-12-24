@@ -21,25 +21,25 @@ const lesson: Lesson = {
       {
         scene: "park",
         narration: "모양이 낯선 밭",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
         prop: { item: "paper", label: "$y = \\sin x\\cos x$" },
         lines: [
-          { who: "doyun", text: "할머니 밭 테두리를 식으로 쓰면 이렇대." },
-          { who: "minseo", text: "$x = 0$부터 $\\frac{\\pi}{2}$까지인데, 이런 넓이는 공식표에 없어." },
+          { who: "doyun", text: "할머니 밭 테두리를 식으로 쓰면 이렇대. $x = 0$부터 $\\frac{\\pi}{2}$까지야." },
+          { who: "junho", text: "사인이랑 코사인을 곱했어? 이런 넓이는 공식표에 없는데!" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "$t = \\sin x$로 놓으면 $\\int_0^{\\frac{\\pi}{2}} t\\,dt$니까 $\\frac{\\pi^2}{8}$이지!" },
-          { who: "harin", text: "밭을 옮겼는데 끝은 그대로 $\\frac{\\pi}{2}$야? 왜?" },
+          { who: "doyun", text: "이름표만 $t = \\sin x$로 바꿔 달자. $\\int_0^{\\frac{\\pi}{2}} t\\,dt = \\frac{\\pi^2}{8}$이니까 $1.2$쯤이네." },
+          { who: "minseo", text: "이 밭을 통째로 덮는 직사각형도 넓이가 $0.8$이 안 되는데…" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "막대를 하나씩 오른쪽 밭으로 옮겨 심으면, 넓이는 얼마가 될까요?" }],
+        actors: [{ who: "doyun", mood: "worried", pose: "think" }, { who: "junho", mood: "neutral", pose: "point" }],
+        lines: [{ who: "junho", text: "막대를 하나씩 뽑아 옆의 $t$ 밭에 옮겨 심어 보자! 그럼 넓이는 얼마가 될까?" }],
       },
     ],
     md: "왼쪽 밭의 막대를 오른쪽 $t$ 밭으로 옮겨 심은 그림이에요. 막대 수를 늘려 보세요.",
@@ -211,8 +211,20 @@ const lesson: Lesson = {
           caption: "막대 하나를 $t = \\sin x$의 밭으로 옮겨 심어 보세요. 폭과 높이는 어떻게 바뀌고, 넓이는 어떻게 되나요?",
         },
         {
+          type: "check",
+          key: "definite.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 왼쪽 밭에서 $x = 0$부터 $x = \\frac{\\pi}{4}$까지만 옮겨 심어요. 오른쪽 $t$ 밭에서는 $t = 0$부터 어디까지 채워질까요?",
+            choices: ["$t = \\frac{\\pi}{4}$까지", "$t = \\frac{\\sqrt{2}}{2}$까지", "$t = \\frac{1}{2}$까지", "$t = 1$까지"],
+            answer: 1,
+            hints: ["왼쪽 밭의 자리 $x$는 오른쪽 밭의 자리 $t = \\sin x$로 가요.", "$\\sin\\frac{\\pi}{4}$의 값을 떠올려요."],
+            explain: "$\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2} \\approx 0.71$이라 $t = \\frac{\\sqrt{2}}{2}$까지 채워져요. $x$ 밭을 반만 옮겼다고 $t$ 밭도 반($\\frac{1}{2}$)만 채워지는 것은 아니에요. 자리마다 폭이 다르게 바뀌니까요.",
+          },
+        },
+        {
           type: "text",
-          md: "밭을 옮기면 밭의 **양 끝도 옮겨져요**. $x = 0$은 $t = \\sin 0 = 0$으로, $x = \\frac{\\pi}{2}$는 $t = \\sin\\frac{\\pi}{2} = 1$로 가요.\n\n그래서 왼쪽 넓이는 오른쪽 삼각형의 넓이와 같아요.",
+          md: "할머니 밭 전체로 돌아가 볼게요. 밭을 옮기면 밭의 **양 끝도 옮겨져요**. $x = 0$은 $t = \\sin 0 = 0$으로, $x = \\frac{\\pi}{2}$는 $t = \\sin\\frac{\\pi}{2} = 1$로 가요.\n\n그래서 왼쪽 넓이는 오른쪽 삼각형의 넓이와 같아요.",
         },
         { type: "math", tex: "\\int_{0}^{\\frac{\\pi}{2}} \\sin x\\cos x\\,dx = \\int_{0}^{1} t\\,dt = \\frac{1}{2}" },
         {
@@ -420,17 +432,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "junho", text: "끝값을 그대로 두면 엉뚱한 밭을 잰 거였구나." },
-        { who: "minseo", text: "$\\frac{\\pi}{2}$는 $t = 1$로 가니까 $\\int_0^1 t\\,dt = \\frac{1}{2}$이야." },
+        { who: "doyun", text: "이름표만 바꾸는 게 아니라 밭을 옮기는 거라서, 양\u00a0끝도 같이 옮겨야 했구나." },
+        { who: "junho", text: "맨 끝 $\\frac{\\pi}{2}$에 있던 막대가 $t = 1$에 가 있었어!" },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "폭이 $\\cos x$배로 줄어도 높이에 $\\cos x$가 있어서 넓이가 같구나." },
+        { who: "minseo", text: "그래서 넓이는 $\\int_0^1 t\\,dt = \\frac{1}{2}$. 이제야 직사각형 안에 쏙 들어가네." },
         { who: "pago", text: "옮겨 심을 때는 $dt = g'(x)\\,dx$와 끝값을 함께 옮겨요." },
       ],
     },

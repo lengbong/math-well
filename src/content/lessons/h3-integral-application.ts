@@ -24,29 +24,26 @@ const lesson: Lesson = {
       {
         scene: "kitchen",
         narration: "아침 식탁",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
         prop: { item: "box", label: "통식빵" },
         lines: [
-          { who: "doyun", text: "통식빵을 얇게 썰면 한 장은 거의 납작한 판이야. 병원 CT도 이렇게 찍는대." },
-          { who: "minseo", text: "그럼 한 장의 부피는 단면 넓이 × 두께겠네." },
+          { who: "junho", text: "통식빵을 얇게 썰면 한\u00a0장은 거의 납작한 판이야. 병원\u00a0CT도 이렇게 찍는대!" },
+          { who: "minseo", text: "그럼 한\u00a0장의 부피는 단면 넓이 × 두께겠네." },
         ],
       },
       {
         scene: "kitchen",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "neutral", pose: "point" }, { who: "harin", mood: "surprised" }],
         prop: { anim: "H3VolPlatesToBars", t: 0 },
         lines: [
-          { who: "junho", text: "밑면 한 변 $6$, 높이 $6$인 사각뿔은 기둥 $216$의 딱 절반, $108$이지!" },
-          { who: "harin", text: "꼭짓점이 뾰족하면 왜 하필 절반이야?" },
+          { who: "doyun", text: "밑면 한\u00a0변도 높이도 $6$인 사각뿔이야. 삼각형처럼 기둥 $216$의 절반, $108$이겠지?" },
+          { who: "harin", text: "판 3장 합이 $112$야. 이렇게 많이 삐져나왔는데 겨우 $4$ 차이라고?" },
         ],
       },
       {
         scene: "kitchen",
-        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "minseo", text: "판 3장으로 쌓아 더하면 $112$인데, 판이 삐져나와서 진짜보다 커." },
-          { who: "pago", text: "판을 한없이 얇게 쌓으면, 판 부피의 합은 기둥 부피의 몇 배에 다가갈까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "junho", mood: "happy", pose: "cheer" }],
+        lines: [{ who: "junho", text: "종이처럼 얇게 쌓아 보자! 그럼 판 부피의 합은 기둥 부피의 몇\u00a0배에 다가갈까?" }],
       },
     ],
     md: "사각뿔을 쌓은 얇은 초록 판의 개수를 늘리며, 판 부피의 합이 기둥 부피의 몇 배에 다가가는지 보세요.",
@@ -115,11 +112,6 @@ const lesson: Lesson = {
           caption: "판 한 장이 그래프의 막대 하나가 되는 것을 보세요. 판을 한없이 얇게 하면 부피는 어떤 넓이가 되나요?",
         },
         {
-          type: "callout",
-          tone: "idea",
-          md: "위치 $x$에서 자른 단면의 넓이가 $S(x)$인 입체의 부피는 $V = \\int_{a}^{b} S(x)\\,dx$예요. 부피 = 단면 넓이 그래프 아래의 넓이예요.",
-        },
-        {
           type: "check",
           key: "stack-plates.5",
           question: {
@@ -130,6 +122,11 @@ const lesson: Lesson = {
             hints: ["사각기둥의 부피는 (밑넓이) × (높이) = $36 \\times 6$이에요."],
             explain: "사각기둥은 $36 \\times 6 = 216$이고 $\\frac{72}{216} = \\frac{1}{3}$이에요. 위젯에서 판을 늘리면 '판 합 ÷ 기둥'이 0.333…에 다가가는 것도 볼 수 있어요.",
           },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          md: "위치 $x$에서 자른 단면의 넓이가 $S(x)$인 입체의 부피는 $V = \\int_{a}^{b} S(x)\\,dx$예요. 부피 = 단면 넓이 그래프 아래의 넓이예요.",
         },
       ],
     },
@@ -511,17 +508,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "kitchen",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "junho", text: "절반이 아니었네. 판을 늘릴수록 $72$로 다가가." },
-        { who: "minseo", text: "$\\int_0^6 x^2\\,dx = 72$, 기둥 $216$의 $\\frac{1}{3}$이야." },
+        { who: "doyun", text: "삼각형은 폭만 줄지만, 뿔은 가로랑 세로가 같이 줄어서 절반이 안 됐네." },
+        { who: "harin", text: "그래서 단면 넓이가 $x$가 아니라 $x^2$을 따라가는구나." },
       ],
     },
     {
       scene: "kitchen",
-      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "단면 넓이가 $x^2$에 비례해서 $\\frac{1}{3}$이 나오는 거구나." },
+        { who: "junho", text: "얇게 쌓을수록 $72$로 갔어. 기둥 $216$의 $\\frac{1}{3}$!" },
         { who: "pago", text: "부피는 단면 넓이 그래프 아래의 넓이예요." },
       ],
     },
