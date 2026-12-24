@@ -33,19 +33,18 @@ const lesson: Lesson = {
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "$3 + 2 + 1 + 4 = 10$ ?" },
         lines: [
-          { who: "junho", text: "합치면 간단해! 수를 다 더해서 $10xy$원!" },
-          { who: "harin", text: "공책이랑 펜을 한꺼번에 세어도 돼?" },
+          { who: "doyun", text: "계산은 한꺼번에 하자. 수를 다 더해서 $10xy$원!" },
+          { who: "harin", text: "왜? 공책 값이랑 펜 값은 다른데 붙여도\u00a0돼?" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "harin", mood: "neutral" }, { who: "pago", mood: "thinking", pose: "point" }],
         lines: [
-          { who: "minseo", text: "둘이 낸 돈을 합친 식은 어떻게 줄이지?" },
-          { who: "pago", text: "바구니를 한데 모아 같은 물건끼리 놓아 보면 어떨까요?" },
+          { who: "pago", text: "두 사람 돈을 합친 식은 어디까지 줄일 수 있을까요?" },
         ],
       },
     ],
@@ -74,10 +73,6 @@ const lesson: Lesson = {
           caption: "두 바구니를 한데 모아 정리하면 몇 권, 몇 자루가 되는지 지켜보세요.",
         },
         {
-          type: "math",
-          tex: "(3x + 2y) + (x + 4y) = 3x + 2y + x + 4y = (3 + 1)x + (2 + 4)y = 4x + 6y",
-        },
-        {
           type: "check",
           key: "add.3",
           question: {
@@ -88,6 +83,14 @@ const lesson: Lesson = {
             hints: ["$a$항끼리, $b$항끼리 모아요.", "$3b + (-5b)$는 얼마인가요?"],
             explain: "$a$항은 $2a + 4a = 6a$, $b$항은 $3b - 5b = -2b$예요. 그래서 $6a - 2b$예요.",
           },
+        },
+        {
+          type: "text",
+          md: "바구니를 모은 일을 식으로 쓰면 이래요.",
+        },
+        {
+          type: "math",
+          tex: "(3x + 2y) + (x + 4y) = 3x + 2y + x + 4y = (3 + 1)x + (2 + 4)y = 4x + 6y",
         },
         {
           type: "callout",
@@ -488,17 +491,19 @@ $-(5 - 2)$는 $(-1) \\times (5 - 2)$라서, 분배법칙으로 $-1$이 안의 �
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$4x + 6y$" },
       lines: [
-        { who: "junho", text: "공책 4권, 펜 6자루니까 $4x + 6y$원이구나." },
-        { who: "harin", text: "공책 값이랑 펜 값은 다르니까 $10xy$로는 못\u00a0합쳐." },
+        { who: "doyun", text: "모아 놓고 보니 공책 4권, 펜 6자루. $4x + 6y$원이네." },
+        { who: "harin", text: "$x$랑 $y$는 다른 값이라 $10xy$로는 못\u00a0합치는\u00a0거였어." },
       ],
     },
     {
       scene: "shop",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "괄호를 풀고 동류항끼리만 모으면 다항식의 덧셈이\u00a0돼요." }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "minseo", text: "괄호를 풀고 동류항끼리만 모으면 덧셈이\u00a0끝나." },
+      ],
     },
   ],
   summary: {

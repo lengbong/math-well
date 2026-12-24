@@ -20,27 +20,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "neutral" }],
         prop: { item: "paper", label: "가로 $2a$, 세로 $3b$" },
         lines: [
-          { who: "doyun", text: "가로\u00a0$a$, 세로\u00a0$b$인 타일을 가로로 2장, 세로로 3장 깔았어." },
-          { who: "harin", text: "바닥 넓이는 타일 한\u00a0장 $ab$의 몇\u00a0배일까?" },
+          { who: "doyun", text: "가로\u00a0$a$, 세로\u00a0$b$인 타일을 가로로 2장, 세로로 3장 깔고 있어." },
+          { who: "junho", text: "바닥 넓이는 타일 한\u00a0장 $ab$의 몇\u00a0배가 될까?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "$2a$랑 $3b$니까 $2 + 3 = 5$배!" },
-          { who: "minseo", text: "줄마다 2장씩, 그런 줄이 3줄인데…" },
+          { who: "junho", text: "$2a$랑 $3b$니까 $2 + 3$, 5배지!" },
+          { who: "doyun", text: "어? 난 타일 5장 들고 왔는데 한 자리가 비어." },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "worried" }],
         lines: [
-          { who: "harin", text: "5배일까, 6배일까?" },
-          { who: "pago", text: "깔린 타일을 한 장씩 세어 보면 어떨까요?" },
+          { who: "minseo", text: "$2a \\times 3b$는 $ab$의 몇\u00a0배가 되는 걸까?" },
         ],
       },
     ],
@@ -69,10 +68,6 @@ const lesson: Lesson = {
           caption: "타일을 세는 셈과 식의 곱셈이 어떻게 맞아떨어지는지 지켜보세요.",
         },
         {
-          type: "math",
-          tex: "2a \\times 3b = 2 \\times a \\times 3 \\times b = (2 \\times 3) \\times (a \\times b) = 6ab",
-        },
-        {
           type: "check",
           key: "area.3",
           question: {
@@ -82,6 +77,14 @@ const lesson: Lesson = {
             hints: ["가로로 4칸, 세로로 5줄인 직사각형을 떠올려 보세요."],
             explain: "계수끼리 곱하면 $4 \\times 5 = 20$, 문자끼리 곱하면 $a \\times b = ab$예요. $20ab$예요.",
           },
+        },
+        {
+          type: "text",
+          md: "그림 속 셈을 식으로 쓰면 이래요.",
+        },
+        {
+          type: "math",
+          tex: "2a \\times 3b = 2 \\times a \\times 3 \\times b = (2 \\times 3) \\times (a \\times b) = 6ab",
         },
         {
           type: "callout",
@@ -454,17 +457,19 @@ $a = 2$를 넣으면 앞의 것은 $-12$, 뒤의 것은 $36$이에요.`,
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
       prop: { item: "paper", label: "$2 \\times 3 = 6$장" },
       lines: [
-        { who: "junho", text: "2장씩 3줄이니까 5장이 아니라 6장이네!" },
-        { who: "minseo", text: "그래서 $2a \\times 3b = 6ab$, 타일 넓이의 6배야." },
+        { who: "junho", text: "줄로 세니까 2장씩 3줄, 6장이야. 더하는\u00a0게\u00a0아니었네." },
+        { who: "doyun", text: "그래서 한 자리가 비었던 거구나." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "계수는 계수끼리, 문자는 문자끼리 곱하면\u00a0돼요." }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "happy" }],
+      lines: [
+        { who: "minseo", text: "$2a \\times 3b = 6ab$. 수는 수끼리, 문자는 문자끼리 곱해." },
+      ],
     },
   ],
   summary: {

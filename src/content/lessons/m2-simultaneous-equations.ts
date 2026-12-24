@@ -22,28 +22,20 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "shop",
-        narration: "동네 과일 가게",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "clerk", name: "가게 주인", mood: "happy", pose: "point" }],
+        narration: "낱개 값이 없는 과일 가게",
+        actors: [{ who: "clerk", name: "가게 주인", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
         prop: { item: "apple", count: 3 },
         lines: [
           { who: "clerk", text: "사과 2개에 배 1개는 3500원, 사과 1개에 배 1개는 2300원!" },
-          { who: "doyun", text: "사과만 하나 사고 싶은데, 낱개 값이 없네." },
+          { who: "doyun", text: "3개에 3500원이니까 사과 하나에 1166원쯤!" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "thinking", pose: "point" }],
         lines: [
-          { who: "junho", text: "과일 3개에 3500원이니까 하나에 1166원쯤!" },
-          { who: "minseo", text: "사과랑 배 값이 같다는 보장은 없잖아?" },
-        ],
-      },
-      {
-        scene: "shop",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "사과 한 개 값을 알아낼 방법이 있을까?" },
-          { who: "pago", text: "두 묶음에서 서로 다른 것은 무엇인가요?" },
+          { who: "harin", text: "왜? 사과랑 배 값이 같다는 법은 없잖아." },
+          { who: "junho", text: "그럼 사과 한 개 값은 어떻게 알아내?" },
         ],
       },
     ],
@@ -172,6 +164,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M2SimultaneousFruit",
           caption: "묶음을 두 번 사면 개수도 값도 두 배예요. 무엇이 같아지는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "elimination-scale.see",
+          question: {
+            kind: "numeric",
+            prompt: "귤 $5$개와 감 $2$개는 $3100$원, 귤 $1$개와 감 $1$개는 $800$원이에요. 귤 $1$개는 얼마일까요?",
+            answer: 500,
+            unit: "원",
+            hints: ["두 번째 묶음을 두 번 사면 감의 개수가 같아져요.", "감을 덜어 내면 귤은 몇 개 남나요?"],
+            explain: "두 번째 묶음을 두 번 사면 귤 $2$개, 감 $2$개에 $1600$원이에요. 첫 묶음에서 덜어 내면 귤 $3$개가 $3100 - 1600 = 1500$원이라 귤 $1$개는 $500$원이에요.",
+          },
         },
         {
           type: "callout",
@@ -460,19 +464,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$3500 - 2300 = 1200$" },
       lines: [
-        { who: "minseo", text: "두 묶음은 사과 1개만 달라. 그러니까 사과는 1200원!" },
-        { who: "junho", text: "그럼 배는 2300원에서 빼면 1100원이네." },
+        { who: "doyun", text: "두 묶음은 사과 1개 차이였네. 사과가 1200원!" },
+        { who: "harin", text: "2300원에서 빼면 배는 1100원이야." },
       ],
     },
     {
       scene: "shop",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "doyun", text: "개수가 다르면 묶음을 두 번 사서 맞추면 되겠다!" },
-        { who: "pago", text: "같은 것을 덜어 내면 미지수 하나가 사라져요." },
+        { who: "junho", text: "개수가 다르면 묶음을 두 번 사서 맞추면 되겠다!" },
       ],
     },
   ],
