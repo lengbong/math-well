@@ -20,25 +20,28 @@ const lesson: Lesson = {
       {
         scene: "home",
         narration: "감기에 걸린 날",
-        actors: [{ who: "doyun", mood: "worried" }, { who: "minseo", mood: "neutral", pose: "point" }],
+        actors: [{ who: "junho", mood: "worried" }, { who: "minseo", mood: "neutral", pose: "point" }],
         prop: { item: "box", label: "감기약 100 mg" },
         lines: [
-          { who: "doyun", text: "약 100 mg을 먹었는데, 한\u00a0시간마다 80%만 남는대." },
+          { who: "junho", text: "약 100 mg을 먹었는데, 한\u00a0시간마다 80%만 남는대." },
           { who: "minseo", text: "한 시간 뒤엔 80 mg, 그다음엔 64 mg이네." },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "doyun", mood: "neutral" }],
         lines: [
-          { who: "junho", text: "빠지는 양이 점점 줄잖아. 어디쯤에서 멈추고 계속 남을걸?" },
-          { who: "harin", text: "남는 비율이 95%면 더 그렇겠다. 정말 그럴까?" },
+          { who: "junho", text: "빠지는 양이 20 mg, 16 mg으로 줄잖아. 어디쯤에서 멈추고 계속 남겠다." },
+          { who: "doyun", text: "조금이라도 남아 있으면, 그것도 또 빠지지 않아?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "같은 비율로 끝없이 줄면, 몸속의\u00a0약은 결국 어떻게 될까요?" }],
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "neutral", pose: "point" }],
+        lines: [
+          { who: "harin", text: "95%씩 남는 약이면 더 오래 버티겠지?" },
+          { who: "pago", text: "같은 비율로 끝없이 줄면, 몸속의\u00a0약은 결국 어떻게 될까요?" },
+        ],
       },
     ],
     md: "아래 막대는 한 시간마다 남은 약의 양이에요. 남는 비율을 90%, 95%로 높여도 막대는 결국 바닥(0) 쪽으로 내려갈까요?",
@@ -60,6 +63,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H3GeoHalvingStairs",
           caption: "도입의 약이 $80\\%$씩, $95\\%$씩 남을 때 몇 시간마다 절반 아래로 줄어드는지 지켜보세요.",
+        },
+        {
+          type: "check",
+          key: "shrink.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림의 $95\\%$씩 남는 약을 더 지켜봐요. 처음 $100$ mg이 **$1$ mg 아래**로 내려가려면 $14$시간이 적어도 몇 번 지나야 할까요?",
+            answer: 7,
+            unit: "번",
+            hints: ["절반 계단을 이어 가요. $100$, $50$, $25$, $12.5$ 다음은 얼마일까요?", "$2^6 = 64$, $2^7 = 128$이에요. $100$을 어느 수로 나눠야 $1$보다 작아지나요?"],
+            explain: "$14$시간이 $7$번 지나면 계단의 높이가 $\\frac{100}{2^7} \\approx 0.78$이라, 남은 양은 $1$ mg보다 적어요. $6$번일 때는 계단이 $\\frac{100}{2^6} \\approx 1.56$이고, 실제로도 약 $1.35$ mg이 남아 있어요.",
+          },
         },
         {
           type: "text",
@@ -382,18 +397,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "4시간마다 절반 아래로 줄어드네. 멈추는 데가 없어." },
-        { who: "doyun", text: "95%여도 14시간마다 절반\u00a0아래야. 결국 0에 가까워져." },
+        { who: "junho", text: "몇 시간마다 절반 아래로 줄어드네. 멈추는 데가 없어!" },
+        { who: "harin", text: "95%여도 느릴 뿐이야. 결국 0에 한없이 가까워져." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "junho", mood: "proud" }],
       lines: [
-        { who: "harin", text: "1보다 작은 양수를 끝없이 곱하면 0으로 가는구나." },
-        { who: "pago", text: "$r$의 크기가 1보다 작으면 $r^n$은 0으로 수렴해요." },
+        { who: "minseo", text: "1보다 작은 양수를 끝없이 거듭 곱하면 0으로 가는구나." },
+        { who: "junho", text: "그래서 약을 시간 맞춰 또 먹으라고 했던 거네." },
       ],
     },
   ],

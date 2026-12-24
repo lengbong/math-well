@@ -24,7 +24,7 @@ const lesson: Lesson = {
       {
         scene: "home",
         narration: "이런 은행이 있다면",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral", pose: "point" }],
         lines: [
           { who: "doyun", text: "1년 이자가 100%! 1만\u00a0원을 맡기면 2만\u00a0원이 돼." },
           { who: "minseo", text: "반년마다 50%씩 나눠 받으면 이자에도 이자가 붙어. 2.25만\u00a0원이야." },
@@ -33,16 +33,17 @@ const lesson: Lesson = {
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "surprised" }],
+        actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "neutral", pose: "point" }],
         lines: [
-          { who: "junho", text: "그럼 매일, 매초 나눠 받으면 돈이 끝없이 불어나겠다. 부자 되겠네!" },
-          { who: "harin", text: "그런데 나눌수록 한 번에 붙는 이자는 줄잖아." },
+          { who: "harin", text: "그럼 매일, 매초 나눠 받으면 돈이 끝없이 불어나지 않을까?" },
+          { who: "junho", text: "세 번으로 나눠 보니 2.37만\u00a0원. 조금밖에 안\u00a0느는데? 어디선가 막힐걸." },
         ],
+        prop: { item: "calculator" },
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", mood: "happy", pose: "point" }],
-        lines: [{ who: "pago", text: "끝없이 잘게 나눠 받으면, 1년\u00a0뒤 돈은 얼마까지 커질까요?" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }],
+        lines: [{ who: "doyun", text: "끝없이 잘게 나눠 받으면, 1년\u00a0뒤 돈은 얼마까지 커질까?" }],
         prop: { item: "calendar", label: "1년" },
       },
     ],
@@ -102,20 +103,6 @@ const lesson: Lesson = {
           caption: "왜 밑변은 늘 같을까요? 곡선과 접선 삼각형을 통째로 옮기고 늘려 보며 지켜보세요.",
         },
         {
-          type: "text",
-          md: `파란 곡선 $\\textcolor{${B}}{y = 2^x}$ 위의 점 P에서 접선(주황 선)을 그었어요. 접선의 기울기는 직각삼각형의 $\\frac{\\textcolor{${G}}{\\text{높이 PH}}}{\\textcolor{${Y}}{\\text{밑변 TH}}}$예요.\n\nP를 어디로 옮겨도 **주황 밑변은 늘 1.44**예요. 그래서 높이가 2배가 되면 기울기도 2배가 돼요. "기울기 ÷ 높이"는 늘 0.693으로 같아요.`,
-        },
-        {
-          type: "text",
-          md: "왜 그럴까요? 미분계수의 정의에 넣어 보면 $2^x$가 통째로 앞으로 빠져나와요.",
-        },
-        { type: "math", tex: "\\frac{2^{x+h} - 2^x}{h} = 2^x \\cdot \\frac{2^h - 1}{h}" },
-        {
-          type: "callout",
-          tone: "idea",
-          md: `지수함수 $y = a^x$의 기울기는 **(지금 높이) × (일정한 수)**예요. 그 일정한 수는 $x = 0$에서의 기울기 $\\lim_{h \\to 0}\\frac{a^h - 1}{h}$이에요. $a = 2$이면 약 0.693이에요.`,
-        },
-        {
           type: "check",
           key: "slope-height.5",
           question: {
@@ -126,6 +113,20 @@ const lesson: Lesson = {
             hints: ["기울기는 높이에 비례해요.", "$x = 2$의 높이 4는 $x = 1$의 높이 2의 2배예요."],
             explain: "기울기 = 높이 × 0.693이니 $x = 2$에서는 $4 \\times 0.693 \\approx 2.77$이에요. 위젯에서 P를 $x = 1$에서 $x = 2$로 옮겨 보면 밑변은 그대로 1.44, 높이만 2에서 4로 2배가 돼요.",
           },
+        },
+        {
+          type: "text",
+          md: `이제 말로 정리해 봐요. 파란 곡선 $\\textcolor{${B}}{y = 2^x}$ 위의 점 P에서 접선(주황 선)을 그었어요. 접선의 기울기는 직각삼각형의 $\\frac{\\textcolor{${G}}{\\text{높이 PH}}}{\\textcolor{${Y}}{\\text{밑변 TH}}}$예요.\n\nP를 어디로 옮겨도 **주황 밑변은 늘 1.44**예요. 그래서 높이가 2배가 되면 기울기도 2배가 돼요. "기울기 ÷ 높이"는 늘 0.693으로 같아요.`,
+        },
+        {
+          type: "text",
+          md: "왜 그럴까요? 미분계수의 정의에 넣어 보면 $2^x$가 통째로 앞으로 빠져나와요.",
+        },
+        { type: "math", tex: "\\frac{2^{x+h} - 2^x}{h} = 2^x \\cdot \\frac{2^h - 1}{h}" },
+        {
+          type: "callout",
+          tone: "idea",
+          md: `지수함수 $y = a^x$의 기울기는 **(지금 높이) × (일정한 수)**예요. 그 일정한 수는 $x = 0$에서의 기울기 $\\lim_{h \\to 0}\\frac{a^h - 1}{h}$이에요. $a = 2$이면 약 0.693이에요.`,
         },
       ],
     },
@@ -451,18 +452,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "매초 나눠 받아도 $e = 2.718\\cdots$만\u00a0원을 못 넘네." },
-        { who: "minseo", text: "횟수가 늘수록 한 번의 몫이 줄어서, $e$에 다가갈 뿐이야." },
+        { who: "harin", text: "매초 나눠 받아도 2.718…만\u00a0원을 못 넘네. 횟수만 생각했어." },
+        { who: "junho", text: "그 수가 $e$였지! 횟수가 늘어도 한\u00a0번에 붙는 이자율은 그만큼 줄어드니까." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "proud" }],
       lines: [
         { who: "doyun", text: "그 $e$가 기울기와 높이가 똑같은 곡선의 밑이었어." },
-        { who: "pago", text: "그래서 $e^x$는 미분해도 자기 자신이에요." },
+        { who: "minseo", text: "그래서 $e^x$는 미분해도 자기 자신이야." },
       ],
     },
   ],

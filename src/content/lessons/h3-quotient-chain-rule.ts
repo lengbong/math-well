@@ -33,16 +33,24 @@ const lesson: Lesson = {
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
-        lines: [
-          { who: "junho", text: "그럼 $3 + 2 = 5$! 페달\u00a01바퀴에 5\u00a0m야." },
-          { who: "minseo", text: "바퀴 수랑 m를 더해도 되는 걸까?" },
-        ],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }],
+        lines: [{ who: "junho", text: "그럼 $3 + 2$니까 5\u00a0m! 5\u00a0m 앞에 깃발을 세우고 페달을 딱 1바퀴 돌려 볼게." }],
+        prop: { item: "flag", label: "5 m" },
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "worried" }, { who: "pago", mood: "happy", pose: "point" }],
-        lines: [{ who: "pago", text: "페달을 1바퀴 돌리면 자전거는 몇\u00a0m 갈까요?" }],
+        narration: "페달을 딱 1바퀴 돌렸더니",
+        actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "어? 깃발을 지나쳐 버렸어!" },
+          { who: "harin", text: "바퀴 수랑 m를 왜 더했어? 더해도 되는 거야?" },
+        ],
+        prop: { item: "bicycle" },
+      },
+      {
+        scene: "street",
+        actors: [{ who: "minseo", mood: "thinking", pose: "point" }, { who: "doyun", mood: "neutral" }],
+        lines: [{ who: "minseo", text: "그럼 페달을 1바퀴 돌리면 자전거는 정확히 몇\u00a0m 가는 걸까?" }],
       },
     ],
     md: "아래 막대에서 주황(페달), 파랑(뒷바퀴), 보라(나아간 거리) 막대를 비교해 보세요. 보라 막대에 파란 막대가 몇 개, 주황 막대가 몇 개 들어가나요?",
@@ -97,8 +105,19 @@ const lesson: Lesson = {
           caption: "수직선 세 줄을 같은 축척으로 확대해요. 흔들림이 몇 배로 늘어나는지 지켜보세요.",
         },
         {
+          type: "check",
+          key: "two-machines.4",
+          question: {
+            kind: "numeric",
+            prompt: "같은 기계($u = x^2$, $y = u^3$)에서 $x = 2$일 때를 생각해요. 파랑 배율 $\\frac{du}{dx}$는 4이고 $u = 4$예요. 보라 배율 $\\frac{dy}{du} = 3u^2$은 48이에요. 전체 배율 $\\frac{dy}{dx}$는 얼마일까요?",
+            answer: 192,
+            hints: ["두 배율을 곱해요.", "$48 \\times 4$를 계산해요."],
+            explain: "$\\frac{dy}{dx} = 48 \\times 4 = 192$예요. $y = x^6$을 바로 미분해도 $6 \\times 2^5 = 192$로 같아요.",
+          },
+        },
+        {
           type: "text",
-          md: "$x$가 속 기계 $g$($u = x^2$)를 지나면 흔들림이 **2배**(파란 막대 = 주황 2개), 그 $u$가 겉 기계 $f$($y = u^3$)를 지나면 다시 **3배**(보라 막대 = 파랑 3개)가 돼요.\n\n그러니 보라 막대에는 주황 막대가 $3 \\times 2 = 6$개 들어가요. 2배로 늘린 것을 다시 3배로 늘리면 처음의 6배예요.",
+          md: "$x = 1$일 때의 그림으로 정리해 봐요. $x$가 속 기계 $g$($u = x^2$)를 지나면 흔들림이 **2배**(파란 막대 = 주황 2개), 그 $u$가 겉 기계 $f$($y = u^3$)를 지나면 다시 **3배**(보라 막대 = 파랑 3개)가 돼요.\n\n그러니 보라 막대에는 주황 막대가 $3 \\times 2 = 6$개 들어가요. 2배로 늘린 것을 다시 3배로 늘리면 처음의 6배예요.",
         },
         {
           type: "text",
@@ -109,17 +128,6 @@ const lesson: Lesson = {
           tone: "idea",
           title: "합성함수의 미분법",
           md: "$y = f(u)$, $u = g(x)$이면 전체 배율은 두 배율의 **곱**이에요.\n$\\dfrac{dy}{dx} = \\dfrac{dy}{du} \\times \\dfrac{du}{dx}$",
-        },
-        {
-          type: "check",
-          key: "two-machines.4",
-          question: {
-            kind: "numeric",
-            prompt: "같은 기계($u = x^2$, $y = u^3$)에서 $x = 2$일 때를 생각해요. 파랑 배율 $\\frac{du}{dx}$는 4이고 $u = 4$예요. 보라 배율 $\\frac{dy}{du} = 3u^2$은 48이에요. 전체 배율 $\\frac{dy}{dx}$는 얼마일까요?",
-            answer: 192,
-            hints: ["두 배율을 곱해요.", "$48 \\times 4$를 계산해요."],
-            explain: "$\\frac{dy}{dx} = 48 \\times 4 = 192$예요. $y = x^6$을 바로 미분해도 $6 \\times 2^5 = 192$로 같아요.",
-          },
         },
       ],
     },
@@ -420,18 +428,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "junho", text: "더하면 안 되는구나. 뒷바퀴 3바퀴가 각각 2\u00a0m니까 6\u00a0m야." },
-        { who: "doyun", text: "기어를 바꿔 3이 바뀌면, 곱도 그만큼 바뀌겠네." },
+        { who: "junho", text: "뒷바퀴 3바퀴가 저마다 2\u00a0m씩이니까 $3 \\times 2 = 6$\u00a0m였네." },
+        { who: "doyun", text: "기어를 바꿔 3이 바뀌면, 곱도 그만큼 바뀌겠다." },
       ],
+      prop: { item: "flag", label: "6 m" },
     },
     {
       scene: "street",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "$x = 1$에서 $y = x^6$의 배율 6도 $3 \\times 2$였어." },
-        { who: "pago", text: "기계를 이으면 배율을 곱해요." },
+        { who: "minseo", text: "함수도 똑같아. 기계를 이으면 배율을 곱해." },
+        { who: "harin", text: "그래서 겉미분에 속미분을 꼭 곱하는 거였구나!" },
       ],
     },
   ],

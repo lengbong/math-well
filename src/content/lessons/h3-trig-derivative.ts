@@ -25,25 +25,20 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "park",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "neutral", pose: "point" }],
         lines: [
-          { who: "doyun", text: "관람차에 탄 사람의 높이는 사인 그래프처럼 오르내린대." },
-          { who: "harin", text: "그럼 언제 가장 빨리 올라가는 거야?" },
+          { who: "doyun", text: "관람차의 높이는 사인 그래프처럼 오르내린대. 언제 가장 빨리 올라갈까?" },
+          { who: "minseo", text: "꼭대기에 가까울수록 높이가 크니까, 빠르기도 그\u00a0근처에서 가장 커." },
         ],
         prop: { anim: "H3TrigWheelRise", t: 0 },
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "happy" }],
         lines: [
-          { who: "junho", text: "높이 올라갈수록 빨라지겠지! 꼭대기\u00a0근처가 제일\u00a0빠를걸." },
-          { who: "minseo", text: "꼭대기에선 오히려 잠깐 멈춘 것 같던데?" },
+          { who: "harin", text: "꼭대기에선 오히려 잠깐 멈춘 것 같던데… 왜지?" },
+          { who: "pago", text: "높이가 변하는 빠르기는 어디서 가장 크고, 어디서\u00a00일까요?" },
         ],
-      },
-      {
-        scene: "park",
-        actors: [{ who: "junho", mood: "worried" }, { who: "pago", mood: "happy", pose: "point" }],
-        lines: [{ who: "pago", text: "높이가 변하는 빠르기는 어디서 가장 크고, 어디서\u00a00일까요?" }],
       },
     ],
     md: "높이가 변하는 빠르기는 그래프의 **접선의 기울기**예요. 아래 곡선 $y = \\sin x$ 위의 점 P를 옮기며 주황 접선이 언제 가장 가파른지 보세요.",
@@ -136,8 +131,19 @@ const lesson: Lesson = {
           caption: "바퀴 위의 점 P가 아주 조금 움직일 때 높이가 얼마나 오르는지, 확대해서 지켜보세요.",
         },
         {
+          type: "check",
+          key: "sin-slope.4",
+          question: {
+            kind: "numeric",
+            prompt: "곡선 $y = \\sin x$ 위의 점 $\\left(\\frac{\\pi}{3}, \\frac{\\sqrt{3}}{2}\\right)$에서 접선의 기울기는 얼마일까요?",
+            answer: 1 / 2,
+            hints: ["$(\\sin x)' = \\cos x$예요.", "$\\cos\\frac{\\pi}{3}$을 구해요."],
+            explain: "기울기는 $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$이에요. 위젯에서 P를 $\\frac{\\pi}{3}$(60°)에 두면 분홍 점이 높이 0.5에 찍혀요.",
+          },
+        },
+        {
           type: "text",
-          md: `$x = 0$에서 기울기는 1이에요. 바로 앞에서 구한 $\\lim_{h \\to 0}\\frac{\\sin h}{h} = 1$이 '원점에서 $y = \\sin x$의 기울기'였던 거예요.\n\n꼭대기 $x = \\frac{\\pi}{2}$에서 기울기 0, $x = \\pi$에서 −1… $\\textcolor{${D}}{\\text{분홍 점}}$들은 $y = \\cos x$의 그래프를 그려요.`,
+          md: `분홍 점을 처음부터 다시 볼까요? $x = 0$에서 기울기는 1이에요. 앞 단계에서 구한 $\\lim_{h \\to 0}\\frac{\\sin h}{h} = 1$이 '원점에서 $y = \\sin x$의 기울기'였던 거예요.\n\n꼭대기 $x = \\frac{\\pi}{2}$에서 기울기 0, $x = \\pi$에서 −1… $\\textcolor{${D}}{\\text{분홍 점}}$들은 $y = \\cos x$의 그래프를 그려요.`,
         },
         {
           type: "callout",
@@ -157,17 +163,6 @@ const lesson: Lesson = {
               md: "$h \\to 0$이면 $\\frac{\\sin h}{h} \\to 1$이에요. 또 $\\frac{\\cos h - 1}{h} = -\\frac{\\sin h}{h} \\cdot \\frac{\\sin h}{\\cos h + 1} \\to -1 \\cdot \\frac{0}{2} = 0$이에요. 그래서 남는 것은 $\\cos x$뿐이에요.",
             },
           ],
-        },
-        {
-          type: "check",
-          key: "sin-slope.4",
-          question: {
-            kind: "numeric",
-            prompt: "곡선 $y = \\sin x$ 위의 점 $\\left(\\frac{\\pi}{3}, \\frac{\\sqrt{3}}{2}\\right)$에서 접선의 기울기는 얼마일까요?",
-            answer: 1 / 2,
-            hints: ["$(\\sin x)' = \\cos x$예요.", "$\\cos\\frac{\\pi}{3}$을 구해요."],
-            explain: "기울기는 $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$이에요. 위젯에서 P를 $\\frac{\\pi}{3}$(60°)에 두면 분홍 점이 높이 0.5에 찍혀요.",
-          },
         },
       ],
     },
@@ -406,18 +401,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "꼭대기와 바닥에서는 위로 가는 빠르기가 $0$이었어. 거꾸로 생각했네." },
-        { who: "minseo", text: "가운데 높이를 올라갈 때 가장 빨라. 기울기가 $\\cos 0 = 1$이야." },
+        { who: "minseo", text: "높이가 가장 큰 곳과 가장 빨리 오르는 곳은 달랐어. 꼭대기에선 빠르기가 $0$이네." },
+        { who: "harin", text: "가운데 높이를 올라갈 때 그래프가 가장 가팔라!" },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "harin", text: "그래서 기울기를 찍으면 $\\cos x$의 그래프가 되는구나." },
-        { who: "pago", text: "$(\\sin x)' = \\cos x$, 맞아요." },
+        { who: "doyun", text: "기울기를 하나씩 찍으니 $\\cos x$의 그래프가 됐어." },
+        { who: "junho", text: "그럼 제일 짜릿한\u00a0데는 꼭대기가 아니라 가운데 높이구나!" },
       ],
     },
   ],

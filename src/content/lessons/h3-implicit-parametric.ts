@@ -23,25 +23,25 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "sports",
-        actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "harin", mood: "neutral" }],
         lines: [
-          { who: "doyun", text: "공을 비스듬히 던졌어. 가로로는 1초에 3\u00a0m씩 꾸준히 가." },
+          { who: "junho", text: "비스듬히 던졌다! 가로로는 1초에 3\u00a0m씩 꾸준히 가." },
           { who: "harin", text: "위로는 점점 느려지다가 나중엔 내려오네." },
         ],
         prop: { item: "ball" },
       },
       {
         scene: "sports",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "neutral", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "꼭대기에선 공이 잠깐 멈추잖아. 그 순간엔 아무 데도 안\u00a0가!" },
-          { who: "minseo", text: "그래도 가로로는 계속 가고 있지 않아?" },
+          { who: "doyun", text: "농구할 때 보면 공이 꼭대기에서 잠깐 멈추잖아. 그\u00a0순간엔 아무 데도 안\u00a0가." },
+          { who: "minseo", text: "올라가는 건 멈췄는데, 가로로도 멈췄을까?" },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "junho", mood: "worried" }, { who: "pago", mood: "happy", pose: "point" }],
-        lines: [{ who: "pago", text: "가장 높은 곳에서 공은 어느 쪽으로 날아가고 있을까요?" }],
+        actors: [{ who: "harin", mood: "thinking" }, { who: "junho", mood: "surprised" }],
+        lines: [{ who: "harin", text: "그럼 가장 높은 곳에서 공은 어느 쪽으로 날아가고 있는 거야?" }],
       },
     ],
     md: "아래 그림에서 시각 $t$를 바꿔 보세요. 주황 화살표(가로 빠르기)와 보라 화살표(세로 빠르기)를 이은 파란 화살표가 공이 날아가는 방향이에요.",
@@ -95,6 +95,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H3ParamThrowSlope",
           caption: "도입의 공을 다시 던져요. 파란 화살표의 기울기가 세로와 가로로 어떻게 정해지는지 지켜보세요.",
+        },
+        {
+          type: "check",
+          key: "rise-over-run.see",
+          question: {
+            kind: "numeric",
+            prompt: "같은 공($x = 3t$, $y = 4t - t^2$)이 꼭대기($t = 2$)를 막 지난 $t = 2.5$일 때, 접선의 기울기는 얼마일까요?",
+            answer: -1 / 3,
+            hints: ["세로 빠르기는 $\\frac{dy}{dt} = 4 - 2t$예요. $t = 2.5$를 넣어 보세요.", "가로 빠르기는 늘 $3$이에요. 기울기는 세로 ÷ 가로예요."],
+            explain: "세로 빠르기는 $4 - 2 \\times 2.5 = -1$, 가로 빠르기는 $3$이니 기울기는 $-\\frac{1}{3}$이에요. 꼭대기를 막 지난 때라 $t = 3.5$일 때(기울기 $-1$)보다 완만하게 내려가요.",
+          },
         },
         {
           type: "text",
@@ -383,17 +394,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "꼭대기에서도 공은 멈추지 않았어. 가로로 1초에 3\u00a0m씩 가고 있었네." },
-        { who: "minseo", text: "세로 빠르기만 $0$이라 파란 화살표가 수평이었어." },
+        { who: "doyun", text: "꼭대기에서도 공은 가로로 꾸준히 가고 있었어. 멈춘 건 세로뿐이네." },
+        { who: "minseo", text: "세로 빠르기만 $0$이라 파란 화살표가 수평이었지." },
       ],
+      prop: { item: "ball" },
     },
     {
       scene: "sports",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "그래서 꼭대기에서 접선의 기울기가 $\\frac{0}{3} = 0$이구나." },
+        { who: "harin", text: "그래서 꼭대기에서는 접선의 기울기도 $0$이구나." },
         { who: "pago", text: "가로 빠르기가 $0$이 아니면, 기울기는 세로 빠르기를 가로 빠르기로 나눈 값이에요." },
       ],
     },
