@@ -17,27 +17,19 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "workshop",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        narration: "부피가 $60\\text{ cm}^3$인 상자",
+        actors: [{ who: "minseo", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         prop: { item: "box", label: "$x(x + 1)(x + 2) = 60$" },
         lines: [
-          { who: "doyun", text: "모서리가 $x$, $x + 1$, $x + 2$ cm인 상자를 만들 거야." },
-          { who: "minseo", text: "부피는 딱 $60\\text{ cm}^3$로 하자." },
+          { who: "minseo", text: "$3 \\times 4 \\times 5 = 60$이니까 $x = 3$. 답은 이거 하나야." },
+          { who: "harin", text: "펼치면 삼차방정식인데, 하나 찾으면 끝이야?" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "thinking" }, { who: "minseo", mood: "worried" }],
         lines: [
-          { who: "junho", text: "전개하면 삼차방정식이야. 근의 공식도 없으니 못 풀어!" },
-          { who: "harin", text: "$x = 3$을 넣어 봐.\n$3 \\times 4 \\times 5 = 60$이잖아?" },
-        ],
-      },
-      {
-        scene: "workshop",
-        actors: [{ who: "junho", mood: "surprised" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "junho", text: "어, 진짜네. 그럼 찾았으니 끝!" },
-          { who: "pago", text: "$x = 3$ 말고 다른 답은 정말 없을까요?" },
+          { who: "junho", text: "$x = 3$ 말고 다른 답이 숨어 있을 수도 있잖아?" },
         ],
       },
     ],
@@ -140,10 +132,6 @@ const lesson: Lesson = {
           caption: "$x^2$을 $t$로 바꾸면 포물선이 돼요. $t$ 하나에서 $x$는 몇 개 나오나요?",
         },
         {
-          type: "text",
-          md: "근은 $-3$, $-1$, $1$, $3$이에요. 계산으로 찾는 길도 있어요. 이 식에는 $x^4$과 $x^2$만 있어서, $x^2$을 **한 덩어리** $t$로 보면 $t^2 - 10t + 9 = 0$, 곧 이차방정식이에요. 이렇게 바꾸는 것을 **치환**이라고 해요. $t^2 - 10t + 9 = (t - 1)(t - 9) = 0$이라서 $t = 1$ 또는 $t = 9$예요. $x^2 = 1$에서 $x = \\pm 1$, $x^2 = 9$에서 $x = \\pm 3$이에요. $t$ 하나가 $x$ 두 개(거울처럼 양쪽)로 바뀌었어요.",
-        },
-        {
           type: "check",
           key: "substitution.3",
           question: {
@@ -153,6 +141,10 @@ const lesson: Lesson = {
             hints: ["$x^2 = t$로 두면 $t^2 - 13t + 36 = 0$이에요.", "곱해서 36, 더해서 13인 두 수는 4와 9예요."],
             explain: "$(t - 4)(t - 9) = 0$이라서 $x^2 = 4$ 또는 $x^2 = 9$, 근은 $\\pm 2$, $\\pm 3$이에요. 양수인 근의 합은 $2 + 3 = 5$예요.",
           },
+        },
+        {
+          type: "text",
+          md: "처음의 $x^4 - 10x^2 + 9 = 0$으로 돌아가면 근은 $-3$, $-1$, $1$, $3$이에요. 계산으로 찾는 길도 있어요. 이 식에는 $x^4$과 $x^2$만 있어서, $x^2$을 **한 덩어리** $t$로 보면 $t^2 - 10t + 9 = 0$, 곧 이차방정식이에요. 이렇게 바꾸는 것을 **치환**이라고 해요. $t^2 - 10t + 9 = (t - 1)(t - 9) = 0$이라서 $t = 1$ 또는 $t = 9$예요. $x^2 = 1$에서 $x = \\pm 1$, $x^2 = 9$에서 $x = \\pm 3$이에요. $t$ 하나가 $x$ 두 개(거울처럼 양쪽)로 바뀌었어요.",
         },
         {
           type: "callout",
@@ -464,18 +456,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "workshop",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "minseo", text: "$x - 3$을 떼어 내면 $x^2 + 6x + 20$이 남아." },
-        { who: "junho", text: "판별식이 $36 - 80 < 0$이라 실근이 없네!" },
+        { who: "minseo", text: "$x - 3$을 떼고 남은 식,\n$x^2 + 6x + 20$까지 봐야 했네." },
+        { who: "harin", text: "판별식이 $36 - 80 < 0$이라 실근은 더 없네!" },
       ],
     },
     {
       scene: "workshop",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "그럼 상자는 $3 \\times 4 \\times 5$ 하나뿐이구나." },
-        { who: "pago", text: "맞아요. 인수를 떼어 내니 아는 방정식만 남았어요." },
+        { who: "junho", text: "그럼 상자는 $3 \\times 4 \\times 5$ 하나뿐이네." },
+        { who: "pago", text: "맞아요. 길이는 실수라 상자는 하나, 근은 모두 셋이에요." },
       ],
     },
   ],

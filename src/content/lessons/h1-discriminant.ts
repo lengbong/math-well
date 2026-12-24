@@ -16,26 +16,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "doyun", mood: "happy", pose: "point" }],
-        prop: { item: "graph", label: "$y = x^{2} - 2x + c$" },
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$y = x^{2} - 2x + c$" },
         lines: [
-          { who: "minseo", text: "$c$를 바꾸면 포물선이 위아래로 움직여." },
-          { who: "doyun", text: "x축을 땅이라 치면 땅에 닿는 횟수가 바뀌네." },
+          { who: "junho", text: "$c$를 바꾸니까 포물선이 위아래로 움직인다!" },
+          { who: "doyun", text: "x축을 땅이라 치면, 땅에 닿는 곳이 해네." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "proud", pose: "point" }, { who: "junho", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "이차방정식은 해가 2개잖아. 그러니까 늘 두 번 닿지!" },
-          { who: "harin", text: "$c = 2$면 땅에서 떠 있던데? 그럼 해 2개는 어디 있어?" },
+          { who: "doyun", text: "이차방정식은 해가 2개잖아. 땅에도 늘 두 번 닿겠지!" },
+          { who: "junho", text: "어? $c = 2$로 해 봤더니 땅에서 붕 떠 있는데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
         lines: [
-          { who: "minseo", text: "$c$가 바뀔 때마다 방정식을 풀기는 번거로워." },
+          { who: "junho", text: "$c$를 바꿀 때마다 풀어 봐야 아는 거야?" },
           { who: "pago", text: "방정식을 풀지 않고 닿는 횟수를 알 수 있을까요?" },
         ],
       },
@@ -103,6 +103,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H1DiscriminantGap",
           caption: "c를 −3에서 2까지 올려요. √ 안의 수가 줄면 금색 거리는 어떻게 되나요?",
+        },
+        {
+          type: "check",
+          key: "formula-gap.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림의 포물선 $y = x^{2} - 2x + c$에서 $c = -8$이면, 점선에서 초록 점까지의 거리(금색 막대 하나)는 얼마일까요?",
+            answer: 3,
+            hints: ["√ 안의 수는 $4 - 4c$예요. $c = -8$을 넣어 보세요.", "거리는 $\\frac{\\sqrt{4 - 4c}}{2}$예요."],
+            explain: "$4 - 4 \\times (-8) = 36$이라 거리는 $\\frac{\\sqrt{36}}{2} = 3$이에요. 두 점은 $x = -2$와 $x = 4$예요.",
+          },
         },
         {
           type: "text",
@@ -448,17 +459,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "√ 안의 수가 음수면 해가 허근이라 땅 위에 없구나." },
-        { who: "harin", text: "√ 안이 0이면 두 점이 붙어서 딱 한 번 닿고." },
+        { who: "doyun", text: "해가 2개여도 늘 두 번 닿는 건 아니었네. 허근은 땅에 없어." },
+        { who: "junho", text: "√ 안이 0이면 두 점이 붙어서 딱 한 번이고!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "minseo", text: "풀지 않아도 $b^{2} - 4ac$의 부호만 보면 되네." },
+        { who: "junho", text: "풀지 않아도 $b^{2} - 4ac$의 부호만 보면 되네." },
         { who: "pago", text: "맞아요. 그래서 이 수를 판별식 $D$라고 불러요." },
       ],
     },

@@ -16,28 +16,20 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "doyun", mood: "surprised", pose: "point" }],
+        narration: "제곱해서 $-1$이 되는 수 찾기",
+        actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "proud", pose: "point" }],
         prop: { item: "calculator", label: "Error" },
         lines: [
-          { who: "minseo", text: "제곱해서 $-1$이 되는 수를 찾으래." },
           { who: "doyun", text: "계산기에 $\\sqrt{-1}$을 넣었더니 Error가 떠." },
+          { who: "junho", text: "마이너스만 루트 밖으로 빼면 $-\\sqrt{1}$, 곧 $-1$이지!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
-        prop: { item: "paper", label: "$\\sqrt{-1} = -\\sqrt{1}$" },
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "harin", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "마이너스를 루트 밖으로 빼면 $-\\sqrt{1}$, 곧 $-1$이지!" },
-          { who: "harin", text: "$(-1)^{2}$은 1이잖아. 음수끼리 곱하면 왜 양수야?" },
-        ],
-      },
-      {
-        scene: "classroom",
-        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "minseo", text: "2를 제곱해도, $-2$를 제곱해도 4야. 음수가 안 나와." },
-          { who: "pago", text: "$-1$을 곱하면 반\u00a0바퀴 돌아요. 절반만 돌면 어디일까요?" },
+          { who: "doyun", text: "$-1$은 제곱하면 1이잖아. $-1$이 안 나오는데?" },
+          { who: "harin", text: "$-1$을 곱하면 반\u00a0바퀴 돌지. 절반만 돌면 어디일까?" },
         ],
       },
     ],
@@ -64,6 +56,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H1ComplexQuarterTurn",
           caption: "반 바퀴를 두 번, 그리고 반 바퀴의 절반을 두 번 돌려 봐요. 1은 어디를 지나나요?",
+        },
+        {
+          type: "check",
+          key: "half-turn.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 화살표가 $-2$를 가리켜요. 여기에 $i$를 한 번 곱하면 화살표의 끝은 0에서 어느 쪽으로 2칸인 곳에 있을까요?",
+            choices: ["위쪽", "아래쪽", "오른쪽", "왼쪽 그대로"],
+            answer: 1,
+            hints: ["그림에서 $i$를 곱할 때마다 화살표는 오른쪽 → 위 → 왼쪽으로 돌았어요.", "같은 방향으로 90° 더 돌면, 왼쪽 다음은 어디일까요? 길이는 그대로예요."],
+            explain: "$i$를 곱하면 길이는 그대로 두고 시계 반대 방향으로 90° 돌아요. 왼쪽을 가리키던 화살표는 **아래쪽**을 가리켜요.",
+          },
         },
         {
           type: "text",
@@ -517,10 +521,10 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "반 바퀴를 두 번 돌면 제자리니까 $(-1)^{2} = 1$이었구나." },
         { who: "harin", text: "절반만 돌면 수직선 밖 위쪽에 닿아. 거기가 $i$야!" },
+        { who: "junho", text: "$-\\sqrt{1}$은 제곱하면 1이라 아니었구나." },
       ],
     },
     {
