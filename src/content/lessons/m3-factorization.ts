@@ -22,27 +22,27 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "타일 퍼즐 시간",
-        actors: [{ who: "teacher", name: "선생님", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "teacher", name: "선생님", mood: "happy", pose: "point" }, { who: "doyun", mood: "neutral" }],
         lines: [
           { who: "teacher", text: "$x^2$ 타일 1장, $x$ 막대 5개, 1\u00a0타일 6개가 있어요." },
-          { who: "minseo", text: "하나도 남기지 않고 모두 써서 직사각형 하나를 만드는 거죠?" },
+          { who: "doyun", text: "하나도 안 남기고 다 써서 직사각형 하나를 만들라고요?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
         prop: { item: "paper", label: "$x(x + 5) + 6$" },
         lines: [
-          { who: "junho", text: "막대 5개는 $x^2$ 옆에 다 붙이고, 1\u00a0타일은 옆에 두면 끝!" },
-          { who: "minseo", text: "1\u00a0타일 6개가 따로 남잖아. 그건 직사각형 하나가 아니야." },
+          { who: "doyun", text: "긴 것부터 붙이고, 자투리 1\u00a0타일은 옆에 모아 두면 돼!" },
+          { who: "junho", text: "어? 6개가 밖에 삐져나와 있는데, 이것도 직사각형이야?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "happy" }],
         lines: [
-          { who: "harin", text: "막대를 다르게 나누면 빈틈없이 맞을까?" },
-          { who: "pago", text: "직사각형이 된다면 가로와 세로는 무엇일까요?" },
+          { who: "junho", text: "막대를 이리저리 옮겨 보면 될 것 같은데…" },
+          { who: "pago", text: "빈틈없는 직사각형이라면 가로와 세로는 무엇일까요?" },
         ],
       },
     ],
@@ -69,6 +69,22 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3TilePileRectangle",
           caption: "흩어진 타일이 어떻게 빈틈없는 직사각형 하나가 되는지, 그 가로와 세로를 보세요.",
+        },
+        {
+          type: "check",
+          key: "reverse.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 $x^{2}$ 타일 1장, $x$ 막대 6개, 1 타일 8개예요. 직사각형 하나를 만들려면 막대를 오른쪽과 아래에 어떻게 나눠 붙여야 할까요?",
+            choices: ["3개와 3개", "5개와 1개", "4개와 2개", "6개를 모두 오른쪽에"],
+            answer: 2,
+            hints: ["모서리 빈칸의 수가 1 타일 수와 같아야 해요.", "나눈 두 수를 곱하면 모서리 칸 수예요."],
+            explain: "4개와 2개로 나누면 모서리가 $4 \\times 2 = 8$칸이라 1 타일 8개가 꼭 맞아요. 3개와 3개는 9칸, 5개와 1개는 5칸, 6개를 한쪽에 붙이면 8개가 그대로 남아요.",
+          },
+        },
+        {
+          type: "text",
+          md: "처음의 타일 더미(막대 5개, 1 타일 6개)를 식으로 쓰면 이래요.",
         },
         {
           type: "math",
@@ -395,18 +411,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised", pose: "point" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "junho", text: "막대를 3개, 2개로 나누니까 1\u00a0타일 6개가 모서리에 꼭 맞네!" },
-        { who: "minseo", text: "가로 $x + 3$, 세로 $x + 2$인 직사각형이야." },
+        { who: "doyun", text: "막대를 3개, 2개로 나누니까 1\u00a0타일 6개가 모서리에 꼭 맞네!" },
+        { who: "junho", text: "이제 밖에 남는 게 하나도 없어. 진짜 직사각형이야." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
       prop: { item: "paper", label: "$(x + 2)(x + 3)$" },
       lines: [
-        { who: "harin", text: "흩어진 타일의 합을 두\u00a0변의 곱으로 바꿔 쓴 거네." },
+        { who: "doyun", text: "흩어진 타일의 합을 두\u00a0변의 곱으로 바꿔 쓴 거네." },
         { who: "pago", text: "곱으로 나타내는 것이 인수분해예요. 전개를 거꾸로 한 셈이에요." },
       ],
     },

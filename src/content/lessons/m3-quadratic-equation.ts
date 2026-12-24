@@ -27,19 +27,17 @@ const lesson: Lesson = {
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "worried" }],
         lines: [
-          { who: "junho", text: "곱이 24니까 $x = 24$ 아니면 $x + 2 = 24$야!" },
-          { who: "minseo", text: "$x = 24$면 넓이가 $24 \\times 26$이잖아." },
+          { who: "junho", text: "곱이 24니까 $x = 24$거나 $x + 2 = 24$지, 뭐!" },
+          { who: "minseo", text: "$x = 24$면 넓이가 $24 \\times 26$이 되는데?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "곱해서 24가 되는 두 수는 너무 많아." },
-          { who: "pago", text: "곱이 얼마일 때 두\u00a0수 중 하나를 바로 알\u00a0수 있을까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "point" }],
+        prop: { item: "paper", label: "$x(x + 2) = 24$" },
+        lines: [{ who: "harin", text: "곱이 얼마여야 두\u00a0수 중 하나를 바로 알\u00a0수 있을까?" }],
       },
     ],
     md: "$x^2 + 2x - 24 = 0$은 $x(x + 2) = 24$를 정리한 식이에요. 아래에서 $x$를 움직여 식의 값이 0이 되는 $x$를 모두 찾아보세요.",
@@ -113,14 +111,6 @@ const lesson: Lesson = {
           caption: "넓이가 24인 직사각형과 넓이가 0인 직사각형을 견주어 보세요. 가로나 세로를 바로 알 수 있는 쪽은 어느 쪽인가요?",
         },
         {
-          type: "text",
-          md: "곱이 0이 되는 순간은 직사각형이 납작한 선분이 될 때, 곧 가로 $x - 2$가 0이거나 세로 $x + 3$이 0일 때뿐이에요. 0이 아닌 두 수를 곱하면 결코 0이 되지 않거든요.",
-        },
-        {
-          type: "math",
-          tex: "\\begin{gathered} AB = 0 \\iff A = 0 \\;\\text{또는}\\; B = 0 \\\\ (x - 2)(x + 3) = 0 \\\\ x - 2 = 0 \\;\\text{또는}\\; x + 3 = 0 \\\\ x = 2 \\;\\text{또는}\\; x = -3 \\end{gathered}",
-        },
-        {
           type: "check",
           key: "zero-product.4",
           question: {
@@ -131,6 +121,14 @@ const lesson: Lesson = {
             hints: ["$x - 5 = 0$ 또는 $x + 1 = 0$이에요."],
             explain: "$x - 5 = 0$에서 $x = 5$, $x + 1 = 0$에서 $x = -1$이에요. 넣어 보면 $0 \\times 6 = 0$, $(-6) \\times 0 = 0$으로 맞아요.",
           },
+        },
+        {
+          type: "text",
+          md: "앞의 $x - 2$, $x + 3$ 직사각형에서도 곱이 0이 되는 순간은 직사각형이 납작한 선분이 될 때, 곧 가로 $x - 2$가 0이거나 세로 $x + 3$이 0일 때뿐이에요. 0이 아닌 두 수를 곱하면 결코 0이 되지 않거든요.",
+        },
+        {
+          type: "math",
+          tex: "\\begin{gathered} AB = 0 \\iff A = 0 \\;\\text{또는}\\; B = 0 \\\\ (x - 2)(x + 3) = 0 \\\\ x - 2 = 0 \\;\\text{또는}\\; x + 3 = 0 \\\\ x = 2 \\;\\text{또는}\\; x = -3 \\end{gathered}",
         },
         {
           type: "callout",
@@ -463,19 +461,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
       prop: { item: "paper", label: "$(x + 6)(x - 4) = 0$" },
       lines: [
-        { who: "junho", text: "곱이 0이면 둘 중 하나는\u00a00이야. $x = -6$ 또는 $x = 4$!" },
-        { who: "minseo", text: "세로는 길이니까 4 m, 가로는 6 m구나." },
+        { who: "minseo", text: "인수분해하면 $x = -6$ 또는 $x = 4$. 길이니까 4 m야." },
+        { who: "junho", text: "곱이 24일 땐 둘 중 하나가 24라고 할 수 없었구나!" },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "proud", pose: "point" }],
       lines: [
-        { who: "doyun", text: "곱이 24일 땐 막혔는데, 0으로 바꾸니 바로 풀리네." },
-        { who: "pago", text: "우변을 0으로 만들고 인수분해하면 돼요." },
+        { who: "harin", text: "곱이 0일 때만 한 수를 바로 알 수 있네." },
+        { who: "junho", text: "우변을 0으로 만들고 인수분해하면 되는 거지!" },
       ],
     },
   ],

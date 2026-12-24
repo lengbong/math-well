@@ -25,19 +25,17 @@ const lesson: Lesson = {
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "넓이는 앞끼리, 뒤끼리 곱해서 $x^2 + 6$이지!" },
-          { who: "minseo", text: "늘어난 곳이 모서리 한 칸뿐일까?" },
+          { who: "junho", text: "2랑 3이 늘었지? 그럼 넓이는 $x^2$에 $2 \\times 3$, $x^2 + 6$!" },
+          { who: "doyun", text: "어? 새로 흙 덮은 데가 모서리 한 칸뿐은 아니었는데." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "오른쪽에도, 아래에도 꽃밭이 늘었는데…" },
-          { who: "pago", text: "새 꽃밭은 어떤 조각들로 나뉠까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "point" }],
+        prop: { item: "paper", label: "$(x + 2)(x + 3)$" },
+        lines: [{ who: "harin", text: "새 꽃밭은 어떤 조각들로 나뉠까? 넓이를 괄호 없이 쓰면?" }],
       },
     ],
     md: "새 꽃밭의 넓이 $(x + 2)(x + 3)$ m²를 괄호 없는 식으로 나타내 봐요. 아래에서 늘린 길이를 바꿔 보며 꽃밭이 어떤 조각들로 나뉘는지 살펴보세요.",
@@ -65,8 +63,20 @@ const lesson: Lesson = {
           caption: "정사각형 꽃밭의 가로와 세로를 늘리면 어떤 조각이 생기는지 보세요.",
         },
         {
+          type: "check",
+          key: "poly-times-poly.see",
+          question: {
+            kind: "choice",
+            prompt: "그림처럼, 한 변이 $x$ m인 정사각형 꽃밭을 이번에는 가로 4 m, 세로 1 m 늘렸어요. 새 꽃밭의 넓이(m²)는 어느 것일까요?",
+            choices: ["$x^{2} + 4$", "$x^{2} + 5x + 4$", "$x^{2} + 4x + 4$", "$x^{2} + 5x + 5$"],
+            answer: 1,
+            hints: ["오른쪽 띠, 아래 띠, 모서리를 하나씩 떠올려 보세요.", "오른쪽 띠는 가로 4, 세로 $x$이고 아래 띠는 가로 $x$, 세로 1이에요."],
+            explain: "조각은 $x^{2}$, 오른쪽 띠 $4x$, 아래 띠 $x$, 모서리 $4 \\times 1 = 4$예요. 모두 더해 동류항을 모으면 $x^{2} + 5x + 4$예요.",
+          },
+        },
+        {
           type: "text",
-          md: "네 조각의 넓이를 그대로 적으면 $x^{2} + 3x + 2x + 6$이에요. 아래에서 동류항을 합쳐 보세요.",
+          md: "다시 $x + 2$, $x + 3$인 꽃밭으로 돌아가요. 네 조각의 넓이를 그대로 적으면 $x^{2} + 3x + 2x + 6$이에요. 아래에서 동류항을 합쳐 보세요.",
         },
         {
           type: "widget",
@@ -485,19 +495,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "$x^2 + 6$은 띠 두 개를 빼먹은 넓이였구나!" },
-        { who: "doyun", text: "오른쪽 띠 $2x$, 아래 띠 $3x$까지 네 조각이야." },
+        { who: "doyun", text: "오른쪽 띠 $2x$, 아래 띠 $3x$, 모서리 6까지 네 조각이야." },
+        { who: "junho", text: "난 모서리만 세고 띠 두 개를 빼먹었네!" },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "proud", pose: "point" }],
       prop: { item: "paper", label: "$x^2 + 3x + 2x + 6$" },
       lines: [
-        { who: "minseo", text: "네 조각을 모두 더하면 $x^2 + 5x + 6$이네." },
-        { who: "pago", text: "한쪽의 각 항을 다른 쪽의 각 항에 모두 곱해요. 곱은 네 개예요." },
+        { who: "harin", text: "다 더하면 $x^2 + 5x + 6$이네." },
+        { who: "junho", text: "한쪽의 각 항을 다른 쪽의 각 항에 모두 곱해야 하는구나." },
       ],
     },
   ],

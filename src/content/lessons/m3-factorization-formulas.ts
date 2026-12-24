@@ -24,28 +24,24 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "타일 퍼즐 2탄",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "worried" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
         lines: [
           { who: "doyun", text: "이번엔 $x^2$ 1장, $x$\u00a0막대\u00a07개, 1\u00a0타일\u00a012개로 직사각형 만들기야." },
-          { who: "minseo", text: "두 변을 하나씩 다 바꿔 보면 한참 걸리겠는데…" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
-        prop: { item: "paper", label: "$(x + 2)(x + 6)$" },
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "12는 $2 \\times 6$이니까 $(x + 2)(x + 6)$, 끝!" },
-          { who: "minseo", text: "그렇게 놓아 보니 막대 자리가 하나 비는데?" },
+          { who: "harin", text: "12는 $2 \\times 6$이니까, 답은 ${(x + 2)(x + 6)}$?" },
+          { who: "junho", text: "막대 자리가 8개인데? 난 한 줄로 ${(x + 1)(x + 12)}$!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "1\u00a0타일 12개를 놓는 방법은 또 있잖아." },
-          { who: "pago", text: "막대가 딱 7개 붙으려면 1\u00a0타일 12개를 어떻게 놓아야 할까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$x^2 + 7x + 12$" },
+        lines: [{ who: "doyun", text: "막대가 딱 7개 붙으려면 1\u00a0타일 12개를 어떻게 놓아야 해?" }],
       },
     ],
     md: "**찍어 보기 전에** 먼저 짐작해 보고, 아래에서 두 변을 바꿔 확인해 보세요.",
@@ -153,6 +149,22 @@ const lesson: Lesson = {
           caption: "1\u00a0타일 12개를 몇 줄로 놓느냐에 따라 막대 자리가 몇 개 생기는지 보세요.",
         },
         {
+          type: "check",
+          key: "sum-product.4",
+          question: {
+            kind: "choice",
+            prompt: "$x^{2} + 8x + 15$를 인수분해하면 어느 것일까요?",
+            choices: ["$(x + 3)(x + 5)$", "$(x + 1)(x + 15)$", "$(x + 2)(x + 6)$", "$(x - 3)(x - 5)$"],
+            answer: 0,
+            hints: ["곱이 15인 두 수 중에서 합이 8인 것을 찾아요."],
+            explain: "$3 \\times 5 = 15$, $3 + 5 = 8$이라 $(x + 3)(x + 5)$예요. $(x + 2)(x + 6)$은 상수항이 12가 되고, $(x - 3)(x - 5)$는 $x$의 계수가 $-8$이 돼요.",
+          },
+        },
+        {
+          type: "text",
+          md: "다시 처음의 $x^{2} + 7x + 12$로 돌아가요.",
+        },
+        {
           type: "reveal",
           label: "곱이 12인 두 자연수 모두 찾기",
           blocks: [
@@ -169,18 +181,6 @@ const lesson: Lesson = {
         {
           type: "math",
           tex: "x^{2} + 7x + 12 = (x + 3)(x + 4)",
-        },
-        {
-          type: "check",
-          key: "sum-product.4",
-          question: {
-            kind: "choice",
-            prompt: "$x^{2} + 8x + 15$를 인수분해하면 어느 것일까요?",
-            choices: ["$(x + 3)(x + 5)$", "$(x + 1)(x + 15)$", "$(x + 2)(x + 6)$", "$(x - 3)(x - 5)$"],
-            answer: 0,
-            hints: ["곱이 15인 두 수 중에서 합이 8인 것을 찾아요."],
-            explain: "$3 \\times 5 = 15$, $3 + 5 = 8$이라 $(x + 3)(x + 5)$예요. $(x + 2)(x + 6)$은 상수항이 12가 되고, $(x - 3)(x - 5)$는 $x$의 계수가 $-8$이 돼요.",
-          },
         },
         {
           type: "callout",
@@ -505,19 +505,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "surprised", pose: "point" }],
       prop: { item: "paper", label: "$(x + 3)(x + 4)$" },
       lines: [
-        { who: "junho", text: "$2 \\times 6$은 막대 자리가 8개라서 하나가 비었구나." },
-        { who: "minseo", text: "$3 \\times 4$로 놓으니 막대 7개가 꼭 맞아." },
+        { who: "harin", text: "$2 \\times 6$은 자리가 8개, $1 \\times 12$는 13개였구나." },
+        { who: "junho", text: "$3 \\times 4$로 놓으니 막대 7개가 꼭 맞아!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "proud", pose: "point" }],
       lines: [
-        { who: "harin", text: "타일 수는 두 수의 곱, 막대 수는 두 수의 합이네." },
-        { who: "pago", text: "곱이 12, 합이 7인 두\u00a0수를 찾아요. 곱부터 찾으면 빨라요." },
+        { who: "doyun", text: "타일 수는 두 수의 곱, 막대 수는 두 수의 합이네." },
+        { who: "harin", text: "곱이 12, 합이 7인 두\u00a0수를 곱부터 찾으면 되겠다." },
       ],
     },
   ],
