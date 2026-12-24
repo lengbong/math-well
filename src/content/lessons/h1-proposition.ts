@@ -19,30 +19,29 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "proud", pose: "point" }, { who: "junho", mood: "happy", pose: "cheer" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "minseo", text: "4의 배수는 언제나 2의 배수야. 4,\u00a08,\u00a012 다 짝수잖아." },
-          { who: "junho", text: "그럼 2의 배수도 언제나 4의 배수겠네!" },
+          { who: "junho", text: "4의 배수는 언제나 2의 배수야. 4,\u00a08,\u00a012 다 짝수잖아." },
+          { who: "minseo", text: "내가 확인해도 다 맞아. 그럼 거꾸로 2의\u00a0배수도 언제나 4의\u00a0배수야." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "proud" }],
+        actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "minseo", mood: "proud" }],
         lines: [
-          { who: "harin", text: "왜? 거꾸로 해도 맞는 거야?" },
-          { who: "junho", text: "말을 뒤집어도 같은 두 낱말이니까 똑같지!" },
+          { who: "harin", text: "왜? 방금 확인한 건 4의\u00a0배수만 골라 온 거잖아." },
+          { who: "minseo", text: "두 말의 자리만 바꾼 건데, 똑같지 않을까?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "harin", mood: "thinking" }],
         lines: [
-          { who: "minseo", text: "말로만 하지 말고 하나씩 따져 보자." },
-          { who: "pago", text: "두 친구의 말이 둘 다 언제나 맞을까요?" },
+          { who: "doyun", text: "말의 앞뒤를 바꿔도 '언제나'가 그대로 남을까?" },
         ],
       },
     ],
-    md: "말로 다투는 대신 **그림**으로 확인해 봐요. 보라 원은 4의 배수, 파란 원은 2의 배수예요. '역으로 바꾸기'를 누르면 준호의 말이 돼요. 빨간 구슬이 나타나는 쪽은 어느 쪽일까요?",
+    md: "말로 다투는 대신 **그림**으로 확인해 봐요. 보라 원은 4의 배수, 파란 원은 2의 배수예요. '역으로 바꾸기'를 누르면 민서의 말이 돼요. 빨간 구슬이 나타나는 쪽은 어느 쪽일까요?",
     widget: { widget: "SetLogicIncludeMap", params: { mode: "prop", a: "mul4", b: "mul2", swap: true, lock: true } },
   },
 
@@ -152,13 +151,6 @@ const lesson: Lesson = {
           caption: "가정의 구슬이 모두 결론의 원 안에 있나요? 역으로 바꾸면 무엇이 달라지나요?",
         },
         {
-          type: "text",
-          md: `"$p$이면 $q$이다"를 $p \\to q$로 쓰고, $p$를 **가정**, $q$를 **결론**이라고 해요.
-
-$p \\to q$가 참이라는 것은 $p$를 만족하는 수가 **모두** $q$도 만족한다는 뜻이에요. 그림에서는 **보라 원 P가 파란 원 Q 안에 쏙** 들어간 모양, 곧 $P \\subset Q$예요.
-보라 원에서 삐져나와 Q 밖에 있는 구슬(빨강)이 하나라도 있으면 거짓이에요. 이런 예를 **반례**라고 해요. "2의 배수이면 4의 배수이다"의 반례는 2, 6, 10이에요.`,
-        },
-        {
           type: "check",
           key: "implication.2",
           question: {
@@ -169,6 +161,13 @@ $p \\to q$가 참이라는 것은 $p$를 만족하는 수가 **모두** $q$도 �
             hints: ["보라 주머니의 구슬을 하나씩 파란 주머니에 넣어 보세요.", "4의 약수 $\\{1, 2, 4\\}$의 구슬이 모두 짝수인가요?"],
             explain: "4의 약수 $\\{1, 2, 4\\}$ 가운데 1은 짝수가 아니에요. $x = 1$이 반례라서 거짓이에요. 나머지는 보라 원이 파란 원 안에 쏙 들어가요.",
           },
+        },
+        {
+          type: "text",
+          md: `"$p$이면 $q$이다"를 $p \\to q$로 쓰고, $p$를 **가정**, $q$를 **결론**이라고 해요.
+
+$p \\to q$가 참이라는 것은 $p$를 만족하는 수가 **모두** $q$도 만족한다는 뜻이에요. 그림에서는 **보라 원 P가 파란 원 Q 안에 쏙** 들어간 모양, 곧 $P \\subset Q$예요.
+보라 원에서 삐져나와 Q 밖에 있는 구슬(빨강)이 하나라도 있으면 거짓이에요. 이런 예를 **반례**라고 해요. "2의 배수이면 4의 배수이다"의 반례는 2, 6, 10이에요.`,
         },
         {
           type: "callout",
@@ -451,18 +450,18 @@ $x > 3$인 수는 모두 $x > 1$이에요. 보라 막대가 파란 그림자 안
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "minseo", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "역으로 바꾸니 2,\u00a06,\u00a010이 빨갛게 삐져나왔어." },
-        { who: "junho", text: "6은 2의 배수인데 4의 배수가 아니구나!" },
+        { who: "minseo", text: "앞뒤를 바꾸니 2,\u00a06,\u00a010이 빨갛게 삐져나와. 내가 넘겨짚었네." },
+        { who: "harin", text: "6은 2의 배수인데 4의 배수가 아니구나!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "proud", pose: "cheer" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "harin", text: "말을 뒤집으면 참이 거짓이 될 수도 있네." },
-        { who: "pago", text: "맞아요. 반례가 하나만 있어도 '언제나'는 거짓이에요." },
+        { who: "doyun", text: "반례가 하나만 있어도 '언제나'는 거짓이네." },
+        { who: "minseo", text: "뒤집은 말은 처음부터 다시 따져 봐야겠어." },
       ],
     },
   ],

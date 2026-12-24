@@ -20,28 +20,27 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "16개 · 18개" },
         lines: [
           { who: "minseo", text: "점 정사각형 하나와 똑같은 정사각형 둘, 점 수를 맞춰 보자." },
-          { who: "harin", text: "$4 \\times 4$는 16개, $3 \\times 3$ 두 개는 18개. 안 맞네." },
+          { who: "doyun", text: "$4 \\times 4$는 16개, $3 \\times 3$ 두 개는 18개. 안 맞네." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
+        actors: [{ who: "doyun", mood: "proud", pose: "cheer" }, { who: "minseo", mood: "worried" }],
         prop: { item: "paper", label: "49개 · 50개" },
         lines: [
-          { who: "harin", text: "$7 \\times 7$은 49개, $5 \\times 5$ 두 개는 50개! 1 차이야." },
-          { who: "junho", text: "더 큰 수로 계속\u00a0해\u00a0보면 언젠가 딱 맞겠지!" },
+          { who: "doyun", text: "49개랑 50개, 1 차이! 게임처럼 계속 하면 언젠가 깨져." },
+          { who: "minseo", text: "아깝다고 꼭 맞게 될까? 해 본 것만으론 몰라." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "doyun", mood: "thinking" }],
         lines: [
-          { who: "minseo", text: "100번 해 봐도 '절대 안 맞는다'고는 말 못 하잖아." },
-          { who: "pago", text: "끝없는 수를 다 확인하지 않고도 '절대'를 알 수 있을까요?" },
+          { who: "junho", text: "끝이 없는데, 다 안 해 보고도 '절대 안 맞는다'를 알 수 있어?" },
         ],
       },
     ],
@@ -180,8 +179,20 @@ const lesson: Lesson = {
           caption: "√2가 분수 $\\frac{a}{b}$라고 가정하고 정사각형으로 따라가 봐요. 어디에서 말이 안 되게 되나요?",
         },
         {
+          type: "check",
+          key: "contradiction.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 $\\sqrt{5} = \\frac{a}{b}$($a$, $b$는 서로소)라고 가정하고 따라갔더니 $a$도 $b$도 5의 배수라는 결과가 나왔어요. 어떻게 말할 수 있을까요?",
+            choices: ["5는 홀수라서 모순이 아니에요", "서로소라는 가정과 부딪히는 모순이에요", "5로 약분하면 되니 $\\sqrt{5}$는 유리수예요", "더 큰 $a$, $b$로 확인해 봐야 알 수 있어요"],
+            answer: 1,
+            hints: ["서로소인 두 수는 공약수가 1뿐이에요.", "$a$,\u00a0$b$가 둘 다 5의 배수라면 공약수에 무엇이 들어갈까요?"],
+            explain: "둘 다 5의 배수면 5가 공약수라서 서로소라는 가정과 부딪혀요. 짝수가 아니어도 공약수가 생기면 모순이에요. 그래서 $\\sqrt{5}$는 분수로 쓸 수 없어요.",
+          },
+        },
+        {
           type: "text",
-          md: `결론을 부정했더니 **말이 안 되는 결과(모순)** 가 나오면, 결론이 참일 수밖에 없어요. 이런 증명 방법을 **귀류법**이라고 해요.
+          md: `이렇게 결론을 부정했더니 **말이 안 되는 결과(모순)** 가 나오면, 결론이 참일 수밖에 없어요. 이런 증명 방법을 **귀류법**이라고 해요.
 
 **√2가 유리수라고 가정**해 봐요. 그러면 더 약분할 수 없는 분수, 곧 서로소인 두 자연수 $a$, $b$로 $\\sqrt{2} = \\frac{a}{b}$라 쓸 수 있어요. 양변을 제곱하면`,
         },
@@ -513,18 +524,18 @@ $40^2 + 40 + 41 = 1681 = 41 \\times 41$
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "proud", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "surprised", pose: "point" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "harin", text: "딱 맞는 쌍이 있다고 하면, 약분해도 $a$도 $b$도 짝수가 돼. 모순이야." },
-        { who: "junho", text: "그럼 아무리 큰 수로 해도 절대 안 맞는구나!" },
+        { who: "doyun", text: "딱 맞는 쌍이 있다면 $a$,\u00a0$b$가 둘\u00a0다 짝수라니, 모순이야." },
+        { who: "junho", text: "아무리 큰 수여도 절대 안 맞는 거였어!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "proud", pose: "think" }],
       lines: [
         { who: "minseo", text: "다 해 보지 않고도 '절대'라고 말할 수 있네." },
-        { who: "pago", text: "맞아요. 결론을 부정해서 모순이 나오면 결론이 참이에요." },
+        { who: "doyun", text: "결론을 부정해서 모순이 나오면, 결론이 참이구나." },
       ],
     },
   ],

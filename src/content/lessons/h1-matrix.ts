@@ -42,24 +42,17 @@ const lesson: Lesson = {
       },
       {
         scene: "shop",
-        actors: [
-          { who: "junho", mood: "proud", pose: "point" },
-          { who: "harin", mood: "thinking", pose: "think" },
-        ],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "worried" }],
         lines: [
-          { who: "junho", text: "합친 표? 1월 표 옆에 2월 표를 붙이면 끝!" },
-          { who: "harin", text: "그럼 1호점 김밥이 두\u00a0칸에 나뉘잖아. 그게 왜 합친 거야?" },
+          { who: "harin", text: "1월 표 옆에 2월 표를 붙이면 그게 합친\u00a0표지!" },
+          { who: "junho", text: "잠깐, 짚어 보니 1호점 김밥이 두\u00a0칸인데?" },
         ],
       },
       {
         scene: "shop",
-        actors: [
-          { who: "doyun", mood: "thinking", pose: "think" },
-          { who: "pago", mood: "thinking", pose: "peek" },
-        ],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "harin", mood: "thinking" }],
         lines: [
-          { who: "doyun", text: "이모는 김밥이 두\u00a0달 동안 몇\u00a0그릇인지 한\u00a0칸에서 보고 싶대." },
-          { who: "pago", text: "합계 표의 1호점\u00a0김밥 칸에는 몇\u00a0그릇을 적어야 할까요?" },
+          { who: "minseo", text: "합계 표의 1호점\u00a0김밥 칸에는 몇\u00a0그릇을 적어야 할까?" },
         ],
       },
     ],
@@ -129,12 +122,6 @@ const lesson: Lesson = {
           caption: "2월의 수가 1월 표의 어느 칸으로 가는지 보세요. 꼴이 다른 두 행렬을 겹치면 어떻게 되는지도 보세요.",
         },
         {
-          type: "text",
-          md: `두 달 합계의 1호점 김밥 칸은 1월 김밥(분홍 5) + 2월 김밥(파랑 4) = 9예요. 다른 칸도 모두 **같은 자리끼리** 더해요. 빼기도 마찬가지예요. 2호점 김밥은 $1 - 3 = -2$, 곧 2월에 2그릇 더 팔았다는 뜻이에요.
-
-이름표를 떼고 행렬로 봐도 같은 자리끼리 계산하는 것은 똑같아요.`,
-        },
-        {
           type: "check",
           key: "add-sub.2",
           question: {
@@ -144,6 +131,12 @@ const lesson: Lesson = {
             hints: ["$(1, 2)$ 성분은 제1행 제2열이에요. $A$와 $B$에서 그 자리의 수를 찾아요."],
             explain: "$A$의 $(1, 2)$ 성분은 $-1$, $B$의 $(1, 2)$ 성분은 5예요. 같은 자리끼리 빼면 $-1 - 5 = -6$이에요.",
           },
+        },
+        {
+          type: "text",
+          md: `판매표로 돌아가 볼게요. 두 달 합계의 1호점 김밥 칸은 1월 김밥(분홍 5) + 2월 김밥(파랑 4) = 9예요. 다른 칸도 모두 **같은 자리끼리** 더해요. 빼기도 마찬가지예요. 2호점 김밥은 $1 - 3 = -2$, 곧 2월에 2그릇 더 팔았다는 뜻이에요.
+
+이름표를 떼고 행렬로 봐도 같은 자리끼리 계산하는 것은 똑같아요.`,
         },
         {
           type: "callout",
@@ -476,15 +469,12 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [
-        { who: "junho", mood: "surprised", pose: "stand" },
-        { who: "pago", mood: "happy", pose: "peek" },
-      ],
-      lines: [
-        { who: "junho", text: "1호점 김밥은 5 + 4 = 9그릇! 옆에 붙이는 게 아니라 같은\u00a0칸끼리 더하는 거였네." },
-        { who: "pago", text: "맞아요. 같은\u00a0가게의 같은\u00a0메뉴, 같은 자리끼리 더해요." },
-      ],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "junho", mood: "happy" }],
       prop: { item: "paper", label: "5 + 4 = 9" },
+      lines: [
+        { who: "harin", text: "1호점 김밥은 5 + 4 = 9그릇! 같은\u00a0칸끼리 더하는 거였네." },
+        { who: "junho", text: "같은\u00a0가게, 같은\u00a0메뉴끼리!" },
+      ],
     },
     {
       scene: "shop",
