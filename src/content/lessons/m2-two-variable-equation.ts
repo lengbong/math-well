@@ -19,28 +19,27 @@ const lesson: Lesson = {
       {
         scene: "sports",
         narration: "방과 후 농구 시합",
-        actors: [{ who: "doyun", mood: "proud", pose: "cheer" }, { who: "minseo", mood: "happy" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "harin", mood: "happy" }],
         prop: { item: "ball" },
         lines: [
-          { who: "doyun", text: "나 오늘 9점 넣었어! 2점 슛이랑 자유투로만!" },
-          { who: "minseo", text: "2점 슛은 몇 개 넣었는데?" },
+          { who: "doyun", text: "나 오늘 9점! 2점 슛이랑 자유투, 둘 다 넣었어." },
+          { who: "harin", text: "각각 몇 개 넣었는데?" },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "doyun", mood: "worried", pose: "think" }, { who: "junho", mood: "proud", pose: "point" }],
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "$2 \\times 4 + 1 = 9$" },
         lines: [
-          { who: "doyun", text: "둘 다 하나씩은 넣었는데, 몇 개인지는 기억이 안 나." },
-          { who: "junho", text: "2점 슛 4개, 자유투 1개! 답은 그것뿐이야." },
+          { who: "junho", text: "2점 슛 4개, 자유투 1개네!" },
+          { who: "harin", text: "난 3개씩인 것 같아. 그것도 9점이잖아?" },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "surprised" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "point" }],
         lines: [
-          { who: "harin", text: "2점 슛 3개, 자유투 3개도 9점인데?" },
-          { who: "pago", text: "도윤이가 넣은 개수, 하나로 정할 수 있을까요?" },
+          { who: "pago", text: "둘 다 9점이에요. 개수를 하나로 정할 수 있을까요?" },
         ],
       },
     ],
@@ -139,8 +138,20 @@ const lesson: Lesson = {
           caption: "자유투 두 개를 2점 슛 하나로 바꾸면 표의 다음 칸이 돼요.",
         },
         {
+          type: "check",
+          key: "table.see",
+          question: {
+            kind: "numeric",
+            prompt: "다른 경기에서는 2점 슛 $3$개와 자유투 $9$개로 $15$점을 넣었어요. 점수는 그대로 두고 2점 슛이 $5$개였다면 자유투는 몇 개일까요?",
+            answer: 5,
+            unit: "개",
+            hints: ["2점 슛이 $1$개 늘면 자유투는 몇 개 줄어야 점수가 그대로일까요?", "2점 슛이 $3$개에서 $5$개로 몇 개 늘었나요?"],
+            explain: "2점 슛 $1$개는 자유투 $2$개와 점수가 같아요. 2점 슛이 $2$개 늘었으니 자유투는 $4$개 줄어 $5$개예요. 확인: $2 \\times 5 + 5 = 15$.",
+          },
+        },
+        {
           type: "text",
-          md: "$x$가 1씩 늘 때마다 $y$는 2씩 줄어요. $x = 5$부터는 $y$가 자연수가 아니니, 자연수인 해는 4쌍이에요. 다음 방정식은 어떨까요?",
+          md: "$2x + y = 9$의 표로 돌아가면, $x$가 1씩 늘 때마다 $y$는 2씩 줄어요. $x = 5$부터는 $y$가 자연수가 아니니, 자연수인 해는 4쌍이에요. 다음 방정식은 어떨까요?",
         },
         {
           type: "widget",
@@ -428,19 +439,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$(1, 7)\\ (2, 5)\\ (3, 3)\\ (4, 1)$" },
       lines: [
-        { who: "junho", text: "자유투 2개를 2점 슛 1개로 바꿔도 똑같이 9점이네!" },
-        { who: "doyun", text: "그럼 내 기록은 이 네 가지 중 하나야." },
+        { who: "junho", text: "자유투 2개를 2점 슛 1개로 바꾸니 계속 9점이네." },
+        { who: "harin", text: "네 가지나 돼. 우리는 하나씩만 고른 거였어." },
       ],
     },
     {
       scene: "sports",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "식이 하나뿐이라 답이 하나로 안 정해지는구나." },
-        { who: "pago", text: "미지수가 2개인 일차방정식의 해는 여러 쌍일 수 있어요." },
+        { who: "doyun", text: "식 하나로는 내 기록이 하나로 안 정해지는구나." },
       ],
     },
   ],

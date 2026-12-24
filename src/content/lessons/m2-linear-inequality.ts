@@ -22,28 +22,27 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "shop",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy" }],
         prop: { item: "bill", label: "$10000$원" },
         lines: [
-          { who: "doyun", text: "만 원으로 $1500$원짜리 필통 하나는 꼭\u00a0사야\u00a0해." },
-          { who: "minseo", text: "남은 돈으로 $800$원짜리 공책을 최대한\u00a0사자!" },
+          { who: "harin", text: "만 원으로 $1500$원짜리 필통 하나는 꼭\u00a0사야\u00a0해." },
+          { who: "minseo", text: "남은 돈으로 $800$원짜리 공책을 최대한. 계산할게!" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "proud", pose: "point" }, { who: "junho", mood: "worried" }],
         prop: { item: "calculator", label: "$8500 \\div 800 = 10.625$" },
         lines: [
-          { who: "junho", text: "남는 돈 $8500$원을 $800$으로 나누면 $10.625$. 반올림해서 $11$권!" },
-          { who: "harin", text: "개수도 반올림해도 되는\u00a0걸까?" },
+          { who: "minseo", text: "$8500 \\div 800 = 10.625$. 반올림하면 $11$권이야." },
+          { who: "junho", text: "잠깐, $11$권 값이 진짜 만\u00a0원 안에 들어가?" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "minseo", text: "그럼 공책은 몇 권까지 살 수\u00a0있지?" },
-          { who: "pago", text: "공책을 한 권씩 늘리면서 모두 얼마가 되는지 볼까요?" },
+          { who: "harin", text: "개수는 반올림하면 안 되나? 몇 권까지 살\u00a0수\u00a0있지?" },
         ],
       },
     ],
@@ -219,8 +218,20 @@ const lesson: Lesson = {
           caption: "만 원 안에 필통과 공책을 차례로 채우며 공책이 몇 권까지 들어가는지 지켜보세요.",
         },
         {
+          type: "check",
+          key: "application.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림에서 필통만 $3000$원짜리로 바꿨어요. 만 원 안에서 $800$원짜리 공책은 최대 몇 권까지 살 수 있을까요?",
+            answer: 8,
+            unit: "권",
+            hints: ["필통 값을 먼저 빼면 공책에 쓸 돈은 얼마인가요?", "$800$원씩 몇 번 들어가는지 보고, 남는 돈으로는 한 권을 더 못 사요."],
+            explain: "공책에 쓸 돈은 $10000 - 3000 = 7000$원이에요. $7000 \\div 800 = 8.75$이고 권수는 자연수라서 최대 $8$권이에요. $9$권이면 $10200$원이라 넘어요.",
+          },
+        },
+        {
           type: "text",
-          md: `처음 문제를 풀어 봐요. $800x + 1500 \\le 10000$에서 $800x \\le 8500$, 그래서 $x \\le 10.625$예요. 공책의 수는 자연수라서 **최대 10권**이에요.
+          md: `이번에는 처음 문제를 식으로 풀어 봐요. $800x + 1500 \\le 10000$에서 $800x \\le 8500$, 그래서 $x \\le 10.625$예요. 공책의 수는 자연수라서 **최대 10권**이에요.
 
 이번에는 수영장이에요. 한 번 갈 때마다 1500원을 내는 방법과, 한 달 회원권 20000원을 사는 방법이 있어요. 한 달에 $x$번 간다면, 몇 번 이상 가야 회원권이 이득일까요?`,
         },
@@ -459,17 +470,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$800 \\times 11 + 1500 = 10300$" },
       lines: [
-        { who: "junho", text: "$11$권이면 $10300$원이라 만\u00a0원을 넘네!" },
-        { who: "minseo", text: "$x \\le 10.625$인 자연수 중 가장 큰 $10$권까지\u00a0살\u00a0수\u00a0있어." },
+        { who: "minseo", text: "$11$권이면 $10300$원이네. 반올림하면 안\u00a0됐어." },
+        { who: "junho", text: "계산대 앞에서 $300$원 모자랄 뻔했다!" },
       ],
     },
     {
       scene: "shop",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "맞아요. 개수를 물을 때는 해의 범위 안에서 알맞은 자연수를 골라요." }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "harin", text: "$x \\le 10.625$ 안의 가장 큰 자연수, $10$권까지구나." },
+      ],
     },
   ],
   summary: {

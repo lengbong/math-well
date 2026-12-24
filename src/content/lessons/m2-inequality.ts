@@ -21,23 +21,22 @@ const lesson: Lesson = {
         prop: { item: "ruler", label: "키 $120$ cm 이상" },
         lines: [
           { who: "doyun", text: "이 롤러코스터는 키 $120$\u00a0cm 이상만 탈\u00a0수\u00a0있대." },
-          { who: "harin", text: "우리 다 재 보자!" },
+          { who: "harin", text: "$120$\u00a0cm? 누가 탈 수 있는지 따져 보자." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "minseo", mood: "worried" }],
         lines: [
-          { who: "junho", text: "방정식이랑 같잖아. 답은 딱 $120$\u00a0cm 하나지!" },
+          { who: "harin", text: "수학 답은 하나잖아. 탈 수 있는 키는 $120$\u00a0cm야!" },
           { who: "minseo", text: "난 $135$\u00a0cm인데, 그럼 나는 못\u00a0타?" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "minseo", mood: "neutral" }],
         lines: [
-          { who: "harin", text: "탈 수 있는 키는 몇 개나 되는\u00a0거야?" },
-          { who: "pago", text: "여러 수를 하나씩 넣어 보며 조건에 맞는지 가려 볼까요?" },
+          { who: "junho", text: "타도 되는 키를 다 적으면 몇 개나 나와?" },
         ],
       },
     ],
@@ -442,17 +441,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "worried" }],
       prop: { item: "paper", label: "$x \\ge 120$" },
       lines: [
-        { who: "junho", text: "$120$\u00a0cm만이 아니라 $121$\u00a0cm도, $135.5$\u00a0cm도 다\u00a0되네." },
-        { who: "harin", text: "탈 수 있는 키는 셀 수 없이 많아. $120$\u00a0cm 이상 전부야!" },
+        { who: "harin", text: "$135$\u00a0cm도, $121.5$\u00a0cm도 되네. 답이 하나가 아니었어!" },
+        { who: "junho", text: "다 적으려고 했는데 끝이 없어." },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "minseo", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "맞아요. 부등식의 해는 수 하나가 아니라 죽 이어진 범위예요." }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
+      lines: [
+        { who: "minseo", text: "부등식의 해는 수 하나가 아니라 죽 이어진 범위야." },
+      ],
     },
   ],
   summary: {

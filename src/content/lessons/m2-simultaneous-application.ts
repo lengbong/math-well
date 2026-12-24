@@ -18,27 +18,34 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "체험 농장에서",
-        actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
         lines: [
-          { who: "harin", text: "닭이랑 토끼가 한 우리에 있어. 머리가 모두 10개야." },
-          { who: "doyun", text: "다리를 세어 보니 모두 28개야." },
+          { who: "doyun", text: "닭이랑 토끼 우리야. 머리는 10개, 다리는 28개." },
+          { who: "harin", text: "각각 몇 마리인지 맞혀 볼까?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
-        prop: { item: "paper", label: "$2 \\times 5 + 4 \\times 5 = 30$" },
+        actors: [{ who: "harin", mood: "proud", pose: "point" }, { who: "junho", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "그럼 반반이지! 닭 5마리, 토끼 5마리." },
-          { who: "minseo", text: "그러면 다리가 30개야. 28개보다 2개 많아." },
+          { who: "harin", text: "둘이 비슷해 보여. 그럼 5마리씩 아닐까?" },
+          { who: "junho", text: "좋아, 다리를 직접 세어 보자!" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "worried" }],
+        prop: { item: "paper", label: "$10 + 20 = 30$" },
         lines: [
-          { who: "harin", text: "어림해서 맞히지 말고 딱 알아내는 방법은 없을까?" },
-          { who: "pago", text: "그럼 닭과 토끼는 각각 몇 마리일까요?" },
+          { who: "junho", text: "세어 보니 30개야. 28개보다 2개 많은데?" },
+          { who: "harin", text: "머리 10개는 맞는데 다리가 안 맞네." },
+        ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "pago", text: "머리와 다리, 두 조건을 함께 맞추려면 어떻게 할까요?" },
         ],
       },
     ],
@@ -475,19 +482,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "junho", mood: "happy" }],
       prop: { item: "paper", label: "$2 \\times 6 + 4 \\times 4 = 28$" },
       lines: [
-        { who: "junho", text: "반반이 아니었네! 2개씩만 세면 20개, 남은 8개는 토끼 다리야." },
-        { who: "doyun", text: "토끼마다 2개씩 더 있으니까 토끼 4마리, 닭 6마리!" },
+        { who: "harin", text: "반반이 아니었어! 2개씩만 세면 20개, 8개가 남아." },
+        { who: "junho", text: "토끼마다 2개씩 더 있으니까 토끼 4마리, 닭 6마리!" },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "머리 조건도 다리 조건도 맞는 건 이것 하나뿐이구나." },
-        { who: "pago", text: "머리 수로 식 하나, 다리 수로 식 하나. 조건마다 식이 하나예요." },
+        { who: "doyun", text: "머리로 식 하나, 다리로 식 하나. 조건마다 식이구나." },
+        { who: "pago", text: "두 식을 함께 맞추는 답은 이것 하나예요." },
       ],
     },
   ],
