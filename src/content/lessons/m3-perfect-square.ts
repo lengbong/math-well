@@ -28,20 +28,18 @@ const lesson: Lesson = {
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking" }],
         prop: { item: "paper", label: "$x^2 + 6x + 36$" },
         lines: [
-          { who: "junho", text: "긴 밭이 6개니까 1\u00a0m짜리 작은\u00a0밭은 $6 \\times 6 = 36$개면 되겠다!" },
-          { who: "minseo", text: "한 변이 $x + 6$이 되려면 긴 밭이 아래에도 6개 있어야 하지 않아?" },
+          { who: "minseo", text: "긴 밭이 6개니까 $(x + 6)^2$이지. 작은\u00a0밭은 $6 \\times 6 = 36$개야." },
+          { who: "harin", text: "그럼 아래쪽에 붙일 긴 밭은 어디서 나와?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "긴 밭은 6개뿐인데 어떻게 붙여야 정사각형이 되지?" },
-          { who: "pago", text: "작은 밭을 몇 개 더하면 전체가 정사각형이 될까요?" },
-        ],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }],
+        prop: { item: "box", label: "긴 밭 6개" },
+        lines: [{ who: "junho", text: "일단 옮겨 보자! 작은\u00a0밭 몇\u00a0개를 더하면 정사각형이 될까?" }],
       },
     ],
     md: "긴 밭은 $x$ 막대, 작은 밭은 1\u00a0타일이에요. 아래에서 막대를 옮기고 모서리를 채워 정사각형을 만들어 보세요.",
@@ -109,16 +107,6 @@ const lesson: Lesson = {
           caption: "막대 6개를 어떻게 붙여야 정사각형이 되는지, 모서리에 1\u00a0타일이 몇 개 필요한지 보세요.",
         },
         {
-          type: "text",
-          md: `막대를 3개씩 똑같이 나누면 모서리는 $3 \\times 3 = 9$칸이에요. 그래서 $x^{2} + 6x + 9 = (x + 3)^{2}$이에요.
-
-막대 수를 8개, 10개로 바꿔서 같은 규칙이 되는지 확인해 보세요. 막대가 홀수 개이면 정수 개씩 똑같이 나눌 수 없어요. 그럴 땐 $x^{2} + x + \\frac{1}{4} = \\left(x + \\frac{1}{2}\\right)^{2}$처럼 분수가 나와요.`,
-        },
-        {
-          type: "math",
-          tex: "x^{2} + bx + \\left(\\frac{b}{2}\\right)^{2} = \\left(x + \\frac{b}{2}\\right)^{2}",
-        },
-        {
           type: "check",
           key: "fill-corner.4",
           question: {
@@ -128,6 +116,16 @@ const lesson: Lesson = {
             hints: ["$x$의 계수 10을 반으로 나누면 얼마인가요?", "그 수를 제곱해요."],
             explain: "$\\left(\\frac{10}{2}\\right)^{2} = 5^{2} = 25$예요. $x^{2} + 10x + 25 = (x + 5)^{2}$이에요.",
           },
+        },
+        {
+          type: "text",
+          md: `다시 $x^{2} + 6x$를 보면, 막대를 3개씩 똑같이 나눌 때 모서리는 $3 \\times 3 = 9$칸이에요. 그래서 $x^{2} + 6x + 9 = (x + 3)^{2}$이에요.
+
+막대 수를 4개, 8개로 바꿔서 같은 규칙이 되는지 확인해 보세요. 막대가 홀수 개이면 정수 개씩 똑같이 나눌 수 없어요. 그럴 땐 $x^{2} + x + \\frac{1}{4} = \\left(x + \\frac{1}{2}\\right)^{2}$처럼 분수가 나와요.`,
+        },
+        {
+          type: "math",
+          tex: "x^{2} + bx + \\left(\\frac{b}{2}\\right)^{2} = \\left(x + \\frac{b}{2}\\right)^{2}",
         },
         {
           type: "callout",
@@ -428,19 +426,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "grandparent", name: "할머니", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "surprised", pose: "point" }, { who: "grandparent", name: "할머니", mood: "happy" }],
       prop: { item: "paper", label: "$(x + 3)^2$" },
       lines: [
-        { who: "doyun", text: "긴 밭을 3개씩 나눠 붙이고, 모서리에 작은\u00a0밭 9개만 더하면 돼요." },
+        { who: "minseo", text: "3개씩 나눠 붙이면 빈 모서리는 9칸이에요. 36개가 아니었어요." },
         { who: "grandparent", text: "한 변이 $(x + 3)$ m인 정사각형 밭이 되는구나." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "harin", mood: "proud" }],
       lines: [
-        { who: "junho", text: "36이 아니라 6의 절반 3을 제곱한 9였네!" },
-        { who: "pago", text: "$x$의 계수의 절반을 제곱해 더하면 완전제곱식이 돼요." },
+        { who: "junho", text: "6의 절반 3을 제곱한 9만 더하면 끝이네!" },
+        { who: "harin", text: "$x$의 계수의 절반의 제곱을 더하면 완전제곱식이 되는구나." },
       ],
     },
   ],

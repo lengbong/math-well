@@ -27,19 +27,16 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "proud", pose: "point" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "harin", text: "오늘날 식으로 쓰면 $x^2 + 10x = 39$래." },
-          { who: "junho", text: "3을 넣으면 $9 + 30 = 39$! 답은 3 하나네." },
+          { who: "doyun", text: "$x^2 + 10x = 39$지? 3 넣으니 딱 맞아! 골 들어갔으니 끝." },
+          { who: "minseo", text: "하나 맞았다고 다른 수가 안 되는 건 아니잖아." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "minseo", text: "넣어 봐서 맞힌 거잖아. 다른 수는 정말 안 될까?" },
-          { who: "pago", text: "정사각형을 완성해 보면, 답이 정말 3 하나뿐일까요?" },
-        ],
+        actors: [{ who: "pago", pose: "peek", mood: "thinking" }, { who: "doyun", mood: "thinking" }],
+        lines: [{ who: "pago", text: "정사각형을 완성해 보면, 답이 정말 3 하나뿐일까요?" }],
       },
     ],
     md: "아래 그림은 $x^2 + 10x = 39$를 넓이로 나타낸 거예요. 막대를 눌러 옮기고 빈 귀퉁이를 채워 큰 정사각형을 만들어 보세요.",
@@ -66,17 +63,6 @@ const lesson: Lesson = {
           md: "$(x + 2)^2 = 9$도 같은 생각으로 풀려요. 괄호 안의 $x + 2$를 한 덩어리로 보면 $x + 2 = \\pm 3$이라서 $x = 1$ 또는 $x = -5$예요.",
         },
         {
-          type: "check",
-          question: {
-            kind: "choice",
-            prompt: "이차방정식 $(x - 1)^2 = 7$의 해는 무엇일까요?",
-            choices: ["$x = 1 \\pm \\sqrt{7}$", "$x = -1 \\pm \\sqrt{7}$", "$x = 8$ 또는 $x = -6$", "$x = 1 + \\sqrt{7}$"],
-            answer: 0,
-            hints: ["$x - 1$을 한 덩어리로 보면, 제곱해서 7이 되는 수예요.", "$x - 1 = \\pm\\sqrt{7}$이에요."],
-            explain: "$x - 1 = \\pm\\sqrt{7}$이라서 $x = 1 \\pm \\sqrt{7}$, 곧 $x = 1 + \\sqrt{7}$ 또는 $x = 1 - \\sqrt{7}$이에요.",
-          },
-        },
-        {
           type: "callout",
           tone: "warn",
           md: "$x^2 = 9$의 해를 $x = 3$ 하나만 쓰면 틀려요. $-3$도 제곱하면 9예요. 제곱근은 양수와 음수 두 개이니 꼭 $\\pm$를 붙여요.",
@@ -85,6 +71,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3RootSquaresOnLine",
           caption: "정사각형의 넓이가 9, 4, 0일 때 해는 각각 몇 개인가요? 넓이가 −4인 정사각형도 있을까요?",
+        },
+        {
+          type: "check",
+          key: "square-root-solve.3",
+          question: {
+            kind: "choice",
+            prompt: "이차방정식 $(x - 1)^2 = 7$의 해는 무엇일까요?",
+            choices: ["$x = 1 \\pm \\sqrt{7}$", "$x = -1 \\pm \\sqrt{7}$", "$x = 8$ 또는 $x = -6$", "$x = 1 + \\sqrt{7}$"],
+            answer: 0,
+            hints: ["$x - 1$을 한 덩어리로 보면, 제곱해서 7이 되는 수예요.", "$x - 1 = \\pm\\sqrt{7}$이에요."],
+            explain: "$x - 1 = \\pm\\sqrt{7}$이라서 $x = 1 \\pm \\sqrt{7}$, 곧 $x = 1 + \\sqrt{7}$ 또는 $x = 1 - \\sqrt{7}$이에요.",
+          },
         },
         {
           type: "callout",
@@ -510,18 +508,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "surprised" }],
       prop: { item: "paper", label: "$(x + 5)^2 = 64$" },
       lines: [
-        { who: "harin", text: "귀퉁이 25를 양변에 더하니 $(x + 5)^2 = 64$야." },
-        { who: "junho", text: "$x + 5$가 $-8$이어도 되잖아! $x = -13$도 해가 돼." },
+        { who: "minseo", text: "귀퉁이 25를 양변에 더하면 $(x + 5)^2 = 64$야." },
+        { who: "doyun", text: "그럼 $x + 5$가 $-8$이어도 되네! $x = -13$도 해였어." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "pago", mood: "happy" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "junho", text: "한\u00a0변의 길이는 3이지만, 방정식의 해는 두\u00a0개구나." },
+        { who: "doyun", text: "길이로는 3뿐인데, 방정식의 해는 두\u00a0개구나." },
         { who: "pago", text: "맞아요. 이 과정을 문자로 하면 근의 공식이 돼요." },
       ],
     },
