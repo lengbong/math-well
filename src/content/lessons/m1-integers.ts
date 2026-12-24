@@ -29,16 +29,16 @@ const lesson: Lesson = {
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "thinking", pose: "point" }],
         lines: [
-          { who: "junho", text: "둘 다 2도잖아. 그냥 2라고 쓰면 되지!" },
-          { who: "harin", text: "왜? 그럼 지하 2층도 그냥 2층이야?" },
+          { who: "doyun", text: "둘 다 0도에서 2도 차이니까, 그냥 2라고 적으면 되지." },
+          { who: "junho", text: "그럼 지하 2층도 그냥 2층 단추야?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "0도보다 2도 낮은 온도는 수로 어떻게 나타낼까요?" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "doyun", mood: "surprised" }],
+        lines: [{ who: "harin", text: "0도보다 2도 낮은 온도는 수로 어떻게 나타내면 좋을까?" }],
       },
     ],
     md: "아래 온도계에서 점을 0 **아래**로 끌어 보세요. 주황이던 쪽이 파랗게 바뀌는 곳이 기준 0이에요.",
@@ -102,12 +102,6 @@ const lesson: Lesson = {
           caption: "세 눈금이 하나로 겹쳐 눕는 모습과, 0의 양쪽에 놓인 눈금을 보세요.",
         },
         {
-          type: "text",
-          md: `온도계를 옆으로 눕히면 **수직선**이 돼요. 위(+)는 **오른쪽**, 아래(−)는 **왼쪽**이에요.
-
-눈금마다 찍힌 수에 이름을 붙여요. 주황 눈금 $+1, +2, +3, \\cdots$은 **양의 정수**(자연수와 같아요), 파란 눈금 $-1, -2, -3, \\cdots$은 **음의 정수**예요. 양의 정수, 0, 음의 정수를 통틀어 **정수**라고 해요.`,
-        },
-        {
           type: "check",
           key: "integers.2",
           question: {
@@ -118,6 +112,12 @@ const lesson: Lesson = {
             hints: ["$-\\frac{6}{3}$을 계산해 보세요.", "0도 정수예요."],
             explain: "$-4$, $0$, $7$과 $-\\frac{6}{3} = -2$가 정수로 4개예요. $+\\frac{1}{2}$과 $-2.5$는 정수가 아니에요.",
           },
+        },
+        {
+          type: "text",
+          md: `온도계를 옆으로 눕히면 **수직선**이 돼요. 위(+)는 **오른쪽**, 아래(−)는 **왼쪽**이에요.
+
+눈금마다 찍힌 수에 이름을 붙여요. 주황 눈금 $+1, +2, +3, \\cdots$은 **양의 정수**(자연수와 같아요), 파란 눈금 $-1, -2, -3, \\cdots$은 **음의 정수**예요. 양의 정수, 0, 음의 정수를 통틀어 **정수**라고 해요.`,
         },
         {
           type: "callout",
@@ -448,17 +448,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       prop: { item: "thermometer", label: "$-2$ ℃" },
       lines: [
-        { who: "junho", text: "영하 2도는 $-2$도, 영상 2도는 $+2$도! 부호로 구분하는구나." },
-        { who: "minseo", text: "그럼 지하 2층은 $-2$층이라고 쓰면 되겠다." },
+        { who: "doyun", text: "2만 적으면 어느 쪽인지 모르네. 영상은 $+2$, 영하는 $-2$!" },
+        { who: "junho", text: "그럼 지하 2층은 $-2$층이라고 쓰면 되겠다." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "0을 기준으로 위는 +, 아래는 −예요. 부호가 방향을 알려 줘요." }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy" }],
+      lines: [{ who: "harin", text: "0을 기준으로 위는 +, 아래는 −. 부호가 방향을 알려 주는구나." }],
     },
   ],
   summary: {
