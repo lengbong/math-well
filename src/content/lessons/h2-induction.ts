@@ -24,24 +24,25 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
         lines: [
-          { who: "doyun", text: "도미노 천 개를 한 줄로 세웠어. 다 쓰러지는지 보자!" },
-          { who: "minseo", text: "중간에 간격이 하나라도 넓으면 거기서 멈출 텐데." },
+          { who: "harin", text: "도미노 천 개를 한 줄로 세웠어. 정말 다 쓰러질까?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "proud", pose: "point" }, { who: "junho", mood: "worried" }],
         lines: [
-          { who: "junho", text: "첫 도미노만 밀면 천 개 다 쓰러지지! 그거면 충분해." },
-          { who: "harin", text: "그럼 천 개를 하나하나 다 확인해 봐야 해?" },
+          { who: "doyun", text: "첫 개만 제대로 밀면 돼. 나머진 알아서 넘어가." },
+          { who: "junho", text: "못 믿겠어. 천 개를 하나하나 다 확인해야지!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "천 개가 모두 쓰러진다고 확신하려면 무엇을 확인해야 할까요?" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "pago", text: "천 개를 다 보지 않고도 확신하려면, 무엇을 확인하면 될까요?" },
+        ],
       },
     ],
     md: "아래 도미노에서 첫 도미노를 밀어 보세요. 그리고 사이의 칸을 눌러 간격을 벌린 뒤 다시 해 보세요.",
@@ -208,8 +209,22 @@ const lesson: Lesson = {
           caption: "도미노 하나가 쓰러질 때마다 정사각형에 ㄱ자 한 겹이 붙어요. 두 가지만으로 끝까지 가는지 지켜보세요.",
         },
         {
+          type: "check",
+          key: "proof-example.4",
+          question: {
+            kind: "numeric",
+            prompt: "$k = 4$일 때, $4 \\times 4$ 정사각형을 $5 \\times 5$로 만들려면 ㄱ자에 블록이 몇 개 있어야 할까요?",
+            answer: 9,
+            unit: "개",
+            hints: ["$5^2 - 4^2$를 계산하거나, $2k + 1$에 $k = 4$를 넣어요."],
+            explain: "$2 \\times 4 + 1 = 9$개예요. $25 - 16 = 9$와 같아요.",
+          },
+        },
+        {
           type: "text",
-          md: `$P(n)$: $1 + 3 + 5 + \\cdots + (2n - 1) = n^2$을 증명해요.
+          md: `이 증명을 식으로 써 볼게요.
+
+$P(n)$: $1 + 3 + 5 + \\cdots + (2n - 1) = n^2$을 증명해요.
 
 (i) $n = 1$이면 좌변 $1$, 우변 $1^2 = 1$이라 참이에요.
 
@@ -222,18 +237,6 @@ const lesson: Lesson = {
         {
           type: "text",
           md: "이니 $P(k + 1)$도 참이에요. (i), (ii)에서 모든 자연수 $n$에 대해 $P(n)$이 참이에요. 그림으로는 '$k \\times k$ 정사각형에 ㄱ자 $2k + 1$개를 붙이면 $(k+1) \\times (k+1)$ 정사각형'이에요.",
-        },
-        {
-          type: "check",
-          key: "proof-example.4",
-          question: {
-            kind: "numeric",
-            prompt: "$k = 4$일 때, $4 \\times 4$ 정사각형을 $5 \\times 5$로 만들려면 ㄱ자에 블록이 몇 개 있어야 할까요?",
-            answer: 9,
-            unit: "개",
-            hints: ["$5^2 - 4^2$를 계산하거나, $2k + 1$에 $k = 4$를 넣어요."],
-            explain: "$2 \\times 4 + 1 = 9$개예요. $25 - 16 = 9$와 같아요.",
-          },
         },
         {
           type: "callout",
@@ -483,10 +486,10 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "첫 도미노만으로는 부족했어. 간격이 하나만 넓어도 멈추잖아." },
-        { who: "minseo", text: "첫 도미노와 모든 이웃 간격, 이 두 가지면 천 개가 다 쓰러져." },
+        { who: "doyun", text: "밀기만 해선 안 되네. 넓은 간격 하나에서 딱 멈춰." },
+        { who: "junho", text: "대신 천 번 볼 것도 없어. 첫 것과 이웃 간격이면 돼!" },
       ],
     },
     {

@@ -26,22 +26,27 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "학교 자전거 거치대에서",
-        actors: [{ who: "doyun", mood: "worried" }, { who: "harin", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "worried" }, { who: "minseo", mood: "neutral" }],
         prop: { item: "bicycle", label: "다이얼 3칸 · 0~9" },
         lines: [
-          { who: "doyun", text: "자물쇠 번호를 잊어버렸어. 세\u00a0칸이고, 칸마다 0부터 9까지야." },
-          { who: "harin", text: "다 돌려 보려면 몇\u00a0번이나 해야 해?" },
+          { who: "doyun", text: "자물쇠 번호를 까먹었어. 세\u00a0칸이고, 칸마다 0부터 9까지야." },
+          { who: "minseo", text: "다 돌려 보면 언젠가는 열리겠네." },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }],
-        lines: [{ who: "junho", text: "칸마다 하나씩 줄어드니까\n$10 \\times 9 \\times 8 = 720$번이지!" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "harin", text: "한 칸에 쓴 건 빼야지? $10 \\times 9 \\times 8 = 720$번!" },
+          { who: "doyun", text: "내 번호에 같은 숫자가 두 번 들어갔으면 어떡해?" },
+        ],
       },
       {
         scene: "street",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "번호가 **117**처럼 같은 숫자를 또 쓸 수도 있지 않을까요?" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "harin", mood: "surprised" }],
+        lines: [
+          { who: "minseo", text: "그럼 칸마다 몇 가지씩이고, 모두 몇\u00a0번 돌려야 할까?" },
+        ],
       },
     ],
     md: "아래 다이얼을 돌려 보세요. **칸 아래의 수**가 칸마다 줄어드는지 보세요.",
@@ -77,8 +82,20 @@ const lesson: Lesson = {
           caption: "첫째 칸을 바꿀 때마다 둘째 칸 다이얼에 숫자가 몇 개 남는지 지켜보세요.",
         },
         {
+          type: "check",
+          key: "dial-all.see",
+          question: {
+            kind: "choice",
+            prompt: "숫자 1, 2, 3만 있는 자물쇠를 **세 칸**으로 늘리면 번호는 몇 가지일까요?",
+            choices: ["$6$", "$9$", "$12$", "$27$"],
+            answer: 3,
+            hints: ["셋째 칸 다이얼에는 숫자가 몇 개 남아 있나요?", "두 칸짜리 번호 하나하나 뒤에 셋째 칸의 숫자를 붙여 봐요."],
+            explain: "셋째 칸에도 1, 2, 3이 그대로 있어요. 두 칸짜리 번호 9개마다 3가지씩이니 $9 \\times 3 = 27$가지예요.",
+          },
+        },
+        {
           type: "text",
-          md: "기록 판을 보세요. **분홍** 줄(첫째 칸)마다 **파란** 칸(둘째 칸)이 똑같이 3개씩 있어요. 첫째 칸에 1을 썼어도 1은 둘째 칸 다이얼에 그대로 남아 있기 때문이에요.",
+          md: "두 칸짜리 기록 판을 다시 보세요. **분홍** 줄(첫째 칸)마다 **파란** 칸(둘째 칸)이 똑같이 3개씩 있어요. 첫째 칸에 1을 썼어도 1은 둘째 칸 다이얼에 그대로 남아 있기 때문이에요.",
         },
         {
           type: "callout",
@@ -147,8 +164,20 @@ const lesson: Lesson = {
           caption: "A에 이름표를 붙였다가 떼면 줄들이 어떻게 겹치는지 지켜보세요.",
         },
         {
+          type: "check",
+          key: "same-letters.see",
+          question: {
+            kind: "choice",
+            prompt: "이번 카드는 A, A, A, B예요. A에 이름표 1, 2, 3을 붙였다가 떼면, 이름표 줄이 몇 개씩 겹쳐 낱말 하나가 될까요?",
+            choices: ["$2$개", "$3$개", "$6$개", "$24$개"],
+            answer: 2,
+            hints: ["B는 그대로 두고 $A_1$, $A_2$, $A_3$끼리만 자리를 바꿔요.", "서로 다른 3개를 한 줄로 세우는 방법은 몇 가지인가요?"],
+            explain: "A 세 장끼리 순서를 바꾸는 방법은 $3 \\times 2 \\times 1 = 6$가지예요. 그 6줄은 이름표를 떼면 똑같은 낱말이에요.",
+          },
+        },
+        {
           type: "text",
-          md: "**파란** A 두 장은 서로 바꿔 놓아도 눈에 보이는 낱말이 그대로예요. 그래서 '모두 다른 카드'라고 생각하고 센 $3! = 6$가지 중에서 같은 낱말이 둘씩 겹쳐요. $6 \\div 2 = 3$이에요.",
+          md: "A, A, B로 돌아가 볼게요. **파란** A 두 장은 서로 바꿔 놓아도 눈에 보이는 낱말이 그대로예요. 그래서 '모두 다른 카드'라고 생각하고 센 $3! = 6$가지 중에서 같은 낱말이 둘씩 겹쳐요. $6 \\div 2 = 3$이에요.",
         },
         {
           type: "callout",
@@ -377,18 +406,22 @@ $n$개 중 같은 것이 각각 $p$개, $q$개, …, $r$개씩 있을 때, 이�
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "junho", text: "같은 숫자를 또 써도 되니까 칸마다 10가지 그대로였어!" },
-        { who: "doyun", text: "그럼 $10^3 = 1000$번이네." },
+        { who: "harin", text: "앞 칸에 쓴 숫자가 다음 칸에도 그대로 있었어!" },
+        { who: "minseo", text: "칸마다 10가지니까 $10^3 = 1000$번이야." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "다시 쓸 수 있으면 칸마다 가짓수가 줄지 않아요." }],
+      actors: [{ who: "doyun", mood: "worried" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "천 번이라… 그래도 끝은 있네." },
+        { who: "pago", text: "다시 쓸 수 있으면 칸마다 가짓수가 줄지 않아요." },
+      ],
     },
   ],
+
   summary: {
     picture: { anim: "H2DialNoShrink" },
     tex: "\\begin{gathered} {}_{n}\\Pi_{r} = n^{r} \\\\ \\dfrac{n!}{p!\\,q!\\,\\cdots\\,r!} \\;\\; (p + q + \\cdots + r = n) \\end{gathered}",
