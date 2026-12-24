@@ -26,11 +26,11 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "proud", pose: "point" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
         prop: { item: "paper", label: "$y = x^2$" },
         lines: [
-          { who: "minseo", text: "$y = x^2$ 위의 점을 $x = -2$부터 $2$까지 찍었어." },
-          { who: "junho", text: "자로 쭉 이으면 끝! 맨\u00a0아래가 뾰족한 V자네." },
+          { who: "doyun", text: "$x = -2$부터 $2$까지 점을 찍고 자로 이으면 V자야." },
+          { who: "harin", text: "맨\u00a0아래가 뾰족하다고? 물줄기는 둥글던데." },
         ],
       },
       {
@@ -170,6 +170,23 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3ParabolaStretch",
           caption: "점마다 높이가 $a$배가 되면 폭과 볼록한 방향은 어떻게 바뀌나요?",
+        },
+        {
+          type: "check",
+          key: "sign-and-size.see",
+          question: {
+            kind: "choice",
+            prompt: "$y = -\\frac{1}{4}x^2$의 그래프를 $y = x^2$의 그래프와 견주면 어떨까요?",
+            choices: [
+              "위로 볼록하고, 폭이 더 넓어요",
+              "위로 볼록하고, 폭이 더 좁아요",
+              "아래로 볼록하고, 폭이 더 넓어요",
+              "아래로 볼록하고, 폭이 더 좁아요",
+            ],
+            answer: 0,
+            hints: ["부호가 정하는 것과 절댓값이 정하는 것을 따로 봐요.", "$x = 2$일 때 두 그래프의 점은 $x$축에서 각각 몇 칸 떨어져 있나요?"],
+            explain: "$a = -\\frac{1}{4}$은 음수라서 위로 볼록해요. 절댓값 $\\frac{1}{4}$은 $1$보다 작아서 같은 $x$에서 $x$축에 더 가깝고, 폭이 더 넓어요.",
+          },
         },
         {
           type: "callout",
@@ -422,18 +439,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$(1.5)^2 = 2.25$" },
       lines: [
-        { who: "minseo", text: "$x = 1.5$면 $y = 2.25$야. 자로\u00a0이은\u00a0선은 2.5니까 그보다 아래야." },
-        { who: "junho", text: "촘촘히 찍을수록 뾰족한\u00a0데\u00a0없이 매끄럽게 휘네!" },
+        { who: "doyun", text: "$x = 1.5$면 $2.25$네. 자로\u00a0이은 선의 $2.5$보다 아래야!" },
+        { who: "harin", text: "촘촘히 찍을수록 뾰족한\u00a0데\u00a0없이 매끄럽게 휘어." },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "분수 물줄기는 이런 곡선을 거꾸로 엎은 모양이네." },
+        { who: "doyun", text: "분수 물줄기는 이런 곡선을 거꾸로 엎은 모양이구나." },
         { who: "pago", text: "맞아요. $a$가 음수인 포물선처럼 위로 볼록해요." },
       ],
     },

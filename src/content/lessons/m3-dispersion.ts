@@ -36,16 +36,16 @@ const lesson: Lesson = {
       },
       {
         scene: "sports",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "평균이 똑같으니까 누가 나가도 똑같지!" },
-          { who: "minseo", text: "나\u00a0선수는 2점을 쏜 적도 있잖아." },
+          { who: "junho", text: "평균이 같으면 실력도 같지. 가위바위보로 뽑자!" },
+          { who: "minseo", text: "나\u00a0선수는 2점도 있고 10점도 있는데?" },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "점수가 평균에서 얼마나 흩어져 있는지, 하나의 수로 나타낼 수 있을까요?" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "surprised" }],
+        lines: [{ who: "harin", text: "얼마나 들쭉날쭉한지도 수\u00a0하나로 나타낼 수 있을까?" }],
       },
     ],
     md: "아래는 나 선수의 기록이에요. 점을 끌어 보면서 평균에서 **얼마나 떨어져 있는지** 살펴보세요.",
@@ -183,19 +183,6 @@ const lesson: Lesson = {
       blocks: [
         { type: "anim", anim: "M3DispersionSquares", caption: "편차를 제곱한 넓이를 고르게 나누고, 그 정사각형의 한 변을 재어 보세요." },
         {
-          type: "text",
-          md: `분산에는 아쉬운 점이 하나 있어요. 편차를 제곱했으니 단위도 제곱이 돼요. 점수의 분산은 '점²'처럼 어색한 단위가 되고, 값도 원래 자료보다 훨씬 커져요.
-
-그래서 분산을 다시 원래 단위로 되돌린 값을 써요. **제곱하여 분산이 되는 양수**, 곧 분산의 양의 제곱근을 **표준편차**라고 해요.`,
-        },
-        { type: "math", tex: "(\\text{표준편차}) = \\sqrt{(\\text{분산})}" },
-        {
-          type: "widget",
-          widget: "DispersionDeviationBoard",
-          params: { ...ARCHER_B, show: ["deviation", "square", "sd"] },
-          caption: "나 선수의 기록이에요. 분산 9의 표준편차는 3점이에요. 노란 띠(평균 ± 표준편차)는 점을 옮기면 어떻게 변하나요?",
-        },
-        {
           type: "check",
           key: "sd.3",
           question: {
@@ -205,6 +192,19 @@ const lesson: Lesson = {
             hints: ["제곱해서 16이 되는 양수를 찾아요."],
             explain: "$4^2 = 16$이니 표준편차는 4예요. $(-4)^2$도 16이지만, 표준편차는 **양수**로 정해요.",
           },
+        },
+        {
+          type: "text",
+          md: `그런데 왜 굳이 한 변의 길이를 잴까요? 분산에는 아쉬운 점이 하나 있어요. 편차를 제곱했으니 단위도 제곱이 돼요. 점수의 분산은 '점²'처럼 어색한 단위가 되고, 값도 원래 자료보다 훨씬 커져요.
+
+그래서 분산을 다시 원래 단위로 되돌린 값을 써요. **제곱하여 분산이 되는 양수**, 곧 분산의 양의 제곱근을 **표준편차**라고 해요.`,
+        },
+        { type: "math", tex: "(\\text{표준편차}) = \\sqrt{(\\text{분산})}" },
+        {
+          type: "widget",
+          widget: "DispersionDeviationBoard",
+          params: { ...ARCHER_B, show: ["deviation", "square", "sd"] },
+          caption: "나 선수의 기록이에요. 분산 9의 표준편차는 3점이에요. 노란 띠(평균 ± 표준편차)는 점을 옮기면 어떻게 변하나요?",
         },
         {
           type: "reveal",
@@ -462,18 +462,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "minseo", text: "표준편차가 가\u00a0선수는 1점, 나\u00a0선수는 3점이야." },
-        { who: "junho", text: "평균이 같아도 가\u00a0선수가 훨씬 꾸준하구나!" },
+        { who: "junho", text: "평균이 같아도 다르네! 가\u00a0선수 표준편차는 1점." },
+        { who: "minseo", text: "나\u00a0선수는 3점이야. 가\u00a0선수가 더 고르게 쏴." },
       ],
     },
     {
       scene: "sports",
-      actors: [{ who: "teacher", name: "감독님", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "teacher", name: "감독님", mood: "happy" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "teacher", text: "그럼 내일 시합엔 가\u00a0선수를 내보내야겠다." },
-        { who: "pago", text: "가운데는 평균으로, 흩어진 정도는 표준편차로 봐요." },
+        { who: "harin", text: "가운데는 평균, 흩어진 정도는 표준편차로 보면 돼요." },
+        { who: "teacher", text: "좋아, 내일 시합엔 가\u00a0선수를 내보내자." },
       ],
     },
   ],

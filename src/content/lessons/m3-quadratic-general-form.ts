@@ -22,29 +22,26 @@ const lesson: Lesson = {
       {
         scene: "sports",
         narration: "운동장에서 물로켓 쏘기",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
         prop: { item: "bottle", label: "물로켓" },
         lines: [
           { who: "doyun", text: "물로켓이 날아간 길을 식으로 나타냈대." },
-          { who: "minseo", text: "가장 높이 올라간 곳은 몇\u00a0m일까?" },
+          { who: "harin", text: "가장 높이 올라간 곳은 몇\u00a0m일까?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "$y = -x^2 + 4x + 1$" },
         lines: [
-          { who: "junho", text: "끝에 더한 수가 꼭대기 높이였잖아. 답은 1\u00a0m!" },
-          { who: "harin", text: "식 모양이 다른데 끝\u00a0수가 꼭대기야? 왜?" },
+          { who: "minseo", text: "$y = a(x - p)^2 + q$처럼 끝\u00a0수가 꼭대기야. 1\u00a0m." },
+          { who: "harin", text: "$x = 1$만 넣어도 4\u00a0m인데? 4\u00a0m 아니야?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "minseo", text: "1\u00a0m는 $x = 0$일 때, 쏘는 순간의 높이야." },
-          { who: "pago", text: "높이가 다시 1\u00a0m가 되는 곳을 찾으면 꼭대기가 보일까요?" },
-        ],
+        actors: [{ who: "junho", mood: "worried" }, { who: "minseo", mood: "thinking" }],
+        lines: [{ who: "junho", text: "$x$를 다 넣어 볼 순 없잖아. 꼭대기를 바로 찾는 법 없어?" }],
       },
     ],
     md: "쏜 곳에서 옆으로 $x$ m 갔을 때 높이가 $y$ m예요. 아래에서 $a$, $b$, $c$를 바꿔 보며 꼭짓점이 어떻게 움직이는지 살펴보세요.",
@@ -164,15 +161,6 @@ const lesson: Lesson = {
           caption: "물로켓이 높이 $1$인 두 점을 지나요. 축은 두 점의 어디를 지나나요?",
         },
         {
-          type: "math",
-          tex: "\\begin{gathered} ax^2 + bx + c = c \\\\ x(ax + b) = 0 \\\\ x = 0 \\ \\text{또는}\\ x = -\\frac{b}{a} \\end{gathered}",
-        },
-        {
-          type: "callout",
-          tone: "idea",
-          md: "$y = ax^2 + bx + c$의 그래프는 $y$축과 점 $(0, c)$에서 만나요. 높이가 $c$인 두 점 $x = 0$, $x = -\\frac{b}{a}$의 한가운데를 축이 지나니, 축의 방정식은 $x = -\\frac{b}{2a}$예요.",
-        },
-        {
           type: "check",
           key: "axis-from-pair.4",
           question: {
@@ -182,6 +170,19 @@ const lesson: Lesson = {
             hints: ["$y = 7$이 되는 두 $x$의 값을 구해 가운데를 찾아도 되고, 완전제곱식으로 고쳐도 돼요."],
             explain: "$2x^2 - 12x = 0$에서 $2x(x - 6) = 0$, $x = 0$ 또는 $x = 6$이에요. 두 점의 가운데인 $x = 3$이 축이에요. 완전제곱식으로 고치면 $y = 2(x - 3)^2 - 11$이라 같은 답이 나와요.",
           },
+        },
+        {
+          type: "text",
+          md: "같은 일을 문자로 해 보면 축의 식이 한 번에 나와요.",
+        },
+        {
+          type: "math",
+          tex: "\\begin{gathered} ax^2 + bx + c = c \\\\ x(ax + b) = 0 \\\\ x = 0 \\ \\text{또는}\\ x = -\\frac{b}{a} \\end{gathered}",
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          md: "$y = ax^2 + bx + c$의 그래프는 $y$축과 점 $(0, c)$에서 만나요. 높이가 $c$인 두 점 $x = 0$, $x = -\\frac{b}{a}$의 한가운데를 축이 지나니, 축의 방정식은 $x = -\\frac{b}{2a}$예요.",
         },
       ],
     },
@@ -425,11 +426,11 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$x(-x + 4) = 0$" },
       lines: [
-        { who: "junho", text: "끝의 1은 쏘는 높이였구나. 다시 1\u00a0m인 곳은 $x = 4$!" },
-        { who: "minseo", text: "그 한가운데 $x = 2$에서 $y = 5$야. 5\u00a0m까지 올라갔어." },
+        { who: "minseo", text: "끝의 1은 쏘는 높이였어. 다시 1\u00a0m인 곳은 $x = 4$야." },
+        { who: "harin", text: "그 한가운데 $x = 2$에서 $y = 5$! 4\u00a0m보다 높네." },
       ],
     },
     {

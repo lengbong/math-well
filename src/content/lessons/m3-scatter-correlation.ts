@@ -89,25 +89,25 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "건강 검사 날, 어느 반 10명의 기록",
-        actors: [{ who: "doyun", mood: "neutral" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "neutral" }],
         lines: [
-          { who: "doyun", text: "키가 크면 몸무게도 더 나가는 거 아냐?" },
-          { who: "minseo", text: "10명의 키와 몸무게가 다 여기 있어." },
+          { who: "minseo", text: "우리 반 10명의 키와 몸무게를 모았어." },
+          { who: "doyun", text: "키가 크면 몸무게도 더 나갈까?" },
         ],
         prop: { item: "paper", label: "키·몸무게 10명" },
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "151cm는\u00a046kg, 154cm는\u00a043kg이야. 키\u00a0큰 쪽이 더 가볍잖아. 틀린 말이지!" },
-          { who: "harin", text: "두\u00a0명만 보고 정해도 돼?" },
+          { who: "harin", text: "151cm는\u00a046kg, 154cm는\u00a043kg? 상관없나\u00a0봐!" },
+          { who: "doyun", text: "우리 집은 키 큰 사람이 무조건 더 무겁던데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "두\u00a0명 말고 10명을 한꺼번에 보면, 키가\u00a0클수록 몸무게는 어떻게 될까요?" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "minseo", text: "10명을 한눈에 보면, 키가\u00a0클수록 몸무게는 어떻게 될까?" }],
       },
     ],
     md: "점 하나가 학생 한 명의 (키, 몸무게)예요. 점들이 전체적으로 어느 쪽을 향하는지 보고, 점 몇 개를 끌어 그 방향을 망가뜨려 보세요.",
@@ -159,6 +159,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3ScatterHeightWeight",
           caption: "10명을 점으로 찍고 평균선으로 네 칸을 나눠, 점들이 어느 쪽으로 모이는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "positive.see",
+          question: {
+            kind: "choice",
+            prompt: "다른 자료의 점 10개를 평균선으로 나눴더니 왼쪽 위에 4개, 오른쪽 아래에 4개, 오른쪽 위와 왼쪽 아래에 1개씩 있어요. $x$의 값이 커질 때 $y$의 값은 어떻게 될까요?",
+            choices: ["대체로 커져요", "대체로 작아져요", "반대로 가는 점이 있으니 아무것도 알 수 없어요"],
+            answer: 1,
+            hints: ["점이 많은 두 칸은 어디와 어디인가요?", "왼쪽 위에서 오른쪽 아래로 눈을 옮기면 $y$는 어떻게 되나요?"],
+            explain: "점이 왼쪽 위와 오른쪽 아래에 8개나 몰려 있어서, $x$가 커질수록 $y$는 **대체로** 작아져요. 반대로 가는 점이 몇 개 있어도 전체의 경향은 그대로예요.",
+          },
         },
         {
           type: "text",
@@ -483,18 +495,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       lines: [
-        { who: "minseo", text: "평균선을 그으니까 10명 모두 오른쪽 위나 왼쪽 아래 칸이야." },
-        { who: "junho", text: "거꾸로인 두\u00a0명이 있어도 전체는 오른쪽 위로 가는구나!" },
+        { who: "harin", text: "두\u00a0명만 보고 상관없다고 했네. 전체는 오른쪽 위야!" },
+        { who: "doyun", text: "평균선을 그으면 10명 다 오른쪽 위나 왼쪽 아래야." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "doyun", mood: "proud" }, { who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "키가 크면 몸무게도 '대체로' 더 나가는 거네." },
-        { who: "pago", text: "'언제나'가 아니라 '대체로'. 산점도는 전체의 경향을 보여 줘요." },
+        { who: "minseo", text: "키가 커도 가벼운 친구가 있으니 '대체로'구나." },
+        { who: "pago", text: "맞아요. 산점도는 전체의 경향을 보여 줘요." },
       ],
     },
   ],
