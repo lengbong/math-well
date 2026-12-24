@@ -17,26 +17,34 @@ const lesson: Lesson = {
       {
         scene: "park",
         narration: "구름 낀 날 공원",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "worried" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
         lines: [
-          { who: "doyun", text: "이 나무 높이를 재 보자. 중2 때처럼 그림자로 재면 돼." },
-          { who: "harin", text: "오늘은 구름이 껴서 그림자가 없는데?" },
+          { who: "doyun", text: "이 나무 높이를 재 보자. 중2\u00a0때처럼 그림자로 재면 돼." },
+          { who: "junho", text: "어, 구름이 껴서 그림자가 없는데?" },
         ],
         prop: { item: "tree" },
       },
       {
         scene: "park",
-        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "junho", mood: "proud" }],
-        lines: [
-          { who: "minseo", text: "여기서 나무 꼭대기를 올려다본 각은 $35^\\circ$야." },
-          { who: "junho", text: "각만으론 안 돼. 나무가 크면 삼각형도 커지니까 변의 비도 달라지잖아!" },
-        ],
+        narration: "꼭대기를 올려다본 각은 35°",
+        actors: [{ who: "minseo", mood: "thinking" }],
+        lines: [{ who: "minseo", text: "각만으론 모자라. 나무가\u00a0크면 삼각형도 커져서 변의 비가 달라지니까." }],
         prop: { item: "protractor" },
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "한 각이 $35^\\circ$인 직각삼각형이라면, 크기가 다를 때 변의 비도 정말 달라질까요?" }],
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "harin", mood: "surprised", pose: "point" }],
+        lines: [
+          { who: "minseo", text: "얼마나 달라지는지 보려고 작게, 크게 그려 봤어." },
+          { who: "harin", text: "둘이 모양은 똑 닮았는데, 비는 왜 달라져?" },
+        ],
+        prop: { anim: "M3TrigTwoSizes" },
+      },
+      {
+        scene: "park",
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }],
+        lines: [{ who: "doyun", text: "둘 다 $35^\\circ$인데, 크기가 다르다고 변의 비도 정말 달라질까?" }],
+        prop: { item: "tree" },
       },
     ],
     md: "아래 직각삼각형은 $\\angle A$가 $35^\\circ$로 정해져 있어요. 꼭짓점 B를 끌어 크기를 바꾸면서 값 표시줄의 세 나눗셈 결과를 지켜보세요.",
@@ -73,6 +81,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3TrigSameRatio",
           caption: "∠A는 그대로 두고 크기만 2배, 3배로 키웠어요. 마주 보는 변 ÷ 빗변은 어떻게 되나요?",
+        },
+        {
+          type: "check",
+          key: "same-angle.see",
+          question: {
+            kind: "numeric",
+            prompt: "$\\angle A$의 크기가 그림의 세 삼각형과 같은 직각삼각형을 하나 더 그렸어요. 빗변의 길이가 $40$일 때, $\\angle A$와 마주 보는 변의 길이를 구해 보세요.",
+            answer: 24,
+            hints: ["빗변이 $5$인 삼각형을 몇 배로 키우면 빗변이 $40$이 될까요?", "$\\angle A$가 같으니 세 변이 모두 같은 배로 커져요."],
+            explain: "빗변이 $5$에서 $40$으로 8배가 되면, 마주 보는 변도 $3$의 8배인 $24$가 돼요. $\\dfrac{24}{40} = \\dfrac{3}{5}$이라 변의 비는 그대로예요.",
+          },
         },
         {
           type: "callout",
@@ -377,6 +396,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$\\angle A = 90^\\circ$인 직각삼각형 ABC에서 $\\overline{AB} = 6$, $\\overline{AC} = 8$이에요. 꼭짓점 A에서 빗변 BC에 내린 수선의 발을 D라 하고 $\\angle BAD = x$라고 할 때, $\\sin x$의 값을 구해 보세요.",
+        figure: {
+          anim: "M3FigTrigAltitude",
+          alt: "각 A가 직각인 직각삼각형 ABC예요. 변 AB에 6, 변 AC에 8이 적혀 있고, 빗변 BC가 아래에 놓여 있어요. 꼭짓점 A에서 빗변에 내린 수선의 발이 D이고, 각 BAD에 x가 표시돼 있어요.",
+        },
         answer: 3 / 5,
         hints: ["$\\triangle ABD$와 $\\triangle ABC$에서 $\\angle B$는 공통이에요. 그러면 $\\angle BAD$는 $\\triangle ABC$의 어느 각과 같을까요?", "$x = \\angle C$이니 $\\sin x = \\sin C$예요. $\\overline{BC}$를 먼저 구해요."],
         explain: "$\\triangle ABD$에서 $\\angle BAD = 90^\\circ - \\angle B$이고, $\\triangle ABC$에서 $\\angle C = 90^\\circ - \\angle B$이므로 $x = \\angle C$예요. $\\overline{BC} = \\sqrt{6^2 + 8^2} = 10$이니 $\\sin x = \\sin C = \\dfrac{\\overline{AB}}{\\overline{BC}} = \\dfrac{6}{10} = \\dfrac{3}{5}$이에요.",
@@ -387,18 +410,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "junho", text: "삼각형이 커져도 각이 $35^\\circ$면 변의 비는 그대로네!" },
-        { who: "minseo", text: "그럼 나무까지 거리만 재면 높이도 구할 수 있겠다." },
+        { who: "minseo", text: "커지면 비도 달라질 줄 알았는데, 각이 $35^\\circ$면 그대로였어." },
+        { who: "junho", text: "그럼 나무까지 거리만 재면 높이도 나오겠다!" },
       ],
+      prop: { item: "tree" },
     },
     {
       scene: "park",
-      actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "pago", mood: "happy" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "harin", text: "각 하나만 정해지면 세 변의 비가 다 정해지는 거구나." },
-        { who: "pago", text: "맞아요. 그 비들을 $35^\\circ$의 삼각비라고 해요." },
+        { who: "pago", text: "$35^\\circ$로 정해지는 그 비들을 $35^\\circ$의 **삼각비**라고 해요." },
+        { who: "harin", text: "각 하나가 변의 비를 다 정하는 거구나." },
       ],
     },
   ],
