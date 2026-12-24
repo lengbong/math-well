@@ -37,7 +37,7 @@ const lesson: Lesson = {
         scene: "park",
         actors: [{ who: "harin", mood: "happy" }, { who: "doyun", mood: "worried" }],
         lines: [
-          { who: "harin", text: "왜 꼭 그림이어야 해? 화살표 길이 $\\sqrt{20}$칸만 보내면 되잖아." },
+          { who: "harin", text: "왜 꼭 그림이어야 해? 화살표 길이만 재서 보내면 되잖아." },
           { who: "doyun", text: "그럼 준호가 출발점 둘레를 빙 돌면서 다 파 봐야 해." },
         ],
       },

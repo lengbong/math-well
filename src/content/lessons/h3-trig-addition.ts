@@ -428,7 +428,7 @@ const lesson: Lesson = {
       scene: "classroom",
       actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "doyun", text: "$\\sin 75^\\circ$는 약 $0.966$이었어. 계단처럼 쌓으면 안 됐네." },
+        { who: "doyun", text: "$\\sin 75^\\circ$는 약 $0.966$이었어. 두 사인값을 그냥 더하면 안 됐네." },
         { who: "minseo", text: "높이가 두 조각이야. 조각마다 한 각의 $\\sin$에 다른 각의 $\\cos$이 곱해져." },
       ],
     },

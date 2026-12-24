@@ -31,7 +31,7 @@ const lesson: Lesson = {
         actors: [{ who: "minseo", mood: "neutral" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
           { who: "minseo", text: "한 번을 꼼꼼히 재서 정확히 $90^\\circ$면 똑바로 선\u00a0거지. 또 댈 필요는 없어." },
-          { who: "doyun", text: "텐트 기둥은 앞에서 보면 곧은데, 옆에서 보니 기울어 있던데?" },
+          { who: "doyun", text: "내 텐트 기둥은 앞에서 볼 땐 곧았는데, 옆에서 보니 기울어 있었어." },
         ],
       },
       {

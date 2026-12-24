@@ -25,7 +25,7 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "outdoors",
-        narration: "눈 쌓인 들판",
+        narration: "잔디 썰매장",
         actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "harin" }],
         lines: [
           { who: "junho", text: "썰매에 짐도 실었겠다, 줄로 끌고 간다! 영차!" },
