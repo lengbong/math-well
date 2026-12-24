@@ -2,7 +2,7 @@
  * 중3 원과 현 — 중심에서 현에 내린 수선은 현을 이등분한다(perpendicular-bisects, 확인 문제 바로 앞).
  * 반지름 OA = OB라 △OAB는 이등변삼각형이고, 선 OM을 따라 접으면 △OAM이 △OBM에 꼭 겹친다 → AM = BM.
  * 현을 비스듬하게·짧게·길게 바꿔도 수선의 발 M은 늘 현의 중점이고, 그래서 현의 수직이등분선은 중심 O를 지난다.
- * params.closeup(만화 소품): 접시 조각과 그 양 끝을 이은 현, 현의 한가운데 점(준호가 중심이라고 짐작한 곳).
+ * params.closeup(만화 소품): 접시 조각과 그 양 끝을 이은 현, 현의 한가운데 점(만화에서 중심이라고 짐작한 곳).
  */
 import type { AnimMeta, AnimProps } from "@/content/types";
 import { C, Fade, MathLabel, RightAngle, ease, lerp, mix, pts, r2, seg, type Pt } from "@/anims/kit";
