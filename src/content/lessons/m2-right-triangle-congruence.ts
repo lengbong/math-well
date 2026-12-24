@@ -18,28 +18,25 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "outdoors",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
         prop: { item: "ladder", label: "5 m" },
         lines: [
           { who: "doyun", text: "5 m 사다리를 벽에서 3 m 떨어진 곳에 세웠어." },
-          { who: "minseo", text: "그럼 사다리 끝은 벽의 어느 높이에 닿을까?" },
+          { who: "harin", text: "내일 똑같이 세우면 벽의 같은 높이에 닿을까?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        actors: [{ who: "junho", mood: "thinking" }, { who: "harin", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "두 변과 끼이지 않은 각은 합동 조건이 아니잖아. 높이가 두\u00a0가지일 수도 있어!" },
-          { who: "minseo", text: "정말? 그럼 세울\u00a0때마다 높이가 달라져?" },
+          { who: "junho", text: "두 변과 끼이지 않은 각은 합동 조건이 아니잖아. 높이가 두\u00a0가지일 수도 있어." },
+          { who: "harin", text: "하지만 그 각은 직각이야. 언제 세워도 높이는 같을 것 같은데." },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "벽과 바닥이 직각이면 이야기가 달라질까?" },
-          { who: "pago", text: "똑같은 직각삼각형 두\u00a0개를 붙여 보면 어떨까요?" },
-        ],
+        actors: [{ who: "junho", mood: "neutral" }, { who: "pago", mood: "thinking", pose: "think" }, { who: "harin", mood: "neutral" }],
+        lines: [{ who: "pago", text: "사다리 5 m와 바닥 3 m로 만든 직각삼각형은 한\u00a0가지뿐일까요?" }],
       },
     ],
     md: "선분 AB가 사다리, C가 벽과 바닥의 모서리예요. 꼭짓점 A를 끌어 $\\overline{AB} = 5$, $\\overline{BC} = 3$이 되게 하고, 그런 자리가 또 있는지 찾아보세요.",
@@ -139,8 +136,20 @@ const lesson: Lesson = {
           caption: "두 직각삼각형을 길이가 같은 변끼리 맞대면 어떤 삼각형이 되는지 보세요.",
         },
         {
+          type: "check",
+          key: "rhs.see",
+          question: {
+            kind: "numeric",
+            prompt: "빗변의 길이가 서로 같고 다른 한 변의 길이도 서로 같은 두 직각삼각형을 그림처럼 맞대어 붙였어요. 이번에 생긴 큰 삼각형은 **꼭지각**이 $80^\\circ$예요. 큰 삼각형의 한 밑각은 몇 도일까요?",
+            answer: 50,
+            unit: "°",
+            hints: ["큰 삼각형에서 길이가 같은 두 변은 어느 변인가요?", "세 내각의 합 $180^\\circ$에서 꼭지각을 뺀 나머지를 두 밑각이 똑같이 나눠 가져요."],
+            explain: "두 빗변의 길이가 같아서 큰 삼각형은 이등변삼각형이에요. 두 밑각의 크기가 같으니 $(180^\\circ - 80^\\circ) \\div 2 = 50^\\circ$예요. 처음의 두 직각삼각형으로 보면 $50^\\circ$인 예각을 하나씩 가진 셈이에요.",
+          },
+        },
+        {
           type: "text",
-          md: `두 직각삼각형을 길이가 같은 변끼리 맞대어 붙여요. 직각 두 개가 모여 $180^\\circ$가 되니 밑변이 일직선이 되고, 큰 삼각형이 하나 생겨요.
+          md: `붙이는 과정을 차례로 적어 볼게요. 두 직각삼각형을 길이가 같은 변끼리 맞대어 붙여요. 직각 두 개가 모여 $180^\\circ$가 되니 밑변이 일직선이 되고, 큰 삼각형이 하나 생겨요.
 
 이 큰 삼각형은 두 빗변의 길이가 같으니 **이등변삼각형**이에요. 그래서 두 밑각의 크기가 같고, 처음의 두 직각삼각형은 빗변과 한 예각이 같아져요. RHA 합동이에요.`,
         },
@@ -338,6 +347,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$\\triangle ABC$와 $\\triangle DEF$에서 $\\angle C = \\angle F = 90^\\circ$, $\\overline{AB} = \\overline{DE}$, $\\overline{BC} = \\overline{EF}$예요. $\\angle A = 25^\\circ$일 때 $\\angle E$는 몇 도일까요?",
+        figure: {
+          anim: "M2FigRightTrianglePair",
+          alt: "직각삼각형 두 개가 나란히 있어요. 왼쪽 삼각형 ABC는 각 C가 직각이고 각 A가 25도예요. 돌려 놓은 오른쪽 삼각형 DEF는 각 F가 직각이고 각 E에 물음표가 표시돼 있어요. 변 AB와 DE, 변 BC와 EF에 각각 길이가 같다는 표시가 있어요.",
+        },
         answer: 65,
         unit: "°",
         hints: ["두 삼각형은 어떤 합동인가요? $\\angle E$의 대응각을 찾아보세요.", "$\\triangle ABC$에서 $\\angle B$를 먼저 구해요."],
@@ -385,6 +398,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$\\angle C = 90^\\circ$인 직각삼각형 ABC에서 $\\angle A$의 이등분선이 변 BC와 만나는 점을 D라고 해요. $\\overline{AB} = 10\\text{ cm}$, $\\overline{CD} = 3\\text{ cm}$일 때 $\\triangle ABD$의 넓이는 몇 $\\text{cm}^2$일까요?",
+        figure: {
+          anim: "M2FigBisectorArea",
+          alt: "왼쪽 아래의 각 C가 직각인 삼각형 ABC예요. 꼭짓점 A는 위에, B는 오른쪽 아래에 있어요. A에서 각 A를 똑같이 둘로 나누는 선분이 아래쪽 변 BC 위의 점 D까지 그어져 있어요. 비스듬한 변 AB는 10 cm, 선분 CD는 3 cm이고, 칠해진 삼각형 ABD에 물음표가 표시돼 있어요.",
+        },
         answer: 15,
         unit: "cm²",
         hints: [
@@ -422,13 +439,13 @@ const lesson: Lesson = {
       scene: "outdoors",
       actors: [{ who: "junho", mood: "surprised", pose: "point" }],
       prop: { anim: "M2RhsGlue" },
-      lines: [{ who: "junho", text: "맞대어 붙이니 이등변삼각형이 되네. 직각이 있으면 자리가 하나뿐이구나!" }],
+      lines: [{ who: "junho", text: "직각끼리 맞대니 밑변이 곧게 이어져서 이등변삼각형이 돼. 높이는 하나뿐이네!" }],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "그래서 사다리 끝이 닿는 높이는 한\u00a0가지야." },
+        { who: "harin", text: "그럼 내일 세워도 사다리 끝은 같은 자리에 닿겠다." },
         { who: "pago", text: "빗변과 다른 한 변이 같으면 두 직각삼각형은 합동이에요." },
       ],
     },

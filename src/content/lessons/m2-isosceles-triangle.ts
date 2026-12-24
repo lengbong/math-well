@@ -15,27 +15,27 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "workshop",
-        actors: [{ who: "doyun", mood: "surprised" }, { who: "worker", name: "목수", mood: "happy", pose: "point" }],
+        actors: [{ who: "worker", name: "목수", mood: "happy", pose: "point" }, { who: "harin", mood: "surprised" }],
         prop: { item: "ruler", label: "같은 길이" },
         lines: [
           { who: "worker", text: "서까래 두 개를 똑같은 길이로 잘라 지붕 꼭대기에서 맞대요." },
-          { who: "doyun", text: "양쪽 기울기는 언제 맞춰요?" },
+          { who: "harin", text: "그럼 양쪽 기울기는 언제 맞춰요?" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "worker", name: "목수" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "doyun", mood: "neutral" }],
         lines: [
-          { who: "junho", text: "각도기로 양쪽 각을 하나씩 재서 맞춰야죠!" },
+          { who: "harin", kind: "think", text: "길이를 맞췄다고 각까지 맞진 않지. 각도기로 또 재실 거야." },
+          { who: "doyun", text: "이상하다. 각도기는 보이지도 않는데?" },
+        ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "worker", name: "목수", mood: "proud" }, { who: "harin", mood: "surprised" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
           { who: "worker", text: "각도기는 안 대요. 그래도 양쪽 기울기가 똑같아져요." },
-        ],
-      },
-      {
-        scene: "workshop",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "길이만 맞췄는데 왜 기울기까지 같아질까?" },
-          { who: "pago", text: "지붕 삼각형을 반으로 접어 보면 어떨까요?" },
+          { who: "pago", text: "길이만 맞췄는데 왜 기울기까지 같아질까요?" },
         ],
       },
     ],
@@ -104,18 +104,6 @@ const lesson: Lesson = {
           caption: "꼭지각의 이등분선으로 접으면 B가 어디에 닿는지 보세요.",
         },
         {
-          type: "text",
-          md: `몇 번 재 본 것만으로는 '언제나'라고 말할 수 없어요. 그래서 이미 아는 사실만 써서 까닭을 밝히는데, 이것을 **증명**이라고 해요.
-
-꼭지각 $\\angle A$의 이등분선을 그어 밑변과 만나는 점을 D라고 해요(위젯에서 이등분선을 켜 보세요). $\\triangle ABD$와 $\\triangle ACD$에서
-
-- $\\overline{AB} = \\overline{AC}$ (이등변삼각형)
-- $\\angle BAD = \\angle CAD$ (이등분선)
-- $\\overline{AD}$는 공통
-
-이므로 SAS 합동이에요. 합동인 삼각형의 대응각이니 $\\angle B = \\angle C$예요.`,
-        },
-        {
           type: "check",
           key: "base-angles.2",
           question: {
@@ -126,6 +114,18 @@ const lesson: Lesson = {
             hints: ["세 내각의 합은 $180^\\circ$예요.", "두 밑각의 크기는 같아요. 남은 각을 똑같이 둘로 나눠요."],
             explain: "$\\angle B + \\angle C = 180^\\circ - 40^\\circ = 140^\\circ$이고 $\\angle B = \\angle C$이므로 $\\angle B = 140^\\circ \\div 2 = 70^\\circ$예요.",
           },
+        },
+        {
+          type: "text",
+          md: `방금은 두 밑각의 크기가 같다는 것을 썼어요. 그런데 몇 번 재 본 것만으로는 '언제나'라고 말할 수 없어요. 그래서 이미 아는 사실만 써서 까닭을 밝히는데, 이것을 **증명**이라고 해요.
+
+꼭지각 $\\angle A$의 이등분선을 그어 밑변과 만나는 점을 D라고 해요(위젯에서 이등분선을 켜 보세요). $\\triangle ABD$와 $\\triangle ACD$에서
+
+- $\\overline{AB} = \\overline{AC}$ (이등변삼각형)
+- $\\angle BAD = \\angle CAD$ (이등분선)
+- $\\overline{AD}$는 공통
+
+이므로 SAS 합동이에요. 합동인 삼각형의 대응각이니 $\\angle B = \\angle C$예요.`,
         },
         {
           type: "callout",
@@ -381,6 +381,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$\\overline{AB} = \\overline{AC}$인 이등변삼각형 ABC에서 꼭짓점 C의 외각의 크기가 $110^\\circ$예요. $\\angle A$는 몇 도일까요?",
+        figure: {
+          anim: "M2FigIsoscelesExterior",
+          alt: "꼭짓점 A가 위에, 밑변 BC가 아래에 있는 삼각형 ABC예요. 변 AB와 변 AC에 길이가 같다는 표시가 있어요. 변 BC를 C 쪽으로 늘인 점선과 변 AC 사이의 각은 110도이고, 각 A에 물음표가 표시돼 있어요.",
+        },
         answer: 40,
         unit: "°",
         hints: ["한 꼭짓점에서 내각과 외각의 합은 $180^\\circ$예요.", "$\\angle C$를 구하면 $\\angle B$도 알 수 있어요."],
@@ -432,14 +436,14 @@ const lesson: Lesson = {
       scene: "workshop",
       actors: [{ who: "harin", mood: "happy", pose: "point" }],
       prop: { anim: "M2IsoscelesFold" },
-      lines: [{ who: "harin", text: "반으로 접으니 B가 C에 꼭\u00a0닿아. 그래서 두 밑각이 같구나!" }],
+      lines: [{ who: "harin", text: "각은 따로 맞춰야 하는 줄 알았어. 그런데 접으니 B가 C에 꼭\u00a0닿아!" }],
     },
     {
       scene: "workshop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "worker", name: "목수", mood: "proud" }],
       lines: [
-        { who: "junho", text: "길이만 맞추면 기울기는 저절로 같아지는 거였네." },
-        { who: "pago", text: "두 변의 길이가 같으면 두\u00a0밑각의 크기도 같아요." },
+        { who: "doyun", text: "그래서 각도기가 필요 없으셨군요!" },
+        { who: "worker", text: "두 변의 길이가 같으면 두\u00a0밑각의 크기도 같으니까요." },
       ],
     },
   ],
