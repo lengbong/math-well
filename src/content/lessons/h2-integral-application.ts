@@ -195,7 +195,7 @@ const lesson: Lesson = {
           key: "back-and-forth.see",
           question: {
             kind: "numeric",
-            prompt: "다른 차의 속도 기록은 $v = 6 - 2t$예요. 출발한 뒤 4초 동안 이 차의 바퀴가 구른 거리는 몇 m일까요?",
+            prompt: "다른 차의 속도 기록은 $v(t) = 6 - 2t$ (m/초)예요. 출발한 뒤 4초 동안 이 차의 바퀴가 구른 거리는 몇 m일까요?",
             answer: 10,
             unit: "m",
             hints: ["속도가 0이 되는 때는 3초예요. 그 앞과 뒤의 삼각형 넓이를 따로 구해요.", "앞 삼각형은 밑변 3, 높이 6이고 뒤 삼각형은 밑변 1, 높이 2예요."],
@@ -212,7 +212,7 @@ const lesson: Lesson = {
           key: "back-and-forth.4",
           question: {
             kind: "puzzle",
-            prompt: "시각 $t$를 옮겨, 점 P가 **출발점으로 다시 돌아온 순간**($t > 0$)을 찾아보세요.",
+            prompt: "다시 처음 차($v = 4 - 2t$)예요. 시각 $t$를 옮겨, 점 P가 **출발점으로 다시 돌아온 순간**($t > 0$)을 찾아보세요.",
             widget: "H2IntegralVelocityTrip",
             params: { v: [4, -2], T: 5, t: 1, track: [-3, 6], vView: [-6, 5], dist: false },
             goal: (s) => {

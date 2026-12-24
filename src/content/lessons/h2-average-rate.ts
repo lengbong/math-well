@@ -24,7 +24,7 @@ const lesson: Lesson = {
         prop: { item: "ball", label: "1초 $5$ m · 3초 $45$ m" },
         lines: [
           { who: "doyun", text: "공을 떨어뜨리면 1초 동안 $5\\text{ m}$, 3초 동안 $45\\text{ m}$를 떨어진대." },
-          { who: "junho", text: "1초\u00a0지나고부터 확 빨라지네! 얼마나 빠른 거지?" },
+          { who: "junho", text: "갈수록 확 빨라지네! 1초\u00a0지나고부터는 얼마나 빠른 거지?" },
         ],
       },
       {

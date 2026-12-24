@@ -35,7 +35,7 @@ const lesson: Lesson = {
         scene: "outdoors",
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "doyun", text: "운동장 가로지를 때처럼 하면 돼. $\\sqrt{4^2 + 5^2} = \\sqrt{41}$\u00a0km!" },
+          { who: "doyun", text: "운동장 가로지를 때처럼 하면\u00a0돼. $\\sqrt{4^2 + 5^2} = \\sqrt{41}$\u00a0km!" },
           { who: "minseo", text: "운동장 모서리는 직각이잖아. 여긴 $60^\\circ$인데?" },
         ],
       },

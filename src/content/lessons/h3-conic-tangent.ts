@@ -401,7 +401,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "H3ConicTangentMerge" },
-    tex: "\\begin{gathered} \\dfrac{x^2}{12} + \\dfrac{y^2}{4} = 1, \\quad y = x + k \\\\[4pt] 4x^2 + 6kx + 3k^2 - 12 = 0 \\\\[4pt] \\dfrac{D}{4} = 48 - 3k^2 = 0 \\;\\Rightarrow\\; k = \\pm 4 \\end{gathered}",
+    tex: "\\begin{gathered} \\dfrac{x^2}{12} + \\dfrac{y^2}{4} = 1, \\ \\ y = x + k \\\\[4pt] 4x^2 + 6kx + 3k^2 - 12 = 0 \\\\[4pt] \\dfrac{D}{4} = 48 - 3k^2 = 0 \\Rightarrow k = \\pm 4 \\end{gathered}",
     line: "직선의 식을 넣은 이차방정식이 중근을 가질 때, 곧 $D = 0$일 때 접선이에요.",
   },
 };

@@ -45,7 +45,7 @@ const lesson: Lesson = {
       {
         scene: "street",
         actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "neutral" }],
-        lines: [{ who: "minseo", text: "그럼 미끄러지는 그\u00a0순간, 차는 어느 방향으로 곧게 나간 걸까?" }],
+        lines: [{ who: "minseo", text: "그럼 이 자국은 무슨 방향이지? 미끄러진 그\u00a0순간의 무엇과 같은 걸까?" }],
       },
     ],
     md: "파란 곡선을 커브길이라 생각하고 주황 점을 끌어 보세요. 점마다 곡선에 살짝 댄 **보라 자**는 길과 직각인가요, 차가 달리던 방향인가요?",

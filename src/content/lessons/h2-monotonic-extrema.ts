@@ -463,7 +463,7 @@ const lesson: Lesson = {
       actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "surprised", pose: "think" }],
       lines: [
         { who: "doyun", text: "평평한 곳 앞뒤에서 기울기의 부호가 바뀌는지 보면 되네!" },
-        { who: "junho", text: "$y = x^3$은 잠깐 평평해도 계속 오르더라. 평평하다고 다 꼭대기가 아니었어." },
+        { who: "junho", text: "$y = x^3$은 잠깐 평평해도 계속 오르더라. 평평하다고 다 꼭대기는 아니었어." },
       ],
     },
     {

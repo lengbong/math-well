@@ -32,7 +32,7 @@ const lesson: Lesson = {
         scene: "outdoors",
         actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "harin", text: "아, 표지판만 따라 걸으면 길이 하나로 정해지니까 필요 없나 봐!" },
+          { who: "harin", text: "아, 표지판만 따라 걸으면 길은 하나로 정해지니까 필요 없나 봐!" },
           { who: "minseo", text: "어디서 출발하는지는 안 적혀 있는데…" },
         ],
       },
@@ -113,7 +113,7 @@ const lesson: Lesson = {
             kind: "numeric",
             prompt: "이번에는 점 $(-2, 9)$에서 출발해 같은 표지판을 따라 걸어요. $x = 0$을 지날 때 길의 높이는 얼마일까요?",
             answer: 5,
-            hints: ["그림에서 $(-2, 4)$에서 출발한 길은 $x = 0$을 지날 때 높이가 얼마였나요?", "출발점이 높아진 만큼 길도 통째로 올라가요."],
+            hints: ["그림의 위쪽 길 $y = x^2$은 $x = -2$일 때 높이 4에서 출발했어요. $x = 0$을 지날 때 높이는 얼마였나요?", "출발점이 높아진 만큼 길도 통째로 올라가요."],
             explain: "$(-2, 4)$에서 출발한 길 $y = x^2$은 $x = 0$에서 높이가 0이에요. 출발점이 4에서 9로 5만큼 높아졌으니 길 전체가 5만큼 올라가요. 그래서 이 길은 $y = x^2 + 5$이고, $x = 0$에서 높이는 5예요.",
           },
         },
@@ -459,7 +459,7 @@ const lesson: Lesson = {
       scene: "outdoors",
       actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "harin", text: "같은 세로줄의 표지판이 다 평행하니까, 길이 하나가 아니라 끝없이 많네!" },
+        { who: "harin", text: "같은 세로줄의 표지판이 다 평행하니까, 길은 하나가 아니라 끝없이 많네!" },
         { who: "junho", text: "높은 데서 출발하든 낮은 데서 출발하든 모양은 똑같아." },
       ],
     },
@@ -468,7 +468,7 @@ const lesson: Lesson = {
       actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
       prop: { item: "map" },
       lines: [
-        { who: "minseo", text: "그래서 끝에 $+ C$를 붙여. 지나는 점 하나만 알면 $C$가 정해지고." },
+        { who: "minseo", text: "그래서 부정적분 끝에 $+ C$를 붙여. 지나는 점 하나만 알면 $C$가 정해지고." },
         { who: "doyun", text: "그럼 지도에 높이 하나만 적어\u00a0두면 되겠다!" },
       ],
     },
