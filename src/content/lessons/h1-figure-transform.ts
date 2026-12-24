@@ -20,29 +20,26 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "투명 종이에 깃발을 그렸어요",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
         prop: { item: "paper", label: "투명 종이 깃발" },
         lines: [
           { who: "doyun", text: "종이를 밀거나 축에 대고 뒤집으면 깃발이 옮겨 가." },
-          { who: "minseo", text: "깃대 밑동 P는 지금 $(2, 1)$에 있어." },
+          { who: "harin", text: "깃대 밑동 P는 $(2, 1)$이야. 비스듬한 선에 대고 뒤집어 볼래!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "thinking" }],
         prop: { item: "paper", label: "거울 y = x" },
         lines: [
-          { who: "junho", text: "$y = x$에 대고 뒤집으면 부호가 바뀌니까 $(-2, -1)$이지!" },
-          { who: "harin", text: "거울이 비스듬한데, 왜 부호가 바뀌어?" },
+          { who: "junho", text: "뒤집으면 부호가 바뀌잖아. $y = x$에 뒤집어도 $(-2, -1)$이지!" },
+          { who: "minseo", text: "거긴 원점 건너편인데? 거울은 비스듬한 선이잖아." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "minseo", text: "$(-2, -1)$은 원점 건너편이잖아. 거울 건너편이 맞을까?" },
-          { who: "pago", text: "$y = x$에 뒤집으면 P$(2, 1)$은 어디로 갈까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "doyun", mood: "neutral" }],
+        lines: [{ who: "harin", text: "그럼 거울 $y = x$ 건너편은 어디지? P$(2, 1)$은 어디로 갈까?" }],
       },
     ],
     md: `아래에서 이동을 하나씩 골라 보세요. 특히 $y = x$에 대한 대칭을 고르면 P$(2, 1)$이 어디로 가는지, 주황 $x$좌표와 보라 $y$좌표를 지켜보세요.`,
@@ -170,8 +167,20 @@ const lesson: Lesson = {
           caption: "새 포물선 위의 점 Q를 거꾸로 되돌리면 어디에 떨어지는지, 그래서 식에 무엇이 들어가는지 보세요.",
         },
         {
+          type: "check",
+          key: "slide-figure.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 포물선 $y = x^2$을 왼쪽으로 1, 아래로 3 밀었어요. 새 포물선의 식은 무엇일까요?",
+            choices: ["$y - 3 = (x - 1)^2$", "$y + 3 = (x - 1)^2$", "$y - 3 = (x + 1)^2$", "$y + 3 = (x + 1)^2$"],
+            answer: 3,
+            hints: ["새 포물선 위의 점 Q를 원래 포물선으로 되돌리려면 어느 쪽으로 몇 칸 옮겨야 하나요?", "되돌린 점의 좌표를 $y = x^2$의 $x$, $y$ 자리에 넣어요."],
+            explain: "새 포물선 위의 점 $(x, y)$를 오른쪽으로 1, 위로 3 되돌리면 $(x + 1, y + 3)$이고, 이 점이 $y = x^2$ 위에 있어요. 그래서 $y + 3 = (x + 1)^2$이에요. 꼭짓점도 $(-1, -3)$으로 맞게 가요.",
+          },
+        },
+        {
           type: "text",
-          md: `포물선 $y = x^2$을 오른쪽으로 2, 위로 1 밀었어요. 새 포물선 위의 점 Q$(x, y)$를 **거꾸로** 왼쪽으로 2, 아래로 1 되돌리면 $(x - 2, y - 1)$이고, 이 점은 원래 포물선 위에 떨어져요.
+          md: `다시 그림의 포물선이에요. $y = x^2$을 오른쪽으로 2, 위로 1 밀었어요. 새 포물선 위의 점 Q$(x, y)$를 **거꾸로** 왼쪽으로 2, 아래로 1 되돌리면 $(x - 2, y - 1)$이고, 이 점은 원래 포물선 위에 떨어져요.
 
 원래 포물선 위에 있다는 것은 $y = x^2$에 넣어도 맞는다는 뜻이에요. 그래서 새 포물선의 식은 원래 식의 $x$ 자리에 $x - 2$를, $y$ 자리에 $y - 1$을 넣은 것이에요.`,
         },
@@ -421,19 +430,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
       prop: { item: "paper", label: "P(2, 1) → P′(1, 2)" },
       lines: [
-        { who: "junho", text: "$y = x$에 뒤집으니 부호는 그대로, 두 수가 자리를 바꿨어!" },
-        { who: "harin", text: "그래서 P$(2, 1)$이 거울 건너편 $(1, 2)$로 갔구나." },
+        { who: "junho", text: "부호는 그대로고, 두 수가 자리만 바꿨네! $(1, 2)$로 갔어." },
+        { who: "minseo", text: "거울 $y = x$에서 똑같이 떨어진 건너편이야." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "minseo", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "neutral" }, { who: "harin", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "minseo", text: "포물선을 오른쪽으로 2 밀면 식에는 거꾸로 $x - 2$가 들어가!" },
-        { who: "pago", text: "새 점을 되돌려야 원래 식에 맞기 때문이에요." },
+        { who: "doyun", text: "포물선을 오른쪽으로 2 밀었더니 식에는 거꾸로 $x - 2$가 들어갔어." },
+        { who: "harin", text: "새 점을 되돌려야 원래 식에 맞으니까!" },
       ],
     },
   ],

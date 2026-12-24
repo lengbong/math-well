@@ -18,34 +18,26 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "바둑판처럼 길이 난 동네",
-        actors: [{ who: "minseo", mood: "neutral", pose: "point" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "happy" }],
         prop: { item: "map", label: "가로 4칸 · 세로 3칸" },
-        lines: [{ who: "minseo", text: "우리 집에서 학교까지는 가로 4칸, 세로 3칸을 걸어." }],
+        lines: [
+          { who: "minseo", text: "우리 집에서 학교까지는 가로 4칸, 세로 3칸을 걸어." },
+          { who: "doyun", text: "그럼 내 드론을 띄워 보자. 학교까지 곧장 날아가!" },
+        ],
       },
       {
         scene: "street",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "surprised" }],
+        actors: [{ who: "doyun", mood: "neutral", pose: "point" }, { who: "minseo", mood: "thinking" }],
         prop: { item: "phone", label: "드론 조종" },
         lines: [
-          { who: "doyun", text: "내 드론은 길을 안 따르고 학교까지 곧장 날아가!" },
-          { who: "harin", text: "와, 대각선 지름길이네." },
+          { who: "doyun", text: "옆으로 4칸, 위로 3칸 가는 건 똑같으니까 드론도 7칸 나는 거지." },
+          { who: "minseo", text: "모퉁이를 한\u00a0번도 안 도는데 7칸일까?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
-        lines: [
-          { who: "junho", text: "가로 4칸, 세로 3칸 가는 건 같으니까 드론도 7칸이지!" },
-          { who: "minseo", text: "곧장 날아가도 똑같이 7칸일까?" },
-        ],
-      },
-      {
-        scene: "street",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "7칸보다는 짧아 보이는데…" },
-          { who: "pago", text: "드론의 길은 정확히 몇 칸일까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", mood: "neutral" }],
+        lines: [{ who: "pago", text: "곧장 날아간 거리는 4와\u00a03으로 어떻게 구할까요?" }],
       },
     ],
     md: "아래 그림에서 집은 A, 학교는 B, **초록 선**이 드론의 길이에요. 두 점을 끌어 계단의 모양을 바꿔 보며 초록 선의 길이를 짐작해 보세요.",
@@ -133,6 +125,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H1DistanceStairs",
           caption: "계단의 가로·세로를 축으로 옮기면 칸 수가 어떻게 읽히는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "formula.see",
+          question: {
+            kind: "choice",
+            prompt: "두 점 C$(-1, 4)$, D$(5, 2)$ 사이에도 그림처럼 계단을 그렸어요. 두 점 사이의 거리를 나타낸 식은 무엇일까요?",
+            choices: ["$\\sqrt{4^2 + 2^2}$", "$6 + 2$", "$\\sqrt{6^2 + 2^2}$", "$\\sqrt{6^2 + 6^2}$"],
+            answer: 2,
+            hints: ["가로를 $x$축으로 내려요. $-1$부터 $5$까지는 몇 칸인가요?", "세로를 $y$축으로 옮기면 $2$부터 $4$까지예요. 거리는 이 계단의 빗변이에요."],
+            explain: "가로는 $5 - (-1) = 6$칸, 세로는 $2$부터 $4$까지 $2$칸이에요. 거리는 계단의 빗변이라 $\\sqrt{6^2 + 2^2}$이에요. $6 + 2$는 계단을 따라 걸은 길이예요.",
+          },
         },
         {
           type: "text",
@@ -402,17 +406,20 @@ $(a - 1)^2 + 3^2 = (a - 5)^2 + 1^2$
   outro: [
     {
       scene: "street",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
-      prop: { item: "paper", label: "$4^2 + 3^2 = 5^2$" },
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      prop: { item: "phone", label: "드론의 길 = 빗변" },
       lines: [
-        { who: "minseo", text: "계단의 빗변이니까 $\\sqrt{4^2 + 3^2} = 5$, 드론은 5칸이야!" },
-        { who: "junho", text: "7칸은 걸어가는 길이었구나." },
+        { who: "doyun", text: "7칸은 걸어갈 때 거리였네. 4와\u00a03을 그냥 더하면 안\u00a0됐어." },
+        { who: "minseo", text: "드론은 계단의 빗변이니까 $\\sqrt{4^2 + 3^2}$, 피타고라스 정리야." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "칸 수는 좌표의 차, 거리는 그 계단의 빗변이에요." }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "happy", pose: "cheer" }],
+      lines: [
+        { who: "harin", text: "칸\u00a0수는 좌표의 차니까, 좌표만 알면 거리가 나오는구나." },
+        { who: "junho", text: "그럼 게임 속 사거리도 좌표로 재는 거였네!" },
+      ],
     },
   ],
   summary: {

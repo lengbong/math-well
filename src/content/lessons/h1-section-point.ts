@@ -19,31 +19,29 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "산 아래 정류장에서 산 위 정류장까지",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
         prop: { item: "flag", label: "전망대 자리" },
         lines: [
-          { who: "doyun", text: "케이블카가 3분의 2만큼 올라간 곳에 전망대를 짓는대!" },
-          { who: "minseo", text: "케이블이 곧으니까 그 위에 점 하나만 찍으면 되겠다." },
+          { who: "minseo", text: "케이블카가 3분의 2만큼 올라간 곳에 전망대를 짓는대." },
+          { who: "harin", text: "케이블이 곧으니까 그 위에 점 하나만 찍으면 되겠다." },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "neutral", pose: "think" }, { who: "junho", mood: "surprised" }],
+        prop: { item: "paper", label: "2칸, 3칸" },
         lines: [
-          { who: "junho", text: "3분의 2니까 케이블을 2 : 3으로 나누면 되지!" },
-          { who: "minseo", text: "2 : 3이면 전체가 5칸이 되는데?" },
+          { who: "harin", text: "3분의 2면 2랑 3이니까, 케이블을 2 : 3으로 나누는 거 아니야?" },
+          { who: "junho", text: "어? 2칸, 3칸 그려\u00a0봤더니 다\u00a0해서 5칸인데?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "A 쪽과 B 쪽을 몇 칸씩으로 나눠야 하지?" },
-          { who: "pago", text: "3분의 2 지점을 찍으려면 칸을 어떻게 나눠야 할까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "thinking" }, { who: "minseo", mood: "neutral" }],
+        lines: [{ who: "doyun", text: "3분의 2 지점이 되려면 아래쪽과 위쪽을 몇\u00a0칸씩으로 나눠야 할까?" }],
       },
     ],
-    md: "아래 그림에서 케이블을 똑같은 칸으로 나눠 보세요. A 쪽 칸(주황)과 B 쪽 칸(보라)의 수를 바꾸면 초록 점 P가 움직여요.",
+    md: "아래 그림에서 A는 산 아래, B는 산 위 정류장이에요. 케이블을 똑같은 칸으로 나눠 보세요. A 쪽 칸(주황)과 B 쪽 칸(보라)의 수를 바꾸면 초록 점 P가 움직여요.",
     widget: { widget: "CoordLineSection", params: { A: [-2, 1], B: [4, 4], m: 1, n: 1, formula: "steps" } },
   },
 
@@ -132,10 +130,22 @@ const lesson: Lesson = {
           caption: "똑같이 나눈 칸마다 그린 작은 계단이 그림자를 어떻게 나누는지 보세요.",
         },
         {
+          type: "check",
+          key: "shadow.see",
+          question: {
+            kind: "choice",
+            prompt: "그림에서 A는 그대로 두고 B만 위로 3칸 올려 B$(4, 7)$로 옮겼어요. 그 줄을 다시 $2 : 1$로 나누면 P는 어디일까요?",
+            choices: ["$(2, 6)$", "$(2, 5)$", "$(4, 5)$", "$(2, 3)$"],
+            answer: 1,
+            hints: ["B를 위로만 옮겼어요. $x$축 그림자는 달라졌나요?", "$y$축 그림자는 이제 $1$부터 $7$까지예요. 똑같은 세 조각으로 나누면 한 조각은 몇 칸인가요?"],
+            explain: "$x$축 그림자는 $-2$부터 $4$까지 그대로라 $x$좌표는 $2$예요. $y$축 그림자는 $1$부터 $7$까지 $2$칸씩 세 조각이니, A 쪽 두 조각 끝은 $1 + 4 = 5$예요. B가 3칸 올라가도 P는 3칸의 $\\frac{2}{3}$인 2칸만 올라가요.",
+          },
+        },
+        {
           type: "text",
-          md: `줄을 비스듬히 나눠도 **그림자도 같은 비로** 나뉘어요. 그래서 $x$좌표와 $y$좌표를 수직선에서 하나씩 따로 구하면 돼요.
+          md: `B를 옮겨도, 줄이 비스듬해도 **그림자는 줄과 같은 비로** 나뉘어요. 그래서 $x$좌표와 $y$좌표를 수직선에서 하나씩 따로 구하면 돼요.
 
-A$(-2, 1)$, B$(4, 4)$, $2 : 1$이면
+처음 그림의 A$(-2, 1)$, B$(4, 4)$, $2 : 1$이면
 
 - $x$: $-2$에서 $4$까지 $6$칸, 그 $\\frac{2}{3}$는 $4$칸 → $-2 + 4 = 2$
 - $y$: $1$에서 $4$까지 $3$칸, 그 $\\frac{2}{3}$는 $2$칸 → $1 + 2 = 3$
@@ -393,6 +403,11 @@ G는 A와 BC의 중점 M을 $2 : 1$로 내분하는 점이에요. M의 $x$좌표
       question: {
         kind: "numeric",
         prompt: "점 A$(-2, 3)$과 점 B$(p, q)$를 잇는 선분 AB를 $2 : 1$로 내분하는 점이 P$(2, 1)$이에요. $p + q$의 값은 얼마일까요?",
+        figure: {
+          anim: "H1FigSectionRatio",
+          params: { a: [-2, 3], p: [2, 1], m: 2, n: 1 },
+          alt: "오른쪽 아래로 기울어진 선분 AB가 있고, 왼쪽 위 끝이 A(-2, 3)이에요. 선분 위의 점 P(2, 1)이 선분을 A 쪽 2, B 쪽 1의 비로 나눠요. 오른쪽 아래 끝점은 B(p, q)라고만 적혀 있어요.",
+        },
         answer: 4,
         hints: ["공식에 넣어요: $\\frac{2p + 1 \\cdot (-2)}{3} = 2$.", "$y$좌표도: $\\frac{2q + 1 \\cdot 3}{3} = 1$이에요."],
         explain: "$\\frac{2p - 2}{3} = 2$에서 $p = 4$, $\\frac{2q + 3}{3} = 1$에서 $q = 0$이에요. 그래서 $p + q = 4$예요. 그림으로도 볼 수 있어요. x축 그림자에서 A$(-2)$부터 P$(2)$까지 $4$칸이 주황 2몫이니 1몫은 $2$칸이에요. P에서 보라 1몫, 곧 $2$칸 더 가면 $4$예요.",
@@ -403,19 +418,19 @@ G는 A와 BC의 중점 M을 $2 : 1$로 내분하는 점이에요. M의 $x$좌표
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
-      prop: { item: "paper", label: "전체 3칸 중 A 쪽 2칸" },
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
+      prop: { item: "paper", label: "전체 3칸 중 아래쪽 2칸" },
       lines: [
-        { who: "minseo", text: "전체 3칸 중 A 쪽이 2칸이니까 2 : 1로 나눠야 해." },
-        { who: "junho", text: "2 : 3은 전체가 5칸이라 5분의 2 지점이었구나." },
+        { who: "harin", text: "2 : 3이면 5분의 2밖에 못\u00a0올라간 거였어!" },
+        { who: "junho", text: "3칸으로 나눠서 2칸 올라가면 딱이야. 아래쪽 2, 위쪽 1!" },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "proud", pose: "point" }],
       lines: [
-        { who: "doyun", text: "그림에서 2 : 1로 나누면 전망대는 P$(2, 3)$이야." },
-        { who: "pago", text: "$m : n$으로 나눈 점은 전체의 $\\frac{m}{m + n}$ 지점이에요." },
+        { who: "minseo", text: "$m : n$으로 나눈 점은 전체의 $\\frac{m}{m + n}$ 지점이야." },
+        { who: "doyun", text: "좌표를 그림자에서 하나씩 구하면 전망대는 P$(2, 3)$이야." },
       ],
     },
   ],

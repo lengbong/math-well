@@ -18,29 +18,36 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "캠핑장에서",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "neutral" }],
         prop: { item: "bottle", label: "물통" },
         lines: [
           { who: "doyun", text: "저기 곧게 흐르는 강에서 물을 떠 오자!" },
-          { who: "minseo", text: "물통이 무거우니까 되도록 조금만 걷고 싶어." },
+          { who: "junho", text: "물통이 무거우니까 되도록 조금만 걷고 싶어." },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking" }],
         prop: { item: "map", label: "캠핑장과 강" },
         lines: [
-          { who: "junho", text: "지도에서 강이 아래쪽이니까 똑바로 아래로 가면 제일 가까워!" },
-          { who: "harin", text: "강이 비스듬히 흐르는데도 똑바로 아래가 제일 가까울까?" },
+          { who: "minseo", text: "지도에서 강이 아래쪽이야. 똑바로 아래로 내려가면 제일 가까워." },
+          { who: "harin", text: "강이 비스듬한데? 난\u00a0살짝 비껴서 가\u00a0볼래." },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        narration: "둘이 같은 빠르기로 걸었더니",
+        actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "surprised" }],
         lines: [
-          { who: "minseo", text: "강가 어디로 가느냐에 따라 걷는 길이가 달라지겠네." },
-          { who: "pago", text: "가장 짧은 길은 강과 어떤 각을 이룰까요?" },
+          { who: "harin", text: "강이다! 내가 먼저 닿았어." },
+          { who: "minseo", text: "어? 난 똑바로 내려왔는데 왜 더 멀었지?" },
         ],
+      },
+      {
+        scene: "outdoors",
+        actors: [{ who: "junho", mood: "worried" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        prop: { item: "bottle", label: "가득 찬 물통" },
+        lines: [{ who: "junho", text: "돌아갈 땐 제일 짧은 길로 가자. 그\u00a0길은 강이랑 어떤 각을 이룰까?" }],
       },
     ],
     md: "아래 그림에서 P가 캠핑장, 직선 $l$이 강이에요. 강가의 점 Q를 옮기며 PQ의 길이와, PQ가 강과 이루는 각을 함께 보세요.",
@@ -165,8 +172,20 @@ P를 띠마다 올려 놓고 'P를 넣은 값'을 재 보면 규칙이 있어요
           caption: "값이 한 칸마다 얼마씩 늘어나는지 세어 보고, 계단의 빗변이 거리 띠를 몇 칸 건너는지 보세요.",
         },
         {
+          type: "check",
+          key: "why-root.see",
+          question: {
+            kind: "choice",
+            prompt: "직선이 $8x + 6y - 24 = 0$이면 직선에 수직인 계단은 가로 8칸, 세로 6칸이에요. 이때는 거리 띠를 한 칸 건널 때마다 넣은 값이 얼마씩 커질까요?",
+            choices: ["$5$씩", "$10$씩", "$14$씩", "$100$씩"],
+            answer: 1,
+            hints: ["이번에는 오른쪽으로 1칸마다 $8$, 위로 1칸마다 $6$씩 커져요. 계단을 다 걸으면 값이 얼마나 커질까요?", "계단의 빗변이 띠를 몇 칸 건너는지 구해서 나눠요."],
+            explain: "계단을 다 걸으면 값은 $8 \\cdot 8 + 6 \\cdot 6 = 100$ 커져요. 그동안 빗변은 띠를 $\\sqrt{8^2 + 6^2} = 10$칸 건너니, 한 칸마다 $100 \\div 10 = 10$씩이에요. 직선이 달라지면 띠 한 칸의 값도 달라져요.",
+          },
+        },
+        {
           type: "text",
-          md: `$3x + 4y - 12$에서 $x$가 1 늘면 값은 $3$, $y$가 1 늘면 값은 $4$ 늘어요. 그래서 **가로 3·세로 4 계단**으로 한 번 걸으면 값은 $3 \\cdot 3 + 4 \\cdot 4 = 25$ 늘어요.
+          md: `그림의 직선으로 돌아가 정리해 볼게요. $3x + 4y - 12$에서 $x$가 1 늘면 값은 $3$, $y$가 1 늘면 값은 $4$ 늘어요. 그래서 **가로 3·세로 4 계단**으로 한 번 걸으면 값은 $3 \\cdot 3 + 4 \\cdot 4 = 25$ 늘어요.
 
 이 계단은 직선과 **수직** 방향이에요(직선의 기울기 $-\\frac{3}{4}$, 계단의 기울기 $\\frac{4}{3}$, 곱 $-1$). 그리고 계단의 빗변은 $\\sqrt{3^2 + 4^2} = 5$예요. 곧 수직으로 5칸 가는 동안 값이 25 늘었으니, **거리 1칸마다 값은 5씩** 늘어요.`,
         },
@@ -421,6 +440,11 @@ $3x + 4y + 8 = 0$ 위의 점 $(0, -2)$에서 $3x + 4y - 12 = 0$까지: $\\frac{|
       question: {
         kind: "numeric",
         prompt: "세 점 A$(0, 3)$, B$(4, 0)$, C$(5, 4)$를 꼭짓점으로 하는 삼각형 ABC의 넓이는 얼마일까요?",
+        figure: {
+          anim: "H1FigCoordTriangle",
+          params: { a: [0, 3], b: [4, 0], c: [5, 4] },
+          alt: "좌표평면에 삼각형 ABC가 있어요. A(0, 3)은 y축 위, B(4, 0)은 x축 위에 있고, C(5, 4)는 B보다 조금 오른쪽 위에 있어요. 삼각형 안에 물음표가 적혀 있어요.",
+        },
         answer: 19 / 2,
         hints: ["밑변 AB의 길이는 $\\sqrt{4^2 + 3^2}$이고, 직선 AB는 $3x + 4y - 12 = 0$이에요.", "높이 = 점 C에서 직선 AB까지의 거리예요."],
         explain: "$\\overline{AB} = 5$이고, 높이는 $\\frac{|15 + 16 - 12|}{5} = \\frac{19}{5}$예요. 넓이는 $\\frac{1}{2} \\times 5 \\times \\frac{19}{5} = \\frac{19}{2}$예요.",
@@ -431,18 +455,18 @@ $3x + 4y + 8 = 0$ 위의 점 $(0, -2)$에서 $3x + 4y - 12 = 0$까지: $\\frac{|
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
-      prop: { item: "bottle", label: "물통" },
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      prop: { item: "bottle", label: "가득 찬 물통" },
       lines: [
-        { who: "junho", text: "똑바로 아래가 아니라 강과 직각으로 가는 길이 가장 짧구나!" },
-        { who: "minseo", text: "그 수선의 길이가 캠핑장과 강 사이의 거리야." },
+        { who: "minseo", text: "지도의 아래쪽이 아니라, 강과 직각으로 만나는 길이 가장 짧았어." },
+        { who: "harin", text: "그 수선의 길이가 캠핑장과 강 사이의 거리구나." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "happy" }],
       lines: [
-        { who: "harin", text: "캠핑장을 강의 식에 넣은 값의 크기 ÷ 띠 한 칸의 값이 거리구나!" },
+        { who: "junho", text: "수선을 안 그려도 돼! 식에 넣은 값의 크기를 띠 한\u00a0칸의 값으로 나누면 끝!" },
         { who: "pago", text: "띠를 한 칸 건널 때마다 값이 똑같이 커지니까요." },
       ],
     },
