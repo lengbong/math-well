@@ -1,6 +1,7 @@
 /**
  * 회전체(중1, 입체도형의 성질).
  * 위젯: RevolutionSpinner
+ * 문제 그림: M1FigSpinRect(회전축과 돌리기 전의 직사각형), E6FigSpinPaper(직각삼각형). 돌린 입체와 단면은 그리지 않는다.
  * 레슨 내내 한 그림: 물레. 회전축 오른쪽에 놓인 "옆모습 절반"을 축 둘레로 한 바퀴 돌리면 입체가 된다.
  */
 import type { Lesson } from "@/content/types";
@@ -19,26 +20,26 @@ const lesson: Lesson = {
       {
         scene: "workshop",
         narration: "도자기 공방 체험",
-        actors: [{ who: "teacher", name: "도예 선생님", mood: "happy" }, { who: "doyun", mood: "happy" }],
+        actors: [{ who: "teacher", name: "도예 선생님", mood: "happy" }, { who: "junho", mood: "surprised" }],
         lines: [
           { who: "teacher", text: "물레를 돌리며 옆모습만 손으로 잡으면 둥근 그릇이 돼요." },
-          { who: "doyun", text: "손 모양 하나로 그릇 전체가 생기네!" },
+          { who: "junho", text: "손은 한쪽에만 댔는데 그릇 전체가 생겼어요!" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "teacher", name: "도예 선생님" }, { who: "junho", mood: "proud", pose: "point" }],
+        actors: [{ who: "teacher", name: "도예 선생님" }, { who: "harin", mood: "thinking" }],
         lines: [
           { who: "teacher", text: "다 빚은 그릇을 실로 세로로 반\u00a0갈라 볼게요. 한가운데를 지나게요." },
-          { who: "junho", text: "자른 면에는 손으로 잡은 옆모습 하나만 나오겠지!" },
+          { who: "harin", text: "한쪽 옆모습만 잡았으니, 자른 면에도 그 모양 하나만 나오겠죠?" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "teacher", name: "도예 선생님", mood: "happy" }],
         lines: [
-          { who: "harin", text: "옆모습은 한쪽에만 있었는데, 반대쪽 자른 면은 어떻게 될까?" },
-          { who: "pago", text: "옆모습이 한\u00a0바퀴 도는 동안 반대쪽에는 무엇이 지나갔을까요?" },
+          { who: "doyun", text: "어? 반대쪽에도 흙이 있었는데…" },
+          { who: "teacher", text: "옆모습이 한\u00a0바퀴 도는 동안, 반대쪽에는 무엇이 지나갔을까요?" },
         ],
       },
     ],
@@ -209,6 +210,23 @@ const lesson: Lesson = {
           },
         },
         { type: "anim", anim: "M1RevolutionMirror" },
+        {
+          type: "check",
+          key: "axial-section.see",
+          question: {
+            kind: "choice",
+            prompt: "회전축에서 **떨어진** 직사각형을 한 바퀴 돌려 가운데가 뚫린 입체를 만들었어요. 이 입체를 회전축을 포함하는 평면으로 자르면 단면은 어떤 모양일까요?",
+            figure: {
+              anim: "M1FigSpinRect",
+              params: { width: 2.2, height: 4, gap: 1.6 },
+              alt: "세로로 곧게 선 회전축과, 그 오른쪽에 조금 떨어져 놓인 직사각형 하나가 있어요. 회전축 위쪽에는 도는 방향을 나타내는 화살표가 있어요.",
+            },
+            choices: ["처음 직사각형 하나", "회전축 양쪽에 하나씩, 떨어져 있는 합동인 직사각형 두 개", "회전축까지 꽉 찬 커다란 직사각형 하나", "가운데가 빈 고리 모양"],
+            answer: 1,
+            hints: ["처음 직사각형이 반 바퀴 돌면 어디에 오나요?", "회전축 둘레는 비어 있어요. 그 자리는 잘라도 단면이 생기지 않아요."],
+            explain: "반 바퀴 돌면 회전축 반대쪽에 뒤집힌 직사각형이 와요. 회전축 둘레는 비어 있으니, 단면은 양쪽에 하나씩 떨어져 있는 합동인 직사각형 두 개예요. 이 단면도 회전축이 대칭축인 선대칭도형이에요. 고리 모양은 회전축에 **수직**인 평면으로 자를 때 나와요.",
+          },
+        },
         {
           type: "callout",
           tone: "idea",
@@ -387,6 +405,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "가로 3 cm, 세로 5 cm인 직사각형을 세로 변을 회전축으로 하여 돌렸어요. 이 회전체를 회전축을 포함하는 평면으로 자른 단면의 넓이는 몇 $\\text{cm}^2$일까요?",
+        figure: {
+          anim: "M1FigSpinRect",
+          params: { width: 3, height: 5, labels: true },
+          alt: "세로로 곧게 선 회전축에 직사각형의 세로 변이 붙어 있어요. 직사각형의 가로에 3 cm, 세로에 5 cm라고 적혀 있고, 회전축 위쪽에는 도는 방향을 나타내는 화살표가 있어요.",
+        },
         answer: 30,
         unit: "cm²",
         hints: ["단면은 처음 직사각형과 뒤집은 직사각형을 붙인 모양이에요.", "가로가 $3 \\times 2 = 6$ cm가 돼요."],
@@ -419,6 +442,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "직각을 낀 두 변의 길이가 3 cm, 4 cm인 직각삼각형을 길이가 4 cm인 변을 회전축으로 하여 돌렸어요. 이 원뿔을 회전축을 포함하는 평면으로 자른 단면의 넓이는 몇 $\\text{cm}^2$일까요?",
+        figure: {
+          anim: "E6FigSpinPaper",
+          params: { paper: "triangle", height: 4, radius: 3 },
+          alt: "세로로 곧게 선 회전축에 직각삼각형이 붙어 있어요. 회전축에 붙은 변에 4 cm, 바닥에 놓인 변에 3 cm라고 적혀 있고, 두 변이 만나는 곳에 직각 표시가 있어요.",
+        },
         answer: 12,
         unit: "cm²",
         hints: ["단면은 이등변삼각형이에요. 밑변과 높이를 찾아요.", "밑변은 밑면의 지름 $3 \\times 2$, 높이는 4예요."],
@@ -430,16 +458,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "workshop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "junho", text: "옆모습이 반 바퀴 돌면 반대쪽에 뒤집혀 오니까, 자른 면은 양쪽이 똑같구나!" },
-        { who: "doyun", text: "가운데 선을 따라 접으면 꼭 겹치겠네." },
+        { who: "harin", text: "반\u00a0바퀴 돌면 옆모습이 반대쪽에 뒤집혀 오네! 자른 면은 하나가 아니라 양쪽이야." },
+        { who: "doyun", text: "가운데 선을 따라 접으면 꼭 겹치겠다." },
       ],
     },
     {
       scene: "workshop",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "축을 품은 단면은 언제나 회전축이 대칭축인 선대칭도형이에요." }],
+      actors: [{ who: "teacher", name: "도예 선생님", mood: "happy" }, { who: "junho", mood: "proud" }],
+      lines: [
+        { who: "teacher", text: "그 가운데 선이 회전축이에요. 축을 품은 단면은 언제나 선대칭도형이지요." },
+        { who: "junho", text: "물레는 반만 잡아도 나머지 반을 그려 주네요!" },
+      ],
     },
   ],
   summary: {

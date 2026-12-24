@@ -4,6 +4,7 @@
  * - 겉넓이 = 포장지 펼치기. 주황 밑면 2장 + 초록 옆면 띠 1장. 띠의 아래 변(파란 선)이 곧 밑면의 둘레.
  * - 부피 = 밑면과 똑같은 판(두께 1 cm)을 높이만큼 쌓기.
  * 위젯: PrismCylinderUnroller
+ * 문제 그림: M1FigTankStone(수조에 잠긴 돌)
  */
 import type { Lesson } from "@/content/types";
 import type { PrismCylinderState } from "@/widgets/PrismCylinderUnroller";
@@ -20,26 +21,26 @@ const lesson: Lesson = {
       {
         scene: "workshop",
         narration: "음료 캔 공장 견학",
-        actors: [{ who: "worker", name: "공장 직원", mood: "happy" }, { who: "doyun", mood: "happy" }],
+        actors: [{ who: "worker", name: "공장 직원", mood: "happy" }, { who: "harin", mood: "happy" }],
         lines: [
           { who: "worker", text: "캔 하나에 드는 금속판의 넓이와 담기는 음료의 양을 꼭 계산해요." },
-          { who: "doyun", text: "겉을 싸는 넓이랑 안에 담기는 양이네!" },
+          { who: "harin", text: "겉을 싸는 넓이랑 안에 담기는 양이네요!" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "worried" }, { who: "doyun", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "상자는 자로 재서 곱하면 되지만, 캔은 둥글어서 계산이 안 돼!" },
-          { who: "minseo", text: "옆면은 둥글고, 위아래는 동그란 원이야." },
+          { who: "minseo", text: "상자는 자로 재서 곱하면 되는데, 캔은 옆면이 둥글어서 자로 못 재. 계산은 어렵겠어." },
+          { who: "doyun", text: "과자 통 옆에 붙은 종이는 벗기면 펴지던데…" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "worker", name: "공장 직원", mood: "happy" }],
         lines: [
-          { who: "harin", text: "둥근 캔도 상자처럼 계산으로 구할 수 있을까?" },
-          { who: "pago", text: "둥근 옆면을 펴거나 캔을 잘라 붙이면 어떤 모양이 될까요?" },
+          { who: "junho", text: "이 캔, 펴 봐도 돼요? 잘라 봐도 돼요?" },
+          { who: "worker", text: "좋아요. 옆면을 펴거나 캔을 잘게 잘라 붙이면 어떤 모양이 될까요?" },
         ],
       },
     ],
@@ -199,8 +200,20 @@ const lesson: Lesson = {
         },
         { type: "anim", anim: "M1CylinderWedgeBrick" },
         {
+          type: "check",
+          key: "cylinder-volume.see",
+          question: {
+            kind: "choice",
+            prompt: "원기둥을 그림처럼 잘게 잘라 직육면체에 가깝게 붙였어요. 처음 원기둥과 견주어 **달라지는 것**은 무엇일까요?",
+            choices: ["부피", "윗면의 넓이", "높이", "겉넓이"],
+            answer: 3,
+            hints: ["조각을 자리만 옮겨 붙였어요. 버리거나 더한 조각이 있나요?", "직육면체의 양 끝에 있는 면은 처음 원기둥에서 어디에 있었나요?"],
+            explain: "조각을 옮겨 붙이기만 했으니 부피도, 윗면의 넓이와 높이도 그대로예요. 그런데 직육면체의 양 끝에는 원기둥 **안쪽**에 있던 잘린 면이 새로 드러나요. 그만큼 겉넓이가 늘어나요.",
+          },
+        },
+        {
           type: "text",
-          md: "원기둥은 **동그란 판**을 쌓은 거예요. 판 한 장의 넓이는 원의 넓이 $\\pi r^2$(반지름 × 반지름 × 원주율)이니, $h$장 쌓으면 부피는 $\\pi r^2 \\times h$예요.",
+          md: "위젯에서처럼 쌓아서 구해도 같아요. 원기둥은 **동그란 판**을 쌓은 거예요. 판 한 장의 넓이는 원의 넓이 $\\pi r^2$(반지름 × 반지름 × 원주율)이니, $h$장 쌓으면 부피는 $\\pi r^2 \\times h$예요.",
         },
         { type: "math", tex: "V = \\pi r^2 h" },
         {
@@ -420,6 +433,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "밑면의 가로가 10 cm, 세로가 8 cm인 직육면체 수조에 물이 들어 있어요. 돌을 넣어 완전히 잠기게 했더니 물의 높이가 3 cm 올라갔어요. 돌의 부피는 몇 $\\text{cm}^3$일까요?",
+        figure: {
+          anim: "M1FigTankStone",
+          alt: "직육면체 모양 수조의 물속에 돌이 완전히 잠겨 있어요. 밑면의 가로에 10 cm, 세로에 8 cm라고 적혀 있어요. 돌을 넣기 전의 물 높이는 점선이고, 지금 물 높이는 그보다 3 cm 위예요. 돌에 물음표가 있어요.",
+        },
         answer: 240,
         unit: "cm³",
         hints: ["돌이 들어간 만큼 물이 밀려 올라가요.", "올라간 물은 밑면이 $10 \\times 8$, 높이가 3인 직육면체 모양이에요."],
@@ -431,18 +448,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "workshop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "junho", text: "옆면은 펴면 직사각형, 캔은 잘게 잘라 붙이면 직육면체에 가까워지는구나!" },
-        { who: "doyun", text: "그럼 둥근 캔도 상자처럼 곱해서 구하면 되겠네." },
+        { who: "minseo", text: "둥근 옆면도 펴면 직사각형이라 계산할 수 있어! 금속판은 원 2장에 직사각형 1장." },
+        { who: "doyun", text: "과자 통 종이도 펴니까 네모였거든." },
       ],
     },
     {
       scene: "workshop",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "worker", name: "공장 직원", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "금속판은 원 2장과 직사각형 1장이야." },
-        { who: "pago", text: "기둥의 부피는 언제나 (밑넓이) × (높이)예요." },
+        { who: "junho", text: "캔을 잘게 잘라 붙이니까 상자랑 거의 똑같아졌어요!" },
+        { who: "worker", text: "그래서 캔의 부피도 상자처럼 (밑넓이) × (높이)로 구해요." },
       ],
     },
   ],
