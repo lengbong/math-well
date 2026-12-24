@@ -15,27 +15,27 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "outdoors",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
         prop: { item: "map", label: "세 마을" },
         lines: [
-          { who: "doyun", text: "세 마을 A, B, C가 함께 쓸 학교를 짓는대." },
+          { who: "harin", text: "세 마을 A, B, C가 함께 쓸 학교를 짓는대." },
           { who: "minseo", text: "어느 마을에서 가도 거리가 같아야 공평하겠다." },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "worried" }],
         lines: [
-          { who: "junho", text: "A와 B 딱 한가운데에 지으면 되지!" },
+          { who: "doyun", text: "친구 만날 때도 중간에서 보잖아. A와 B 한가운데가 딱이야." },
           { who: "minseo", text: "그럼 C 마을 아이들만 훨씬 멀리 걸어야 해." },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "harin", text: "세 마을에서 모두 같은 거리인 곳이 있기는 할까?" },
-          { who: "pago", text: "두 마을에서 같은 거리인 곳부터 모아 보면 어떨까요?" },
+          { who: "doyun", text: "아, C 마을도 있었지. 자리를 다시 찾아야겠네." },
+          { who: "harin", text: "그런데 세 마을에서 모두 같은 거리인 곳이 있기는 할까?" },
         ],
       },
     ],
@@ -63,6 +63,24 @@ const lesson: Lesson = {
         { type: "anim", anim: "M2CircumcenterCircles", caption: "수직이등분선 위의 점을 중심으로 원을 그리면 어느 꼭짓점을 지나는지 보세요." },
         {
           type: "check",
+          key: "circumcenter.see",
+          question: {
+            kind: "choice",
+            prompt: "그림의 마지막 장면에서 점 O를 **변 AB의 수직이등분선을 따라** 조금 옮겨요. 옮긴 점을 중심으로 꼭짓점 A를 지나는 원을 그리면, 이 원은 어느 꼭짓점을 지날까요?",
+            choices: ["A만 지나요", "A와 C를 지나요", "A와 B를 지나요", "A, B, C를 모두 지나요"],
+            answer: 2,
+            hints: ["변 AB의 수직이등분선 위의 점에서는 어느 두 꼭짓점까지의 거리가 같나요?", "옮긴 점이 변 BC의 수직이등분선 위에도 남아 있는지 보세요."],
+            explain: "옮긴 점은 아직 변 AB의 수직이등분선 위에 있어서 A와 B까지의 거리가 같아요. 하지만 변 BC의 수직이등분선에서는 벗어났으니 C까지의 거리는 달라요. 그래서 원은 A와 B만 지나요.",
+          },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          title: "외심과 외접원",
+          md: "삼각형의 **세 변의 수직이등분선은 한 점에서 만나요.** 이 점 O가 **외심**이고, 외심에서 세 꼭짓점까지의 거리는 같아요. 그래서 O를 중심으로 세 꼭짓점을 모두 지나는 원을 그릴 수 있어요. 이 원이 **외접원**이에요.",
+        },
+        {
+          type: "check",
           key: "circumcenter.2",
           question: {
             kind: "numeric",
@@ -72,12 +90,6 @@ const lesson: Lesson = {
             hints: ["외심에서 세 꼭짓점까지의 거리는 어떤 관계인가요?"],
             explain: "외심에서 세 꼭짓점까지의 거리는 모두 같아요. $\\overline{OB} = \\overline{OC} = 5\\text{ cm}$이므로 합은 10 cm예요.",
           },
-        },
-        {
-          type: "callout",
-          tone: "idea",
-          title: "외심과 외접원",
-          md: "삼각형의 **세 변의 수직이등분선은 한 점에서 만나요.** 이 점 O가 **외심**이고, 외심에서 세 꼭짓점까지의 거리는 같아요. 그래서 O를 중심으로 세 꼭짓점을 모두 지나는 원을 그릴 수 있어요. 이 원이 **외접원**이에요.",
         },
       ],
     },
@@ -155,6 +167,18 @@ const lesson: Lesson = {
           md: "원과 직선이 한 점에서만 만날 때 직선이 원에 **접한다**고 하고, 그 직선을 **접선**, 만나는 점을 **접점**이라고 해요. 접선은 접점을 지나는 반지름과 수직이에요.",
         },
         { type: "anim", anim: "M2IncenterCircles", caption: "각의 이등분선 위의 점을 중심으로 원을 그리면 어느 변에 접하는지 보세요." },
+        {
+          type: "check",
+          key: "incenter.see",
+          question: {
+            kind: "choice",
+            prompt: "$\\triangle ABC$의 안쪽에 점 P가 있어요. P에서 세 변 AB, BC, CA까지의 거리는 차례로 5 cm, 3 cm, 3 cm예요. P는 어디에 있을까요?",
+            choices: ["세 내각의 이등분선이 만나는 점", "$\\angle A$의 이등분선 위", "$\\angle B$의 이등분선 위", "$\\angle C$의 이등분선 위"],
+            answer: 3,
+            hints: ["P에서 거리가 같은 두 변을 먼저 찾아보세요.", "그 두 변이 함께 만드는 각은 어느 꼭짓점에 있나요?"],
+            explain: "P는 두 변 BC, CA에서 같은 거리에 있으니, 두 변이 만드는 $\\angle C$의 이등분선 위에 있어요. 변 AB까지의 거리는 다르니 세 이등분선이 만나는 점은 아니에요.",
+          },
+        },
         {
           type: "callout",
           tone: "idea",
@@ -389,6 +413,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "점 O가 예각삼각형 ABC의 외심이에요. $\\angle OBC = 30^\\circ$, $\\angle OCA = 25^\\circ$일 때 $\\angle OAB$는 몇 도일까요?",
+        figure: {
+          anim: "M2FigCenterAngles",
+          params: { center: "circum" },
+          alt: "꼭짓점 A가 위에, B와 C가 왼쪽 아래와 오른쪽 아래에 있는 삼각형 ABC예요. 안쪽의 점 O에서 세 꼭짓점으로 선분이 그어져 있어요. 각 OBC는 30도, 각 OCA는 25도이고, 각 OAB에 물음표가 표시돼 있어요.",
+        },
         answer: 35,
         unit: "°",
         hints: ["$\\triangle OAB$, $\\triangle OBC$, $\\triangle OCA$는 모두 이등변삼각형이에요.", "$\\angle OAB + \\angle OBC + \\angle OCA$는 몇 도인가요?"],
@@ -419,6 +448,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "점 I가 $\\triangle ABC$의 내심이고 $\\angle BIC = 125^\\circ$예요. $\\angle A$는 몇 도일까요?",
+        figure: {
+          anim: "M2FigCenterAngles",
+          params: { center: "in" },
+          alt: "꼭짓점 A가 위에, B와 C가 왼쪽 아래와 오른쪽 아래에 있는 삼각형 ABC예요. 안쪽의 점 I에서 B와 C로 선분이 그어져 있어요. 각 BIC는 125도이고, 각 A에 물음표가 표시돼 있어요.",
+        },
         answer: 70,
         unit: "°",
         hints: ["$\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A$예요.", "$\\triangle IBC$에서 $\\angle IBC + \\angle ICB$를 먼저 구해도 돼요."],
@@ -432,6 +466,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "세 변의 길이가 6 cm, 8 cm, 10 cm인 직각삼각형이 있어요. 이 삼각형의 내접원의 반지름의 길이는 몇 cm일까요?",
+        figure: {
+          anim: "M2FigInradius",
+          alt: "왼쪽 아래가 직각인 직각삼각형이에요. 세로 변은 6 cm, 가로 변은 8 cm, 비스듬한 변은 10 cm예요. 안쪽에 세 변에 모두 닿는 원이 있고, 원의 중심에서 가로 변에 그은 반지름에 물음표가 표시돼 있어요.",
+        },
         answer: 2,
         unit: "cm",
         hints: [
@@ -446,16 +484,16 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised", pose: "point" }],
       prop: { anim: "M2CircumcenterCircles" },
-      lines: [{ who: "harin", text: "두 마을씩 같은 거리인 선을 그으니 딱 한 점에서 만나. 거기가 학교 자리야!" }],
+      lines: [{ who: "doyun", text: "A와 B 한가운데가 아니라, 세\u00a0수직이등분선이 만나는 여기가 학교 자리네!" }],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "pago", mood: "happy" }],
       lines: [
-        { who: "junho", text: "한가운데가 아니라 수직이등분선이 만나는 점이었네." },
-        { who: "pago", text: "세 변의 수직이등분선이 만나는 그 점이 외심이에요." },
+        { who: "harin", text: "세 마을에서 거리가 똑같은 곳이 정말 있었어." },
+        { who: "pago", text: "세 꼭짓점에서 같은 거리에 있는 그 점이 외심이에요." },
       ],
     },
   ],

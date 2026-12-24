@@ -15,27 +15,24 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "workshop",
-        actors: [{ who: "worker", name: "목수", mood: "happy", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        actors: [{ who: "worker", name: "목수", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
         lines: [
           { who: "worker", text: "문틀이 반듯한지는 줄자로 대각선 두 개만 재 보면 알아요." },
-          { who: "doyun", text: "직각자를 안 대고요?" },
+          { who: "junho", text: "직각자를 안 대고요?" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "neutral", pose: "point" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "길이를 재서 각을 어떻게 알아? 직각은 각도기로 재야지!" },
-          { who: "minseo", text: "기울어진 틀은 한쪽 대각선이 더 길어 보이긴 해." },
+          { who: "doyun", text: "길이로 각을 어떻게 알아? 집에서 선반 달 때도 직각은 각도기로 쟀어." },
+          { who: "minseo", text: "그런데 기울어진 틀은 한쪽 대각선이 더 길어 보여." },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "대각선 길이만 재고 어떻게 직각인지 알 수 있을까?" },
-          { who: "pago", text: "대각선으로 나뉜 두 삼각형을 포개어 보면 어떨까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "thinking" }, { who: "worker", name: "목수", mood: "happy" }],
+        lines: [{ who: "junho", text: "대각선 길이만 쟀는데, 네 각이 직각인지 어떻게 알 수 있어요?" }],
       },
     ],
     md: `아래 평행사변형을 기울였다 세웠다 해 보세요. 점검표의 '한 내각이 직각'과 '두 대각선의 길이가 같음'은 언제 켜지나요?`,
@@ -65,8 +62,20 @@ const lesson: Lesson = {
         },
         { type: "anim", anim: "M2RectangleDiagonals", caption: "삼각형 DCB를 뒤집어 삼각형 ABC와 견주면 두 대각선의 길이가 언제 같아지는지 보세요." },
         {
+          type: "check",
+          key: "rectangle.see",
+          question: {
+            kind: "choice",
+            prompt: "반듯하게 세운 틀을 이번에는 **왼쪽으로** 기울여 $\\angle B = 100^\\circ$인 평행사변형을 만들었어요. 두 대각선의 길이는 어떻게 될까요?",
+            choices: ["그대로 같아요", "$\\overline{DB}$가 $\\overline{AC}$보다 길어요", "$\\overline{AC}$가 $\\overline{DB}$보다 길어요"],
+            answer: 2,
+            hints: ["이웃한 두 각의 크기의 합은 $180^\\circ$예요. $\\angle C$는 몇 도가 되나요?", "그림에서 틀이 오른쪽으로 기울었을 때는 어느 각이 더 컸고, 어느 대각선이 더 길었나요?"],
+            explain: "$\\angle C = 80^\\circ$이니 이번에는 $\\angle B$가 $\\angle C$보다 커요. 두 변의 길이가 같을 때 끼인각이 클수록 맞은편 변이 길어지므로, $\\angle B$의 맞은편인 $\\overline{AC}$가 더 길어요. 그림에서는 $\\angle C$가 더 커서 $\\overline{DB}$가 길었어요.",
+          },
+        },
+        {
           type: "text",
-          md: "직사각형 ABCD에서 $\\triangle ABC$와 $\\triangle DCB$를 보면 $\\overline{AB} = \\overline{DC}$, $\\angle ABC = \\angle DCB = 90^\\circ$, $\\overline{BC}$는 공통이에요. SAS 합동이므로 $\\overline{AC} = \\overline{DB}$예요. 평행사변형이니 두 대각선은 서로를 이등분하기도 해요.",
+          md: "다시 반듯한 틀로 돌아와요. 직사각형 ABCD에서 $\\triangle ABC$와 $\\triangle DCB$를 보면 $\\overline{AB} = \\overline{DC}$, $\\angle ABC = \\angle DCB = 90^\\circ$, $\\overline{BC}$는 공통이에요. SAS 합동이므로 $\\overline{AC} = \\overline{DB}$예요. 평행사변형이니 두 대각선은 서로를 이등분하기도 해요.",
         },
         {
           type: "callout",
@@ -421,6 +430,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "정사각형 ABCD의 내부에 점 E가 있고 $\\triangle EBC$는 정삼각형이에요. $\\angle AEB$는 몇 도일까요?",
+        figure: {
+          anim: "M2FigSquareTriangle",
+          alt: "왼쪽 위부터 시계 반대 방향으로 A, B, C, D인 정사각형이에요. 안쪽에 점 E가 있고 삼각형 EBC의 세 변에 길이가 같다는 표시가 있어요. A와 E를 잇는 선분이 있고, 각 AEB에 물음표가 표시돼 있어요.",
+        },
         answer: 75,
         unit: "°",
         hints: [
@@ -435,15 +448,15 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "workshop",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }],
       prop: { anim: "M2RectangleDiagonals" },
-      lines: [{ who: "harin", text: "두 대각선은 네 각이 직각일 때만 길이가 같아. 그래서 줄자로 알 수 있구나!" }],
+      lines: [{ who: "doyun", text: "기울면 한쪽 대각선이 길어지고, 직각일 때만 둘이 같아. 줄자로 충분하네!" }],
     },
     {
       scene: "workshop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "pago", mood: "happy" }],
       lines: [
-        { who: "junho", text: "길이만 재도 직각인지 알 수 있었네!" },
+        { who: "junho", text: "다음 문틀은 내가 재 볼래. 대각선 두 개면 끝이야!" },
         { who: "pago", text: "평행사변형에서 두 대각선의 길이가 같으면 직사각형이에요." },
       ],
     },

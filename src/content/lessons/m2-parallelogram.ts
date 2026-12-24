@@ -15,28 +15,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "street",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        narration: "주차장 차단기가 올라가요",
+        actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
         prop: { item: "car", label: "주차장" },
         lines: [
-          { who: "doyun", text: "주차장 차단기가 올라가도 두 막대가 끝까지 나란해." },
-          { who: "minseo", text: "막대 네 개로 된 틀이 통째로 기울어지는 거야." },
+          { who: "harin", text: "올라가는 동안에도 두 막대가 끝까지 나란하네?" },
+          { who: "doyun", text: "막대 네 개로 된 틀이 통째로 기울어지는 거야." },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "다 같이 기울어지니까 네 각은 늘 서로 같겠지!" },
-          { who: "minseo", text: "그런데 납작해진 쪽 각이 더 작아 보여." },
+          { who: "minseo", text: "막대 길이는 그대로고 다 같이 기울지? 그러니 네 각은 늘 서로 같아." },
+          { who: "harin", text: "그런데 왜 납작해진 쪽은 더 뾰족해 보이지?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "이리저리 기울여도 그대로인 건 뭘까?" },
-          { who: "pago", text: "대각선을 하나 긋고 두 삼각형을 비교해 보면 어떨까요?" },
-        ],
+        actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "thinking" }],
+        lines: [{ who: "doyun", text: "두 막대가 나란한 것 말고도, 아무리 기울여도 그대로인 게 있을까?" }],
       },
     ],
     md: `아래는 **두 쌍의 대변이 각각 평행한 사각형**, 곧 평행사변형이에요. 꼭짓점을 끌어 이리저리 기울여 보며, 모양이 바뀌어도 변하지 않는 것을 찾아보세요.`,
@@ -62,16 +60,6 @@ const lesson: Lesson = {
         },
         { type: "anim", anim: "M2ParallelogramHalfTurn", caption: "대각선 AC로 나눈 두 삼각형 가운데 하나를 반 바퀴 돌리면 무엇끼리 포개지는지 보세요." },
         {
-          type: "text",
-          md: `까닭은 대각선 하나로 설명돼요. 대각선 AC를 그으면 $\\triangle ABC$와 $\\triangle CDA$에서
-
-- $\\angle BAC = \\angle DCA$ ($\\overline{AB} \\parallel \\overline{DC}$의 엇각)
-- $\\angle BCA = \\angle DAC$ ($\\overline{AD} \\parallel \\overline{BC}$의 엇각)
-- $\\overline{AC}$는 공통
-
-이므로 ASA 합동이에요. 그래서 $\\overline{AB} = \\overline{CD}$, $\\overline{BC} = \\overline{DA}$이고 $\\angle B = \\angle D$예요.`,
-        },
-        {
           type: "check",
           key: "sides-angles.3",
           question: {
@@ -82,6 +70,16 @@ const lesson: Lesson = {
             hints: ["$\\angle A$와 $\\angle B$는 대각이 아니라 이웃한 각이에요.", "$\\overline{AD} \\parallel \\overline{BC}$일 때 이웃한 두 각을 더하면 얼마였나요?"],
             explain: "대각의 크기가 같으니 $\\angle A = \\angle C$, $\\angle B = \\angle D$이고 네 각의 합이 $360^\\circ$예요. 그래서 $\\angle A + \\angle B = 180^\\circ$, $\\angle B = 180^\\circ - 110^\\circ = 70^\\circ$예요.",
           },
+        },
+        {
+          type: "text",
+          md: `그림에서 두 삼각형이 꼭 포개진 까닭은 대각선 하나로 설명돼요. 대각선 AC를 그으면 $\\triangle ABC$와 $\\triangle CDA$에서
+
+- $\\angle BAC = \\angle DCA$ ($\\overline{AB} \\parallel \\overline{DC}$의 엇각)
+- $\\angle BCA = \\angle DAC$ ($\\overline{AD} \\parallel \\overline{BC}$의 엇각)
+- $\\overline{AC}$는 공통
+
+이므로 ASA 합동이에요. 그래서 $\\overline{AB} = \\overline{CD}$, $\\overline{BC} = \\overline{DA}$이고 $\\angle B = \\angle D$예요.`,
         },
         {
           type: "callout",
@@ -347,6 +345,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "평행사변형 ABCD의 두 대각선이 점 O에서 만나요. $\\overline{AC} = 12\\text{ cm}$, $\\overline{BD} = 16\\text{ cm}$, $\\overline{AB} = 9\\text{ cm}$일 때 $\\triangle OAB$의 둘레의 길이는 몇 cm일까요?",
+        figure: {
+          anim: "M2FigDiagonalTriangle",
+          alt: "왼쪽 위부터 시계 반대 방향으로 A, B, C, D인 평행사변형이에요. 두 대각선 AC와 BD가 점 O에서 만나요. 왼쪽 변 AB는 9 cm, 대각선 AC는 12 cm, 대각선 BD는 16 cm예요. 삼각형 OAB가 칠해져 있고 물음표가 표시돼 있어요.",
+        },
         answer: 23,
         unit: "cm",
         hints: ["$\\overline{OA}$와 $\\overline{OB}$는 각각 어느 대각선의 절반인가요?"],
@@ -392,6 +394,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "평행사변형 ABCD에서 $\\overline{AB} = 6\\text{ cm}$, $\\overline{AD} = 9\\text{ cm}$예요. $\\angle A$의 이등분선이 변 BC와 만나는 점을 E라고 할 때, $\\overline{EC}$의 길이는 몇 cm일까요?",
+        figure: {
+          anim: "M2FigParallelogramBisector",
+          alt: "왼쪽 위부터 시계 반대 방향으로 A, B, C, D인 평행사변형이에요. 왼쪽 변 AB는 6 cm, 위쪽 변 AD는 9 cm예요. 꼭짓점 A에서 각 A를 똑같이 둘로 나누는 선분이 아래쪽 변 BC 위의 점 E까지 그어져 있고, 선분 EC에 물음표가 표시돼 있어요.",
+        },
         answer: 3,
         unit: "cm",
         hints: [
@@ -406,16 +412,16 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised", pose: "think" }],
       prop: { anim: "M2ParallelogramHalfTurn" },
-      lines: [{ who: "harin", text: "대각선으로 자른 두 삼각형은 반 바퀴 돌리면 꼭 겹쳐!" }],
+      lines: [{ who: "minseo", text: "네 각이 다 같은 게 아니었네. 반\u00a0바퀴 돌리니 마주 보는 각끼리 겹쳐!" }],
     },
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "doyun", mood: "proud", pose: "point" }],
       lines: [
-        { who: "junho", text: "네 각이 다 같은 게 아니라 마주 보는 각끼리 같은 거였네." },
-        { who: "pago", text: "기울여도 대변끼리, 대각끼리는 늘 같아요." },
+        { who: "harin", text: "뾰족한 각은 맞은편의 뾰족한 각이랑 짝이었구나." },
+        { who: "doyun", text: "막대 길이도 마주 보는 것끼리 같아. 기울여도 이건 그대로야!" },
       ],
     },
   ],
