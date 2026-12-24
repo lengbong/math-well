@@ -17,29 +17,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "happy" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
         prop: { item: "paper", label: "$1 \\div 3 = 0.333\\cdots$" },
         lines: [
-          { who: "harin", text: "1을 3으로 나누면 0.333…\u2060이니까, 0.333…\u2060은 $\\frac{1}{3}$이야." },
-          { who: "minseo", text: "그럼 거꾸로, $0.\\dot{2}\\dot{7}$은 어떤 분수일까?" },
+          { who: "doyun", text: "1 나누기 3이 0.333…\u2060이니까, 0.333…\u2060은 $\\frac{1}{3}$이네." },
+          { who: "harin", text: "그럼 거꾸로, $0.\\dot{2}\\dot{7}$은 어떤 분수지?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "doyun", mood: "thinking" }],
         prop: { item: "paper", label: "$0.\\dot{2}\\dot{7} = \\frac{27}{100}$ ?" },
         lines: [
-          { who: "junho", text: "쉽지! 0.27이니까 $\\frac{27}{100}$!" },
-          { who: "doyun", text: "점이 찍혀 있잖아. 뒤에 27이 끝없이 더 붙는데?" },
+          { who: "harin", text: "점은 순환한다는 표시니까, 수는 0.27처럼 $\\frac{27}{100}$ 아닐까?" },
+          { who: "doyun", text: "점이 찍히면 뒤에 27이 끝없이 더 붙는데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "끝없는 꼬리는 어떻게 잘라 내지?" },
-          { who: "pago", text: "똑같은 꼬리를 가진 수가 하나 더 있다면 어떨까요?" },
-        ],
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "junho", text: "꼬리가 끝이 없잖아! 가위도 못 대는데 어떻게 분수로 만들어?" }],
       },
     ],
     md: "아래에서 $x = 0.\\dot{2}\\dot{7}$에 10, 100, 1000을 곱해 보며 위아래 두 수의 꼬리가 똑같아지는 때를 찾아보세요.",
@@ -102,10 +99,6 @@ const lesson: Lesson = {
           caption: "숫자가 한 자리씩 옮겨 갈 때 두 꼬리가 어떻게 되는지 지켜보세요.",
         },
         {
-          type: "math",
-          tex: "\\begin{aligned} 100x &= 27.2727\\cdots \\\\ x &= 0.2727\\cdots \\\\ \\hline 99x &= 27 \\end{aligned} \\qquad\\Rightarrow\\qquad x = \\frac{27}{99} = \\frac{3}{11}",
-        },
-        {
           type: "check",
           key: "two-digit.3",
           question: {
@@ -116,6 +109,14 @@ const lesson: Lesson = {
             hints: ["순환마디는 몇 자리인가요?", "소수점을 순환마디 길이만큼 옮기면 꼬리가 다시 같아져요."],
             explain: "순환마디 153이 3자리라서 1000배 하면 $1000x = 153.153153\\cdots$으로 꼬리가 $x$와 같아져요. $999x = 153$이므로 $x = \\dfrac{153}{999} = \\dfrac{17}{111}$이에요.",
           },
+        },
+        {
+          type: "text",
+          md: "그림에서 본 $0.\\dot{2}\\dot{7}$의 계산을 식으로 적으면 이래요.",
+        },
+        {
+          type: "math",
+          tex: "\\begin{aligned} 100x &= 27.2727\\cdots \\\\ x &= 0.2727\\cdots \\\\ \\hline 99x &= 27 \\end{aligned} \\qquad\\Rightarrow\\qquad x = \\frac{27}{99} = \\frac{3}{11}",
         },
         {
           type: "callout",
@@ -466,17 +467,20 @@ $0.\\dot{9}$는 움직이는 수가 아니에요. 9가 이미 끝없이 다 놓�
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
       prop: { item: "paper", label: "$100x - x = 99x = 27$" },
       lines: [
-        { who: "junho", text: "100배 하니까 꼬리가 똑같아져서, 빼니까 싹\u00a0사라졌어!" },
-        { who: "minseo", text: "$99x = 27$이니까 $\\frac{27}{99}$, 약분하면 $\\frac{3}{11}$이야. $\\frac{27}{100}$이 아니었네." },
+        { who: "harin", text: "100배 하니까 꼬리가 똑같아져서, 빼니까 싹\u00a0사라졌어!" },
+        { who: "doyun", text: "남은 건 $99x = 27$, 끝이 있는 식이네." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "꼬리가 같은 수를 하나 더 만들어 빼면, 끝없는 순환소수도 분수가\u00a0돼요." }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "proud", pose: "cheer" }],
+      lines: [
+        { who: "harin", text: "$\\frac{27}{99} = \\frac{3}{11}$이구나. 100으로 나눌 게 아니었어." },
+        { who: "junho", text: "가위 없이 빼기로 꼬리를 잘랐네!" },
+      ],
     },
   ],
   summary: {

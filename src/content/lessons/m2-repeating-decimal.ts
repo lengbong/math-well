@@ -20,27 +20,34 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
+        actors: [{ who: "harin", mood: "neutral" }, { who: "doyun", mood: "happy", pose: "point" }],
         prop: { item: "calculator", label: "$1 \\div 4 = 0.25$" },
         lines: [
-          { who: "doyun", text: "0.25에서 딱 끝나네." },
-          { who: "harin", text: "그럼 1을 7로 나누면?" },
+          { who: "doyun", text: "나눗셈은 해 보면 몇 자리 안 가서 딱\u00a0끝나." },
+          { who: "harin", text: "그럼 1을 7로 나눠도?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
-        prop: { item: "calculator", label: "$0.142857142857$" },
+        actors: [{ who: "doyun", mood: "proud" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "calculator", label: "$0.1428571$" },
+        lines: [{ who: "doyun", text: "아직 안 끝났네. 자릿수를 늘리면 금방 끝날\u00a0거야!" }],
+      },
+      {
+        scene: "classroom",
+        narration: "자릿수를 더 늘려 봤더니",
+        actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "$0.142857142857\\cdots$" },
         lines: [
-          { who: "junho", text: "화면이 꽉 찼네! 화면이 더 넓으면 언젠가 끝나겠지." },
-          { who: "minseo", text: "그런데 142857이 두 번 나왔어." },
+          { who: "doyun", text: "어? 늘려도 늘려도 안\u00a0끝나!" },
+          { who: "minseo", text: "그런데 142857이 또 나왔어." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "neutral", pose: "point" }],
         lines: [
-          { who: "harin", text: "화면이 끝없이 넓다면, 언젠가 끝나기는 할까?" },
+          { who: "harin", text: "끝까지 가면 언젠가 끝나기는 할까?" },
           { who: "pago", text: "나눌 때마다 남는 **나머지**를 지켜볼까요?" },
         ],
       },
@@ -148,12 +155,6 @@ const lesson: Lesson = {
           caption: "나머지 칸이 다 찬 뒤에 무슨 일이 생기는지 지켜보세요.",
         },
         {
-          type: "text",
-          md: `7로 나눈 나머지는 0, 1, 2, 3, 4, 5, 6의 **7가지뿐**이에요. 나누어떨어지지 않는다면 0을 뺀 6가지만 나올 수 있어요. 그러니 늦어도 7번째 나머지에서는 **앞에서 나온 나머지가 또 나올 수밖에** 없어요.
-
-같은 나머지가 나오면 그다음 계산(나머지에 0을 붙여 7로 나누기)도 똑같아요. 그래서 몫의 숫자도 똑같이 되풀이돼요.`,
-        },
-        {
           type: "check",
           key: "why-repeat.3",
           question: {
@@ -164,6 +165,12 @@ const lesson: Lesson = {
             hints: ["13으로 나눈 나머지는 13보다 작아요.", "나누어떨어지지 않으니 0은 나오지 않아요."],
             explain: "13으로 나눈 나머지는 0부터 12까지인데, 0은 나오지 않으니 1부터 12까지 최대 12가지예요. 그래서 순환마디는 12자리를 넘을 수 없어요.",
           },
+        },
+        {
+          type: "text",
+          md: `7로 나눈 나머지는 0, 1, 2, 3, 4, 5, 6의 **7가지뿐**이에요. 나누어떨어지지 않는다면 0을 뺀 6가지만 나올 수 있어요. 그러니 늦어도 7번째 나머지에서는 **앞에서 나온 나머지가 또 나올 수밖에** 없어요.
+
+같은 나머지가 나오면 그다음 계산(나머지에 0을 붙여 7로 나누기)도 똑같아요. 그래서 몫의 숫자도 똑같이 되풀이돼요.`,
         },
         {
           type: "callout",
@@ -510,11 +517,11 @@ $2 \\div 7$은 이 고리의 2에서, $3 \\div 7$은 3에서 출발하는 것뿐
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy" }],
       prop: { item: "paper", label: "$\\frac{1}{7} = 0.\\dot{1}4285\\dot{7}$" },
       lines: [
-        { who: "junho", text: "나머지가 1로 돌아와서 142857이 또 나오는구나!" },
-        { who: "minseo", text: "나머지 칸이 6개뿐이라 언젠가 다시 나올 수밖에 없어." },
+        { who: "doyun", text: "자릿수를 늘려도 안 끝날 만했네. 나머지가 1로 돌아오잖아!" },
+        { who: "minseo", text: "나머지 칸이 6개뿐이라 다시 나올 수밖에 없어." },
       ],
     },
     {

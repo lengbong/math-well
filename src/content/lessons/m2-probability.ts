@@ -28,22 +28,22 @@ const lesson: Lesson = {
       {
         scene: "home",
         narration: "주사위 두 개로 하는 보드게임",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }],
+        actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "happy" }],
         prop: { item: "dice", count: 2 },
-        lines: [{ who: "doyun", text: "던지기 전에 두 눈의 합을 맞히면 한\u00a0번 더 던질 수 있어!" }],
+        lines: [{ who: "minseo", text: "던지기 전에 두 눈의 합을 맞히면 한\u00a0번 더 던진대." }],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "neutral", pose: "point" }, { who: "minseo", mood: "neutral", pose: "think" }],
         lines: [
-          { who: "junho", text: "합은 2부터 12까지 11가지니까 뭘 골라도 똑같아. 난\u00a012!" },
-          { who: "minseo", text: "12가 나오려면 두 주사위가 다 6이어야 하잖아." },
+          { who: "doyun", text: "합은 2부터 12까지 11가지니까 다 똑같아. 난\u00a012!" },
+          { who: "minseo", text: "똑같을까? 12는 둘\u00a0다 6이어야만 나와." },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "11가지 합은 정말 똑같은 정도로 나올까요? 어느 합에 걸면 좋을까요?" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "doyun", mood: "neutral" }],
+        lines: [{ who: "junho", text: "그럼 난 어디에 걸지? 합마다 나오는 정도가 다를까?" }],
       },
     ],
     md: "아래에서 **100번**, **1000번**을 눌러 실제로 던져 보세요. 칸마다 나온 횟수가 적혀요.",
@@ -108,6 +108,22 @@ const lesson: Lesson = {
           caption: "합이 7인 칸을 모두 칠해 보세요. 확률은 얼마인가요? 합이 2인 칸은요?",
         },
         { type: "anim", anim: "M2ProbabilitySumPiles", caption: "36칸을 같은 합끼리 쌓으면 합마다 높이가 어떻게 다른지 보세요." },
+        {
+          type: "check",
+          key: "counting.see",
+          question: {
+            kind: "choice",
+            prompt: "두 눈의 수의 **차**는 0, 1, 2, 3, 4, 5의 6가지예요. 주사위 두 개를 던질 때 차가 **5**일 확률은 얼마일까요?",
+            choices: ["$\\frac{1}{6}$", "$\\frac{1}{36}$", "$\\frac{2}{36}$", "$\\frac{5}{36}$"],
+            answer: 2,
+            hints: ["가짓수 6으로 나누면 안 돼요. 똑같이 나오는 것은 36칸이에요.", "차가 5가 되는 칸을 모두 찾아보세요. 어느 주사위가 6인지도 따져요."],
+            explain: "차가 5인 칸은 (1, 6)과 (6, 1)의 2칸이에요. 36칸은 똑같이 나오니 확률은 $\\frac{2}{36}$예요. 차가 6가지라고 해서 $\\frac{1}{6}$씩인 것은 아니에요.",
+          },
+        },
+        {
+          type: "text",
+          md: "이렇게 칸을 세어 나누는 것을 식으로 쓰면 이래요.",
+        },
         {
           type: "math",
           tex: "p = \\frac{(\\text{사건 A가 일어나는 경우의 수})}{(\\text{모든 경우의 수})} = \\frac{a}{n}",
@@ -453,17 +469,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "합이 7인 칸은 6칸, 12인 칸은 1칸뿐이야. 7이 6배나 잘 나와." },
-        { who: "junho", text: "11가지라고 다 똑같이 나오는 게 아니었구나!" },
+        { who: "doyun", text: "12인 칸은 36칸 중 1칸뿐이네. 다 똑같은 게 아니었어." },
+        { who: "minseo", text: "7인 칸은 6칸이야. 12보다 6배나 잘 나와." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "다음 판엔 7에 걸어야지." },
+        { who: "junho", text: "좋아, 다음 판엔 7이다!" },
         { who: "pago", text: "똑같이 나오는 건 36칸이에요. 그 칸을 세어서 나눠요." },
       ],
     },
