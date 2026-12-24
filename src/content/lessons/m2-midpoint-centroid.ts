@@ -18,28 +18,31 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        actors: [{ who: "doyun", mood: "worried" }, { who: "harin", mood: "neutral" }],
         prop: { item: "paper", label: "삼각형 판" },
+        lines: [{ who: "doyun", text: "두꺼운 종이 삼각형을 연필\u00a0끝 하나로 받치려는데, 자꾸 한쪽으로 떨어져." }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "doyun", mood: "neutral" }],
         lines: [
-          { who: "doyun", text: "두꺼운 종이 삼각형을 연필 끝 하나로 받쳤더니 가만히 있어!" },
-          { who: "minseo", text: "아까 아무 데나 받쳤을 땐 한쪽으로 떨어지던데?" },
+          { who: "harin", text: "왜 떨어질까? 아, 높이의 딱 절반을 받치면 위아래 무게가 같겠다!" },
+          { who: "doyun", text: "오, 그럴듯한데. 해 보자." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        narration: "높이의 절반을 받쳐 봤더니",
+        actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "worried" }],
         lines: [
-          { who: "junho", text: "쉽지! 높이의 딱 절반 되는 곳을 받치면 되잖아." },
-          { who: "minseo", text: "삼각형은 아래쪽이 더 넓은데, 높이의 절반이면 위아래가 맞을까?" },
+          { who: "doyun", text: "어, 넓은 아래쪽으로 기울어 버렸어." },
+          { who: "harin", text: "높이의 절반인데 왜 안 맞지?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "판이 기울지 않는 단 한 점은 어떻게 찾을 수 있을까?" },
-          { who: "pago", text: "판을 가는 띠로 잘라서, 띠 하나하나가 어디서 균형을 잡는지 볼까요?" },
-        ],
+        actors: [{ who: "pago", mood: "thinking" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "pago", text: "판이 어느 쪽으로도 기울지 않는 단 한 점은 어떻게 찾을까요?" }],
       },
     ],
     md: `판이 기우는 쪽을 보여 주는 화살표를 따라 받침점 P를 옮겨, 판이 기울지 않는 자리를 찾아보세요. 그 자리는 삼각형의 어디쯤인가요?`,
@@ -76,6 +79,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M2MidpointDouble",
           caption: "작은 삼각형 AMN을 A를 중심으로 두 배로 키우고 MN을 그대로 내려 BC에 대면 어떻게 되는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "midsegment.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 변 $AB$, $AC$ 위에 $\\overline{AB} = 3\\,\\overline{AP}$, $\\overline{AC} = 3\\,\\overline{AQ}$가 되는 점 P, Q를 잡았어요. 그림처럼 작은 삼각형 APQ를 A를 중심으로 키워 $\\triangle ABC$에 꼭 맞췄어요. $\\overline{BC} = 18\\text{ cm}$일 때 $\\overline{PQ}$의 길이는 몇 cm일까요?",
+            answer: 6,
+            unit: "cm",
+            hints: ["점 P가 점 B까지 가려면 A에서 떨어진 거리가 몇 배가 되어야 하나요?", "변 $AP$가 늘어난 만큼 $\\overline{PQ}$도 똑같은 배로 늘어나 변 $BC$가 돼요."],
+            explain: "$\\overline{AB}$가 $\\overline{AP}$의 3배이니 $\\triangle APQ$를 세 배로 키우면 $\\triangle ABC$에 꼭 맞아요. $\\overline{PQ}$도 세 배가 되어 변 $BC$가 되니 $\\overline{PQ} = 18 \\div 3 = 6\\text{ (cm)}$예요.",
+          },
         },
         {
           type: "callout",
@@ -164,7 +179,13 @@ const lesson: Lesson = {
           caption: "세 번째 중선은 앞의 두 중선이 만난 점을 지나가나요? AG와 GD의 길이도 비교해 보세요.",
         },
         {
+          type: "anim",
+          anim: "M2CentroidStrips",
+          caption: "판을 가는 띠로 자르면 띠마다의 균형점이 어디에 모이고, 그 점이 중선을 어떻게 나누는지 보세요.",
+        },
+        {
           type: "check",
+          key: "median.2",
           question: {
             kind: "numeric",
             prompt: "$\\triangle ABC$의 무게중심을 G, 중선 $AD$의 길이를 9 cm라고 할 때, $\\overline{AG}$의 길이는 몇 cm일까요?",
@@ -173,11 +194,6 @@ const lesson: Lesson = {
             hints: ["무게중심은 중선을 꼭짓점 쪽에서부터 2 : 1로 나눠요.", "중선 전체를 3칸으로 보면 AG는 몇 칸인가요?"],
             explain: "$\\overline{AG} : \\overline{GD} = 2 : 1$이므로 $\\overline{AG} = 9 \\times \\frac{2}{3} = 6\\text{ (cm)}$예요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "M2CentroidStrips",
-          caption: "판을 가는 띠로 자르면 띠마다의 균형점이 어디에 모이고, 그 점이 중선을 어떻게 나누는지 보세요.",
         },
         {
           type: "callout",
@@ -424,6 +440,7 @@ $\\triangle GEF$와 $\\triangle GBC$는 엇각이 같아서 AA 닮음이고 닮�
       question: {
         kind: "numeric",
         prompt: "$\\triangle ABC$에서 $\\overline{BC} = 12\\text{ cm}$예요. 무게중심 G를 지나고 변 $BC$에 평행한 직선이 두 변 $AB$, $AC$와 만나는 점을 각각 P, Q라고 할 때, $\\overline{PQ}$의 길이는 몇 cm일까요?",
+        figure: { anim: "M2FigParallelCut", params: { left: [2, 1], names: ["P", "Q"], g: true, baseLabel: "12 cm", cutLabel: "?" }, alt: "삼각형 ABC 안에 무게중심 G가 있고, G를 지나 변 BC와 평행한 선분이 변 AB와 P에서, 변 AC와 Q에서 만나요. 변 BC에 12 cm가 적혀 있고, 선분 PQ에 물음표가 있어요." },
         answer: 8,
         unit: "cm",
         hints: ["중선 $AD$를 그어 보세요. $\\overline{AG} : \\overline{AD}$는 얼마인가요?", "$\\triangle APQ \\backsim \\triangle ABC$이고 닮음비는 $\\overline{AG} : \\overline{AD}$와 같아요."],
@@ -435,15 +452,15 @@ $\\triangle GEF$와 $\\triangle GBC$는 엇각이 같아서 AA 닮음이고 닮�
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }],
       prop: { anim: "M2CentroidStrips" },
-      lines: [{ who: "harin", text: "띠의 가운데 점들이 모두 중선 위에 있어. 그래서 세 중선이 만나는 점에서 균형이 잡혀!" }],
+      lines: [{ who: "harin", text: "띠의 가운데 점이 모두 중선 위에 있네. 절반이 아니라 아래에서 3분의 1 높이였어!" }],
     },
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "junho", text: "높이의 절반이 아니라 아래에서 3분의 1 높이였네!" },
+        { who: "doyun", text: "세 중선이 만나는 데를 받치니까 정말 가만히 있어!" },
         { who: "pago", text: "그 점이 무게중심이에요. 세 중선을 $2 : 1$로 나눠요." },
       ],
     },

@@ -17,27 +17,24 @@ const lesson: Lesson = {
       {
         scene: "workshop",
         actors: [{ who: "doyun", mood: "surprised" }, { who: "worker", name: "목수", mood: "happy", pose: "point" }],
-        lines: [
-          { who: "worker", text: "벽 모서리가 직각인지는 줄자 하나로 알 수 있어요." },
-          { who: "doyun", text: "각도기도 없이요?" },
-        ],
-      },
-      {
-        scene: "workshop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "worker", name: "목수" }],
         prop: { item: "ruler", label: "3 m · 4 m · 5 m" },
         lines: [
-          { who: "worker", text: "한쪽 3 m, 다른 쪽 4 m에 표시하고 둘 사이가 딱 5 m면 직각이에요." },
-          { who: "junho", text: "1씩 커지면 되는구나! 4, 5, 6도 되겠네." },
+          { who: "worker", text: "벽 모서리에서 한쪽 3 m, 다른 쪽 4 m에 표시하고 둘\u00a0사이가 딱 5 m면 직각이에요." },
+          { who: "doyun", text: "각도기도 없이 줄자만으로요?" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "junho", mood: "neutral" }],
         lines: [
-          { who: "harin", text: "왜 하필 3, 4, 5일 때 직각이 될까?" },
-          { who: "pago", text: "세 변 위에 정사각형을 그려 보면 어떨까요?" },
+          { who: "minseo", text: "3, 4, 5는 1씩 커지네. 그럼 4,\u00a05,\u00a06으로 재도 직각이 되겠다." },
+          { who: "junho", text: "음, 난 왠지 셋\u00a0다 두\u00a0배로 늘린 게 직각일 것 같은데?" },
         ],
+      },
+      {
+        scene: "workshop",
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "harin", mood: "neutral" }],
+        lines: [{ who: "doyun", text: "직각을 만드는 세 수 사이에는 어떤 관계가 있는 걸까?" }],
       },
     ],
     md: "아래 직각삼각형의 세 변 위에 정사각형을 그려 두었어요. 점 A와 B를 끌어 직각을 낀 두 변을 3과 4로 만들고, 세 정사각형의 넓이를 견주어 보세요.",
@@ -60,7 +57,13 @@ const lesson: Lesson = {
           caption: "비스듬한 정사각형의 넓이는 어떻게 셀까요? '둘러싼 큰 정사각형 보기'를 켜 보세요.",
         },
         {
+          type: "anim",
+          anim: "M2PythagoreanSquares",
+          caption: "작은 두 정사각형이 큰 정사각형을 꼭 채우는지 보세요.",
+        },
+        {
           type: "check",
+          key: "squares.2",
           question: {
             kind: "numeric",
             prompt: "직각을 낀 두 변의 길이가 1, 3인 직각삼각형이 있어요. 빗변 위에 그린 정사각형의 넓이는 얼마일까요?",
@@ -68,11 +71,6 @@ const lesson: Lesson = {
             hints: ["위젯에서 a = 3, b = 1로 만들어 보세요.", "두 작은 정사각형의 넓이를 각각 구해 보세요."],
             explain: "두 작은 정사각형의 넓이는 $1^2 = 1$, $3^2 = 9$이고, 빗변 위 정사각형의 넓이는 그 합인 $10$이에요. 둘러싼 큰 정사각형으로 세어도 $4 \\times 4 - 4 \\times \\left(\\frac{1}{2} \\times 1 \\times 3\\right) = 16 - 6 = 10$이에요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "M2PythagoreanSquares",
-          caption: "작은 두 정사각형이 큰 정사각형을 꼭 채우는지 보세요.",
         },
         {
           type: "callout",
@@ -395,6 +393,7 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "길이가 2.5 m인 사다리를 벽에 기대어 세웠어요. 사다리의 아래 끝이 벽에서 0.7 m 떨어져 있을 때, 사다리의 위 끝은 바닥에서 몇 m 높이에 닿을까요? (벽은 바닥에 수직이에요.)",
+        figure: { anim: "M2FigLadder", params: { len: 2.5, foot: 0.7 }, alt: "바닥에 수직으로 선 벽에 사다리가 비스듬히 기대어 있어요. 사다리에 2.5 m, 벽에서 사다리의 아래 끝까지 0.7 m가 적혀 있고, 바닥에서 사다리의 위 끝까지의 높이에 물음표가 있어요." },
         answer: 2.4,
         unit: "m",
         hints: ["사다리가 빗변이에요. $0.7^2 + h^2 = 2.5^2$이에요.", "$h^2 = 6.25 - 0.49 = 5.76$이에요. $24^2 = 576$을 이용해요."],
@@ -436,17 +435,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "workshop",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "surprised" }],
       prop: { item: "paper", label: "$9 + 16 = 25$" },
       lines: [
-        { who: "harin", text: "$3^2 + 4^2 = 5^2$이라서 직각이 되는 거였어!" },
-        { who: "junho", text: "4, 5, 6은 $4^2 + 5^2 \\neq 6^2$이라 안 되네." },
+        { who: "doyun", text: "$3^2 + 4^2 = 5^2$, 이게 직각의 비밀이었어!" },
+        { who: "minseo", text: "1씩 커지는 건 상관없었네. 4,\u00a05,\u00a06은 $4^2 + 5^2 \\neq 6^2$이야." },
       ],
     },
     {
       scene: "workshop",
-      actors: [{ who: "worker", name: "목수", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "세 변이 $a^2 + b^2 = c^2$을 만족하면 직각삼각형이에요." }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "worker", name: "목수", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "두 배로 늘리면 크기만 커지고 모양은 그대로라서 직각도 그대로네요!" },
+        { who: "worker", text: "맞아요. 세 변이 $a^2 + b^2 = c^2$을 만족하면 직각삼각형이에요." },
+      ],
     },
   ],
   summary: {

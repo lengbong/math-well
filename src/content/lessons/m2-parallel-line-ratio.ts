@@ -15,27 +15,20 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "worried" }, { who: "doyun", mood: "happy", pose: "point" }],
+        narration: "종이 띠를 삼등분하려고 해요",
+        actors: [{ who: "harin", mood: "happy" }, { who: "doyun", mood: "neutral", pose: "point" }],
         prop: { item: "paper", label: "종이 띠" },
         lines: [
-          { who: "minseo", text: "종이 띠를 세 도막으로 나눠야 하는데 길이가 딱 안 떨어져." },
-          { who: "doyun", text: "줄 공책에 띠를 비스듬히 올리고 양 끝을 줄에 맞춰 봐!" },
+          { who: "harin", text: "줄 공책에 띠를 비스듬히 올려서 양\u00a0끝을 줄에 맞추면 똑같이 나뉜대!" },
+          { who: "doyun", text: "비스듬히 놓으면 도막이 줄 간격보다 길어지잖아. 똑같이는 안 나뉠걸." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "happy", pose: "cheer" }],
         lines: [
-          { who: "junho", text: "비스듬히 놓으면 도막이 줄 간격보다 길어지잖아. 똑같이 안 나뉘지!" },
-          { who: "minseo", text: "위 도막과 아래 도막이 다르게 길어질까?" },
-        ],
-      },
-      {
-        scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "비스듬히 놓아도 세 도막의 길이가 정말 같을까?" },
-          { who: "pago", text: "줄과 줄 사이의 간격이 모두 같다는 데서 시작해 볼까요?" },
+          { who: "harin", text: "길어지는 건 맞는데, 왜 도막마다 다르게 길어진다는 거지?" },
+          { who: "junho", text: "일단 올려 보자! 비스듬히 놓아도 세 도막의 길이가 정말 같을까?" },
         ],
       },
     ],
@@ -94,6 +87,7 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "$\\triangle ABC$에서 $\\overline{BC} \\parallel \\overline{DE}$이고 $\\overline{AD} = 4$, $\\overline{DB} = 2$, $\\overline{BC} = 9$예요. $\\overline{DE}$의 길이는 얼마일까요?",
+            figure: { anim: "M2FigParallelCut", params: { left: [4, 2], leftLabel: ["4", "2"], baseLabel: "9", cutLabel: "?" }, alt: "삼각형 ABC의 변 AB 위에 점 D, 변 AC 위에 점 E가 있고 선분 DE는 변 BC와 평행해요. 선분 AD에 4, 선분 DB에 2, 변 BC에 9가 적혀 있고, 선분 DE에 물음표가 있어요." },
             answer: 6,
             hints: ["$\\overline{DE}$와 $\\overline{BC}$는 닮은 두 삼각형 $\\triangle ADE$와 $\\triangle ABC$의 대응변이에요.", "닮음비는 $\\overline{AD} : \\overline{AB}$예요. $\\overline{AB}$는 얼마인가요?"],
             explain: "$\\overline{AB} = 4 + 2 = 6$이므로 닮음비는 $\\overline{AD} : \\overline{AB} = 4 : 6 = 2 : 3$이에요. $\\overline{DE} : 9 = 2 : 3$에서 $\\overline{DE} = 6$이에요.",
@@ -168,7 +162,13 @@ const lesson: Lesson = {
           caption: "두 직선을 서로 엇갈리게 놓아도 a : b와 a′ : b′이 같은가요?",
         },
         {
+          type: "anim",
+          anim: "M2NotebookStrip",
+          caption: "공책 줄에 띠를 비스듬히 놓고 첫 도막을 한 칸씩 밀면 줄이 띠를 어떻게 나누는지 보세요.",
+        },
+        {
           type: "check",
+          key: "three-lines.2",
           question: {
             kind: "numeric",
             prompt: "평행한 세 직선 $l$, $m$, $n$이 두 직선과 만나서 생긴 선분의 길이가 한 직선에서는 위부터 4, 6이고, 다른 직선에서는 위부터 6, $x$예요. $x$의 값은 얼마일까요?",
@@ -176,11 +176,6 @@ const lesson: Lesson = {
             hints: ["$4 : 6 = 6 : x$예요."],
             explain: "평행선 사이의 선분의 길이의 비는 같으므로 $4 : 6 = 6 : x$예요. $4x = 36$에서 $x = 9$예요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "M2NotebookStrip",
-          caption: "공책 줄에 띠를 비스듬히 놓고 첫 도막을 한 칸씩 밀면 줄이 띠를 어떻게 나누는지 보세요.",
         },
         {
           type: "callout",
@@ -319,6 +314,7 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "평행한 세 직선이 두 직선과 만나요. 한 직선에 생긴 두 선분의 길이는 위부터 3, 5이고, 다른 직선에 생긴 두 선분의 길이는 위부터 $x$, 10이에요. $x$의 값은 얼마일까요?",
+        figure: { anim: "M2FigParallelCut", params: { view: "lines", left: [3, 5], right: [6, 10], leftLabel: ["3", "5"], rightLabel: ["x", "10"] }, alt: "가로로 놓인 평행한 세 직선을 기울기가 다른 두 직선이 지나가요. 왼쪽 직선에서 평행선 사이의 두 선분에 위부터 3, 5가, 오른쪽 직선의 두 선분에는 위부터 x, 10이 적혀 있어요." },
         answer: 6,
         hints: ["$3 : 5 = x : 10$이에요."],
         explain: "$3 : 5 = x : 10$에서 $5x = 30$이므로 $x = 6$이에요.",
@@ -372,6 +368,7 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$\\overline{AD} \\parallel \\overline{BC}$인 사다리꼴 ABCD에서 $\\overline{AD} = 6$, $\\overline{BC} = 12$예요. 변 $AB$ 위의 점 E는 $\\overline{AE} : \\overline{EB} = 1 : 2$이고, 점 E를 지나 변 $BC$에 평행한 직선이 변 $DC$와 만나는 점을 F라고 해요. $\\overline{EF}$의 길이는 얼마일까요?",
+        figure: { anim: "M2FigParallelCut", params: { view: "trapezoid", left: [1, 2], top: 0.5, leftLabel: ["①", "②"], topLabel: "6", baseLabel: "12", cutLabel: "?" }, alt: "윗변이 AD, 아랫변이 BC인 사다리꼴 ABCD예요. 변 AB 위의 점 E와 변 DC 위의 점 F를 이은 선분 EF가 두 변 AD, BC와 평행해요. AD에 6, BC에 12가 적혀 있고, AE와 EB가 1 대 2로 나뉘어 있어요. 선분 EF에 물음표가 있어요." },
         answer: 8,
         hints: ["대각선 $AC$를 그어 $\\overline{EF}$와 만나는 점을 G라고 해 보세요. 삼각형이 두 개 생겨요.", "$\\triangle ABC$에서 $\\overline{EG}$를, $\\triangle ACD$에서 $\\overline{GF}$를 각각 구해 더해요."],
         explain: "대각선 $AC$와 $\\overline{EF}$의 교점을 G라고 해요. $\\triangle ABC$에서 $\\overline{EG} \\parallel \\overline{BC}$이므로 $\\overline{EG} : 12 = \\overline{AE} : \\overline{AB} = 1 : 3$, $\\overline{EG} = 4$예요. 평행선 사이의 선분의 길이의 비에서 $\\overline{DF} : \\overline{FC} = 1 : 2$이므로 $\\triangle ACD$에서 $\\overline{GF} : 6 = \\overline{CF} : \\overline{CD} = 2 : 3$, $\\overline{GF} = 4$예요. 따라서 $\\overline{EF} = 4 + 4 = 8$이에요.",
@@ -382,16 +379,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy" }],
       prop: { anim: "M2NotebookStrip" },
-      lines: [{ who: "harin", text: "첫 도막을 한 칸씩 밀면 다음 줄에 꼭 맞아. 그래서 세 도막이 똑같아!" }],
+      lines: [
+        { who: "doyun", text: "길어지긴 해도 세 도막이 똑같이 길어지는 거였네!" },
+        { who: "harin", text: "첫 도막을 한 칸씩 밀면 다음 줄에 꼭 맞으니까." },
+      ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "junho", text: "길어지긴 해도 세 도막이 똑같이 길어지는 거였네!" },
-        { who: "pago", text: "평행선 사이의 선분의 길이의 비는 늘 같아요." },
+        { who: "junho", text: "그럼 다섯 도막도 되겠다. 공책 줄 여섯 개에 걸치면 되잖아!" },
+        { who: "pago", text: "네, 평행선 사이의 선분의 길이의 비는 늘 같으니까요." },
       ],
     },
   ],
