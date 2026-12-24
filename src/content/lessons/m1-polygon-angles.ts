@@ -2,6 +2,7 @@
  * 다각형의 내각과 외각(중1 평면도형의 성질).
  * 위젯: PolygonAngleWalk(내각·삼각형 나누기, 외각·둘레 걷기·외각 모으기, 정다각형), M1ShapeDiagonalCounter(대각선 세기)
  * 레슨 내내 한 그림: 외각 = 거북이가 꼭짓점에서 "방향을 트는 각", 내각의 합 = 삼각형 조각으로 나누기.
+ * 만화 소품: M1TurtlePath(108°씩·72°씩 돈 발자국). 문제 그림: M1FigTriangleExterior(삼각형의 외각).
  * 색: 내각은 회색(또는 초록) 부채꼴, 외각은 여러 색 부채꼴, 대각선은 주황 선(두 번 그은 것은 분홍).
  */
 import type { Lesson } from "@/content/types";
@@ -26,16 +27,26 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "happy" }, { who: "junho", mood: "happy", pose: "cheer" }],
         lines: [
-          { who: "junho", text: "정오각형의 한 내각이 $108^\\circ$니까 $108^\\circ$씩 돌면 되지!" },
-          { who: "harin", text: "거북이가 트는 각이 왜 내각이랑 같아?" },
+          { who: "minseo", text: "계산해 보니 정오각형의 한 내각은 $108^\\circ$야. $108^\\circ$씩 돌라고 입력했어." },
+          { who: "junho", text: "좋아, 거북이 출발!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "$108^\\circ$씩 다섯\u00a0번 돌면 모두 몇\u00a0도를 돌까요? 그때 거북이는 처음 방향을 보고 있을까요?" }],
+        narration: "다섯 번 걷고 돌았더니",
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }],
+        prop: { anim: "M1TurtlePath", params: { turn: 108 } },
+        lines: [{ who: "junho", text: "어? 길이 엇갈렸어. 거북이가 출발한 곳으로 안\u00a0돌아와!" }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "worried" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "minseo", text: "내각은 분명히 맞게 구했는데…" },
+          { who: "harin", text: "거북이가 꼭짓점에서 몸을 트는 각은 오각형의 어디에 있는 각일까?" },
+        ],
       },
     ],
     md: "아래에서 ▶를 눌러 거북이가 꼭짓점마다 실제로 몇 도씩 도는지 보세요. 꼭짓점을 끌어 모양을 바꿔도, 돈 각을 모두 모으면 얼마인가요?",
@@ -96,6 +107,11 @@ const lesson: Lesson = {
           question: {
             kind: "numeric",
             prompt: "$\\triangle ABC$에서 $\\angle A = 45°$, $\\angle B = 70°$일 때, $\\angle C$의 외각의 크기는 몇 도일까요?",
+            figure: {
+              anim: "M1FigTriangleExterior",
+              params: { A: 45, B: 70, ask: "ext" },
+              alt: "삼각형 ABC에서 변 BC를 C 너머로 늘인 점선이 있어요. 각 A에 45도, 각 B에 70도가 적혀 있고, 늘인 점선과 변 AC 사이의 각에 물음표가 있어요.",
+            },
             answer: 115,
             unit: "°",
             hints: ["$\\angle C$를 먼저 구해도 되고, 바로 구하는 방법도 있어요.", "C의 외각 = (C와 이웃하지 않은 두 내각의 합)"],
@@ -204,6 +220,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M1TurtleTurns",
           caption: "도입의 거북이가 $108^\\circ$씩 돌 때와 $72^\\circ$씩 돌 때를 견줘 보세요. 꼭짓점마다 돈 각을 모두 모으면 몇 도인가요?",
+        },
+        {
+          type: "check",
+          key: "exterior-sum.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 거북이가 어떤 **사각형**의 둘레를 걸어요. 세 꼭짓점에서 왼쪽으로 차례로 100°, 80°, 120°를 돌았어요. 마지막 꼭짓점에서 몇 도를 더 돌아야 처음과 같은 방향을 볼까요?",
+            answer: 60,
+            unit: "°",
+            hints: ["둘레를 한 바퀴 돌아 처음 방향을 보면, 돈 각을 모두 모아 꼭 한 바퀴예요.", "세 꼭짓점에서 벌써 몇 도를 돌았나요?"],
+            explain: "세 꼭짓점에서 돈 각은 $100° + 80° + 120° = 300°$예요. 모두 모아 한 바퀴, 360°가 되어야 하니 마지막에는 $360° - 300° = 60°$를 돌아요. 꼭짓점마다 도는 각이 서로 달라도 합은 늘 360°예요.",
+          },
         },
         {
           type: "callout",
@@ -452,6 +480,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$\\triangle ABC$에서 $\\angle B$의 외각의 크기가 130°이고 $\\angle A = 75°$예요. $\\angle C$의 크기는 몇 도일까요?",
+        figure: {
+          anim: "M1FigTriangleExterior",
+          params: { A: 75, B: 50, ask: "C" },
+          alt: "삼각형 ABC에서 변 BC를 B 너머로 늘인 점선이 있어요. 늘인 점선과 변 AB 사이의 각에 130도, 각 A에 75도가 적혀 있고, 각 C에 물음표가 있어요.",
+        },
         answer: 55,
         unit: "°",
         hints: ["B의 외각 = (B와 이웃하지 않은 두 내각의 합)이에요.", "$130° = \\angle A + \\angle C$"],
@@ -489,18 +522,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "junho", mood: "surprised" }],
+      prop: { anim: "M1TurtlePath", params: { turn: 72 } },
       lines: [
-        { who: "junho", text: "거북이가 트는 각은 내각이 아니라 외각이었네! $72^\\circ$씩 다섯\u00a0번이면 딱 한\u00a0바퀴야." },
-        { who: "minseo", text: "$108^\\circ$씩 돌면 모두 $540^\\circ$라서 제자리로 못 돌아와." },
+        { who: "minseo", text: "내가 넣은 건 안쪽\u00a0각이었어. 거북이는 바깥쪽\u00a0각, $72^\\circ$씩 틀어야 해." },
+        { who: "junho", text: "우아, 다섯\u00a0번 만에 딱 제자리다!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "thinking" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "harin", text: "꼭짓점이 몇\u00a0개든 튼 각을 다 모으면 한\u00a0바퀴겠네?" },
-        { who: "pago", text: "맞아요. 다각형의 외각의 합은 언제나 $360^\\circ$예요." },
+        { who: "doyun", text: "그럼 꼭짓점이 더 많은 다각형은 더 많이 돌아야 해?" },
+        { who: "harin", text: "아니, 조금씩 여러\u00a0번 틀 뿐이야. 외각의 합은 언제나 한\u00a0바퀴, $360^\\circ$야." },
       ],
     },
   ],

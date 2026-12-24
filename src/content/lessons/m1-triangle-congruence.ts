@@ -2,6 +2,7 @@
  * 삼각형의 합동 조건(중1 기본 도형).
  * 한 가지 그림을 끝까지 쓴다: 합동 = 완전히 포개기(M1FigOverlay), 합동 조건 = "꼭짓점 A가 놓일 자리가 몇 군데인가"(TriangleDeterminer).
  * 자리가 딱 하나면 삼각형이 하나로 정해지고, 그 조건이 같은 두 삼각형은 포개어진다.
+ * 문제 그림: M1FigTwoTriangles(대응각·한 변과 두 각), M1FigBisectingSegments(서로의 중점에서 만나는 두 선분).
  * 색: 대응변 AB·DE 청록, BC·EF 주황, CA·FD 초록(M1FigOverlay).
  */
 import type { Lesson } from "@/content/types";
@@ -28,16 +29,19 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "think" }, { who: "junho", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "쇠막대가 굵어서 튼튼한\u00a0거지! 사각형도 막대만 굵으면 안\u00a0찌그러져." },
-          { who: "minseo", text: "막대 네\u00a0개로 만든 사각형\u00a0틀은 막대가 멀쩡한데도 밀면 찌그러졌어." },
+          { who: "minseo", text: "쇠막대가 굵어서 튼튼한\u00a0거 아닐까? 사각형도 굵은 막대로 만들면 버틸 거야." },
+          { who: "junho", text: "어, 내가 막대 네\u00a0개로 틀을 만들어 봤는데 막대는 멀쩡해도 밀면 찌그러지던데?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "막대 세\u00a0개의 길이는 그대로\u00a0두고, 모양이 다른 삼각형을 또 만들\u00a0수 있을까요?" }],
+        actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "thinking" }],
+        lines: [
+          { who: "junho", text: "이번엔 막대 세\u00a0개로 만들어 봐야지!" },
+          { who: "pago", text: "세 막대의 길이는 그대로\u00a0두고, 모양이 다른 삼각형을 또 만들\u00a0수 있을까요?" },
+        ],
       },
     ],
     md: "아래 세 막대로 직접 해 봐요. 바닥 막대 BC는 고정되어 있으니, 꼭짓점 A를 끌어 막대 길이에 맞는 삼각형을 만들어 보세요.",
@@ -113,14 +117,27 @@ const lesson: Lesson = {
           caption: "도입의 사각형 틀과 삼각형 틀을 밀어 보고, 삼각형의 꼭짓점 A가 놓일 수 있는 자리를 따라가 보세요.",
         },
         {
+          type: "check",
+          // 그림 바로 뒤의 새 문제(옛 문제는 아래 글 뒤에 그대로)
+          key: "sss.see",
+          question: {
+            kind: "choice",
+            prompt: "그림의 사각형 틀이 더는 찌그러지지 않게 막대를 **하나만** 더 대려고 해요. 어디에 대면 될까요?",
+            choices: ["윗막대에 겹쳐 대서 더 굵게 해요", "윗막대와 아랫막대의 한가운데끼리 이어요", "마주 보는 두 꼭짓점을 비스듬히 이어요"],
+            answer: 2,
+            hints: ["그림에서 밀어도 꿈쩍 안 한 틀은 어떤 모양이었나요?", "막대 하나를 더 대서 사각형 안에 그 모양이 생기게 해 보세요."],
+            explain: "마주 보는 두 꼭짓점을 이으면 사각형이 삼각형 두 개로 나뉘어요. 삼각형은 세 변의 길이가 정해지면 모양이 하나뿐이라 틀이 버텨요. 겹쳐 대도 이음매는 그대로 돌아가고, 한가운데끼리 이은 막대는 옆 막대와 나란히 함께 기울어요.",
+          },
+        },
+        {
           type: "text",
           md: `이제부터 쓸 생각은 하나예요. **꼭짓점 A가 놓일 수 있는 자리가 딱 한 군데뿐이면, 삼각형은 하나로 정해져요.** 같은 조건으로 만든 삼각형은 모두 그 하나와 같으니 서로 포개어지겠죠.
 
-위에서는 세 변의 길이만 정해 주었어요. 바닥 BC는 고정이에요. A가 B에서 c만큼 떨어지려면 B를 중심으로 한 원 위에, C에서 b만큼 떨어지려면 C를 중심으로 한 원 위에 있어야 해요. 두 원이 BC 위쪽에서 만나는 곳은 한 군데뿐이에요.`,
+삼각형 틀에서는 세 변의 길이만 정해 주었어요. 바닥 BC는 고정이에요. A가 B에서 c만큼 떨어지려면 B를 중심으로 한 원 위에, C에서 b만큼 떨어지려면 C를 중심으로 한 원 위에 있어야 해요. 두 원이 BC 위쪽에서 만나는 곳은 한 군데뿐이에요.`,
         },
         {
           type: "check",
-          // 움직이는 그림이 앞에 들어가 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          // 움직이는 그림과 그 확인 문제가 앞에 들어가 자리가 밀렸다. 기록 키는 옛 자리 그대로
           key: "sss.2",
           question: {
             kind: "choice",
@@ -377,6 +394,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$\\triangle ABC \\equiv \\triangle DEF$이고 $\\angle A = 50°$, $\\angle E = 70°$예요. $\\angle F$는 몇 도일까요?",
+        figure: {
+          anim: "M1FigTwoTriangles",
+          params: { mode: "angle" },
+          alt: "삼각형 ABC와, 같은 삼각형을 돌려 놓은 삼각형 DEF가 나란히 있어요. 각 A에 50도, 각 E에 70도, 각 F에 물음표가 표시돼 있어요.",
+        },
         answer: 60,
         unit: "°",
         hints: ["$\\angle E$의 대응각은 $\\angle B$예요.", "$\\triangle ABC$에서 $\\angle C$를 구하면 $\\angle F$와 같아요."],
@@ -425,6 +447,10 @@ const lesson: Lesson = {
       question: {
         kind: "choice",
         prompt: "두 선분 AB와 CD가 서로의 중점 O에서 만나요. 이때 $\\triangle AOC \\equiv \\triangle BOD$예요. 어떤 합동 조건을 썼을까요?",
+        figure: {
+          anim: "M1FigBisectingSegments",
+          alt: "두 선분 AB와 CD가 점 O에서 엇갈려 만나요. 점 A와 C, 점 B와 D를 이어 삼각형 AOC와 BOD가 마주 보고 있어요. O가 중점이라 선분 OA와 OB에 눈금 하나씩, 선분 OC와 OD에 눈금 둘씩 표시돼 있어요.",
+        },
         choices: ["SSS 합동", "SAS 합동", "ASA 합동", "합동이 아니에요"],
         answer: 1,
         hints: ["O가 두 선분의 중점이니 같은 길이가 두 쌍 생겨요.", "$\\angle AOC$와 $\\angle BOD$는 어떤 관계인가요?"],
@@ -438,6 +464,11 @@ const lesson: Lesson = {
       question: {
         kind: "choice",
         prompt: "$\\triangle ABC$와 $\\triangle DEF$에서 $\\overline{BC} = \\overline{EF}$, $\\angle A = \\angle D$, $\\angle B = \\angle E$예요. 두 삼각형은 어떨까요?",
+        figure: {
+          anim: "M1FigTwoTriangles",
+          params: { mode: "aas" },
+          alt: "삼각형 ABC와 돌려 놓은 삼각형 DEF가 나란히 있어요. 변 BC와 변 EF에 같은 길이 표시, 각 A와 각 D에 호 하나씩, 각 B와 각 E에 호 둘씩 같은 각 표시가 있어요. 각 C와 각 F에는 표시가 없어요.",
+        },
         choices: ["ASA 합동이에요", "SAS 합동이에요", "합동이 아닐 수도 있어요", "SSS 합동이에요"],
         answer: 0,
         hints: ["두 각을 알면 나머지 한 각도 알 수 있어요.", "$\\angle C$와 $\\angle F$를 비교해 보세요. 변 BC의 양 끝각은 무엇인가요?"],
@@ -449,18 +480,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "junho", text: "막대가 굵어서가 아니었네! A가 놓일 자리가 한\u00a0군데뿐이라 모양이 안\u00a0바뀌는 거야." },
-        { who: "minseo", text: "세\u00a0변의 길이가 같으면 누가 만들어도 똑같은 삼각형이 돼." },
+        { who: "minseo", text: "굵기 때문이 아니었네. 세\u00a0막대의 길이만 정해지면 A가 놓일 자리는 한\u00a0군데뿐이야." },
+        { who: "junho", text: "어쩐지! 삼각형 틀은 아무리 밀어도 꿈쩍 안\u00a0하더라." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "그래서 송전탑을 삼각형으로 엮는구나." },
-        { who: "pago", text: "맞아요. 세\u00a0변이 같은 두 삼각형은 포개어지는 합동이에요." },
+        { who: "harin", text: "그래서 송전탑이 하필 삼각형이었구나!" },
+        { who: "doyun", text: "세\u00a0변이 같은 삼각형은 누가 만들어도 딱 포개지는 합동이니까." },
       ],
     },
   ],
