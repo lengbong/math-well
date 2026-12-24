@@ -30,19 +30,16 @@ const lesson: Lesson = {
       },
       {
         scene: "sports",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "point" }, { who: "harin", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "60~80회 막대에 6명이니까, 70회쯤 뛴 친구도 꽤 있겠네!" },
-          { who: "minseo", text: "막대만 보고 그렇게 말해도 될까?" },
+          { who: "minseo", text: "60~80회 막대에 6명이니까, 한가운데 70회쯤이 많겠지." },
+          { who: "harin", text: "막대만 보고 그걸 어떻게 알아?" },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "10회씩 묶어서 그려도 막대 모양이 똑같을까?" },
-          { who: "pago", text: "같은 30명을 다른 너비의 상자에 담아 보면 어떨까요?" },
-        ],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [{ who: "pago", text: "같은 30명을 10회씩 다시 묶으면 어떤 모양이 될까요?" }],
       },
     ],
     md: "막대 밑의 점 하나가 친구 한 명이에요. **계급의 크기**를 바꿔 보며 70회대 막대를 살펴보세요.",
@@ -110,6 +107,23 @@ const lesson: Lesson = {
           },
         },
         { type: "anim", anim: "M1HistogramRebin" },
+        {
+          type: "check",
+          key: "bin-width.see",
+          question: {
+            kind: "choice",
+            prompt: "다른 기록을 10회씩 담았더니 40 이상 50 미만부터 차례로 **3, 0, 4, 2명**이었어요. 40 이상부터 20회씩 다시 담으면 어떻게 될까요?",
+            choices: [
+              "3명, 6명 막대 두 개가 되고 빈자리는 보이지 않아요",
+              "3명, 0명, 6명으로 빈자리가 그대로 보여요",
+              "9명 막대 하나만 남아요",
+              "2명, 0명, 2명, 1명으로 높이가 절반이 돼요",
+            ],
+            answer: 0,
+            hints: ["이웃한 두 상자의 사람들이 한 상자에 모여요.", "40 이상 60 미만에는 3명과 0명이 함께 들어가요."],
+            explain: "40 이상 60 미만은 $3 + 0 = 3$(명), 60 이상 80 미만은 $4 + 2 = 6$(명)이에요. 0명이던 자리는 3명 막대 속에 가려져요.",
+          },
+        },
         {
           type: "callout",
           tone: "idea",
@@ -425,19 +439,16 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "junho", text: "10회씩 담으니 70회대는 0명이었어! 20회씩 묶어서 가려졌던 거구나." },
+        { who: "minseo", text: "10회씩 담으니 70회대는 0명이었어! 막대 속은 안 보였던 거구나." },
         { who: "harin", text: "같은 30명인데 상자 너비만 바꿔도 그림이 달라지네." },
       ],
     },
     {
       scene: "sports",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [
-        { who: "minseo", text: "막대 하나 안에서 기록이 어디 있는지는 막대만 봐선 모르는구나." },
-        { who: "pago", text: "히스토그램을 볼 때는 계급의 크기부터 확인해요." },
-      ],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "happy" }],
+      lines: [{ who: "minseo", text: "앞으로 히스토그램은 계급의 크기부터 확인할게." }],
     },
   ],
   summary: {

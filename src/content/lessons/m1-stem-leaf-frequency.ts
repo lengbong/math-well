@@ -35,19 +35,16 @@ const lesson: Lesson = {
       },
       {
         scene: "sports",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "제일 많이 한 게 91회니까 다들 90회쯤 했겠지!" },
-          { who: "minseo", text: "91회는 한 명뿐인걸. 다른 기록은 어디쯤 몰려 있지?" },
+          { who: "harin", text: "제일 큰 게 91회니까 다들 90회 가까이 했나 봐!" },
+          { who: "minseo", text: "91회는 한 명뿐인걸." },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "몇 회쯤 한 친구가 가장 많을까?" },
-          { who: "pago", text: "비슷한 기록끼리 모아 보면 무엇이 보일까요?" },
-        ],
+        actors: [{ who: "junho", mood: "worried" }, { who: "minseo" }],
+        lines: [{ who: "junho", text: "그럼 몇 회쯤이 제일 많은지 한눈에 볼 수는 없어?" }],
       },
     ],
     md: "아래 카드를 십의 자리끼리 모아 보세요. 카드를 하나 고르고 들어갈 줄을 눌러 보세요.",
@@ -83,6 +80,18 @@ const lesson: Lesson = {
           },
         },
         { type: "anim", anim: "M1StemLeafSort" },
+        {
+          type: "check",
+          key: "stem-leaf.see",
+          question: {
+            kind: "choice",
+            prompt: "어느 모둠의 윗몸 말아 올리기 기록이 23, 31, 27, 23, 35, 29(회)예요. 줄기가 **2**인 줄의 잎을 바르게 쓴 것은 무엇일까요?",
+            choices: ["3 7 9", "23 23 27 29", "3 3 7 9", "1 5"],
+            answer: 2,
+            hints: ["십의 자리가 2인 기록을 모두 골라요.", "줄기는 이미 적혀 있으니 일의 자리만 남겨요. 같은 기록이 두 번이면요?"],
+            explain: "십의 자리가 2인 기록은 23, 23, 27, 29예요. 일의 자리만 작은 수부터 쓰면 3 3 7 9이고, 23이 두 번이니 잎 3도 두 번 써요.",
+          },
+        },
         {
           type: "callout",
           tone: "warn",
@@ -412,18 +421,18 @@ $${STEM_TEX}$
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "junho", text: "십의 자리끼리 모으니 70회대 줄이 제일 길구나!" },
-        { who: "doyun", text: "70회대가 7명이고, 90회대는 겨우 1명이네." },
+        { who: "harin", text: "십의 자리끼리 모으니 90회대는 겨우 1명이었어!" },
+        { who: "junho", text: "70회대 줄이 제일 기네. 7명!" },
       ],
     },
     {
       scene: "sports",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "happy" }],
       lines: [
         { who: "minseo", text: "줄의 길이만 봐도 기록이 어디에 몰렸는지 보여." },
-        { who: "pago", text: "칸에 나눠 담으면 흩어진 수도 한눈에 읽혀요." },
+        { who: "doyun", text: "칸에 나눠 담으니 눈이 안 빙글거려!" },
       ],
     },
   ],
