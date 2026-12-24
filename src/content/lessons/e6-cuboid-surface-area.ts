@@ -438,7 +438,7 @@ const lesson: Lesson = {
 
   summary: {
     picture: { anim: "E6CuboidSurfacePairs" },
-    tex: "\\begin{gathered} (\\text{겉넓이}) \\\\ = (\\text{가로} \\times \\text{세로} + \\text{가로} \\times \\text{높이} \\\\ + \\text{세로} \\times \\text{높이}) \\times 2 \\end{gathered}",
+    tex: "\\begin{gathered} (\\text{겉넓이}) \\\\ {=} (\\text{가로} \\times \\text{세로} + \\text{가로} \\times \\text{높이} \\\\ + \\text{세로} \\times \\text{높이}) \\times 2 \\end{gathered}",
     line: "겉넓이는 여섯 면의 넓이의 합이에요. 마주 보는 면끼리 같아서 세 면의 넓이를 더해 2배 해요.",
   },
 };

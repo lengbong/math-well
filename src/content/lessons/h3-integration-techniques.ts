@@ -466,7 +466,7 @@ const lesson: Lesson = {
       actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "surprised", pose: "point" }],
       lines: [
         { who: "minseo", text: "내 길은 $x = 0$에서 기울기가 $0$이었어. 표지판은 $1$인데." },
-        { who: "harin", text: "내 길의 기울기는 $\\frac{1}{e}$이야. $x$가 지수에 있으면 $x^{n}$ 규칙을 못 쓰는구나." },
+        { who: "harin", text: "내 길은 거기서 $\\frac{1}{e}$이야. $x$가 지수에 있으면 $x^{n}$ 규칙을 못 쓰는구나." },
       ],
     },
     {
@@ -474,7 +474,7 @@ const lesson: Lesson = {
       actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "junho", mood: "happy" }],
       lines: [
         { who: "doyun", text: "미분해도 그대로인 $e^{x}$가 길이었네. 위아래로 옮긴 $e^{x} + C$도 되고." },
-        { who: "junho", text: "$\\frac{1}{x}$ 표지판은 거울로 비추니까 왼쪽 길까지 나왔어!" },
+        { who: "junho", text: "$\\frac{1}{x}$ 표지판은 거울에 비추니까 왼쪽 길까지 나왔어!" },
       ],
     },
   ],

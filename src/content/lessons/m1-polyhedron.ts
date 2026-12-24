@@ -506,7 +506,7 @@ const lesson: Lesson = {
   ],
   summary: {
     picture: { anim: "M1RegularCornerGaps" },
-    tex: "(\\text{한 꼭짓점에 모인 각의 합}) < 360^\\circ",
+    tex: "\\begin{gathered} (\\text{한 꼭짓점에 모인 각의 합}) \\\\ < 360^\\circ \\end{gathered}",
     line: "한 꼭짓점에 모인 각의 합이 $360^\\circ$보다 작은 조합은 다섯 가지뿐이에요.",
   },
 };

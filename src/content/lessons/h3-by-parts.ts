@@ -39,7 +39,7 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         actors: [{ who: "pago", mood: "neutral", pose: "point" }, { who: "harin", mood: "surprised" }],
-        lines: [{ who: "pago", text: "직접 재기 어려운 넓이를, 쉬운 넓이에서 빼서 잴 수는 없을까요?" }],
+        lines: [{ who: "pago", text: "적분을 넓이로 봐요. 직접 재기 어려우면, 쉬운 넓이에서 빼서 잴 수는 없을까요?" }],
       },
     ],
     md: "가로 $x$, 세로 $e^{x}$인 곡선이 주황 사각형을 초록과 파랑으로 나눠요. $b$를 움직여 보세요.",
@@ -439,7 +439,7 @@ const lesson: Lesson = {
       actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
       lines: [
         { who: "harin", text: "곱을 미분하면 항이 두 개 나오니까, 하나씩 적분해서 곱하면 안 맞았던 거네." },
-        { who: "doyun", text: "그 두 항이 초록이랑 파랑이었어. 사각형에서 파랑을 덜어 내면 되고." },
+        { who: "doyun", text: "사각형 $xe^{x}$를 미분한 두 항이 초록이랑 파랑이었어. 사각형에서 파랑을 덜어 내면 되고." },
       ],
     },
     {

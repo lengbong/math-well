@@ -36,7 +36,7 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "neutral", pose: "point" }, { who: "harin", mood: "surprised" }],
         prop: { anim: "H3VolPlatesToBars", t: 0 },
         lines: [
-          { who: "doyun", text: "밑면 한\u00a0변도 높이도 $6$인 사각뿔이야. 삼각형처럼 기둥 $216$의 절반, $108$이겠지?" },
+          { who: "doyun", text: "이번엔 밑면 한\u00a0변도 높이도 $6$인 사각뿔! 삼각형처럼 기둥 $216$의 절반, $108$이겠지?" },
           { who: "harin", text: "판 3장 합이 $112$야. 이렇게 많이 삐져나왔는데 겨우 $4$ 차이라고?" },
         ],
       },

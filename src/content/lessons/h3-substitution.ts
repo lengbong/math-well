@@ -33,13 +33,13 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
           { who: "doyun", text: "이름표만 $t = \\sin x$로 바꿔 달자. $\\int_0^{\\frac{\\pi}{2}} t\\,dt = \\frac{\\pi^2}{8}$이니까 $1.2$쯤이네." },
-          { who: "minseo", text: "이 밭을 통째로 덮는 직사각형도 넓이가 $0.8$이 안 되는데…" },
+          { who: "minseo", text: "높이가 $\\frac{1}{2}$인 직사각형이 밭을 다 덮는데, 그 넓이도 $0.8$이 안 돼." },
         ],
       },
       {
         scene: "park",
         actors: [{ who: "doyun", mood: "worried", pose: "think" }, { who: "junho", mood: "neutral", pose: "point" }],
-        lines: [{ who: "junho", text: "막대를 하나씩 뽑아 옆의 $t$ 밭에 옮겨 심어 보자! 그럼 넓이는 얼마가 될까?" }],
+        lines: [{ who: "junho", text: "밭을 막대로 잘라 옆의 $t$ 밭에 하나씩 옮겨 심어 보자! 그럼 넓이는 얼마가 될까?" }],
       },
     ],
     md: "왼쪽 밭의 막대를 오른쪽 $t$ 밭으로 옮겨 심은 그림이에요. 막대 수를 늘려 보세요.",

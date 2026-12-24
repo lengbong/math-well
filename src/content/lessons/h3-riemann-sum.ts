@@ -480,7 +480,7 @@ const lesson: Lesson = {
       actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "surprised", pose: "cheer" }],
       lines: [
         { who: "minseo", text: "그 수가 $\\int_0^1 x^2\\,dx = \\frac{1}{3}$이야. 막대 합의 극한이 정적분이고." },
-        { who: "doyun", text: "휘어진 잔디밭 넓이가 딱 $\\frac{1}{3}$로 떨어지다니!" },
+        { who: "doyun", text: "휘어진 잔디밭 넓이가 정확히 $\\frac{1}{3}$이라니!" },
       ],
     },
   ],
