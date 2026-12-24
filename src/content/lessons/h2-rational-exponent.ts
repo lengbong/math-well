@@ -438,7 +438,7 @@ const lesson: Lesson = {
       actors: [{ who: "minseo", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       lines: [
         { who: "minseo", text: "못 정하는 게 아니었어. 규칙이 이어지게 $2^{0} = 1$로 정하는 거네." },
-        { who: "junho", text: "0도 −2도 아니었구나. 0\u00a0아래는 음수가 아니라 분수야!" },
+        { who: "junho", text: "0도 −2도 아니었구나. 지수가 음수면 음수가 아니라 분수야!" },
       ],
     },
     {
