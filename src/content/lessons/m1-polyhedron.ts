@@ -1,6 +1,7 @@
 /**
  * 다면체와 정다면체(중1, 입체도형의 성질).
  * 위젯: PolyhedronTurntable, RegularPolyhedronVertex, M1ShapeFrustumCut(각뿔 자르기)
+ * 문제 그림: M1FigTriangleSolid(정삼각형으로만 둘러싸인 입체 — 마무리 만화의 소품도).
  * 레슨 내내 한 그림: 꼭짓점 = 종이 다각형을 한 점에 모아 접어 올린 자리. 모인 각이 360°보다 모자라야 뾰족하게 솟는다.
  */
 import type { Lesson } from "@/content/types";
@@ -21,27 +22,27 @@ const lesson: Lesson = {
       {
         scene: "shop",
         narration: "보드게임 가게에서",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo" }],
+        actors: [{ who: "junho", mood: "happy" }, { who: "minseo" }],
         prop: { item: "dice", count: 5, label: "면 4·6·8·12·20" },
         lines: [
-          { who: "doyun", text: "면이 4, 6, 8, 12, 20개인 주사위야. 면이 모두 똑같은 정다각형이래!" },
-          { who: "minseo", text: "어느 면이나 나올 가능성이 같게 하려고 그런 거야." },
+          { who: "junho", text: "우아, 면이 4, 6, 8, 12, 20개인 주사위래!" },
+          { who: "minseo", text: "면이 모두 똑같은 정다각형이라 어느 면이나 공평하게 나온대." },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "그럼 정삼각형 10장을 붙여서 면 10개짜리도 만들면 되잖아!" },
-          { who: "minseo", text: "꼭짓점마다 모인 면의 수도 똑같아야 공평한걸?" },
+          { who: "doyun", text: "정삼각형 10장을 붙여서 면 10개짜리도 만들면 되잖아. 번호 뽑기에 딱인데!" },
+          { who: "minseo", text: "그런데 꼭짓점마다 모인 면의 수도 같아야 한대." },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "thinking" }],
         lines: [
-          { who: "harin", text: "그런 모양은 딱 다섯 가지뿐이래. 왜 더는 없을까?" },
-          { who: "pago", text: "한 꼭짓점에 정다각형이 모이려면 어떤 조건이 필요할까요?" },
+          { who: "junho", text: "그런 주사위는 이 다섯 가지가 전부래." },
+          { who: "harin", text: "왜 다섯 가지뿐이지? 여섯\u00a0번째는 정말 못 만드는 걸까?" },
         ],
       },
     ],
@@ -180,6 +181,11 @@ const lesson: Lesson = {
           question: {
             kind: "choice",
             prompt: "합동인 정삼각형 6개로 둘러싸인 입체가 있어요. 이 입체는 정다면체일까요?",
+            figure: {
+              anim: "M1FigTriangleSolid",
+              params: { n: 3 },
+              alt: "정사면체 두 개를 한 면끼리 맞붙인 모양의 입체예요. 겉은 똑같은 정삼각형으로만 둘러싸여 있고, 위와 아래에 뾰족한 꼭짓점이 하나씩, 가운데 둘레에 꼭짓점이 세 개 있어요. 뒤에 가려진 모서리는 점선이에요.",
+            },
             choices: ["네, 면이 모두 합동인 정다각형이니까요", "아니요, 꼭짓점마다 모인 면의 수가 다를 수 있어요", "네, 정육면체예요", "아니요, 정삼각형으로는 입체를 만들 수 없어요"],
             answer: 1,
             hints: ["정사면체 두 개를 면끼리 붙인 모양을 떠올려 보세요.", "붙인 모양의 위·아래 꼭짓점과 가운데 꼭짓점에 모인 면의 수를 세어 보세요."],
@@ -226,6 +232,18 @@ const lesson: Lesson = {
           },
         },
         { type: "anim", anim: "M1RegularCornerGaps" },
+        {
+          type: "check",
+          key: "only-five.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 두 종류를 섞어 볼게요. 한 내각이 $120^\\circ$인 정육각형 **1장**과 한 내각이 $90^\\circ$인 정사각형 **2장**을 한 점에 모으면 어떻게 될까요?",
+            choices: ["틈이 남아서, 접으면 꼭짓점이 솟아요", "틈 없이 평평하게 깔려요", "서로 겹쳐서 한 점에 모을 수 없어요"],
+            answer: 0,
+            hints: ["도형의 종류가 달라도 살펴볼 것은 같아요. 한 점에 모인 각을 모두 더해 보세요.", "$120^\\circ + 90^\\circ + 90^\\circ$를 $360^\\circ$와 견주어 보세요."],
+            explain: "각의 합은 $120^\\circ + 90^\\circ \\times 2 = 300^\\circ$라서 틈이 $60^\\circ$ 남아요. 접으면 육각기둥의 꼭짓점 같은 모양이 솟아요. 다만 면이 두 종류이니 정다면체는 아니에요.",
+          },
+        },
         {
           type: "callout",
           tone: "idea",
@@ -470,17 +488,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy" }],
-      prop: { item: "dice", count: 5, label: "딱 다섯 가지" },
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo" }],
+      prop: { anim: "M1FigTriangleSolid", params: { n: 5 } },
       lines: [
-        { who: "junho", text: "꼭짓점에 모인 각의 합이 $360^\\circ$보다 작아야 하니까 다섯 조합뿐이구나!" },
-        { who: "harin", text: "그래서 공평한 주사위도 다섯 가지였네." },
+        { who: "doyun", text: "10장을 붙여 보니 위아래 꼭짓점엔 5장, 옆 꼭짓점엔 4장이 모이네. 안 되겠다." },
       ],
     },
     {
       scene: "shop",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "틈이 남아야 꼭짓점이 솟아요. 그런 조합이 다섯뿐이지요." }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "happy", pose: "cheer" }],
+      prop: { item: "dice", count: 5, label: "딱 다섯 가지" },
+      lines: [
+        { who: "harin", text: "모인 각의 합이 $360^\\circ$보다 작은 조합이 다섯 가지뿐이라서 그랬구나!" },
+        { who: "junho", text: "여섯\u00a0번째는 없으니까, 이 다섯 개면 다 모은 거네." },
+      ],
     },
   ],
   summary: {

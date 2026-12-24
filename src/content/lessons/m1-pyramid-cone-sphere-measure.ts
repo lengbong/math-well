@@ -2,6 +2,7 @@
  * 뿔과 구의 겉넓이와 부피(중1, 입체도형의 성질).
  * 한 가지 그림을 끝까지 쓴다: 겉넓이는 '펼치기'(주황 밑면, 초록 옆면, 파란 둘레 = 파란 호),
  * 부피는 '밑면과 높이가 같은 기둥 컵에 견주기'(뿔 = 컵의 1/3, 구 = 꼭 맞는 컵의 2/3 → 원뿔 : 구 : 원기둥 = 1 : 2 : 3).
+ * 문제 그림: M1FigCone(모선이 적힌 원뿔, 콘 위의 반구)
  * 위젯: M1MeasurePyramidNet, ConeNetSector, ConeWaterPour, SphereCylinderArchimedes
  */
 import type { Lesson } from "@/content/types";
@@ -22,27 +23,24 @@ const lesson: Lesson = {
       {
         scene: "shop",
         narration: "아이스크림 가게",
-        actors: [{ who: "clerk", name: "가게 주인", mood: "happy" }, { who: "doyun", mood: "surprised" }],
+        actors: [{ who: "clerk", name: "가게 주인", mood: "happy" }, { who: "harin", mood: "thinking" }],
         lines: [
           { who: "clerk", text: "입구와 높이가 똑같은 콘과 컵이에요. 콘은 컵 값의 절반이에요." },
-          { who: "doyun", text: "크기가 같은데 콘이 반값이네!" },
+          { who: "harin", text: "콘이 반값이요? 그럼 어느 쪽이 이득이지?" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "neutral", pose: "point" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "콘은 아래가 뾰족하니까 컵의 절반쯤 담기겠지. 그럼 똑같아!" },
+          { who: "doyun", text: "콘은 아래가 뾰족하니까 컵의 반쯤 담기겠지. 반값이면 똑같네." },
           { who: "minseo", text: "아래로 갈수록 확 좁아지는데, 정말 절반일까?" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "콘에는 컵의 몇 분의 몇만큼 담길까?" },
-          { who: "pago", text: "콘으로 컵을 가득 채우려면 몇\u00a0번 부어야 할까요?" },
-        ],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "doyun", mood: "surprised" }],
+        lines: [{ who: "junho", text: "내가 물을 부어 볼래! 콘으로 몇\u00a0번 부어야 컵이 가득 찰까?" }],
       },
     ],
     md: "원뿔에 물을 담아 원기둥에 부어 보세요. 몇 번 부어야 가득 찰까요?",
@@ -187,6 +185,18 @@ const lesson: Lesson = {
           },
         },
         { type: "anim", anim: "M1CubeThreePyramids" },
+        {
+          type: "check",
+          key: "pyramid-volume.see",
+          question: {
+            kind: "numeric",
+            prompt: "정육면체 모양 치즈를 그림처럼 똑같은 사각뿔로 나누었더니, 사각뿔 **하나**의 부피가 $9\\,\\text{cm}^3$였어요. 처음 치즈의 부피는 몇 $\\text{cm}^3$일까요?",
+            answer: 27,
+            unit: "cm³",
+            hints: ["정육면체는 똑같은 사각뿔 몇 개로 나뉘었나요?", "나눈 조각을 다시 모으면 처음 치즈가 돼요."],
+            explain: "정육면체는 똑같은 사각뿔 3개로 나뉘어요. 다시 모으면 $9 \\times 3 = 27\\,(\\text{cm}^3)$예요. 거꾸로 보면 사각뿔 하나는 정육면체의 $\\frac{1}{3}$이에요.",
+          },
+        },
         { type: "math", tex: "\\begin{aligned} (\\text{뿔의 부피}) &= \\tfrac{1}{3} \\times (\\text{기둥의 부피}) \\\\ &= \\tfrac{1}{3} \\times (\\text{밑넓이}) \\times (\\text{높이}) \\end{aligned}" },
         {
           type: "check",
@@ -473,6 +483,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "밑면의 반지름이 6 cm, 모선의 길이가 10 cm인 원뿔의 겉넓이는 $\\square\\pi\\,\\text{cm}^2$예요. □에 알맞은 수를 쓰세요.",
+        figure: {
+          anim: "M1FigCone",
+          params: { r: 6, l: 10 },
+          alt: "밑면이 바닥에 놓인 원뿔이에요. 밑면의 반지름에 6 cm, 꼭짓점에서 밑면의 둘레까지 비스듬히 내려오는 모선에 10 cm라고 적혀 있어요.",
+        },
         answer: 96,
         unit: "π",
         hints: ["밑넓이 $\\pi r^2$과 옆넓이 $\\pi r l$을 더해요."],
@@ -503,6 +518,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "밑면의 반지름이 3 cm, 높이가 4 cm인 원뿔 모양 콘 위에 반지름이 3 cm인 **반구** 모양 아이스크림을 올렸어요. 콘 안과 반구를 합한 전체의 부피는 $\\square\\pi\\,\\text{cm}^3$예요. □에 알맞은 수를 쓰세요.",
+        figure: {
+          anim: "M1FigCone",
+          params: { r: 3, h: 4, scoop: true },
+          alt: "꼭짓점이 아래로 가게 세운 원뿔 모양 콘 위에, 콘의 둥근 입구와 꼭 맞는 반구가 올라가 있어요. 입구의 반지름에 3 cm, 콘의 입구에서 아래 꼭짓점까지의 높이에 4 cm라고 적혀 있어요.",
+        },
         answer: 30,
         unit: "π",
         hints: ["반구는 구의 절반이에요. 구의 부피는 $\\frac{4}{3}\\pi r^3$이에요.", "원뿔의 부피는 $\\frac{1}{3}\\pi r^2 h$예요."],
@@ -514,18 +534,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "junho", text: "콘은 컵의 $\\frac{1}{3}$밖에 안 담기네! 반값이면 컵이 이득이구나." },
-        { who: "doyun", text: "세 번 부어야 컵 하나가 차니까!" },
+        { who: "doyun", text: "세\u00a0번이나 부어야 가득 차네. 콘에는 컵의 $\\frac{1}{3}$만 담기는 거였어!" },
+        { who: "minseo", text: "값은 절반인데 양은 $\\frac{1}{3}$이니까 컵이 이득이야." },
       ],
     },
     {
       scene: "shop",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "happy" }, { who: "clerk", name: "가게 주인", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "정육면체도 똑같은 사각뿔 세 개로 나뉘었어." },
-        { who: "pago", text: "밑면과 높이가 같으면 뿔은 언제나 기둥의 $\\frac{1}{3}$이에요." },
+        { who: "harin", text: "사각뿔도 그랬어. 밑면과 높이가 같으면 뿔은 언제나 기둥의 $\\frac{1}{3}$이야." },
+        { who: "junho", text: "그럼 컵으로 하나 주세요!" },
       ],
     },
   ],
