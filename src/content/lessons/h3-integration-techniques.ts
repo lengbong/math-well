@@ -20,25 +20,25 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "안개 낀 산길",
-        actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "worried", pose: "point" }, { who: "junho", mood: "surprised" }],
         prop: { item: "map", label: "기울기 $e^{x}$" },
         lines: [
           { who: "doyun", text: "안개 때문에 길은 지워지고 기울기 표지판만 남았어." },
-          { who: "minseo", text: "표지판마다 기울기가 $e^{x}$래. $x = 0$에서는 $1$이야." },
+          { who: "junho", text: "표지판마다 기울기가 $e^{x}$래! $x = 0$에서는 $1$이고." },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "neutral", pose: "think" }],
         lines: [
-          { who: "junho", text: "다항함수처럼 지수를 올리고 나누면 돼! 길은 $\\frac{e^{x+1}}{x+1}$이야!" },
-          { who: "harin", text: "그 길이 정말 표지판을 따라가? 왜 그렇게 돼?" },
+          { who: "minseo", text: "$x^{n}$처럼 지수를 하나 올리고 나누면, 길은 $\\frac{e^{x+1}}{x+1}$이야." },
+          { who: "harin", text: "음, 반대로 지수를 앞으로 내려서 $xe^{x-1}$ 아닐까?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "기울기가 $e^{x}$인 표지판을 그대로 따라가는 길은 어떤 곡선일까요?" }],
+        actors: [{ who: "junho", mood: "thinking" }, { who: "doyun", mood: "neutral", pose: "point" }],
+        lines: [{ who: "doyun", text: "어느 길이든 표지판을 따라가야\u00a0해. 기울기가 어디서나 $e^{x}$인 길은 어떤 곡선일까?" }],
       },
     ],
     md: "파란 짧은 선이 표지판, 초록 곡선이 길이에요. 주황 손잡이로 길을 위아래로 옮겨 보세요.",
@@ -170,6 +170,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H3IntegLnMirror",
           caption: "오른쪽 길 $y = \\ln x$를 $y$축에 비춰 보세요. 비춘 길은 왼쪽 표지판에도 붙을까요?",
+        },
+        {
+          type: "check",
+          key: "recip.see",
+          question: {
+            kind: "choice",
+            prompt: "비춘 왼쪽 길 $y = \\ln|x|$에서 $x = -4$인 곳의 접선의 기울기는 얼마일까요?",
+            choices: ["$\\frac{1}{4}$", "$-\\frac{1}{4}$", "$-\\frac{1}{16}$", "$x < 0$이라 기울기가 없어요"],
+            answer: 1,
+            hints: ["거울에 비추면 올라가던 길이 내려가는 길이 돼요.", "표지판의 기울기 $\\frac{1}{x}$에 $x = -4$를 넣어 보세요."],
+            explain: "오른쪽 길은 $x = 4$에서 기울기가 $\\frac{1}{4}$이에요. $y$축에 비추면 가파른 정도는 같고 방향만 뒤집혀 $-\\frac{1}{4}$이 돼요. 왼쪽 표지판 $\\frac{1}{x} = \\frac{1}{-4}$과 똑같아요.",
+          },
         },
         {
           type: "text",
@@ -451,18 +463,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "surprised", pose: "point" }],
       lines: [
-        { who: "junho", text: "내 길을 미분해 보니 $e^{x}$가 안 나오네." },
-        { who: "minseo", text: "$(e^{x})' = e^{x}$니까 길은 $y = e^{x} + C$야. 위아래로 옮겨도 돼." },
+        { who: "minseo", text: "내 길은 $x = 0$에서 기울기가 $0$이었어. 표지판은 $1$인데." },
+        { who: "harin", text: "내 길의 기울기는 $\\frac{1}{e}$이야. $x$가 지수에 있으면 $x^{n}$ 규칙을 못 쓰는구나." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "harin", text: "$\\frac{1}{x}$ 표지판은 $y$축에 비춰서 양쪽에 길이 생겼고." },
-        { who: "pago", text: "미분 공식을 거꾸로 읽고, 미분해서 되돌아오는지 확인해요." },
+        { who: "doyun", text: "미분해도 그대로인 $e^{x}$가 길이었네. 위아래로 옮긴 $e^{x} + C$도 되고." },
+        { who: "junho", text: "$\\frac{1}{x}$ 표지판은 거울로 비추니까 왼쪽 길까지 나왔어!" },
       ],
     },
   ],

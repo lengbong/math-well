@@ -24,27 +24,27 @@ const lesson: Lesson = {
       {
         scene: "park",
         narration: "휘어진 잔디밭",
-        actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "minseo", mood: "worried", pose: "think" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "junho", mood: "happy" }],
         prop: { item: "paper", label: "$y = x^2$" },
         lines: [
           { who: "doyun", text: "잔디밭 가장자리가 $y = x^2$ 곡선이야. $0$부터 $1$까지 넓이는?" },
-          { who: "minseo", text: "휘어 있어서 가로 × 세로로는 못 구해." },
+          { who: "junho", text: "휘었으면 자르면 되지! 네모난 막대 4개로 자를게." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "proud" }, { who: "harin", mood: "thinking", pose: "point" }],
         prop: { anim: "H3RiemannRedTower", t: 0 },
         lines: [
-          { who: "junho", text: "막대 4개로 잘라 더하면 $0.469$! 이게 넓이야, 끝!" },
-          { who: "harin", text: "곡선 위로 삐져나온 빨간 조각까지 넣어도 돼? 왜?" },
+          { who: "junho", text: "다 더하면 $0.469$! 삐져나온\u00a0건 반올림한 셈 치자." },
+          { who: "harin", text: "빨간 데는 잔디밭이 아닌데 왜 넣어? 꽤 많아 보여." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "pago", mood: "thinking", pose: "peek" }],
         lines: [
-          { who: "minseo", text: "왼쪽 끝에서 재면 $0.219$야. 진짜 넓이는 그 사이 어딘가겠지." },
+          { who: "minseo", text: "높이를 왼쪽 끝에서 재면 $0.219$야. 두 값이 두 배도 넘게 달라." },
           { who: "pago", text: "막대를 한없이 가늘게 자르면, 막대 넓이의 합은 어떤 수에 다가갈까요?" },
         ],
       },
@@ -111,6 +111,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H3RiemannRedTower",
           caption: "빨간 기둥의 높이와 폭을 보세요. 막대를 늘리면 수직선의 두 합은 어디로 모이나요?",
+        },
+        {
+          type: "check",
+          key: "thin-bars.see",
+          question: {
+            kind: "numeric",
+            prompt: "곡선만 $y = 3x^2$으로 바꾸고, $0 \\le x \\le 1$을 막대 6개로 나눴어요. (오른쪽 끝 막대 합) − (왼쪽 끝 막대 합)은 얼마일까요?",
+            answer: 0.5,
+            hints: ["빨간 기둥의 높이는 곡선이 처음부터 끝까지 올라간 높이예요. 이번에도 1일까요?", "기둥의 폭은 막대 하나의 폭 $\\frac{1}{6}$이에요."],
+            explain: "곡선이 0에서 3까지 올라가니 빨간 기둥은 높이 3, 폭 $\\frac{1}{6}$이에요. 두 합의 차이는 $3 \\times \\frac{1}{6} = 0.5$예요.",
+          },
         },
         {
           type: "callout",
@@ -458,18 +469,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "surprised", pose: "point" }],
       lines: [
-        { who: "junho", text: "막대를 늘릴수록 빨간 기둥이 가늘어지네. $0.469$는 넓이가 아니었어." },
-        { who: "minseo", text: "두 합이 모두 $\\frac{1}{3}$로 다가가니까 넓이는 정확히 $\\frac{1}{3}$이야." },
+        { who: "junho", text: "반올림으로 넘길 게 아니었네. 가늘게 자르니까 빨간 기둥이 실처럼 얇아졌어!" },
+        { who: "harin", text: "왼쪽에서 재든 오른쪽에서 재든 같은 수로 모이고." },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "doyun", mood: "surprised", pose: "cheer" }],
       lines: [
-        { who: "harin", text: "막대 합의 극한이 곧 $\\int_0^1 x^2\\,dx$였구나." },
-        { who: "pago", text: "잘게 잘라 더한 합의 극한이 바로 정적분이에요." },
+        { who: "minseo", text: "그 수가 $\\int_0^1 x^2\\,dx = \\frac{1}{3}$이야. 막대 합의 극한이 정적분이고." },
+        { who: "doyun", text: "휘어진 잔디밭 넓이가 딱 $\\frac{1}{3}$로 떨어지다니!" },
       ],
     },
   ],

@@ -21,24 +21,24 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "숙제의 마지막 문제",
-        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "doyun", mood: "thinking", pose: "point" }],
+        actors: [{ who: "junho", mood: "worried" }, { who: "harin", mood: "neutral", pose: "point" }],
         prop: { item: "paper", label: "$\\int xe^{x}\\,dx$" },
         lines: [
-          { who: "minseo", text: "치환해도 안 풀리고, 공식표에도 없는 모양이야." },
-          { who: "doyun", text: "$x$랑 $e^{x}$가 곱해져 있어서 그런가 봐." },
+          { who: "junho", text: "치환해도 안 풀려. $x$랑 $e^{x}$가 딱 붙어서 안 떨어져!" },
+          { who: "harin", text: "공식표에도 없는 모양이네. 곱이라서 그런가?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "doyun", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "따로 적분해서 곱하면 되지! $\\frac{x^2}{2} \\times e^{x}$!" },
-          { who: "harin", text: "곱해진 걸 적분할 때도 따로따로 해도 돼? 왜?" },
+          { who: "harin", text: "합은 하나씩 적분해서 더했잖아. 그럼 곱은 $\\frac{x^2}{2} \\times e^{x}$ 아닐까?" },
+          { who: "doyun", text: "영수증 맞추듯 거꾸로 미분해 봤는데, $xe^{x}$ 말고 뭐가 더 붙어." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "pago", mood: "neutral", pose: "point" }, { who: "harin", mood: "surprised" }],
         lines: [{ who: "pago", text: "직접 재기 어려운 넓이를, 쉬운 넓이에서 빼서 잴 수는 없을까요?" }],
       },
     ],
@@ -65,6 +65,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H3PartsRectSplit",
           caption: "같은 $dx$가 만드는 초록 가로 띠와 파랑 세로 띠를 보세요. $b$가 커지면 두 조각은 어떻게 자라나요?",
+        },
+        {
+          type: "check",
+          key: "rectangle.see",
+          question: {
+            kind: "choice",
+            prompt: "$b$를 2까지 늘리면 주황 사각형의 넓이는 $2 \\times e^{2} = 2e^{2}$이고, 파랑은 $e^{2} - 1$이에요. 초록은 얼마일까요?",
+            choices: ["$e^{2} - 1$", "$2e^{2}$", "$e^{2} + 1$", "$3e^{2} - 1$"],
+            answer: 2,
+            hints: ["초록과 파랑을 합치면 늘 주황 사각형이에요.", "$2e^{2} - (e^{2} - 1)$에서 괄호를 풀 때 부호를 살펴요."],
+            explain: "$2e^{2} - (e^{2} - 1) = 2e^{2} - e^{2} + 1 = e^{2} + 1$이에요. $b$가 달라져도 초록은 사각형에서 파랑을 빼면 나와요.",
+          },
         },
         {
           type: "callout",
@@ -424,17 +436,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "junho", text: "따로 적분해서 곱한 건 미분하면 $xe^{x}$가 안 나오네." },
-        { who: "minseo", text: "초록 = 사각형 − 파랑이니까 $xe^{x} - e^{x} + C$야." },
+        { who: "harin", text: "곱을 미분하면 항이 두 개 나오니까, 하나씩 적분해서 곱하면 안 맞았던 거네." },
+        { who: "doyun", text: "그 두 항이 초록이랑 파랑이었어. 사각형에서 파랑을 덜어 내면 되고." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "happy" }],
       lines: [
-        { who: "harin", text: "직접 못 재는 초록을 사각형에서 파랑을 빼서 잰 거구나." },
+        { who: "junho", text: "답은 $xe^{x} - e^{x} + C$! 거꾸로 미분하니까 $xe^{x}$만 딱 남아." },
         { who: "pago", text: "미분하면 간단해지는 쪽을 $f$로 놓으면 파랑이 쉬워져요." },
       ],
     },
