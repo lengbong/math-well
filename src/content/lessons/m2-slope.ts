@@ -17,27 +17,27 @@ const lesson: Lesson = {
       {
         scene: "park",
         narration: "놀이터",
-        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "happy" }],
         prop: { item: "ruler" },
         lines: [
           { who: "minseo", text: "큰 미끄럼틀은 높이 3 m, 옆으로 6 m야." },
-          { who: "harin", text: "작은 미끄럼틀은 높이 2 m, 옆으로 2 m야." },
+          { who: "junho", text: "작은 건 높이 2 m, 옆으로 2 m!" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        actors: [{ who: "harin", mood: "neutral", pose: "point" }, { who: "doyun", mood: "neutral" }],
         lines: [
-          { who: "junho", text: "더 높은 큰 미끄럼틀이 더 가파르지! 높이만 보면 돼." },
-          { who: "doyun", text: "타 보면 작은 미끄럼틀이 더 아찔하던데?" },
+          { who: "harin", text: "큰 게 더 가파르지. 1 m나 더 높이 올라가잖아." },
+          { who: "doyun", text: "난 작은 것 같아. 타 보면 그쪽이 더 아찔하던데?" },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "junho", mood: "thinking" }],
         lines: [
-          { who: "harin", text: "작은 미끄럼틀이 더 낮은데 왜 더 가파를까?" },
-          { who: "pago", text: "옆으로 간 만큼과 위로 간 만큼, 어떻게 견주면 좋을까요?" },
+          { who: "minseo", text: "높이도, 옆으로 간 길이도 둘이 다 달라." },
+          { who: "junho", text: "그럼 가파른 정도는 무슨 수로 견줘?" },
         ],
       },
     ],
@@ -74,6 +74,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M2SlopeStairs",
           caption: "작은 계단과 큰 계단에서 $y$의 값의 증가량은 $x$의 값의 증가량의 몇 배인가요?",
+        },
+        {
+          type: "check",
+          key: "same-ratio.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 $y = 4x - 3$의 그래프에 계단을 그려요. $x$의 값의 증가량이 5일 때, $y$의 값의 증가량은 얼마일까요?",
+            answer: 20,
+            hints: ["$x$의 값이 1 증가하면 $4x$는 얼마 커지나요?", "옆으로 1인 작은 계단 5개를 모아 봐요."],
+            explain: "$x$의 값이 1 증가할 때마다 $4x$가 4 커지고 $-3$은 그대로예요. 계단 5개를 모으면 $4 \\times 5 = 20$이에요.",
+          },
         },
         {
           type: "callout",
@@ -429,19 +440,19 @@ $\\frac{y_2 - y_1}{x_2 - x_1}$ (단, $x_1 \\neq x_2$)
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
       prop: { item: "paper", label: "$3 \\div 6 = 0.5 \\qquad 2 \\div 2 = 1$" },
       lines: [
-        { who: "junho", text: "높이만 보면 안 되는구나! 옆으로 1 m 갈 때 얼마나 올라가는지 봐야 해." },
-        { who: "doyun", text: "큰 건 0.5 m, 작은 건 1 m씩 올라가. 작은 게 더 가팔라!" },
+        { who: "harin", text: "높이만 볼 게 아니었네! 옆으로 1 m 갈 때 얼마나 오르는지 봐야 해." },
+        { who: "doyun", text: "큰 건 0.5 m, 작은 건 1 m씩 올라. 작은 게 더 가팔라!" },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "harin", text: "위로 간 만큼을 옆으로 간 만큼으로 나누면 되는구나." },
-        { who: "pago", text: "직선에서는 그 비율을 기울기라고 해요." },
+        { who: "junho", text: "올라간 만큼을 옆으로 간 만큼으로 나누면 끝이네." },
+        { who: "minseo", text: "직선에서는 그 비율이 기울기야." },
       ],
     },
   ],
