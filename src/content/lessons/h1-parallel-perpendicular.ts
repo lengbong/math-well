@@ -19,31 +19,32 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "도시 설계 동아리 시간",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        actors: [{ who: "minseo", pose: "point" }, { who: "junho", mood: "worried" }],
         prop: { item: "map", label: "큰길: 가로 3칸, 세로 2칸" },
         lines: [
-          { who: "doyun", text: "큰길은 오른쪽으로 3칸 갈 때마다 위로 2칸 올라가." },
-          { who: "minseo", text: "새 도로는 이 큰길과 꼭 직각으로 만나야 해." },
+          { who: "minseo", text: "큰길은 오른쪽으로 3칸 갈 때마다 위로 2칸 올라가." },
+          { who: "junho", text: "새 도로는 큰길이랑 꼭 직각이어야 한대. 근데 각도기가 없어!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "thinking", pose: "point" }],
+        prop: { item: "phone" },
         lines: [
-          { who: "junho", text: "가로·세로를 바꿔서 가로 2칸, 세로 3칸으로 그리면 직각이지!" },
-          { who: "harin", text: "그렇게 그리니까 직각보다 훨씬 좁게 만나는데?" },
+          { who: "doyun", text: "휴대폰도 돌리면 가로랑 세로가 바뀌잖아. 가로 2칸, 세로 3칸!" },
+          { who: "harin", text: "그려 보니 직각보다 훨씬 좁게 만나는데, 왜 그러지?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "worried", pose: "think" }, { who: "pago", mood: "neutral", pose: "point" }],
         lines: [
-          { who: "minseo", text: "가로·세로를 바꾸는 것만으로는 모자란가 봐." },
+          { who: "doyun", text: "돌리면 바뀌는 게 또 있나…", kind: "think" },
           { who: "pago", text: "직각으로 만나는 도로의 계단은 어떤 모양일까요?" },
         ],
       },
     ],
-    md: "아래 파란 직선 l₁이 큰길이에요. 분홍 l₂의 손잡이(◆)를 끌어 준호의 계단(가로 2, 세로 3)도 만들어 보고, 직각으로 만나는 계단을 찾아보세요.",
+    md: "아래 파란 직선 l₁이 큰길이에요. 분홍 l₂의 손잡이(◆)를 끌어 도윤의 계단(가로 2, 세로 3)도 만들어 보고, 직각으로 만나는 계단을 찾아보세요.",
     widget: { widget: "CoordLineSlopePair", params: { product: false } },
   },
 
@@ -107,8 +108,20 @@ const lesson: Lesson = {
           caption: "계단을 통째로 90° 돌릴 때 가로와 세로가 어떻게 바뀌는지, 가로·세로만 바꾼 계단과 견주어 보세요.",
         },
         {
+          type: "check",
+          key: "rotate.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 가로 $4$, 세로 $1$인 계단이에요. 그림처럼 왼쪽으로(시계 반대 방향으로) $90^\\circ$ 돌리면 어떤 계단이 될까요?",
+            choices: ["가로 $1$, 세로 $4$", "가로 $-1$, 세로 $4$", "가로 $-4$, 세로 $1$", "가로 $4$, 세로 $-1$"],
+            answer: 1,
+            hints: ["누워 있던 가로 $4$는 일어서서 무엇이 되나요?", "서 있던 세로 $1$은 왼쪽으로 누워요. 왼쪽으로 간 칸은 음수로 적어요."],
+            explain: "가로 $4$가 일어서서 세로 $4$가 되고, 세로 $1$은 왼쪽으로 누워 가로 $-1$이 돼요. 가로 $1$, 세로 $4$는 자리만 바꾸고 방향은 뒤집지 않은 계단이라 직각으로 만나지 않아요.",
+          },
+        },
+        {
           type: "text",
-          md: `돌린 계단은 가로 $-2$(왼쪽으로 2칸), 세로 $3$이에요. 가로 3·세로 2와 견주면 **가로와 세로가 자리를 바꾸고, 하나는 방향이 뒤집혔어요.**
+          md: `다시 그림의 계단이에요. 돌린 계단은 가로 $-2$(왼쪽으로 2칸), 세로 $3$이에요. 가로 3·세로 2와 견주면 **가로와 세로가 자리를 바꾸고, 하나는 방향이 뒤집혔어요.**
 
 그래서 기울기도 $\\frac{2}{3}$에서 $\\frac{3}{-2} = -\\frac{3}{2}$으로 바뀌어요. 분자·분모가 뒤바뀐 수(**역수**)에 부호만 반대예요.`,
         },
@@ -384,6 +397,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "두 점 A$(1, 2)$, B$(5, 4)$를 잇는 선분 AB의 **수직이등분선**(AB의 중점을 지나고 AB에 수직인 직선)의 $y$절편은 얼마일까요?",
+        figure: {
+          anim: "H1FigLinePoints",
+          params: { mode: "bisector" },
+          alt: "점 A(1, 2)와 점 B(5, 4)를 이은 선분이 있어요. 선분을 똑같은 두 도막으로 나누며 직각으로 지나는 직선이 왼쪽 위로 올라가 y축과 만나고, 만나는 곳에 물음표가 있어요.",
+        },
         answer: 9,
         hints: ["중점부터: $\\left(\\frac{1 + 5}{2}, \\frac{2 + 4}{2}\\right)$예요.", "AB의 기울기는 $\\frac{2}{4} = \\frac{1}{2}$이에요. 수직인 기울기는?"],
         explain: "중점은 $(3, 3)$, AB의 기울기는 $\\frac{1}{2}$이니 수직이등분선의 기울기는 $-2$예요. $y - 3 = -2(x - 3)$에서 $y = -2x + 9$, $y$절편은 $9$예요. 이 직선 위의 점은 A, B에서 거리가 같아요.",
@@ -406,18 +424,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       prop: { item: "map", label: "새 도로: 왼쪽 2칸, 위로 3칸" },
       lines: [
-        { who: "junho", text: "계단을 돌리면 가로·세로가 바뀌고, 한쪽이 뒤집히는구나!" },
-        { who: "minseo", text: "그래서 새 도로는 왼쪽으로 2칸, 위로 3칸이야." },
+        { who: "doyun", text: "돌리면 가로·세로만 바뀌는 게 아니라 한쪽 방향도 뒤집히네!" },
+        { who: "harin", text: "그래서 새 도로는 오른쪽이 아니라 왼쪽으로 2칸이구나." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "기울기 $\\frac{2}{3}$와 $-\\frac{3}{2}$을 곱하면 $-1$이네!" },
+        { who: "junho", text: "기울기 $\\frac{2}{3}$와 $-\\frac{3}{2}$을 곱하니 $-1$! 각도기 없어도 되네." },
         { who: "pago", text: "두 직선은 기울기의 곱이 $-1$이면 수직이에요." },
       ],
     },
