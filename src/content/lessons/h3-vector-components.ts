@@ -20,33 +20,31 @@ const lesson: Lesson = {
 
   hook: {
     title: "화살표를 문자로 보내려면",
-    md: "아래 점 P를 끌어 보세요. 원점에서 P로 가는 파란 화살표가 보라색 가로 계단과 분홍색 세로 계단으로 나뉘어요.",
+    md: "아래 그림에서 원점이 출발점, 처음 점 P가 보물 자리예요. P를 끌어 보세요. 원점에서 P로 가는 파란 화살표가 보라색 가로 계단과 분홍색 세로 계단으로 나뉘어요.",
     widget: { widget: "H3VecGridSteps", params: { mode: "position", P: [4, 2], showLength: false } },
     comic: [
       {
         scene: "park",
+        narration: "보물찾기 준비",
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
         lines: [
-          { who: "doyun", text: "보물은 출발점에서 오른쪽 4칸, 위로 2칸에 묻었어. 화살표를 그려서 보낼게." },
-          { who: "minseo", text: "이 문자방은 글자만 돼. 그림은 못 보내." },
+          { who: "doyun", text: "준호가 찾을 보물을 묻었어. 출발점에서 보물까지 화살표로 그려 보낼게." },
+          { who: "minseo", text: "이 문자방은 글자만\u00a0돼. 그림은 못 보내." },
         ],
         prop: { item: "phone" },
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "happy" }, { who: "doyun", mood: "worried" }],
         lines: [
-          { who: "junho", text: "화살표 길이만 보내면 되지. $\\sqrt{20}$칸!" },
-          { who: "minseo", text: "길이만 알면 어느 쪽으로 가야 하는지 모르잖아." },
+          { who: "harin", text: "왜 꼭 그림이어야 해? 화살표 길이 $\\sqrt{20}$칸만 보내면 되잖아." },
+          { who: "doyun", text: "그럼 준호가 출발점 둘레를 빙 돌면서 다 파 봐야 해." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "왜 길이 하나로는 안\u00a0돼? 그럼 뭘 보내야 해?" },
-          { who: "pago", text: "수 두 개만으로 화살표를 정확히 전할 수 있을까요?" },
-        ],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "harin", mood: "thinking" }],
+        lines: [{ who: "minseo", text: "그림 없이 화살표를 딱 하나로 정하려면, 어떤 수를 보내야 할까?" }],
       },
     ],
   },
@@ -138,8 +136,20 @@ const lesson: Lesson = {
           caption: "A에서 B로 가는 화살표를 계단으로 바꾸고 원점으로 옮기면서, 성분이 어떻게 나오는지 보세요.",
         },
         {
+          type: "check",
+          key: "between.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 그림의 $\\overrightarrow{AB}$와 **같은 화살표**를 점 C$(-1, 3)$에서 출발시켰어요. 화살표의 끝은 어느 점에 닿을까요?",
+            choices: ["$(5, 2)$", "$(4, 5)$", "$(6, -1)$", "$(3, 3)$"],
+            answer: 1,
+            hints: ["화살표를 어디로 옮겨도 가로 5칸, 세로 2칸 계단은 그대로예요.", "C에서 오른쪽으로 5칸, 위로 2칸 가 봐요."],
+            explain: "C에서 오른쪽으로 5칸, 위로 2칸 가면 $(-1 + 5,\\ 3 + 2) = (4, 5)$예요. $(5, 2)$는 원점에서 출발했을 때의 끝점이에요.",
+          },
+        },
+        {
           type: "text",
-          md: `A$(-2, 1)$에서 B$(3, 3)$으로 가려면 가로로 $3 - (-2) = ${X("5")}$칸, 세로로 $3 - 1 = ${Y("2")}$칸 가요. **끝점의 좌표에서 시작점의 좌표를 빼면** 돼요. 그래서 A$(x_1, y_1)$에서 B$(x_2, y_2)$로 가는 벡터는 아래와 같아요.
+          md: `그림의 계산을 식으로 적어 볼게요. A$(-2, 1)$에서 B$(3, 3)$으로 가려면 가로로 $3 - (-2) = ${X("5")}$칸, 세로로 $3 - 1 = ${Y("2")}$칸 가요. **끝점의 좌표에서 시작점의 좌표를 빼면** 돼요. 그래서 A$(x_1, y_1)$에서 B$(x_2, y_2)$로 가는 벡터는 아래와 같아요.
 
 위치벡터로 보면 더 분명해요. O에서 A로 간 다음 $\\overrightarrow{AB}$만큼 가면 B에 닿으니 $\\overrightarrow{OA} + \\overrightarrow{AB} = \\overrightarrow{OB}$, 곧 $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$예요. 지난 레슨의 '빼는 쪽 끝 → 빼지는 쪽 끝'이에요.`,
         },
@@ -454,18 +464,18 @@ $\\vec{p} = \\vec{a} + \\frac{m}{m + n}(\\vec{b} - \\vec{a})$를 정리하면 �
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "harin", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "길이 하나가 아니라 가로 4칸, 세로 2칸, 곧 $(4, 2)$를 보내면 됐네!" },
-        { who: "doyun", text: "출발점이 어디든 (끝점)\u00a0−\u00a0(시작점)을 보내면 그 화살표가 그대로 전해져." },
+        { who: "junho", text: "찾았다! 문자에 $(4, 2)$, 두\u00a0수뿐이었는데 딱 여기야!" },
+        { who: "harin", text: "길이 하나론 모자랐는데, 가로 4칸, 세로 2칸이면 되는구나." },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "화살표 하나가 수\u00a0두\u00a0개로 바뀌는구나." },
-        { who: "pago", text: "맞아요. 그 수 두 개를 벡터의 성분이라고 해요." },
+        { who: "minseo", text: "출발점이 어디든 (끝점)\u00a0−\u00a0(시작점)을 보내면 돼." },
+        { who: "pago", text: "그 두\u00a0수를 벡터의 성분이라고 해요." },
       ],
     },
   ],
