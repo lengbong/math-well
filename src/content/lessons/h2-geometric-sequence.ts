@@ -19,25 +19,27 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "lab",
-        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
         prop: { item: "clock" },
         lines: [
-          { who: "minseo", text: "이 세포는 한 시간마다 둘로 나뉘어. 1개가 1시간 뒤 2개, 2시간 뒤 4개야." },
-          { who: "doyun", text: "3시간 뒤엔 8개네. 하루가 지나면 몇 개나 될까?" },
+          { who: "junho", text: "이 세포, 한 시간마다 둘로 나뉜대. 3시간 뒤에 8개!" },
+          { who: "harin", text: "그럼 하루가 지나면 몇 개나 될까?" },
         ],
       },
       {
         scene: "lab",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "한 시간에 2배니까 $2 \\times 24 = 48$개! 생각보다 적네." },
-          { who: "harin", text: "3시간 만에 벌써 8개인데, 왜 곱하기 24야?" },
+          { who: "minseo", text: "한 시간에 2배니까, 24시간이면 $2 \\times 24 = 48$개야." },
+          { who: "harin", text: "3시간이면 $2 \\times 3 = 6$개게? 8개였잖아." },
         ],
       },
       {
         scene: "lab",
-        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "24시간 뒤에는 세포가 몇\u00a0개일까요?" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "junho", text: "48개로는 모자랄 것 같은데… 24시간 뒤엔 진짜 몇\u00a0개야?" },
+        ],
       },
     ],
     md: "처음 1개인 세포가 한 시간마다 둘로 나뉘어요. 아래에서 다음 막대는 앞 막대 **두 개를 이어 붙인** 것이에요. 항의 개수를 늘려 보세요.",
@@ -172,12 +174,6 @@ const lesson: Lesson = {
           caption: "막대마다 2를 곱해 아래로 옮기면 한 칸씩 밀려요. 위아래를 빼면 무엇이 남는지 지켜보세요.",
         },
         {
-          type: "text",
-          md: `$S = 1 + 2 + 4 + 8 + 16$의 모든 항에 2를 곱하면 $2S = 2 + 4 + 8 + 16 + 32$예요. 곱하면 **한 칸씩 다음 항**이 되니까, 한 칸 밀어 놓으면 위아래가 똑같아요.
-
-$2S$에서 $S$를 빼면 가운데는 다 지워지고 **양 끝만** 남아요: $2S - S = 32 - 1$, 곧 $S = 31$이에요.`,
-        },
-        {
           type: "check",
           key: "shift-subtract.2",
           question: {
@@ -187,6 +183,12 @@ $2S$에서 $S$를 빼면 가운데는 다 지워지고 **양 끝만** 남아요:
             hints: ["모든 항에 2를 곱해 한 칸 밀면 맨 끝에 무엇이 새로 생기나요?", "$2S - S$에서 남는 것은 $2^{10}$과 $1$이에요."],
             explain: "$2S - S = 2^{10} - 1 = 1024 - 1 = 1023$이니 $S = 1023$이에요.",
           },
+        },
+        {
+          type: "text",
+          md: `그림에서 한 일을 식으로 적어 봐요. $S = 1 + 2 + 4 + 8 + 16$의 모든 항에 2를 곱하면 $2S = 2 + 4 + 8 + 16 + 32$예요. 곱하면 **한 칸씩 다음 항**이 되니까, 한 칸 밀어 놓으면 위아래가 똑같아요.
+
+$2S$에서 $S$를 빼면 가운데는 다 지워지고 **양 끝만** 남아요: $2S - S = 32 - 1$, 곧 $S = 31$이에요.`,
         },
         {
           type: "callout",
@@ -409,18 +411,18 @@ $2S$에서 $S$를 빼면 가운데는 다 지워지고 **양 끝만** 남아요:
   outro: [
     {
       scene: "lab",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "48개가 아니었어. 2를 24번 곱하니까 $2^{24}$, 1677만 개가 넘어!" },
-        { who: "minseo", text: "처음이 제1항이니까 24시간 뒤는 제25항 $1 \\times 2^{24}$이야." },
+        { who: "minseo", text: "더하는 게 아니었어. $2^{24}$이니까 1677만 개가 넘어!" },
+        { who: "harin", text: "처음 1개가 제1항이니, 24시간 뒤는 제25항이네." },
       ],
     },
     {
       scene: "lab",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "같은 수를 더할 때랑 곱할 때는 자라는 게 완전히 다르네." },
-        { who: "pago", text: "곱해 가는 수열의 합은 공비를 곱해 한 칸 밀어 빼면 양 끝만 남아요." },
+        { who: "junho", text: "더할 때랑 곱할 때는 자라는 게 완전히 다르네!" },
+        { who: "pago", text: "곱해 가는 수열의 합은 공비를 곱해 한 칸 밀어 빼면 돼요." },
       ],
     },
   ],

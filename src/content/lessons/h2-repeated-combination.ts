@@ -23,22 +23,27 @@ const lesson: Lesson = {
       {
         scene: "home",
         narration: "명절, 사촌 동생들과",
-        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
         prop: { item: "box", label: "똑같은 사탕 4개" },
         lines: [
-          { who: "minseo", text: "사탕 4개를 지우, 민호, 소라에게 나눠 주자. 못\u00a0받는 사람이 있어도 된대." },
-          { who: "harin", text: "나누는 방법은 몇 가지나 될까?" },
+          { who: "doyun", text: "똑같은 사탕 4개를 지우, 민호, 소라에게 나눠 주자." },
+          { who: "harin", text: "못\u00a0받는 사람이 있어도 돼?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }],
-        lines: [{ who: "junho", text: "사탕마다 세 명 중 하나를 고르니까 $3^4 = 81$가지지!" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "minseo", text: "사탕마다 받을 사람이 3명씩이니 $3^4 = 81$가지야." },
+          { who: "harin", text: "똑같은 사탕인데 어느 걸 받았는지도 세는 거야?" },
+        ],
       },
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "사탕이 똑같다면, 누가 **몇 개** 받았는지만 따지면 되지 않을까요?" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "minseo", mood: "thinking" }],
+        lines: [
+          { who: "doyun", text: "동생들은 **몇 개** 받았는지만 볼 텐데. 그럼 몇 가지일까?" },
+        ],
       },
     ],
     md: "아래에서 −/+로 나누어 보세요. 그 밑에 생기는 **사탕과 검은 칸막이의 줄**을 눈여겨보세요.",
@@ -92,12 +97,6 @@ const lesson: Lesson = {
           caption: "나눈 사탕이 한 줄로 늘어서고 칸막이가 자리를 옮기는 것을 지켜보세요.",
         },
         {
-          type: "text",
-          md: `(2, 1, 1)로 나누면 줄은 **●●|●|●**이에요. 첫째 칸막이 왼쪽은 **분홍**(지우)의 몫, 두 칸막이 사이는 **파랑**(민호)의 몫, 오른쪽은 **초록**(소라)의 몫이에요. (0, 4, 0)이면 **|●●●●|**처럼 칸막이가 양 끝으로 가요.
-
-거꾸로, 사탕 4개와 칸막이 2개를 아무렇게나 늘어놓아도 나누는 방법이 꼭 하나 정해져요. 그러니 줄의 자리 $4 + 2 = 6$개 중 **사탕이 갈 자리 4개**만 고르면 돼요: \${}_{6}\\mathrm{C}_{4} = 15$가지.`,
-        },
-        {
           type: "check",
           key: "candy-bars.2",
           question: {
@@ -108,6 +107,12 @@ const lesson: Lesson = {
             hints: ["칸막이를 기준으로 왼쪽부터 지우, 민호, 소라의 몫이에요. 두 번째 칸막이 오른쪽에는 사탕이 있나요?"],
             explain: "첫째 칸막이 왼쪽에 1개(지우), 두 칸막이 사이에 3개(민호), 오른쪽에 0개(소라)예요. 그래서 (1, 3, 0)이에요.",
           },
+        },
+        {
+          type: "text",
+          md: `(2, 1, 1)로 나누면 줄은 **●●|●|●**이에요. 첫째 칸막이 왼쪽은 **분홍**(지우)의 몫, 두 칸막이 사이는 **파랑**(민호)의 몫, 오른쪽은 **초록**(소라)의 몫이에요. (0, 4, 0)이면 **|●●●●|**처럼 칸막이가 양 끝으로 가요.
+
+거꾸로, 사탕 4개와 칸막이 2개를 아무렇게나 늘어놓아도 나누는 방법이 꼭 하나 정해져요. 그러니 줄의 자리 $4 + 2 = 6$개 중 **사탕이 갈 자리 4개**만 고르면 돼요: \${}_{6}\\mathrm{C}_{4} = 15$가지.`,
         },
         {
           type: "callout",
@@ -399,18 +404,21 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "사탕 4개랑 칸막이 2개, 자리 6개 중 사탕 자리만 고르면 되네!" },
-        { who: "minseo", text: "그래서 ${}_{6}\\mathrm{C}_{4} = 15$가지야." },
+        { who: "minseo", text: "사탕마다 고르게 세니까 같은 방법을 여러 번 센 거였어." },
+        { who: "doyun", text: "사탕 4개와 칸막이 2개의 줄로 보면 ${}_{6}\\mathrm{C}_{4} = 15$!" },
       ],
     },
     {
       scene: "home",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "똑같은 것을 나눌 때는 칸막이를 세워 한 줄로 늘어놓고 세어요." }],
+      lines: [
+        { who: "pago", text: "똑같은 것을 나눌 때는 칸막이를 세워 한 줄로 늘어놓고 세어요." },
+      ],
     },
   ],
+
   summary: {
     picture: { anim: "H2CandyBars" },
     tex: "{}_{n}\\mathrm{H}_{r} = {}_{n+r-1}\\mathrm{C}_{r}",

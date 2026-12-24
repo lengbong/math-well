@@ -22,24 +22,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "shop",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "happy" }],
         lines: [
-          { who: "doyun", text: "마트에서 캔을 계단처럼 쌓았어. 첫째 줄 1개, 둘째 줄 2개, …, 20줄까지." },
-          { who: "minseo", text: "그럼 1부터 20까지 하나하나 다 더해야 하네." },
+          { who: "doyun", text: "캔을 첫째 줄 1개, 둘째 줄 2개, … 20줄까지 쌓았어." },
+          { who: "junho", text: "몇 개인지 내가 바로 맞혀 볼게!" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "가운데쯤이 10개니까 평균 10개 × 20줄 = 200개!" },
-          { who: "harin", text: "1개와 20개의 한가운데가 정말 10이야?" },
+          { who: "junho", text: "가운데가 10개쯤이지? 10개 × 20줄 = 200개!" },
+          { who: "minseo", text: "10보다 많은 줄이랑 적은 줄, 몇 줄씩인지 세어 봤어?" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "캔은 모두 몇\u00a0개일까요? 이 긴 덧셈을 짧게 쓸 수는 없을까요?" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "worried" }],
+        lines: [
+          { who: "harin", text: "하나씩 다 더하지 않고, 정확히 셀 방법은 없을까?" },
+        ],
       },
     ],
     md: "첫째 줄에 1개, 둘째 줄에 2개, …로 캔을 쌓았어요. 아래 블록을 보며 \"몇 번째 칸에 몇 개\"인지 읽어 보세요.",
@@ -215,8 +217,20 @@ const lesson: Lesson = {
           caption: "정사각형 탑 세 벌을 하나는 뒤집고, 하나는 ㄱ자로 풀어 모아요. 어떤 직사각형이 되는지 지켜보세요.",
         },
         {
+          type: "check",
+          key: "sum-squares.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 한 변이 1, 2, 3, 4인 정사각형으로 탑을 쌓아, 같은 방법으로 세 벌을 모아요. 직사각형은 어떤 크기일까요?",
+            choices: ["가로 8칸, 세로 10칸", "가로 9칸, 세로 10칸", "가로 9칸, 세로 16칸", "가로 7칸, 세로 10칸"],
+            answer: 1,
+            hints: ["세로는 탑의 높이예요. 정사각형의 변의 길이를 차례로 더해요.", "맨 윗줄은 파랑 1칸, 보라 띠, 회색 1칸이에요. $4 \\times 4$를 풀면 가장 긴 ㄱ자는 몇 칸인가요?"],
+            explain: "세로는 $1 + 2 + 3 + 4 = 10$칸이에요. 맨 윗줄은 파랑 1칸, 보라 7칸, 회색 1칸이라 가로는 9칸이에요. $9 \\times 10 = 90$은 $1 + 4 + 9 + 16 = 30$의 3배예요.",
+          },
+        },
+        {
           type: "text",
-          md: `정사각형 블록 묶음 **세 벌**이 직사각형 하나를 빈틈없이 채워요. 파란 한 벌과 회색 점선 한 벌은 작은 정사각형부터 차례로 쌓은 탑이고, 보라 한 벌은 정사각형을 ㄱ자로 풀어($k^2 = 1 + 3 + \\cdots + (2k-1)$) 가로 띠로 편 것이에요.
+          md: `왜 늘 채워지는지 볼까요? 정사각형 블록 묶음 **세 벌**이 직사각형 하나를 빈틈없이 채워요. 파란 한 벌과 회색 점선 한 벌은 작은 정사각형부터 차례로 쌓은 탑이고, 보라 한 벌은 정사각형을 ㄱ자로 풀어($k^2 = 1 + 3 + \\cdots + (2k-1)$) 가로 띠로 편 것이에요.
 
 직사각형의 세로는 탑의 높이 $1 + 2 + \\cdots + n = \\dfrac{n(n+1)}{2}$칸, 가로는 $2n + 1$칸이에요. $n = 3$이면 가로 7칸, 세로 6칸이라 $3S = 42$, $S = 14$예요. 한 벌은 직사각형의 $\\dfrac{1}{3}$이에요.`,
         },
@@ -494,17 +508,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "junho", text: "1과 20의 가운데는 10.5였어. 평균 10.5개 × 20줄 = 210개!" },
-        { who: "minseo", text: "거꾸로 하나 더 쌓으면 $20 \\times 21$의 반이니까 210개 맞아." },
+        { who: "junho", text: "10이 아니라 10.5가 가운데였네. 10.5 × 20 = 210개!" },
+        { who: "minseo", text: "거꾸로 하나 더 쌓아도 $20 \\times 21$의 반, 210개야." },
       ],
     },
     {
       scene: "shop",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "제곱의 합도 세 벌을 모으니까 직사각형이 됐어." },
+        { who: "harin", text: "블록을 다시 놓으니까 긴 덧셈이 직사각형이 됐어." },
         { who: "pago", text: "긴 덧셈은 Σ로 짧게 쓰고, 블록을 다시 놓으면 공식이 보여요." },
       ],
     },

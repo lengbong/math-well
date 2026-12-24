@@ -20,17 +20,24 @@ const lesson: Lesson = {
         scene: "classroom",
         narration: "수학 시간",
         actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "harin", mood: "neutral" }],
-        lines: [{ who: "minseo", text: "$(a+b)^2$은 외웠는데, $(a+b)^3$은 어떻게 펼쳐질까?" }],
+        lines: [
+          { who: "minseo", text: "$(a+b)^2$은 외웠는데, $(a+b)^3$은 어떻게 펼쳐질까?" },
+        ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }],
-        lines: [{ who: "junho", text: "쉽지! 지수만 3으로 바꾸면 $a^3 + b^3$이야!" }],
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "junho", text: "지수를 하나씩 나눠 주면 끝! $a^3 + b^3$이야." },
+          { who: "doyun", text: "$a$, $b$에 1을 넣으면 $2^3 = 8$인데, 네 식은 2야." },
+        ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "괄호 셋에서 하나씩 골라 곱하면, $a^2b$는 몇\u00a0번 나올까요?" }],
+        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        lines: [
+          { who: "pago", text: "괄호 셋에서 하나씩 골라 곱하면, 빠진 항은 몇\u00a0번씩 나올까요?" },
+        ],
       },
     ],
     md: "아래에서 괄호를 눌러 $a$나 $b$를 바꿔 보세요. 고른 것을 곱한 결과가 어떤 항이 되나요?",
@@ -84,10 +91,6 @@ const lesson: Lesson = {
           caption: "고르기 16가지가 같은 항끼리 모이는 것을 지켜보세요. 몇 개씩 모이나요?",
         },
         {
-          type: "text",
-          md: "$a^2b^2$이 되려면 괄호 4개 중 **어느 두 괄호에서 $a$를 고를지**만 정하면 돼요. 나머지 괄호에서는 저절로 $b$를 골라요. 괄호 4개 중 2개를 고르는 방법은 ${}_{4}\\mathrm{C}_{2} = 6$가지라서 $a^2b^2$의 계수는 6이에요.",
-        },
-        {
           type: "check",
           key: "coef-is-comb.2",
           question: {
@@ -97,6 +100,10 @@ const lesson: Lesson = {
             hints: ["괄호 5개 중 $a$를 고를 괄호 3개를 정하는 방법의 수예요."],
             explain: "${}_{5}\\mathrm{C}_{3} = 10$이에요. ($b$를 고를 괄호 2개를 정한다고 봐도 ${}_{5}\\mathrm{C}_{2} = 10$으로 같아요.)",
           },
+        },
+        {
+          type: "text",
+          md: "$a^2b^2$이 되려면 괄호 4개 중 **어느 두 괄호에서 $a$를 고를지**만 정하면 돼요. 나머지 괄호에서는 저절로 $b$를 골라요. 괄호 4개 중 2개를 고르는 방법은 ${}_{4}\\mathrm{C}_{2} = 6$가지라서 $a^2b^2$의 계수는 6이에요.",
         },
         {
           type: "callout",
@@ -388,15 +395,21 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }],
-      lines: [{ who: "junho", text: "$a^3 + 3a^2b + 3ab^2 + b^3$이었어! $a^2b$가 되는 고르기가 3가지라서." }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "가운데 $3a^2b + 3ab^2$을 통째로 빠뜨렸었네!" },
+        { who: "doyun", text: "$1 + 3 + 3 + 1 = 8$, 이제 1을 넣어도 딱 맞아." },
+      ],
     },
     {
       scene: "classroom",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "계수는 $b$를 고를 괄호를 정하는 조합의 수예요." }],
+      lines: [
+        { who: "pago", text: "계수는 $b$를 고를 괄호를 정하는 조합의 수예요." },
+      ],
     },
   ],
+
   summary: {
     picture: { anim: "H2BracketPickBins" },
     tex: "\\begin{gathered} (a+b)^n \\text{의 일반항} \\\\ {}_{n}\\mathrm{C}_{r}\\,a^{n-r}b^{r} \\end{gathered}",

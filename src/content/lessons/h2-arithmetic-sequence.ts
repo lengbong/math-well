@@ -19,25 +19,27 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
         prop: { item: "box", count: 3 },
         lines: [
-          { who: "doyun", text: "블록 계단을 쌓자. 첫째 칸은 2개, 칸마다 3개씩 더 얹는 거야." },
-          { who: "minseo", text: "10칸까지 쌓으면 블록이 모두 몇 개 필요할까?" },
+          { who: "doyun", text: "블록 계단이야. 첫째 칸은 2개, 그다음 칸마다 3개씩 더 얹어." },
+          { who: "harin", text: "10번째 칸은 몇 개가 될까?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "10번째 칸은 $2 + 3 \\times 10$, 그러니까 32개! 나머지도 이렇게 세면 돼." },
-          { who: "harin", text: "첫째 칸에는 3개를 얹지 않았잖아?" },
+          { who: "harin", text: "3개씩 10칸이니까 $2 + 3 \\times 10$, 32개야!" },
+          { who: "junho", text: "5번째 칸까지 쌓으니 14개던데? 두 배인 28개 아냐?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "10번째 칸은 몇\u00a0개일까요? 하나씩 세지 않고 모두 더할 수는 없을까요?" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "junho", mood: "worried" }],
+        lines: [
+          { who: "doyun", text: "3개를 몇 번 얹은 걸까? 10칸 블록을 한 번에 셀 수는 없을까?" },
+        ],
       },
     ],
     md: "첫째 칸에 블록 2개, 그다음 칸마다 **3개씩 더** 얹는 계단이에요. 아래 계단에서 **주황 블록**과 **보라 블록**을 눈여겨보세요.",
@@ -176,16 +178,6 @@ const lesson: Lesson = {
           caption: "도입의 계단 $2, 5, \\dots, 29$를 거꾸로 하나 더 쌓아 얹어요. 기둥의 높이를 지켜보세요.",
         },
         {
-          type: "text",
-          md: `회색 점선 계단은 원래 계단을 **거꾸로 뒤집은 것**이에요. 원래 계단은 오른쪽으로 갈수록 보라 블록 하나씩 높아지고, 뒤집은 계단은 하나씩 낮아져요. 그래서 둘을 합친 기둥은 **모두 같은 높이** $a_1 + a_n$이 돼요.
-
-기둥이 $n$개이니 두 계단의 블록은 $n(a_1 + a_n)$개예요. 계단이 두 개이니 반으로 나누면 원래 계단의 블록 수예요. 첫째항부터 제$n$항까지의 합을 $S_n$이라고 써요.`,
-        },
-        {
-          type: "math",
-          tex: "S_n = \\frac{n(a_1 + a_n)}{2}",
-        },
-        {
           type: "check",
           key: "gauss-pair.3",
           question: {
@@ -195,6 +187,16 @@ const lesson: Lesson = {
             hints: ["첫째항 1, 끝항 100, 항은 몇 개인가요?", "뒤집어 얹은 기둥 하나의 높이는 $1 + 100$이에요."],
             explain: "기둥 100개가 모두 $1 + 100 = 101$이니 두 계단의 합은 $100 \\times 101 = 10100$이에요. 반으로 나누면 $5050$이에요.",
           },
+        },
+        {
+          type: "text",
+          md: `회색 점선 계단은 원래 계단을 **거꾸로 뒤집은 것**이에요. 원래 계단은 오른쪽으로 갈수록 보라 블록 하나씩 높아지고, 뒤집은 계단은 하나씩 낮아져요. 그래서 둘을 합친 기둥은 **모두 같은 높이** $a_1 + a_n$이 돼요.
+
+기둥이 $n$개이니 두 계단의 블록은 $n(a_1 + a_n)$개예요. 계단이 두 개이니 반으로 나누면 원래 계단의 블록 수예요. 첫째항부터 제$n$항까지의 합을 $S_n$이라고 써요.`,
+        },
+        {
+          type: "math",
+          tex: "S_n = \\frac{n(a_1 + a_n)}{2}",
         },
         {
           type: "callout",
@@ -458,16 +460,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "10번째 칸은 32개가 아니라 $2 + 9 \\times 3 = 29$개였네." },
-        { who: "minseo", text: "뒤집어 얹으면 기둥\u00a010개가 모두 31이라 310개, 그 반인 155개야." },
+        { who: "harin", text: "첫째 칸엔 얹은 게 없으니까 $2 + 9 \\times 3 = 29$개였어." },
+        { who: "junho", text: "두 배를 하면 처음 2개가 두 번, 3개는 8번뿐이었네." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "공차는 $n - 1$번 더하고, 합은 (첫째항 + 끝항) × 개수 ÷ 2예요." }],
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
+      lines: [
+        { who: "doyun", text: "뒤집어 얹으면 기둥\u00a010개가 모두 31. 310의 반, 155개야." },
+        { who: "harin", text: "10칸을 하나씩 안 더해도 되는구나!" },
+      ],
     },
   ],
 
