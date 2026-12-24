@@ -33,7 +33,7 @@ const lesson: Lesson = {
         scene: "classroom",
         actors: [{ who: "doyun", mood: "proud", pose: "point" }, { who: "junho", mood: "worried" }],
         lines: [
-          { who: "doyun", text: "첫 개만 제대로 밀면 돼. 나머진 알아서 넘어가." },
+          { who: "doyun", text: "첫 도미노만 제대로 밀면 돼. 나머진 알아서 넘어가." },
           { who: "junho", text: "못 믿겠어. 천 개를 하나하나 다 확인해야지!" },
         ],
       },
@@ -489,7 +489,7 @@ $P(n)$: $1 + 3 + 5 + \\cdots + (2n - 1) = n^2$을 증명해요.
       actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       lines: [
         { who: "doyun", text: "밀기만 해선 안 되네. 넓은 간격 하나에서 딱 멈춰." },
-        { who: "junho", text: "대신 천 번 볼 것도 없어. 첫 것과 이웃 간격이면 돼!" },
+        { who: "junho", text: "하나씩 다 밀 것도 없어. 첫 것이랑 이웃 간격만 보면 돼!" },
       ],
     },
     {

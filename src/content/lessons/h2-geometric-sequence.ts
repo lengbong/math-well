@@ -413,7 +413,7 @@ $2S$에서 $S$를 빼면 가운데는 다 지워지고 **양 끝만** 남아요:
       scene: "lab",
       actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "minseo", text: "더하는 게 아니었어. $2^{24}$이니까 1677만 개가 넘어!" },
+        { who: "minseo", text: "2를 24번 더한 셈이었네. $2^{24}$이니까 1677만 개가 넘어!" },
         { who: "harin", text: "처음 1개가 제1항이니, 24시간 뒤는 제25항이네." },
       ],
     },

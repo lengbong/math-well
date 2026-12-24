@@ -23,7 +23,7 @@ const lesson: Lesson = {
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "2배, 4배, 8배" },
         lines: [
-          { who: "doyun", text: "접을 때마다 두께가 2배니까, 1024배는 512번 접으면 돼." },
+          { who: "doyun", text: "접을 때마다 두께가 2배니까, 1024배는 $1024 \\div 2$, 512번 접으면 돼." },
           { who: "minseo", text: "세 번만 접어도 벌써 8배인데?" },
         ],
       },

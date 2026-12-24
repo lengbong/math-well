@@ -20,7 +20,7 @@ const lesson: Lesson = {
       {
         scene: "home",
         actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
-        prop: { item: "box", count: 3 },
+        prop: { item: "box", count: 2, label: "첫째 칸" },
         lines: [
           { who: "doyun", text: "블록 계단이야. 첫째 칸은 2개, 그다음 칸마다 3개씩 더 얹어." },
           { who: "harin", text: "10번째 칸은 몇 개가 될까?" },
@@ -31,7 +31,7 @@ const lesson: Lesson = {
         actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "thinking", pose: "think" }],
         lines: [
           { who: "harin", text: "3개씩 10칸이니까 $2 + 3 \\times 10$, 32개야!" },
-          { who: "junho", text: "5번째 칸이 14개던데? 두 배인 28개 아냐?" },
+          { who: "junho", text: "10칸이면 5번째 칸의 두 배 아냐?" },
         ],
       },
       {
@@ -190,7 +190,7 @@ const lesson: Lesson = {
         },
         {
           type: "text",
-          md: `회색 점선 계단은 원래 계단을 **거꾸로 뒤집은 것**이에요. 원래 계단은 오른쪽으로 갈수록 보라 블록 하나씩 높아지고, 뒤집은 계단은 하나씩 낮아져요. 그래서 둘을 합친 기둥은 **모두 같은 높이** $a_1 + a_n$이 돼요.
+          md: `다시 그림의 계단이에요. 회색 점선 계단은 원래 계단을 **거꾸로 뒤집은 것**이에요. 원래 계단은 오른쪽으로 갈수록 보라 블록 하나씩 높아지고, 뒤집은 계단은 하나씩 낮아져요. 그래서 둘을 합친 기둥은 **모두 같은 높이** $a_1 + a_n$이 돼요.
 
 기둥이 $n$개이니 두 계단의 블록은 $n(a_1 + a_n)$개예요. 계단이 두 개이니 반으로 나누면 원래 계단의 블록 수예요. 첫째항부터 제$n$항까지의 합을 $S_n$이라고 써요.`,
         },

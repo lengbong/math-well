@@ -406,7 +406,7 @@ const lesson: Lesson = {
       scene: "home",
       actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       lines: [
-        { who: "minseo", text: "사탕마다 고르게 세니까 같은 방법을 여러 번 센 거였어." },
+        { who: "minseo", text: "똑같은 사탕을 다른 사탕처럼 세서, 같은 방법을 여러 번 셌네." },
         { who: "doyun", text: "사탕 4개와 칸막이 2개의 줄로 보면 ${}_{6}\\mathrm{C}_{4} = 15$!" },
       ],
     },
