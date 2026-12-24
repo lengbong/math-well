@@ -19,28 +19,31 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "원 모양으로 둘러앉는 야외 공연장",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "happy" }],
         lines: [
-          { who: "doyun", text: "객석도 무대 양 끝도 다 한 원 위에 있대." },
-          { who: "harin", text: "그럼 자리마다 무대가 다르게 보일까?" },
+          { who: "minseo", text: "객석도 무대 양\u00a0끝도 모두 한\u00a0원 위에 있대." },
+          { who: "doyun", text: "어디 앉아야 무대가 제일 넓게 보일까?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }],
-        lines: [{ who: "junho", text: "당연히 정면 한가운데 자리가 제일 넓게 보이지! 거기가 명당이야." }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
+        lines: [
+          { who: "doyun", text: "정면 한가운데지. 축구 골대도 정면에서 봐야 제일 넓잖아." },
+          { who: "harin", text: "옆자리는 무대\u00a0끝이 바로 코앞이야. 거기가 더 넓게 보이지 않을까?" },
+        ],
         prop: { anim: "M3InscribedSameArc", params: { closeup: true } },
       },
       {
         scene: "outdoors",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "junho", mood: "thinking" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "minseo", text: "옆자리는 무대 끝이 더 가까운데, 정말 좁게 보일까?" },
-          { who: "pago", text: "자리마다 무대 양 끝을 바라보는 각 $\\angle APB$, 정말 다를까요?" },
+          { who: "junho", text: "둘 다 맞는 말 같은데?" },
+          { who: "minseo", text: "무대 양\u00a0끝을 바라보는 각을 재 보자. 어느\u00a0자리가 더 클까?" },
         ],
       },
     ],
-    md: "관객 P를 원 위의 여러 자리로 옮겨 보세요. 무대가 가장 넓게 보이는 자리는 어디인가요?",
+    md: "무대 양 끝이 A, B예요. 관객 P를 원 위의 여러 자리로 옮기며 $\\angle APB$를 재 보세요. 무대가 가장 넓게 보이는 자리는 어디인가요?",
     widget: { widget: "InscribedAngleExplorer", params: { mode: "one", A: 210, B: 330, P: 150, central: false, lock: ["A", "B", "central", "proof"] } },
   },
 
@@ -76,6 +79,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3InscribedHalfCentral",
           caption: "원주각 ∠APB를 두 장 떠서 중심 O로 옮기면 중심각 ∠AOB와 어떻게 되는지 봐요.",
+        },
+        {
+          type: "check",
+          key: "terms.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림의 마지막 장면에서 B를 조금 더 옮겨 호 AB를 넓혔더니 원주각 $\\angle APB$가 $85^\\circ$가 됐어요. 이때 중심각 $\\angle AOB$는 몇 도일까요?",
+            answer: 170,
+            unit: "°",
+            hints: ["그림에서 원주각을 몇 장 떠서 옮기니 중심각이 꼭 채워졌나요?", "호를 넓혀도 원주각과 중심각의 관계는 그대로였어요."],
+            explain: "원주각 두 장이 중심각을 꼭 채우니 $\\angle AOB = 85^\\circ \\times 2 = 170^\\circ$예요.",
+          },
         },
         {
           type: "callout",
@@ -143,7 +158,13 @@ const lesson: Lesson = {
           caption: "P와 Q가 같은 호를 바라보는 동안 두 각이 달라지는 때가 있나요?",
         },
         {
+          type: "anim",
+          anim: "M3InscribedSameArc",
+          caption: "관객 P가 옆자리, 정면 한가운데, 무대 끝 가까이로 옮겨 앉을 때 ∠APB를 재 봐요.",
+        },
+        {
           type: "check",
+          key: "same-arc.2",
           question: {
             kind: "numeric",
             prompt: "원 O에서 $\\angle AOB = 100^\\circ$이고, 점 P, Q는 중심각 쪽 호 AB 위에 있지 않은 원 위의 점이에요. $\\angle APB + \\angle AQB$는 몇 도일까요?",
@@ -152,11 +173,6 @@ const lesson: Lesson = {
             hints: ["$\\angle APB$와 $\\angle AQB$는 모두 같은 호 AB에 대한 원주각이에요."],
             explain: "두 각은 같은 호 AB에 대한 원주각이라 모두 $100^\\circ \\div 2 = 50^\\circ$예요. 합은 $50^\\circ + 50^\\circ = 100^\\circ$예요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "M3InscribedSameArc",
-          caption: "관객 P가 옆자리, 정면 한가운데, 무대 끝 가까이로 옮겨 앉을 때 ∠APB를 재 봐요.",
         },
         {
           type: "callout",
@@ -406,6 +422,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "원 O 위의 세 점 A, B, C에 대하여 $\\angle BAC = 40^\\circ$예요. $\\angle OBC$는 몇 도일까요? (점 A는 $\\angle BAC$가 바라보는 호 BC 위에 있지 않아요.)",
+        figure: {
+          anim: "M3FigCircleTriangle",
+          params: { mode: "radius" },
+          alt: "원 O 위에 세 점 A, B, C가 있어요. A는 위쪽에, B와 C는 아래쪽에 있고 선분 AB, AC, BC가 그어져 있어요. 중심 O와 B를 이은 선분도 있어요. 각 BAC에 40도, 선분 OB와 BC가 이루는 각 OBC에 물음표가 표시돼 있어요.",
+        },
         answer: 50,
         unit: "°",
         hints: ["호 BC에 대한 중심각 $\\angle BOC$부터 구해 보세요.", "$\\triangle OBC$에서 $\\overline{OB}$와 $\\overline{OC}$는 무엇인가요?"],
@@ -454,18 +475,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "정면 한가운데도, 옆자리도, 무대 끝 가까이도 다 60°였어!" },
-        { who: "harin", text: "모두 같은 호를 바라보니까, 중심각 120°의 절반이구나." },
+        { who: "doyun", text: "정면이 제일 넓은 줄 알았는데, 어느\u00a0자리에서 재도 60°야!" },
+        { who: "harin", text: "코앞이라고 더 넓지도 않아. 모두 같은\u00a0호를 바라보니까." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "무대 반대쪽 원 위라면 어느 자리에서나 무대가 같은 각으로 보이네." },
-        { who: "pago", text: "맞아요. 한 호에 대한 원주각은 모두 같아요." },
+        { who: "junho", text: "그럼 매점에서 가까운 자리로 가자!" },
+        { who: "minseo", text: "좋아. 무대 반대쪽 원\u00a0위라면 보이는 각이 다 중심각의 절반이야." },
       ],
     },
   ],

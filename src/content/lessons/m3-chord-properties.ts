@@ -16,7 +16,7 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "역사 체험 학습장",
-        actors: [{ who: "doyun", mood: "surprised", pose: "cheer" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "surprised", pose: "cheer" }, { who: "minseo", mood: "neutral" }],
         lines: [
           { who: "doyun", text: "흙 속에서 접시 조각이 나왔어! 원래 접시를 다시 그려 볼까?" },
           { who: "minseo", text: "컴퍼스로 그리려면 원의 중심부터 알아야 해." },
@@ -25,16 +25,19 @@ const lesson: Lesson = {
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }],
-        lines: [{ who: "junho", text: "조각 양 끝을 잇고, 그 선의 한가운데가 중심이지!" }],
+        actors: [{ who: "minseo", mood: "happy" }, { who: "junho", mood: "thinking" }],
+        lines: [
+          { who: "minseo", text: "조각 양\u00a0끝을 잇고 자로 쟀어. 그 선의 한가운데가 중심이야." },
+          { who: "junho", text: "거기에 컴퍼스를 대니까 왠지 이상해. 조각이랑 안\u00a0맞아!" },
+        ],
         prop: { anim: "M3ChordFoldHalf", params: { closeup: true } },
       },
       {
         scene: "outdoors",
-        actors: [{ who: "doyun", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "worried" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "doyun", text: "그럼 중심이 조각 바로 옆이잖아. 접시가 그렇게 작았을까?" },
-          { who: "pago", text: "조각 양 끝을 이은 현은 원의 중심이 어디 있다고 알려 줄까요?" },
+          { who: "minseo", text: "분명히 딱 한가운데를 찍었는데…" },
+          { who: "harin", text: "그럼 진짜 중심은 거기서 어느\u00a0쪽으로 가야 나올까?" },
         ],
       },
     ],
@@ -202,6 +205,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3ChordSameDistance",
           caption: "현을 중심 둘레로 돌리고, 중심 쪽으로 옮겨 보며 거리와 길이를 비교해요.",
+        },
+        {
+          type: "check",
+          key: "equal-distance.see",
+          question: {
+            kind: "choice",
+            prompt: "그림의 마지막 장면에서 현 CD를 중심 O에서 더 멀리 옮겨, 수선의 발 N이 점선 원 **바깥**으로 나가게 했어요. 현 CD는 현 AB와 비교해 어떻게 될까요?",
+            choices: ["AB보다 길어요", "AB보다 짧아요", "AB와 길이가 같아요"],
+            answer: 1,
+            hints: ["그림에서 N이 점선 원 안쪽으로 들어갔을 때 CD의 길이는 어떻게 바뀌었나요?", "CD를 계속 밀어 원의 가장자리까지 가져가면 어떤 모양이 되는지 떠올려 보세요."],
+            explain: "직각삼각형 OCN에서 빗변 OC는 반지름이라 그대로예요. $\\overline{ON}$이 길어지면 $\\overline{CN}$은 짧아지니, 중심에서 멀어질수록 현은 짧아져요.",
+          },
         },
         {
           type: "check",
@@ -419,6 +434,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "원 O에 내접하는 $\\triangle ABC$에서 중심 O와 두 현 AB, AC 사이의 거리가 같아요. $\\angle BAC = 50^\\circ$일 때 $\\angle ABC$는 몇 도일까요?",
+        figure: {
+          anim: "M3FigCircleTriangle",
+          params: { mode: "distances" },
+          alt: "원 O 안에 세 꼭짓점이 모두 원 위에 있는 삼각형 ABC가 조금 기울어져 있어요. 중심 O에서 두 현 AB, AC에 내린 수선이 그어져 있고, 두 수선의 길이가 같다는 표시가 있어요. 각 BAC에 50도, 각 ABC에 물음표가 표시돼 있어요.",
+        },
         answer: 65,
         unit: "°",
         hints: ["중심에서 같은 거리에 있는 두 현 AB, AC의 길이는 어떤가요?", "$\\triangle ABC$는 어떤 삼각형이 되나요?"],
@@ -432,6 +452,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "원의 일부 모양인 아치가 있어요. 아치 양 끝을 이은 현 AB의 길이는 8 m이고, AB의 중점 M에서 아치 꼭대기 C까지의 높이 $\\overline{MC}$는 2 m예요. 이 원의 반지름의 길이는 몇 m일까요?",
+        figure: {
+          anim: "M3FigArchChord",
+          alt: "위로 볼록한 아치의 양 끝 A와 B를 가로로 이은 현 AB의 길이가 8 m라고 적혀 있어요. AB의 한가운데 점이 M, 아치의 꼭대기가 C이고, M에서 곧게 올라간 선분 MC의 길이는 2 m라고 적혀 있어요.",
+        },
         answer: 5,
         unit: "m",
         hints: [
@@ -446,18 +470,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "junho", text: "현의 한가운데는 중심이 아니라, 중심으로 가는 길 위에 있었네!" },
-        { who: "minseo", text: "현의 수직이등분선은 늘 원의 중심을 지나니까." },
+        { who: "minseo", text: "한가운데가 중심이 아니라, 거기서 수직으로 그은 선\u00a0위에 중심이 있었어." },
+        { who: "harin", text: "현의 수직이등분선은 늘 원의 중심을 지나니까!" },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "doyun", text: "현을 두 개 그어서 수직이등분선 두 개가 만나는 점을 찾으면 되겠다!" },
-        { who: "pago", text: "맞아요. 그 점이 접시의 중심이에요." },
+        { who: "junho", text: "현을 하나\u00a0더 그었더니 수직이등분선 둘이 한\u00a0점에서 만나!" },
+        { who: "doyun", text: "거기서 돌리니까 조각이랑 딱\u00a0맞아. 이게 원래 접시야!" },
       ],
     },
   ],

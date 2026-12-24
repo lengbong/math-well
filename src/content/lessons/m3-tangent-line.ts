@@ -16,27 +16,27 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "자전거를 타고 가다 잠깐 멈춘 길",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
         lines: [
           { who: "doyun", text: "바퀴는 둥글고 도로는 곧아서, 닿는 곳은 딱 한 점이야." },
-          { who: "minseo", text: "그 점을 향한 바퀴살은 도로와 어떤 각을 이룰까?" },
+          { who: "harin", text: "그 점으로 뻗은 바퀴살은 도로와 어떤 각을 이룰까?" },
         ],
         prop: { item: "bicycle" },
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "neutral", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "바퀴살은 비스듬히 닿으니까 60°쯤이겠지!" },
-          { who: "harin", text: "왜 하필 60°야? 바퀴가 구르면 그 각도 바뀌어?" },
+          { who: "junho", text: "바퀴살은 다 비스듬히 뻗어 있잖아. 그것도 60°쯤\u00a0되겠네." },
+          { who: "minseo", text: "바퀴가 조금만 굴러도 바퀴살이 다 도는데, 그때도 60°일까?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "junho", mood: "worried", pose: "think" }, { who: "pago", mood: "neutral", pose: "point" }],
         lines: [
-          { who: "junho", text: "음… 바퀴 크기마다 다를지도?" },
-          { who: "pago", text: "도로에 닿는 점을 향한 바퀴살은 도로와 몇 도를 이룰까요?" },
+          { who: "junho", kind: "think", text: "구를 때마다 각이 바뀌나…" },
+          { who: "pago", text: "도로에 닿는 점을 향한 바퀴살은 도로와 몇\u00a0도를 이룰까요?" },
         ],
       },
     ],
@@ -168,6 +168,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M3TangentKiteFold",
           caption: "반지름 OA, OB와 선분 OP를 그은 뒤, OP를 따라 접어 PA와 PB를 겹쳐 봐요.",
+        },
+        {
+          type: "check",
+          key: "two-tangents.see",
+          question: {
+            kind: "numeric",
+            prompt: "반지름의 길이가 4 cm인 원 O에 그림처럼 점 P에서 두 접선을 그었더니 $\\overline{PA} = 9\\text{ cm}$였어요. 사각형 PAOB의 둘레의 길이는 몇 cm일까요?",
+            answer: 26,
+            unit: "cm",
+            hints: ["OP를 따라 접었을 때 PA와 꼭 겹친 선분은 무엇이었나요?", "$\\overline{OA}$와 $\\overline{OB}$는 원에서 무엇인가요?"],
+            explain: "두 접선의 길이는 같으니 $\\overline{PB} = \\overline{PA} = 9\\text{ cm}$이고, 반지름이니 $\\overline{OA} = \\overline{OB} = 4\\text{ cm}$예요. 둘레는 $9 + 9 + 4 + 4 = 26\\text{ (cm)}$예요.",
+          },
         },
         {
           type: "callout",
@@ -424,6 +436,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$\\triangle ABC$의 내접원이 변 AB, BC, CA와 각각 점 P, Q, R에서 접해요. $\\overline{AB} = 9$, $\\overline{BC} = 11$, $\\overline{CA} = 8$일 때 $\\overline{BQ}$의 길이는 얼마일까요?",
+        figure: {
+          anim: "M3FigTangentialPolygon",
+          params: { sides: 3 },
+          alt: "삼각형 ABC 안에 세 변에 모두 닿는 원이 있어요. 원은 변 AB와 점 P에서, 아래쪽 변 BC와 점 Q에서, 변 CA와 점 R에서 닿아요. 변 AB의 길이는 9, 변 BC의 길이는 11, 변 CA의 길이는 8이라고 적혀 있고, 선분 BQ에 물음표가 표시돼 있어요.",
+        },
         answer: 6,
         hints: ["한 꼭짓점에서 두 접점까지의 거리는 같아요. 세 쌍의 길이를 $x$, $y$, $z$로 놓아 보세요.", "$x + y + z$는 세 변의 길이의 합의 절반이에요."],
         explain: "$\\overline{AP} = \\overline{AR} = x$, $\\overline{BP} = \\overline{BQ} = y$, $\\overline{CQ} = \\overline{CR} = z$라고 하면 $x + y = 9$, $y + z = 11$, $z + x = 8$이에요. 더하면 $x + y + z = 14$이므로 $\\overline{BQ} = y = 14 - 8 = 6$이에요.",
@@ -436,6 +453,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "네 변이 모두 원 O에 접하는 사각형 ABCD에서 $\\overline{AB} = 8$, $\\overline{BC} = 11$, $\\overline{CD} = 10$이에요. $\\overline{DA}$의 길이는 얼마일까요?",
+        figure: {
+          anim: "M3FigTangentialPolygon",
+          params: { sides: 4 },
+          alt: "사각형 ABCD 안에 네 변에 모두 닿는 원 O가 있어요. A는 왼쪽 위, B는 왼쪽 아래, C는 오른쪽 아래, D는 오른쪽 위에 있어요. 변 AB의 길이는 8, 변 BC의 길이는 11, 변 CD의 길이는 10이라고 적혀 있고, 변 DA에 물음표가 표시돼 있어요.",
+        },
         answer: 7,
         hints: ["꼭짓점마다 같은 길이의 접선 조각이 두 개씩 있어요.", "$\\overline{AB} + \\overline{CD}$와 $\\overline{BC} + \\overline{DA}$에는 같은 조각들이 들어가요."],
         explain: "네 꼭짓점에서 그은 접선의 길이를 $a$, $b$, $c$, $d$라고 하면 $\\overline{AB} + \\overline{CD} = (a + b) + (c + d)$, $\\overline{BC} + \\overline{DA} = (b + c) + (d + a)$로 같아요. 그래서 $8 + 10 = 11 + \\overline{DA}$, $\\overline{DA} = 7$이에요.",
@@ -466,18 +488,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "junho", text: "딱 90°였어! 비스듬하지도 않고, 바퀴 크기와도 상관없어." },
-        { who: "minseo", text: "접선은 접점을 지나는 반지름에 늘 수직이니까." },
+        { who: "junho", text: "60°가 아니라 딱 90°네! 바퀴가 굴러도, 닿는\u00a0점의 바퀴살은 늘 그래." },
+        { who: "minseo", text: "도로가 접선이니까. 접선은 접점을 지나는 반지름에 수직이야." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "harin", text: "그럼 바퀴가 굴러도 닿는 점의 바퀴살은 늘 도로에 수직이구나." },
-        { who: "pago", text: "맞아요. 접점에서 반지름과 접선은 언제나 직각이에요." },
+        { who: "doyun", text: "그럼 작은 킥보드 바퀴도, 커다란 버스 바퀴도 90°겠다." },
+        { who: "harin", text: "원이 크든 작든 접점에서는 언제나 직각이구나!" },
       ],
     },
   ],
