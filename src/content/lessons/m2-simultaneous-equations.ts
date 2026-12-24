@@ -24,7 +24,7 @@ const lesson: Lesson = {
         scene: "shop",
         narration: "낱개 값이 없는 과일 가게",
         actors: [{ who: "clerk", name: "가게 주인", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
-        prop: { item: "apple", count: 3 },
+        prop: { item: "apple", count: 1 },
         lines: [
           { who: "clerk", text: "사과 2개에 배 1개는 3500원, 사과 1개에 배 1개는 2300원!" },
           { who: "doyun", text: "3개에 3500원이니까 사과 하나에 1166원쯤!" },
