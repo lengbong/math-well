@@ -26,34 +26,32 @@ const lesson: Lesson = {
         scene: "home",
         narration: "저녁 뉴스",
         actors: [
-          { who: "doyun", mood: "neutral", pose: "point" },
-          { who: "harin", mood: "thinking", pose: "think" },
-        ],
-        lines: [
-          { who: "doyun", text: "전국 1000명에게 물었더니 찬성 52%래. 표본오차는 ±3.1%p고." },
-          { who: "harin", text: "±3.1%p는 어디서 나온 수야?" },
+          { who: "harin", mood: "neutral", pose: "point" },
+          { who: "junho", mood: "thinking", pose: "think" },
         ],
         prop: { item: "phone" },
+        lines: [
+          { who: "harin", text: "전국 1000명에게 물었더니 찬성 52%, 표본오차는 ±3.1%p래." },
+        ],
       },
       {
         scene: "home",
         actors: [
           { who: "junho", mood: "proud", pose: "point" },
-          { who: "minseo", mood: "worried" },
+          { who: "minseo", mood: "thinking", pose: "think" },
         ],
         lines: [
-          { who: "junho", text: "우리나라는 5000만\u00a0명인데 겨우 1000명? 5만\u00a0명에 1명꼴이니 엉터리야!" },
-          { who: "minseo", text: "그럼 몇 명에게 물어야 믿을 수 있을까…" },
+          { who: "junho", text: "5000만\u00a0명 중 겨우 1000명? 5만\u00a0명에 1명꼴이니 오차가 엄청 클\u00a0거야!" },
+          { who: "minseo", text: "뉴스는 늘 1000명쯤만 묻던데, 다 엉터리일까?" },
         ],
       },
       {
         scene: "home",
         actors: [
-          { who: "doyun", mood: "thinking", pose: "think" },
-          { who: "pago", pose: "peek" },
+          { who: "minseo", mood: "thinking" },
+          { who: "pago", mood: "neutral", pose: "peek" },
         ],
         lines: [
-          { who: "doyun", text: "그래도 뉴스에서는 늘 1000명쯤만 묻던데." },
           { who: "pago", text: "±3.1%p를 정하는 건 물어본 1000명일까요, 5000만\u00a0명 전체일까요?" },
         ],
       },
@@ -222,6 +220,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2StatsMarginShrink",
           caption: "물어보는 사람 수를 늘릴 때 종과 오차 범위가 어떻게 달라지는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "margin.see",
+          question: {
+            kind: "choice",
+            prompt: "같은 방식으로 **1600명**에게 물으면 오차 범위는 약 몇 %p일까요?",
+            choices: ["약 1.2%p", "약 2.5%p", "약 3.1%p", "약 4.9%p"],
+            answer: 1,
+            hints: ["1600명은 400명의 몇 배인가요?", "사람 수가 4배면 오차 범위는 반이 돼요."],
+            explain: "1600명은 400명의 4배라 4.9%p의 절반인 약 2.5%p예요. $1.96 \\times \\sqrt{\\frac{0.25}{1600}} = 0.0245$예요.",
+          },
         },
         {
           type: "text",
@@ -417,23 +427,23 @@ const lesson: Lesson = {
     {
       scene: "home",
       actors: [
-        { who: "harin", mood: "happy", pose: "point" },
+        { who: "minseo", mood: "happy", pose: "point" },
         { who: "junho", mood: "surprised" },
       ],
       prop: { item: "paper", label: "$1.96\\sqrt{\\frac{0.5 \\times 0.5}{1000}} \\approx 0.031$" },
       lines: [
-        { who: "harin", text: "1000명을 넣어 계산하니 약 0.031, 곧 ±3.1%p야." },
-        { who: "junho", text: "식 어디에도 5000만이 없네! 1000명만 들어 있어." },
+        { who: "minseo", text: "1000명을 넣어 계산하니 약 0.031, 곧 ±3.1%p야." },
+        { who: "junho", text: "식 어디에도 5000만이 없네! 내가 괜히 의심했다." },
       ],
     },
     {
       scene: "home",
       actors: [
-        { who: "minseo", mood: "happy", pose: "cheer" },
+        { who: "harin", mood: "happy", pose: "cheer" },
         { who: "pago", mood: "proud" },
       ],
       lines: [
-        { who: "minseo", text: "고르게 뽑기만 하면 1000명으로 충분하구나." },
+        { who: "harin", text: "고르게 뽑기만 하면 1000명으로 충분하구나." },
         { who: "pago", text: "맞아요. 오차 범위는 뽑은 사람 수가 정해요." },
       ],
     },

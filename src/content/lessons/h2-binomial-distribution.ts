@@ -25,36 +25,24 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        narration: "가위바위보 5판",
+        narration: "가위바위보, 이길 확률 ⅓",
         actors: [
-          { who: "harin", mood: "happy", pose: "point" },
-          { who: "doyun", mood: "happy", pose: "cheer" },
-        ],
-        lines: [
-          { who: "harin", text: "도윤이가 한 판 이길 확률은\u00a0$\\frac{1}{3}$이야. 5판이면 몇 판 이길까?" },
-          { who: "doyun", text: "비기거나 지면 못 이긴 거야." },
-        ],
-      },
-      {
-        scene: "classroom",
-        actors: [
-          { who: "junho", mood: "proud", pose: "point" },
-          { who: "minseo", mood: "thinking", pose: "think" },
-        ],
-        lines: [
-          { who: "junho", text: "$5 \\times \\frac{1}{3}$은 약 1.7이니까 2판이 제일 잘 나와! 난 2판에 걸게." },
-          { who: "minseo", text: "1판만 이길 확률보다 정말 더 클까?" },
-        ],
-      },
-      {
-        scene: "classroom",
-        actors: [
+          { who: "doyun", mood: "proud", pose: "point" },
           { who: "harin", mood: "thinking", pose: "think" },
-          { who: "pago", pose: "peek" },
         ],
         lines: [
-          { who: "harin", text: "0판부터 5판까지 하나하나 확률을 구해 봐야겠다." },
-          { who: "pago", text: "이긴 판 수마다 확률을 막대로 세우면, 어느 막대가 가장 높을까요?" },
+          { who: "doyun", text: "5판의 $\\frac{1}{3}$은 약\u00a01.7판! 반올림해서 2판 이기는 게 제일 잘 나와." },
+          { who: "harin", text: "1판만 이기는\u00a0것보다 정말 더 잘 나올까?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [
+          { who: "junho", mood: "thinking", pose: "think" },
+          { who: "harin", mood: "thinking" },
+        ],
+        lines: [
+          { who: "junho", text: "0판부터 5판까지 확률을 막대로 세우면, 어느\u00a0게 제일 높을까?" },
         ],
       },
     ],
@@ -121,8 +109,20 @@ const lesson: Lesson = {
           caption: "4판의 기록 줄 16개를 O의 개수대로 모아 확률만큼 쌓아요. 줄이 가장 많은 칸이 가장 높은지 보세요.",
         },
         {
+          type: "check",
+          key: "collect-lines.see",
+          question: {
+            kind: "choice",
+            prompt: "이번엔 동전 4번이라 O(앞면)의 확률이 $\\frac{1}{2}$이에요. 가장 높은 칸은 어느 것일까요?",
+            choices: ["O 1개", "O 2개", "O 3개", "O 1개와 2개가 똑같이"],
+            answer: 1,
+            hints: ["O와 X의 확률이 같으면 줄 하나의 확률은 어떻게 될까요?", "줄의 개수는 1, 4, 6, 4, 1이에요."],
+            explain: "어느 줄이든 $\\frac{1}{2}$을 4번 곱해 확률이 같아요. 그래서 줄이 6개로 가장 많은 O 2개 칸이 가장 높아요.",
+          },
+        },
+        {
           type: "text",
-          md: "칸의 높이 = (줄의 개수, 보라) × (줄 하나의 확률, 파랑)이에요. 4판 중 2판 이길 확률은 $6 \\times \\left(\\frac{1}{3}\\right)^2\\left(\\frac{2}{3}\\right)^2 = \\frac{24}{81} = \\frac{8}{27}$이에요.",
+          md: "다시 가위바위보로 돌아오면, 칸의 높이 = (줄의 개수, 보라) × (줄 하나의 확률, 파랑)이에요. 4판 중 2판 이길 확률은 $6 \\times \\left(\\frac{1}{3}\\right)^2\\left(\\frac{2}{3}\\right)^2 = \\frac{24}{81} = \\frac{8}{27}$이에요.",
         },
         {
           type: "math",
@@ -426,23 +426,23 @@ const lesson: Lesson = {
     {
       scene: "classroom",
       actors: [
-        { who: "junho", mood: "surprised" },
-        { who: "doyun", mood: "happy", pose: "point" },
+        { who: "doyun", mood: "surprised", pose: "point" },
+        { who: "junho", mood: "happy" },
       ],
       lines: [
-        { who: "junho", text: "어? 1판과 2판 막대가 똑같이 제일 높아!" },
-        { who: "doyun", text: "둘 다 $\\frac{80}{243}$이야. 받침점\u00a0$\\frac{5}{3}$판은 그 사이에 있고." },
+        { who: "doyun", text: "어? 1판과 2판 막대가 똑같이 제일 높아!" },
+        { who: "junho", text: "둘 다 $\\frac{80}{243}$이야. 받침점\u00a0$\\frac{5}{3}$판은 그 사이에 있고." },
       ],
     },
     {
       scene: "classroom",
       actors: [
-        { who: "minseo", mood: "happy", pose: "point" },
-        { who: "pago", mood: "proud" },
+        { who: "harin", mood: "happy", pose: "point" },
+        { who: "doyun", mood: "thinking" },
       ],
       lines: [
-        { who: "minseo", text: "2판 이기는 줄이 10줄로 더 많아도, 줄 하나의 확률이 반이라 비긴 거야." },
-        { who: "pago", text: "맞아요. 막대 높이는 줄의 개수 × 줄 하나의 확률이에요." },
+        { who: "harin", text: "2판 이기는 줄이 10줄로 더 많아도, 줄 하나의 확률이 반이라 비겼어." },
+        { who: "doyun", text: "줄 개수에 줄 하나의 확률까지 곱해야 했구나." },
       ],
     },
   ],
