@@ -19,25 +19,27 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "lab",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "doyun" }],
         prop: { item: "clock", label: "1시간마다 2배" },
         lines: [
-          { who: "doyun", text: "세균 한 마리가 1시간마다 2배로 늘어나." },
-          { who: "minseo", text: "그럼 몇 시간 뒤에 8마리가 될까?" },
+          { who: "harin", text: "이 세균은 1시간마다 2배로 늘어난대." },
+          { who: "doyun", text: "한 마리가 8마리 되려면 몇 시간이 걸릴까?" },
         ],
       },
       {
         scene: "lab",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "식은 $2^{x} = 8$, 그러니까 $8 \\div 2 = 4$시간이지!" },
-          { who: "harin", text: "4시간이면 $2^{4} = 16$마리인데?" },
+          { who: "junho", text: "$2^{x} = 8$이니까 $8 \\div 2$. 4시간이지!" },
+          { who: "doyun", text: "4시간이면 $2^{4} = 16$마리 아니야?" },
         ],
       },
       {
         scene: "lab",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "8마리가 되는 때, 그리고 8마리보다 많아지는 때는 언제일까요?" }],
+        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", mood: "thinking", pose: "peek" }],
+        lines: [
+          { who: "pago", text: "8마리가 되는 때와 8마리보다 많은 때는 언제일까요?" },
+        ],
       },
     ],
     md: `아래 파란 곡선은 $y = 2^x$, 주황 가로선은 $y = 8$이에요. 둘이 만나는 초록 점과, 곡선이 가로선보다 위인 곳을 찾아보세요.`,
@@ -123,6 +125,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2ExpIneqFlip",
           caption: "곡선 $y = 2^{x}$를 $y$축 거울에 뒤집으면 $y = \\left(\\frac{1}{2}\\right)^{x}$예요. 가로선보다 위인 곳은 어디로 갈까요?",
+        },
+        {
+          type: "check",
+          key: "exp-inequality.see",
+          question: {
+            kind: "choice",
+            prompt: "그림의 내리막 곡선 $y = \\left(\\frac{1}{2}\\right)^{x}$에서 가로선을 $y = 8$로 올려요. $\\left(\\frac{1}{2}\\right)^{x} > 8$의 해는 무엇일까요?",
+            choices: ["$x > 3$", "$x < -3$", "$x > -3$", "$x < 3$"],
+            answer: 1,
+            hints: ["높이가 8인 점의 $x$좌표부터 찾아요. $\\left(\\frac{1}{2}\\right)^{x} = 8$", "내리막 곡선이 가로선보다 위인 곳은 만나는 점의 어느 쪽인가요?"],
+            explain: "$\\left(\\frac{1}{2}\\right)^{-3} = 8$이라 만나는 점은 $x = -3$이에요. 내리막 곡선은 그 왼쪽이 더 높으니 $x < -3$이에요.",
+          },
         },
         {
           type: "text",
@@ -430,17 +444,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "lab",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "$8 = 2^{3}$이니까 $x = 3$, 4시간이 아니라 3시간이었어!" },
-        { who: "minseo", text: "3시간이 지나면 그때부터 8마리보다 많아져." },
+        { who: "junho", text: "2로 나누는 게 아니었네. $8 = 2^{3}$이니까 3시간!" },
+        { who: "doyun", text: "많아지는 때는 곡선이 가로선보다 위로 올라간 쪽이야." },
       ],
     },
     {
       scene: "lab",
       actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "곡선이 가로선보다 위인\u00a0곳, $x > 3$이 답이구나." },
+        { who: "harin", text: "답 하나가 아니라 범위로 나오는 게 부등식이구나." },
         { who: "pago", text: "만나는 점은 방정식, 위인\u00a0곳은 부등식의 해예요." },
       ],
     },

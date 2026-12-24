@@ -31,16 +31,18 @@ const lesson: Lesson = {
       },
       {
         scene: "workshop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "세 번 곱하는 거니까 64를 3으로 나눠. 약 21!" },
+          { who: "minseo", text: "세 번 곱한 게 64니까 $64 \\div 3$. 약 21.3이야." },
           { who: "harin", text: "$21 \\times 21 \\times 21$은 9000이 넘는데?" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "junho", mood: "worried" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "세 번 곱해서 64가 되는 수는 무엇일까요?" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "minseo", mood: "worried" }],
+        lines: [
+          { who: "doyun", text: "세 번 곱해서 64가 되는 수는 뭘까?" },
+        ],
       },
     ],
     md: `아래 줄은 64를 **2 타일 6장을 곱한 줄**로 놓은 거예요. 똑같이 두 묶음으로 나누면 한 묶음은 8인데, 세 묶음으로 나누면 한 묶음은 얼마일까요?`,
@@ -64,8 +66,19 @@ const lesson: Lesson = {
           caption: "묶음끼리 곱하면 다시 64가 돼요. 한 묶음이 정사각형, 정육면체의 한 변이 되는 것을 보세요.",
         },
         {
+          type: "check",
+          key: "split-groups.see",
+          question: {
+            kind: "numeric",
+            prompt: "100만(1000000)은 **10 타일 6장**을 곱한 줄이에요. 똑같이 **세 묶음**으로 나누면 한 묶음은 얼마인가요?",
+            answer: 100,
+            hints: ["타일 6장을 세 묶음으로 나누면 한 묶음에 몇 장인가요?", "한 묶음에 든 10 타일을 곱해요."],
+            explain: "한 묶음에는 10 타일 2장, 곧 $10 \\times 10 = 100$이 들어가요. 확인: $100 \\times 100 \\times 100 = 1000000$",
+          },
+        },
+        {
           type: "text",
-          md: "묶음은 모두 똑같으니, 묶음 n개를 모두 곱하면 처음 줄 전체, 곧 64가 돼요. 그러니 **초록 한 묶음은 n번 곱해서 64가 되는 수**예요.\n\n- 두 묶음: 한 묶음 8. $8 \\times 8 = 8^{2} = 64$\n- 세 묶음: 한 묶음 4. $4 \\times 4 \\times 4 = 4^{3} = 64$\n- 여섯 묶음: 한 묶음 2. $2^{6} = 64$\n\n네 묶음은 타일 6장을 4로 똑같이 나눌 수 없어서 안 돼요.",
+          md: "다시 64의 줄을 볼게요. 묶음은 모두 똑같으니, 묶음 n개를 모두 곱하면 처음 줄 전체, 곧 64가 돼요. 그러니 **초록 한 묶음은 n번 곱해서 64가 되는 수**예요.\n\n- 두 묶음: 한 묶음 8. $8 \\times 8 = 8^{2} = 64$\n- 세 묶음: 한 묶음 4. $4 \\times 4 \\times 4 = 4^{3} = 64$\n- 여섯 묶음: 한 묶음 2. $2^{6} = 64$\n\n네 묶음은 타일 6장을 4로 똑같이 나눌 수 없어서 안 돼요.",
         },
         {
           type: "callout",
@@ -455,16 +468,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "workshop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "64를 3으로 나누는 게 아니라, 줄을 똑같이 세 묶음으로 나누는 거였어!" },
-        { who: "minseo", text: "한\u00a0변은 4야! $4 \\times 4 \\times 4 = 64$" },
+        { who: "minseo", text: "64를 3으로 나눌 게 아니라, 타일 줄을 똑같이 세\u00a0묶음으로 나누는 거였네." },
+        { who: "harin", text: "그럼 한\u00a0변은 4야! $4 \\times 4 \\times 4 = 64$" },
       ],
     },
     {
       scene: "workshop",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "4는 세 번 곱해서 64가 되는\u00a0수, 64의 세제곱근이에요." }],
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "happy" }],
+      lines: [
+        { who: "doyun", text: "세 번 곱해 64가 되는 4, 이게 64의 세제곱근이구나." },
+      ],
     },
   ],
   summary: {
