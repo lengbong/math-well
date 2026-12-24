@@ -191,6 +191,7 @@ const lesson: Lesson = {
             explain: "$(-5) - (-2) = (-5) + (+2) = -3$이에요. $-5$에서 오른쪽으로 2칸 가요.",
           },
         },
+        { type: "text", md: "처음의 바둑돌과 그림에서 본 $2 - (-3)$을 식으로 쓰면 이래요." },
         {
           type: "math",
           tex: "2 - (-3) = 2 + (+3) = 5",
@@ -511,7 +512,7 @@ $-3$을 더하면 왼쪽으로 3칸 가니까, 2에 닿으려면 2보다 **오�
       actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       prop: { item: "thermometer", label: "$5$ ℃" },
       lines: [
-        { who: "minseo", text: "$-3$에서 오른쪽으로 8칸이면 5! 수만 더하면 안 됐네." },
+        { who: "minseo", text: "$-3$도에서 8도 오르면 5도! 수만 더하면 안 됐네." },
         { who: "doyun", text: "저녁엔 거기서 왼쪽으로 6칸, $-1$도야." },
       ],
     },

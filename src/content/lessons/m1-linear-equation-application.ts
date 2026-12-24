@@ -538,7 +538,7 @@ const lesson: Lesson = {
       ],
       lines: [
         { who: "doyun", text: "4 cm를 먼저 떼고 반으로 나눠야 했어. 짧은 도막은 13 cm!" },
-        { who: "junho", text: "긴 도막 17 cm까지, 새 리본이 딱 맞게 잘렸다!" },
+        { who: "junho", text: "긴 도막은 17 cm! 새 리본이 딱 맞게 잘렸네!" },
       ],
       prop: { item: "paper", label: "$x + (x + 4) = 30$" },
     },

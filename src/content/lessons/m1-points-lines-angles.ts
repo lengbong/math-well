@@ -246,7 +246,7 @@ const lesson: Lesson = {
           key: "vertical-angles.see",
           question: {
             kind: "numeric",
-            prompt: "그림의 가위를 조금 더 벌렸더니, 마주 보는 $\\angle a$와 $\\angle c$를 **더한** 값이 100°가 됐어요. 이때 $\\angle b$는 몇 도일까요?",
+            prompt: "그림의 가위를 조금 오므렸더니, 마주 보는 $\\angle a$와 $\\angle c$를 **더한** 값이 100°가 됐어요. 이때 $\\angle b$는 몇 도일까요?",
             answer: 130,
             unit: "°",
             hints: ["$\\angle a$와 $\\angle c$는 크기가 같아요. 하나는 몇 도일까요?", "$\\angle a$와 $\\angle b$를 합치면 직선 하나, 평각이 돼요."],

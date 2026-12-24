@@ -29,6 +29,7 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
+        narration: "교실로 돌아와",
         actors: [{ who: "minseo", mood: "neutral", pose: "think" }, { who: "junho", mood: "surprised" }],
         lines: [
           { who: "minseo", text: "쇠막대가 굵어서 튼튼한\u00a0거 아닐까? 사각형도 굵은 막대로 만들면 버틸 거야." },
@@ -482,7 +483,7 @@ const lesson: Lesson = {
       scene: "classroom",
       actors: [{ who: "minseo", mood: "surprised" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "굵기 때문이 아니었네. 세\u00a0막대의 길이만 정해지면 A가 놓일 자리는 한\u00a0군데뿐이야." },
+        { who: "minseo", text: "굵기 때문이 아니었네. 세\u00a0막대의 길이가 정해지면 남은 꼭짓점 자리는 한\u00a0군데뿐이야." },
         { who: "junho", text: "어쩐지! 삼각형 틀은 아무리 밀어도 꿈쩍 안\u00a0하더라." },
       ],
     },

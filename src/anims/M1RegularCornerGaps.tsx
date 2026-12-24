@@ -170,12 +170,12 @@ export default function M1RegularCornerGaps({ t }: AnimProps) {
         <rect
           x={COL_X[0] - 22}
           y={ROW_Y[4] - CELL_H / 2}
-          width={44}
+          width={56}
           height={CELL_H}
           rx={6}
           style={{ fill: C.badSoft, stroke: C.bad, strokeWidth: 1.2 }}
         />
-        <MathLabel tex=">360" x={COL_X[0]} y={ROW_Y[4]} size={18} color={C.bad} valign="middle" halo={false} />
+        <MathLabel tex=">360" x={COL_X[0] + 6} y={ROW_Y[4]} size={18} color={C.bad} valign="middle" halo={false} />
       </g>
 
       {/* 마지막: 틈이 남는 다섯 칸과 그 정다면체 */}

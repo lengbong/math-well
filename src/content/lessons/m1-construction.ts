@@ -114,7 +114,7 @@ const lesson: Lesson = {
           key: "copy-segment.see",
           question: {
             kind: "choice",
-            prompt: "컴퍼스를 A에서 B로 옮기다가 실수로 벌림이 **조금 더 벌어졌어요.** 그대로 두 원을 그려 만나는 점을 C라 하면, 삼각형 ABC의 세 변은 어떻게 될까요?",
+            prompt: "A를 중심으로 원을 그린 뒤 컴퍼스를 B로 옮기다가, 실수로 벌림이 **조금 더 벌어졌어요.** 그대로 B를 중심으로 원을 그려 두 원이 만나는 점을 C라 하면, 삼각형 ABC의 세 변은 어떻게 될까요?",
             choices: [
               "그래도 세 변이 모두 같아요",
               "$\\overline{CA}$는 $\\overline{AB}$와 같고, $\\overline{BC}$만 더 길어요",

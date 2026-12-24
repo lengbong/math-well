@@ -23,7 +23,7 @@ const lesson: Lesson = {
         scene: "home",
         narration: "일요일 아침",
         actors: [{ who: "harin" }, { who: "kid", name: "민지", mood: "happy" }],
-        prop: { item: "graph", label: "7분 산책" },
+        prop: { item: "paper", label: "7분 산책 그래프" },
         lines: [
           { who: "harin", text: "민지야, 아침 산책은 어땠어?" },
           { who: "kid", text: "말 대신 이 그래프로 들려줄게!" },
@@ -476,7 +476,7 @@ const lesson: Lesson = {
         { who: "junho", text: "언덕이 아니었어! 올라가면 멀어지고, 내려가면 집으로 오는 거구나." },
         { who: "kid", text: "평평한 두 곳에서는 쉬었어. 가파른 곳은 뛰었을 때고!" },
       ],
-      prop: { item: "graph", label: "7분 산책" },
+      prop: { item: "paper", label: "7분 산책 그래프" },
     },
     {
       scene: "home",
