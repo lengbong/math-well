@@ -22,20 +22,17 @@ const lesson: Lesson = {
       },
       {
         scene: "home",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "junho", mood: "proud", pose: "point" }],
+        actors: [{ who: "minseo", mood: "proud", pose: "point" }, { who: "doyun", mood: "worried" }],
         prop: { item: "paper", label: "$2x + 3 + x + 1$" },
         lines: [
-          { who: "minseo", text: "이 식도 끼리끼리 모으면 짧아질까?" },
-          { who: "junho", text: "다 더하면 되지! 답은 $7x$!", kind: "shout" },
+          { who: "minseo", text: "수를 빠짐없이 더하면 $2+3+1+1$, 그래서 $7x$야." },
+          { who: "doyun", text: "양말이랑 수건을 합쳐 '8개'라 하면 뭐가 몇\u00a0개인지 모르잖아." },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "doyun", text: "양말이랑 수건을 합쳐 '8개'라고 하면 뭐가 몇 개인지 모르는데…" },
-          { who: "pago", text: "$x$와 1을 하나로 합쳐도 될까요?" },
-        ],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "minseo", mood: "thinking" }],
+        lines: [{ who: "junho", text: "왠지 헷갈리는데, $x$랑 1을 하나로 합쳐도 되는 거야?" }],
       },
     ],
     md: "아래 판의 보라 막대는 $x$ 하나, 주황 네모는 1 하나예요. 타일을 끌어 같은 것끼리 모으면 위에 적힌 식이 어떻게 바뀌나요?",
@@ -99,8 +96,20 @@ const lesson: Lesson = {
           caption: "x가 바뀔 때 막대와 네모 중 무엇이 늘어나는지 보세요.",
         },
         {
+          type: "check",
+          key: "like-terms.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 $x + 2 + 3x$예요. $x$에 어떤 수를 넣어도 길이가 같은 식은 어느 것일까요?",
+            choices: ["$6x$", "$4x + 2$", "$3x + 2$"],
+            answer: 1,
+            hints: ["보라 막대와 주황 네모를 따로 세어 보세요.", "$x$ 하나도 막대 1개예요. 막대는 $x + 3x$만큼이에요."],
+            explain: "막대는 $1 + 3 = 4$개, 네모는 2개라서 $4x + 2$예요. $x = 2$를 넣으면 원래 식과 $4x + 2$는 모두 10이지만 $6x$는 12예요.",
+          },
+        },
+        {
           type: "text",
-          md: "모양이 같은 타일은 합쳐지고, 실선과 점선이 만나면 0이 되어 사라졌어요. 하지만 막대와 네모는 끝내 합쳐지지 않았죠. 이렇게 **모양이 같은 타일**, 곧 문자와 차수가 같은 항을 **동류항**이라고 해요. $3x$와 $-x$는 동류항이고, 2와 4 같은 상수항끼리도 동류항이에요.",
+          md: "아까 판에서 모양이 같은 타일은 합쳐지고, 실선과 점선이 만나면 0이 되어 사라졌어요. 하지만 막대와 네모는 끝내 합쳐지지 않았죠. 이렇게 **모양이 같은 타일**, 곧 문자와 차수가 같은 항을 **동류항**이라고 해요. $3x$와 $-x$는 동류항이고, 2와 4 같은 상수항끼리도 동류항이에요.",
         },
         {
           type: "check",
@@ -440,17 +449,20 @@ $x$와 $-x$처럼 계수의 합이 0이 되는 짝은 사라져요.`,
   outro: [
     {
       scene: "home",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$3x + 4$" },
       lines: [
-        { who: "minseo", text: "$x$는 $x$끼리, 수는 수끼리 모으면 $3x + 4$야." },
-        { who: "junho", text: "$x = 2$면 $7x$는 14인데 원래 식은 10이네!" },
+        { who: "minseo", text: "$x = 2$를 넣으면 원래 식은 10인데 $7x$는 14네." },
+        { who: "junho", text: "$x$는 $x$끼리, 수는 수끼리! 그럼 $3x + 4$다." },
       ],
     },
     {
       scene: "home",
       actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "막대는 막대끼리, 네모는 네모끼리. 동류항끼리만 모을 수 있어요." }],
+      lines: [
+        { who: "doyun", text: "빨래처럼 같은 것끼리만 모으는 거였네." },
+        { who: "pago", text: "맞아요. 그런 항을 **동류항**이라고 해요." },
+      ],
     },
   ],
   summary: {

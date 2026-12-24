@@ -21,24 +21,24 @@ const lesson: Lesson = {
       {
         scene: "street",
         narration: "버스 정류장",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
         prop: { item: "bus", count: 2, label: "가 버스 · 나 버스" },
         lines: [
           { who: "doyun", text: "가\u00a0버스는 6분마다, 나\u00a0버스는 8분마다 떠나." },
-          { who: "minseo", text: "방금 두 버스가 함께 떠났어." },
+          { who: "junho", text: "어, 방금 둘이 같이 출발했어!" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "worried" }],
         lines: [
-          { who: "junho", text: "$6 \\times 8 = 48$! 48분 뒤에 또 함께 떠날 거야." },
-          { who: "harin", text: "왜 꼭 두 수를 곱해야 해?" },
+          { who: "minseo", text: "$6 \\times 8 = 48$이니까 48분 뒤에 다시 함께 떠나." },
+          { who: "junho", text: "그 전엔 한 번도 안 만난다고? 너무 긴데." },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
         lines: [{ who: "pago", text: "두 버스가 다시 함께 떠나는 건 정말 48분 뒤일까요?" }],
       },
     ],
@@ -172,10 +172,6 @@ const lesson: Lesson = {
           caption: "두 버스가 처음 다시 함께 떠나는 때와 그다음 때를 보세요.",
         },
         {
-          type: "text",
-          md: "보라 점의 시각은 6의 배수, 파란 점의 시각은 8의 배수예요. 연한 주황 띠처럼 두 수의 공통인 배수를 **공배수**, 그 가운데 가장 작은 수(첫 연한 주황 띠)를 **최소공배수**라고 해요. 6과 8의 공배수는 24, 48, 72, …이고 최소공배수는 24예요.",
-        },
-        {
           type: "check",
           key: "common-multiple.3",
           question: {
@@ -185,6 +181,10 @@ const lesson: Lesson = {
             hints: ["4의 배수와 10의 배수를 차례로 써 보세요.", "시간표에서 간격을 4분, 10분으로 바꿔 확인해도 돼요."],
             explain: "4의 배수 4, 8, 12, 16, **20**, …와 10의 배수 10, **20**, …에서 처음 겹치는 수가 20이에요. 4와 10의 최소공배수는 20이에요. $4 \\times 10 = 40$보다 빨리 만나요.",
           },
+        },
+        {
+          type: "text",
+          md: "보라 점의 시각은 6의 배수, 파란 점의 시각은 8의 배수예요. 연한 주황 띠처럼 두 수의 공통인 배수를 **공배수**, 그 가운데 가장 작은 수(첫 연한 주황 띠)를 **최소공배수**라고 해요. 6과 8의 공배수는 24, 48, 72, …이고 최소공배수는 24예요.",
         },
         {
           type: "callout",
@@ -451,17 +451,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       prop: { item: "clock", label: "24분 뒤" },
       lines: [
-        { who: "minseo", text: "24분에 벌써 함께 떠나. 6분씩\u00a04번, 8분씩\u00a03번이 다 24분이야." },
-        { who: "junho", text: "48분은 두 번째로 만나는 때였구나!" },
+        { who: "minseo", text: "24분에 먼저 만나네. 48분은 두\u00a0번째였어." },
+        { who: "junho", text: "6분씩\u00a04번, 8분씩\u00a03번! 어쩐지 길더라." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "6과 8의 공배수 가운데 가장 작은 24, 그게 최소공배수예요." }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "doyun", text: "그럼 공배수 가운데 가장 작은 걸 찾아야 했구나." },
+        { who: "pago", text: "네, 그 24가 6과 8의 **최소공배수**예요." },
+      ],
     },
   ],
   summary: {
