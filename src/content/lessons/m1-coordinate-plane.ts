@@ -110,7 +110,7 @@ const lesson: Lesson = {
           key: "ordered-pair.see",
           question: {
             kind: "choice",
-            prompt: "원점에서 오른쪽으로 1칸, 위로 5칸 간 점 R를 그림처럼 나타내면 무엇일까요?",
+            prompt: "원점에서 오른쪽으로 1칸, 위로 5칸 간 점 R을 그림처럼 나타내면 무엇일까요?",
             choices: ["$\\text{R}(5, 1)$", "$\\text{R}(1, 5)$", "$\\text{R}(6, 0)$"],
             answer: 1,
             hints: ["그림에서는 두 수를 어떤 순서로 썼나요?", "가로 걸음을 먼저, 세로 걸음을 나중에 써요."],
