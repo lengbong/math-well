@@ -20,25 +20,20 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "$y = x^2$ 위의 점마다 기울기 구하기",
-        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "doyun", mood: "happy", pose: "point" }],
+        actors: [{ who: "minseo", mood: "worried", pose: "think" }, { who: "doyun", mood: "happy", pose: "cheer" }],
         prop: { item: "paper", label: "$f'(1) = 2$, $f'(2) = 4$" },
         lines: [
           { who: "minseo", text: "$x = 1$에서 $2$, $x = 2$에서 $4$… 점마다 극한을 또 계산해야 해?" },
-          { who: "doyun", text: "우리 차 속도계 기록처럼 모든 순간의 기울기를 한 장에 모아 두면 어때?" },
+          { who: "doyun", text: "속도계 기록처럼 한\u00a0장에 모아 그리자. 포물선의 기울기니까 또 포물선이겠지!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "happy" }],
         lines: [
-          { who: "junho", text: "기울기도 점점 커지니까 모아 그리면 또 포물선일 거야!" },
-          { who: "harin", text: "왜 포물선이야? 왼쪽에서는 그래프가 내려가잖아." },
+          { who: "harin", text: "근데 왼쪽은 내리막이잖아. 거기 기울기는 어디에 찍지?" },
+          { who: "pago", text: "기울기를 점으로 모으면 어떤 그래프가 생길까요?" },
         ],
-      },
-      {
-        scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "기울기를 점으로 모으면 어떤 그래프가 생길까요?" }],
       },
     ],
     md: "위 그림의 점 P를 왼쪽에서 오른쪽으로 옮기며, 아래 그림에 쌓이는 주황 점들이 어떤 모양을 만드는지 보세요.",
@@ -104,8 +99,20 @@ const lesson: Lesson = {
           caption: "정사각형과 정육면체가 $h$만큼 자랄 때 어떤 조각이 몇 개 붙는지 세어 보세요.",
         },
         {
+          type: "check",
+          key: "power-rule.see",
+          question: {
+            kind: "choice",
+            prompt: "한 변이 $x$인 정육면체가 이번에는 **오른쪽과 위로만** $h$만큼 자라요. 앞쪽으로는 자라지 않아요. 늘어난 부피를 $h$로 나누고 $h$를 0에 다가가게 하면 무엇이 남을까요?",
+            choices: ["$x^2$", "$2x$", "$3x^2$", "$2x^2$"],
+            answer: 3,
+            hints: ["그림의 판 1, 2, 3 가운데 붙지 않는 것은 어느 것인가요?", "$h$를 줄이면 막대는 사라지고 넓은 판만 남아요. 판은 몇 장인가요?"],
+            explain: "오른쪽과 위에 $x^2h$짜리 판이 1장씩, 모두 2장 붙고 그 사이에 막대 $xh^2$이 하나 생겨요. $h$로 나누면 $2x^2 + xh$이고, $h$가 0에 다가가면 $2x^2$만 남아요. 앞쪽으로도 자라야 판이 3장이 돼요.",
+          },
+        },
+        {
           type: "text",
-          md: "$y = x^3$의 기울기 점들은 포물선 모양이에요. 보라 곡선을 $3x^2$으로 맞추면 모든 점을 지나요. 지금까지 찾은 것을 나란히 놓아 볼까요?\n\n$x$ → 1, $x^2$ → $2x$, $x^3$ → $3x^2$\n\n**지수가 앞으로 내려오고, 지수는 1 줄어요.**",
+          md: "위의 위젯으로 돌아가 봐요. $y = x^3$의 기울기 점들은 포물선 모양이고, 보라 곡선을 $3x^2$으로 맞추면 모든 점을 지나요. 지금까지 찾은 것을 나란히 놓아 볼까요?\n\n$x$ → 1, $x^2$ → $2x$, $x^3$ → $3x^2$\n\n**지수가 앞으로 내려오고, 지수는 1 줄어요.**",
         },
         {
           type: "callout",
@@ -406,16 +413,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "포물선이 아니라 직선 $y = 2x$였어! 왼쪽은 기울기가 음수고." },
-        { who: "harin", text: "그럼 $2x$에 넣기만 하면 어느 점의 기울기든 바로 나오네." },
+        { who: "doyun", text: "찍어 보니 포물선이 아니라 직선 $y = 2x$였어!" },
+        { who: "harin", text: "왼쪽 내리막에선 기울기가 음수라 $x$축 아래에 찍혔고." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "점마다 기울기를 모은 새 함수 $2x$, 이것이 $x^2$의 도함수예요." }],
+      actors: [{ who: "minseo", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "minseo", text: "이제 $2x$에 넣기만 하면 어느 점의 기울기든 바로 나와." },
+        { who: "pago", text: "기울기를 모은 새 함수 $2x$, 이것이 $x^2$의 도함수예요." },
+      ],
     },
   ],
   summary: {

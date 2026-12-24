@@ -20,26 +20,29 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "떨어지는 공 $s = 5t^2$",
-        actors: [{ who: "minseo", mood: "neutral" }, { who: "doyun", mood: "happy", pose: "point" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
         prop: { item: "ball" },
         lines: [
-          { who: "minseo", text: "1초에서 3초까지 평균\u00a0속력은 초속 $20\\text{ m}$였어." },
-          { who: "doyun", text: "자동차 속도계는 '바로 지금' 속력을 보여 주잖아. 공은?" },
+          { who: "doyun", text: "자동차 속도계는 '바로 지금' 속력을 보여 주잖아." },
+          { who: "harin", text: "그럼 이 공이 딱 2초일 때의 속력도 알 수 있을까?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
-        prop: { item: "paper", label: "거리 $0$ ÷ 시간 $0$" },
+        actors: [{ who: "junho", mood: "neutral", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        prop: { item: "clock", label: "딱 2초" },
         lines: [
-          { who: "junho", text: "한 순간엔 시간이 안\u00a0흘러. 움직인 거리도 $0$이니까 속력은 $0$이야!" },
-          { who: "harin", text: "왜 $0$이야? 공은 그\u00a0순간에도 떨어지고 있잖아." },
+          { who: "junho", text: "딱 2초면 시간이 안\u00a0흘러. 움직인 거리도 $0$이니까 속력은 $0$!" },
+          { who: "minseo", text: "2초에서 3초까지 $25\\text{ m}$ 떨어지니까 초속 $25\\text{ m}$야." },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "딱 2초가 되는 그 순간, 공은 얼마나 빠를까요?" }],
+        actors: [{ who: "doyun", mood: "neutral" }, { who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "doyun", text: "멈춘 건 아닌데… 그 1초 동안에도 점점 빨라지고." },
+          { who: "harin", text: "그럼 딱 2초인 그\u00a0순간, 공은 얼마나 빠른 걸까?" },
+        ],
       },
     ],
     md: "Q를 P(2초)에 점점 가까이 보내며 주황 직선의 기울기(평균 속력)가 어디로 가는지 봐요.",
@@ -65,6 +68,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2DerivCoefShrinkZoom",
           caption: "Q를 P로 보내며 작아지는 삼각형을 10배씩 확대해요. 오른쪽 표에서 기울기가 어디로 가는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "q-to-p.see",
+          question: {
+            kind: "choice",
+            prompt: "같은 공에서 이번에는 P를 1초에 두었어요. 1초부터 0.001초 동안 공은 0.010005 m 떨어져요. 이 0.001초 동안의 평균 속력은 어느 것에 가장 가까울까요?",
+            choices: ["초속 0 m", "초속 0.01 m", "초속 10 m", "초속 20 m"],
+            answer: 2,
+            hints: ["평균 속력은 (떨어진 거리) ÷ (걸린 시간)이에요.", "$0.01 \\div 0.001$을 계산해 보세요. 0.01 안에 0.001이 몇 번 들어갈까요?"],
+            explain: "$0.010005 \\div 0.001 = 10.005$라서 초속 10 m에 가장 가까워요. 시간도 거리도 0에 가깝지만 나눈 값은 0에 가깝지 않아요. 1초일 때는 2초일 때보다 느려서 그림의 값보다 작아요.",
+          },
         },
         {
           type: "callout",
@@ -392,16 +407,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
+      prop: { item: "clock", label: "딱 2초" },
       lines: [
-        { who: "junho", text: "시간도 거리도 $0$에 가까워지는데, 나눈 값은 $20$으로 모이네!" },
-        { who: "harin", text: "확대해 보면 삼각형 모양이 거의 그대로라서 그렇구나." },
+        { who: "junho", text: "시간도 거리도 $0$에 다가가는데, 나눈 값은 $20$으로 모이네!" },
+        { who: "minseo", text: "내 $25$도 1초를 $0.1$초, $0.01$초로 줄이니 $20$에 다가갔어." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "평균 속력의 극한값 $20$이 2초에서의 미분계수예요." }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "doyun", mood: "happy", pose: "point" }],
+      lines: [
+        { who: "harin", text: "그 $20$이 2초에서의 미분계수구나." },
+        { who: "doyun", text: "공에도 속도계를 달아 준 셈이네." },
+      ],
     },
   ],
   summary: {

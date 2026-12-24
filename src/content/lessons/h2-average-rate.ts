@@ -20,26 +20,26 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "$t$초 동안 떨어진 거리 $s = 5t^2$ m",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
         prop: { item: "ball", label: "1초 $5$ m · 3초 $45$ m" },
         lines: [
           { who: "doyun", text: "공을 떨어뜨리면 1초 동안 $5\\text{ m}$, 3초 동안 $45\\text{ m}$를 떨어진대." },
-          { who: "minseo", text: "그럼 1초에서 3초까지는 1초에 몇\u00a0m씩 떨어진 거지?" },
+          { who: "junho", text: "1초\u00a0지나고부터 확 빨라지네! 얼마나 빠른 거지?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "happy" }, { who: "harin", mood: "thinking", pose: "think" }],
         prop: { item: "calculator", label: "$45 \\div 3 = 15$" },
         lines: [
-          { who: "junho", text: "3초에 $45\\text{ m}$니까 $45 \\div 3 = 15$, 1초에 $15\\text{ m}$씩이지!" },
-          { who: "harin", text: "왜 $3$으로 나눠? 우린 1초부터 3초까지를 재는 거잖아." },
+          { who: "minseo", text: "3초에 $45\\text{ m}$니까 $45 \\div 3 = 15$. 1초에 평균 $15\\text{ m}$씩이야." },
+          { who: "harin", text: "왜 $3$으로 나눠? 그럼 처음 1초까지 섞이는 거 아니야?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "1초에서 3초까지, 공은 1초에 평균 몇\u00a0m씩 떨어졌을까요?" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "minseo", mood: "surprised" }],
+        lines: [{ who: "junho", text: "그럼 1초에서 3초까지만 재면, 1초에 평균 몇\u00a0m씩 떨어진 거야?" }],
       },
     ],
     md: "두 점 A, B를 끌어 보며 초록 막대(걸린 시간)와 보라 막대(떨어진 거리)를 비교해 보세요.",
@@ -64,12 +64,7 @@ const lesson: Lesson = {
         {
           type: "anim",
           anim: "H2AverageRateGhostBall",
-          caption: "떨어지는 공 옆에 고르게 떨어지는 공을 나란히 놓았어요. 1초마다 떨어진 거리와 두 그래프를 비교해 보세요.",
-        },
-        {
-          type: "callout",
-          tone: "idea",
-          md: "**평균 속력 = (움직인 거리) ÷ (걸린 시간)** = 보라 막대 ÷ 초록 막대예요.",
+          caption: "떨어지는 공(파랑) 옆에 고르게 떨어지는 공(주황)을 나란히 놓았어요. 1초마다 떨어진 거리와 두 그래프를 비교해 보세요.",
         },
         {
           type: "check",
@@ -82,6 +77,11 @@ const lesson: Lesson = {
             hints: ["$s(0) = 0$, $s(2) = 5 \\times 2^2$이에요."],
             explain: "$s(2) - s(0) = 20 - 0 = 20$ m를 2초 동안 떨어졌으니 $\\frac{20}{2} = 10$, 초속 10 m예요.",
           },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          md: "**평균 속력 = (움직인 거리) ÷ (걸린 시간)** = 보라 막대 ÷ 초록 막대예요.",
         },
       ],
     },
@@ -428,16 +428,20 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "happy" }],
+      prop: { item: "calculator", label: "$40 \\div 2 = 20$" },
       lines: [
-        { who: "junho", text: "1초부터 재면 2초 동안 $40\\text{ m}$를 떨어졌네. $40 \\div 2 = 20$!" },
-        { who: "harin", text: "처음엔 느리고 나중엔 빨랐는데, 고르게 나누면 $20$이야." },
+        { who: "minseo", text: "1초부터 재면 2초 동안 $40\\text{ m}$네. 1초에 평균 $20\\text{ m}$씩이었어." },
+        { who: "harin", text: "처음 1초의 $5\\text{ m}$를 빼고 재야 했구나." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "평균 속력 $20$은 두 점을 잇는 직선의 기울기예요." }],
+      actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "junho", text: "점점 빨라졌는데, 고르게 나누면 $20$이라는 거지?" },
+        { who: "doyun", text: "응. 그래프에서는 두\u00a0점을 잇는 직선의 기울기야." },
+      ],
     },
   ],
   summary: {
