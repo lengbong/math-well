@@ -19,28 +19,25 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "workshop",
-        actors: [{ who: "worker", name: "목수", mood: "happy", pose: "point" }, { who: "doyun", mood: "surprised" }],
+        actors: [{ who: "worker", name: "목수", mood: "happy", pose: "point" }, { who: "harin", mood: "surprised" }],
         prop: { item: "ruler", label: "직각자" },
         lines: [
           { who: "worker", text: "기둥에 직각자를 대 보고, 방향을 바꿔 한 번 더 대요." },
-          { who: "doyun", text: "한 번 맞으면 된 거 아니에요?" },
+          { who: "harin", text: "벌써 딱 맞던데, 왜 한 번 더 대요?" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "한 번 대서 $90^\\circ$면 끝이지. 두 번째는 괜한 거야." },
-          { who: "minseo", text: "확실하려면 사방을 다 재야 하지 않을까?" },
+          { who: "minseo", text: "한 번을 꼼꼼히 재서 정확히 $90^\\circ$면 똑바로 선\u00a0거지. 또 댈 필요는 없어." },
+          { who: "doyun", text: "텐트 기둥은 앞에서 보면 곧은데, 옆에서 보니 기울어 있던데?" },
         ],
       },
       {
         scene: "workshop",
-        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "목수님은 왜 하필 두\u00a0번만 대는 걸까?" },
-          { who: "pago", text: "직각자를 몇 번 대야 똑바로 섰다고 할 수 있을까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [{ who: "harin", text: "사방을 다 댈 수도 없잖아. 직각자를 몇\u00a0번 대야 똑바로 섰다고 할 수 있을까?" }],
       },
     ],
     md: "아래 주황 막대가 기둥이에요. 막대를 이리저리 기울이며 바닥의 빨강·파랑·회색 직선과 이루는 각을 보세요.",
@@ -176,6 +173,18 @@ const lesson: Lesson = {
           caption: "바로 위에서 비춘 그림자를 따라가며, 직각자를 두 번 대면 왜 충분한지 보세요.",
         },
         {
+          type: "check",
+          key: "perp-plane.see",
+          question: {
+            kind: "choice",
+            prompt: "기둥이 빨강 선과 $90^\\circ$이고, 빨강 선에 **평행한** 다른 선과도 $90^\\circ$예요. 이 둘만 재 봤을 때, 기둥에 대해 알맞은 말은 무엇일까요?",
+            choices: ["두 번 쟀으니 똑바로 섰어요", "아직 기울어 있을 수 있어요", "빨강 선 쪽으로 기울어 있어요"],
+            answer: 1,
+            hints: ["평행한 두 선은 방향이 같아요. 방향이 같은 선을 한 번 더 재면 새로 알게 되는 것이 있나요?", "빨강 선과 $90^\\circ$를 지킨 채 기둥이 이쪽저쪽 기울던 장면을 떠올려 보세요."],
+            explain: "빨강 선과 평행한 선은 방향이 같아서, 같은 방향을 두 번 잰 셈이에요. 기둥은 빨강 선과 $90^\\circ$를 지킨 채로 옆으로 기울어 있을 수 있어요. 방향이 다른 선까지 재야 해요.",
+          },
+        },
+        {
           type: "text",
           md: `막대가 바닥에 똑바로 섰다는 것은 막대가 **바닥 위의 모든 직선과 수직**이라는 뜻이에요. 막대를 직선 $l$, 바닥을 평면 $\\alpha$라 하면, 이것을 **직선과 평면이 수직**이라 하고 $l \\perp \\alpha$로 써요. 이때 막대가 바닥과 만나는 점 O를 **수선의 발**이라고 해요.
 
@@ -223,6 +232,11 @@ const lesson: Lesson = {
           question: {
             kind: "choice",
             prompt: "정육면체 ABCD-EFGH에서 평면 ABCD(아랫면)와 평면 ABGH가 이루는 각은 몇 도일까요?",
+            figure: {
+              anim: "H3FigCube",
+              params: { planes: ["ABCD", "ABGH"] },
+              alt: "정육면체 ABCD-EFGH가 있어요. ABCD는 아랫면이고 A, B, C, D 바로 위에 E, F, G, H가 있어요. 아랫면 ABCD와, 네 점 A, B, G, H를 이은 평면 ABGH가 서로 다른 색으로 칠해져 있어요.",
+            },
             choices: ["$45^\\circ$", "$30^\\circ$", "$60^\\circ$", "$90^\\circ$"],
             answer: 0,
             hints: ["두 평면의 교선은 AB예요. A에서 각 평면 위에 AB와 수직인 선을 찾아요.", "아랫면에서는 AD, 평면 ABGH에서는 AH가 AB와 수직이에요. 정사각형 ADHE에서 $\\angle DAH$는요?"],
@@ -384,6 +398,11 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "정육면체 ABCD-EFGH에서 면의 대각선 AF와 BD가 이루는 각은 몇 도일까요?",
+        figure: {
+          anim: "H3FigCube",
+          params: { lines: ["AF", "BD"] },
+          alt: "정육면체 ABCD-EFGH가 있어요. ABCD는 아랫면이고 A, B, C, D 바로 위에 E, F, G, H가 있어요. 앞면의 대각선 AF와 아랫면의 대각선 BD가 굵게 그려져 있어요.",
+        },
         answer: 60,
         unit: "°",
         hints: ["BD를 밀어 옮겨 F를 지나게 하면 어느 대각선과 겹치나요?", "BD를 옮기면 FH가 돼요. 삼각형 AFH의 세 변은 모두 무엇인가요?"],
@@ -397,6 +416,11 @@ const lesson: Lesson = {
       question: {
         kind: "choice",
         prompt: "한 모서리의 길이가 2인 정육면체 ABCD-EFGH에서 평면 AFH와 평면 EFGH(윗면)가 이루는 각을 $\\theta$라 할 때, $\\tan\\theta$의 값은 무엇일까요?",
+        figure: {
+          anim: "H3FigCube",
+          params: { planes: ["EFGH", "AFH"], edge: 2 },
+          alt: "한 모서리에 2라고 적힌 정육면체 ABCD-EFGH가 있어요. ABCD는 아랫면이고 A, B, C, D 바로 위에 E, F, G, H가 있어요. 윗면 EFGH와, 세 점 A, F, H를 이은 삼각형이 서로 다른 색으로 칠해져 있어요.",
+        },
         choices: ["$\\sqrt{2}$", "$1$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\sqrt{3}$"],
         answer: 0,
         hints: [
@@ -411,16 +435,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "workshop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "junho", text: "한 번만 재면 $90^\\circ$인 채로 기울 수도 있구나!" },
-        { who: "minseo", text: "그렇다고 사방을 다 잴 필요도 없었어." },
+        { who: "minseo", text: "한 방향만 재면, $90^\\circ$인 채로 옆으로 기울어 있을 수도 있었네." },
+        { who: "doyun", text: "내 텐트 기둥이 딱 그랬어." },
       ],
     },
     {
       scene: "workshop",
-      actors: [{ who: "worker", name: "목수", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "바닥의 만나는 두 직선과 수직이면, 기둥은 바닥에 수직이에요." }],
+      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "worker", name: "목수", mood: "happy" }],
+      lines: [
+        { who: "harin", text: "사방을 다 잴 필요 없이, 방향을 바꿔 두\u00a0번이면 충분하네요!" },
+        { who: "worker", text: "바닥의 만나는 두 직선과 수직이면, 기둥은 바닥에 수직이에요." },
+      ],
     },
   ],
   summary: {

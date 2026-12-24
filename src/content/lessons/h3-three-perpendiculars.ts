@@ -29,17 +29,17 @@ const lesson: Lesson = {
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "neutral", pose: "point" }, { who: "minseo", mood: "neutral" }],
         lines: [
           { who: "junho", text: "밑동 O에서 가장 가까운 점은 바닥 얘기잖아. 줄은 비스듬하니까 따로 찾아야 해." },
-          { who: "minseo", text: "그럼 연석을 따라 한\u00a0뼘씩 다 재 봐야 할까?" },
+          { who: "minseo", text: "가로등 높이는 어디에 묶어도 똑같은데, 정말 따로일까?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        actors: [{ who: "doyun", mood: "worried" }, { who: "pago", mood: "neutral" }],
         lines: [
-          { who: "harin", text: "바닥의 가장 가까운 점이랑 정말 상관없을까?" },
+          { who: "doyun", text: "한\u00a0뼘씩 옮기며 다 재 볼 시간은 없는데…" },
           { who: "pago", text: "줄을 연석의 어느 점에 묶어야 가장 짧을까요?" },
         ],
       },
@@ -103,6 +103,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H3StreetlampRope",
           caption: "줄이 가장 짧아지는 곳을 찾고, 거기서 줄이 왜 연석과 수직인지 따라가 보세요.",
+        },
+        {
+          type: "check",
+          key: "theorem.see",
+          question: {
+            kind: "choice",
+            prompt: "밑동 O와 연석 $l$은 그대로 두고, 가로등만 두 배 높은 것으로 바꿨어요. 이제 줄 PH가 가장 짧아지는 점은 연석의 어디일까요?",
+            choices: ["바꾸기 전보다 O에서 더 먼 점", "가로등 높이를 알아야 정할 수 있어요", "바꾸기 전과 같은 점"],
+            answer: 2,
+            hints: ["$PH^2 = PO^2 + OH^2$에서 가로등을 바꾸면 달라지는 것은 어느 쪽인가요?", "새 가로등에서도 PO는 연석의 어느 점에 묶든 똑같아요. 그러면 PH의 길이는 무엇이 정하나요?"],
+            explain: "PO가 길어져도 연석의 어느 점에 묶든 똑같이 더해져요. 그래서 PH가 가장 짧은 곳은 여전히 OH가 가장 짧은 점, 바꾸기 전과 같은 점이에요. 줄의 길이만 전보다 길어져요.",
+          },
         },
         {
           type: "text",
@@ -323,6 +335,11 @@ PO와 OH는 O에서 **만나는 두 직선**이고, 둘 다 주황 삼각형이 
       question: {
         kind: "numeric",
         prompt: "평면 $\\alpha$ 밖의 점 P에서 $\\alpha$에 내린 수선의 발이 O, $PO = 12$예요. O에서 $\\alpha$ 위의 직선 $l$에 내린 수선의 발이 H이고 $OH = 5$예요. 점 P와 직선 $l$ 사이의 거리는 얼마일까요?",
+        figure: {
+          anim: "H3FigFootLine",
+          params: { po: 12, oh: 5 },
+          alt: "평면 알파 위에 점 O와 직선 l이 있고, O 바로 위 평면 밖에 점 P가 있어요. P와 O를 이은 선분에 12, O에서 직선 l에 수직으로 그은 선분 OH에 5라고 적혀 있어요. O와 H에 직각 표시가 있어요.",
+        },
         answer: 13,
         hints: ["삼수선 정리로 $PH \\perp l$이에요. 그러니 거리는 PH예요.", "$PH^2 = 12^2 + 5^2$이에요."],
         explain: "삼수선 정리로 $PH \\perp l$이라 거리는 PH예요. $PH = \\sqrt{144 + 25} = \\sqrt{169} = 13$이에요.",
@@ -369,6 +386,11 @@ PO와 OH는 O에서 **만나는 두 직선**이고, 둘 다 주황 삼각형이 
       question: {
         kind: "choice",
         prompt: "한 모서리의 길이가 2인 정육면체 ABCD-EFGH에서 꼭짓점 G와 아랫면의 대각선 BD 사이의 거리는 얼마일까요?",
+        figure: {
+          anim: "H3FigCube",
+          params: { lines: ["BD"], dot: "G", edge: 2 },
+          alt: "한 모서리에 2라고 적힌 정육면체 ABCD-EFGH가 있어요. ABCD는 아랫면이고 A, B, C, D 바로 위에 E, F, G, H가 있어요. 꼭짓점 G가 점으로, 아랫면의 대각선 BD가 굵은 선으로 표시돼 있어요.",
+        },
         choices: ["$\\sqrt{6}$", "$2\\sqrt{2}$", "$\\sqrt{5}$", "$3$"],
         answer: 0,
         hints: ["G에서 아랫면에 내린 수선의 발은 C예요.", "C에서 BD에 내린 수선의 발은 정사각형 ABCD의 중심 M이고, $CM = \\sqrt{2}$예요. 삼수선 정리로 $GM \\perp BD$예요."],
@@ -401,16 +423,16 @@ PO와 OH는 O에서 **만나는 두 직선**이고, 둘 다 주황 삼각형이 
       scene: "street",
       actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "junho", text: "연석에서 O와 가장 가까운 점이 줄도 가장 짧은 점이었네!" },
-        { who: "doyun", text: "거기서는 줄도 연석이랑 딱 직각이야." },
+        { who: "junho", text: "따로 찾을 필요가 없었네. O에서 가장 가까운 점이 줄도 가장 짧은 점이야!" },
+        { who: "doyun", text: "거기 묶으니까 줄이 연석이랑 딱 직각이야." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "happy" }],
       lines: [
-        { who: "harin", text: "그림자 OH가 연석과 수직이면, 줄 PH도 수직이구나." },
-        { who: "pago", text: "맞아요. 그게 삼수선 정리예요." },
+        { who: "minseo", text: "그림자 OH가 연석과 수직이면, 줄 PH도 수직이구나." },
+        { who: "pago", text: "수선 세 개가 만드는 이 성질이 삼수선 정리예요." },
       ],
     },
   ],

@@ -21,26 +21,19 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        narration: "방 안에 뜬 드론",
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
         lines: [
-          { who: "doyun", text: "방 안에 드론이 떠 있어. 어디 있는지 말로 알려 줘 봐." },
-          { who: "minseo", text: "방 모서리에서 앞으로 2, 옆으로 3만큼 간 곳 위야." },
+          { who: "doyun", text: "드론이 방 모서리에서 앞으로 2, 옆으로 3만큼 간 곳 위에 떠\u00a0있어." },
+          { who: "harin", text: "바닥에 좌표평면을 깔면 되겠다! 그럼 수 두\u00a0개, $(2, 3)$이네." },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "바닥 지도처럼 수 두 개면 충분하지. $(2, 3)$이야!" },
-          { who: "minseo", text: "그럼 바닥에 놓인 드론도 똑같이 $(2, 3)$이잖아?" },
-        ],
-      },
-      {
-        scene: "home",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "드론은 바닥에서 2만큼 떠 있는데, 그건 어떻게 말하지?" },
-          { who: "pago", text: "드론의 위치를 정확히 알려 주려면 수가 몇 개 필요할까요?" },
+          { who: "junho", text: "어? 드론을 바로 밑 바닥에 내려놔도 $(2, 3)$인데?" },
+          { who: "doyun", text: "아까는 2만큼 떠 있었는데… 위치를 정확히 말하려면 수가 몇\u00a0개 필요할까?" },
         ],
       },
     ],
@@ -99,13 +92,24 @@ const lesson: Lesson = {
           caption: "원점에서 드론까지 걸어간 길로 상자를 만들고, 피타고라스 정리를 어떤 순서로 두 번 쓰는지 보세요.",
         },
         {
+          type: "check",
+          key: "distance.see",
+          question: {
+            kind: "numeric",
+            prompt: "드론이 점 $(2, 3, 6)$으로 날아갔어요. 원점 O에서 드론까지의 거리는 얼마일까요?",
+            answer: 7,
+            hints: ["원점과 드론을 맞은편 꼭짓점으로 하는 상자를 떠올려요. 바닥 대각선의 제곱부터 구해요.", "바닥 대각선의 제곱은 $2^2 + 3^2 = 13$이에요. 여기에 높이 6으로 피타고라스 정리를 한 번 더 써요."],
+            explain: "바닥 대각선의 제곱은 $2^2 + 3^2 = 13$, 드론까지 거리의 제곱은 $13 + 6^2 = 49$예요. 그래서 거리는 $7$이에요.",
+          },
+        },
+        {
           type: "text",
           md: `평면에서는 두 점 사이에 계단을 그리고 피타고라스 정리를 한 번 썼어요. 공간에서는 **두 번** 써요.
 
 1. 바닥에서: 가로(주황)와 세로(파랑)로 보라 바닥 대각선을 구해요. (바닥 대각선)$^2$ = 가로$^2$ + 세로$^2$
 2. 위로: 보라 대각선과 높이(초록)는 수직이에요. AB$^2$ = (바닥 대각선)$^2$ + 높이$^2$
 
-그래서 AB$^2$ = 가로$^2$ + 세로$^2$ + 높이$^2$이에요. 그림에서 $4 + 4 + 1 = 9$라 AB = 3이에요.`,
+그래서 AB$^2$ = 가로$^2$ + 세로$^2$ + 높이$^2$이에요. 맨 위 상자에서는 $4 + 4 + 1 = 9$라 AB = 3이에요.`,
         },
         {
           type: "text",
@@ -421,18 +425,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "junho", text: "높이 2까지 넣어서 $(2, 3, 2)$로 말해야 했네!" },
-        { who: "minseo", text: "수 세 개면 방 안의 위치가 딱 하나로 정해져." },
+        { who: "harin", text: "바닥만 보고 높이를 빠뜨렸네. 높이 2까지 넣어서 $(2, 3, 2)$야." },
+        { who: "junho", text: "내려놓은 드론은 $(2, 3, 0)$! 이제 안 헷갈려." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", pose: "peek" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy" }],
       lines: [
         { who: "doyun", text: "드론 두 대 사이 거리도 상자의 대각선으로 재면 되겠다." },
-        { who: "pago", text: "맞아요. 수 세 개로 위치를 정하는 공간, 그게 좌표공간이에요." },
+        { who: "minseo", text: "수 세\u00a0개로 위치를 정하는 공간, 그게 좌표공간이구나." },
       ],
     },
   ],

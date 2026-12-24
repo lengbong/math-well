@@ -23,28 +23,35 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
+        prop: { item: "ball" },
         lines: [
           { who: "doyun", text: "내가 만드는 3D 게임이야. 공이 굴러갈 비탈길 판을 컴퓨터에 알려 줘야 해." },
-          { who: "minseo", text: "판에 수직으로 꽂은 깃대 방향이랑, 판 위의 점 하나를 알려 주면 어때?" },
-        ],
-        prop: { item: "ball" },
-      },
-      {
-        scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
-        lines: [
-          { who: "junho", text: "깃대는 그냥 꽂힌 막대잖아. 판이 어느 쪽으로 기울었는지는 따로 알려 줘야지!" },
-          { who: "minseo", text: "깃대가 판과 늘 직각이라면, 기울기도 이미 들어\u00a0있지 않을까?" },
+          { who: "harin", text: "판에 수직으로 깃대를 꽂고, 깃대 방향이랑 판 위의 점 하나를 알려 주면?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "doyun", mood: "neutral" }],
         lines: [
-          { who: "harin", text: "깃대를 기울이면 왜 판도 같이 기울어야 해?" },
-          { who: "pago", text: "깃대 방향 하나와 판\u00a0위의 한 점만 알려 주면 판\u00a0전체가 정해질까요?" },
+          { who: "minseo", text: "깃대는 꽂아 둔 막대일 뿐이야. 판의 기울기도 따로 적어야 빠진 게 없지." },
+          { who: "doyun", text: "좋아, 기울기 칸도 만들게." },
         ],
+      },
+      {
+        scene: "home",
+        narration: "기울기만 조금 고쳤더니",
+        actors: [{ who: "doyun", mood: "worried" }, { who: "minseo", mood: "surprised" }],
+        prop: { item: "phone", label: "오류!" },
+        lines: [
+          { who: "doyun", text: "깃대가 판이랑 직각이 아니라고 오류가 떠." },
+          { who: "minseo", text: "둘 다 꼼꼼히 적었는데, 왜 서로 안 맞지?" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", mood: "neutral" }],
+        lines: [{ who: "pago", text: "깃대 방향 하나와 판\u00a0위의 한 점만 알려 주면 판\u00a0전체가 정해질까요?" }],
       },
     ],
   },
@@ -64,6 +71,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H3FlagpolePlane",
           caption: "깃대와 직각인 화살표의 끝점을 하나씩 모으면 어떤 모양이 되는지, 깃대를 기울이면 어떻게 되는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "plane.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 깃대의 방향은 그대로 두고, 점 A만 깃대를 따라 위로 조금 옮겨 꽂았어요. 판은 어떻게 될까요?",
+            choices: ["기울기는 그대로인 채 나란히 옮겨 가요", "깃대 방향이 같으니 판도 지금 그대로예요", "지금보다 더 가파르게 기울어요"],
+            answer: 0,
+            hints: ["깃대와 직각인 화살표의 방향은 바뀌나요?", "그 화살표들이 어느 점에서 출발하는지도 생각해 보세요."],
+            explain: "깃대 방향이 같으니 직각인 화살표의 방향도 그대로예요. 그런데 화살표가 출발하는 점 A가 옮겨졌으니, 판은 기울기를 지킨 채 새 A를 지나는 자리로 나란히 옮겨 가요. 판을 정하려면 방향과 점이 둘 다 필요해요.",
+          },
         },
         {
           type: "text",
@@ -430,18 +449,18 @@ $x^2 - 2x = (x - 1)^2 - 1$, $y^2 + 4y = (y + 2)^2 - 4$, $z^2 - 2z = (z - 1)^2 - 
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "junho", text: "깃대를 기울였더니 판이 같이 기울었어! 기울기를 따로 알려 줄 필요가 없네." },
-        { who: "minseo", text: "깃대와 직각인 화살표의 끝을 다 모은 게 판이니까, 점 하나만 더 있으면 돼." },
+        { who: "minseo", text: "깃대를 기울이니 판도 같이 기울어. 기울기를 따로 적으니까 어긋났던 거야." },
+        { who: "harin", text: "깃대와 직각인 화살표의 끝을 다 모은 게 판이니까!" },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", pose: "peek" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "pago", mood: "happy" }],
       lines: [
-        { who: "doyun", text: "게임에는 판 위의 점 하나와 깃대 방향만 저장하면 되겠다." },
-        { who: "pago", text: "맞아요. 그 깃대가 평면의 법선벡터예요." },
+        { who: "doyun", text: "판 위의 점 하나와 깃대 방향만 저장했더니 오류가 사라졌어." },
+        { who: "pago", text: "그 깃대가 평면의 법선벡터예요." },
       ],
     },
   ],

@@ -20,27 +20,25 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "sports",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin" }],
+        narration: "해가 머리 위에 온 한낮",
+        actors: [{ who: "doyun", mood: "happy" }, { who: "harin" }],
         lines: [
-          { who: "doyun", text: "한낮이라 그림자가 발밑에 쏙 들어갔어." },
-          { who: "harin", text: "해가 거의 머리 위에서 똑바로 비추니까." },
+          { who: "doyun", text: "막대를 바닥과 나란히 들면 그림자도 막대랑 길이가 같네." },
+          { who: "harin", text: "한쪽 끝을 들어 올리면 그림자가 짧아져." },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral", pose: "think" }],
         lines: [
-          { who: "junho", text: "막대를 $45^\\circ$ 세우면 그림자는 딱 절반이겠지. $90^\\circ$의 반이니까." },
-          { who: "minseo", text: "각이 반이면 길이도 반일까? 재 봐야 알 것 같아." },
+          { who: "doyun", text: "$45^\\circ$로 세우면 $90^\\circ$의 반이니까, 그림자도 딱 절반이겠다." },
+          { who: "harin", text: "난 절반보다 길 것 같아. 조금 들었을 땐 거의 안 줄던데?" },
         ],
       },
       {
         scene: "sports",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "막대를 아예 똑바로 세우면 그림자는 어떻게 돼?" },
-          { who: "pago", text: "막대가 바닥과 이루는 각과 그림자 길이는 어떤 관계일까요?" },
-        ],
+        actors: [{ who: "minseo", mood: "thinking" }],
+        lines: [{ who: "minseo", text: "각이 커지면 그림자는 줄어. 막대가 바닥과 이루는 각과 그림자 길이는 어떤 관계일까?" }],
       },
     ],
   },
@@ -132,15 +130,6 @@ $\\cos\\theta = \\dfrac{\\text{밑변}}{\\text{빗변}} = \\dfrac{AB'}{AB}$
           caption: "판의 두 변이 그림자에서 각각 어떻게 되는지, 그리고 원 판은 어떤지 보세요.",
         },
         {
-          type: "text",
-          md: `직사각형 판이 경첩을 축으로 바닥과 $\\theta$의 각을 이루며 들려 있어요. 이때 $\\theta$는 앞에서 배운 **두 평면이 이루는 각**이에요.
-
-- 경첩 방향의 변(4)은 바닥과 평행해서 그림자도 그대로 4예요.
-- 경첩에 수직인 변(3)은 바닥과 $\\theta$를 이루니 그림자는 $3\\cos\\theta$예요.
-
-그래서 그림자 넓이는 $4 \\times 3\\cos\\theta = 12\\cos\\theta$, 판 넓이의 $\\cos\\theta$배예요.`,
-        },
-        {
           type: "check",
           key: "area.2",
           question: {
@@ -150,6 +139,15 @@ $\\cos\\theta = \\dfrac{\\text{밑변}}{\\text{빗변}} = \\dfrac{AB'}{AB}$
             hints: ["정사영의 넓이 = (판의 넓이) $\\times \\cos\\theta$예요."],
             explain: "$20 \\times \\cos 60^\\circ = 20 \\times \\frac{1}{2} = 10$이에요.",
           },
+        },
+        {
+          type: "text",
+          md: `그림의 판으로 돌아가요. 직사각형 판이 경첩을 축으로 바닥과 $\\theta$의 각을 이루며 들려 있어요. 이때 $\\theta$는 앞에서 배운 **두 평면이 이루는 각**이에요.
+
+- 경첩 방향의 변(4)은 바닥과 평행해서 그림자도 그대로 4예요.
+- 경첩에 수직인 변(3)은 바닥과 $\\theta$를 이루니 그림자는 $3\\cos\\theta$예요.
+
+그래서 그림자 넓이는 $4 \\times 3\\cos\\theta = 12\\cos\\theta$, 판 넓이의 $\\cos\\theta$배예요.`,
         },
         {
           type: "callout",
@@ -385,6 +383,11 @@ $\\cos\\theta = \\dfrac{S'}{S}$
       question: {
         kind: "choice",
         prompt: "한 모서리의 길이가 2인 정육면체 ABCD-EFGH에서 모서리 AE의 중점을 M이라 해요. 평면 BDM과 평면 ABCD가 이루는 각을 $\\theta$라 할 때, $\\cos\\theta$의 값은 무엇일까요?",
+        figure: {
+          anim: "H3FigCube",
+          params: { planes: ["ABCD", "BDM"], mid: "AE", edge: 2 },
+          alt: "한 모서리에 2라고 적힌 정육면체 ABCD-EFGH가 있어요. ABCD는 아랫면이고 A, B, C, D 바로 위에 E, F, G, H가 있어요. 모서리 AE의 한가운데에 점 M이 있고, 아랫면 ABCD와 세 점 B, D, M을 이은 삼각형이 서로 다른 색으로 칠해져 있어요.",
+        },
         choices: ["$\\dfrac{\\sqrt{6}}{3}$", "$\\dfrac{\\sqrt{3}}{3}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{1}{2}$"],
         answer: 0,
         hints: [
@@ -399,18 +402,18 @@ $\\cos\\theta = \\dfrac{S'}{S}$
   outro: [
     {
       scene: "sports",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "harin", mood: "happy" }],
       lines: [
-        { who: "junho", text: "$45^\\circ$면 절반이 아니라 $\\cos 45^\\circ$배, 약 0.71배였어!" },
-        { who: "minseo", text: "똑바로 세우면 $\\cos 90^\\circ = 0$이라 그림자는 점이 돼." },
+        { who: "doyun", text: "각이 반이라고 그림자도 반은 아니구나. $45^\\circ$면 $\\cos 45^\\circ$배, 약 0.71배야." },
+        { who: "harin", text: "조금 들면 거의 안 줄던 것도 $\\cos\\theta$ 때문이었어." },
       ],
     },
     {
       scene: "sports",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", pose: "peek" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", pose: "peek" }],
       lines: [
-        { who: "harin", text: "그림자 길이는 막대의 $\\cos\\theta$배, 판이면 넓이도 $\\cos\\theta$배구나." },
-        { who: "pago", text: "맞아요. 수직으로 비춘 그 그림자가 정사영이에요." },
+        { who: "minseo", text: "그림자 길이는 막대의 $\\cos\\theta$배, 판이면 넓이도 $\\cos\\theta$배야." },
+        { who: "pago", text: "수직으로 비춘 그 그림자를 정사영이라고 해요." },
       ],
     },
   ],
