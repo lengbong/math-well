@@ -24,23 +24,25 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "outdoors",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "harin", mood: "neutral" }, { who: "junho", mood: "happy", pose: "point" }],
+        prop: { item: "map" },
         lines: [
-          { who: "doyun", text: "A에서 B까지 5\u00a0km, C까지 4\u00a0km 길이 있어. 두 길 사이 각은 $60^\\circ$래." },
-          { who: "minseo", text: "B와 C 사이는 호수라서 줄자로 못 재." },
+          { who: "harin", text: "A에서 B까지 5\u00a0km, C까지 4\u00a0km. 두 길 사이 각은 $60^\\circ$래." },
+          { who: "junho", text: "B와 C 사이는 호수라 줄자를 못 대. 헤엄쳐 볼까?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "피타고라스 정리로 $\\sqrt{4^2 + 5^2} = \\sqrt{41}$\u00a0km지!" },
-          { who: "harin", text: "그건 직각일 때잖아? 여긴 $60^\\circ$인데?" },
+          { who: "doyun", text: "운동장 가로지를 때처럼 하면 돼. $\\sqrt{4^2 + 5^2} = \\sqrt{41}$\u00a0km!" },
+          { who: "minseo", text: "운동장 모서리는 직각이잖아. 여긴 $60^\\circ$인데?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "pago", mood: "neutral", pose: "point" }],
+        prop: { anim: "H2CosineLawLake", t: 0 },
         lines: [{ who: "pago", text: "직각이 없을 때, 호수 건너 BC는 몇\u00a0km일까요?" }],
       },
     ],
@@ -94,8 +96,21 @@ B, C를 그대로 두고 A만 원 위에서 옮기면 ∠A는 변하지 않아�
           caption: "꼭짓점 A를 외접원을 따라 B의 맞은편까지 옮겨요. ∠A와 직각이 어디에 생기는지 지켜보세요.",
         },
         {
+          type: "check",
+          // 그림 바로 뒤의 새 문제(옛 문제는 사인법칙을 정리한 뒤 제자리에 그대로)
+          key: "diameter.see",
+          question: {
+            kind: "choice",
+            prompt: "이번에는 꼭짓점 A를 **C의 맞은편**까지 옮기고 그 자리를 P라고 해요. 삼각형 PBC에서 직각은 어디에 생길까요?",
+            choices: ["꼭짓점 P", "꼭짓점 B", "꼭짓점 C", "직각이 생기지 않아요"],
+            answer: 1,
+            hints: ["C와 P를 이으면 원의 중심을 지나요. 어느 변이 지름인가요?", "지름을 마주 보는 꼭짓점을 찾아요."],
+            explain: "이번에는 변 CP가 지름이에요. 지름을 마주 보는 꼭짓점 B의 각이 $90^\\circ$예요. ∠P는 여전히 호 BC에 대한 원주각이라 $55^\\circ$ 그대로예요.",
+          },
+        },
+        {
           type: "text",
-          md: `두 가지를 쓰면 돼요.
+          md: `다시 그림의 A′ 자리로 돌아와요. $\\sin A$를 구할 때는 두 가지만 쓰면 돼요.
 
 - ∠A′와 ∠A는 같은 호 BC에 대한 원주각이라 크기가 같아요.
 - BA′은 지름이라 그 위의 원주각 ∠BCA′은 $90^\\circ$예요.
@@ -149,6 +164,11 @@ B, C를 그대로 두고 A만 원 위에서 옮기면 ∠A는 변하지 않아�
           question: {
             kind: "choice",
             prompt: "삼각형 ABC에서 $a = 10$, $A = 45^\\circ$, $B = 60^\\circ$예요. $b$의 길이는 무엇일까요?",
+            figure: {
+              anim: "H2FigTriangle",
+              params: { mode: "sine" },
+              alt: "꼭짓점 A가 위, B가 왼쪽 아래, C가 오른쪽 아래에 있는 삼각형 ABC예요. 각 A에 45도, 각 B에 60도, 변 BC에 a = 10이 적혀 있고, 변 AC에 b와 물음표가 있어요.",
+            },
             choices: ["$5\\sqrt{6}$", "$10\\sqrt{2}$", "$5\\sqrt{2}$", "$\\frac{10\\sqrt{6}}{3}$"],
             answer: 0,
             hints: ["$\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$이니 $b = \\frac{a\\sin B}{\\sin A}$예요.", "$\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$, $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$이에요."],
@@ -177,6 +197,19 @@ B, C를 그대로 두고 A만 원 위에서 옮기면 ∠A는 변하지 않아�
           type: "anim",
           anim: "H2CosineLawLake",
           caption: "도입의 호수에서 C에서 수선을 내려 BC를 구해요. 직각삼각형이 어떻게 생기는지 지켜보세요.",
+        },
+        {
+          type: "check",
+          // 그림 바로 뒤의 새 문제(옛 퍼즐은 코사인법칙을 정리한 뒤 제자리에 그대로)
+          key: "cosine-law.see",
+          question: {
+            kind: "numeric",
+            prompt: "다른 호수에서는 A에서 B까지 10 km, C까지 6 km이고 두 길 사이 각은 똑같이 $60^\\circ$예요. C에서 AB에 내린 수선의 발이 H일 때, HB는 몇 km일까요?",
+            answer: 7,
+            unit: "km",
+            hints: ["먼저 AH를 구해요. 직각삼각형 ACH의 빗변은 AC예요.", "AH $= 6\\cos 60^\\circ$예요. AB에서 AH를 빼면 HB가 남아요."],
+            explain: "AH $= 6 \\times \\frac{1}{2} = 3$ km이니 HB $= 10 - 3 = 7$ km예요.",
+          },
         },
         {
           type: "text",
@@ -350,6 +383,11 @@ A를 축으로 반지름 $b$짜리 관람차를 떠올리면 C가 칸이에요. 
       question: {
         kind: "numeric",
         prompt: "삼각형 ABC에서 $b = 3$, $c = 5$, $A = 60^\\circ$예요. $a^2$의 값은 얼마일까요?",
+        figure: {
+          anim: "H2FigTriangle",
+          params: { mode: "cosine" },
+          alt: "꼭짓점 A가 왼쪽 아래, B가 오른쪽 아래, C가 위에 있는 삼각형 ABC예요. 각 A에 60도, 변 AC에 b = 3, 변 AB에 c = 5가 적혀 있고, 변 BC에 a와 물음표가 있어요.",
+        },
         answer: 19,
         hints: ["'피타고라스 정리를 넓히기' 단계의 그림에서 A를 $60^\\circ$에 두고 분홍 칸 $a^2$을 읽어도 돼요.", "$a^2 = b^2 + c^2 - 2bc\\cos A$에 넣고, $\\cos 60^\\circ = \\frac{1}{2}$을 써요."],
         explain: "$a^2 = 9 + 25 - 2 \\times 3 \\times 5 \\times \\frac{1}{2} = 34 - 15 = 19$예요. 그래서 $a = \\sqrt{19}$예요.",
@@ -414,6 +452,11 @@ A를 축으로 반지름 $b$짜리 관람차를 떠올리면 C가 칸이에요. 
       question: {
         kind: "choice",
         prompt: "삼각형 ABC에서 $a = 4$, $B = 105^\\circ$, $C = 45^\\circ$예요. 이 삼각형의 외접원의 넓이는 무엇일까요?",
+        figure: {
+          anim: "H2FigTriangle",
+          params: { mode: "circle" },
+          alt: "원 위에 세 꼭짓점이 있는 삼각형 ABC예요. 변 BC에 a = 4, 각 B에 105도, 각 C에 45도가 적혀 있고, 원 안에 넓이와 물음표가 있어요.",
+        },
         choices: ["$16\\pi$", "$64\\pi$", "$4\\pi$", "$8\\pi$"],
         answer: 0,
         hints: ["먼저 $A = 180^\\circ - B - C$를 구해요.", "$\\frac{a}{\\sin A} = 2R$이에요."],
@@ -425,16 +468,19 @@ A를 축으로 반지름 $b$짜리 관람차를 떠올리면 C가 칸이에요. 
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "$\\sqrt{41}$이 아니라 $\\sqrt{21}$, 약 4.58\u00a0km였네!" },
-        { who: "minseo", text: "수선을 내리면 직각삼각형이 생겨서 피타고라스 정리를 쓸 수 있어." },
+        { who: "doyun", text: "$\\sqrt{41}$이 아니라 $\\sqrt{21}$, 약 4.58\u00a0km였네. 직각보다 좁으니까 더 가까웠어." },
+        { who: "minseo", text: "C에서 수선을 내리니까 피타고라스 정리를 쓸 직각삼각형이 생겼어." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "직각이 없어도 두 변과 끼인각을 알면 코사인법칙으로 나머지 한 변을 구해요." }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "junho", mood: "proud", pose: "cheer" }],
+      lines: [
+        { who: "harin", text: "직각이 없어도 두 변과 끼인각을 알면 나머지 한 변이 나오네." },
+        { who: "junho", text: "그게 **코사인법칙**! 이제 헤엄 안 쳐도 되겠다." },
+      ],
     },
   ],
 

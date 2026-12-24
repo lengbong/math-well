@@ -27,25 +27,25 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "street",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "neutral" }],
         prop: { item: "bicycle" },
         lines: [
-          { who: "doyun", text: "바퀴 반지름만큼 끈을 잘라서 테두리에 감아 볼게." },
-          { who: "minseo", text: "바퀴 중심에서 보면 몇 도쯤 될까?" },
+          { who: "doyun", text: "바퀴 반지름만큼 끈을 잘라서 테두리에 감아 봤어." },
+          { who: "harin", text: "바퀴 중심에서 보면 몇\u00a0도쯤 벌어진 걸까?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "junho", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "큰 바퀴는 끈이 기니까 각도 더 커지겠지!" },
-          { who: "harin", text: "큰 바퀴는 테두리도 더 길잖아?" },
+          { who: "harin", text: "내 자전거는 바퀴가 더 커. 끈도 길어지니까 더 많이 벌어지겠다!" },
+          { who: "junho", text: "어, 잠깐. 큰\u00a0바퀴는 감을 테두리도 더 긴데?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "doyun", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "끈 하나가 만드는 각, 바퀴\u00a0크기에 따라 달라질까요?" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }],
+        lines: [{ who: "doyun", kind: "think", text: "바퀴\u00a0크기가 바뀌면, 끈\u00a0하나가 만드는 각은 달라질까?" }],
       },
     ],
     md: "아래 그림에서 초록 끈을 감아 보세요. 바퀴(원)를 크게 하거나 작게 해도 끈 하나가 만드는 각이 그대로인지 지켜보세요.",
@@ -111,6 +111,19 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2RadianStringRays",
           caption: "크기가 다른 세 원에 끈을 감을 때, 끈의 끝이 어디에 놓이는지 지켜보세요.",
+        },
+        {
+          type: "check",
+          // 그림 바로 뒤의 새 문제
+          key: "half-turn.see",
+          question: {
+            kind: "choice",
+            prompt: "세 원에 끈을 하나씩 더 이어 감아 모두 **4개**씩 감았어요. 4개째 끈의 끝은 어디에 놓일까요?",
+            choices: ["아직 반 바퀴에 못 미쳐요", "딱 반 바퀴 자리예요", "반 바퀴를 지나 원의 왼쪽 아래예요", "딱 한 바퀴를 돌아 처음 자리예요"],
+            answer: 2,
+            hints: ["끈 3개의 끝에서 반 바퀴 자리까지는 얼마나 남아 있었나요?", "4개째 끈은 그 남은 자리를 채우고도 한참 남아요. 남은 끈은 어느 쪽으로 이어질까요?"],
+            explain: "반 바퀴에는 끈이 약 3.14개 들어요. 끈 4개는 그보다 약 0.86개만큼 더 가서, 끝이 원의 왼쪽 아래에 놓여요. 원이 크든 작든 같아요.",
+          },
         },
         {
           type: "text",
@@ -407,6 +420,7 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "반지름이 4 cm인 부채꼴의 호의 길이가 6 cm예요. 중심각은 몇 라디안일까요?",
+        figure: { anim: "H2FigSectorArc", alt: "반지름이 4 cm이고 호의 길이가 6 cm인 부채꼴이에요. 중심각에 물음표가 있어요." },
         answer: 1.5,
         hints: ["호의 길이가 반지름 끈 몇 개인지 세면 돼요.", "$l = r\\theta$에서 $6 = 4\\theta$예요."],
         explain: "$\\theta = \\frac{l}{r} = \\frac{6}{4} = 1.5$예요. 반지름 끈 1.5개만큼 감은 각이에요(약 $86^\\circ$).",
@@ -460,16 +474,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "surprised" }, { who: "junho", mood: "happy", pose: "cheer" }],
       lines: [
-        { who: "junho", text: "큰 바퀴든 작은 바퀴든 끈 하나는 약 $57.3^\\circ$네!" },
-        { who: "doyun", text: "반 바퀴에는 끈이 $\\pi$개, 약 $3.14$개 들어가." },
+        { who: "harin", text: "내 큰\u00a0바퀴도 끈\u00a0하나는 약 $57.3^\\circ$네. 더 벌어지지 않았어!" },
+        { who: "junho", text: "반\u00a0바퀴를 감아도 둘\u00a0다 끈 3개 하고 쪼끔이야!" },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "끈 1개가 만드는 각이 1 라디안, 반 바퀴는 $\\pi$ 라디안이에요." }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
+      lines: [
+        { who: "minseo", text: "그게 $\\pi$개야. 끈 1개가 1 라디안이니까 반\u00a0바퀴는 $\\pi$ 라디안." },
+        { who: "doyun", text: "테두리도 끈만큼 길어지니까 바퀴\u00a0크기는 상관없구나." },
+      ],
     },
   ],
   summary: {

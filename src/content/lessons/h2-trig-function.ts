@@ -17,24 +17,27 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "park",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "neutral" }],
         lines: [
-          { who: "doyun", text: "이 관람차 반지름이 10\u00a0m래. 우리 칸은 지금 $30^\\circ$ 돌았어." },
+          { who: "junho", text: "우리 칸 벌써 $30^\\circ$ 돌았어! 이\u00a0관람차 반지름이 10\u00a0m래." },
           { who: "minseo", text: "$\\sin 30^\\circ = \\frac{1}{2}$이니까 칸은 축보다 5\u00a0m 높아." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "neutral", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "더 돌수록 높아지니까 $\\sin 150^\\circ$는 훨씬 크겠지!" },
-          { who: "harin", text: "그런데 $150^\\circ$면 직각삼각형이 어디 있어?" },
+          { who: "harin", text: "저\u00a0앞 칸은 $150^\\circ$ 돌았네. 그럼 $\\sin 150^\\circ$로 구해?" },
+          { who: "minseo", text: "직각삼각형에 $150^\\circ$는 없잖아. $\\sin 150^\\circ$는 구할 수 없어." },
         ],
       },
       {
         scene: "park",
-        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "$150^\\circ$ 돈 칸은 축보다 몇\u00a0m 높을까요?" }],
+        actors: [{ who: "harin", mood: "thinking" }, { who: "junho", mood: "surprised", pose: "point" }],
+        lines: [
+          { who: "harin", text: "왜? 저\u00a0칸도 지금 축보다 높이 있는데." },
+          { who: "junho", text: "그럼 $150^\\circ$ 돈 저\u00a0칸은 축보다 몇\u00a0m 높은 거야?" },
+        ],
       },
     ],
     md: "반지름 1(10 m)인 관람차의 칸을 돌려 보세요. 칸이 꼭대기를 지나 왼쪽, 아래로 가면 **파란 막대(높이)**와 **보라 막대(가로)**가 어떻게 바뀌는지 보세요.",
@@ -91,6 +94,19 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H2TrigMirrorTriangles",
           caption: "$30^\\circ$의 직각삼각형이 칸을 따라 $150^\\circ$, $210^\\circ$로 옮겨 갈 때 높이와 가로가 어떻게 되는지 지켜보세요.",
+        },
+        {
+          type: "check",
+          // 그림 바로 뒤의 새 문제(옛 문제는 아래 글 뒤 제자리에 그대로)
+          key: "all-angles.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 칸이 $20^\\circ$ 돌았어요. 한 바퀴를 도는 동안 이 칸과 **높이가 똑같은 자리**가 하나 더 있어요. 몇 도 돈 자리일까요?",
+            answer: 160,
+            unit: "°",
+            hints: ["세로축을 거울로 삼아 $20^\\circ$의 삼각형을 뒤집어 봐요.", "가로축의 왼쪽 끝은 $180^\\circ$ 돈 자리예요. 거기서 $20^\\circ$ 덜 돈 자리는요?"],
+            explain: "$180^\\circ - 20^\\circ = 160^\\circ$예요. $20^\\circ$의 삼각형을 세로축에 대해 뒤집은 자리라서 높이는 같고 가로만 $-$가 돼요.",
+          },
         },
         {
           type: "text",
@@ -435,16 +451,19 @@ $90^\\circ$, $270^\\circ$에서는 가로가 0이라 나눌 수 없어요. 동�
   outro: [
     {
       scene: "park",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "minseo", mood: "surprised" }],
       lines: [
-        { who: "junho", text: "$150^\\circ$ 돈 칸도 축보다 5\u00a0m 높네. $\\sin 150^\\circ = \\frac{1}{2}$이었어!" },
-        { who: "harin", text: "$30^\\circ$의 삼각형을 뒤집은 모양이라 높이가 같구나." },
+        { who: "junho", text: "$150^\\circ$ 돈 칸도 축보다 5\u00a0m 높네! $30^\\circ$ 때랑 똑같아." },
+        { who: "minseo", text: "그럼 $\\sin 150^\\circ$는 $\\frac{1}{2}$이야. 없는 값이 아니었어." },
       ],
     },
     {
       scene: "park",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "sin, cos는 원 위를 도는 칸의 높이와 가로예요. 부호는 칸이 있는 쪽이 정해요." }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "harin", text: "직각삼각형이 없어도 칸의 높이는 늘 있으니까!" },
+        { who: "pago", text: "그래서 원 위를 도는 칸의 높이를 sin, 가로를 cos로 정해요." },
+      ],
     },
   ],
 
