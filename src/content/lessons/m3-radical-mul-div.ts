@@ -18,25 +18,22 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "neutral", pose: "point" }],
         prop: { item: "calculator", label: "1.414 × 2.828 = 3.998…" },
         lines: [{ who: "doyun", text: "가로 $\\sqrt{2}$ cm, 세로 $\\sqrt{8}$ cm인 직사각형의 넓이를 어림했어." }],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "neutral" }, { who: "minseo", mood: "neutral" }],
         lines: [
-          { who: "junho", text: "3.998…이면 4보다 작잖아. 그러니까 4는 아니지!" },
-          { who: "minseo", text: "어림값끼리 곱해서 조금 모자란 걸 수도 있어." },
+          { who: "doyun", text: "계산기가 3.998…이래. 4보다 작으니 4는 아니야." },
+          { who: "minseo", text: "난 4 같아. 자른 값끼리 곱해서 모자란 거지." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "어림값으로는 끝까지 알 수가 없네." },
-          { who: "pago", text: "넓이가 정확히 4인지 어떻게 알 수 있을까요?" },
-        ],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }],
+        lines: [{ who: "junho", text: "어림하지 않고 $\\sqrt{2} \\times \\sqrt{8}$을 계산할 수는 없어?" }],
       },
     ],
     md: "어림값 없이 확인해 봐요. 아래에서 두 근호를 하나로 합친 다음, 근호 안의 타일을 짝지어 밖으로 꺼내 보세요.",
@@ -89,8 +86,19 @@ const lesson: Lesson = {
           caption: "넓이가 8인 정사각형을 넷으로 나누면 한 변이 어떻게 보이는지 보세요.",
         },
         {
+          type: "check",
+          key: "take-out.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 넓이가 $27$인 정사각형의 가로, 세로를 각각 셋으로 똑같이 나눠요. $\\sqrt{27} = \\square\\sqrt{3}$일 때 $\\square$에 알맞은 수를 구해 보세요.",
+            answer: 3,
+            hints: ["작은 정사각형은 몇 개이고, 하나의 넓이는 얼마인가요?", "큰 정사각형의 한 변은 작은 정사각형의 한 변 몇 개와 같나요?"],
+            explain: "작은 정사각형 $9$개가 생기고 하나의 넓이는 $27 \\div 9 = 3$, 한 변은 $\\sqrt{3}$이에요. 큰 정사각형의 한 변은 그 $3$개라서 $\\sqrt{27} = 3\\sqrt{3}$이에요.",
+          },
+        },
+        {
           type: "text",
-          md: "$\\sqrt{12} = \\sqrt{2^2 \\times 3} = \\sqrt{2^2} \\times \\sqrt{3} = 2\\sqrt{3}$이에요. 근호 안에 **같은 소인수 두 개**가 있으면 그중 하나를 근호 밖으로 꺼낼 수 있어요. $\\sqrt{72}$의 타일을 짝지어 꺼내 보세요.",
+          md: "소인수분해로도 꺼낼 수 있어요. $\\sqrt{12} = \\sqrt{2^2 \\times 3} = \\sqrt{2^2} \\times \\sqrt{3} = 2\\sqrt{3}$이에요. 근호 안에 **같은 소인수 두 개**가 있으면 그중 하나를 근호 밖으로 꺼낼 수 있어요. $\\sqrt{72}$의 타일을 짝지어 꺼내 보세요.",
         },
         {
           type: "widget",
@@ -418,19 +426,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "surprised" }, { who: "junho", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "$\\sqrt{2} \\times \\sqrt{8} = \\sqrt{16}$" },
       lines: [
-        { who: "junho", text: "$\\sqrt{16} = 4$, 정확히 4였어!" },
-        { who: "minseo", text: "3.998…은 어림값끼리 곱해서 생긴 차이였구나." },
+        { who: "doyun", text: "3.998…은 어림값을 곱한 거였어. 정확히 4야!" },
+        { who: "junho", text: "근호 안끼리 곱하니까 $\\sqrt{16}$이네." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "$\\sqrt{8}$은 넓이 2인 정사각형 한 변의 두 배라서 $2\\sqrt{2}$고!" },
-        { who: "pago", text: "근호끼리 곱하면 근호 안끼리 곱하고, 짝지은 인수는 밖으로 꺼내요." },
+        { who: "minseo", text: "$\\sqrt{8}$은 $\\sqrt{2}$의 두 배라서 $2\\sqrt{2}$였어." },
+        { who: "pago", text: "맞아요. 근호 안의 제곱인 인수는 밖으로 꺼낼 수 있어요." },
       ],
     },
   ],

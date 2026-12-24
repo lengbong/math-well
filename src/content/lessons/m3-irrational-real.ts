@@ -26,20 +26,18 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "proud", pose: "point" }],
+        narration: "한 변이 1인 정사각형의 대각선",
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "thinking", pose: "think" }],
         prop: { item: "calculator", label: "√2 → 1.414213562" },
         lines: [
-          { who: "doyun", text: "한 변이 1인 정사각형의 대각선은 $\\sqrt{2}$래." },
-          { who: "junho", text: "계산기에 1.414213562로 끝나잖아. 분수로 쓰면 되겠네!" },
+          { who: "junho", text: "$\\sqrt{2}$를 눌렀더니 여기서 끝! 그럼 분수네." },
+          { who: "minseo", text: "화면 칸이 모자라서 잘린 건 아닐까?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [
-          { who: "harin", text: "화면이 좁아서 잘린 거 아닐까?" },
-          { who: "pago", text: "$\\sqrt{2}$의 소수는 언젠가 끝날까요, 되풀이될까요?" },
-        ],
+        actors: [{ who: "junho", mood: "thinking" }, { who: "pago", pose: "point", mood: "neutral" }],
+        lines: [{ who: "pago", text: "$\\sqrt{2}$의 소수는 언젠가 끝날까요, 되풀이될까요?" }],
       },
     ],
     md: "아래에서 $\\sqrt{2}$의 소수를 한 자리씩 직접 찾아봐요. 칸을 좁힐 때마다 숫자가 끝나는지, 같은 토막이 되풀이되는지 살펴보세요.",
@@ -102,8 +100,22 @@ const lesson: Lesson = {
           caption: "제곱수와, 제곱수에 2를 곱한 수의 소인수를 짝지어 보세요.",
         },
         {
+          type: "check",
+          key: "not-fraction.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 $q = 10$이에요. $2q^2$을 소인수분해하면 소인수 $2$는 모두 몇 번 나올까요?",
+            answer: 3,
+            unit: "번",
+            hints: ["$10$을 소인수분해한 다음, 제곱하면 타일이 두 벌이 돼요.", "$2q^2$은 $q^2$에 $2$를 하나 더 곱한 수예요."],
+            explain: "$10 = 2 \\times 5$라서 $q^2$에는 $2$가 두 번 나와요. 여기에 $2$를 하나 더 곱하면 $2q^2 = 200 = 2^3 \\times 5^2$이라 $2$가 $3$번, 곧 홀수 번 나와요.",
+          },
+        },
+        {
           type: "text",
-          md: `- $144 = 2^4 \\times 3^2$: 제곱수는 같은 수를 두 번 곱한 것이라 **모든 소인수가 짝수 번** 나와요.
+          md: `처음에 넣어 본 $144$와 $288$로 정리해 봐요.
+
+- $144 = 2^4 \\times 3^2$: 제곱수는 같은 수를 두 번 곱한 것이라 **모든 소인수가 짝수 번** 나와요.
 - $288 = 2^5 \\times 3^2$: 제곱수에 $2$를 한 번 더 곱했으니 **2가 홀수 번** 나와요.
 
 $p^2$에서는 $2$가 짝수 번, $2q^2$에서는 $2$가 홀수 번 나와요. 소인수분해의 결과는 한 가지뿐이니 두 수는 절대 같을 수 없어요. 그래서 $p^2 = 2q^2$인 자연수 $p$, $q$는 없어요.`,
@@ -469,19 +481,19 @@ $p^2$에서는 $2$가 짝수 번, $2q^2$에서는 $2$가 홀수 번 나와요. �
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "happy" }, { who: "junho", mood: "surprised", pose: "point" }],
       prop: { item: "paper", label: "$p^2 \\ne 2q^2$" },
       lines: [
-        { who: "junho", text: "$2q^2$에는 짝 없는 2가 남으니 제곱수 $p^2$과 같을 수 없구나!" },
-        { who: "minseo", text: "그래서 $\\sqrt{2}$는 분수가 아니야. 소수가 끝나지도, 되풀이되지도 않아." },
+        { who: "minseo", text: "$2q^2$에는 짝 없는 2가 남아서 $p^2$이 될 수 없어." },
+        { who: "junho", text: "그럼 $\\sqrt{2}$는 분수가 아니네. 소수도 안 끝나!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
       lines: [
         { who: "harin", text: "그래도 수직선 위에는 딱 한 점으로 있어!" },
-        { who: "pago", text: "분수가 되는 유리수와 그렇지 않은 무리수, 둘을 모으면 실수예요." },
+        { who: "pago", text: "분수가 되는 유리수와 안\u00a0되는 무리수, 모두 실수예요." },
       ],
     },
   ],
