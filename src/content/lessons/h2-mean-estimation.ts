@@ -45,7 +45,7 @@ const lesson: Lesson = {
           { who: "junho", mood: "worried", pose: "think" },
         ],
         lines: [
-          { who: "minseo", text: "1~6 카드에서 4장 떠서 계산하니 4.25. 주머니 평균도 4.25야." },
+          { who: "minseo", text: "1~6 카드에서 4장을 뜨니 평균이 4.25. 주머니 평균도 4.25야." },
           { who: "junho", text: "이상한데? 내가 떠 보니까 2.75가 나왔어." },
         ],
       },
@@ -447,7 +447,7 @@ const lesson: Lesson = {
         { who: "junho", mood: "surprised" },
       ],
       lines: [
-        { who: "minseo", text: "4.25는 내 국자의 평균이었어. 거기서 $1.96 \\times \\frac{\\sigma}{\\sqrt{n}}$씩 고리를 만들어야 해." },
+        { who: "minseo", text: "4.25는 내 국자의 평균이었어. 거기서 $1.96 \\times \\frac{\\sigma}{\\sqrt{n}}$씩 양쪽으로 고리를 만들어야 해." },
         { who: "junho", text: "그런 고리 100개면 95개쯤은 기둥에 걸리는구나!" },
       ],
     },

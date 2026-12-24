@@ -29,13 +29,12 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "home",
-        narration: "합 10 이상은 도윤, 7은 준호",
+        narration: "주사위 내기: 합 10 이상 도윤, 7 준호",
         actors: [
           { who: "doyun", mood: "happy", pose: "point" },
           { who: "harin", mood: "thinking", pose: "point" },
           { who: "minseo", mood: "thinking" },
         ],
-        prop: { item: "dice", count: 2 },
         lines: [
           { who: "harin", text: "합은 2부터 12까지 11가지. 10 이상은 셋, 7은 하나니까 도윤이가 유리해!" },
           { who: "minseo", text: "11가지 합이 다 똑같이 잘 나올까?" },
@@ -47,6 +46,7 @@ const lesson: Lesson = {
           { who: "junho", mood: "thinking", pose: "think" },
           { who: "harin", mood: "thinking" },
         ],
+        prop: { item: "dice", count: 2 },
         lines: [
           { who: "junho", text: "내 7이랑 도윤이의 10\u00a0이상, 주사위 결과로 따지면 어느 쪽이 더 많아?" },
         ],
@@ -109,7 +109,7 @@ const lesson: Lesson = {
           key: "math-prob.see",
           question: {
             kind: "numeric",
-            prompt: "도윤의 조건이 '합이 **9 이상**'이었다면, 도윤이 1점을 얻을 확률은 얼마일까요?",
+            prompt: "도윤이가 고른 합이 '**9 이상**'이었다면, 그 합이 나올 확률은 얼마일까요?",
             answer: 5 / 18,
             hints: ["쌓은 기둥에서 합 9, 10, 11, 12의 칸을 세어요.", "칸 수를 전체 36칸으로 나눠요."],
             explain: "합 9는 4칸, 10은 3칸, 11은 2칸, 12는 1칸이라 모두 10칸이에요. $\\dfrac{10}{36} = \\dfrac{5}{18}$이에요.",
@@ -455,7 +455,7 @@ const lesson: Lesson = {
       ],
       lines: [
         { who: "harin", text: "같은 정도로 나오는 건 11가지 합이 아니라 36칸이었구나." },
-        { who: "junho", text: "그 칸 수를 36으로 나눈\u00a0게 확률이고!" },
+        { who: "junho", text: "그중 몇 칸인지 세어 36으로 나눈\u00a0게 확률이고!" },
       ],
     },
   ],

@@ -44,7 +44,7 @@ const lesson: Lesson = {
         scene: "shop",
         actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "worried" }],
         lines: [
-          { who: "harin", text: "1월 표 옆에 2월 표를 붙이면 그게 합친\u00a0표지!" },
+          { who: "harin", text: "1월 표 옆에 2월 표를 붙이면 그게 합친\u00a0표야!" },
           { who: "junho", text: "잠깐, 짚어 보니 1호점 김밥이 두\u00a0칸인데?" },
         ],
       },
