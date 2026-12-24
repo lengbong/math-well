@@ -17,25 +17,24 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "neutral" }],
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "doyun", mood: "neutral" }],
         lines: [
           { who: "junho", text: "어, 아침인데 길이 다 젖었네?" },
-          { who: "harin", text: "비가 오면 땅이 젖잖아. 그건 맞는 말이고." },
+          { who: "doyun", text: "비가 오면 땅이 젖긴 하지." },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "junho", mood: "proud", pose: "cheer" }, { who: "minseo", mood: "thinking", pose: "point" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "doyun", mood: "thinking", pose: "point" }],
         lines: [
-          { who: "junho", text: "그럼 거꾸로, 땅이 젖었으니 밤새 비가 온 거야!" },
-          { who: "minseo", text: "저기 가게 앞에서 물청소하는 중인데?" },
+          { who: "junho", text: "그럼 땅이 젖었으니까 밤새 비가 온 거야!" },
+          { who: "doyun", text: "저기 가게 앞에서 물청소하는 중인데?" },
         ],
       },
       {
         scene: "street",
-        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
         lines: [
-          { who: "doyun", text: "스프링클러가 돌았을 수도 있겠다." },
           { who: "pago", text: "'땅이 젖었으면 비가 왔다'도 언제나 맞는 말일까요?" },
         ],
       },
@@ -95,13 +94,6 @@ const lesson: Lesson = {
           caption: "한 주를 비 온 날과 땅이 젖은 날로 나눠 봐요. 역과 대우는 각각 참일까요?",
         },
         {
-          type: "text",
-          md: `명제 $p \\to q$의 가정과 결론을 **모두 부정하고 자리를 바꾼** $\\mathord{\\sim}q \\to \\mathord{\\sim}p$를 **대우**라고 해요.
-
-보라 원이 파란 원 안에 쏙 들어가 있으면, 파란 원 **바깥**(빗금)은 저절로 보라 원 **바깥**(보라 바탕) 안에 들어가요. 곧 $P \\subset Q$이면 $Q^{C} \\subset P^{C}$예요. 그래서 명제가 참이면 대우도 참이에요.
-거짓일 때도 함께 거짓이에요. p를 '2의 배수', q를 '4의 배수'로 바꿔 보세요. 원래 명제의 반례(빨간 구슬)가 그대로 대우의 반례예요.`,
-        },
-        {
           type: "check",
           key: "contrapositive.2",
           question: {
@@ -112,6 +104,13 @@ const lesson: Lesson = {
             hints: ["대우 = 가정과 결론을 **둘 다** 부정하고 자리를 바꾼 것.", "결론 '$ab = 0$'의 부정이 새 가정이 돼요."],
             explain: "결론의 부정 '$ab \\neq 0$'을 가정으로, 가정의 부정 '$a \\neq 0$'을 결론으로 써요. 곧 '$ab \\neq 0$이면 $a \\neq 0$이다'예요. 원래 명제가 참이니 대우도 참이에요.",
           },
+        },
+        {
+          type: "text",
+          md: `명제 $p \\to q$의 가정과 결론을 **모두 부정하고 자리를 바꾼** $\\mathord{\\sim}q \\to \\mathord{\\sim}p$를 **대우**라고 해요.
+
+보라 원이 파란 원 안에 쏙 들어가 있으면, 파란 원 **바깥**(빗금)은 저절로 보라 원 **바깥**(보라 바탕) 안에 들어가요. 곧 $P \\subset Q$이면 $Q^{C} \\subset P^{C}$예요. 그래서 명제가 참이면 대우도 참이에요.
+거짓일 때도 함께 거짓이에요. p를 '2의 배수', q를 '4의 배수'로 바꿔 보세요. 원래 명제의 반례(빨간 구슬)가 그대로 대우의 반례예요.`,
         },
         {
           type: "callout",
@@ -426,17 +425,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "street",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy", pose: "point" }],
       lines: [
-        { who: "harin", text: "비 온 날은 모두 젖은 날이지만, 젖은 날이 다 비 온 날은 아니야." },
-        { who: "junho", text: "오늘 아침은 물청소로 젖은 거였구나!" },
+        { who: "junho", text: "비가 오면 젖지만, 젖었다고 비 온 건 아니네!" },
+        { who: "doyun", text: "오늘 아침은 물청소로 젖은 거였어." },
       ],
     },
     {
       scene: "street",
-      actors: [{ who: "minseo", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "minseo", text: "대신 땅이 안 젖었으면 비는 안 온 거야." },
+        { who: "doyun", text: "대신 땅이 안 젖었으면 비는 안 온 거지?" },
         { who: "pago", text: "맞아요. 역은 거짓일 수 있지만, 명제가 참이면 대우도 참이에요." },
       ],
     },

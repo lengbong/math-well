@@ -40,24 +40,17 @@ const lesson: Lesson = {
       },
       {
         scene: "shop",
-        actors: [
-          { who: "junho", mood: "proud", pose: "point" },
-          { who: "harin", mood: "thinking", pose: "think" },
-        ],
+        actors: [{ who: "minseo", mood: "thinking", pose: "point" }, { who: "doyun", mood: "surprised" }],
         lines: [
-          { who: "junho", text: "주문표는 2×2, 가격표는 2×1. 꼴이\u00a0다르니까 계산 못\u00a0해!" },
-          { who: "harin", text: "계산대에서 매일 하는 계산인데? 왜 표로는 못\u00a0해?" },
+          { who: "minseo", text: "덧셈처럼 꼴이 같아야 해. 2×2랑 2×1이니 계산 못\u00a0해." },
+          { who: "doyun", text: "어? 계산대에선 매일 하는 계산인데?" },
         ],
       },
       {
         scene: "shop",
-        actors: [
-          { who: "minseo", mood: "thinking", pose: "think" },
-          { who: "pago", mood: "thinking", pose: "peek" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "minseo", mood: "worried" }],
         lines: [
-          { who: "minseo", text: "지민이 몫부터 차근차근 구해 보자. 어떤 수들이 필요하지?" },
-          { who: "pago", text: "지민이가 낼\u00a0돈은 어느\u00a0줄과 어느\u00a0줄을 짝지어 구할까요?" },
+          { who: "harin", text: "지민이가 낼\u00a0돈은 어느\u00a0줄과 어느\u00a0줄을 짝지어 구할까?" },
         ],
       },
     ],
@@ -82,16 +75,6 @@ const lesson: Lesson = {
           caption: "가격표의 열을 눕혀 주문표 위에 올려 보면, 어떤 수끼리 짝이 되는지 보여요.",
         },
         {
-          type: "text",
-          md: `지민이가 낼 돈은 떡볶이 값과 김밥 값을 더한 거예요. 주문표의 **지민 행**(2, 1)과 가격표의 **가격 열**(3000, 2000)에서 ①번끼리, ②번끼리 곱해 더해요.
-
-$2 \\times 3000 + 1 \\times 2000 = 8000$(원)이에요. 서준이는 서준 행과 가격 열을 짝지어 $1 \\times 3000 + 3 \\times 2000 = 9000$(원)이에요. 이름표를 떼고 행렬로 쓰면 이렇게 돼요.`,
-        },
-        {
-          type: "math",
-          tex: "\\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix}\\begin{pmatrix} 3000 \\\\ 2000 \\end{pmatrix} = \\begin{pmatrix} 8000 \\\\ 9000 \\end{pmatrix}",
-        },
-        {
           type: "check",
           key: "row-times-column.3",
           question: {
@@ -102,6 +85,16 @@ $2 \\times 3000 + 1 \\times 2000 = 8000$(원)이에요. 서준이는 서준 행�
             hints: ["하윤 행 (3, 2)와 가격 열 (3000, 2000)에서 ①끼리, ②끼리 곱해요."],
             explain: "①끼리: $3 \\times 3000 = 9000$, ②끼리: $2 \\times 2000 = 4000$, 더하면 $9000 + 4000 = 13000$원이에요.",
           },
+        },
+        {
+          type: "text",
+          md: `그림의 두 사람 몫을 글로 정리해 볼게요. 지민이가 낼 돈은 떡볶이 값과 김밥 값을 더한 거예요. 주문표의 **지민 행**(2, 1)과 가격표의 **가격 열**(3000, 2000)에서 ①번끼리, ②번끼리 곱해 더해요.
+
+$2 \\times 3000 + 1 \\times 2000 = 8000$(원)이에요. 서준이는 서준 행과 가격 열을 짝지어 $1 \\times 3000 + 3 \\times 2000 = 9000$(원)이에요. 이름표를 떼고 행렬로 쓰면 이렇게 돼요.`,
+        },
+        {
+          type: "math",
+          tex: "\\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix}\\begin{pmatrix} 3000 \\\\ 2000 \\end{pmatrix} = \\begin{pmatrix} 8000 \\\\ 9000 \\end{pmatrix}",
         },
         {
           type: "callout",
@@ -539,13 +532,10 @@ $AB$는 $A$의 행과 $B$의 열을, $BA$는 $B$의 행과 $A$의 열을 짝지�
   outro: [
     {
       scene: "shop",
-      actors: [
-        { who: "junho", mood: "surprised", pose: "stand" },
-        { who: "pago", mood: "happy", pose: "peek" },
-      ],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "harin", mood: "happy", pose: "point" }],
       lines: [
-        { who: "junho", text: "꼴이 달라도 되네! 지민이는 2\u00a0×\u00a03000 + 1\u00a0×\u00a02000 = 8000원." },
-        { who: "pago", text: "맞아요. 지민\u00a0행과 가격\u00a0열에서 같은 메뉴끼리 곱해 더했어요." },
+        { who: "minseo", text: "꼴이 달라도 되네! 지민이는 2\u00a0×\u00a03000 + 1\u00a0×\u00a02000 = 8000원." },
+        { who: "harin", text: "지민\u00a0행과 가격\u00a0열에서 같은 메뉴끼리 곱해 더했구나." },
       ],
     },
     {
