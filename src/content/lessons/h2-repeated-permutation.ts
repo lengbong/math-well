@@ -424,7 +424,7 @@ $n$개 중 같은 것이 각각 $p$개, $q$개, …, $r$개씩 있을 때, 이�
 
   summary: {
     picture: { anim: "H2DialNoShrink" },
-    tex: "\\begin{gathered} {}_{n}\\Pi_{r} = n^{r} \\\\ \\dfrac{n!}{p!\\,q!\\,\\cdots\\,r!} \\;\\; (p + q + \\cdots + r = n) \\end{gathered}",
+    tex: "\\begin{gathered} {}_{n}\\Pi_{r} = n^{r} \\\\ \\dfrac{n!}{p!\\,q!\\,\\cdots\\,r!} \\\\ (p + q + \\cdots + r = n) \\end{gathered}",
     line: "다시 쓸 수 있으면 칸마다 $n$가지 그대로 곱하고, 같은 것은 서로 바꾸는 수만큼 나눠요.",
   },
 };
