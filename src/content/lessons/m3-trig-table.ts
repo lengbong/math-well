@@ -57,8 +57,8 @@ const lesson: Lesson = {
           question: {
             kind: "choice",
             prompt: "반지름이 $1$인 이 사분원에서 P를 다른 자리로 옮겼더니 $\\overline{OH} = 0.28$, $\\overline{PH} = 0.96$이 됐어요. 이때 $\\cos x$의 값은 얼마일까요?",
-            choices: ["$\\dfrac{0.28}{0.96}$", "$0.96$", "$0.28$", "$\\dfrac{0.96}{0.28}$"],
-            answer: 2,
+            choices: ["$0.28$", "$0.96$", "$\\dfrac{0.28}{0.96}$", "$\\dfrac{0.96}{0.28}$"],
+            answer: 0,
             hints: ["P를 옮겨도 빗변 $\\overline{OP}$는 늘 반지름이라 $1$이에요.", "$\\cos x$는 (각 x를 낀 변) ÷ (빗변)이에요."],
             explain: "빗변 $\\overline{OP}$가 $1$이라서 $\\cos x = \\overline{OH} \\div 1 = 0.28$이에요. $0.96$은 각 x와 마주 보는 변 $\\overline{PH}$, 곧 $\\sin x$의 값이에요.",
           },
