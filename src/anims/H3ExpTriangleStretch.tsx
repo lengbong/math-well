@@ -124,7 +124,7 @@ export default function H3ExpTriangleStretch({ t }: AnimProps) {
 
       {/* 정리 */}
       <Fade show={panel}>
-        <Panel x={40} y={22} w={226} h={104} />
+        <Panel x={40} y={22} w={262} h={104} />
         <Label x={54} y={44} size={18} anchor="start" color={C.number} weight="bold">
           밑변은 어디서나 약 1.44
         </Label>
