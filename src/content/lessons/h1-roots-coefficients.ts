@@ -17,28 +17,27 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "happy" }],
         prop: { item: "paper", label: "$x^{2} - 7x + 12 = 0$" },
         lines: [
           { who: "doyun", text: "두 수를 맞혀 봐. 더하면 7, 곱하면 12야." },
-          { who: "minseo", text: "3과 4네. 어제 푼 이 방정식의 근이랑 똑같아." },
+          { who: "junho", text: "3과 4! 어제 푼 이 방정식의 근이랑 똑같네." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "neutral", pose: "point" }],
         lines: [
-          { who: "junho", text: "식에 $-7$이 있으니까 두 근의 합은 $-7$이지!" },
-          { who: "harin", text: "$3 + 4$는 7인데? $-$는 어디서 왔어?" },
+          { who: "harin", text: "식에 $-7$이 있으니까 두 근의 합은 $-7$ 아닐까?" },
+          { who: "junho", text: "$3 + 4$는 7이잖아. 부호는 빼고 숫자만 읽으면 돼!" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "worried" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }],
         prop: { item: "paper", label: "$(x - 3)(x - 4)$" },
         lines: [
-          { who: "minseo", text: "12에는 $-$가 없는데 7에만 붙어 있어." },
-          { who: "pago", text: "이 곱을 펼치면 7과 12는 어디서 나올까요?" },
+          { who: "doyun", text: "12에는 $-$가 없네. 계수와 두 근은 어떤 사이일까?" },
         ],
       },
     ],
@@ -67,11 +66,6 @@ const lesson: Lesson = {
           caption: "$(x - 3)(x - 4)$를 네 칸으로 나눠 곱해요. 7과 12는 어느 칸에서 나오나요?",
         },
         {
-          type: "text",
-          md: "$(x - 2)(x - 3) = 0$은 x에 2나 3을 넣으면 괄호 하나가 0이 되니 두 근이 2와 3인 방정식이에요. 펼칠 때는 중학교에서 배운 곱셈 공식 $(x + p)(x + q) = x^{2} + (p + q)x + pq$에 $p = -\\alpha$, $q = -\\beta$를 넣어요.",
-        },
-        { type: "math", tex: "(x - \\alpha)(x - \\beta) = x^{2} - (\\alpha + \\beta)x + \\alpha\\beta" },
-        {
           type: "check",
           key: "expand-roots.4",
           question: {
@@ -82,6 +76,11 @@ const lesson: Lesson = {
             explain: "$(x - 1)(x - 4) = x^{2} - 5x + 4$라서 $c = 4$, 곧 두 근의 곱 $1 \\times 4$예요. $b = -5$는 두 근의 합 5에 −를 붙인 것이에요.",
           },
         },
+        {
+          type: "text",
+          md: "처음 그래프로 돌아가 봐요. $(x - 2)(x - 3) = 0$은 x에 2나 3을 넣으면 괄호 하나가 0이 되니 두 근이 2와 3인 방정식이에요. 펼칠 때는 중학교에서 배운 곱셈 공식 $(x + p)(x + q) = x^{2} + (p + q)x + pq$에 $p = -\\alpha$, $q = -\\beta$를 넣어요.",
+        },
+        { type: "math", tex: "(x - \\alpha)(x - \\beta) = x^{2} - (\\alpha + \\beta)x + \\alpha\\beta" },
         {
           type: "callout",
           tone: "idea",
@@ -438,17 +437,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "harin", mood: "happy" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "junho", mood: "thinking" }],
       lines: [
-        { who: "junho", text: "$-3x$와 $-4x$를 모아서 $-7x$구나. 그래서 합에 $-$가 붙어." },
-        { who: "harin", text: "12는 $-3$과 $-4$를 곱해서 $+$가 된 거고!" },
+        { who: "harin", text: "$-3x$와 $-4x$를 모아서 $-7x$야. 합은 계수와 부호가 반대네!" },
+        { who: "junho", text: "숫자만 읽으면 안 되겠네." },
       ],
     },
     {
       scene: "classroom",
       actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "그럼 $x^{2} - 9x + 20 = 0$의 두 근은 합이 9, 곱이 20이네." },
+        { who: "doyun", text: "$x^{2} + 5x + 6 = 0$은\n합이 $-5$, 곱이 6이겠네." },
         { who: "pago", text: "맞아요. 근을 구하지 않아도 계수에서 보여요." },
       ],
     },

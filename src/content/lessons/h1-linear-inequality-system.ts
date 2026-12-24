@@ -17,27 +17,33 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "junho", mood: "neutral" }],
         prop: { item: "thermometer", label: "$20\\,^\\circ\\text{C}$" },
         lines: [
-          { who: "doyun", text: "열대어는 물이 $22\\,^\\circ\\text{C}$ 이상, $28\\,^\\circ\\text{C}$ 이하여야 건강하대." },
-          { who: "minseo", text: "지금은 $20\\,^\\circ\\text{C}$이니까 히터를 켜야겠다." },
+          { who: "minseo", text: "열대어는 $22\\,^\\circ\\text{C}$ 이상, $28\\,^\\circ\\text{C}$ 이하래. 히터를 켜자." },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried", pose: "think" }],
+        actors: [{ who: "junho", mood: "proud", pose: "point" }],
         lines: [
-          { who: "junho", text: "히터를 세게 틀자! $30\\,^\\circ\\text{C}$도 22 이상이니까 괜찮아." },
-          { who: "minseo", text: "그럼 28 이하는 어기잖아. 둘 다 맞아야 해." },
+          { who: "junho", text: "히터를 세게! 22 이상이기만 하면 되니까 넉넉하게!" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "worried", pose: "point" }],
+        prop: { item: "thermometer", label: "$30\\,^\\circ\\text{C}$" },
         lines: [
-          { who: "doyun", text: "22 이상이면서 28 이하… 말로 하니 길다." },
-          { who: "pago", text: "두 조건을 한꺼번에 지키는 온도를 식 하나로 쓸 수 있을까요?" },
+          { who: "minseo", text: "$30\\,^\\circ\\text{C}$야. 28 이하를 어겼잖아." },
+          { who: "junho", text: "어? 22 이상은 맞는데…" },
+        ],
+      },
+      {
+        scene: "home",
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "harin", text: "두 조건을 다 지키는 온도는 식 하나로 어떻게 쓸까?" },
         ],
       },
     ],
@@ -201,6 +207,22 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H1MiddleBetweenLines",
           caption: "세 식을 직선으로 그렸어요. 굵은 선은 어디에서 파랑과 분홍 사이에 끼나요?",
+        },
+        {
+          type: "check",
+          key: "abc-form.see",
+          question: {
+            kind: "choice",
+            prompt: "그림에서 분홍 직선만 $x + 6$으로 바꿨어요. $x - 1 < 2x + 1 \\leq x + 6$의 해는 무엇일까요?",
+            choices: ["$-2 < x \\leq 3$", "$-2 < x \\leq 5$", "$x \\leq 5$", "$x > -2$"],
+            answer: 1,
+            hints: ["파랑 직선은 그대로예요. 굵은 선과 분홍 직선이 만나는 곳만 다시 찾아요.", "$2x + 1 \\leq x + 6$을 풀어 보세요."],
+            explain: "파랑 쪽은 그대로 $x > -2$이고, $2x + 1 \\leq x + 6$에서 $x \\leq 5$예요. 겹치는 곳은 $-2 < x \\leq 5$예요.",
+          },
+        },
+        {
+          type: "text",
+          md: "처음 식 $x - 1 < 2x + 1 \\leq x + 4$를 둘로 나눠 식으로 풀면 이래요.",
         },
         { type: "math", tex: "x - 1 < 2x + 1 \\;\\Rightarrow\\; x > -2" },
         { type: "math", tex: "2x + 1 \\le x + 4 \\;\\Rightarrow\\; x \\le 3" },
@@ -513,17 +535,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "두 띠가 겹치는 곳만 남기면 $22 \\leq x \\leq 28$이야." },
-        { who: "junho", text: "아, 30은 한쪽 띠에만 있었구나!" },
+        { who: "junho", text: "30은 22 이상 띠에만 있었구나. 겹쳐야 하는 거였어!" },
+        { who: "minseo", text: "겹치는 곳은 $22 \\leq x \\leq 28$이야." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "히터는 22와 28 사이로 맞춰 둘게." },
+        { who: "harin", text: "그럼 히터는 22와 28 사이에 맞추면 되겠다." },
         { who: "pago", text: "맞아요. '이고'로 묶인 조건은 겹치는 곳이 답이에요." },
       ],
     },

@@ -29,17 +29,17 @@ const lesson: Lesson = {
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "doyun", mood: "proud", pose: "cheer" }, { who: "minseo", mood: "worried", pose: "point" }],
         lines: [
-          { who: "junho", text: "비쌀수록 많이 남지! 9천 원 받자." },
-          { who: "harin", text: "9를 넣으면 이익이 $-32$인데?" },
+          { who: "doyun", text: "비쌀수록 하나에 더 남잖아. 9천 원 받자!" },
+          { who: "minseo", text: "잠깐, 9를 넣으면 $-32$야. 32만 원 손해인데?" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "surprised" }, { who: "pago", pose: "peek", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "surprised" }, { who: "pago", mood: "thinking", pose: "peek" }],
         lines: [
-          { who: "junho", text: "헉, 32만 원 손해잖아!" },
+          { who: "doyun", text: "비싸게 받았는데 손해라고?" },
           { who: "pago", text: "이익이 나는 값은 얼마부터 얼마까지일까요?" },
         ],
       },
@@ -158,11 +158,6 @@ const lesson: Lesson = {
           caption: "이익 식의 양변에 $-1$을 곱해 봐요. 그래프와 부등호는 어떻게 바뀌나요?",
         },
         {
-          type: "callout",
-          tone: "warn",
-          md: "$x^2$ 앞이 음수인 부등식, 예를 들어 $-x^2 + 4x - 3 > 0$은 양변에 $-1$을 곱해 $x^2 - 4x + 3 < 0$으로 바꿔 풀면 편해요. **음수를 곱하면 부등호의 방향이 바뀌는 것**을 잊지 마세요.",
-        },
-        {
           type: "check",
           key: "make-shadow.3",
           question: {
@@ -172,6 +167,11 @@ const lesson: Lesson = {
             hints: ["양변에 $-1$을 곱하면 $x^2 - 4x + 3 < 0$이에요. 부등호 방향이 바뀌었어요."],
             explain: "$x^2 - 4x + 3 < 0$, 곧 $(x - 1)(x - 3) < 0$의 해는 $1 < x < 3$이에요. 이 범위의 정수는 2 하나예요.",
           },
+        },
+        {
+          type: "callout",
+          tone: "warn",
+          md: "$x^2$ 앞이 음수인 부등식, 예를 들어 $-x^2 + 4x - 3 > 0$은 양변에 $-1$을 곱해 $x^2 - 4x + 3 < 0$으로 바꿔 풀면 편해요. **음수를 곱하면 부등호의 방향이 바뀌는 것**을 잊지 마세요.",
         },
       ],
     },
@@ -469,17 +469,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "harin", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
       lines: [
         { who: "minseo", text: "양변에 $-1$을 곱하면\n$x^2 - 6x + 5 < 0$이야." },
-        { who: "harin", text: "$(x - 1)(x - 5) < 0$이니까\n$1 < x < 5$구나!" },
+        { who: "doyun", text: "$(x - 1)(x - 5) < 0$이니까\n$1 < x < 5$구나!" },
       ],
     },
     {
       scene: "shop",
-      actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "junho", text: "9천 원은 너무 비쌌구나. 3천 원쯤 받을래." },
+        { who: "doyun", text: "비싸다고 더 남는 게 아니었네. 3천 원쯤 받자." },
         { who: "pago", text: "맞아요. 1천 원과 5천 원 사이에서만 이익이 나요." },
       ],
     },
