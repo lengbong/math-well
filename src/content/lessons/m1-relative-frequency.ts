@@ -35,19 +35,16 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "surprised", pose: "point" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "48명이면 8명의 6배잖아! 1학년 전체가 훨씬 오래 걸리는 편이야." },
-          { who: "minseo", text: "근데 우리 반은 25명, 1학년 전체는 200명인걸." },
+          { who: "junho", text: "48명이면 8명의 6배잖아! 1학년 전체가 오래 걸리는 편이지." },
+          { who: "minseo", text: "우리 반은 25명, 1학년 전체는 200명인걸." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "인원이 이렇게 다른데, 어느\u00a0쪽이 더 많은 '편'일까?" },
-          { who: "pago", text: "두 집단의 전체 크기를 똑같이 맞춰 보면 어떨까요?" },
-        ],
+        actors: [{ who: "doyun", mood: "thinking", pose: "think" }, { who: "junho", mood: "thinking" }],
+        lines: [{ who: "doyun", text: "인원이 이렇게 다른데, 어느\u00a0쪽이 많은 '편'인지 어떻게 견주지?" }],
       },
     ],
     md: "아래는 두 집단을 사람 수(도수)로 겹쳐 그린 그래프예요. 우리 반(실선)을 찾아본 뒤, 세로축을 '상대도수'로 바꿔 보세요.",
@@ -120,8 +117,20 @@ const lesson: Lesson = {
         },
         { type: "anim", anim: "M1RelativeBands" },
         {
+          type: "check",
+          key: "relative.see",
+          question: {
+            kind: "choice",
+            prompt: "옆 반은 **20명** 가운데 **7명**이 30~40분 걸려요. 띠 길이를 똑같이 맞추면, 옆 반의 30~40분 칸은 우리 반(25명 중 8명) 칸보다 어떨까요?",
+            choices: ["더 짧아요", "더 길어요", "길이가 같아요"],
+            answer: 1,
+            hints: ["띠 전체를 1로 보면 칸의 길이는 (칸의 사람 수) ÷ (전체 인원)이에요.", "$7 \\div 20$과 $8 \\div 25$를 소수로 나타내 견줘요."],
+            explain: "옆 반은 $7 \\div 20 = 0.35$, 우리 반은 $8 \\div 25 = 0.32$라서 옆 반 칸이 더 길어요. 사람 수는 7명으로 더 적어도 전체에서 차지하는 몫은 더 커요.",
+          },
+        },
+        {
           type: "text",
-          md: `띠의 길이를 똑같이 맞추니, 사람 수는 달라도 **전체 가운데 얼마만큼인지**를 견줄 수 있어요. 30~40분 칸은 우리 반이 32%, 1학년 전체가 24%라서 오히려 **우리 반 칸이 더 길어요.**
+          md: `다시 우리 반과 1학년 전체를 봐요. 띠의 길이를 똑같이 맞추니, 사람 수는 달라도 **전체 가운데 얼마만큼인지**를 견줄 수 있어요. 30~40분 칸은 우리 반이 32%, 1학년 전체가 24%라서 오히려 **우리 반 칸이 더 길어요.**
 
 띠 전체를 1로 보면 32%는 0.32예요. 이렇게 각 계급의 도수를 **도수의 총합으로 나눈 값**, 곧 띠에서 그 계급이 차지하는 몫을 그 계급의 **상대도수**라고 해요.`,
         },
@@ -446,17 +455,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy" }],
       lines: [
         { who: "junho", text: "띠 길이를 맞추니 30~40분 칸은 우리 반이 더 길잖아!" },
-        { who: "doyun", text: "8명은 25명 중 0.32, 48명은 200명 중 0.24였어." },
+        { who: "minseo", text: "8명은 25명 중 0.32, 48명은 200명 중 0.24야." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "인원이 달라도 비율로 보면 공평하게 견줄 수 있구나." },
+        { who: "doyun", text: "인원이 달라도 비율로 보면 공평하게 견줄 수 있구나." },
         { who: "pago", text: "도수를 도수의 총합으로 나눈 그 비율이 상대도수예요." },
       ],
     },

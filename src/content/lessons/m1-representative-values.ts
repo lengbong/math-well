@@ -26,26 +26,23 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "모둠 독서 기록장",
-        actors: [{ who: "minseo" }, { who: "doyun", mood: "worried" }],
+        actors: [{ who: "minseo" }, { who: "doyun" }],
+        lines: [{ who: "minseo", text: "우리 모둠 6명이 한\u00a0달에 평균 7권을 읽었대." }],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "doyun", mood: "worried" }, { who: "junho", mood: "surprised", pose: "point" }],
         lines: [
-          { who: "minseo", text: "우리 모둠 6명이 한\u00a0달에 평균 7권을 읽었대." },
-          { who: "doyun", text: "다들 7권이나? 난 3권밖에 못 읽었는데…" },
+          { who: "doyun", kind: "think", text: "다들 7권쯤 읽었구나… 3권인 나만 적게 읽었네." },
+          { who: "junho", text: "나도 4권인데? 7권 넘은 사람이 있긴 해?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "평균이 7권이면 보통 다들 7권쯤 읽은 거지!" },
-          { who: "minseo", text: "그런데 7권 넘게 읽은 친구는 25권 읽은 한 명뿐이야." },
-        ],
-      },
-      {
-        scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "thinking", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "7권이 정말 우리 모둠의 '보통'일까?" },
-          { who: "pago", text: "25권 한 명이 평균을 얼마나 끌어올렸을까요?" },
+          { who: "minseo", text: "25권 읽은 친구가 한 명 있어." },
+          { who: "harin", text: "그럼 평균 7권이 정말 우리 모둠의 '보통'일까?" },
         ],
       },
     ],
@@ -229,6 +226,18 @@ const lesson: Lesson = {
           },
         },
         { type: "anim", anim: "M1BooksLevelMedian" },
+        {
+          type: "check",
+          key: "extreme.see",
+          question: {
+            kind: "choice",
+            prompt: "처음 자료 2, 3, 3, 4, 5, 25에서 이번에는 **5권**을 읽은 친구의 기록만 **11권**으로 바뀌면, 평균과 중앙값은 어떻게 될까요?",
+            choices: ["평균 7권, 중앙값 3.5권으로 둘 다 그대로예요", "평균만 8권이 되고, 중앙값은 3.5권 그대로예요", "평균은 8권, 중앙값은 4.5권으로 둘 다 올라요"],
+            answer: 1,
+            hints: ["늘어난 책 6권을 6명에게 평평하게 나눠 보세요.", "크기순으로 줄 세우면 가운데 두 친구는 누구인가요?"],
+            explain: "총합이 $42 + 6 = 48$(권)이라 평균은 $48 \\div 6 = 8$(권)이에요. 크기순은 2, 3, 3, 4, 11, 25라서 가운데 두 값은 그대로 3과 4, 중앙값은 3.5권이에요.",
+          },
+        },
         {
           type: "callout",
           tone: "idea",
@@ -510,10 +519,10 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "doyun", mood: "happy" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "junho", mood: "surprised" }],
       lines: [
+        { who: "doyun", text: "줄 세우면 한가운데가 3권과 4권 사이네. 3권인 나도 보통쯤이었어!" },
         { who: "junho", text: "25권 한 명이 평균을 7권까지 끌어올린 거였구나!" },
-        { who: "doyun", text: "줄 세우면 한가운데가 3권과 4권 사이니까, 3권인 나도 보통쯤이네." },
       ],
     },
     {

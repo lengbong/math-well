@@ -21,29 +21,26 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "학교 옥상 텃밭",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "minseo" }],
+        actors: [{ who: "minseo" }, { who: "doyun", mood: "happy" }],
         prop: { item: "paper", label: "2 m × 6 m" },
         lines: [
-          { who: "doyun", text: "텃밭 넓이는 12 m²로 정해졌대. 모양은 마음대로래." },
-          { who: "minseo", text: "지금 설계도는 가로 2 m, 세로 6 m야. 좀 길쭉하네." },
+          { who: "minseo", text: "텃밭 넓이는 12 m²로 정해졌대. 지금 설계도는 가로 2 m, 세로 6 m야." },
+          { who: "doyun", text: "좀 길쭉한데, 모양은 바꿔도 된다지?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        actors: [{ who: "doyun", mood: "proud", pose: "point" }, { who: "minseo", mood: "surprised" }],
         prop: { item: "paper", label: "4 m × 4 m" },
         lines: [
-          { who: "junho", text: "가로를 2 m 늘리고 세로를 2 m 줄이면 되지! 4 m, 4 m!" },
-          { who: "minseo", text: "$4 \\times 4 = 16$이라서 넓이가 16 m²야. 12 m²가 아니야." },
+          { who: "doyun", text: "가로를 2 m 늘린 만큼 세로를 2 m 줄이면 공평하지! 4 m, 4 m!" },
+          { who: "minseo", text: "$4 \\times 4 = 16$이라서 16 m²야. 12 m²가 아니야." },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", pose: "peek" }],
-        lines: [
-          { who: "harin", text: "늘린 만큼 줄였는데 왜 넓이가 달라져?" },
-          { who: "pago", text: "가로가 2배가 되면, 세로는 몇 배여야 넓이가 그대로일까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "doyun", mood: "worried" }],
+        lines: [{ who: "harin", text: "가로가 2배가 되면, 세로는 몇\u00a0배여야 넓이가 그대로일까?" }],
       },
     ],
     md: "아래 직사각형의 꼭짓점을 끌어 넓이가 12인 여러 모양을 만들어 보세요. **주황 변**이 가로, **파란 변**이 세로이고, 모눈 한 칸이 1 m²예요.",
@@ -440,12 +437,12 @@ $y = \\frac{a}{x}$ $(a \\neq 0)$
     {
       scene: "outdoors",
       actors: [
-        { who: "junho", mood: "surprised" },
-        { who: "doyun", mood: "happy" },
+        { who: "doyun", mood: "surprised" },
+        { who: "harin", mood: "happy" },
       ],
       lines: [
-        { who: "junho", text: "세로에서 2 m를 빼는 게 아니라 반으로 나눠야 했구나! 4 m, 3 m!" },
-        { who: "doyun", text: "$4 \\times 3 = 12$, 칸이 딱 12개야. 가로가 6 m면 세로는 2 m고." },
+        { who: "doyun", text: "세로에서 2 m를 빼는 게 아니라 반으로 나눠야 했구나! 4 m, 3 m!" },
+        { who: "harin", text: "$4 \\times 3 = 12$, 칸이 딱 12개야. 가로가 6 m면 세로는 2 m고." },
       ],
       prop: { item: "paper", label: "4 m × 3 m" },
     },
