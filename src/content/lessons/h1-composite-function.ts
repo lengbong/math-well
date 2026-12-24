@@ -31,18 +31,17 @@ const lesson: Lesson = {
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "순서가 무슨 상관이야. 더하고 곱하나, 곱하고 더하나 똑같지!" },
-          { who: "harin", text: "정말 똑같아? 왜 그렇게 생각해?" },
+          { who: "junho", text: "3 × 2나 2 × 3이나 같잖아. 순서는 상관없어!" },
+          { who: "minseo", text: "난 순서에 따라 점수가 다를 것 같은데." },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "pago", mood: "thinking", pose: "peek" }],
         lines: [
-          { who: "minseo", text: "두 순서로 다 해 보면 알 수 있지 않을까?" },
-          { who: "pago", text: "파랑 먼저와 보라 먼저, 점수는 정말 같을까요?" },
+          { who: "pago", text: "두 순서로 기계를 지나면 1점은 각각 몇 점이 될까요?" },
         ],
       },
     ],
@@ -141,6 +140,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H1CompositeOrderBars",
           caption: "점수를 막대로 놓고 두 순서로 기계를 지나게 했어요. 어느 순서에서 무엇이 두 배가 되는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "order-matters.see",
+          question: {
+            kind: "numeric",
+            prompt: "파란 기계를 $+3$ 대신 $+7$로 바꾸고 보라 기계는 $\\times 2$ 그대로예요. 1점을 넣을 때, $+7$을 먼저 지난 점수는 $\\times 2$를 먼저 지난 점수보다 몇 점 더 클까요?",
+            answer: 7,
+            unit: "점",
+            hints: ["$+7$을 먼저 지나면 막대 전체가 두 배가 돼요.", "두 점수를 각각 구해서 빼 봐요."],
+            explain: "$+7$ 먼저는 $(1 + 7) \\times 2 = 16$점, $\\times 2$ 먼저는 $1 \\times 2 + 7 = 9$점이에요. 차이는 7점이에요. 붙인 7까지 두 배가 되었기 때문이에요.",
+          },
         },
         {
           type: "text",
@@ -404,19 +415,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "happy" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "stand" }, { who: "doyun", mood: "happy", pose: "point" }],
       prop: { item: "phone", label: "8점과 5점" },
       lines: [
-        { who: "junho", text: "파랑 먼저면 8점, 보라 먼저면 5점! 순서가 중요했네." },
-        { who: "pago", text: "맞아요. $g \\circ f$와 $f \\circ g$는 다른 함수예요." },
+        { who: "junho", text: "어, 파랑 먼저면 8점인데 보라 먼저면 5점이야!" },
+        { who: "doyun", text: "같은 아이템인데 순서가 결과를 바꿨네." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "harin", mood: "thinking" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "minseo", mood: "happy", pose: "point" }],
       lines: [
         { who: "harin", text: "그런데 왜 하필 3점 차이가 나?" },
-        { who: "minseo", text: "파랑을 먼저 쓰면 더한 3점까지 두 배가 되거든." },
+        { who: "minseo", text: "파랑을 먼저 쓰면 더한 3점까지 두\u00a0배가 되거든." },
       ],
     },
   ],

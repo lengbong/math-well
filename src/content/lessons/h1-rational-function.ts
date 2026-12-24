@@ -22,36 +22,26 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "시험 끝난 날",
-        actors: [
-          { who: "doyun", mood: "happy", pose: "cheer" },
-          { who: "minseo", mood: "thinking", pose: "think" },
-        ],
+        actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "junho", mood: "happy" }],
+        prop: { item: "pizza", count: 4, label: "4판" },
         lines: [
           { who: "doyun", text: "피자 4판 시켰어! 다\u00a0같이 똑같이 나눠 먹자." },
-          { who: "minseo", text: "2명이면 2판씩, 8명이면 반\u00a0판씩이네." },
-        ],
-        prop: { item: "pizza", count: 4, label: "4판" },
-      },
-      {
-        scene: "classroom",
-        actors: [
-          { who: "junho", mood: "proud", pose: "point" },
-          { who: "harin", mood: "thinking", pose: "think" },
-        ],
-        lines: [
-          { who: "junho", text: "1000명이 오면 한\u00a0사람\u00a0몫은 결국 0판이겠다!" },
-          { who: "harin", text: "부스러기라도 받잖아. 왜 0판이야?" },
+          { who: "junho", text: "2명이면 2판씩, 8명이면 반\u00a0판씩이네." },
         ],
       },
       {
         scene: "classroom",
-        actors: [
-          { who: "doyun", mood: "surprised", pose: "stand" },
-          { who: "pago", mood: "thinking", pose: "peek" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "junho", mood: "surprised", pose: "point" }],
         lines: [
-          { who: "doyun", text: "0판이면 피자 4판은 어디로 사라지는데?" },
-          { who: "pago", text: "사람이 끝없이 늘어나면 한\u00a0사람의 몫은 0판이 될까요?" },
+          { who: "harin", text: "몫이 자꾸 작아지네. 1000명쯤 되면 0판이겠네?" },
+          { who: "junho", text: "왠지 이상한데? 부스러기 한 톨은 받을 것 같아!" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "minseo", mood: "thinking", pose: "think" }],
+        lines: [
+          { who: "minseo", text: "사람이 끝없이 늘면 한\u00a0사람 몫은 0판이 될 수 있을까?" },
         ],
       },
     ],
@@ -80,12 +70,6 @@ const lesson: Lesson = {
           caption: "피자 4판의 몫을 기둥으로 세워 사람 수만큼 붙였어요. 기둥이 낮아질 때 넓이를 지켜보세요.",
         },
         {
-          type: "callout",
-          tone: "idea",
-          title: "점근선",
-          md: "곡선이 어떤 직선에 **한없이 가까워지지만 만나지는 않을 때**, 그 직선을 곡선의 **점근선**이라 해요. $y = \\frac{k}{x}$의 그래프의 점근선은 $x$축($y = 0$)과 $y$축($x = 0$)이에요.",
-        },
-        {
           type: "check",
           key: "asymptote.3",
           question: {
@@ -95,6 +79,12 @@ const lesson: Lesson = {
             hints: ["6을 600으로 나눠요."],
             explain: "$\\frac{6}{600} = \\frac{1}{100} = 0.01$이에요. $x$축에 아주 가깝지만 0은 아니에요. $x$가 더 커져도 마찬가지예요.",
           },
+        },
+        {
+          type: "callout",
+          tone: "idea",
+          title: "점근선",
+          md: "곡선이 어떤 직선에 **한없이 가까워지지만 만나지는 않을 때**, 그 직선을 곡선의 **점근선**이라 해요. $y = \\frac{k}{x}$의 그래프의 점근선은 $x$축($y = 0$)과 $y$축($x = 0$)이에요.",
         },
       ],
     },
@@ -431,24 +421,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [
-        { who: "junho", mood: "surprised", pose: "stand" },
-        { who: "pago", mood: "happy", pose: "peek" },
-      ],
-      lines: [
-        { who: "junho", text: "1000명이면 0.004판! 아무리 작아도 0판은 아니네." },
-        { who: "pago", text: "맞아요. 몫은 0에 한없이 가까워질 뿐이에요." },
-      ],
+      actors: [{ who: "harin", mood: "surprised", pose: "stand" }, { who: "junho", mood: "happy", pose: "cheer" }],
       prop: { item: "paper", label: "4 ÷ 1000 = 0.004" },
+      lines: [
+        { who: "harin", text: "1000명이면 0.004판! 아무리 작아도 0판은 아니구나." },
+        { who: "junho", text: "내 부스러기는 끝까지 남는다!" },
+      ],
     },
     {
       scene: "classroom",
-      actors: [
-        { who: "doyun", mood: "happy", pose: "point" },
-        { who: "minseo", mood: "proud", pose: "stand" },
-      ],
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "proud", pose: "stand" }],
       lines: [
-        { who: "doyun", text: "사람 수와 몫을 곱하면 늘\u00a04판이니까 몫이 0일 수는 없구나." },
+        { who: "doyun", text: "사람 수와 몫을 곱하면 늘\u00a04판이니까 몫이 0일 수는 없지." },
         { who: "minseo", text: "그래서 $x$축이 점근선이야. 닿을 듯 닿지 않아." },
       ],
     },

@@ -25,36 +25,26 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "쉬는 시간, 수 맞히기",
-        actors: [
-          { who: "minseo", mood: "happy", pose: "stand" },
-          { who: "doyun", mood: "thinking", pose: "think" },
-        ],
+        actors: [{ who: "minseo", mood: "happy", pose: "stand" }, { who: "doyun", mood: "thinking", pose: "think" }],
+        prop: { item: "paper", label: "2배 하고 +1 → 7" },
         lines: [
           { who: "minseo", text: "내가 고른 수를 2배 하고 1을 더했더니 7이 나왔어." },
-          { who: "doyun", text: "처음에 고른 수가 뭐였는지 맞히면 되는 거지?" },
-        ],
-        prop: { item: "paper", label: "2배 하고 +1 → 7" },
-      },
-      {
-        scene: "classroom",
-        actors: [
-          { who: "junho", mood: "proud", pose: "point" },
-          { who: "harin", mood: "thinking", pose: "think" },
-        ],
-        lines: [
-          { who: "junho", text: "거꾸로 하면 되지! 7을 2로\u00a0나누고 1을 빼면 2.5야!" },
-          { who: "harin", text: "2.5를 넣으면 정말 7이 나와? 왜 그 순서야?" },
+          { who: "doyun", text: "처음에 고른 수가 뭔지 맞혀 볼게." },
         ],
       },
       {
         scene: "classroom",
-        actors: [
-          { who: "minseo", mood: "worried", pose: "think" },
-          { who: "pago", mood: "thinking", pose: "peek" },
-        ],
+        actors: [{ who: "doyun", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried", pose: "think" }],
         lines: [
-          { who: "minseo", text: "내가 고른 수는 2.5가 아닌데…" },
-          { who: "pago", text: "7에서 처음 수로 돌아가려면 무엇부터 되돌려야 할까요?" },
+          { who: "doyun", text: "곱했으면 나누고 더했으면 빼지. 7\u00a0÷\u00a02\u00a0−\u00a01은 2.5!" },
+          { who: "minseo", text: "2.5를 2배 하고 1을 더하면 7이 안 나오는데?" },
+        ],
+      },
+      {
+        scene: "classroom",
+        actors: [{ who: "junho", mood: "surprised", pose: "cheer" }],
+        lines: [
+          { who: "junho", text: "그럼 7에서 뭐부터 되돌려야 처음 수가 나오는 거야?" },
         ],
       },
     ],
@@ -160,6 +150,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H1InverseUndoMachine",
           caption: "3을 넣어 7이 나온 기계를 두 가지 순서로 되돌려요. 어느 순서가 처음 수 3으로 돌아오는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "undo-machine.see",
+          question: {
+            kind: "numeric",
+            prompt: "이번에는 '$\\times 4$ → $-3$' 기계에서 17이 나왔어요. 처음에 넣은 수는 얼마일까요?",
+            answer: 5,
+            hints: ["마지막에 한 $-3$부터 취소해요.", "$17 + 3$을 구한 다음 $\\times 4$를 취소해요."],
+            explain: "마지막의 $-3$을 $+3$으로 먼저 취소해 $17 + 3 = 20$, 그다음 $\\times 4$를 $\\div 4$로 취소해 $20 \\div 4 = 5$예요. 다시 넣으면 $5 \\times 4 - 3 = 17$이에요.",
+          },
         },
         {
           type: "text",
@@ -436,25 +437,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [
-        { who: "junho", mood: "surprised", pose: "stand" },
-        { who: "pago", mood: "happy", pose: "peek" },
-      ],
-      lines: [
-        { who: "junho", text: "1부터 빼고 2로 나눠야\u00a0했네! 7에서 6, 그리고 3!" },
-        { who: "pago", text: "맞아요. 마지막에 한\u00a0일부터 거꾸로 되돌려요." },
-      ],
+      actors: [{ who: "doyun", mood: "surprised", pose: "stand" }, { who: "minseo", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "7 → 6 → 3" },
+      lines: [
+        { who: "doyun", text: "아, 더한 1부터 빼야 했네! 7에서 6, 그리고 3." },
+        { who: "minseo", text: "맞아, 내가 고른 수는 3이었어." },
+      ],
     },
     {
       scene: "classroom",
-      actors: [
-        { who: "doyun", mood: "happy", pose: "point" },
-        { who: "minseo", mood: "proud", pose: "stand" },
-      ],
+      actors: [{ who: "junho", mood: "happy", pose: "point" }, { who: "doyun", mood: "happy" }],
       lines: [
-        { who: "doyun", text: "양말 신고 신발 신었으면 신발부터 벗는 거랑 같네." },
-        { who: "minseo", text: "맞아, 내가 고른 수는 3이었어. 2.5를 넣으면 6이 나와." },
+        { who: "junho", text: "양말 신고 신발 신었으면 신발부터 벗는 거네!" },
+        { who: "doyun", text: "마지막에 한\u00a0일부터 거꾸로, 기억할게." },
       ],
     },
   ],

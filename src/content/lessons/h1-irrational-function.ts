@@ -20,36 +20,26 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "학교 텃밭",
-        actors: [
-          { who: "doyun", mood: "happy", pose: "point" },
-          { who: "minseo", mood: "thinking", pose: "think" },
-        ],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral", pose: "stand" }],
+        prop: { item: "ruler", label: "한 변 2 m" },
         lines: [
           { who: "doyun", text: "정사각형 텃밭을 4\u00a0m²에서 16\u00a0m²로, 네\u00a0배로 늘린대." },
           { who: "minseo", text: "지금 한\u00a0변은 2\u00a0m야. 2 × 2 = 4니까." },
         ],
-        prop: { item: "ruler", label: "한 변 2 m" },
       },
       {
         scene: "outdoors",
-        actors: [
-          { who: "junho", mood: "proud", pose: "point" },
-          { who: "harin", mood: "thinking", pose: "think" },
-        ],
+        actors: [{ who: "minseo", mood: "thinking", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "넓이가 네\u00a0배면 한\u00a0변도 네\u00a0배, 8\u00a0m지!" },
-          { who: "harin", text: "왜 한\u00a0변도 똑같이 네\u00a0배가 돼?" },
+          { who: "minseo", text: "넓이가 네\u00a0배면 한\u00a0변도 네\u00a0배, 2 × 4 = 8\u00a0m야." },
+          { who: "doyun", text: "8\u00a0m는 너무 길어 보이는데. 난 4\u00a0m 같아." },
         ],
       },
       {
         scene: "outdoors",
-        actors: [
-          { who: "minseo", mood: "worried", pose: "think" },
-          { who: "pago", mood: "thinking", pose: "peek" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "minseo", text: "한\u00a0변이 8\u00a0m면 넓이는 64\u00a0m²인데…" },
-          { who: "pago", text: "넓이가 네\u00a0배가 되면 한\u00a0변은 몇\u00a0배가 될까요?" },
+          { who: "harin", text: "넓이를 네\u00a0배로 하면 한\u00a0변은 몇\u00a0배가 될까? 왜 그럴까?" },
         ],
       },
     ],
@@ -74,8 +64,20 @@ const lesson: Lesson = {
           caption: "텃밭의 넓이와 한 변을 점으로 찍어 이어 보세요. 넓이가 네 배가 될 때 한 변은 몇 배인지도 보세요.",
         },
         {
+          type: "check",
+          key: "mirror-of-square.see",
+          question: {
+            kind: "numeric",
+            prompt: "$4\\text{ m}^2$ 텃밭을 넓이가 **25배**인 $100\\text{ m}^2$ 텃밭으로 늘리면, 한 변은 몇 배가 될까요?",
+            answer: 5,
+            unit: "배",
+            hints: ["$100\\text{ m}^2$ 정사각형의 한 변은 몇 m일까요?", "처음 한 변 $2$ m와 비교해요."],
+            explain: "$10 \\times 10 = 100$이라 새 텃밭의 한 변은 10 m예요. 처음 2 m의 5배예요. 넓이가 25배여도 한 변은 5배예요.",
+          },
+        },
+        {
           type: "text",
-          md: "$y = x^2$에서 $x \\ge 0$인 반쪽만 쓰면 일대일대응이라 역함수가 있어요. 거울 $y = x$에 비추면 $P(2, 4)$가 $P'(4, 2)$로 가요. \"제곱해서 4가 되는 양수는 2\", 곧 $\\sqrt{4} = 2$예요.\n\n포물선 전체를 비추면 옆으로 누운 곡선이 되어 세로선과 두 번 만나요. 함수가 아니에요. 그래서 반쪽만 써요.",
+          md: "이 곡선은 어디서 왔을까요? $y = x^2$에서 $x \\ge 0$인 반쪽만 쓰면 일대일대응이라 역함수가 있어요. 거울 $y = x$에 비추면 $P(2, 4)$가 $P'(4, 2)$로 가요. \"제곱해서 4가 되는 양수는 2\", 곧 $\\sqrt{4} = 2$예요.\n\n포물선 전체를 비추면 옆으로 누운 곡선이 되어 세로선과 두 번 만나요. 함수가 아니에요. 그래서 반쪽만 써요.",
         },
         {
           type: "callout",
@@ -422,25 +424,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [
-        { who: "junho", mood: "surprised", pose: "stand" },
-        { who: "pago", mood: "happy", pose: "peek" },
-      ],
-      lines: [
-        { who: "junho", text: "16\u00a0m²면 한\u00a0변은 4\u00a0m! 네\u00a0배가 아니라 두\u00a0배였네." },
-        { who: "pago", text: "맞아요. 넓이가 네\u00a0배면 한\u00a0변은 두\u00a0배예요." },
-      ],
+      actors: [{ who: "minseo", mood: "surprised", pose: "stand" }, { who: "doyun", mood: "happy", pose: "point" }],
       prop: { item: "paper", label: "√16 = 4" },
+      lines: [
+        { who: "minseo", text: "16\u00a0m²면 한\u00a0변은 4\u00a0m구나. 네\u00a0배가 아니라 두\u00a0배였어." },
+        { who: "doyun", text: "8\u00a0m였으면 넓이가 64\u00a0m²였을 거야." },
+      ],
     },
     {
       scene: "outdoors",
-      actors: [
-        { who: "harin", mood: "happy", pose: "point" },
-        { who: "doyun", mood: "proud", pose: "stand" },
-      ],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "minseo", mood: "happy", pose: "stand" }],
       lines: [
-        { who: "harin", text: "4\u00a0m² 텃밭 네\u00a0개를 붙이면 한\u00a0변이 2\u00a0m씩 두\u00a0번이구나." },
-        { who: "doyun", text: "넓이를 늘려도 한\u00a0변은 천천히 길어지는 게 $y = \\sqrt{x}$구나." },
+        { who: "harin", text: "4\u00a0m² 텃밭 네\u00a0개를 붙이면 한\u00a0변에 두\u00a0개씩이구나!" },
+        { who: "minseo", text: "넓이를 늘려도 한\u00a0변은 천천히 길어지는 게 $y = \\sqrt{x}$야." },
       ],
     },
   ],

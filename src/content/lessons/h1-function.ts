@@ -22,28 +22,27 @@ const lesson: Lesson = {
       {
         scene: "classroom",
         narration: "새 학기 첫날",
-        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun" }],
+        actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "doyun", mood: "thinking", pose: "think" }],
         prop: { item: "box", count: 4, label: "사물함 1~4번" },
         lines: [
           { who: "minseo", text: "가, 나, 다 세 친구에게 사물함 1~4번을 나눠 주자." },
-          { who: "doyun", text: "'가'는 짐이 많으니 두 칸 주면 남는 칸도 없겠다!" },
+          { who: "doyun", text: "'가'는 짐이 많던데, 두\u00a0칸 줘도 되나?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "neutral", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
         prop: { item: "box", count: 4, label: "4번이 남으면?" },
         lines: [
-          { who: "junho", text: "맞아, 4번이 남으면 잘못 나눈 거잖아!" },
-          { who: "harin", text: "남는 사물함이 있으면 정말 안 되는 거야? 왜?" },
+          { who: "minseo", text: "하나씩 주면 4번이 남네. 남으면 안 되니까 '가'에게 두\u00a0칸!" },
+          { who: "harin", text: "잠깐, 사물함은 하나도 안 남아야 해? 왜?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "surprised", pose: "stand" }],
         lines: [
-          { who: "minseo", text: "한 친구가 두 칸 받는 건 괜찮을까?" },
-          { who: "pago", text: "제대로 나눠 주려면 무엇을 꼭 지켜야 할까요?" },
+          { who: "doyun", text: "제대로 나눠 주려면 대체 무엇을 꼭 지켜야 하는 거야?" },
         ],
       },
     ],
@@ -140,6 +139,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "H1FunctionArrowsToGraph",
           caption: "화살 하나가 그래프의 점 하나가 되는 것을 보고, 세로선이 점을 몇 개 만나는지 세어 보세요.",
+        },
+        {
+          type: "check",
+          key: "vertical-line.see",
+          question: {
+            kind: "choice",
+            prompt: "그림처럼 화살을 점으로 바꿔 찍었더니 $(1, 3)$, $(2, 3)$, $(3, 2)$, $(3, 4)$였어요. 함수가 아닌 까닭은 무엇일까요?",
+            choices: ["$x = 1$과 $x = 2$의 높이가 똑같이 3이라서", "$x = 3$에서 화살이 두 개 나가서", "점을 선으로 잇지 않아서"],
+            answer: 1,
+            hints: ["세로선을 $x = 1$, $2$, $3$에 하나씩 대 봐요.", "한 세로선 위에 점이 두 개 있으면 화살이 몇 개 나간 걸까요?"],
+            explain: "세로선 $x = 3$ 위에 점이 두 개예요. 3에서 화살이 두 개 나가는 것과 같아서 함수가 아니에요. $x = 1$과 $x = 2$의 높이가 같은 것은 괜찮아요.",
+          },
         },
         {
           type: "text",
@@ -506,19 +517,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "happy" }],
+      actors: [{ who: "minseo", mood: "surprised", pose: "stand" }, { who: "harin", mood: "happy", pose: "point" }],
       prop: { item: "box", count: 4, label: "4번은 비어도 돼요" },
       lines: [
-        { who: "junho", text: "남는 4번은 괜찮았네! 친구마다 딱 한 칸씩이면 돼." },
-        { who: "pago", text: "맞아요. 친구에게서 나가는 화살만 세면 돼요." },
+        { who: "minseo", text: "친구마다 딱 한\u00a0칸씩이면 돼. 4번은 비어도 괜찮았네." },
+        { who: "harin", text: "친구에게서 나가는 화살만 세면 되는구나!" },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "doyun", mood: "thinking" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "proud", pose: "stand" }],
       lines: [
-        { who: "doyun", text: "'가'에게 두 칸 주면 화살이 두 개라 함수가 아니구나." },
-        { who: "minseo", text: "사물함이 3개고 친구마다 다른\u00a0칸을 주면 일대일대응이야." },
+        { who: "doyun", text: "'가'에게 두 칸 주면 화살이 두 개라 함수가 아니네." },
+        { who: "minseo", text: "사물함이 3개고 친구마다 다른\u00a0칸이면 일대일대응이야." },
       ],
     },
   ],
