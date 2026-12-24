@@ -42,7 +42,7 @@ const lesson: Lesson = {
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "surprised", pose: "cheer" }],
+        actors: [{ who: "junho", mood: "surprised", pose: "think" }],
         lines: [
           { who: "junho", text: "그럼 7에서 뭐부터 되돌려야 처음 수가 나오는 거야?" },
         ],
