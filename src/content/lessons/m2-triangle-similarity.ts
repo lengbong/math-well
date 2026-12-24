@@ -16,28 +16,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "outdoors",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "surprised" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "surprised" }],
         prop: { item: "book", label: "탈레스 이야기" },
         lines: [
           { who: "doyun", text: "탈레스는 막대 하나와 그림자로 피라미드의 높이를 쟀대." },
-          { who: "minseo", text: "꼭대기까지 올라가지도 않고?" },
+          { who: "harin", text: "꼭대기까지 올라가지도 않고? 어떻게?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "worried" }],
+        narration: "막대와 피라미드가 만드는 두 삼각형",
+        actors: [{ who: "junho", mood: "thinking", pose: "point" }, { who: "minseo", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "두 삼각형 모양이 같은지 보려면 변 셋, 각 셋을 다 재 봐야지!" },
-          { who: "minseo", text: "피라미드의 변은 잴 수도 없잖아." },
+          { who: "junho", text: "모양이 같은지 확인하려면 변 셋, 각 셋을 다 재야 할걸!" },
+          { who: "minseo", text: "피라미드의 변은 잴\u00a0수가\u00a0없어. 각 하나만 같으면 되지 않을까?" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "몇 가지만 재고도 두 삼각형의 모양이 같다고 할 수 있을까?" },
-          { who: "pago", text: "막대와 피라미드가 만드는 두 삼각형에서 같은 각부터 찾아볼까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", mood: "neutral" }],
+        lines: [{ who: "pago", text: "두 삼각형의 모양이 같다고 하려면, 적어도 무엇이 같아야 할까요?" }],
       },
     ],
     md: `아래에서 꼭짓점 D를 끌어 **두 각만** $\\triangle ABC$와 같게 맞춰 보세요. 맞추라고 하지 않은 나머지는 어떻게 되나요?`,
@@ -140,6 +138,17 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M2TwoAnglesFit",
           caption: "두 각만 같은 작은 삼각형을 큰 삼각형의 구석에 넣고 키우면 어디서 꼭 맞는지 보세요.",
+        },
+        {
+          type: "check",
+          key: "aa.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림의 작은 삼각형 ABC는 $\\overline{AB} = 2.5$, $\\overline{BC} = 4$예요. $\\angle E$와 $\\angle F$는 그대로 두고 변 $EF$의 길이만 12로 바꾸어 $\\triangle DEF$를 다시 그렸어요. $\\overline{DE}$의 길이는 얼마일까요?",
+            answer: 7.5,
+            hints: ["두 각이 그대로이니 $\\triangle ABC$를 키우면 새 $\\triangle DEF$에도 꼭 맞아요.", "변 $BC$를 몇 배로 키워야 변 $EF$와 같아지나요?"],
+            explain: "변 $EF$는 변 $BC$의 $12 \\div 4 = 3$(배)예요. 두 각이 같으면 세 변의 비가 모두 같으니 변 $DE$도 변 $AB$의 3배, $2.5 \\times 3 = 7.5$예요.",
+          },
         },
         {
           type: "callout",
@@ -396,6 +405,7 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "$\\angle A = 90^\\circ$인 직각삼각형 ABC에서 꼭짓점 A에서 빗변 BC에 내린 수선의 발을 D라고 해요. $\\overline{AB} = 6\\text{ cm}$, $\\overline{BC} = 9\\text{ cm}$일 때 $\\overline{BD}$의 길이는 몇 cm일까요?",
+        figure: { anim: "M2FigRightAltitude", params: { ab: 6, bc: 9 }, alt: "직각삼각형 ABC가 빗변 BC를 아래로 하고 놓여 있어요. 직각인 꼭짓점 A에서 빗변 BC에 수선을 내려 만난 점이 D예요. 변 AB에 6 cm, 빗변 BC에 9 cm가 적혀 있고, 선분 BD에 물음표가 있어요." },
         answer: 4,
         unit: "cm",
         hints: ["$\\triangle ABC$와 $\\triangle DBA$를 비교해 보세요. 두 삼각형 모두 직각이 있고, $\\angle B$를 함께 가져요.", "$\\triangle ABC \\backsim \\triangle DBA$에서 $\\overline{AB} : \\overline{DB} = \\overline{BC} : \\overline{BA}$예요."],
@@ -407,16 +417,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "neutral" }],
       prop: { anim: "M2TwoAnglesFit" },
-      lines: [{ who: "harin", text: "두 각만 같으면 작은 삼각형을 키워서 큰 삼각형에 꼭 포갤 수 있어!" }],
+      lines: [
+        { who: "junho", text: "여섯 군데를 다 잴 필요가 없었네! 두 각만 맞으면 모양이 저절로 같아져." },
+        { who: "minseo", text: "각이 하나만 같을 땐 모양이 달라지기도 했어. 두 각은 있어야 해." },
+      ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy", pose: "cheer" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "junho", text: "변을 다 잴 필요가 없었네. 그래서 막대 하나로 충분했구나!" },
         { who: "pago", text: "막대와 피라미드가 그림자와 만드는 두 삼각형은 직각과 햇빛의 각이 같아 AA 닮음이에요." },
+        { who: "doyun", text: "그래서 막대 하나와 그림자만 재면 됐던 거구나!" },
       ],
     },
   ],

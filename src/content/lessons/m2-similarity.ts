@@ -15,28 +15,25 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "neutral", pose: "point" }],
+        actors: [{ who: "minseo", mood: "worried" }, { who: "doyun", mood: "neutral", pose: "point" }],
         prop: { item: "paper", label: "발표 자료" },
         lines: [
-          { who: "minseo", text: "발표 자료에 넣은 사진을 키웠더니 얼굴이 옆으로 넓적해졌어!" },
+          { who: "minseo", text: "발표 자료에 넣은 사진을 키웠더니 얼굴이 옆으로 넓적해졌어." },
           { who: "doyun", text: "옆쪽 손잡이만 끌어서 그래. 모서리를 끌면 멀쩡하던데." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "minseo", mood: "happy", pose: "think" }, { who: "doyun", mood: "thinking" }],
         lines: [
-          { who: "junho", text: "가로를 늘인 만큼 세로에도 똑같이 더하면 되지!" },
-          { who: "minseo", text: "세로는 가로의 절반인데, 똑같이 더해도 괜찮을까?" },
+          { who: "minseo", text: "세어 보니 가로가 4칸에서 6칸이 됐네. 세로에도 2칸을 더하면 딱 맞겠다." },
+          { who: "doyun", text: "세로는 처음에 2칸뿐이었는데, 똑같이 2칸을 더해도 괜찮을까?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "모양은 그대로 두고 크기만 바꾸려면 어떻게 늘여야 할까?" },
-          { who: "pago", text: "가로와 세로가 각각 몇 배가 되는지 견주어 보면 어떨까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "minseo", mood: "thinking" }],
+        lines: [{ who: "harin", text: "모양은 그대로 두고 크기만 바꾸려면, 세로를 얼마나 늘여야 할까?" }],
       },
     ],
     md: `아래에서 왼쪽 도형을 가로와 세로로 따로 늘이거나 줄여 보세요. 어떻게 해야 **모양은 그대로이고 크기만** 달라질까요?`,
@@ -73,6 +70,18 @@ const lesson: Lesson = {
           type: "anim",
           anim: "M2SimilarPhoto",
           caption: "세로에 가로와 같은 칸 수를 더할 때와 같은 수를 곱할 때, 얼굴 모양이 어떻게 다른지 보세요.",
+        },
+        {
+          type: "check",
+          key: "same-shape.see",
+          question: {
+            kind: "numeric",
+            prompt: "그림의 왼쪽 사진은 가로가 4칸, 세로가 2칸이에요. 이 사진의 가로를 10칸으로 늘이려고 해요. 얼굴 모양이 그대로이려면 세로는 몇 칸이 되어야 할까요?",
+            answer: 5,
+            unit: "칸",
+            hints: ["가로 4칸이 10칸이 되면 몇 배가 된 건가요?", "세로 2칸에도 가로에 곱한 것과 같은 수를 곱해 보세요."],
+            explain: "가로가 $10 \\div 4 = 2.5$(배)가 되었으니 세로도 2.5배가 되어야 해요. $2 \\times 2.5 = 5$(칸)이에요. 가로처럼 6칸을 더해 8칸으로 만들면 얼굴이 길쭉해져요.",
+          },
         },
         {
           type: "callout",
@@ -432,16 +441,16 @@ $\\triangle ABC \\backsim \\triangle DEF$이고 $\\overline{AB} = 4$, $\\overlin
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }],
       prop: { anim: "M2SimilarPhoto" },
-      lines: [{ who: "harin", text: "세로에 같은 칸을 더하면 찌그러지고, 같은 수를 곱해야 모양이 그대로야!" }],
+      lines: [{ who: "minseo", text: "똑같이 2칸씩 더했더니 얼굴이 길쭉해졌어. 더하는 게 아니라 같은 수를 곱해야 했구나!" }],
     },
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "proud" }],
       lines: [
-        { who: "junho", text: "모서리 손잡이는 가로와 세로를 똑같은 배율로 늘여 준 거였네!" },
-        { who: "pago", text: "이렇게 일정한 비율로 확대하거나 축소한 도형이 닮은 도형이에요." },
+        { who: "doyun", text: "모서리 손잡이는 가로와 세로를 똑같은 배율로 늘여 준 거였네." },
+        { who: "harin", text: "일정한 비율로 늘였으니까, 두 사진은 닮은 도형이야!" },
       ],
     },
   ],
