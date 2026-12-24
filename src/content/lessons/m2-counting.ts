@@ -31,22 +31,22 @@ const lesson: Lesson = {
       {
         scene: "home",
         narration: "6일 동안의 캠프, 짐 싸는 날",
-        actors: [{ who: "junho", mood: "happy" }],
+        actors: [{ who: "junho", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "neutral" }],
         prop: { item: "calendar", label: "캠프 6일" },
-        lines: [{ who: "junho", text: "상의\u00a03벌, 하의\u00a02벌 챙겼어. 이\u00a0정도면 되겠지?" }],
+        lines: [{ who: "junho", text: "상의\u00a03벌, 하의\u00a02벌! 가방이 가볍다." }],
       },
       {
         scene: "home",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "junho", mood: "neutral", pose: "think" }, { who: "minseo", mood: "thinking", pose: "point" }],
         lines: [
-          { who: "junho", text: "옷이 모두 5벌이니까 5일은 다르게 입고, 하루만 겹치면 돼!" },
-          { who: "harin", text: "위아래를 하나씩 골라 입는 건데, 옷 수만큼일까?" },
+          { who: "junho", text: "옷이 5벌이니까 다른 옷차림은 5가지. 하루는 또 입지 뭐." },
+          { who: "minseo", text: "하루에 입는 건 위아래 두 벌인데?" },
         ],
       },
       {
         scene: "home",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "상의와 하의를 하나씩 짝지어 입는 방법은 몇\u00a0가지일까요?" }],
+        actors: [{ who: "minseo", mood: "neutral" }, { who: "pago", mood: "thinking", pose: "point" }],
+        lines: [{ who: "pago", text: "상의 하나, 하의 하나를 짝지으면 옷차림은 몇\u00a0가지일까요?" }],
       },
     ],
     md: "아래 수형도에서 **펼친 단계**를 하나씩 늘리며, 짝지어 입는 방법을 세어 보세요.",
@@ -168,7 +168,13 @@ const lesson: Lesson = {
           caption: "단계를 펼칠 때마다 가지 끝은 몇 배가 되나요? 상의를 한 벌 늘리면 가지 끝은 몇 개 늘어나나요?",
         },
         {
+          type: "anim",
+          anim: "M2CountingOutfits",
+          caption: "상의 한 벌마다 하의가 몇 가지씩 붙는지, 묶음이 몇 개인지 보세요.",
+        },
+        {
           type: "check",
+          key: "tree.2",
           question: {
             kind: "numeric",
             prompt: "상의 4벌, 하의 3벌이 있어요. 상의와 하의를 하나씩 골라 입는 경우의 수를 구해 보세요.",
@@ -177,11 +183,6 @@ const lesson: Lesson = {
             hints: ["상의 한 벌마다 하의를 몇 가지로 고를 수 있나요?", "위 수형도에서 상의 4가지, 하의 3가지, 펼친 단계 2로 맞춰 확인해 보세요."],
             explain: "상의 4벌 **각각에 대해** 하의를 3가지로 고를 수 있어요. 3개짜리 가지 묶음이 4개이니 $4 \\times 3 = 12$가지예요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "M2CountingOutfits",
-          caption: "상의 한 벌마다 하의가 몇 가지씩 붙는지, 묶음이 몇 개인지 보세요.",
         },
         {
           type: "callout",
@@ -509,16 +510,19 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "home",
-      actors: [{ who: "minseo", mood: "happy", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "junho", mood: "surprised", pose: "cheer" }, { who: "minseo", mood: "happy" }],
       lines: [
-        { who: "minseo", text: "상의 3벌마다 하의가 2가지씩, $3 \\times 2 = 6$가지야." },
-        { who: "junho", text: "6일 내내 다르게 입을 수 있잖아!" },
+        { who: "junho", text: "상의 3벌마다 하의를 2가지씩 바꾸니까 6가지나 돼!" },
+        { who: "minseo", text: "식으로는 $3 \\times 2 = 6$이야." },
       ],
     },
     {
       scene: "home",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "한 벌만 고르면 $3 + 2$, 위아래를\u00a0짝지으면 $3 \\times 2$예요." }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "proud" }],
+      lines: [
+        { who: "junho", text: "6일 내내 다르게 입겠다." },
+        { who: "pago", text: "한 벌만 고르면 $3 + 2$, 위아래를\u00a0짝지으면 $3 \\times 2$예요." },
+      ],
     },
   ],
 

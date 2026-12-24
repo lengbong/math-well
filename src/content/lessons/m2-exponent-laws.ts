@@ -17,29 +17,26 @@ const lesson: Lesson = {
     comic: [
       {
         scene: "classroom",
-        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "minseo", mood: "neutral" }],
         prop: { item: "paper", label: "$2^{3} = 8$겹" },
         lines: [
-          { who: "doyun", text: "반으로 접을 때마다 2배! 세\u00a0번 접으니 8겹, $2^{3}$겹이야." },
-          { who: "harin", text: "거기서 두 번 더 접으면 몇 겹이야?" },
+          { who: "doyun", text: "반으로 접을 때마다 2배! 세\u00a0번 접었으니 $2^{3}$겹." },
+          { who: "minseo", text: "두 번 더 접으면 $2^{2}$배가 되겠네." },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking", pose: "think" }],
+        actors: [{ who: "minseo", mood: "proud", pose: "think" }, { who: "doyun", mood: "thinking" }],
         prop: { item: "paper", label: "$2^{3} \\times 2^{2} = 2^{6}$ ?" },
         lines: [
-          { who: "junho", text: "$2^{3}$에 $2^{2}$을 곱하니까, 지수끼리 곱해서 $2^{6}$겹!" },
-          { who: "minseo", text: "접은 건 3번에 2번을 더\u00a0접은 건데…" },
+          { who: "minseo", text: "곱셈이니까 지수도 $3 \\times 2$. 그럼 $2^{6}$겹이야." },
+          { who: "doyun", text: "접는 손은 3번 하고 2번 더 했는데, 6번이라고?" },
         ],
       },
       {
         scene: "classroom",
-        actors: [{ who: "harin", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [
-          { who: "harin", text: "그럼 지수는 6일까, 5일까?" },
-          { who: "pago", text: "곱한 2를 하나씩 풀어 놓고 세어 보면 어떨까요?" },
-        ],
+        actors: [{ who: "harin", mood: "thinking", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        lines: [{ who: "harin", text: "$2^{3} \\times 2^{2}$에는 2가 모두 몇 번 곱해져 있을까?" }],
       },
     ],
     md: "아래 판에서 $2^{3} \\times 2^{2}$의 2를 낱개로 풀어 놓고 세어 보세요.",
@@ -66,7 +63,6 @@ const lesson: Lesson = {
           anim: "M2FoldDoubling",
           caption: "종이를 접을 때마다 곱하는 2가 어떻게 쌓이는지 지켜보세요.",
         },
-        { type: "math", tex: "a^{m} \\times a^{n} = a^{m+n} \\qquad (m,\\ n\\text{은 자연수})" },
         {
           type: "check",
           key: "mul.3",
@@ -78,6 +74,11 @@ const lesson: Lesson = {
             explain: "$x$가 모두 $4 + 5 = 9$번 곱해져 있으니 $x^{9}$이에요.",
           },
         },
+        {
+          type: "text",
+          md: "이 규칙을 문자로 쓰면 이래요.",
+        },
+        { type: "math", tex: "a^{m} \\times a^{n} = a^{m+n} \\qquad (m,\\ n\\text{은 자연수})" },
         {
           type: "callout",
           tone: "warn",
@@ -447,17 +448,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "classroom",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "minseo", mood: "surprised" }, { who: "doyun", mood: "happy" }],
       prop: { item: "paper", label: "$2 \\times 2 \\times 2 \\times 2 \\times 2$" },
       lines: [
-        { who: "junho", text: "2를 세어 보니 6개가 아니라 5개네. 32겹!" },
-        { who: "minseo", text: "3번 접고 2번 더 접었으니까 지수도 $3 + 2 = 5$야." },
+        { who: "minseo", text: "낱개로 풀어 세니 2가 5개야. 지수를 곱할 게 아니었어." },
+        { who: "doyun", text: "3번에 2번 더, 접은 횟수대로 32겹이네." },
       ],
     },
     {
       scene: "classroom",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
-      lines: [{ who: "pago", text: "밑이 같은 거듭제곱을 곱하면, 곱한 개수가 이어\u00a0붙어서 지수가 더해져요." }],
+      actors: [{ who: "harin", mood: "happy", pose: "cheer" }, { who: "minseo", mood: "happy" }],
+      lines: [{ who: "harin", text: "밑이 같은 거듭제곱을 곱할\u00a0땐, 지수를 더하는 거구나!" }],
     },
   ],
   summary: {

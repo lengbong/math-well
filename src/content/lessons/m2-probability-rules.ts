@@ -32,22 +32,22 @@ const lesson: Lesson = {
       {
         scene: "outdoors",
         narration: "학교 축제의 뽑기 판",
-        actors: [{ who: "doyun", mood: "happy" }],
+        actors: [{ who: "doyun", mood: "happy" }, { who: "harin", mood: "neutral" }],
         prop: { item: "cards", count: 4, label: "4칸 중 1칸 당첨" },
-        lines: [{ who: "doyun", text: "당첨 확률이 $\\frac{1}{4}$이래. 그래서 뽑기 표를 두\u00a0장 샀어!" }],
+        lines: [{ who: "doyun", text: "당첨 확률이 $\\frac{1}{4}$이래. 난 뽑기 표를 두\u00a0장 샀어!" }],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "harin", mood: "thinking", pose: "think" }],
+        actors: [{ who: "harin", mood: "happy", pose: "think" }, { who: "junho", mood: "worried" }],
         lines: [
-          { who: "junho", text: "한 번에 $\\frac{1}{4}$이니까 두\u00a0번이면 $\\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$이지!" },
-          { who: "harin", text: "그럼 네\u00a0장 사면 무조건 당첨이야?" },
+          { who: "harin", text: "두 번이면 $\\frac{1}{4} + \\frac{1}{4}$, 당첨될 확률이 $\\frac{1}{2}$이겠다." },
+          { who: "junho", text: "그럼 네\u00a0장이면 무조건이야? 난 네\u00a0장 다 꽝이었는데!" },
         ],
       },
       {
         scene: "outdoors",
-        actors: [{ who: "minseo", mood: "thinking" }, { who: "pago", pose: "peek", mood: "thinking" }],
-        lines: [{ who: "pago", text: "두\u00a0장으로 적어도 한 번 당첨될 확률은 정말 $\\frac{1}{2}$일까요?" }],
+        actors: [{ who: "harin", mood: "thinking" }, { who: "pago", mood: "neutral", pose: "point" }],
+        lines: [{ who: "pago", text: "두\u00a0장 중 적어도 한\u00a0번 당첨될 확률은 정말 $\\frac{1}{2}$일까요?" }],
       },
     ],
     md: "아래 정사각형은 가로가 첫 번째, 세로가 두 번째 뽑기예요. **볼 영역**을 바꿔 가며 '적어도 한 번 당첨'이 16칸 중 몇 칸인지 세어 보세요.",
@@ -471,17 +471,17 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "outdoors",
-      actors: [{ who: "doyun", mood: "thinking", pose: "point" }, { who: "junho", mood: "surprised" }],
+      actors: [{ who: "harin", mood: "surprised", pose: "point" }, { who: "doyun", mood: "neutral" }],
       lines: [
-        { who: "doyun", text: "16칸에서 둘 다 꽝인 9칸을 빼면 7칸, $\\frac{7}{16}$이야." },
-        { who: "junho", text: "$\\frac{1}{2}$보다 작네? 둘 다 당첨인 칸을 두\u00a0번 셌구나!" },
+        { who: "harin", text: "둘 다 당첨인 칸을 두\u00a0번 셌네. 16칸 중 7칸이야." },
+        { who: "doyun", text: "$\\frac{7}{16}$이면 절반이 조금 안 되는구나." },
       ],
     },
     {
       scene: "outdoors",
-      actors: [{ who: "harin", mood: "happy" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "junho", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "harin", text: "그럼 네\u00a0장을 사도 꼭 당첨되는 건 아니겠다." },
+        { who: "junho", text: "네\u00a0장 사도 다 꽝일 수 있는 거였어." },
         { who: "pago", text: "'적어도 한 번'은 한\u00a0덩어리인 반대쪽을 구해 1에서 빼요." },
       ],
     },
