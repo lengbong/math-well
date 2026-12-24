@@ -2,6 +2,7 @@
  * 부채꼴의 호의 길이와 넓이(중1, 평면도형의 성질).
  * 위젯: SectorArcExplorer
  * 레슨 내내 한 그림: 부채꼴 = 피자 한 조각. "이 조각은 피자 한 판의 몇 분의 몇?"이 모든 공식의 뿌리다.
+ * 문제 그림: M1FigClockHand(분침이 지나간 길), M1FigSectorPerimeter(둘레가 주어진 부채꼴).
  * 색: 부채꼴(넓이) 주황, 호 파랑, 중심각 초록, 현·활꼴 분홍.
  */
 import type { Lesson } from "@/content/types";
@@ -20,25 +21,25 @@ const lesson: Lesson = {
       {
         scene: "shop",
         narration: "피자 가게에서",
-        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "harin", mood: "thinking" }],
+        actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "junho", mood: "happy" }],
         prop: { item: "pizza", label: "8조각" },
         lines: [
           { who: "doyun", text: "반지름 12 cm 피자를 똑같이 8조각으로 잘랐어. 한 조각의 둥근 테두리는 몇 cm일까?" },
-          { who: "harin", text: "조각을 두\u00a0배 크기로 자르면 테두리랑 넓이도 두\u00a0배가 될까?" },
+          { who: "junho", text: "난 두\u00a0배로 넓게 자른 조각 먹을래!" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "proud", pose: "point" }, { who: "minseo", mood: "thinking" }],
+        actors: [{ who: "harin", mood: "thinking" }, { who: "junho", mood: "thinking", pose: "think" }],
         lines: [
-          { who: "junho", text: "두\u00a0배 크기면 넓이는 네\u00a0배지! 정사각형도 변이 두\u00a0배면 넓이가 네\u00a0배잖아." },
-          { who: "minseo", text: "조각을 넓혀도 반지름은 그대로 12 cm인데?" },
+          { who: "harin", text: "두\u00a0배로 벌리면 넓이는 네\u00a0배 아니야? 정사각형은 변이 두\u00a0배면 넓이가 네\u00a0배잖아." },
+          { who: "junho", text: "그런가? 근데 조각을 넓혀도 반지름은 그대로 12 cm인데?" },
         ],
       },
       {
         scene: "shop",
-        actors: [{ who: "junho", mood: "thinking", pose: "think" }, { who: "pago", pose: "peek", mood: "neutral" }],
-        lines: [{ who: "pago", text: "두\u00a0배 크기로 자른 조각은 처음 조각을 몇\u00a0개 붙인 것과 같을까요?" }],
+        actors: [{ who: "harin", mood: "surprised" }, { who: "pago", mood: "neutral", pose: "point" }],
+        lines: [{ who: "pago", text: "두\u00a0배로 벌린 조각은 처음 조각을 몇\u00a0개 붙인 것과 같을까요?" }],
       },
     ],
     md: "피자 조각처럼 끝이 뾰족한 이 모양을 **부채꼴**이라고 해요. 아래 점 B를 끌어 조각을 넓혔다 좁혀 보며, 조각 몇 개로 피자 한 판이 채워지는지 보세요.",
@@ -100,7 +101,14 @@ const lesson: Lesson = {
           caption: "중심각을 2배로 하면 호와 넓이는 몇 배가 되나요? 반지름까지 바꾸면 어떻게 되나요?",
         },
         {
+          type: "anim",
+          anim: "M1PizzaSliceCopies",
+          caption: "도입의 피자 조각을 하나씩 돌려 붙여 보세요. 중심각이 2배, 3배가 되면 호와 넓이는 어떻게 되나요?",
+        },
+        {
           type: "check",
+          // 움직이는 그림 바로 뒤로 옮겼다. 기록 키는 옛 자리 그대로
+          key: "proportional.2",
           question: {
             kind: "numeric",
             prompt: "한 원에서 중심각이 40°인 부채꼴의 넓이가 $5\\,\\text{cm}^2$예요. 같은 원에서 중심각이 120°인 부채꼴의 넓이는 몇 $\\text{cm}^2$일까요?",
@@ -109,11 +117,6 @@ const lesson: Lesson = {
             hints: ["120°는 40°의 몇 배인가요?", "중심각이 3배이면 넓이도 3배예요."],
             explain: "$120 \\div 40 = 3$이니 중심각이 3배예요. 넓이도 중심각에 정비례하므로 $5 \\times 3 = 15\\,(\\text{cm}^2)$예요.",
           },
-        },
-        {
-          type: "anim",
-          anim: "M1PizzaSliceCopies",
-          caption: "도입의 피자 조각을 하나씩 돌려 붙여 보세요. 중심각이 2배, 3배가 되면 호와 넓이는 어떻게 되나요?",
         },
         {
           type: "callout",
@@ -211,13 +214,8 @@ const lesson: Lesson = {
           caption: "가느다란 조각들을 세워 늘어놓고 꼭짓점을 한 점으로 모아 보세요. 어떤 삼각형이 되나요?",
         },
         {
-          type: "text",
-          md: "잘게 자를수록 삼각형 하나하나의 **높이는 반지름 $r$에 가까워지고**, **밑변들을 이은 꺾은선은 파란 호** $l$에 가까워져요. 그래서 삼각형들의 넓이를 모두 더한 값은 밑변이 $l$, 높이가 $r$인 삼각형 하나의 넓이 $\\frac{1}{2} \\times l \\times r$에 가까워지고, 끝없이 잘게 자르면 부채꼴의 넓이와 같아져요.",
-        },
-        { type: "math", tex: "S = \\frac{1}{2} \\times r \\times l" },
-        {
           type: "check",
-          // 움직이는 그림이 앞에 들어가 자리가 하나 밀렸다. 기록 키는 옛 자리 그대로
+          // 움직이는 그림 바로 뒤로 옮겼다. 기록 키는 옛 자리 그대로
           key: "half-rl.3",
           question: {
             kind: "numeric",
@@ -228,6 +226,11 @@ const lesson: Lesson = {
             explain: "$S = \\frac{1}{2} \\times 8 \\times 5\\pi = 20\\pi\\,(\\text{cm}^2)$예요.",
           },
         },
+        {
+          type: "text",
+          md: "잘게 자를수록 삼각형 하나하나의 **높이는 반지름 $r$에 가까워지고**, **밑변들을 이은 꺾은선은 파란 호** $l$에 가까워져요. 그래서 삼각형들의 넓이를 모두 더한 값은 밑변이 $l$, 높이가 $r$인 삼각형 하나의 넓이 $\\frac{1}{2} \\times l \\times r$에 가까워지고, 끝없이 잘게 자르면 부채꼴의 넓이와 같아져요.",
+        },
+        { type: "math", tex: "S = \\frac{1}{2} \\times r \\times l" },
         {
           type: "callout",
           tone: "idea",
@@ -430,6 +433,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "길이가 9 cm인 분침이 20분 동안 움직였어요. 분침의 끝이 지나간 길이는 $\\square\\pi$ cm예요. □에 알맞은 수를 쓰세요.",
+        figure: {
+          anim: "M1FigClockHand",
+          alt: "시계에 길이 9 cm인 분침이 있어요. 12를 가리키던 처음 자리는 점선, 20분 뒤의 자리는 실선이에요. 분침의 끝이 지나간 둥근 길에 물음표가 있어요.",
+        },
         answer: 6,
         unit: "π",
         hints: ["분침은 60분에 한 바퀴(360°) 돌아요. 20분이면 몇 도일까요?", "20분은 한 바퀴의 $\\frac{1}{3}$이니 중심각 120°예요."],
@@ -461,6 +468,10 @@ const lesson: Lesson = {
       question: {
         kind: "numeric",
         prompt: "반지름이 6 cm인 부채꼴의 둘레의 길이가 $(12 + 4\\pi)$ cm예요. 이 부채꼴의 넓이는 $\\square\\pi\\,\\text{cm}^2$예요. □에 알맞은 수를 쓰세요.",
+        figure: {
+          anim: "M1FigSectorPerimeter",
+          alt: "부채꼴의 두 반지름과 호가 한 바퀴 굵은 선으로 둘러 있어요. 반지름에 6 cm가 적혀 있고, 아래에 둘레의 길이가 12 더하기 4파이 cm라고 적혀 있어요. 부채꼴 안에는 넓이와 물음표가 있어요.",
+        },
         answer: 12,
         unit: "π",
         hints: ["부채꼴의 둘레는 반지름 두 개와 호 하나예요.", "호의 길이는 $4\\pi$ cm예요. 이제 $S = \\frac{1}{2} r l$을 써요."],
@@ -472,18 +483,18 @@ const lesson: Lesson = {
   outro: [
     {
       scene: "shop",
-      actors: [{ who: "junho", mood: "surprised" }, { who: "minseo", mood: "happy", pose: "point" }],
+      actors: [{ who: "harin", mood: "happy", pose: "point" }, { who: "junho", mood: "happy" }],
       lines: [
-        { who: "junho", text: "두\u00a0배로 자른 조각은 처음 조각 두\u00a0개를 붙인 거네! 넓이도 딱 두\u00a0배야." },
-        { who: "minseo", text: "반지름이 그대로면 중심각이 몇\u00a0배가 되든 호도 넓이도 같은 배가 돼." },
+        { who: "harin", text: "처음 조각 두\u00a0개를 붙인 거였어! 넓이는 네\u00a0배가 아니라 두\u00a0배네." },
+        { who: "junho", text: "정사각형은 가로세로가 다 늘지만, 조각은 옆으로만 벌어진 거구나." },
       ],
     },
     {
       scene: "shop",
-      actors: [{ who: "doyun", mood: "happy", pose: "point" }, { who: "pago", mood: "proud" }],
+      actors: [{ who: "doyun", mood: "happy" }, { who: "pago", mood: "proud" }],
       lines: [
-        { who: "doyun", text: "그럼 한 조각의 테두리는 피자 둘레 $24\\pi$ cm의 8분의\u00a01, $3\\pi$ cm야." },
-        { who: "pago", text: "맞아요. 한 원에서 호의 길이와 넓이는 중심각에 정비례해요." },
+        { who: "doyun", text: "한 조각의 테두리도 피자 둘레 $24\\pi$\u00a0cm의 8분의\u00a01이니까 $3\\pi$\u00a0cm야." },
+        { who: "pago", text: "한 원에서는 호의 길이도 넓이도 중심각에 정비례해요." },
       ],
     },
   ],
