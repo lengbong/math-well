@@ -18,6 +18,7 @@ import type { Concept, Mood, Pose } from "@/content/types";
 import { cardLabel } from "@/lib/cards";
 import { useActiveProfile, useProfiles } from "@/lib/progress/profiles";
 import { useProgress, useProgressReady } from "@/lib/progress/store";
+import { PrintIcon } from "@/components/shell/icons";
 import { Pago } from "@/story";
 import { CardDialog } from "./CardDialog";
 import { CARD_STRAND } from "./cardStyle";
@@ -159,6 +160,13 @@ export function DexView() {
         </div>
       </div>
 
+      <p className="-mt-2">
+        <Link href="/cards/print" className="-mx-1 inline-flex min-h-11 items-center gap-1.5 rounded-full px-1 text-sm font-semibold text-brand-deep hover:underline">
+          <PrintIcon className="h-4 w-4" />
+          한 장 정리 인쇄하기
+        </Link>
+      </p>
+
       {model.sections.map((s) => (
         <section key={s.grade} id={gradeAnchor(s.grade)} aria-labelledby={`${gradeAnchor(s.grade)}-h`} className="scroll-mt-16">
           <div className="sticky top-14 z-10 -mx-4 flex items-center justify-between gap-3 bg-paper/95 px-4 py-2.5 backdrop-blur supports-[backdrop-filter]:bg-paper/85 sm:-mx-6 sm:px-6">
@@ -253,12 +261,12 @@ function FilterChip({ on, onClick, label, count, dot }: { on: boolean; onClick: 
       aria-pressed={on}
       onClick={onClick}
       className={`flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium pointer-coarse:h-11 ${
-        on ? "border-brand bg-brand text-white" : "border-line bg-surface text-ink-soft hover:border-ink-mute"
+        on ? "border-brand bg-brand text-surface" : "border-line bg-surface text-ink-soft hover:border-ink-mute"
       }`}
     >
       {dot && <span className={`h-2 w-2 rounded-full ${dot} ${on ? "ring-2 ring-surface/80" : ""}`} aria-hidden />}
       {label}
-      <span className={`tabular-nums ${on ? "text-white" : "text-ink-faint"}`}>{count}</span>
+      <span className={`tabular-nums ${on ? "text-surface" : "text-ink-faint"}`}>{count}</span>
     </button>
   );
 }

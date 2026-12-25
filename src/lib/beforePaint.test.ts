@@ -15,19 +15,29 @@ function storage(items: Items) {
 }
 
 /** 스크립트를 돌리고 <html>에 붙은 표시를 돌려준다 */
-function marks(path: string, local: Items | null = {}, session: Items = {}) {
+function allMarks(path: string, local: Items | null = {}, session: Items = {}, systemDark: boolean | null = false) {
   const url = new URL(path, "https://x.test");
   const out: Record<string, string> = {};
   const document = { documentElement: { setAttribute: (k: string, v: string) => (out[k] = v) } };
   const blocked = new Proxy({}, { get: () => { throw new Error("막힘"); }, ownKeys: () => { throw new Error("막힘"); } });
-  new Function("location", "document", "localStorage", "sessionStorage", BEFORE_PAINT)(
+  const matchMedia = systemDark === null ? undefined : (q: string) => ({ matches: systemDark && q.includes("dark") });
+  new Function("location", "document", "localStorage", "sessionStorage", "matchMedia", BEFORE_PAINT)(
     { pathname: url.pathname, search: url.search },
     document,
     local ? storage(local) : blocked,
     local ? storage(session) : blocked,
+    matchMedia,
   );
   return out;
 }
+
+/** 화면 밝기 표시(늘 붙는다)를 뺀 나머지 표시 */
+function marks(path: string, local: Items | null = {}, session: Items = {}) {
+  const { "data-theme": theme, ...rest } = allMarks(path, local, session);
+  expect(theme).toBe("light");
+  return rest;
+}
+const theme = (local: Items | null, systemDark: boolean | null) => allMarks("/math-well/", local, {}, systemDark)["data-theme"];
 
 const family = (...ids: string[]) => ({ v: 1, profiles: ids.map((id) => ({ id, name: id })), lastId: null });
 const record = (concept: string, stepsDone: string[]) => ({ state: { concepts: { [concept]: { stepsDone } } }, version: 1 });
@@ -70,5 +80,16 @@ describe("첫 그림 전 표시(BEFORE_PAINT)", () => {
     expect(marks(LESSON, { "mathwell:profiles": "{", "mathwell:progress": "null" })).toEqual({});
     expect(marks(LESSON, { "mathwell:profiles": { profiles: 3 }, "mathwell:progress:a": 1 })).toEqual({});
     expect(marks(`${LESSON}?from=e6-proportion`, null)).toEqual(trail);
+  });
+
+  it("화면 밝기: 고른 값이 있으면 그것, 없으면 기기 설정을 따른다", () => {
+    expect(theme({}, false)).toBe("light");
+    expect(theme({}, true)).toBe("dark");
+    expect(theme({ "mathwell:theme": "light" }, true)).toBe("light");
+    expect(theme({ "mathwell:theme": "dark" }, false)).toBe("dark");
+    expect(theme({ "mathwell:theme": "purple" }, true)).toBe("dark");
+    // 저장소가 막혔거나 matchMedia가 없는 브라우저
+    expect(theme(null, true)).toBe("dark");
+    expect(theme({}, null)).toBe("light");
   });
 });

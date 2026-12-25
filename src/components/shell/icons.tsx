@@ -92,6 +92,22 @@ export const NoteIcon = ({ className = "h-5 w-5" }: P) => (
   </svg>
 );
 
+/** 단원 평가: 답을 표시한 시험지 */
+export const TestIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <rect x="5" y="3.8" width="14" height="16.4" rx="1.8" />
+    <path d="M8.3 9 9.6 10.3 12 7.9M8.3 15 9.6 16.3 12 13.9M14.3 9.4h1.9M14.3 15.4h1.9" />
+  </svg>
+);
+
+/** 인쇄 */
+export const PrintIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M7.5 8.5V4h9v4.5M7.5 16.5H5.6A1.6 1.6 0 0 1 4 14.9v-4.8a1.6 1.6 0 0 1 1.6-1.6h12.8a1.6 1.6 0 0 1 1.6 1.6v4.8a1.6 1.6 0 0 1-1.6 1.6h-1.9" />
+    <rect x="7.5" y="13.5" width="9" height="6.5" rx="0.8" />
+  </svg>
+);
+
 export const SearchIcon = ({ className = "h-4 w-4" }: P) => (
   <svg {...base} className={className}>
     <circle cx="11" cy="11" r="6" />

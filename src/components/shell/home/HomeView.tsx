@@ -72,7 +72,7 @@ function wellCaption(m: WellModel, fresh: boolean) {
 }
 
 const primaryBtn =
-  "inline-flex h-12 items-center gap-2 rounded-full bg-brand px-5 font-semibold text-white shadow-card hover:bg-brand-deep sm:px-6";
+  "inline-flex h-12 items-center gap-2 rounded-full bg-brand px-5 font-semibold text-surface shadow-card hover:bg-brand-deep sm:px-6";
 const secondaryBtn =
   "inline-flex h-12 items-center rounded-full border border-line bg-surface px-4 font-semibold text-ink hover:bg-sunken sm:px-5";
 

@@ -77,6 +77,18 @@ export type AttemptEvent =
   /** 힌트를 다 쓰고도 막혀 "풀이 같이 보기"를 열었다(놓친 것으로 본다 — 맞힌 것으로 세지 않고 오답 노트로) */
   | { t: "reveal" };
 
+/** 단원 평가 한 단원의 기록. 점수는 100점 만점(맞힌 문제 수 ÷ 문제 수) */
+export interface TestRecord {
+  /** 가장 높았던 점수 */
+  best: number;
+  /** 마지막으로 본 점수 */
+  last: number;
+  /** 마지막으로 본 날(YYYY-MM-DD) */
+  day: string;
+  /** 본 횟수 */
+  n: number;
+}
+
 export interface ProgressData {
   version: 1;
   concepts: Record<string, ConceptProgress>;
@@ -87,6 +99,8 @@ export interface ProgressData {
   widgetsTried: string[];
   /** AI 튜터에게 물어본 횟수 */
   tutorAsks: number;
+  /** 단원 평가 기록. 키는 단원 id(lib/review/units.ts — 그 단원 첫 개념의 id). 없을 수 있다(예전 기록) */
+  tests?: Record<string, TestRecord>;
 }
 
 export const XP = { step: 5, check: 5, why: 2, challenge: { 1: 10, 2: 20, 3: 30 }, master: 50, review: 3 } as const;
@@ -106,6 +120,8 @@ interface Actions {
   recordAttempt: (conceptId: string, key: string, ev: AttemptEvent, opts?: { xp?: number }) => void;
   /** 오늘의 복습에서 이 개념 문제를 다 풀었을 때. remembered=false면 간격을 처음으로 */
   finishReview: (conceptId: string, remembered: boolean) => void;
+  /** 단원 평가를 끝까지 풀었을 때. score는 100점 만점 */
+  finishTest: (unitId: string, score: number) => void;
   tryWidget: (name: string) => void;
   countTutorAsk: () => void;
   exportData: () => ProgressData;
@@ -163,7 +179,17 @@ function sanitizeProgress(d: Record<string, unknown>): ProgressData {
   }
   const days: ProgressData["days"] = {};
   if (isRecord(d.days)) for (const [k, v] of Object.entries(d.days)) if (num(v) > 0) days[k] = num(v);
-  return { version: 1, concepts, xp: num(d.xp), days, widgetsTried: strings(d.widgetsTried), tutorAsks: num(d.tutorAsks) };
+  const out: ProgressData = { version: 1, concepts, xp: num(d.xp), days, widgetsTried: strings(d.widgetsTried), tutorAsks: num(d.tutorAsks) };
+  if (isRecord(d.tests)) {
+    const pct = (v: unknown) => Math.max(0, Math.min(100, Math.round(num(v))));
+    const tests: Record<string, TestRecord> = {};
+    for (const [k, t] of Object.entries(d.tests)) {
+      if (!isRecord(t) || typeof t.day !== "string") continue;
+      tests[k] = { best: Math.max(pct(t.best), pct(t.last)), last: pct(t.last), day: t.day, n: Math.max(1, Math.round(num(t.n))) };
+    }
+    if (Object.keys(tests).length) out.tests = tests;
+  }
+  return out;
 }
 
 /* ───────── 저장: 같은 아이의 탭이 여럿이어도 서로의 기록을 지우지 않는다(cell.ts) ───────── */
@@ -206,7 +232,8 @@ export const isFromElsewhere = () => elsewhere;
 function publish(fromElsewhere: boolean) {
   elsewhere = fromElsewhere;
   try {
-    useProgress.setState(record.value.data);
+    // tests는 없을 수 있는 칸이다. 적어 주지 않으면 초기화한 뒤에도 화면에 옛 값이 남는다(setState는 덧씌운다)
+    useProgress.setState({ ...record.value.data, tests: record.value.data.tests });
   } finally {
     elsewhere = false;
   }
@@ -348,11 +375,19 @@ export const useProgress = create<State>()((_, get) => {
         return { concepts: { ...s.concepts, [id]: { ...c, review } } };
       });
     },
+    finishTest: (unitId, score) => {
+      const day = today();
+      const last = Math.max(0, Math.min(100, Math.round(score)));
+      edit((s) => {
+        const prev = s.tests?.[unitId];
+        return { tests: { ...s.tests, [unitId]: { best: Math.max(prev?.best ?? 0, last), last, day, n: (prev?.n ?? 0) + 1 } } };
+      });
+    },
     tryWidget: (name) => edit((s) => (s.widgetsTried.includes(name) ? s : { widgetsTried: [...s.widgetsTried, name] })),
     countTutorAsk: () => edit((s) => ({ tutorAsks: s.tutorAsks + 1 })),
     exportData: () => {
-      const { version, concepts, xp, days, widgetsTried, tutorAsks } = get();
-      return { version, concepts, xp, days, widgetsTried, tutorAsks };
+      const { version, concepts, xp, days, widgetsTried, tutorAsks, tests } = get();
+      return { version, concepts, xp, days, widgetsTried, tutorAsks, ...(tests ? { tests } : {}) };
     },
     // 초기화·가져오기는 다른 탭의 기록과 합치지 않고 그대로 바꾼다(다른 탭도 이것을 따른다)
     importData: (data) => {

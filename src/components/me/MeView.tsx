@@ -17,6 +17,7 @@ import { useActiveProfile } from "@/lib/progress/profiles";
 import { Heatmap } from "./Heatmap";
 import { Medal } from "./Medal";
 import { SoundSettingsPanel } from "./SoundSettings";
+import { ThemeSettingsPanel } from "./ThemeSettings";
 import { useTutorConnected } from "@/lib/tutor/settings";
 
 const card = "rounded-card border border-line bg-surface p-5";
@@ -187,6 +188,8 @@ export function MeView() {
       <ProfileManager />
 
       <SoundSettingsPanel />
+
+      <ThemeSettingsPanel />
 
       <TutorSettingsPanel />
 

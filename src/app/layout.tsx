@@ -3,6 +3,7 @@ import { ProfileGate } from "@/components/profile/ProfileGate";
 import { LevelUpCelebration } from "@/components/shell/LevelUpCelebration";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SoundBridge } from "@/components/shell/SoundBridge";
+import { ThemeBridge } from "@/components/shell/ThemeBridge";
 import { TabBar, TabBarSpacer } from "@/components/shell/TabBar";
 import { BEFORE_PAINT } from "@/lib/beforePaint";
 import { assetPath, pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -26,12 +27,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
         <a
           href="#main"
-          className="sr-only z-50 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+          className="sr-only z-50 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-surface focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
         >
           본문으로 건너뛰기
         </a>
         <SiteHeader />
         <SoundBridge />
+        <ThemeBridge />
         <LevelUpCelebration />
         <div id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
           <ProfileGate>{children}</ProfileGate>

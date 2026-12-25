@@ -23,7 +23,7 @@ export function ProfileAvatar({
   return (
     <span
       aria-hidden
-      className={`grid shrink-0 place-items-center rounded-full font-bold text-white ${dim} ${profileBg(profile.color)}`}
+      className={`grid shrink-0 place-items-center rounded-full font-bold text-surface ${dim} ${profileBg(profile.color)}`}
     >
       {Array.from(profile.name.trim())[0] ?? "?"}
     </span>

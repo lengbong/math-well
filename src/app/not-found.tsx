@@ -10,7 +10,7 @@ export default function NotFound() {
         주소가 바뀌었거나 아직 만들지 않은 곳이에요. 지도에서 가고 싶은 개념을 찾아보세요.
       </p>
       <div className="flex gap-2">
-        <Link href="/map" className="flex h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-deep">
+        <Link href="/map" className="flex h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-surface hover:bg-brand-deep">
           개념 지도로
         </Link>
         <Link href="/" className="flex h-11 items-center rounded-xl border border-line bg-surface px-5 text-sm font-semibold text-ink hover:bg-sunken">

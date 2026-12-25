@@ -4,7 +4,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const css = readFileSync(new URL("./globals.css", import.meta.url), "utf8");
-const tokens = new Map([...css.matchAll(/--color-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map((m) => [m[1], m[2]]));
+const read = (part: string) => new Map([...part.matchAll(/--color-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map((m) => [m[1], m[2]]));
+const darkAt = css.indexOf('html[data-theme="dark"] {');
+const darkEnd = css.indexOf("}", darkAt);
+const tokens = read(css.slice(0, darkAt));
+/** 어두운 화면의 토큰(밝은 화면과 같은 이름을 모두 다시 정한다) */
+const dark = read(css.slice(darkAt, darkEnd));
 
 const luminance = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -17,8 +22,8 @@ const contrast = (a: string, b: string) => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 };
-const color = (name: string) => {
-  const c = tokens.get(name);
+const color = (name: string, from = tokens) => {
+  const c = from.get(name);
   if (!c) throw new Error(`globals.css에 --color-${name} 토큰이 없어요`);
   return c;
 };
@@ -46,5 +51,21 @@ describe("색 토큰 대비", () => {
   });
   it.each(pairs)("%s 글자는 %s 바탕에서 4.5:1 이상", (text, bg) => {
     expect(contrast(color(text), color(bg))).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+/** 바탕색 위에 text-surface로 글자를 올리는 색(단추·띠·칩) */
+const FILLS = ["brand", "brand-deep", "good", "bad", "gold", "ink", ...[...tokens.keys()].filter((k) => /^strand-[a-z]+$/.test(k))];
+
+describe("어두운 화면의 색 토큰", () => {
+  it("밝은 화면의 색을 빠짐없이 다시 정했어요", () => {
+    expect(darkAt).toBeGreaterThan(0);
+    expect([...dark.keys()].sort()).toEqual([...tokens.keys()].sort());
+  });
+  it.each(pairs)("%s 글자는 %s 바탕에서 4.5:1 이상", (text, bg) => {
+    expect(contrast(color(text, dark), color(bg, dark))).toBeGreaterThanOrEqual(4.5);
+  });
+  it.each(FILLS)("%s 바탕 위의 text-surface 글자는 4.5:1 이상", (fill) => {
+    expect(contrast(color("surface", dark), color(fill, dark))).toBeGreaterThanOrEqual(4.5);
   });
 });

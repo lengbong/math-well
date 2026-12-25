@@ -4,11 +4,13 @@
  * 이번 방문에서 방금 익혔으면(justMastered) 카드가 화면에 들어올 때 "도감에 모였어요" 도장이 찍힌다.
  */
 import Link from "@/components/common/Link";
+import { CONCEPTS } from "@/content/concepts";
 import type { Concept, Lesson } from "@/content/types";
 import { ComicStrip, Pago } from "@/story";
 import { SummaryCard } from "@/components/cards/SummaryCard";
 import { challengesToCollect, wrapNote } from "@/components/cards/collect";
 import { useProgress } from "@/lib/progress/store";
+import { unitIdOf } from "@/lib/review/units";
 
 const EMPTY: string[] = [];
 
@@ -53,6 +55,14 @@ export function LessonWrap({
                   className="-mx-1 mt-0.5 inline-flex min-h-11 items-center gap-1 rounded-full px-1 font-semibold text-brand-deep underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-brand"
                 >
                   도감에서 보기 <span aria-hidden>→</span>
+                </Link>
+              )}
+              {mastered && (
+                <Link
+                  href={`/review/test?u=${unitIdOf(CONCEPTS, concept)}`}
+                  className="-mx-1 flex min-h-11 w-fit items-center gap-1 rounded-full px-1 font-semibold text-brand-deep underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+                >
+                  단원 평가 풀어 보기 <span aria-hidden>→</span>
                 </Link>
               )}
             </div>

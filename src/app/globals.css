@@ -60,6 +60,59 @@
   --shadow-card: 0 1px 2px rgb(31 42 55 / 0.06), 0 4px 16px rgb(31 42 55 / 0.05);
 }
 
+/*
+ * 어두운 화면. <html data-theme="dark">일 때만 토큰을 바꾼다(표시는 lib/beforePaint.ts가 첫 그림 전에, 그 뒤는
+ * lib/theme.ts가 붙인다). 색 이름의 뜻은 같다 — 바탕색(brand·good·gold·갈래)은 밝아지고, 그 위 글자는 text-surface(어두운 색)다.
+ * -deep은 어두운 바탕 위의 '글자'용이라 옅은 색이 된다. 대비는 src/app/tokens.test.ts가 밝은 화면과 같이 지킨다.
+ * 인쇄할 때는 늘 밝은 화면이다(@media screen).
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #12181f;
+    --color-surface: #1b232d;
+    --color-sunken: #0c1116;
+    --color-line: #313c49;
+    --color-ink: #e8edf2;
+    --color-ink-soft: #b6c0cc;
+    --color-ink-faint: #94a0ae;
+    --color-ink-mute: #5d6977;
+
+    --color-brand: #3fc1dc;
+    --color-brand-deep: #9be3f2;
+    --color-brand-soft: #123642;
+
+    --color-good: #4ade80;
+    --color-good-soft: #12301f;
+    --color-bad: #f87171;
+    --color-bad-soft: #3b1717;
+    --color-gold: #f5a524;
+    --color-gold-soft: #3a2a0c;
+    --color-good-deep: #86efac;
+    --color-gold-deep: #fcd34d;
+
+    --color-strand-number: #f5a524;
+    --color-strand-number-soft: #3a2a0c;
+    --color-strand-algebra: #a78bfa;
+    --color-strand-algebra-soft: #2a2150;
+    --color-strand-function: #60a5fa;
+    --color-strand-function-soft: #172a52;
+    --color-strand-geometry: #34d399;
+    --color-strand-geometry-soft: #0f3328;
+    --color-strand-data: #f472b6;
+    --color-strand-data-soft: #45162e;
+    --color-strand-number-deep: #fcd34d;
+    --color-strand-algebra-deep: #c4b5fd;
+    --color-strand-function-deep: #93c5fd;
+    --color-strand-geometry-deep: #6ee7b7;
+    --color-strand-data-deep: #f9a8d4;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.45), 0 4px 16px rgb(0 0 0 / 0.35);
+  }
+}
+
 html {
   background: var(--color-paper);
   color: var(--color-ink);
@@ -101,4 +154,18 @@ html {
 .mw-scroll {
   scrollbar-width: thin;
   scrollbar-color: var(--color-line) transparent;
+}
+
+/* 인쇄(한 장 정리 인쇄 /cards/print): A4에 여백을 두고, 화면용 그림자는 뺀다 */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@media print {
+  html {
+    background: #fff;
+  }
+  * {
+    box-shadow: none !important;
+  }
 }

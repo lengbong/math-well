@@ -48,7 +48,7 @@ export function NewChild({
                 type="button"
                 aria-describedby={`left-${l.id}`}
                 onClick={() => setStart(l)}
-                className={`${btn} border-brand bg-brand text-white hover:bg-brand-deep`}
+                className={`${btn} border-brand bg-brand text-surface hover:bg-brand-deep`}
               >
                 이어 하기
               </button>

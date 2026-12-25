@@ -125,7 +125,7 @@ export function ProfileForm({
         <button
           type="submit"
           disabled={!ok}
-          className="flex h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-surface hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-40"
         >
           {submitLabel}
         </button>

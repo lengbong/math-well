@@ -11,7 +11,7 @@ import { WellMark } from "./WellMark";
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
+    <header className="print:hidden sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
       {/* 좁은 화면(작은 휴대폰·크게 확대한 화면)에서는 틈 → 로고 글자 → 연속일 칩 → 장식 아이콘 순으로 접어 옆으로 넘치지 않게 한다 */}
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 min-[390px]:px-4 sm:gap-4 sm:px-6">
         <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg" aria-label="수학우물 홈">

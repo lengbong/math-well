@@ -77,7 +77,7 @@ export function ProfileManager() {
                     <div className="mt-2 flex gap-1.5">
                       <button
                         type="button"
-                        className="flex h-9 items-center rounded-lg pointer-coarse:h-11 bg-bad px-3 text-sm font-semibold text-white"
+                        className="flex h-9 items-center rounded-lg pointer-coarse:h-11 bg-bad px-3 text-sm font-semibold text-surface"
                         onClick={() => {
                           setConfirmDel(null);
                           remove(p.id);

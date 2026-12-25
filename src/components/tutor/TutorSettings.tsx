@@ -127,7 +127,7 @@ export function TutorSettingsPanel() {
               className="h-11 w-full rounded-xl border border-line bg-surface px-3 font-mono text-sm text-ink outline-none focus:border-brand"
             />
           </label>
-          <button type="submit" disabled={busy || !key.trim()} className="flex h-11 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-deep disabled:opacity-40">
+          <button type="submit" disabled={busy || !key.trim()} className="flex h-11 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-surface hover:bg-brand-deep disabled:opacity-40">
             연결 확인 후 저장
           </button>
           {editing && (

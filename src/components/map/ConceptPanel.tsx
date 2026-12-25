@@ -145,7 +145,7 @@ export function ConceptPanel({ concept: c, states, progress, pagoReason, onSelec
       ) : (
         <Link
           href={`/concept/${c.id}`}
-          className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-brand text-sm font-semibold text-white hover:bg-brand-deep"
+          className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-brand text-sm font-semibold text-surface hover:bg-brand-deep"
         >
           {state === "mastered" ? "다시 보러 가기" : state === "learning" ? "이어서 배우기" : "배우러 가기"}
           <ArrowRightIcon />

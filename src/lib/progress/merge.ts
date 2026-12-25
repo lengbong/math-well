@@ -33,9 +33,24 @@ export function mergeProgress(mine: ProgressData, theirs: ProgressData): Progres
 
   const widgets = missing(mine.widgetsTried, theirs.widgetsTried);
   const tutorAsks = Math.max(mine.tutorAsks, theirs.tutorAsks);
+  const tests = mergeTests(mine.tests, theirs.tests);
   const sameDays = Object.keys(days).every((d) => days[d] === theirs.days[d]);
-  if (concepts === theirs.concepts && xp === theirs.xp && sameDays && !widgets.length && tutorAsks === theirs.tutorAsks) return theirs;
-  return { version: 1, concepts, xp, days, widgetsTried: [...theirs.widgetsTried, ...widgets], tutorAsks };
+  if (concepts === theirs.concepts && xp === theirs.xp && sameDays && !widgets.length && tutorAsks === theirs.tutorAsks && tests === theirs.tests) {
+    return theirs;
+  }
+  return { version: 1, concepts, xp, days, widgetsTried: [...theirs.widgetsTried, ...widgets], tutorAsks, ...(tests ? { tests } : {}) };
+}
+
+/** 단원 평가: 더 많이 본 쪽의 마지막 점수, 둘 중 높은 최고 점수. 채울 것이 없으면 저장된 쪽을 그대로 돌려준다 */
+function mergeTests(m: ProgressData["tests"], t: ProgressData["tests"]): ProgressData["tests"] {
+  if (!m) return t;
+  const pick: NonNullable<ProgressData["tests"]> = {};
+  for (const [k, a] of Object.entries(m)) {
+    const b = t?.[k];
+    if (!b) pick[k] = a;
+    else if (a.n > b.n || a.best > b.best) pick[k] = { ...(a.n > b.n ? a : b), best: Math.max(a.best, b.best) };
+  }
+  return Object.keys(pick).length ? { ...t, ...pick } : t;
 }
 
 /** 그 항목들로 얻었을 xp. 도전의 난이도는 기록에 없어 가장 낮은 것으로 센다 */

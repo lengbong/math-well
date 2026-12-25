@@ -265,7 +265,7 @@ function MapInner({ initialId }: { initialId?: string }) {
               aria-pressed={grade === g.id}
               onClick={() => setGrade(g.id)}
               className={`h-8 shrink-0 rounded-full border px-3 text-xs font-medium pointer-coarse:h-11 pointer-coarse:min-w-11 ${
-                grade === g.id ? "border-brand bg-brand text-white" : "border-line bg-surface text-ink-soft hover:border-ink-mute"
+                grade === g.id ? "border-brand bg-brand text-surface" : "border-line bg-surface text-ink-soft hover:border-ink-mute"
               }`}
             >
               {g.short}

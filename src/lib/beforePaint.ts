@@ -5,13 +5,18 @@
  * 그러면 자바스크립트가 다 오기 전에도 남의 화면이 번쩍 보이거나 자리가 튀지 않는다.
  * - data-mw-hook="closed": 이 레슨의 단계를 하나라도 마친 학생 → 도입을 접어 둔다(LessonView와 같은 기준)
  * - data-mw-trail: 지나온 길이 나올 주소 → 그 자리를 비워 둔다(useTrail과 같은 기준)
+ * - data-theme="dark"|"light": 화면 밝기(lib/theme.ts와 같은 기준 — 고른 값이 없으면 기기 설정). 모든 화면에 붙인다
  * 표시를 쓰는 쪽은 components/lesson/LessonStyles.tsx. 화면은 고치지 않으므로 틀려도 잠깐 다르게 보일 뿐이다.
  *
  * 묶이지 않고 그대로 실리는 글이라 오래된 문법으로 짧게 쓴다.
  */
 export const BEFORE_PAINT = `(function(){
+var h=document.documentElement,th=null;
+try{th=localStorage.getItem("mathwell:theme")}catch(e){}
+try{if(th!=="light"&&th!=="dark")th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){th="light"}
+h.setAttribute("data-theme",th);
 var m=location.pathname.match(/\\/concept\\/([^/]+)/);if(!m)return;
-var id=decodeURIComponent(m[1]),h=document.documentElement;
+var id=decodeURIComponent(m[1]);
 function read(s,k){try{return JSON.parse(s.getItem(k))}catch(e){return null}}
 try{
 var f=new URLSearchParams(location.search).get("from"),t=read(sessionStorage,"mathwell:trail")||[],i=t.indexOf(id);

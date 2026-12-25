@@ -66,7 +66,7 @@ export function DataTools() {
         기록은 이 브라우저에만 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 파일로 내보내 두세요.
       </p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={download} className={`${btn} border-brand bg-brand text-white hover:bg-brand-deep`}>
+        <button type="button" onClick={download} className={`${btn} border-brand bg-brand text-surface hover:bg-brand-deep`}>
           기록 내보내기
         </button>
         <button type="button" onClick={() => fileRef.current?.click()} className={`${btn} border-line bg-surface text-ink hover:bg-sunken`}>
@@ -105,7 +105,7 @@ export function DataTools() {
                 }
                 setPending(null);
               }}
-              className={`${btn} border-brand bg-brand text-white hover:bg-brand-deep`}
+              className={`${btn} border-brand bg-brand text-surface hover:bg-brand-deep`}
             >
               바꾸기
             </button>
@@ -136,7 +136,7 @@ export function DataTools() {
                 setConfirmReset(false);
                 setMsg({ tone: "good", text: "기록을 모두 지웠어요. 새로 시작해요." });
               }}
-              className={`${btn} border-bad bg-bad text-white`}
+              className={`${btn} border-bad bg-bad text-surface`}
             >
               모두 지우기
             </button>
