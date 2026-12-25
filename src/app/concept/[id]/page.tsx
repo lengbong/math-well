@@ -4,6 +4,7 @@ import { CONCEPTS } from "@/content/concepts";
 import { gradeOf } from "@/content/curriculum";
 import { getConcept } from "@/content/graph";
 import { lessonLoaders } from "@/content/lessons/registry.gen";
+import { LESSON_VIDEOS } from "@/content/videos";
 import { ConceptBody } from "@/components/lesson/ConceptBody";
 import { pageMetadata, SITE_NAME } from "@/lib/site";
 
@@ -33,5 +34,5 @@ export default async function ConceptPage({ params }: PageProps<"/concept/[id]">
   // 레슨 전체는 함수(퍼즐 goal)를 품고 있어 넘길 수 없지만, 도입에는 함수가 없다.
   // 도입을 빌드 때 넘겨 두면 HTML만 받아도 제목·"왜 배워요"·도입 이야기를 읽을 수 있다.
   const hook = (await lessonLoaders[id]?.())?.default.hook ?? null;
-  return <ConceptBody id={id} hook={hook} />;
+  return <ConceptBody id={id} hook={hook} videos={LESSON_VIDEOS[id] ?? []} />;
 }

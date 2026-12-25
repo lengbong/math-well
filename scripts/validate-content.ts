@@ -4,6 +4,7 @@ import { GRADES, STRANDS, gradeIndex } from "../src/content/curriculum";
 import { lessonLoaders } from "../src/content/lessons/registry.gen";
 import { teacherLoaders } from "../src/content/teacher/registry.gen";
 import { checkTeacherScript } from "../src/lib/teacher/plan";
+import { LESSON_VIDEOS } from "../src/content/videos";
 import { widgetLoaders } from "../src/widgets/registry.gen";
 import type { Block, Question, WhyNode } from "../src/content/types";
 import { lessonQuestions } from "../src/lib/review/questions";
@@ -148,6 +149,14 @@ async function main() {
     checkLessonVisuals(id, lesson, err, isStrict(id));
     // 아이들 기록이 붙은 id(단계·왜?·문제 키)가 사라지면 기록이 끊긴다 — 블록을 넣었으면 확인 문제에 key로 옛 자리를
     if (baseline[id]) for (const lost of lostIds(baseline[id], lessonIds(lesson))) err(`${id}: 기록이 붙은 ${lost}이(가) 사라짐(docs/VISUALS.md "기록 키")`);
+  }
+  // 함께 볼 영상: 레슨마다 3개, 영상 id 꼴, 레슨 안에서 겹치지 않게(영상이 살아 있는지는 npm run check:videos)
+  for (const id of Object.keys(LESSON_VIDEOS)) if (!byId.has(id)) err(`영상 ${id}: 개념 그래프에 없음`);
+  for (const id of Object.keys(lessonLoaders)) {
+    const vs = LESSON_VIDEOS[id] ?? [];
+    if (vs.length !== 3) err(`영상 ${id}: 3개여야 함(${vs.length}개)`);
+    if (new Set(vs.map((v) => v.id)).size !== vs.length) err(`영상 ${id}: 같은 영상이 겹침`);
+    for (const v of vs) if (!/^[\w-]{11}$/.test(v.id) || !v.title || !v.channel || !(v.seconds > 0)) err(`영상 ${id}: 값이 잘못됨 ${v.id}`);
   }
   // 선생님 대본(src/content/teacher): 짝이 되는 레슨이 있고, 단계·블록 번호·말이 레슨과 맞는지
   for (const [id, load] of Object.entries(teacherLoaders)) {

@@ -161,6 +161,15 @@ export interface Lesson {
   summary?: LessonSummary;
 }
 
+/** 함께 볼 유튜브 영상(src/content/videos.ts) */
+export interface LessonVideo {
+  /** 유튜브 영상 id(주소의 v= 뒤 11글자) */
+  id: string;
+  title: string;
+  channel: string;
+  seconds: number;
+}
+
 /** 한 장 정리 카드 */
 export interface LessonSummary {
   /** 핵심 그림 = 움직이는 그림의 한 장면(t가 없으면 그 그림의 meta.still) */

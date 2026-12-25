@@ -5,8 +5,9 @@
  * 머리말과 도입(hook)은 함수가 없어 빌드 때 HTML에 그려 둔다 — 느린 망에서도 이야기부터 읽을 수 있다.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { Challenge, Lesson, WhyNode } from "@/content/types";
+import type { Challenge, Lesson, LessonVideo, WhyNode } from "@/content/types";
 import { CONCEPTS } from "@/content/concepts";
+import { gradeOf } from "@/content/curriculum";
 import { getConcept, nextOf } from "@/content/graph";
 import { READY_IDS, lessonLoaders } from "@/content/lessons/registry.gen";
 import { Bone } from "@/components/common/Bones";
@@ -29,6 +30,7 @@ import { Challenges } from "./Challenges";
 import { LessonContext, type LessonCtx } from "./LessonContext";
 import { LessonHeader, Trail } from "./LessonHeader";
 import { LessonStyles } from "./LessonStyles";
+import { LessonVideos } from "./LessonVideos";
 import { Mastery } from "./Mastery";
 import { StepFlow } from "./StepFlow";
 import { TutorAside, TutorOpenButton, TutorSheet, useIsDesktop } from "./TutorDock";
@@ -75,7 +77,7 @@ function useLesson(id: string) {
   return { lesson, failed, retry };
 }
 
-export function LessonView({ id, hook }: { id: string; hook: Lesson["hook"] }) {
+export function LessonView({ id, hook, videos }: { id: string; hook: Lesson["hook"]; videos: LessonVideo[] }) {
   const concept = getConcept(id)!;
   const ready = useProgressReady();
   const { lesson, failed, retry } = useLesson(id);
@@ -289,14 +291,33 @@ export function LessonView({ id, hook }: { id: string; hook: Lesson["hook"] }) {
 
           {lesson && ready && (
             <>
-              <section aria-labelledby="steps-title" className="mb-10">
+              {/* 제목·링크·단계가 형제여야 한다: 점검(scripts/e2e)이 제목 뒤의 div에서 단계를 찾는다 */}
+              <section aria-labelledby="steps-title" className="mb-10 flex flex-wrap items-center justify-between gap-x-3 [&>div]:w-full">
                 <h2 id="steps-title" className="mb-3 text-lg font-bold text-ink">
                   탐구하기
                 </h2>
+                {videos.length > 0 && (
+                  <a
+                    href="#videos"
+                    className="mb-3 inline-flex min-h-11 items-center text-sm text-brand-deep underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-brand"
+                  >
+                    어려우면 영상으로 보기 ↓
+                  </a>
+                )}
                 <StepFlow steps={lesson.steps} current={current} done={stepsDone} onNext={onNext} teacher={teacherBoard} />
               </section>
 
               {current >= lesson.steps.length && <LessonWrap concept={concept} lesson={lesson} mastered={mastered} justMastered={celebrate} />}
+
+              {videos.length > 0 && (
+                <section id="videos" aria-labelledby="videos-title" className="mb-10 scroll-mt-20">
+                  <h2 id="videos-title" className="text-lg font-bold text-ink">
+                    영상으로 보기
+                  </h2>
+                  <p className="mt-1 mb-3 text-sm text-ink-soft">이해가 잘 안 되면 다른 선생님의 설명을 들어 보세요. 누르면 유튜브 영상이 여기에서 열려요.</p>
+                  <LessonVideos videos={videos} query={`${gradeOf(concept.grade).label} 수학 ${concept.title}`} />
+                </section>
+              )}
 
               {lesson.whys.length > 0 && (
                 <section aria-labelledby="whys-title" className="mb-10">
