@@ -11,7 +11,7 @@ import { applyAttempt, tidyStat } from "@/lib/review/note";
 import { Cell, type Change } from "./cell";
 import { mergeProgress } from "./merge";
 import { beforeRecordWrite } from "./profiles";
-import { readItem } from "./storage";
+import { readItem, writeRecord } from "./storage";
 
 export type ConceptStatus = "new" | "learning" | "mastered";
 
@@ -287,6 +287,59 @@ export function moveRecord(key: string): boolean {
   const saved = record.moveTo(key);
   publish(true);
   return saved;
+}
+
+/* ───────── 다른 기기와 맞추기(lib/sync) ───────── */
+
+/** 기기 사이를 오가는 기록 한 벌 */
+export type SavedRecord = Saved;
+
+/** 받아 온 JSON을 기록으로(모양이 아니면 null). 저장된 기록을 읽을 때와 같은 검사를 거친다 */
+export function parseSaved(data: unknown, replacedAt: unknown): SavedRecord | null {
+  if (!isRecord(data) || !isRecord(data.concepts)) return null;
+  return { data: sanitizeProgress(data), replacedAt: Math.max(0, Math.round(num(replacedAt))) };
+}
+
+function readSaved(key: string): SavedRecord | null {
+  const raw = readItem(key);
+  if (!raw) return null;
+  try {
+    const d: unknown = JSON.parse(raw);
+    if (!isRecord(d) || !isRecord(d.state) || (typeof d.version === "number" && d.version !== 1)) return null;
+    return { data: sanitizeProgress(d.state), replacedAt: num(d.replacedAt) };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 다른 기기의 기록(theirs)을 이 기기의 그 칸에 받아들인다. 규칙은 탭 사이와 같다:
+ * 통째로 바꾼(초기화·가져오기) 때가 더 나중인 쪽이 이기고, 같으면 합친다(한 번 한 것은 없어지지 않는다).
+ * 받아들인 뒤 이 기기의 기록과, 그것을 다른 기기에도 올려야 하는지(theirs에 없는 것이 있는지)를 돌려준다.
+ * 지금 열려 있는 칸이면 화면도 따라온다(다른 탭이 고친 것처럼 — 축하는 하지 않는다).
+ */
+export function absorbRecord(key: string, theirs: SavedRecord | null): { mine: SavedRecord | null; push: boolean } {
+  if (record.key === key) {
+    syncRecord();
+    record.flush();
+  }
+  const stored = record.key === key ? record.value : readSaved(key);
+  if (!theirs) return { mine: stored, push: !!stored };
+  let mine: SavedRecord;
+  if (!stored || theirs.replacedAt > stored.replacedAt) mine = theirs;
+  else if (theirs.replacedAt < stored.replacedAt) mine = stored;
+  else {
+    const data = mergeProgress(theirs.data, stored.data);
+    mine = data === stored.data ? stored : { ...stored, data };
+  }
+  if (mine !== stored) {
+    if (!writeRecord(key, JSON.stringify({ state: mine.data, version: 1, ...(mine.replacedAt ? { replacedAt: mine.replacedAt } : {}) }))) {
+      return { mine: stored, push: false };
+    }
+    if (record.key === key) syncRecord();
+  }
+  const push = mine.replacedAt > theirs.replacedAt || (mine !== theirs && mergeProgress(mine.data, theirs.data) !== theirs.data);
+  return { mine, push };
 }
 
 /** 열지 않고 읽기만 한다. 없거나 읽을 수 없으면 null */

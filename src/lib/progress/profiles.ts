@@ -52,6 +52,8 @@ export interface Profile {
   gradeYear: number;
   color: ProfileColor;
   createdAt: string;
+  /** 이름·학년·색을 마지막으로 정한 때(ms). 기기 사이에서 더 나중에 고친 쪽을 따른다(lib/sync). 없으면 0으로 본다 */
+  editedAt?: number;
 }
 
 export const MAX_PROFILES = 6;
@@ -224,6 +226,32 @@ function listen() {
   document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && syncAll());
 }
 
+/**
+ * 다른 기기에서 온 프로필을 목록에 반영한다(lib/sync). 새 아이는 더하고(자리가 있을 때까지), 이미 있는 아이는 정보를 고친다.
+ * 지우는 것은 remove로 한다. 더하지 못한(자리가 없는) 아이의 id를 돌려준다.
+ */
+export function mergeProfiles(incoming: Profile[]): string[] {
+  const skipped: string[] = [];
+  editFamily((f) => {
+    let profiles = f.profiles;
+    for (const p of incoming) {
+      const at = profiles.findIndex((x) => x.id === p.id);
+      if (at >= 0) profiles = profiles.map((x, i) => (i === at ? { ...x, ...p } : x));
+      else if (profiles.length < MAX_PROFILES) profiles = [...profiles, p];
+    }
+    return profiles === f.profiles ? f : { ...f, profiles };
+  });
+  const have = new Set(family.value.profiles.map((p) => p.id));
+  for (const p of incoming) if (!have.has(p.id)) skipped.push(p.id);
+  return skipped;
+}
+
+/** 저장된 목록을 지금 다시 읽은 것(다른 탭의 변화까지) */
+export function currentProfiles(): Profile[] {
+  syncProfiles();
+  return family.value.profiles;
+}
+
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 /** 이 아이로 공부를 시작한다(기록 칸을 연다) */
@@ -309,6 +337,7 @@ export const useProfiles = create<State>()((set, get) => ({
       gradeYear: schoolYear(),
       color,
       createdAt: new Date().toISOString(),
+      editedAt: Date.now(),
     };
     syncProfiles();
     if (!get().profiles.length) adoptGuest(p.id);
@@ -323,7 +352,7 @@ export const useProfiles = create<State>()((set, get) => ({
       ...f,
       profiles: f.profiles.map((p) =>
         p.id === id
-          ? { ...p, ...patch, ...(patch.grade ? { gradeYear: schoolYear() } : {}), name: patch.name !== undefined ? patch.name.trim().slice(0, NAME_MAX) || p.name : p.name }
+          ? { ...p, ...patch, editedAt: Date.now(), ...(patch.grade ? { gradeYear: schoolYear() } : {}), name: patch.name !== undefined ? patch.name.trim().slice(0, NAME_MAX) || p.name : p.name }
           : p,
       ),
     })),

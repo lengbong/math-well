@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useSession } from "@/lib/sync/auth";
 import { MAX_PROFILES, currentGrade, gradeInfo, peekXp, useProfiles } from "@/lib/progress/profiles";
 import { levelOf } from "@/lib/progress/store";
 import { ProfileAvatar } from "./ProfileAvatar";
@@ -8,6 +9,7 @@ import { ProfileForm } from "./ProfileForm";
 
 /** 내 기록 화면의 "프로필" 칸: 이름·학년·색 고치기, 추가, 지우기 */
 export function ProfileManager() {
+  const signedIn = !!useSession();
   const profiles = useProfiles((s) => s.profiles);
   const activeId = useProfiles((s) => s.activeId);
   const update = useProfiles((s) => s.update);
@@ -73,6 +75,7 @@ export function ProfileManager() {
                     <p>
                       <b>{p.name}</b>의 기록과 튜터 대화가 모두 지워지고 되돌릴 수 없어요. 필요하면 먼저 아래
                       &ldquo;기록 내보내기&rdquo;로 저장해 두세요.
+                      {signedIn && " 로그인해 있어서 서버와 다른 기기에서도 함께 지워져요."}
                     </p>
                     <div className="mt-2 flex gap-1.5">
                       <button

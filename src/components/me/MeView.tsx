@@ -17,6 +17,7 @@ import { useActiveProfile } from "@/lib/progress/profiles";
 import { Heatmap } from "./Heatmap";
 import { Medal } from "./Medal";
 import { SoundSettingsPanel } from "./SoundSettings";
+import { AccountPanel } from "@/components/account/AccountPanel";
 import { ThemeSettingsPanel } from "./ThemeSettings";
 import { useTutorConnected } from "@/lib/tutor/settings";
 
@@ -186,6 +187,11 @@ export function MeView() {
       </section>
 
       <ProfileManager />
+
+      <section className={card} aria-labelledby="account-h" id="account">
+        <h2 id="account-h" className="mb-2 font-bold text-ink">계정 · 다른 기기에서 이어 하기</h2>
+        <AccountPanel />
+      </section>
 
       <SoundSettingsPanel />
 

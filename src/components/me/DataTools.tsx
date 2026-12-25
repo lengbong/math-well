@@ -63,7 +63,7 @@ export function DataTools() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm leading-relaxed text-ink-soft">
-        기록은 이 브라우저에만 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 파일로 내보내 두세요.
+        로그인하지 않았다면 기록은 이 브라우저에만 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 파일로 내보내 두거나, 위의 계정으로 로그인해 두세요.
       </p>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={download} className={`${btn} border-brand bg-brand text-surface hover:bg-brand-deep`}>
