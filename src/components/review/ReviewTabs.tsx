@@ -14,7 +14,7 @@ export function ReviewTabs() {
     { href: "/review/test", label: "단원 평가", Icon: TestIcon, n: 0, active: pathname.endsWith("/review/test") },
   ];
   return (
-    <nav aria-label="복습 메뉴" className="mb-5 flex gap-1 rounded-xl bg-sunken p-1 sm:inline-flex">
+    <nav aria-label="복습 메뉴" className="mw-scroll mb-5 flex gap-0.5 overflow-x-auto rounded-xl bg-sunken p-1 min-[400px]:gap-1 sm:inline-flex">
       {tabs.map((t) => (
         <Link
           key={t.href}
@@ -27,7 +27,12 @@ export function ReviewTabs() {
           <t.Icon className="hidden h-4 w-4 min-[400px]:block" />
           {t.label}
           {ready && t.n > 0 && (
-            <span className={`rounded-full px-1.5 text-xs tabular-nums ${t.active ? "bg-brand-soft text-brand-deep" : "bg-surface text-ink-soft"}`}>
+            // 좁은 화면(400px 미만)에서는 지금 보는 탭의 수를 뺀다 — 그 수는 바로 아래 본문에 나온다
+            <span
+              className={`rounded-full px-1 text-xs tabular-nums min-[400px]:px-1.5 ${
+                t.active ? "hidden bg-brand-soft text-brand-deep min-[400px]:inline" : "bg-surface text-ink-soft"
+              }`}
+            >
               {t.n}
             </span>
           )}
