@@ -5,8 +5,8 @@
 // - 한 탭에서 쓰는 아이를 지우면 다른 탭도 알고, 지운 기록을 다시 쓰지 않는가
 // - 저장이 막히거나 가득 찬 브라우저에서 저장되지 않는다고 알려 주는가
 // - 프로필 목록이 깨져도 남은 기록을 이어 할 수 있는가
-// - 처음 온 사람이 레슨 링크를 열면 레슨부터 보이고, 한 단계를 마치면 이름을 묻고, 정하면 한 것이 이어지는가
-import { BASE, collectErrors, newContext, settle } from "../lib.mjs";
+// (로그인하지 않은 사람이 레슨 링크를 열었을 때는 flows/account.ts가 본다)
+import { BASE, collectErrors, logIn, newContext, settle } from "../lib.mjs";
 import type { Page } from "../recipes";
 import { overflowX, type FlowEnv } from "./env";
 
@@ -24,8 +24,6 @@ const next = async (page: Page) => {
   await page.getByRole("button", { name: /^(다음 단계|단계 모두 마치기)/ }).click();
   await page.waitForTimeout(150);
 };
-
-const stepNow = (page: Page): Promise<string> => page.locator("ol h3").first().innerText();
 
 export default async function record({ browser, origin, check, errors }: FlowEnv) {
   const url = (path: string) => `${origin}${BASE}/${path}`;
@@ -105,7 +103,9 @@ export default async function record({ browser, origin, check, errors }: FlowEnv
         },
       });
     });
+    // 로그인해 둔 표도 저장되지 않으니 화면에서 로그인한다(이번 방문 동안만 이어진다)
     const page = await open(ctx, url(""));
+    await logIn(page);
     await page.getByText("이 브라우저에는 공부한 기록이 저장되지 않아요").waitFor({ timeout: 8000 });
     await page.getByRole("textbox", { name: "이름" }).fill("하늘");
     await page.getByRole("button", { name: "시작하기" }).click();
@@ -172,74 +172,6 @@ export default async function record({ browser, origin, check, errors }: FlowEnv
     await next(page);
     const got = await stepsIn(page, `mathwell:progress:${id}`);
     if (got[LESSON] !== 2) notes.push(`이어 한 기록의 단계가 ${JSON.stringify(got)}`);
-    await ctx.close();
-  });
-
-  await check("처음 온 사람이 레슨 링크를 열면 레슨부터 보이고, 한 단계를 마치면 이름을 묻고, 정하면 그 자리에서 이어진다", async (notes) => {
-    const ctx = await fresh();
-    const page = await open(ctx, lesson(LESSON));
-    if (await page.getByRole("textbox", { name: "이름" }).count()) notes.push("레슨 대신 이름부터 물음");
-    await next(page);
-    const dialog = page.getByRole("dialog", { name: /이름을 알려 줄래요/ });
-    await dialog.waitFor({ timeout: 4000 });
-    if ((await overflowX(page)) > 0) notes.push("이름을 묻는 창이 옆으로 넘침");
-    await dialog.getByRole("button", { name: "나중에" }).click();
-    const focused = await page.evaluate(() => document.activeElement?.tagName);
-    if (focused !== "H3") notes.push(`[나중에] 뒤 초점이 보던 단계가 아니라 ${focused}에 있음`);
-    await next(page);
-    await page.waitForTimeout(1200);
-    if (await dialog.count()) notes.push("[나중에]를 눌렀는데 다음 단계에서 또 물음");
-
-    // 새로 고쳐도, 다른 레슨으로 옮겨도 손님의 기록이 남는다
-    await page.reload();
-    await settle(page);
-    if ((await stepsIn(page, "mathwell:progress"))[LESSON] !== 2) notes.push("새로 고치니 손님으로 한 것이 사라짐");
-    await page.goto(lesson(OTHER));
-    await settle(page);
-    if (await page.getByRole("textbox", { name: "이름" }).count()) notes.push("다른 레슨에서 이름부터 물음");
-    await page.goto(lesson(LESSON));
-    await settle(page);
-
-    // 머리줄에서 이름을 정한다: 새로 고치지 않고, 보던 단계와 자리가 그대로여야 한다
-    await page.locator("ol h3").first().scrollIntoViewIfNeeded();
-    await page.evaluate(() => ((window as unknown as { __same: boolean }).__same = true));
-    const before = [await stepNow(page), await page.evaluate(() => Math.round(window.scrollY))];
-    await page.getByRole("button", { name: "이름과 학년 정하기" }).click();
-    const form = page.getByRole("dialog");
-    await form.getByRole("textbox", { name: "이름" }).fill("하늘");
-    await form.getByRole("radio", { name: "중1" }).check({ force: true });
-    await form.getByRole("button", { name: "이 이름으로 계속하기" }).click();
-    await page.getByRole("button", { name: /지금 공부하는 사람: 하늘/ }).waitFor({ timeout: 4000 });
-    const after = [await stepNow(page), await page.evaluate(() => Math.round(window.scrollY))];
-    if (before.join() !== after.join()) notes.push(`이름을 정하니 보던 자리가 바뀜: ${before.join()} → ${after.join()}`);
-    if (!(await page.evaluate(() => (window as unknown as { __same?: boolean }).__same))) notes.push("이름을 정하니 화면을 새로 고침");
-    await next(page);
-    const saved = await page.evaluate(() => {
-      const kid = JSON.parse(localStorage.getItem("mathwell:profiles")!).profiles[0];
-      return { id: kid.id as string, grade: kid.grade as string, guest: localStorage.getItem("mathwell:progress") };
-    });
-    const got = await stepsIn(page, `mathwell:progress:${saved.id}`);
-    if (got[LESSON] !== 3 || saved.grade !== "m1" || saved.guest) notes.push(`이름을 정한 뒤의 기록이 ${JSON.stringify({ got, ...saved })}`);
-    await ctx.close();
-  });
-
-  await check("손님이 홈으로 나가면 등록부터이고, 등록하면 레슨에서 한 것이 남아 있다", async (notes) => {
-    const ctx = await fresh();
-    const page = await open(ctx, lesson(LESSON));
-    await next(page);
-    await page.getByRole("dialog").getByRole("button", { name: "나중에" }).click();
-    await page.getByRole("link", { name: "수학우물 홈" }).click();
-    await page.getByText("방금 레슨에서 한 것도 그대로 이어져요").waitFor({ timeout: 8000 });
-    await page.getByRole("textbox", { name: "이름" }).fill("하늘");
-    await page.getByRole("button", { name: "시작하기" }).click();
-    await page.getByRole("link", { name: /^레벨 1, 다음 레벨까지 5%/ }).waitFor({ timeout: 8000 });
-    const id = await page.evaluate(() => JSON.parse(localStorage.getItem("mathwell:profiles")!).lastId as string);
-    if ((await stepsIn(page, `mathwell:progress:${id}`))[LESSON] !== 1) notes.push("등록하니 레슨에서 한 것이 사라짐");
-    // 처음 온 것이 아니면 지금처럼: 홈으로 바로 들어오면 등록부터
-    const plain = await fresh();
-    const home = await open(plain, url(""));
-    if (!(await home.getByRole("textbox", { name: "이름" }).count())) notes.push("홈으로 들어왔는데 등록 화면이 아님");
-    await plain.close();
     await ctx.close();
   });
 }

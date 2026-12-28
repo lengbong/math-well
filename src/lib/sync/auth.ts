@@ -2,7 +2,7 @@
 /**
  * 계정(부모·보호자) 로그인. 이메일과 비밀번호로 Supabase Auth에 직접 묻는다(라이브러리 없이 fetch).
  * 로그인 표(session)는 이 기기의 localStorage `mathwell:account`에 둔다. 한 시간마다 새로 받아 이어 쓴다.
- * 로그인하지 않아도 앱은 그대로 쓸 수 있다 — 로그인은 기록을 다른 기기와 맞출 때만 필요하다.
+ * 로그인해야 앱을 쓸 수 있다(components/profile/ProfileGate.tsx가 막는다). 로그인하면 기록을 다른 기기와도 맞춘다.
  */
 import { useSyncExternalStore } from "react";
 import { SYNC_KEY, SYNC_URL } from "./config";
