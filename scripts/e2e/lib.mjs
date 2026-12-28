@@ -1,4 +1,4 @@
-// e2e 공용 도구: 정적 서버, 브라우저 준비(프로필 심기), 화면 점검.
+// e2e 공용 도구: 정적 서버, 브라우저 준비(로그인해 두기·프로필 심기), 화면 점검.
 // Playwright는 전역 설치본을 쓴다(의존성에 넣지 않는다).
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
@@ -120,14 +120,87 @@ export function profileSeed(grade = "e6") {
   return JSON.stringify({ v: 1, profiles: [profile], lastId: "e2e" });
 }
 
+/** 점검이 쓰는 가짜 계정 */
+export const ACCOUNT = { id: "11111111-1111-4111-8111-111111111111", email: "parent@example.com", password: "well-1234" };
+
+/**
+ * 로그인해야 앱이 열린다. 그래서 새 창 묶음(context)마다 로그인해 둔 것처럼 표(src/lib/sync/auth.ts 형식)를 심고,
+ * 계정 서버(Supabase)로 가는 요청은 가짜가 받는다 — 진짜 서버에는 가지 않는다. 올린 줄은 기억하지 않는다(늘 빈 서버):
+ * 점검이 기기의 기록을 바꿔 써도 서버의 옛 기록과 합쳐지지 않게. 기기끼리 맞추는 것은 flows/account.ts가 제 가짜 서버로 본다.
+ * 로그인도 받아 준다(ACCOUNT의 이메일·비밀번호) — 저장이 막혀 표를 심지 못하는 점검은 화면에서 로그인한다(logIn).
+ * 표는 한 번만 심는다: 점검이 로그아웃하면 새로 고쳐도 로그아웃된 채다.
+ * 로그인하지 않은 채로 시작하려면 browser.newContext({ …, signedOut: true }).
+ */
+async function signIn(context, signedOut) {
+  if (!signedOut) {
+    await context.addInitScript((user) => {
+      try {
+        if (localStorage.getItem("e2e:signed-in")) return;
+        localStorage.setItem("e2e:signed-in", "1");
+        const session = { userId: user.id, email: user.email, accessToken: "access-0", refreshToken: "refresh-0", expiresAt: Math.floor(Date.now() / 1000) + 86400 };
+        localStorage.setItem("mathwell:account", JSON.stringify(session));
+      } catch {
+        /* 저장이 막힌 브라우저 */
+      }
+    }, ACCOUNT);
+  }
+  const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
+  let n = 0;
+  // 창 묶음을 닫는 중에 받던 요청은 버린다(닫힌 뒤의 오류로 전체가 죽지 않게)
+  await context.route(/supabase\.co\//, (route) => answer(route).catch(() => {}));
+  async function answer(route) {
+    const req = route.request();
+    const url = new URL(req.url());
+    const method = req.method();
+    const json = (status, body) => route.fulfill({ status, contentType: "application/json", headers: cors, body: JSON.stringify(body) });
+    const empty = (status) => route.fulfill({ status, headers: cors });
+    if (method === "OPTIONS") return empty(204);
+    let body = null;
+    try {
+      body = JSON.parse(req.postData() ?? "null");
+    } catch {
+      /* 본문 없음 */
+    }
+    if (url.pathname.endsWith("/auth/v1/token")) {
+      if (url.searchParams.get("grant_type") !== "refresh_token" && (body?.email !== ACCOUNT.email || body?.password !== ACCOUNT.password)) {
+        return json(400, { error_code: "invalid_credentials", msg: "Invalid login credentials" });
+      }
+      n++;
+      return json(200, { access_token: `access-${n}`, refresh_token: `refresh-${n}`, expires_in: 86400, user: { id: ACCOUNT.id, email: ACCOUNT.email } });
+    }
+    if (url.pathname.endsWith("/auth/v1/logout")) return empty(204);
+    if (url.pathname.endsWith("/rest/v1/mathwell_records")) {
+      if (method === "GET") return json(200, []);
+      if (method === "POST") return empty(201);
+      if (method === "DELETE") return empty(204);
+    }
+    return json(404, { message: "가짜 계정 서버: 모르는 요청" });
+  }
+}
+
+/** 로그인 화면(또는 계정 칸)에서 가짜 계정으로 로그인한다 */
+export async function logIn(page, password = ACCOUNT.password) {
+  const form = page.locator("[data-account-form]");
+  await form.waitFor({ timeout: 20000 });
+  await form.locator('input[type="email"]').fill(ACCOUNT.email);
+  await form.locator('input[type="password"]').fill(password);
+  await form.getByRole("button", { name: "로그인", exact: true }).click();
+}
+
 export async function newBrowser(args = {}) {
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch({ headless: !args.headed });
+  const open = browser.newContext.bind(browser);
+  browser.newContext = async ({ signedOut = false, ...options } = {}) => {
+    const context = await open(options);
+    await signIn(context, signedOut);
+    return context;
+  };
   const { context, width, mobile } = await newContext(browser, args);
   return { browser, context, width, mobile };
 }
 
-/** 깨끗한 기록으로 새 창 묶음(context)을 연다. 프로필을 심고 위젯 상태 엿보기를 켠다. */
+/** 깨끗한 기록으로 새 창 묶음(context)을 연다. 프로필을 심고 위젯 상태 엿보기를 켠다. args.signedOut이면 로그인하지 않은 채로 */
 export async function newContext(browser, args = {}) {
   const width = Number(args.width) || 1280;
   const mobile = width < 640;
@@ -137,6 +210,7 @@ export async function newContext(browser, args = {}) {
     hasTouch: mobile,
     locale: "ko-KR",
     reducedMotion: "reduce",
+    signedOut: !!args.signedOut,
   });
   const seed = profileSeed();
   await context.addInitScript((s) => {

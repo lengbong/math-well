@@ -2,7 +2,6 @@
 import Link from "@/components/common/Link";
 import { useEffect, useRef, useState } from "react";
 import { MAX_PROFILES, currentGrade, gradeInfo, useActiveProfile, useProfiles } from "@/lib/progress/profiles";
-import { GuestButton } from "./GuestRegister";
 import { ProfileAvatar } from "./ProfileAvatar";
 
 /** 위쪽 내비의 "지금 공부하는 아이" 단추와 바꾸기 메뉴 */
@@ -26,7 +25,8 @@ export function ProfileSwitcher() {
     };
   }, [open]);
 
-  if (!active) return <GuestButton />;
+  // 아직 누구인지 모르면(로그인 전·고르기 화면) 같은 크기의 빈 자리
+  if (!active) return <div className="h-8 w-8" aria-hidden />;
   const others = profiles.filter((p) => p.id !== active.id);
   const item = "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-sunken focus-visible:outline-2 focus-visible:outline-brand";
 

@@ -8,29 +8,14 @@ import { NewChild } from "./NewChild";
 import { StorageProblemNote } from "./StorageNotice";
 import { Pago } from "@/story/Pago";
 import { AccountPanel } from "@/components/account/AccountPanel";
-import { useSession } from "@/lib/sync/auth";
 
-/** 다른 기기에서 쓰던 계정으로 로그인해 아이들을 불러오는 곳(고르기 화면 아래에 접혀 있다) */
-function AccountEntry({ first }: { first: boolean }) {
-  const session = useSession();
-  const [open, setOpen] = useState(false);
-  if (!open && !session) {
-    return (
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="mt-5 flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-brand-deep hover:underline focus-visible:outline-2 focus-visible:outline-brand"
-      >
-        {first ? "다른 기기에서 하던 기록이 있어요(로그인)" : "부모님 계정으로 로그인"}
-      </button>
-    );
-  }
+/** 로그인한 계정(로그아웃·지금 맞추기). 고르기 화면 아래에 둔다 */
+function AccountEntry() {
   return (
     <section aria-labelledby="pick-account-h" className="mt-6 w-full max-w-md rounded-card border border-line bg-surface p-5 shadow-card">
       <h2 id="pick-account-h" className="mb-2 font-bold text-ink">
         부모님 계정
       </h2>
-      {!session && <p className="mb-3 text-sm text-ink-soft">로그인하면 다른 기기에서 하던 아이들이 위에 나타나요.</p>}
       <AccountPanel compact />
     </section>
   );
@@ -129,7 +114,7 @@ export function ProfilePicker() {
           부모님께: 기록은 이 기기의 브라우저에 이름별로 따로 쌓여요. 형제자매도 나중에 각자 등록할 수 있어요.
         </p>
       )}
-      <AccountEntry first={first} />
+      <AccountEntry />
     </main>
   );
 }

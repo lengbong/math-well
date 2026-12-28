@@ -5,13 +5,13 @@
 // - 기록이 없는 기기 B에서 로그인하면 그 아이가 나타나고 기록이 이어지는가
 // - B에서 이름을 고치면 A에도 반영되는가, A에서 아이를 지우면 B에서도 사라지는가
 // - 틀린 비밀번호·가입 확인 안내가 나오는가, 좁은 폭에서 넘치지 않는가
-import { BASE, collectErrors, newContext } from "../lib.mjs";
+// - 로그인하지 않으면 어느 주소든 로그인 화면만 나오는가(코드가 오기 전에도, 자바스크립트를 꺼도 내용이 보이지 않는가),
+//   로그인하면 열려던 주소가 열리고, 로그아웃하면 다시 막히는가
+import { ACCOUNT, BASE, collectErrors, logIn, newContext, settle } from "../lib.mjs";
 import type { Page } from "../recipes";
 import { overflowX, type FlowEnv } from "./env";
 
-const EMAIL = "parent@example.com";
-const PASSWORD = "well-1234";
-const USER = "11111111-1111-4111-8111-111111111111";
+const { email: EMAIL, password: PASSWORD, id: USER } = ACCOUNT;
 
 interface Row {
   user_id: string;
@@ -83,14 +83,6 @@ function fakeServer() {
   return { rows, log, attach };
 }
 
-async function logIn(page: Page, password = PASSWORD) {
-  const form = page.locator("[data-account-form]");
-  await form.waitFor({ timeout: 20000 });
-  await form.locator('input[type="email"]').fill(EMAIL);
-  await form.locator('input[type="password"]').fill(password);
-  await form.getByRole("button", { name: "로그인", exact: true }).click();
-}
-
 const synced = (page: Page) => page.locator('[data-sync-state="ok"]').waitFor({ timeout: 15000 });
 
 export default async function account({ browser, origin, check, shot, errors }: FlowEnv) {
@@ -98,10 +90,12 @@ export default async function account({ browser, origin, check, shot, errors }: 
     const server = fakeServer();
 
     // ── 기기 A: 아이(점검)가 있고 공부한 기록이 있다
-    const { context: a } = await newContext(browser, { width: 320 });
+    const { context: a } = await newContext(browser, { width: 320, signedOut: true });
     await server.attach(a);
     await a.addInitScript(() => {
-      if (localStorage.getItem("mathwell:progress:e2e")) return;
+      // 한 번만 심는다: 아이를 지운 뒤 새로 고칠 때 다시 심으면 "목록에서만 사라진 기록"으로 보여 되살아난다
+      if (localStorage.getItem("e2e:seeded")) return;
+      localStorage.setItem("e2e:seeded", "1");
       const at = "2026-03-02T01:00:00.000Z";
       const concept = { stepsDone: ["a", "b"], checksDone: [], challengesDone: ["c1"], whysOpened: [], mastered: true, firstVisited: at, lastVisited: at };
       const state = { version: 1, concepts: { "e6-ratio": concept }, xp: 70, days: { "2026-03-02": 70 }, widgetsTried: [], tutorAsks: 0, tests: { "e6-ratio": { best: 80, last: 80, day: "2026-03-02", n: 1 } } };
@@ -127,12 +121,11 @@ export default async function account({ browser, origin, check, shot, errors }: 
     if (!up || up.deleted || up.profile.name !== "점검" || (up.data as { xp?: number }).xp !== 70) notes.push(`서버에 올라간 줄이 다름: ${JSON.stringify(up)?.slice(0, 200)}`);
 
     // ── 기기 B: 아무 기록도 없다. 로그인하면 그 아이가 나타난다
-    const b = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ko-KR", reducedMotion: "reduce" });
+    const b = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ko-KR", reducedMotion: "reduce", signedOut: true });
     await server.attach(b);
     const pb: Page = await b.newPage();
     collectErrors(pb, errors);
     await pb.goto(`${origin}${BASE}/`);
-    await pb.getByRole("button", { name: /다른 기기에서 하던 기록이 있어요/ }).click({ timeout: 20000 });
     await logIn(pb);
     const child = pb.getByRole("button", { name: /점검/ });
     await child.waitFor({ timeout: 15000 }).catch(() => notes.push("B: 로그인해도 아이가 나타나지 않음"));
@@ -165,5 +158,96 @@ export default async function account({ browser, origin, check, shot, errors }: 
     if (server.rows.some((r) => !r.deleted)) notes.push("지운 아이가 서버에 되살아남");
     await a.close();
     await b.close();
+  });
+
+  await check("프로필 목록이 깨져도 서버에 맞춰 둔 아이는 지워지지 않고, 이름과 기록이 그대로 돌아온다", async (notes) => {
+    const server = fakeServer();
+    const { context } = await newContext(browser, { width: 390 });
+    await server.attach(context);
+    const page: Page = await context.newPage();
+    collectErrors(page, errors);
+    await page.goto(`${origin}${BASE}/concept/e6-ratio/`);
+    await page.locator("#steps-title").waitFor({ timeout: 20000 });
+    await settle(page);
+    await page.getByRole("button", { name: /^다음 단계/ }).click();
+    for (let i = 0; i < 80 && !((server.rows.find((r) => r.profile_id === "e2e")?.data as { xp?: number })?.xp); i++) await page.waitForTimeout(250);
+    if (!server.rows.some((r) => r.profile_id === "e2e")) notes.push("기록이 서버에 올라가지 않음");
+    await page.evaluate(() => localStorage.setItem("mathwell:profiles", '{"v":1,"profi'));
+    await page.reload();
+    await page.getByRole("button", { name: /점검/ }).click({ timeout: 15000 }).catch(() => notes.push("목록이 깨진 뒤 아이가 돌아오지 않음"));
+    await page.locator("#steps-title").waitFor({ timeout: 20000 }).catch(() => notes.push("돌아온 아이로 레슨이 열리지 않음"));
+    const got = await page.evaluate(() => ({
+      ids: (JSON.parse(localStorage.getItem("mathwell:profiles") ?? "{}").profiles ?? []).map((p: { id: string }) => p.id).join(),
+      steps: JSON.parse(localStorage.getItem("mathwell:progress:e2e") ?? "{}").state?.concepts?.["e6-ratio"]?.stepsDone?.length,
+    }));
+    if (got.ids !== "e2e" || got.steps !== 1) notes.push(`돌아온 목록·기록이 ${JSON.stringify(got)}`);
+    await page.getByRole("button", { name: /지금 공부하는 사람/ }).waitFor({ timeout: 10000 });
+    await page.waitForTimeout(1500);
+    if (server.rows.some((r) => r.deleted)) notes.push("목록이 깨졌을 뿐인데 서버에 지움 표시가 올라감");
+    await context.close();
+  });
+
+  await check("로그인하지 않으면 어느 주소든 로그인 화면만 나오고, 로그인하면 열려던 레슨이 열리며, 로그아웃하면 다시 막힌다", async (notes) => {
+    const LESSON = "/concept/e6-ratio/";
+    const ctx = await browser.newContext({ viewport: { width: 320, height: 760 }, hasTouch: true, locale: "ko-KR", reducedMotion: "reduce", signedOut: true });
+    const page: Page = await ctx.newPage();
+    collectErrors(page, errors);
+    for (const path of ["/", LESSON, "/map/", "/cards/", "/cards/print/", "/review/", "/review/notes/", "/review/test/", "/lab/", "/me/"]) {
+      await page.goto(`${origin}${BASE}${path}`);
+      await page.locator("[data-login-screen]").waitFor({ timeout: 20000 }).catch(() => notes.push(`${path}: 로그인 화면이 나오지 않음`));
+      const inside = await page.locator("#main main").count();
+      if (inside !== 1) notes.push(`${path}: 로그인 화면 말고 다른 화면이 ${inside - 1}개 그려짐`);
+      if ((await overflowX(page)) > 0) notes.push(`${path}: 로그인 화면이 옆으로 넘침`);
+    }
+    await shot(page, "login-screen");
+
+    // 로그인하면 열려던 레슨이 열린다(처음이라 이름부터 정한다)
+    await page.goto(`${origin}${BASE}${LESSON}`);
+    await logIn(page);
+    await page.getByRole("textbox", { name: "이름" }).fill("하늘");
+    await page.getByRole("button", { name: "시작하기" }).click();
+    await page.locator("#steps-title").waitFor({ timeout: 20000 }).catch(() => notes.push("로그인하고 이름을 정해도 레슨이 열리지 않음"));
+    await settle(page);
+    if (!new URL(page.url()).pathname.endsWith(LESSON)) notes.push(`로그인한 뒤의 주소가 ${page.url()}`);
+
+    // 새로 고쳐도 로그인해 있다
+    await page.reload();
+    await page.locator("#steps-title").waitFor({ timeout: 20000 }).catch(() => notes.push("새로 고치니 레슨이 열리지 않음"));
+    if (await page.locator("[data-login-screen]").count()) notes.push("새로 고치니 다시 로그인하라고 함");
+
+    // 로그아웃하면 다시 막힌다. 이 기기의 기록은 남는다
+    await page.goto(`${origin}${BASE}/me/#account`);
+    await page.locator("[data-account-in]").getByRole("button", { name: "로그아웃" }).click({ timeout: 20000 });
+    await page.locator("[data-login-screen]").waitFor({ timeout: 10000 }).catch(() => notes.push("로그아웃해도 내 기록 화면이 그대로 있음"));
+    await page.goto(`${origin}${BASE}${LESSON}`);
+    await page.locator("[data-login-screen]").waitFor({ timeout: 20000 }).catch(() => notes.push("로그아웃한 뒤에도 레슨이 열림"));
+    if (await page.locator("#steps-title").count()) notes.push("로그아웃한 뒤에도 레슨이 그려짐");
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem("mathwell:profiles") ?? "{}").profiles?.length);
+    if (kept !== 1) notes.push("로그아웃하니 이 기기의 아이가 사라짐");
+    await ctx.close();
+  });
+
+  await check("로그인하지 않은 사람에게는 코드가 오기 전에도, 자바스크립트를 꺼도 화면의 내용이 보이지 않는다", async (notes) => {
+    const shown = async (page: Page) => (await page.locator("main h1").isVisible()) || (await page.locator("#main").innerText()).trim().length > 0;
+    // 코드(조각)를 받지 못한 채: HTML과 첫 그림 전 스크립트뿐이다
+    for (const signedOut of [true, false]) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ko-KR", signedOut });
+      const page: Page = await ctx.newPage();
+      await page.route("**/_next/static/chunks/**", (route: { request: () => { url: () => string }; abort: () => Promise<void>; continue: () => Promise<void> }) =>
+        route.request().url().endsWith(".js") ? route.abort() : route.continue(),
+      );
+      for (const path of ["/concept/e6-ratio/", "/", "/map/"]) {
+        await page.goto(`${origin}${BASE}${path}`);
+        if ((await shown(page)) === signedOut) notes.push(`${path}: 코드가 오기 전에 ${signedOut ? "로그인하지 않았는데 내용이 보임" : "로그인했는데 내용이 보이지 않음"}`);
+      }
+      await ctx.close();
+    }
+    const off = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false, locale: "ko-KR" });
+    const page: Page = await off.newPage();
+    for (const path of ["/concept/e6-ratio/", "/", "/map/"]) {
+      await page.goto(`${origin}${BASE}${path}`);
+      if (await shown(page)) notes.push(`${path}: 자바스크립트를 끈 브라우저에 내용이 보임`);
+    }
+    await off.close();
   });
 }

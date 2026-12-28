@@ -1,7 +1,8 @@
 "use client";
 /**
- * 계정: 로그인하면 아이들의 기록을 다른 기기와 맞춘다. 내 기록 화면과 "누가 공부하나요?" 화면이 함께 쓴다.
- * 계정은 부모님(보호자)이 만든다 — 아이 프로필은 그 아래에 묶인다. 로그인하지 않아도 앱은 그대로 쓸 수 있다.
+ * 계정: 로그인해야 앱을 쓸 수 있고, 로그인하면 아이들의 기록을 다른 기기와 맞춘다.
+ * 로그인 화면(LoginScreen), 내 기록 화면, "누가 공부하나요?" 화면이 함께 쓴다.
+ * 계정은 부모님(보호자)이 만든다 — 아이 프로필은 그 아래에 묶인다.
  */
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { MAX_PROFILES } from "@/lib/progress/profiles";
@@ -24,7 +25,7 @@ export function AccountPanel({ compact = false }: { compact?: boolean }) {
     <div className="flex flex-col gap-3">
       {!compact && (
         <p className="text-sm leading-relaxed text-ink-soft">
-          로그인하면 아이들의 기록이 서버에도 저장돼서, 다른 휴대폰이나 컴퓨터에서 같은 계정으로 이어서 할 수 있어요. 계정은 부모님이 하나만 만들면 돼요.
+          아이들의 기록은 서버에도 저장돼서, 다른 휴대폰이나 컴퓨터에서 같은 계정으로 로그인하면 이어서 할 수 있어요. 로그아웃하면 다시 로그인할 때까지 수학우물을 쓸 수 없어요.
         </p>
       )}
       {notice === "recovery" && session ? <NewPassword /> : session ? <SignedIn email={session.email} /> : <SignedOut />}
@@ -316,7 +317,7 @@ function NewPassword() {
   );
 }
 
-function Privacy() {
+export function Privacy() {
   return (
     <details className="text-sm text-ink-soft">
       <summary className="cursor-pointer py-3 font-medium text-ink">서버에 무엇이 저장되나요?</summary>

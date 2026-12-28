@@ -82,6 +82,14 @@ describe("첫 그림 전 표시(BEFORE_PAINT)", () => {
     expect(marks(`${LESSON}?from=e6-proportion`, null)).toEqual(trail);
   });
 
+  it("로그인해 둔 기기에만 data-mw-in을 붙인다(없으면 화면 내용이 가려진다)", () => {
+    const signedIn = (local: Items | null) => "data-mw-in" in allMarks("/math-well/concept/e6-ratio/", local);
+    expect(signedIn({ "mathwell:account": { userId: "u", accessToken: "a", refreshToken: "r" } })).toBe(true);
+    expect(signedIn({})).toBe(false);
+    expect(signedIn({ "mathwell:profiles": family("a") })).toBe(false);
+    expect(signedIn(null)).toBe(false);
+  });
+
   it("화면 밝기: 고른 값이 있으면 그것, 없으면 기기 설정을 따른다", () => {
     expect(theme({}, false)).toBe("light");
     expect(theme({}, true)).toBe("dark");

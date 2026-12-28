@@ -61,6 +61,14 @@
 }
 
 /*
+ * 로그인해야 쓸 수 있다. HTML에 미리 그려 둔 화면의 내용([data-mw-members] — ProfileGate)은 로그인해 둔 기기
+ * (<html data-mw-in> — 표시는 lib/beforePaint.ts가 첫 그림 전에, 그 뒤는 ProfileGate가 붙인다)에서만 보인다.
+ */
+html:not([data-mw-in]) [data-mw-members] {
+  display: none;
+}
+
+/*
  * 어두운 화면. <html data-theme="dark">일 때만 토큰을 바꾼다(표시는 lib/beforePaint.ts가 첫 그림 전에, 그 뒤는
  * lib/theme.ts가 붙인다). 색 이름의 뜻은 같다 — 바탕색(brand·good·gold·갈래)은 밝아지고, 그 위 글자는 text-surface(어두운 색)다.
  * -deep은 어두운 바탕 위의 '글자'용이라 옅은 색이 된다. 대비는 src/app/tokens.test.ts가 밝은 화면과 같이 지킨다.

@@ -76,7 +76,10 @@ async function run(adopt: boolean): Promise<void> {
   const rows = await fetchRows();
   if (readSession()?.userId !== session.userId) return; // 그 사이 로그아웃·다른 계정
   const byId = new Map(rows.map((r) => [r.profile_id, r]));
-  const plan = planSync(currentProfiles(), rows, trace.known);
+  // 목록에서 사라졌는데 기록 칸이 남아 있는 아이는 여기서 지운 것이 아니다(지울 때는 기록 칸부터 지운다) —
+  // 목록이 깨졌거나 사라진 것이다. 지움 표시를 올리지 않고, 서버의 이름·학년으로 되살려 남은 기록과 합친다
+  const orphaned = new Set(useProfiles.getState().leftovers.map((l) => l.id));
+  const plan = planSync(currentProfiles(), rows, trace.known.filter((id) => !orphaned.has(id)));
 
   // 서버에만 있는 아이: 자리가 있는 만큼만 더한다(기록을 먼저 쓰고 목록에 올린다)
   const room = Math.max(0, MAX_PROFILES - currentProfiles().length);

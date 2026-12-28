@@ -63,9 +63,13 @@ const seenText = (page: Page): Promise<string[]> => page.evaluate(() => (window 
 export default async function speed({ browser, origin, check, errors }: FlowEnv) {
   const url = (path: string) => `${origin}${BASE}${path}`;
 
-  await check("HTML만 받아도 레슨의 제목·왜 배워요·도입 이야기가 보인다", async (notes) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false, locale: "ko-KR" });
+  await check("로그인해 둔 기기는 HTML만 받아도(코드가 오기 전에) 레슨의 제목·왜 배워요·도입 이야기가 보인다", async (notes) => {
+    // 첫 그림 전 스크립트(HTML 안)는 돈다 — 로그인해 둔 기기인지 그것이 알아본다. 나머지 코드는 받지 못한다
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ko-KR" });
     const page = await ctx.newPage();
+    await page.route(CHUNKS, (route: { request: () => { url: () => string }; abort: () => Promise<void>; continue: () => Promise<void> }) =>
+      route.request().url().endsWith(".js") ? route.abort() : route.continue(),
+    );
     for (const id of ["e6-ratio", "m3-quadratic-formula", "h2-sigma"]) {
       await page.goto(url(`/concept/${id}/`));
       const want: [string, ReturnType<Page["locator"]>][] = [
