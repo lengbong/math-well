@@ -26,8 +26,17 @@ export interface ConceptProgress {
    * 키: 도전 과제는 `c:<도전 id>`, 본문 확인 문제는 `k:<블록 경로>`(checksDone의 키와 같은 경로).
    */
   qs?: Record<string, QuestionStat>;
+  /** 문제 풀이(개념마다 50문제) 기록. 문제 번호는 0부터. 없으면 아직 안 푼 것 */
+  practice?: PracticeProgress;
   /** 간격 반복 복습 일정. 익히면 생긴다. 없으면(예전 기록) 익힌 개념은 lastVisited 다음 날을 복습일로 본다. */
   review?: ReviewSchedule;
+}
+
+export interface PracticeProgress {
+  /** 맞힌 문제 번호 */
+  done: number[];
+  /** 틀린 적이 있는 문제 번호(맞힌 뒤에도 남는다 — "틀렸던 문제 다시 풀기"에 쓴다) */
+  miss: number[];
 }
 
 /** 한 문제의 기록. 작게 저장하려고 기본값(없음·0)인 칸은 넣지 않는다. */
@@ -80,7 +89,7 @@ export interface ProgressData {
   tutorAsks: number;
 }
 
-export const XP = { step: 5, check: 5, why: 2, challenge: { 1: 10, 2: 20, 3: 30 }, master: 50, review: 3 } as const;
+export const XP = { step: 5, check: 5, why: 2, challenge: { 1: 10, 2: 20, 3: 30 }, master: 50, review: 3, practice: 2 } as const;
 
 interface Actions {
   visit: (conceptId: string) => void;
@@ -95,6 +104,10 @@ interface Actions {
    * xp를 주면 맞혔을 때만 더한다(복습·오답 노트 다시 풀기). 레슨의 xp는 기존 completeCheck/completeChallenge가 준다.
    */
   recordAttempt: (conceptId: string, key: string, ev: AttemptEvent, opts?: { xp?: number }) => void;
+  /** 문제 풀이에서 n번 문제를 틀렸을 때 */
+  missPractice: (conceptId: string, n: number) => void;
+  /** 문제 풀이에서 n번 문제를 맞혔을 때(처음 맞힐 때만 xp) */
+  solvePractice: (conceptId: string, n: number) => void;
   /** 오늘의 복습에서 이 개념 문제를 다 풀었을 때. remembered=false면 간격을 처음으로 */
   finishReview: (conceptId: string, remembered: boolean) => void;
   tryWidget: (name: string) => void;
@@ -120,6 +133,8 @@ type State = ProgressData & Actions;
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+const indexes = (v: unknown): number[] =>
+  Array.isArray(v) ? [...new Set(v.filter((x): x is number => Number.isInteger(x) && x >= 0 && x < 1000))] : [];
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : Number(v) || 0);
 
 /**
@@ -147,6 +162,7 @@ function sanitizeProgress(d: Record<string, unknown>): ProgressData {
         for (const [k, q] of Object.entries(raw.qs)) if (isRecord(q)) qs[k] = q as QuestionStat;
         concepts[id].qs = qs;
       }
+      if (isRecord(raw.practice)) concepts[id].practice = { done: indexes(raw.practice.done), miss: indexes(raw.practice.miss) };
       if (isRecord(raw.review) && typeof raw.review.due === "string" && typeof raw.review.stage === "number") {
         concepts[id].review = raw.review as unknown as ReviewSchedule;
       }
@@ -266,6 +282,25 @@ export const useProgress = create<State>()(
             return {
               concepts: { ...s.concepts, [id]: { ...c, qs: { ...c.qs, [key]: q } } },
               ...(gain ? { xp: s.xp + gain, days: { ...s.days, [day]: (s.days[day] ?? 0) + gain } } : {}),
+            };
+          }),
+        missPractice: (id, n) =>
+          set((s) => {
+            const c = s.concepts[id] ?? blank();
+            const p = c.practice ?? { done: [], miss: [] };
+            if (p.miss.includes(n)) return s;
+            return { concepts: { ...s.concepts, [id]: { ...c, practice: { ...p, miss: [...p.miss, n] } } } };
+          }),
+        solvePractice: (id, n) =>
+          set((s) => {
+            const c = s.concepts[id] ?? blank();
+            const p = c.practice ?? { done: [], miss: [] };
+            if (p.done.includes(n)) return s;
+            const day = today();
+            return {
+              concepts: { ...s.concepts, [id]: { ...c, practice: { ...p, done: [...p.done, n] }, lastVisited: new Date().toISOString() } },
+              xp: s.xp + XP.practice,
+              days: { ...s.days, [day]: (s.days[day] ?? 0) + XP.practice },
             };
           }),
         finishReview: (id, remembered) =>

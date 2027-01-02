@@ -130,6 +130,28 @@ export interface Lesson {
   challenges: Challenge[];
 }
 
+/* ───────── 문제 풀이(개념마다 50문제) ───────── */
+
+/** 문제 풀이에 나오는 문제. 수를 바꿔 찍어 내므로 고르기·수 입력만 쓴다(퍼즐 없음). */
+export type PracticeQuestion = Extract<Question, { kind: "choice" | "numeric" }>;
+
+/** 문제 틀. 난수 r로 수를 골라 문제 하나를 만든다. 정답과 풀이는 같은 수에서 코드로 계산한다. */
+export interface PracticeTemplate {
+  /** 개념 안에서 고유한 이름(영문 kebab). 공개 뒤에는 바꾸지 않는다(문제 번호가 달라진다). */
+  id: string;
+  /** 유형 이름. 화면에 보인다. 예: "평균 구하기" */
+  title: string;
+  /** 1=몸풀기, 2=도전, 3=보스 */
+  level: 1 | 2 | 3;
+  make: (r: import("@/lib/practice/rng").Rng) => PracticeQuestion;
+}
+
+/** `src/content/practice/<conceptId>.ts`의 default export. 틀은 쉬운 것부터 적는다. */
+export interface PracticeSet {
+  conceptId: string;
+  templates: PracticeTemplate[];
+}
+
 /* ───────── 위젯 ───────── */
 
 export interface WidgetProps<P = Record<string, unknown>, S = unknown> {

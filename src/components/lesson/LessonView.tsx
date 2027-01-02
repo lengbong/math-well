@@ -7,6 +7,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Challenge, Lesson, WhyNode } from "@/content/types";
 import { getConcept, nextOf } from "@/content/graph";
 import { lessonLoaders } from "@/content/lessons/registry.gen";
+import { Practice } from "./Practice";
+import { PRACTICE_IDS } from "@/content/practice/registry.gen";
+import { PRACTICE_COUNT } from "@/lib/practice/build";
 import { Md } from "@/components/common/Md";
 import { WidgetHost } from "@/components/common/WidgetHost";
 import type { TutorContext } from "@/components/tutor/TutorPanel";
@@ -209,6 +212,16 @@ export function LessonView({ id, from }: { id: string; from: string | null }) {
                     도전 과제
                   </h2>
                   <Challenges challenges={lesson.challenges} done={challengesDone} onSolve={onSolve} onAttempt={onAttempt} />
+                </section>
+              )}
+
+              {PRACTICE_IDS.includes(id) && (
+                <section aria-labelledby="practice-title" className="mb-10">
+                  <h2 id="practice-title" className="text-lg font-bold text-ink">
+                    문제 풀이
+                  </h2>
+                  <p className="mt-1 mb-3 text-sm text-ink-soft">쉬운 유형부터 차례로 {PRACTICE_COUNT}문제예요. 틀려도 괜찮아요. 힌트를 보고 다시 풀 수 있어요.</p>
+                  <Practice key={id} conceptId={id} />
                 </section>
               )}
 

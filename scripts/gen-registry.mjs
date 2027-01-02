@@ -1,4 +1,4 @@
-// src/widgets/*.tsx 와 src/content/lessons/*.ts 를 훑어 레지스트리를 만든다.
+// src/widgets/*.tsx, src/content/lessons/*.ts, src/content/practice/*.ts 를 훑어 레지스트리를 만든다.
 // 파일만 추가하면 등록되므로 여러 사람이 동시에 작업해도 충돌하지 않는다.
 import { readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -31,4 +31,13 @@ writeFileSync(
     `};\n\n/** 레슨이 준비된 개념 id */\nexport const READY_IDS: string[] = ${JSON.stringify(lessons)};\n`,
 );
 
-console.log(`registry: widgets ${widgets.length}, lessons ${lessons.length}`);
+const practice = names("src/content/practice", ".ts");
+writeFileSync(
+  join(root, "src/content/practice/registry.gen.ts"),
+  `${head}import type { PracticeSet } from "@/content/types";\n\n` +
+    `export const practiceLoaders: Record<string, () => Promise<{ default: PracticeSet }>> = {\n` +
+    practice.map((n) => `  ${JSON.stringify(n)}: () => import("./${n}"),\n`).join("") +
+    `};\n\n/** 문제 풀이가 준비된 개념 id */\nexport const PRACTICE_IDS: string[] = ${JSON.stringify(practice)};\n`,
+);
+
+console.log(`registry: widgets ${widgets.length}, lessons ${lessons.length}, practice ${practice.length}`);
