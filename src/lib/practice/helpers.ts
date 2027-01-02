@@ -81,6 +81,21 @@ export const isPrime = (n: number) => {
   for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
   return true;
 };
+/** 소인수분해: [소수, 지수] 목록(작은 소수부터). 예: factorize(72) → [[2, 3], [3, 2]] */
+export function factorize(n: number): [number, number][] {
+  const out: [number, number][] = [];
+  let m = Math.abs(Math.trunc(n));
+  for (let p = 2; p * p <= m; p++) {
+    let e = 0;
+    while (m % p === 0) {
+      m /= p;
+      e++;
+    }
+    if (e) out.push([p, e]);
+  }
+  if (m > 1) out.push([m, 1]);
+  return out;
+}
 export const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 export const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
@@ -90,6 +105,13 @@ export const range = (a: number, b: number) => Array.from({ length: b - a + 1 },
 export const num = (x: number) => String(round(x));
 /** 식 가운데 들어가는 수: 음수면 괄호. 예: 3 × (−2) */
 export const paren = (x: number) => (x < 0 ? `(${num(x)})` : num(x));
+/** 부호를 드러낸 괄호 수(정수의 덧셈·뺄셈 표기). 예: signParen(3) → "(+3)", signParen(-5) → "(-5)", 0은 "0" */
+export const signParen = (x: number) => (x === 0 ? "0" : `(${x > 0 ? "+" : ""}${num(x)})`);
+/** 소인수분해한 꼴. 예: factorTex(72) → "2^{3} \\times 3^{2}" */
+export const factorTex = (n: number) =>
+  factorize(n)
+    .map(([p, e]) => (e === 1 ? String(p) : `${p}^{${e}}`))
+    .join(" \\times ");
 /** 천 단위 쉼표(본문 글용, 수식 밖). 예: 12,000 */
 export const comma = (x: number) => round(x).toLocaleString("en-US");
 /** 기약분수. 정수면 정수로, 음수면 부호를 앞으로. 예: frac(6, 8) → "\\frac{3}{4}", frac(-4, 2) → "-2" */
@@ -160,7 +182,12 @@ export function sqrtTex(n: number, coef = 1): string {
 
 const lastSound = (word: string): "none" | "rieul" | "other" => {
   // 수식 끝의 $, 괄호, 중괄호, 빈칸은 건너뛰고 마지막으로 소리 나는 글자를 본다
-  const s = word.replace(/[\s$)}\]]+$/g, "");
+  // 수 뒤의 단위는 우리말로 읽는다: kg(킬로그램)·g(그램)만 받침이 있고, 미터·리터·퍼센트·도는 없다(cm², m³도 "…미터"). 한 글자 단위 g·m·L은 수와 띄어 쓴 것만(3m은 문자일 수 있다)
+  const unit = word.match(/\d(?:\s?(kg|mm|cm|km|mL|%|℃|°)|\s(g|m|L))(\^\{?[23]\}?|[²³])?\s*\$?\s*$/);
+  if (unit) return unit[1] === "kg" || unit[2] === "g" ? "other" : "none";
+  // 거듭제곱으로 끝나면 "…제곱"으로 읽는다(받침 있음). 예: $2^{3}$, $3a^2$
+  if (/\^(\{[^{}]*\}|\w)\s*\$?\s*$/.test(word)) return "other";
+  const s = word.replace(/(\\right|[\s$)}\]])+$/g, "");
   const ch = s[s.length - 1] ?? "";
   const code = ch.charCodeAt(0) || 0;
   if (code >= 0xac00 && code <= 0xd7a3) {
@@ -178,7 +205,7 @@ const lastSound = (word: string): "none" | "rieul" | "other" => {
 /**
  * 조사 고르기. 수·식·낱말 뒤에 붙여서 돌려준다. pair는 "받침 있을 때/없을 때".
  * 예: josa(3, "을/를") → "3을", josa("$x = -1$", "을/를") → "$x = -1$을", josa("사과", "이/가") → "사과가",
- *     josa(7, "으로/로") → "7로", josa("$6x + 4$", "이에요/예요") → "$6x + 4$예요", josa(5, "이므로/므로") → "5이므로"
+ *     josa(7, "으로/로") → "7로", josa("$6x + 4$", "이에요/예요") → "$6x + 4$예요", josa(3, "이므로/므로") → "3이므로"
  * 수가 바뀌는 자리 뒤의 조사는 꼭 이것으로 쓴다(`${n}를`처럼 붙여 쓰면 n에 따라 틀린다).
  * 분수 \frac{a}{b}는 "b분의 a"로 읽으므로 분자 a로 고른다: `$${frac(a, b)}$${josaOnly(a, "을/를")}`
  */
